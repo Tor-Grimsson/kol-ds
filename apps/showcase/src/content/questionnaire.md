@@ -2,7 +2,7 @@
 title: Questionnaire
 aka: [Form wizard, Survey]
 description: Questions one at a time, with how far you are, Previous, Skip and Next.
-related: [RadioGroup, Field, Progress]
+related: [RadioGroup, LabeledControl, Progress]
 source: packages/component/src/organisms/Questionnaire.jsx
 parts:
   - Questionnaire

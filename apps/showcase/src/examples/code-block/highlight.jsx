@@ -9,6 +9,6 @@ const CODE = `:root {
   --kol-size-lg: 40px;
 }`
 
-export default function CodeBlockHighlight() {
+export default function Example() {
   return <div className="w-full max-w-lg [&>*]:m-0"><CodeBlock numbers lines={{ 3: 'highlighted' }} filename="sizes.css" language="css" code={CODE} /></div>
 }

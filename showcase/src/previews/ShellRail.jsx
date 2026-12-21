@@ -1,4 +1,4 @@
-import { ShellRail } from '@kolkrabbi/kol-workshop'
+import { ShellRail } from '@kolkrabbi/kol-shell'
 
 export const stage = 'sm'
 

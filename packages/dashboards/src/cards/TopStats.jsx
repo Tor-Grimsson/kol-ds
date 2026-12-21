@@ -1,4 +1,4 @@
-import { Button } from '@kolkrabbi/kol-component'
+import { ButtonBase } from '@kolkrabbi/kol-component'
 import MetricTiles from './MetricTiles.jsx'
 import StatTiles from './StatTiles.jsx'
 
@@ -11,14 +11,14 @@ export default function TopStats({ variant = 'plausible', items, selected, onSel
             const sel = t.key === selected
             const click = !t.disabled
             return (
-              <Button variant="bare" key={t.key} disabled={!click} onClick={() => click && onSelect?.(t.key)}
+              <ButtonBase hover={false} key={t.key} disabled={!click} onClick={() => click && onSelect?.(t.key)}
                 className={`text-left rounded px-3 py-3 ${sel ? 'bg-fg-08' : click ? 'hover:bg-fg-04' : 'cursor-default'}`}>
                 <div className={`kol-helper-12 uppercase tracking-wide ${sel ? 'text-fg-96' : 'text-fg-56'}`}>{t.label}</div>
                 <div className="flex items-center gap-3 mt-1">
                   <span className="kol-mono-20 text-fg-96">{t.value}</span>
                   {t.dot && <span className="w-2 h-2 rounded-full animate-pulse" style={{ background: 'var(--ui-success)' }} />}
                 </div>
-              </Button>
+              </ButtonBase>
             )
           })}
         </div>

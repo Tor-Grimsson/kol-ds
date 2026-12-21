@@ -10,7 +10,7 @@ const DAYS = new Map(Array.from({ length: 365 }, (_, i) => {
   return [key, (i * 7) % 11 > 5 ? (i * 13) % 9 : 0]
 }))
 
-export default function ChartCalendar() {
+export default function Example() {
   return (
     <div className="flex w-full flex-col gap-3">
       <CalendarHeatmap days={DAYS} end={END} weeks={26} label="deploys" />

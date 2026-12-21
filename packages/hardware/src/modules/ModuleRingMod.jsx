@@ -2,7 +2,7 @@ import { Divider } from '@kolkrabbi/kol-component'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import JackSocket from '../indicators/JackSocket.jsx'
 import LabeledJack from '../indicators/LabeledJack.jsx'
-import PanelKnob from '../value/Knob.jsx'
+import PanelKnob from '../value/KnobPanel.jsx'
 
 /**
  * ModuleRingMod — The body of the RingMod module. Ring modulator 6HP

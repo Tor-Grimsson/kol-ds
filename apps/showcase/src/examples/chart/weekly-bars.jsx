@@ -10,6 +10,6 @@ const WEEKS = [
   { label: '22 to 28', count: 31, current: true },
 ]
 
-export default function ChartWeeklyBars() {
+export default function Example() {
   return <WeeklyBars weeks={WEEKS} height={120} className="w-full" />
 }

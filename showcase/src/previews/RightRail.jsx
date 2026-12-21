@@ -1,4 +1,4 @@
-import { RightRail } from '@kolkrabbi/kol-workshop'
+import { RightRail } from '@kolkrabbi/kol-shell'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 
 export const frame = 640

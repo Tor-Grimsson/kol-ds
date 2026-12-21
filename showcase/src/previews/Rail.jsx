@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import {Button, Dropdown, IconFrame, Rail, RailActions, RailFoot, RailHeader, RailHint, RailRow, LabeledControlSection, RailTabs, TabsRow, TreeRow } from '@kolkrabbi/kol-component'
+import { Button, Dropdown, IconFrame, LabeledControl, LabeledControlSection, Rail, RailActions, RailFoot, RailHeader, RailHint, RailTabs, TabsRow, TreeRow } from '@kolkrabbi/kol-component'
 
 export const frame = 400
 
@@ -75,12 +75,12 @@ function Kit() {
         <RailHeader title="Inspector" subtitle="Scanline · spaced drift" actions={<IconFrame name="refresh" variant="nav" size="sm" aria-label="Reset" onClick={() => {}} />} />
         <RailTabs tabs={TABS} value={tab} onChange={setTab} />
         <LabeledControlSection label="Source">
-          <RailRow label="Type" align="fill"><Dropdown size="xs" className="w-full" options={[{ value: 'scanline', label: 'Scanline' }, { value: 'halftone', label: 'Halftone' }]} value="scanline" onChange={() => {}} ariaLabel="Type" /></RailRow>
-          <RailRow label="Loop"><TabsRow variant="track" choice fill={false} tabs={[{ value: 'off', label: 'Off' }, { value: 'on', label: 'On' }]} value={loop} onChange={setLoop} ariaLabel="Loop" /></RailRow>
+          <LabeledControl label="Type" align="fill"><Dropdown size="xs" className="w-full" options={[{ value: 'scanline', label: 'Scanline' }, { value: 'halftone', label: 'Halftone' }]} value="scanline" onChange={() => {}} ariaLabel="Type" /></LabeledControl>
+          <LabeledControl label="Loop" align="end"><TabsRow variant="track" choice fill={false} tabs={[{ value: 'off', label: 'Off' }, { value: 'on', label: 'On' }]} value={loop} onChange={setLoop} ariaLabel="Loop" /></LabeledControl>
           <RailHint>Shift-drag a value for fine steps.</RailHint>
         </LabeledControlSection>
-        <RailActions><Button size="xs">Randomise</Button><Button size="xs" variant="secondary">Save as preset</Button></RailActions>
-        <RailFoot tabs={FOOT} value={foot} onChange={setFoot}><RailActions row><Button size="xs" variant="secondary">Play</Button><Button size="xs" variant="secondary">Stop</Button></RailActions></RailFoot>
+        <RailActions><Button size="xs">Randomise</Button><Button size="xs" variant="primary">Save as preset</Button></RailActions>
+        <RailFoot tabs={FOOT} value={foot} onChange={setFoot}><RailActions row><Button size="xs" variant="primary">Play</Button><Button size="xs" variant="primary">Stop</Button></RailActions></RailFoot>
       </div>
     </div>
   )

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Button, SearchInput, Kbd, TabsRow } from '@kolkrabbi/kol-component'
+import { Button, Input, Kbd, TabsRow } from '@kolkrabbi/kol-component'
 import DocsCards from './DocsCards.jsx'
 
 /* taxonomy-ok: organism — a docs site's top rail, search field, front page and Copy page key, on KOL's Input, Button,
@@ -9,8 +9,7 @@ import DocsCards from './DocsCards.jsx'
  * @param {Function} onSearch  @param {string} [className] */
 export function DocsSearchField({ onSearch, className = '' }) {
   return (
-    <SearchInput readOnly placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="Meta+K"
-      onClick={onSearch} onKeyDown={(e) => e.key === 'Enter' && onSearch()} slotRight={<Kbd>⌘K</Kbd>} className={className} />
+    <Input type="search" readOnly placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="Meta+K" onClick={onSearch} onKeyDown={(e) => e.key === 'Enter' && onSearch()} shortcut="⌘K" className={className} />
   )
 }
 
@@ -33,9 +32,9 @@ export function DocsTopRail({ markSvg, name, home = '/docs', sections = [], curr
       </nav>
       <div className="ml-auto flex items-center gap-4 max-md:gap-2">
         <DocsSearchField onSearch={onSearch} className="max-md:hidden md:w-60 lg:w-44 xl:w-60" />
-        <Button variant="nav" iconOnly="search" aria-label="Search the docs" onClick={onSearch} className="md:hidden" />
-        {back && <Button variant="nav" href={back.href} iconRight="arrow-right" className="max-xl:hidden">{back.label}</Button>}
-        <Button variant="nav" iconOnly={menuOpen ? 'close' : 'hamburger'} aria-label="Menu" aria-expanded={menuOpen} aria-controls="docs-rail" onClick={onMenu} className="lg:hidden" />
+        <Button variant="ghost" iconOnly="search" aria-label="Search the docs" onClick={onSearch} className="md:hidden" />
+        {back && <Button variant="ghost" href={back.href} iconRight="arrow-right" className="max-xl:hidden">{back.label}</Button>}
+        <Button variant="ghost" iconOnly={menuOpen ? 'close' : 'hamburger'} aria-label="Menu" aria-expanded={menuOpen} aria-controls="docs-rail" onClick={onMenu} className="lg:hidden" />
       </div>
     </header>
   )
@@ -68,7 +67,7 @@ export function DocsHome({ eyebrow = 'Docs', title, line, onSearch, sections = [
 export function DocsCopyPage({ markdown, label = 'Copy page' }) {
   const [done, setDone] = useState(false)
   return (
-    <Button variant="nav" iconLeft={done ? 'check' : 'copy'} className="self-start"
+    <Button variant="ghost" iconLeft={done ? 'check' : 'copy'} className="self-start"
       onClick={() => { navigator.clipboard?.writeText(markdown); setDone(true); setTimeout(() => setDone(false), 1200) }}>{label}</Button>
   )
 }

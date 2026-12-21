@@ -3,7 +3,7 @@ import CodeMirror from '@uiw/react-codemirror'
 import { sql } from '@codemirror/lang-sql'
 import { keymap } from '@codemirror/view'
 import { Prec } from '@codemirror/state'
-import { Button, MenuItem, MenuDropdownItem, Table, Tag } from '@kolkrabbi/kol-component'
+import { Button, MenuItem, MenuRow, Table, Tag } from '@kolkrabbi/kol-component'
 import { useTheme } from '@kolkrabbi/kol-framework'
 import { getDb, runQuery, SCHEMA } from '../brains/duck.js'
 
@@ -175,15 +175,15 @@ export default function QueryConsole({ lessonSql = null, onLessonConsumed = () =
       <div className="mb-4 flex flex-wrap items-center gap-2">
         <MenuItem size="md" label="Columns">
           {SCHEMA.map(([name, type]) => (
-            <MenuDropdownItem key={name} onClick={() => insertAtCursor(name)} shortcut={type.toLowerCase()}>
+            <MenuRow key={name} onClick={() => insertAtCursor(name)} shortcut={type.toLowerCase()}>
               {name}
-            </MenuDropdownItem>
+            </MenuRow>
           ))}
         </MenuItem>
         {CANNED.map((q) => (
           <Button
             key={q.label}
-            variant="secondary"
+            variant="primary"
             size="xs"
             disabled={status !== 'ready' || busy}
             onClick={() => {
@@ -197,7 +197,7 @@ export default function QueryConsole({ lessonSql = null, onLessonConsumed = () =
         {saved.map((s) => (
           <span key={s.sql} className="flex items-center">
             <Button
-              variant="secondary"
+              variant="primary"
               size="xs"
               disabled={status !== 'ready' || busy}
               onClick={() => {
@@ -228,10 +228,10 @@ export default function QueryConsole({ lessonSql = null, onLessonConsumed = () =
       </div>
 
       <div className="mt-2 mb-4 flex flex-wrap items-center gap-3">
-        <Button variant="secondary" size="xs" disabled={status !== 'ready' || busy || !query.trim()} onClick={() => run(query)}>
+        <Button variant="primary" size="xs" disabled={status !== 'ready' || busy || !query.trim()} onClick={() => run(query)}>
           {busy ? 'Running…' : 'Run query'}
         </Button>
-        <Button variant="secondary" size="xs" disabled={!query.trim()} onClick={saveCurrent}>
+        <Button variant="primary" size="xs" disabled={!query.trim()} onClick={saveCurrent}>
           Save query
         </Button>
         {result && !error && (

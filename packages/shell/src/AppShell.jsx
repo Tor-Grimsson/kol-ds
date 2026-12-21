@@ -326,7 +326,7 @@ export default function AppShell({
       {touch === 'overlay' && <TouchDeviceOverlay appName={appName} />}
       {drawer && (
         <Button
-          variant="nav"
+          variant="ghost"
           iconOnly={drawerOpen ? 'x' : 'hamburger'}
           iconComponent={iconComponent}
           aria-label={drawerOpen ? 'Close navigation' : 'Open navigation'}

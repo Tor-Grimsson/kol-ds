@@ -1,16 +1,16 @@
-import { ToggleGroup, Dropdown, Menu } from '@kolkrabbi/kol-component'
+import { ToggleGroup, MenuDropdown, Menu } from '@kolkrabbi/kol-component'
 
 /* taxonomy-ok: molecule, a listing's controls: its filters, its order and grid or list, as data */
 /**
  * BrowseControls — A listing's filters, order and view. the one set of browse controls (plan-2026-12-15-browse-alignment
- * 1.1): a filled Dropdown per filter, the sort Dropdown with its "Sort by" and "Order" groups, then the grid or list
+ * 1.1): a filled MenuDropdown per filter, the sort MenuDropdown with its "Sort by" and "Order" groups, then the grid or list
  * switch as joined icons. Data only: the look is KOL's, the same on every page, so it takes no size, tone or variant.
  * An absent `filters`, `sort` or `onView` draws nothing in its place; with none of them it draws nothing.
  *
  *   <BrowseControls filters={[{ id: 'type', label: 'Type', value, options, onChange }]}
  *     sort={{ value, options, onChange, dir, orders: [['asc', 'A-Z'], ['desc', 'Z-A']], onDir }} view={view} onView={setView} />
  *
- * @param {Array}   [filters]  `[{ id, label, value, options, onChange }]`, one filled Dropdown each (`label` its name)
+ * @param {Array}   [filters]  `[{ id, label, value, options, onChange }]`, one filled MenuDropdown each (`label` its name)
  * @param {Object}  [sort]     `{ value, options, onChange(value), dir, orders, onDir(dir) }`; `orders` `[[dir, label]]`
  *                             fills the Order group, none hides it
  * @param {'grid'|'list'} [view='grid']
@@ -21,10 +21,10 @@ export function BrowseControls({ filters = [], sort, view = 'grid', onView }) {
   return (
     <div className="flex min-w-0 shrink-0 items-center gap-2 max-md:flex-wrap" data-browse-controls>
       {filters.map((f) => (
-        <Dropdown key={f.id} fused={false} tone="primary" size="xs" ariaLabel={f.label} value={f.value} options={f.options} onChange={f.onChange} data-browse-filter={f.id} />
+        <MenuDropdown key={f.id} fused={false} variant="primary" size="xs" ariaLabel={f.label} value={f.value} options={f.options} onChange={f.onChange} data-browse-filter={f.id} />
       ))}
       {sort && (
-        <Dropdown fused={false} tone="primary" size="xs" ariaLabel="Sort" value={sort.value} options={sort.options}
+        <MenuDropdown fused={false} variant="primary" size="xs" ariaLabel="Sort" value={sort.value} options={sort.options}
           menu={({ anchor, open, onClose }) => (
             <Menu anchor={anchor} open={open} onClose={onClose} aria-label="Sort" minWidth={Math.max(160, anchor.current?.offsetWidth ?? 0)} onSelect={(r) => r.run()}
               groups={[
@@ -34,7 +34,7 @@ export function BrowseControls({ filters = [], sort, view = 'grid', onView }) {
           )} />
       )}
       {onView && (
-        <ToggleGroup icons ariaLabel="View" value={view} onChange={onView} options={[
+        <ToggleGroup ariaLabel="View" value={view} onChange={onView} options={[
           { value: 'grid', icon: 'grid', ariaLabel: 'Grid view' },
           { value: 'list', icon: 'list-bullet', ariaLabel: 'List view' },
         ]} />

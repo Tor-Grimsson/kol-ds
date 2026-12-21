@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import {Button, SearchInput, LabeledControlSection, Rail, TreeRow } from '@kolkrabbi/kol-component'
+import { Button, Input, LabeledControlSection, Rail, TreeRow } from '@kolkrabbi/kol-component'
 import { writerHost } from './host.js'
 
 export { menuItems, barMenus, ToolRow, CommandPalette } from './ToolRow.jsx'
@@ -18,14 +18,13 @@ export function RailLibrary({ current, onContext, header, onNew }) {
     const n = q.trim().toLowerCase()
     return library.docs().filter((d) => !d.hidden && (!n || d.title.toLowerCase().includes(n)))
   }, [q, live])
-  const action = (icon, label, onClick, pressed) => <Button size="xs" iconOnly={icon} aria-label={label} pressed={pressed} onClick={onClick} className="size-4!" />
+  const action = (icon, label, onClick, open) => <Button size="xs" iconOnly={icon} aria-label={label} aria-expanded={open} onClick={onClick} className="size-4!" />
   const shelves = SHELVES.map((s) => [s, docs.filter((d) => d.shelf === s.id)]).filter(([, list], i) => list.length || (i === 0 && !SHELVES.some((x) => docs.some((d) => d.shelf === x.id))))
   return (
     <Rail mode="docked" side="left" aria-label="Library" header={header}>
       {finding && (
         <div className="px-4 pt-1 pb-2">
-          <SearchInput autoFocus aria-label="Filter the library" placeholder="Filter" value={q} onChange={(e) => setQ(e.target.value)}
-            onKeyDown={(e) => { if (e.key === 'Escape') { e.stopPropagation(); closeFind() } }} className="w-full" />
+          <Input type="search" autoFocus aria-label="Filter the library" placeholder="Filter" value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => { if (e.key === 'Escape') { e.stopPropagation(); closeFind() } }} className="w-full" />
         </div>
       )}
       {shelves.map(([s, list], i) => (

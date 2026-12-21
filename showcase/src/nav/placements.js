@@ -56,7 +56,7 @@ export const FRAMES = [
     shape: 'top bar + takeover menu, full-bleed pages, footer, intro and route loaders, the cursor layer',
     runs: 'kolkrabbi.io',
     groups: [
-      { id: 'home', label: 'Home', pages: ['SiteHero', 'FeaturedCarousel', 'FeatureSplit', 'NewsletterBand', 'CtaGlobal'] },
+      { id: 'home', label: 'Home', pages: ['SiteHero', 'SectionHero', 'SectionSplit', 'SectionNewsletter', 'SectionCta'] },
       { id: 'stack', label: 'Stack', pages: ['StackHero', 'ArticleHeader', 'StickyNavCard', 'ContentCollection'] },
       { id: 'pages', label: 'Pages', pages: ['SectionText', 'PageSection'] },
     ],
@@ -97,10 +97,10 @@ export const PAGE_INFO = {
   ArticleHeader: { pkg: 'kol-content', purpose: 'An article’s masthead: title, byline, date, cover.', runs: 'kolkrabbi.io /stack' },
   StickyNavCard: { pkg: 'kol-content', purpose: 'The article’s sticky contents card.', runs: 'kolkrabbi.io /stack' },
   ContentCollection: { pkg: 'kol-component', purpose: 'A listing of cards or rows with filters and a view toggle.', runs: 'kolkrabbi.io /work, /stack' },
-  FeaturedCarousel: { pkg: 'kol-component', purpose: 'A carousel of featured items.', runs: 'kolkrabbi.io (fits)' },
-  FeatureSplit: { pkg: 'kol-component', purpose: 'A feature beside its image.', runs: 'kolkrabbi.io (fits)' },
-  NewsletterBand: { pkg: 'kol-component', purpose: 'The newsletter sign-up band.', runs: 'kolkrabbi.io (fits)' },
-  CtaGlobal: { pkg: 'kol-component', purpose: 'The closing call to action.', runs: 'kolkrabbi.io (fits)' },
+  SectionHero: { pkg: 'kol-component', purpose: 'A carousel of featured items.', runs: 'kolkrabbi.io (fits)' },
+  SectionSplit: { pkg: 'kol-component', purpose: 'A feature beside its image.', runs: 'kolkrabbi.io (fits)' },
+  SectionNewsletter: { pkg: 'kol-component', purpose: 'The newsletter sign-up band.', runs: 'kolkrabbi.io (fits)' },
+  SectionCta: { pkg: 'kol-component', purpose: 'The closing call to action.', runs: 'kolkrabbi.io (fits)' },
 }
 
 export const NOT_A_PAGE = {

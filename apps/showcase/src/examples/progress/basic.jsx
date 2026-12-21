@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Progress } from '@kolkrabbi/kol-component'
 
-export default function ProgressBasic() {
+export default function Example() {
   const [value, setValue] = useState(13)
   useEffect(() => {
     const t = setTimeout(() => setValue(66), 500)

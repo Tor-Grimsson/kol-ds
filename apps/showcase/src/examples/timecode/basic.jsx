@@ -5,7 +5,7 @@ import { Timecode } from '@kolkrabbi/kol-shell'
 const TOTAL = 12 * 60
 const at = (s) => `00:${String(Math.floor(s / 60)).padStart(2, '0')}:${String(Math.floor(s % 60)).padStart(2, '0')}`
 
-export default function TimecodeBasic() {
+export default function Example() {
   const [seconds, setSeconds] = useState(252)
   const [playing, setPlaying] = useState(false)
   useEffect(() => {

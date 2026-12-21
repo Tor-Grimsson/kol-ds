@@ -7,7 +7,7 @@ export const height = 480
 const SERIES = { visitors: VISITORS, views: VIEWS }
 const total = (list) => list.reduce((sum, n) => sum + n, 0).toLocaleString('en-GB')
 
-export default function ChartCard() {
+export default function Example() {
   const [picked, setPicked] = useState('visitors')
   return (
     <div className="w-full">

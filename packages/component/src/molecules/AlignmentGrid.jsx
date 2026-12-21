@@ -20,16 +20,19 @@ const ALIGN_BUTTONS = [
  * @param {'stacked'|'strips'} [layout='stacked']  `stacked` puts the X strip over the Y strip, `strips` sets them side by side
  * @param {boolean} [disabled=false]  every button is off
  * @param {string} [className]  on the wrapper
+ * @param {ReactNode} [trailing]  with `strips`, a node after the two strips in the rail's icon column (never disabled with them)
  */
-export default function AlignmentGrid({ onAlign, items = ALIGN_BUTTONS, disabled = false, className = '', layout: layoutProp }) {
+export default function AlignmentGrid({ onAlign, items = ALIGN_BUTTONS, disabled = false, className = '', layout: layoutProp, trailing }) {
   const strip = (axis) => items.filter((b) => b.axis === axis)
   const layout = layoutProp ?? 'stacked'
   if (layout === 'strips') {
     const group = (axis) => (
-      <ButtonGroup layout="joined" variant="icons" className="w-full"
-        options={strip(axis).map((b) => ({ icon: b.icon, ariaLabel: b.title, onPress: () => onAlign?.(b.axis, b.mode) }))} />
+      <fieldset disabled={disabled} className="contents">
+        <ButtonGroup variant="icons" className="w-full"
+          options={strip(axis).map((b) => ({ icon: b.icon, ariaLabel: b.title, onPress: () => onAlign?.(b.axis, b.mode) }))} />
+      </fieldset>
     )
-    return <fieldset disabled={disabled} className="contents"><FieldPair className={className} first={group('h')} second={group('v')} /></fieldset>
+    return <FieldPair className={className} first={group('h')} second={group('v')} trailing={trailing} />
   }
 
   return (
@@ -38,7 +41,7 @@ export default function AlignmentGrid({ onAlign, items = ALIGN_BUTTONS, disabled
         const cells = strip(axis)
         if (!cells.length) return null
         return (
-          <ButtonGroup key={axis} layout="joined" variant="icons" className="w-full"
+          <ButtonGroup key={axis} variant="icons" className="w-full"
             options={cells.map((b) => ({ icon: b.icon, ariaLabel: b.title, onPress: () => onAlign?.(b.axis, b.mode) }))} />
         )
       })}

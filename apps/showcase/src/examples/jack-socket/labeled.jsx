@@ -3,7 +3,7 @@ import { LabeledJack } from '@kolkrabbi/kol-hardware'
 export const title = 'Labeled'
 export const text = 'LabeledJack puts the label on any side, or a dim icon in its place.'
 
-export default function JackSocketLabeled() {
+export default function Example() {
   return (
     <div className="flex items-center gap-8 rounded-(--kol-radius-8) bg-ui-field p-6">
       <LabeledJack type="in" label="In" labelPosition="top" />

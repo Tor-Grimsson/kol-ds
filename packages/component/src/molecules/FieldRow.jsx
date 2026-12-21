@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import Input from '../atoms/Input.jsx'
 import { usePopover, PopoverPanel } from '../utilities/Popover.jsx'
-import Dropdown from './Dropdown.jsx'
+import MenuDropdown from './MenuDropdown.jsx'
 import OptionRow from './OptionRow.jsx'
 
 /**
@@ -11,7 +11,7 @@ import OptionRow from './OptionRow.jsx'
  *
  *   text   → Input, with an optional hint line under it (the slug's derived URL)
  *   status → StatusChip — interactive Tag opening a listbox in place
- *   select → Dropdown
+ *   select → MenuDropdown
  *   media  → thumbnail + hover-reveal remove ×; empty state offers onPick
  *   file   → filename as a removable Tag (chip taxonomy: interactive → Tag);
  *            empty state offers onPick
@@ -64,7 +64,7 @@ export function StatusChip({ value, options = [], onChange, variant = 'neutral',
       {activeOpt?.label ?? value}
       {interactive && (
         <span
-          className={`inline-flex shrink-0 transition-transform duration-150${open ? ' rotate-180' : ''}`}
+          className={`inline-flex shrink-0 kol-motion-turn${open ? ' rotate-180' : ''}`}
           aria-hidden="true"
         >
           <IconLoader name="chevron-down" size={10} />
@@ -162,7 +162,7 @@ export default function FieldRow({
   } else if (type === 'status') {
     control = <StatusChip value={value} options={options} onChange={onChange} />
   } else if (type === 'select') {
-    control = <Dropdown options={options} value={value} onChange={onChange} className="w-full" />
+    control = <MenuDropdown options={options} value={value} onChange={onChange} className="w-full" />
   } else if (type === 'media') {
     control = value ? (
       <span className="relative inline-flex">

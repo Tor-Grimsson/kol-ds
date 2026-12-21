@@ -9,7 +9,7 @@ const SEED = [
   { id: 'opacity', label: 'Circle opacity', keys: [{ t: 0.2, v: 0.2, easing: 'in-out' }, { t: 0.8, v: 1, easing: 'hold' }] },
 ]
 
-export default function TimelineDockLanes() {
+export default function Example() {
   const [tracks, setTracks] = useState(SEED)
   const [t, setT] = useState(0.35)
   return (

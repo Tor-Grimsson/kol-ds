@@ -37,7 +37,7 @@ Every component gets exactly one location, decided by **judgment on what it IS**
 1. **Imports are irrelevant to placement.** A hand-rolled trigger + panel + tag list is a molecule (`DropdownTagFilter`); a single dial importing nothing is an atom (`RotaryDial`) — and so is a single Image wrapper importing its fallback (`Image`).
 2. **Downward-only imports.** Atoms never import molecules or organisms; molecules never import organisms; sideways is legal at every step. Enforced by `scripts/validate-taxonomy.mjs` — the one mechanical residue.
 3. **Single-value selection controls are atoms** — `ViewToggle`, `ToggleBracket`. Cells are options of one control, not Buttons. The segmented control is `ButtonGroup layout="joined"` (a molecule) since 2026-11-06; `SegmentedToggle` is its alias.
-4. **A real input beside real buttons is a molecule** — `Stepper`, `QuantityInput`, `SearchInput`.
+4. **A real input beside real buttons is a molecule** — `Stepper`, `SearchInput`.
 5. **One element with elaborate behavior is still an atom** — `AsciiCursor`, `InteractiveImage`, `TiltCard`.
 6. **kol-icons `IconLoader`/`Graphic` are infrastructure, not components** — they never affect tier.
 7. **If you're debating molecule vs organism**, ask "is this a self-contained section of an interface?" — a card is a molecule; the gallery of cards is an organism.
@@ -57,13 +57,13 @@ The repeal (2026-08-09) re-judged all 93 kol-component files. 20 moved; the judg
 
 | Move | Components | Why |
 |---|---|---|
-| atoms → molecules | `DocsToc` · `DropdownTagFilter` · `FullscreenOverlay` · `LabeledControl` · `QuantityInput` · `SearchInput` · `Section` · `Stepper` | Assemblies the import test couldn't see: nav-link cluster, trigger+panel+tags, scrim+overlay+close, label+control, input+buttons |
+| atoms → molecules | `DocsToc` · `DropdownTagFilter` · `FullscreenOverlay` · `LabeledControl` · `SearchInput` · `Section` · `Stepper` | Assemblies the import test couldn't see: nav-link cluster, trigger+panel+tags, scrim+overlay+close, label+control, input+buttons |
 | molecules → atoms | `ColorSwatch` · `Image` · `PaletteHarmonyWheel` · `SelectionOverlay` | Single elements the import test had promoted: a chip, an image, a wheel control, selection chrome |
 | molecules → organisms | `FramedMediaBand` · `ShellSearchOverlay` · `SpectrumControls` | Whole regions: a page band, the ⌘K search surface, the full color-picker apparatus |
 | organisms → molecules | `TiltBento` · `Carousel` · `ErrorBoundary` · `LoaderOverlay` | Not regions: a card, a scroll mechanism, a fallback panel, an overlay+curtain pair |
 | organisms → atoms | `AsciiCursor` | One canvas element, however elaborate its behavior |
 
-Unmoved judgment anchors: `Button`/`Input`/`Tag`/`Popover` atoms · `Slider`/`Dropdown`/`Modal`/`FieldRow`/`Rail` molecules · `Table`/`ContentFilters`/`MediaLibrary`/`RecordManager` + the heroes/bands organisms.
+Unmoved judgment anchors: `Button`/`Input`/`Tag`/`Popover` atoms · `Slider`/`MenuDropdown`/`Modal`/`FieldRow`/`Rail` molecules · `Table`/`ContentFilters`/`MediaLibrary`/`RecordManager` + the heroes/bands organisms.
 
 ### The utilities re-file (2026-08-09, evening — the "atoms paint" ruling)
 

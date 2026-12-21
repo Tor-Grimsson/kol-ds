@@ -3,7 +3,7 @@ import { XYPad } from '@kolkrabbi/kol-component'
 
 export const height = 384
 
-export default function XYPadBasic() {
+export default function Example() {
   const [axes, setAxes] = useState({ wdth: 100, wght: 500 })
   return (
     <div className="flex w-56 flex-col gap-3">

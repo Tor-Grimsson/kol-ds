@@ -31,8 +31,8 @@ export default function Carousel({ children, options = { align: 'start', loop: f
 
   const slides = Children.toArray(children)
 
-  const prev = <Button variant="secondary" size={size} radius={sides ? 'full' : 'sm'} iconOnly="chevron-left" aria-label="Previous" disabled={!canPrev} onClick={() => emblaApi?.scrollPrev()} />
-  const next = <Button variant="secondary" size={size} radius={sides ? 'full' : 'sm'} iconOnly="chevron-right" aria-label="Next" disabled={!canNext} onClick={() => emblaApi?.scrollNext()} />
+  const prev = <Button variant="primary" size={size} radius={sides ? 'full' : 'sm'} iconOnly="chevron-left" aria-label="Previous" disabled={!canPrev} onClick={() => emblaApi?.scrollPrev()} />
+  const next = <Button variant="primary" size={size} radius={sides ? 'full' : 'sm'} iconOnly="chevron-right" aria-label="Next" disabled={!canNext} onClick={() => emblaApi?.scrollNext()} />
   const viewport = (
     <div className={`kol-embla-viewport${sides ? ' min-w-0 flex-1' : ''}`} ref={emblaRef}>
       <div className="kol-embla-container">

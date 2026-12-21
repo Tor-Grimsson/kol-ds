@@ -187,7 +187,7 @@ export default function LayerStack({
       {onGroup && layerSelectionCount >= 2 && (
         <div className="mt-auto flex h-10 items-center gap-2 px-3">
           <Tooltip label={`Group ${layerSelectionCount} selected layers`}>
-          <Button iconComponent={IconC} variant="secondary" size="xs" iconLeft="layers" onClick={() => onGroup(layerSelectedIds)}>
+          <Button iconComponent={IconC} variant="primary" size="xs" iconLeft="layers" onClick={() => onGroup(layerSelectedIds)}>
             Group {layerSelectionCount}
           </Button>
           </Tooltip>

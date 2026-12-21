@@ -4,6 +4,6 @@ import logomark from '@kolkrabbi/kol-identity/svg/kolkrabbi/kolkrabbi-logomark.s
 export const title = 'VectorLoader'
 export const text = 'Draws an SVG file that is not one of your icons, such as a logo, in the color of the text.'
 
-export default function IconLoaderVectorLoader() {
+export default function Example() {
   return <VectorLoader src={logomark} size={48} />
 }

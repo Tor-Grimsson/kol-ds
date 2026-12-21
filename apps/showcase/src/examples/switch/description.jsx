@@ -4,7 +4,7 @@ import { Switch } from '@kolkrabbi/kol-component'
 export const title = 'Description'
 export const text = 'With a `description` the words come first and the switch sits at the end of the row.'
 
-export default function SwitchDescription() {
+export default function Example() {
   const [on, setOn] = useState(true)
   return (
     <Switch

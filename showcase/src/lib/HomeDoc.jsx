@@ -1,4 +1,5 @@
-import { DocumentationReader, usePageMeta } from '@kolkrabbi/kol-workshop'
+import { DocumentationReader } from '@kolkrabbi/kol-workshop'
+import { usePageMeta } from '@kolkrabbi/kol-shell'
 import { buildInventory } from '@kolkrabbi/kol-markdown'
 import { vaultDocHref } from '../nav/vault.js'
 import { useFrontmatter } from './frontmatter.jsx'

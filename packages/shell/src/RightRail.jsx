@@ -1,7 +1,8 @@
 import { createContext, useContext } from 'react'
-import { Button, ButtonSplit, MenuTrigger, Rail, RailHeader, TabsRow, useMediaQuery } from '@kolkrabbi/kol-component'
+import { IconLoader } from '@kolkrabbi/kol-icons'
+import { Button, MenuTrigger, Rail, RailHeader, TabsRow, ToolSplit, useMediaQuery } from '@kolkrabbi/kol-component'
 
-/* taxonomy-ok: organism — kol-component's Rail with RailHeader, TabsRow, MenuTrigger, ButtonSplit and Button */
+/* taxonomy-ok: organism — kol-component's Rail with RailHeader, TabsRow, MenuTrigger, ToolSplit and Button */
 /**
  * EditorRightRail — An editor's right rail. an editor's right rail, from kol-fxr's `editor/ui/RightRail.jsx` (kol-ds-ui plan-2026-12-09-fxr-forks-home
  * 3.4): the Rail shell with content in its slots.
@@ -70,16 +71,16 @@ export const RAIL_ZOOM = 'font-sans bg-transparent hover:bg-ui-field aria-expand
  */
 export function RightRailTop({ account, zoom, row, onPreview, onExport, preview = 'Preview', play }) {
   return (
-    <div className={`${zoom || row ? 'pb-2' : ''} [&_.kol-tabs-track]:gap-1.5 [&_.kol-tabs-track]:bg-transparent! [&_.kol-tabs-tab]:flex-none [&_.kol-tabs-tab]:px-2`} data-rail-top data-rail-head>
+    <div className={`${zoom || row ? 'pb-2' : ''} [&_:is(.kol-tabs-track,.kol-toggle-group)]:gap-1.5! [&_:is(.kol-tabs-track,.kol-toggle-group)]:bg-transparent! [&_:is(.kol-tabs-tab,.kol-toggle-group-cell)]:flex-none! [&_:is(.kol-tabs-tab,.kol-toggle-group-cell)]:px-2!`} data-rail-top data-rail-head>
       <div className="flex h-12 items-center gap-1 pr-2 pl-3">
         {account}
         <span className="ml-auto flex items-center gap-1">
           <span className="contents" data-rail-preview>
-            <ButtonSplit variant="action" iconOnly="play" aria-label={preview} tooltip={preview} onClick={onPreview} menuLabel={`${preview} options`}
-              onSelect={(r) => r.run?.()} groups={[[{ label: preview, icon: 'play', check: true, run: onPreview }]]}
-              {...(play && { 'aria-label': play.label, tooltip: play.label, menuLabel: 'Play options', onClick: play.onClick, onSelect: play.onSelect, groups: play.groups })} />
+            <ToolSplit variant="action" icon={<IconLoader name="play" scale="large" />} label={preview} onClick={onPreview} menuLabel={`${preview} options`}
+              onSelect={(r) => r.run?.()} groups={[[{ label: preview, icon: <IconLoader name="play" scale="large" />, check: true, run: onPreview }]]}
+              {...(play && { label: play.label, menuLabel: 'Play options', onClick: play.onClick, onSelect: play.onSelect, groups: play.groups })} />
           </span>
-          <Button variant="accent" size="md" narrow onClick={onExport}>Export</Button>
+          <Button variant="accent" size="md" onClick={onExport}>Export</Button>
         </span>
       </div>
       {zoom && <div className="flex h-6 items-center pr-2 pl-1"><TabsRow variant="track" size="md" tabs={RAIL_MODES} value="design" /><span className="flex-1" />{zoom}</div>}

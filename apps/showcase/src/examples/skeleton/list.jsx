@@ -2,7 +2,7 @@ import { Skeleton } from '@kolkrabbi/kol-component'
 
 export const title = 'List'
 
-export default function SkeletonList() {
+export default function Example() {
   return (
     <div className="flex w-72 flex-col gap-3">
       {[0, 1, 2, 3].map((i) => (

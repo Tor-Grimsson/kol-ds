@@ -24,6 +24,6 @@ const ITEMS = [
   { label: 'Contact', href: '#', onClick: go },
 ]
 
-export default function MenuNavigationBasic() {
+export default function Example() {
   return <MenuNavigation items={ITEMS} />
 }

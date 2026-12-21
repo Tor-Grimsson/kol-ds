@@ -1,4 +1,4 @@
-import Toggle from '../switches/Toggle.jsx'
+import LedToggle from '../switches/LedToggle.jsx'
 import RockerSwitch from '../switches/RockerSwitch.jsx'
 
 /**
@@ -13,7 +13,7 @@ import RockerSwitch from '../switches/RockerSwitch.jsx'
 export default function ModulePower({ on, onToggle, allEnabled, onToggleAll, muteLabel }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: '100%', gap: 12 }}>
-      <Toggle value={allEnabled} onChange={onToggleAll} label={muteLabel} size="sm" horizontal />
+      <LedToggle value={allEnabled} onChange={onToggleAll} label={muteLabel} size="sm" horizontal />
       <RockerSwitch on={on} onToggle={onToggle} />
     </div>
   )

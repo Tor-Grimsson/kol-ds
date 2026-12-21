@@ -11,7 +11,7 @@ function Demo() {
         Prompt
       </Button>
       <Button
-        tone="outline"
+        variant="outline"
         onClick={async () => setResult(String(await confirm('Discard unsaved changes?')))}
       >
         Confirm

@@ -1,5 +1,5 @@
 import { Divider } from '@kolkrabbi/kol-component'
-import Toggle from '../switches/Toggle.jsx'
+import LedToggle from '../switches/LedToggle.jsx'
 import LabeledJack from '../indicators/LabeledJack.jsx'
 import { ModuleKnob, ModuleFader } from './ModuleGeneratorsParts.jsx'
 
@@ -43,7 +43,7 @@ export default function ModuleConsole({ jack, id, canvasRef, lvlA, lvlB, lvlC, l
             <div style={{ flex: 1, display: 'flex', alignItems: 'stretch', padding: '16px 0' }}>
               <ModuleFader value={lvls[i]} onChange={setLvls[i]} direction="vertical" height="100%" />
             </div>
-            <Toggle value={!mutes[i]} onChange={() => setMutes[i](!mutes[i])} label="on" size="sm" />
+            <LedToggle value={!mutes[i]} onChange={() => setMutes[i](!mutes[i])} label="on" size="sm" />
           </div>
           {i < 3 && <Divider variant="vertical" height="fill" />}
         </div>
@@ -53,14 +53,14 @@ export default function ModuleConsole({ jack, id, canvasRef, lvlA, lvlB, lvlC, l
 
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'space-between', height: '100%', gap: 4 }}>
         <div style={{ ...ch, flex: 1 }}>
-          <Toggle value={send1On} onChange={setSend1On} label="R1" size="sm" />
+          <LedToggle value={send1On} onChange={setSend1On} label="R1" size="sm" />
           <LabeledJack jackComponent={jack} type="out" port="snd1" moduleId={id} signalRef={send1Ref} label="snd" />
           <LabeledJack jackComponent={jack} type="in" port="rtn1" moduleId={id} active={rtn1Conn} signalRef={rtn1InRef} label="rtn" />
           <ModuleKnob value={rtn1} onChange={setRtn1} label="rtn" />
         </div>
         <Divider className="py-4" />
         <div style={{ ...ch, flex: 1 }}>
-          <Toggle value={send2On} onChange={setSend2On} label="R2" size="sm" />
+          <LedToggle value={send2On} onChange={setSend2On} label="R2" size="sm" />
           <LabeledJack jackComponent={jack} type="out" port="snd2" moduleId={id} signalRef={send2Ref} label="snd" />
           <LabeledJack jackComponent={jack} type="in" port="rtn2" moduleId={id} active={rtn2Conn} signalRef={rtn2InRef} label="rtn" />
           <ModuleKnob value={rtn2} onChange={setRtn2} label="rtn" />
@@ -76,7 +76,7 @@ export default function ModuleConsole({ jack, id, canvasRef, lvlA, lvlB, lvlC, l
         <div style={{ flex: 1, display: 'flex', alignItems: 'stretch', padding: '16px 0' }}>
           <ModuleFader value={masterLvl} onChange={setMasterLvl} direction="vertical" height="100%" />
         </div>
-        <Toggle value={masterOn} onChange={setMasterOn} label="on" size="sm" />
+        <LedToggle value={masterOn} onChange={setMasterOn} label="on" size="sm" />
       </div>
 
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4, flex: 1, minHeight: 0 }}>

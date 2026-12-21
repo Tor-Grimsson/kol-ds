@@ -4,7 +4,7 @@ import { Input } from '@kolkrabbi/kol-component'
 export const title = 'Error'
 export const text = 'Pass `error` a message and it shows under the field.'
 
-export default function InputError() {
+export default function Example() {
   const [value, setValue] = useState('nora@')
 
   return (

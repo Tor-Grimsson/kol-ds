@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Button, ToggleGroup, Dropdown, FullscreenOverlay, LabeledControl } from '@kolkrabbi/kol-component'
+import { Button, ToggleGroup, MenuDropdown, FullscreenOverlay, LabeledControl } from '@kolkrabbi/kol-component'
 import { OPPONENTS, findOpponent } from './opponents.js'
 import { PRESETS, UNLIMITED } from './timeControls.js'
 
@@ -52,7 +52,7 @@ const NewGameDialog = ({ open, initial, onStart, onClose }) => {
         <div className="mt-5 flex flex-col gap-4">
           <div className="flex flex-col gap-1.5">
             <LabeledControl label="OPPONENT" labelClass="kol-helper-12 text-fg-64">
-              <Dropdown
+              <MenuDropdown
                 className="w-full"
                 size="md"
                 value={draft.opponentKey}
@@ -64,7 +64,7 @@ const NewGameDialog = ({ open, initial, onStart, onClose }) => {
           </div>
 
           <LabeledControl label="YOU PLAY" labelClass="kol-helper-12 text-fg-64">
-            <Dropdown
+            <MenuDropdown
               className="w-full"
               size="md"
               value={draft.colour}
@@ -90,7 +90,7 @@ const NewGameDialog = ({ open, initial, onStart, onClose }) => {
           <Button variant="accent" size="md" className="w-full" onClick={start}>
             Start game
           </Button>
-          <Button variant="secondary" size="xs" className="w-full" onClick={onClose}>
+          <Button variant="primary" size="xs" className="w-full" onClick={onClose}>
             Cancel
           </Button>
         </div>

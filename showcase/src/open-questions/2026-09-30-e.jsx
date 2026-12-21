@@ -1,6 +1,7 @@
 import { useState } from 'react'
-import { DocHeader, DocSection, usePageMeta } from '@kolkrabbi/kol-workshop'
-import { Button, Kbd, ShellSearchOverlay } from '@kolkrabbi/kol-component'
+import { DocHeader, DocSection } from '@kolkrabbi/kol-workshop'
+import { usePageMeta } from '@kolkrabbi/kol-shell'
+import { Button, Kbd, CommandOverlay } from '@kolkrabbi/kol-component'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 
 export const meta = {
@@ -54,7 +55,7 @@ export default function OpenQuestionsRound5() {
         <div>
           <Button onClick={() => setOpen(true)}>Open search modal</Button>
         </div>
-        <ShellSearchOverlay
+        <CommandOverlay
           open={open}
           onClose={() => { setOpen(false); setQuery('') }}
           query={query}

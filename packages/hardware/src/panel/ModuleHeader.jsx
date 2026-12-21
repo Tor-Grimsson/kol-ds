@@ -1,5 +1,5 @@
 import { Tooltip } from '@kolkrabbi/kol-component'
-import Toggle from '../switches/Toggle.jsx'
+import LedToggle from '../switches/LedToggle.jsx'
 
 /**
  * ModuleHeader — A module's name and power dot. the enable dot + module name, left-aligned (kol-monitor's rack,
@@ -18,7 +18,7 @@ export default function ModuleHeader({ label, enabled, onToggle, powered = true,
 
   return (
     <div className="px-0.5" onClick={() => onToggle?.()} style={{ display: 'flex', alignItems: 'center', gap: 6, width: '100%', flexShrink: 0, cursor: 'pointer', userSelect: 'none' }}>
-      <Toggle value={isOn} size="sm" onChange={() => {}} padding={0} />
+      <LedToggle value={isOn} size="sm" onChange={() => {}} padding={0} />
       <span className="kol-hw-tip text-fg-48" style={{ textTransform: 'uppercase', letterSpacing: 'var(--kol-hw-title-ls)', flex: 1 }}>
         {label}
       </span>

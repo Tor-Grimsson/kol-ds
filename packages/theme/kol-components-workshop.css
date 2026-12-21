@@ -50,7 +50,7 @@
   align-items: center;
   gap: var(--kol-spacing-1);
 }
-.shell-rail-icons .kol-btn-nav[aria-current="page"] {
+.shell-rail-icons .kol-btn:where(.kol-btn-nav, .kol-tone-ghost)[aria-current="page"] {
   background-color: var(--kol-ui-field);
   color: var(--kol-oq-96);
 }

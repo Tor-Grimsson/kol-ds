@@ -5,7 +5,7 @@ import { createTransport } from '@kolkrabbi/kol-hardware/signal'
 
 const clock = createTransport({ loopIn: 1, loopOut: 5, looping: true })
 
-export default function TimeStripBasic() {
+export default function Example() {
   const [playing, setPlaying] = useState(clock.state.playing)
   useEffect(() => clock.subscribe(() => setPlaying(clock.state.playing)), [])
   return (

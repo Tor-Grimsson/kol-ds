@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { Button, DropdownStepper, Input, Slider, TabsRow } from '@kolkrabbi/kol-component'
+import { Button, ControlGroup, ControlSlider, MenuDropdown, Input, InputGroup, LabeledControl, TabsRow } from '@kolkrabbi/kol-component'
 import { PhoneButton, PhoneCatalog, PhoneHoldButton, PhoneRail, PhoneTopBar } from '@kolkrabbi/kol-shell'
 
 export const title = 'A phone screen'
@@ -13,7 +13,7 @@ const PIECES = [
   { key: 'type', label: 'Type', icon: 'type', sub: [{ key: 'poster', label: 'Poster' }, { key: 'ticker', label: 'Ticker' }] },
 ]
 
-export default function PhoneRailPhoneScreen() {
+export default function Example() {
   const bar = useRef(null)
   const [rest, setRest] = useState('half')
   const [piece, setPiece] = useState(PIECES[0].sub[0])
@@ -47,11 +47,13 @@ export default function PhoneRailPhoneScreen() {
         </>}
         tabs={<TabsRow variant="track" fill className="w-full" tabs={[{ value: 'shape', label: 'Shape' }, { value: 'colour', label: 'Colour' }]} value={tab} onChange={setTab} />}>
         <div className="flex flex-col gap-4 px-3">
-          <Slider label="Size" value={size} onChange={setSize} min={10} max={100} readout="value" />
-          <Slider label="Spin" value={spin} onChange={setSpin} min={0} max={360} readout="value" />
-          <div className="flex items-center gap-1">
-            <DropdownStepper value={blend} options={BLENDS} onChange={setBlend} onStep={step} prevLabel="Previous blend" nextLabel="Next blend" />
-          </div>
+          <LabeledControl horizontal label="Size"><ControlGroup aria-label="Size" value={size} onChange={setSize} min={10} max={100} readout="text"><ControlSlider /></ControlGroup></LabeledControl>
+          <LabeledControl horizontal label="Spin"><ControlGroup aria-label="Spin" value={spin} onChange={setSpin} min={0} max={360} readout="text"><ControlSlider /></ControlGroup></LabeledControl>
+          <InputGroup size="xs" aria-label="Blend" className="w-full">
+            <Button variant="primary" iconOnly="chevron-left" aria-label="Previous blend" onClick={() => step(-1)} />
+            <MenuDropdown className="min-w-0 flex-1" value={blend} options={BLENDS} onChange={setBlend} />
+            <Button variant="primary" iconOnly="chevron-right" aria-label="Next blend" onClick={() => step(1)} />
+          </InputGroup>
           <Input value={name} onChange={(e) => setName(e.target.value)} aria-label="Name" />
           <Button onClick={() => { setSize(60); setSpin(0) }}>Reset</Button>
         </div>

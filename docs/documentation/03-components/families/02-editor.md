@@ -29,7 +29,7 @@ kol-fxr's canvas editor: tools, layers, inspector, overlays, export. Alias: `fxr
 
 How the family works together: [[../../04-compositions/29-chassis|Chassis]].
 
-107 components, 69 pictured. Default on the left, Kolbox on the right.
+107 components, 66 pictured. Default on the left, Kolbox on the right.
 
 | Component | Drawn |
 |---|---|
@@ -37,7 +37,7 @@ How the family works together: [[../../04-compositions/29-chassis|Chassis]].
 | AlignmentGrid | its own preview |
 | AppLanding | its own preview |
 | Avatar | its own preview |
-| BezierPathEditor | its own preview |
+| Bezier | its own preview |
 | Breadcrumb | its own preview |
 | BrowseBar | its own preview |
 | BrowseControls | its own preview |
@@ -51,8 +51,8 @@ How the family works together: [[../../04-compositions/29-chassis|Chassis]].
 | CanvasStudio | its own preview |
 | CatalogFile | its own preview |
 | CatalogLibrary | its own preview |
-| CloseButton | its own preview |
-| ColorSwatch | its own preview |
+| CloseButton | no preview: none yet |
+| ColorSwatch | no preview: none yet |
 | CommandOverlay | its own preview |
 | DeckScreenChrome | no preview: a slide deck's whole screen, its slides, stage, history and saving the app's engines; seen as kol-fxr's #/deck (2026-12-09) |
 | DeckSections | no preview: a deck's right rail sections over the app's slide model and its colour and font helpers; seen in kol-fxr's #/deck (2026-12-09) |
@@ -167,11 +167,10 @@ Initials or a photo in a disc.
 
 ![[../_assets/families/editor/avatar--default.png|320]] ![[../_assets/families/editor/avatar--kolbox.png|320]]
 
-## BezierPathEditor
+## Bezier
 
-Shape a path by dragging its nodes.
 
-![[../_assets/families/editor/bezier-path-editor--default.png|320]] ![[../_assets/families/editor/bezier-path-editor--kolbox.png|320]]
+
 
 ## Breadcrumb
 
@@ -256,13 +255,13 @@ A catalog's Library list.
 
 The X that dismisses a thing.
 
-![[../_assets/families/editor/close-button--default.png|320]] ![[../_assets/families/editor/close-button--kolbox.png|320]]
+No preview: none yet.
 
 ## ColorSwatch
 
 Fixed-size color chip atom.
 
-![[../_assets/families/editor/color-swatch--default.png|320]] ![[../_assets/families/editor/color-swatch--kolbox.png|320]]
+No preview: none yet.
 
 ## CommandOverlay
 

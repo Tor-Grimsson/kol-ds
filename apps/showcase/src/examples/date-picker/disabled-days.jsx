@@ -7,7 +7,7 @@ export const height = 384
 
 const weekend = (d) => d.getDay() === 0 || d.getDay() === 6
 
-export default function DatePickerDisabledDays() {
+export default function Example() {
   const [date, setDate] = useState('2026-12-16')
   return <Calendar today="2026-12-16" defaultMonth="2026-12" disabled={weekend} value={date} onChange={setDate} />
 }

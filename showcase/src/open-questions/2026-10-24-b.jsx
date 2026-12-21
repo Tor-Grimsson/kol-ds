@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { DocHeader, DocSection, usePageMeta } from '@kolkrabbi/kol-workshop'
+import { DocHeader, DocSection } from '@kolkrabbi/kol-workshop'
+import { usePageMeta } from '@kolkrabbi/kol-shell'
 import { Button, SettingsFooter, SettingsPanel, SettingsSections } from '@kolkrabbi/kol-component'
 
 export const meta = {

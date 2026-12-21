@@ -4,7 +4,7 @@ import { ButtonGrip } from '@kolkrabbi/kol-component'
 export const title = 'ButtonGrip'
 export const text = 'The handle a row is dragged by. Focus it and press the arrow keys to move its row.'
 
-export default function ItemButtonGrip() {
+export default function Example() {
   const [rows, setRows] = useState(['Primary', 'Secondary', 'Background'])
   const move = (i, d) => setRows((list) => {
     const to = i + d

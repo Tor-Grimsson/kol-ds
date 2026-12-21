@@ -1,4 +1,10 @@
 import { Fragment, useRef, useState } from 'react'
+import { InputBridge } from './InputGroup.jsx'
+
+const TINT = {
+  error: 'text-ui-error [--kol-input-bg:color-mix(in_srgb,var(--ui-error)_15%,var(--kol-ui-base,var(--kol-ui-field)))]',
+  success: 'text-(--ui-success) [&_.kol-input-value]:text-(--ui-success) [--kol-input-bg:color-mix(in_srgb,var(--ui-success)_15%,var(--kol-ui-base,var(--kol-ui-field)))]',
+}
 
 const fit = (text, length, digits) => (digits ? text.replace(/\D/g, '') : text.replace(/\s/g, '')).slice(0, length)
 
@@ -6,19 +12,20 @@ const fit = (text, length, digits) => (digits ? text.replace(/\D/g, '') : text.r
  * SegmentedField — A code typed one character to a box, such as the one a sign-in sends by email.
  *
  * @param {number}              [length=6]        how many boxes
- * @param {number[]}            [groups]          the boxes in each group, with a dash between, such as `[3, 3]`
+ * @param {number[]}            [groups]          the boxes in each group, as many groups as you like, with a bridge between, such as `[3, 3]`
  * @param {string}              [value]           the code so far
  * @param {string}              [defaultValue=''] the first code, when `value` is not given
  * @param {Function}            [onChange]        `(code) => void`, on every change
  * @param {Function}            [onComplete]      `(code) => void`, once every box is filled
  * @param {boolean}             [digits=false]    takes numbers only
- * @param {boolean}             [invalid=false]   marks the code as wrong
+ * @param {boolean}             [invalid=false]   marks the code as wrong, in red
+ * @param {boolean}             [valid=false]     marks the code as right, in green
  * @param {boolean}             [disabled=false]  nothing can be changed
  * @param {'xs'|'sm'|'md'|'lg'} [size='xs']       the height, and the width of each box
  * @param {string}              [aria-label]      the name of the field
  * @param {string}              [className]       extra classes
  */
-export default function SegmentedField({ length = 6, groups, value, defaultValue = '', onChange, onComplete, digits = false, invalid = false, disabled = false, size = 'xs', className = '', ...props }) {
+export default function SegmentedField({ length = 6, groups, value, defaultValue = '', onChange, onComplete, digits = false, invalid = false, valid = false, disabled = false, size = 'xs', className = '', ...props }) {
   const [own, setOwn] = useState(defaultValue)
   const [sel, setSel] = useState(null)
   const ref = useRef(null)
@@ -82,12 +89,13 @@ export default function SegmentedField({ length = 6, groups, value, defaultValue
     )
   }
 
+  const tint = invalid ? TINT.error : valid ? TINT.success : ''
   return (
-    <div className={`relative inline-flex items-center gap-2 ${className}`.trim()}>
+    <div className={`relative inline-flex items-center ${className}`.trim()}>
       {sizes.map((n, g) => (
         <Fragment key={g}>
-          {g > 0 && <span aria-hidden="true" className="h-px w-2 bg-current text-meta" />}
-          <div className={`kol-control kol-input kol-control-${size} !gap-0 !p-0 overflow-hidden ${invalid ? 'text-ui-error [--kol-input-bg:color-mix(in_srgb,var(--ui-error)_15%,var(--kol-ui-field))]' : ''}`.trim()} aria-disabled={disabled || undefined} aria-hidden="true">
+          {g > 0 && <InputBridge className={tint ? `${tint} text-(--kol-input-bg)!` : ''} />}
+          <div className={`kol-control kol-input kol-control-${size} !gap-0 !p-0 overflow-hidden ${tint}`.trim()} aria-disabled={disabled || undefined} aria-hidden="true">
             {Array.from({ length: n }, (_, k) => starts[g] + k).map((i, k) => (
               <Fragment key={i}>
                 {k > 0 && <span className="w-px shrink-0 self-stretch bg-ui-line" />}

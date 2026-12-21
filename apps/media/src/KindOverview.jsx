@@ -116,7 +116,7 @@ export default function KindOverview({ open, onClose, client, buckets }) {
       <div className="w-[min(92vw,1500px)] h-[86vh] flex flex-col gap-5 p-2">
         <div className="flex items-center gap-3 shrink-0">
           {shown && (
-            <Button size="xs" variant="primary" onClick={() => setShown(null)}>← All kinds</Button>
+            <Button size="xs" variant="inverse" onClick={() => setShown(null)}>← All kinds</Button>
           )}
           <h2 className="kol-eyebrow text-fg-80">{shown ? KIND_LABEL[shown.kind] : 'What is in the buckets'}</h2>
           <span className="kol-mono-12 text-fg-48">

@@ -42,7 +42,7 @@ Both Styles side by side, every value computed: [[19-styles|The two Styles]].
 
 **A size is a HEIGHT.** `xs` · `sm` · `md` · `lg` name four pixel heights, and
 every control family hits the same number at the same size — that is the whole
-point of the scale. A Button, a Dropdown and an Input dropped into one row are
+point of the scale. A Button, a MenuDropdown and an Input dropped into one row are
 one box.
 
 > **The rule, in the user's words (2026-09-03):** *"xs sm md and lg all have
@@ -62,7 +62,7 @@ one box.
 | **Height**, both Styles (`--kol-size-*`) | **24** | **28** | **32** | **40** |
 | Height on Default under a finger | 32 | 32 | 36 | 40 |
 | Text (`--kol-ctl-text-*`) | Default 12, Kolbox 11 | 12 | 14 | 16 |
-| Inset at the sides (`--kol-ctl-px-*`) | 12 | 12 | 12 | 16 |
+| Inset at the sides (`--kol-ctl-px-*`) | 10 | 12 | 14 | 16 |
 | Radius (Kolbox) | 4 | 4 | 8 | 8 |
 | Solo glyph (`--kol-glyph-solo-*`) | 16 | 16 | 20 | 24 |
 | Adjacent glyph (`--kol-glyph-adj-*`) | 16 | 16 | 16 | 18 |
@@ -125,7 +125,7 @@ written as the variant's). `kol-design-tokens.css`, beside float's window width.
 | `--kol-timeline-h-expanded` | 480 | the same timeline expanded (the real dock's most) |
 | `--kol-timeline-h` | 200 | `TimelineDock layers`, every theme (plan-2026-11-29-one-set-fold W4 run 2; the kolbox token's value, which stays for its readers until W6) |
 | `--kol-timeline-h-expanded` | 480 | the same timeline expanded |
-| `--kol-ctl` | 24 (`var(--kol-ctl-24)`) | the kolbox control height, one place: `Button variant="kolbox"` (every tone, `iconOnly` and its hover frame), `ButtonSplit`, `ButtonGroup layout="joined"`, `Input` sm, `Dropdown`, `DropdownStepper`, `TabsRow` sm, `Slider`, `Switch`, `Checkbox`, `ColorInputRow`, `LabeledControl`'s inline row, `TimelineDock`'s time and zoom fields; apps/kolbox's `h-control` and apps/style's `--kolbox-control` read it. Was 28 (his ruling 2026-11-19: "they should all be 24 not 28") |
+| `--kol-ctl` | 24 (`var(--kol-ctl-24)`) | the kolbox control height, one place: `Button variant="kolbox"` (every tone, `iconOnly` and its hover frame), `ButtonSplit`, `ButtonGroup layout="joined"`, `Input` sm, `MenuDropdown`, `DropdownStepper`, `TabsRow` sm, `Slider`, `Switch`, `Checkbox`, `ColorInputRow`, `LabeledControl`'s inline row, `TimelineDock`'s time and zoom fields; apps/kolbox's `h-control` and apps/style's `--kolbox-control` read it. Was 28 (his ruling 2026-11-19: "they should all be 24 not 28") |
 
 Kolbox heights that are not the control: menu and tree rows 24 (`xs`), the Home rail's rows 28 (`TreeRow` sm), the
 tooltip 28, the top rail's mode track 36 (`TabsRow` md), the tool dock's cells 32, `Input` md 32 and lg 32, the
@@ -146,7 +146,7 @@ size in kolbox: the top rail (56), the tab windows (320), the Layer Effects wind
 | `--kol-ctl-text-*` | 12, 12, 14, 16 | 11, 12, 14, 16 | the text of every control on the ladder, Button's and the control shell's (Input, SearchInput, Stepper, Textarea, ViewToggle) |
 | `--kol-glyph-solo-*` | 16, 16, 16, 20 | 16, 16, 16, 20 | a Button's glyph alone |
 | `--kol-glyph-adj-*` | 16 at every step | 16 at every step | a Button's glyph beside a label |
-| `--kol-ctl-px-*` | 12 at every step | 12 at every step | a Button's inset at the sides |
+| `--kol-ctl-px-*` | 10, 12, 14, 16 | 10, 12, 14, 16 | a Button's inset at the sides |
 
 **Phone density** (Unreleased, PhoneControlSizes, kol-fxr 2026-12-17): `data-density="phone"` on any container, beside the root's `comfortable`, sizes the controls inside it and the windows (`[role=dialog]`, `.kol-panel-shell`) opened while one is on the page: a control 44 (button, field, dropdown, icon button), a list row 48, type 16 / 20, a small label and a tab 14 / 20, an icon 20, a chevron and a caret 16 (`--kol-chevron`, `--kol-chevron-glyph`, `--kol-dd-caret`, `--kol-btn-chevron`), a button fully round, a field's and a dropdown's corner 8 on `--kol-ui-field` with no line and 12 in, the label column 96 and wrapping. It sits in `kol-design-tokens.css` beside `comfortable`, with no `!important`. PhoneRail sets it on its head and body.
 
@@ -163,7 +163,7 @@ Every component with a `size` prop, measured on the showcase with `getComputedSt
 | Component | xs | sm | md | lg | Mark |
 |---|---|---|---|---|---|
 | Button, ButtonSplit, CloseButton | 22 | 24 | 32 | 40 | on the ladder |
-| Dropdown, MultiSelect | 22 | 24 | 32 | 40 | on the ladder |
+| MenuDropdown, MultiSelect | 22 | 24 | 32 | 40 | on the ladder |
 | Input | 22 | 24 | 32 | 40 | on the ladder (md was 32, its text 8 to 16) |
 | SearchInput | | 24 | 32 | | on the ladder |
 | Stepper | 22 | 24 | 32 | 40 | on the ladder (md was 32, lg 39) |
@@ -193,7 +193,7 @@ Two mechanisms reach the same number. **Neither is free to drift from it.**
 | Switch (`primary` / `outline` shells) | `.toggle-switch--*` | **derived** — same padding |
 | Button `iconOnly` | `.kol-btn-icon.kol-btn-*` | **pinned** square |
 | IconFrame | `.kol-icon-frame-*` | **pinned** square |
-| Dropdown trigger | `.kol-dd-trigger.kol-btn-*` | **pinned** height |
+| MenuDropdown trigger | `.kol-dd-trigger.kol-btn-*` | **pinned** height |
 | SegmentedToggle | `.kol-seg--*` | **pinned** height |
 
 **Derived** means the height falls out of `padding × 2 + the size's mono
@@ -284,16 +284,16 @@ without moving the drawn size, as `Switch` and `Slider` got in theme
   (`--kol-radius-2`, `-4`), the same 2 and 4.
 
 - **2026-09-03** — the ladder conformed. Only `md` had lined up: icon squares
-  and `IconFrame` read 20/28/32/36 and the Dropdown trigger 28/32/36, against
+  and `IconFrame` read 20/28/32/36 and the MenuDropdown trigger 28/32/36, against
   22/24/32/40 for every padding-driven family. An icon button stood 2px *taller*
   than the Input beside it at `sm`, 4px *shorter* at `lg`. The pinned numbers
   were conformed to the derived ones — three families against two, and the
   derived height is the one that follows from the type scale rather than being
-  chosen. Glyph ladders untouched. The Dropdown trigger also gained the `xs` pin
+  chosen. Glyph ladders untouched. The MenuDropdown trigger also gained the `xs` pin
   it never had; it had been falling through to the button padding, which landed
   on 22 by accident.
 - **2026-09-01** — `xs` added across every family (`kol-controls`).
-- **2026-08-30** — the Dropdown trigger put on the icon squares (28/32/36)
+- **2026-08-30** — the MenuDropdown trigger put on the icon squares (28/32/36)
   because it sat 4px short of the `IconFrame` beside it. That fixed one row and
   moved the disagreement to `sm` and `lg` everywhere else — the reason this page
   now states one number per size rather than one number per family.

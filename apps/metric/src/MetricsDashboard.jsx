@@ -11,7 +11,7 @@ import {
   Sparkline,
   Heatmap,
 } from '@kolkrabbi/kol-dashboards'
-import { Dropdown, IconFrame, Tooltip, SettingsPanel, SettingsRow, SettingsChoice } from '@kolkrabbi/kol-component'
+import { MenuDropdown, IconFrame, LabeledControl, SettingsPanel, Tooltip } from '@kolkrabbi/kol-component'
 import {
   RANGES,
   DEPLOY_STATE_COLORS,
@@ -484,7 +484,7 @@ export default function MetricsDashboard({ data, milestones = [], mainHost }) {
           {error && <span className="kol-helper-12 text-ui-error truncate">error</span>}
         </h1>
         <div className="flex items-center gap-2 min-w-0">
-          <Dropdown className="min-w-0 max-w-[45vw]" value={tab} onChange={setTab} options={tabOptions} aria-label="Dashboard section" />
+          <MenuDropdown className="min-w-0 max-w-[45vw]" value={tab} onChange={setTab} options={tabOptions} aria-label="Dashboard section" />
           <Tooltip label="Range and host">
             <IconFrame name="settings-01" variant="primary" size="sm" onClick={() => setSettingsOpen(true)} aria-label="Range and host" />
           </Tooltip>
@@ -504,13 +504,13 @@ export default function MetricsDashboard({ data, milestones = [], mainHost }) {
       {settingsOpen && (
         <SettingsPanel variant="drawer" title="Range and host" onClose={() => setSettingsOpen(false)}>
           <div className="flex flex-col gap-4">
-            <SettingsRow label="Range" align="fill">
-              <SettingsChoice ariaLabel="Time range" value={range} onChange={setRange} options={RANGES.map(r => ({ value: r.id, label: r.label }))} />
-            </SettingsRow>
+            <LabeledControl label="Range" align="fill">
+              <MenuDropdown ariaLabel="Time range" value={range} onChange={setRange} options={RANGES.map(r => ({ value: r.id, label: r.label }))} className="w-full" />
+            </LabeledControl>
             {allHosts?.length > 1 && (
-              <SettingsRow label="Host" align="fill">
-                <SettingsChoice ariaLabel="Host" value={host ?? '__all__'} onChange={(v) => setHost(v === '__all__' ? null : v)} options={hostOptions} />
-              </SettingsRow>
+              <LabeledControl label="Host" align="fill">
+                <MenuDropdown ariaLabel="Host" value={host ?? '__all__'} onChange={(v) => setHost(v === '__all__' ? null : v)} options={hostOptions} className="w-full" />
+              </LabeledControl>
             )}
           </div>
         </SettingsPanel>

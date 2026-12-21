@@ -13,7 +13,7 @@ export default function FlipCardPreview() {
   return (
     <div className="flex flex-col items-start gap-3">
       <FlipCard flipped={flipped} width={240} front={<Face label="FRONT" />} back={<Face label="BACK" />} />
-      <Button variant="secondary" size="xs" onClick={() => setFlipped((f) => !f)}>Flip</Button>
+      <Button variant="primary" size="xs" onClick={() => setFlipped((f) => !f)}>Flip</Button>
     </div>
   )
 }

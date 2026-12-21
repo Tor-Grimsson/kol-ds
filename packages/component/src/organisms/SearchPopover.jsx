@@ -1,5 +1,5 @@
+import Input from '../atoms/Input.jsx'
 import { useEffect, useRef, useState } from 'react'
-import SearchInput from '../molecules/SearchInput.jsx'
 import Button from '../atoms/Button.jsx'
 import Tag from '../atoms/Tag.jsx'
 import IconFrame from '../atoms/IconFrame.jsx'
@@ -71,8 +71,7 @@ export default function SearchPopover({ anchor, open, onClose, query = '', onQue
     <PopoverPanel anchor={anchor} open={open} onClose={onClose} placement="over" kind="search" header={false}
       aria-label={placeholder} data-search-popover width="var(--kol-search-popover-w)">
       <div ref={box} className="flex min-h-0 flex-1 flex-col p-2">
-        <SearchInput ref={input} size="md" placeholder={placeholder} aria-label={placeholder} autoFocus value={query}
-          className="shrink-0" onChange={(e) => onQueryChange?.(e.target.value)} onClear={onClear ?? (() => onQueryChange?.(''))} onKeyDown={onKeyDown} />
+        <Input type="search" ref={input} size="md" placeholder={placeholder} aria-label={placeholder} autoFocus value={query} className="shrink-0" onChange={(e) => onQueryChange?.(e.target.value)} onClear={onClear ?? (() => onQueryChange?.(''))} onKeyDown={onKeyDown} />
         <div className="flex min-h-0 flex-col overflow-y-auto">
           <div className="flex flex-col pt-2">
             {filters.map((f) => (

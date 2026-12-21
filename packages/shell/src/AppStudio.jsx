@@ -1,7 +1,8 @@
-import { PageHeader } from '@kolkrabbi/kol-component'
+import { SectionText } from '@kolkrabbi/kol-component'
 import AppHub from './AppHub.jsx'
 import CatalogPage from './CatalogPage.jsx'
 import PageShell from './PageShell.jsx'
+import { headerText } from './headerText.js'
 
 /* taxonomy-ok: organism — nests AppHub / CatalogPage / PageShell (relative) + kol-component's PageHeader */
 
@@ -91,7 +92,7 @@ export default function AppStudio({
   } else if (make && at(make.path)) {
     page = make.shell === false ? make.children : (
       <PageShell>
-        {make.header && <PageHeader level="app" {...make.header} />}
+        {make.header && <SectionText level="app" {...headerText(make.header)} />}
         {make.children}
       </PageShell>
     )

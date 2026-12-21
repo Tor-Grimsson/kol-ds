@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { ContentFilters, IconFrame, Tooltip } from '@kolkrabbi/kol-component'
 import PageShell from './PageShell.jsx'
-import { PageHeader } from '@kolkrabbi/kol-component'
+import { SectionText } from '@kolkrabbi/kol-component'
+import { headerText } from './headerText.js'
 
 /**
  * SettingsScaffold — The settings page scaffold. the settings-page idiom both shells re-implemented inline:
@@ -27,7 +28,7 @@ import { PageHeader } from '@kolkrabbi/kol-component'
  * controls. A TabStrip could carry none of it.
  *
  * Body building blocks live in **kol-component**, not here:
- * `LabeledControlSection` (the eyebrow-headed section) and `SettingsRow` (the
+ * `LabeledControlSection` (the eyebrow-headed section) and `LabeledControl` (the
  * 160px label column). This file used to export its own `SettingsSection` +
  * `LabelRow` — a second implementation of that pair, and the DS does not ship
  * two of one thing (user ruling 2026-08-30: "dont ship duplicate components").
@@ -109,12 +110,12 @@ export default function SettingsScaffold({
 
   return (
     <PageShell mode="fixed">
-      <PageHeader
+      <SectionText
         level="app"
-        title={active?.title}
-        subtitle={active?.subtitle}
+        headline={active?.title}
+        body={active?.subtitle}
         actions={cluster}
-        {...header}
+        {...headerText(header ?? undefined)}
       />
       {!filters && <div style={{ flex: 1, minHeight: 0, overflow: 'auto', paddingTop: 4, paddingBottom: 4 }}>{renderContent?.(tab)}</div>}
       {filters && <ContentFilters

@@ -75,8 +75,8 @@ export default function AppShellSet() {
       onViewChange={setView}
       toCard={(p) => ({ key: p.name, title: p.title, detail: p.detail, media: <img src={p.img} alt="" />, onClick: () => {} })}
       actions={<>
-        <Button variant="secondary" size="xs">New rack</Button>
-        <Button variant="secondary" size="xs" onClick={() => setShortcuts(true)}>Shortcuts</Button>
+        <Button variant="primary" size="xs">New rack</Button>
+        <Button variant="primary" size="xs" onClick={() => setShortcuts(true)}>Shortcuts</Button>
       </>}
     />
   )

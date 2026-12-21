@@ -55,7 +55,7 @@ kolkrabbi.io's frame, carried verbatim into the design system (LayoutsAndWebsite
 | `takeover` | `{ lines, blurb, social: { href, label, icon } }` | the studio block and the Instagram link |
 | `owner` | the footer's line | `Kolkrabbi` |
 | `hideChrome` | path prefixes or `(pathname) => bool` | `['/workshop', '/docs']` |
-| `tools` | `{ routes, node }` for the bar's tools slot | `{ routes: ['/work'], node: <WorkViewToggle /> }` |
+| `tools` | `{ routes, node }` for the bar's tools slot | `{ routes: ['/work'], node: <ToggleGroup … /> }` |
 | `cursor` | `true` mounts the ring and the ASCII cursor | `true` |
 
 ## Pages
@@ -66,10 +66,10 @@ Every page that fits WebsiteLayout, from `showcase/src/nav/placements.js` (the l
 | Page | Placement |
 |---|---|
 | `SiteHero` | fits, placed for review |
-| `FeaturedCarousel` | fits, placed for review |
-| `FeatureSplit` | fits, placed for review |
-| `NewsletterBand` | fits, placed for review |
-| `CtaGlobal` | fits, placed for review |
+| `SectionHero` | fits, placed for review |
+| `SectionSplit` | fits, placed for review |
+| `SectionNewsletter` | fits, placed for review |
+| `SectionCta` | fits, placed for review |
 | `StackHero` | runs here today |
 | `ArticleHeader` | runs here today |
 | `StickyNavCard` | runs here today |

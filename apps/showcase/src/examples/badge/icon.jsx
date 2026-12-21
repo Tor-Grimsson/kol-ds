@@ -3,7 +3,7 @@ import { Badge } from '@kolkrabbi/kol-component'
 export const title = 'Icon'
 export const text = 'Pass an icon name with `icon`.'
 
-export default function BadgeIcon() {
+export default function Example() {
   return (
     <div className="flex flex-wrap items-center justify-center gap-2">
       <Badge variant="success" icon="check">Published</Badge>

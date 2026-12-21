@@ -60,7 +60,7 @@ const jsx = pkgSrc.filter((f) => /\.jsx?$/.test(f)).map((f) => readFileSync(f, '
 const usedType = [...typeClasses].filter((c) => new RegExp(`(?<![a-z0-9-])${c}(?![a-z0-9-])`).test(jsx))
 const PROSE_TAGS = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'li', 'code', 'blockquote']
 
-const browser = await chromium.launch()
+const browser = await chromium.launch().catch(() => chromium.launch({ channel: 'chrome' }))
 const page = await browser.newPage()
 const html = join(OUT, 'probe.html')
 mkdirSync(OUT, { recursive: true })

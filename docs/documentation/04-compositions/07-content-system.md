@@ -55,7 +55,7 @@ import { StackHero, ArticleHeader, PortableTextRenderer, portableTextComponents,
 
 | Component | What it is |
 |-----------|-----------|
-| `WorkViewToggle` | Shelf ⇄ List view switch |
+| `WorkViewToggle` | Shelf ⇄ List view switch. Deprecated 2026-12-20: `ToggleGroup` |
 | `WorkCard` | project card (3D-tilt hover), 3 sizes |
 | `WorkListItem` | conservative list row |
 | `ParallaxShelf` | embla-driven horizontal shelf |

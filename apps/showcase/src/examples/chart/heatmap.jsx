@@ -7,6 +7,6 @@ const ROWS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
 const COLS = ['00', '03', '06', '09', '12', '15', '18', '21']
 const DATA = ROWS.map((_, r) => COLS.map((_, c) => Math.max(2, Math.round(20 + 18 * Math.sin((c + 1) * 0.8) * (r < 5 ? 1.4 : 0.6) + r * 2))))
 
-export default function ChartHeatmap() {
+export default function Example() {
   return <div className="w-full"><Heatmap data={DATA} rows={ROWS} cols={COLS} cellSize={24} /></div>
 }

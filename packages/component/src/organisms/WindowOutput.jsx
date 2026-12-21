@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Button from '../atoms/Button.jsx'
 import ButtonSplit from '../molecules/ButtonSplit.jsx'
-import Dropdown from '../molecules/Dropdown.jsx'
+import MenuDropdown from '../molecules/MenuDropdown.jsx'
 import LabeledControl from '../molecules/LabeledControl.jsx'
 import { Menu } from '../molecules/Menu.jsx'
 import WindowPane from './WindowPane.jsx'
@@ -39,13 +39,13 @@ export default function WindowOutput({ aspects = [], aspect, onAspect, canvasW =
   return (
     <WindowPane title="Output" name="output" onClose={onClose}>
       <LabeledControl label="Aspect">
-        <Dropdown fused={false} ariaLabel="Aspect" options={aspects} value={aspect} onChange={onAspect} className="min-w-0 flex-1" />
+        <MenuDropdown fused={false} ariaLabel="Aspect" options={aspects} value={aspect} onChange={onAspect} className="min-w-0 flex-1" />
       </LabeledControl>
       <LabeledControl label="Export">
         <div className="flex min-w-0 flex-1 flex-col gap-2">
-          <Dropdown fused={false} ariaLabel="Export scale" options={scales} value={scale} onChange={(v) => setScale(Number(v))} className="w-full" />
+          <MenuDropdown fused={false} ariaLabel="Export scale" options={scales} value={scale} onChange={(v) => setScale(Number(v))} className="w-full" />
           <span ref={split} className="flex [&>div]:flex-1 [&>div>button:first-child]:flex-1">
-            <ButtonSplit tone="accent" icon="download" onClick={() => onExportPng?.(scale)} onMenu={() => setMenu((o) => !o)} menuLabel="Export options">Export PNG</ButtonSplit>
+            <ButtonSplit variant="accent" iconLeft="download" onClick={() => onExportPng?.(scale)} onMenu={() => setMenu((o) => !o)} menuLabel="Export options">Export PNG</ButtonSplit>
           </span>
           <Button iconLeft="maximize" className="w-full" onClick={onOpenOutputWindow}>Open output window</Button>
         </div>

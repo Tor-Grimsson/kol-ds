@@ -85,7 +85,7 @@ let pages = 0
 let titleClicks = 0
 try {
   if (!(await waitFor(`${BASE}/`, 90000))) throw new Error('showcase dev server did not start')
-  const browser = await chromium.launch()
+  const browser = await chromium.launch().catch(() => chromium.launch({ channel: 'chrome' }))
   const ctx = await browser.newContext({ viewport: { width: 1600, height: 1000 } })
   const page = await ctx.newPage()
   const found = new Map()

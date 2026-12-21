@@ -12,7 +12,7 @@ export default function WindowAssetsPreview() {
   const [open, setOpen] = useState(false)
   return (
     <>
-      <Button size="xs" pressed={open} onClick={() => setOpen(!open)}>Assets</Button>
+      <Button size="xs" aria-expanded={open} onClick={() => setOpen(!open)}>Assets</Button>
       {open && <WindowAssets logos={LOGOS} loadImages={loadImages} onClose={() => setOpen(false)} />}
     </>
   )

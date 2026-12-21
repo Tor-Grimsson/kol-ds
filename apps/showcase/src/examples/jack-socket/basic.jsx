@@ -5,7 +5,7 @@ const OUT = { x: 64, y: 72 }
 const INS = [{ id: 'cv', label: 'CV', x: 260, y: 40 }, { id: 'gate', label: 'Gate', x: 260, y: 104 }]
 const NEAR = 24
 
-export default function JackSocketBasic() {
+export default function Example() {
   const box = useRef(null)
   const [hand, setHand] = useState(null)
   const [patched, setPatched] = useState(['cv'])

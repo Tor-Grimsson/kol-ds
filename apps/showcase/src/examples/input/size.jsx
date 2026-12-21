@@ -3,7 +3,7 @@ import { Input } from '@kolkrabbi/kol-component'
 export const title = 'Size'
 export const text = 'The default is `xs`, for tools and rails. A form uses `md`.'
 
-export default function InputSize() {
+export default function Example() {
   return (
     <div className="flex w-full max-w-xs flex-col gap-4">
       <Input size="xs" placeholder="24" aria-label="Extra small" />

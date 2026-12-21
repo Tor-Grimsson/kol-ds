@@ -8,13 +8,12 @@
  * strips on the same panel. The user saw five toggle looks and read it as inline styling.
  *
  *   V1  `<Button variant="…">` names a variant the component handles. The allowed set is READ from
- *       the component: Button's `LOOK` keys (its looks) and `SHAPES` (the shapes it still takes as a
- *       variant), ButtonGroup's `variant === '…'` branches and its default. `danger` is not on it:
- *       Button warns and draws `destructive`.
+ *       the component: Button's `LOOK` keys, its eight looks, and ButtonGroup's `variant === '…'` branches and its default. An old look (`nav`, `link`,
+ *       `destructive`) is not on it: Button warns and draws what took its place.
  *
  *   V2  The inverted fill (the ink as fill) only where ALLOWED_INVERTED names the file with a reason.
  *       User, 2026-09-29: *"the inverted tone button, which I have said numerous times NOT to default"*.
- *       Since One Button (plan-2026-12-16-small-kol-code 2.54) that fill is `variant="primary"`, one per
+ *       Since One Button (plan-2026-12-16-small-kol-code 2.54) that fill is `variant="inverse"` (named `primary` until 2026-12-19), one per
  *       screen; its old word `tone="inverted"` counts too. A Button with nothing set is the grey fill.
  *
  * Read: packages/ and apps/ (the new showcase is apps/showcase). The old showcase/ folder is not the
@@ -43,7 +42,7 @@ const ALLOWED_INVERTED = {
   'apps/showcase/src/examples/code-block/languages.jsx': 'a code sample shown as text in a CodeBlock, not a drawn Button',
   'apps/showcase/src/examples/code-block/overview.jsx': 'a code sample shown as text in a CodeBlock, not a drawn Button',
 }
-/** The new showcase's examples follow shadcn's pages: an example's one main action is `primary` (plan 2.54). */
+/** The new showcase's examples follow shadcn's pages: an example's one main action is `inverse` (plan 2.54). */
 const INVERTED_FOLDERS = { 'apps/showcase/src/examples/': 'an example draws the one main action of its screen, as shadcn\'s page does (plan 2.54)' }
 const invertedAllowed = (file) => ALLOWED_INVERTED[file] || Object.keys(INVERTED_FOLDERS).some((dir) => file.startsWith(dir))
 
@@ -51,11 +50,9 @@ function allowed(file) {
   const src = readFileSync(join(ROOT, file), 'utf8')
   const set = new Set([...src.matchAll(/variant === '([\w-]+)'/g)].map((m) => m[1]))
   const look = src.match(/const LOOK = \{([^}]*)\}/)
-  const shapes = src.match(/const SHAPES = \[([^\]]*)\]/)
   if (look) {
     set.clear()
     for (const m of look[1].matchAll(/^\s*([\w-]+):/gm)) set.add(m[1])
-    if (shapes) for (const m of shapes[1].matchAll(/'([\w-]+)'/g)) set.add(m[1])
     return set
   }
   const def = src.match(/variant = '([\w-]+)'/)
@@ -73,11 +70,11 @@ function walk(dir, out = []) {
   return out
 }
 
-const inverted = (name, attrs) => name === 'Button' && (/\bvariant="primary"/.test(attrs) || /\btone="inverted"/.test(attrs))
-if (!inverted('Button', ' variant="primary" size="md"') || !inverted('Button', ' tone="inverted"') || inverted('Button', ' variant="secondary"')) {
+const inverted = (name, attrs) => name === 'Button' && (/\bvariant="inverse"/.test(attrs) || /\btone="inverted"/.test(attrs))
+if (!inverted('Button', ' variant="inverse" size="md"') || !inverted('Button', ' tone="inverted"') || inverted('Button', ' variant="primary"')) {
   console.error('variants: self-check failed — the inverted-fill test is wrong'); process.exit(1)
 }
-if (!allowed(COMPONENTS.Button).has('destructive') || allowed(COMPONENTS.Button).has('danger')) {
+if (allowed(COMPONENTS.Button).size !== 8 || !allowed(COMPONENTS.Button).has('danger') || allowed(COMPONENTS.Button).has('nav')) {
   console.error('variants: self-check failed — Button\'s LOOK could not be read'); process.exit(1)
 }
 
@@ -92,7 +89,7 @@ for (const [name, file] of Object.entries(COMPONENTS)) {
     for (const m of src.matchAll(tag)) {
       const file = relative(ROOT, f)
       if (inverted(name, m[1]) && !invertedAllowed(file)) {
-        errors.push(`${file}:${src.slice(0, m.index).split('\n').length}  <Button ${m[1].match(/\b(variant="primary"|tone="inverted")/)[1]}> — the inverted fill; the grey fill is unset, or allowlist the file with a reason (V2)`)
+        errors.push(`${file}:${src.slice(0, m.index).split('\n').length}  <Button ${m[1].match(/\b(variant="inverse"|tone="inverted")/)[1]}> — the inverted fill; the grey fill is unset, or allowlist the file with a reason (V2)`)
       }
       const v = m[1].match(/\bvariant="([\w-]+)"/)
       if (!v) continue

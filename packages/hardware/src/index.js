@@ -1,21 +1,26 @@
 
+export { default as ControlKnob } from './value/ControlKnob.jsx'
+export { default as ControlKnobGroup } from './value/ControlKnobGroup.jsx'
 export { default as Knob } from './value/Knob.jsx'
-export { default as Fader } from './value/Fader.jsx'
+
 export { default as Modulatable } from './value/Modulatable.jsx'
 export { default as useExpressionValue } from './value/useExpressionValue.js'
 export { default as ParamSheet } from './value/ParamSheet.jsx'
 export { default as KnobCv } from './value/KnobCv.jsx'
 export { default as SliderCv } from './value/SliderCv.jsx'
 export { armLongPress } from '@kolkrabbi/kol-component'
-export { default as Toggle } from './switches/Toggle.jsx'
+export { default as LedToggle } from './switches/LedToggle.jsx'
+
 export { default as FlipToggle } from './switches/FlipToggle.jsx'
 export { default as RockerSwitch } from './switches/RockerSwitch.jsx'
-export { default as IconButton } from './switches/IconButton.jsx'
-export { default as IconButtonSelect } from './switches/IconButtonSelect.jsx'
+export { default as LedKey } from './switches/LedKey.jsx'
+export { default as LedKeyGrid } from './switches/LedKeyGrid.jsx'
+
+
 export { default as LED } from './indicators/LED.jsx'
 export { default as JackSocket } from './indicators/JackSocket.jsx'
 export { default as LabeledJack } from './indicators/LabeledJack.jsx'
-export { default as PanelLabel } from './panel/PanelLabel.jsx'
+
 export { default as ModuleHeader } from './panel/ModuleHeader.jsx'
 export { default as ModuleFrame } from './frames/ModuleFrame.jsx'
 export { default as ChannelStrip } from './frames/ChannelStrip.jsx'

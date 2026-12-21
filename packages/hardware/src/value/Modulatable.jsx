@@ -9,11 +9,11 @@ import useExpressionValue from './useExpressionValue.js'
  * modulation source"*). The app passes its sources and its clock; the behaviour is the DS's.
  *
  * A WRAPPER, NOT A PROP ON THE KNOB: the expression compiler is kol-hardware's (`./signal`), and kol-component — where the
- * panel knob and slider live (kol-component's `Knob` / `Slider` at `variant="panel"`) — cannot import kol-hardware; `Knob` and `Fader` here
+ * panel knob and slider live (`ControlKnob`, and kol-component's `ControlSlider`, at `variant="panel"`) — cannot import kol-hardware; `Knob` and `Fader` here
  * are aliases on the retirement ledger, which may not gain behaviour. So the seam wraps the control:
  *
  *   <Modulatable label="Gain" value={v} onChange={setV} min={0} max={100} bus={busRef} clock={transport}>
- *     <Knob variant="panel" size="lg" />
+ *     <ControlKnob variant="panel" size="md" />
  *   </Modulatable>
  *
  * The child gets `value` · `onChange` · `min` · `max` handed in. Under it, the readout: the label, then the value — click it

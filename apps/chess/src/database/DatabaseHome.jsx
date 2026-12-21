@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { BrowserTopBar, CatalogHome } from '@kolkrabbi/kol-shell'
-import { Button, CodeCell, Dropdown, HomeRail, SearchInput, RailFile, Table } from '@kolkrabbi/kol-component'
+import { Button, CodeCell, MenuDropdown, HomeRail, Input, RailFile, Table } from '@kolkrabbi/kol-component'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import * as chessData from '../data/sample-games.js'
 import { queueGame } from '../lib/gameHandoff'
@@ -121,7 +121,7 @@ export default function DatabaseHome() {
             actions={(
               <>
                 {items.canned.map((c) => <Button key={c.id} size="md" radius="full" onClick={() => go(c.id)} className="max-md:hidden" data-suggestion>{c.label}</Button>)}
-                <SearchInput size="md" placeholder="Search Database" aria-label="Search Database" className="w-56 max-md:w-40" value={query} onChange={(e) => setQuery(e.target.value)} onClear={() => setQuery('')} />
+                <Input type="search" size="md" placeholder="Search Database" aria-label="Search Database" className="w-56 max-md:w-40" value={query} onChange={(e) => setQuery(e.target.value)} onClear={() => setQuery('')} />
               </>
             )}
           />
@@ -129,7 +129,7 @@ export default function DatabaseHome() {
         listTop
         lead={<span className="kol-ui-meta truncate text-fg-64" data-count-line>{listing ? statusLine(db) : db.error ? 'Error' : result ? countLine(result) : statusLine(db)}</span>}
         filters={open && FACETS.map((f) => (
-          <Dropdown key={f.column} fused={false} size="xs" ariaLabel={f.column} value={facets[f.column]}
+          <MenuDropdown key={f.column} fused={false} size="xs" ariaLabel={f.column} value={facets[f.column]}
             onChange={(v) => setFacets((s) => ({ ...s, [f.column]: v }))}
             options={[{ value: 'all', label: f.all }, ...(values[f.column] ?? []).map((v, i) => ({ value: String(i), label: cellOf(TYPE_OF[f.column])(v) }))]} />
         ))}

@@ -1,6 +1,6 @@
+import Input from '../atoms/Input.jsx'
 import { useEffect, useRef, useState } from 'react'
 import Button from '../atoms/Button.jsx'
-import SearchInput from '../molecules/SearchInput.jsx'
 import ModalShell from '../molecules/ModalShell.jsx'
 
 function Tile({ thumb, name, onClick, ...rest }) {
@@ -43,7 +43,7 @@ export default function WindowNewSlide({ sets, renderThumb, onPick, onSaveSet, o
   return (
     <ModalShell ref={box} width={408} header={false} aria-label="New slide" className="absolute top-3 bottom-3 left-3 z-30" data-window="new-slide">
       <div className="shrink-0 border-b border-(--kol-ui-line) p-2">
-        <SearchInput autoFocus placeholder="Search templates" aria-label="Search templates" value={q} onChange={(e) => setQ(e.target.value)} className="w-full" data-search-templates />
+        <Input type="search" autoFocus placeholder="Search templates" aria-label="Search templates" value={q} onChange={(e) => setQ(e.target.value)} className="w-full" data-search-templates />
       </div>
       <div className="flex min-h-0 flex-1 flex-col gap-[19px] overflow-y-auto pt-[13px] pb-4">
         {set ? (

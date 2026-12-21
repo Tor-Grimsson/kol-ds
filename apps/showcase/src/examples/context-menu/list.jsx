@@ -5,7 +5,7 @@ export const text = 'One menu serves a whole list: `openAt` takes the row, and `
 
 const FILES = ['Cover.png', 'Notes.md', 'Plan.pdf']
 
-export default function ContextMenuList() {
+export default function Example() {
   const menu = useContextMenu()
   return (
     <>

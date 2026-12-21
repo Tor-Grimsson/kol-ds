@@ -4,7 +4,7 @@ import { SwatchStack } from '@kolkrabbi/kol-component'
 export const title = 'Pick a chip'
 export const text = 'Without `onPick` a press on either chip swaps them. With it, the pressed chip comes to the top.'
 
-export default function SwatchStackOnPick() {
+export default function Example() {
   const [fill, setFill] = useState('#F2C14E')
   const [stroke, setStroke] = useState('#1F3A5F')
   const [active, setActive] = useState('fill')

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { AppHub, PageShell } from '@kolkrabbi/kol-shell'
 import { SiteLayout } from '@kolkrabbi/kol-framework'
-import { ActionButton, Button, Divider, Dropdown, PageHeader, Rail, RailActions, RailHeader, RailHint, RailNav, RailRow, RailSection, SettingsFooter, SettingsPanel, SettingsSections, Table, TabsRow, useRailKey, VariantsControl } from '@kolkrabbi/kol-component'
+import { Button, Divider, MenuDropdown, LabeledControl, LabeledControlSection, SectionText, Rail, RailActions, RailHeader, RailHint, RailNav, SettingsFooter, SettingsPanel, SettingsSections, Table, TabsRow, VariantsControl, useRailKey } from '@kolkrabbi/kol-component'
 import logomark from '@kolkrabbi/kol-identity/svg/kolkrabbi/kolkrabbi-logomark.svg?url'
 import { useSubPath } from '../subpath.js'
 
@@ -58,31 +58,31 @@ function PatchRail({ open, onClose, tier }) {
   const [cables, setCables] = useState(CABLE_ROWS)
   const [add, setAdd] = useState({ from: 'clock', fromPort: 'out', to: 'lfo', toPort: 'cv' })
   const pick = (k) => (v) => setAdd((a) => ({ ...a, [k]: v }))
-  const rows = cables.map(([from, out, to, into], i) => ({ id: `${from}-${out}-${to}-${into}-${i}`, from, out, to, in: into, remove: <ActionButton chrome="inline" size="xs" icon="x" confirmIcon="x" label={`Remove ${from} ${out} to ${to} ${into}`} onAction={() => setCables((cs) => cs.filter((_, j) => j !== i))} /> }))
+  const rows = cables.map(([from, out, to, into], i) => ({ id: `${from}-${out}-${to}-${into}-${i}`, from, out, to, in: into, remove: <Button variant="ghost" iconOnly="x" aria-label={`Remove ${from} ${out} to ${to} ${into}`} onClick={() => setCables((cs) => cs.filter((_, j) => j !== i))} /> }))
   return (
     <Rail role="patch" open={open} onClose={onClose} variant={tier} header={<RailHeader title="Patch table" />} footer={<SettingsFooter onReset={() => setCables([])} />}>
       <div className="flex flex-col gap-6">
-        <RailSection label="Patch matrix">
+        <LabeledControlSection label="Patch matrix">
           {cables.length === 0 ? <RailHint>No cables.</RailHint> : <Table variant="simple" compact width="column" columns={CABLE_COLUMNS} rows={rows} className="w-full" />}
-        </RailSection>
+        </LabeledControlSection>
         <Divider />
-        <RailSection label="Add a cable">
-          <RailRow label="From" align="fill" labelWidth="auto">
+        <LabeledControlSection label="Add a cable">
+          <LabeledControl label="From" align="fill" labelWidth="auto">
             <div className="flex w-full gap-2">
-              <Dropdown size="xs" className="flex-1 min-w-0" options={MODULES} value={add.from} onChange={pick('from')} ariaLabel="From module" />
-              <Dropdown size="xs" className="w-24" options={PORTS} value={add.fromPort} onChange={pick('fromPort')} ariaLabel="From port" />
+              <MenuDropdown size="xs" className="flex-1 min-w-0" options={MODULES} value={add.from} onChange={pick('from')} ariaLabel="From module" />
+              <MenuDropdown size="xs" className="w-24" options={PORTS} value={add.fromPort} onChange={pick('fromPort')} ariaLabel="From port" />
             </div>
-          </RailRow>
-          <RailRow label="To" align="fill" labelWidth="auto">
+          </LabeledControl>
+          <LabeledControl label="To" align="fill" labelWidth="auto">
             <div className="flex w-full gap-2">
-              <Dropdown size="xs" className="flex-1 min-w-0" options={MODULES} value={add.to} onChange={pick('to')} ariaLabel="To module" />
-              <Dropdown size="xs" className="w-24" options={PORTS} value={add.toPort} onChange={pick('toPort')} ariaLabel="To port" />
+              <MenuDropdown size="xs" className="flex-1 min-w-0" options={MODULES} value={add.to} onChange={pick('to')} ariaLabel="To module" />
+              <MenuDropdown size="xs" className="w-24" options={PORTS} value={add.toPort} onChange={pick('toPort')} ariaLabel="To port" />
             </div>
-          </RailRow>
+          </LabeledControl>
           <RailActions className="mt-2">
             <Button size="xs" onClick={() => setCables((cs) => [...cs, [cap(add.from), add.fromPort, cap(add.to), add.toPort]])}>Add cable</Button>
           </RailActions>
-        </RailSection>
+        </LabeledControlSection>
       </div>
     </Rail>
   )
@@ -133,21 +133,21 @@ function BottomRail({ open, onClose, tier }) {
   const [rows, setRows] = useState(CASE_ROWS)
   const view = VIEWS.find((v) => v.id === tab)
   const columns = [{ accessor: 'name', header: 'Row' }, { accessor: 'u', header: 'Height' }, { accessor: 'hp', header: 'Width' }, { accessor: 'remove', header: '', className: 'w-8' }]
-  const caseRows = rows.map(([name, u, hp]) => ({ id: name, name, u, hp, remove: <ActionButton chrome="inline" size="xs" icon="x" confirmIcon="x" label={`Remove ${name}`} onAction={() => setRows((rs) => rs.filter((r) => r[0] !== name))} /> }))
+  const caseRows = rows.map(([name, u, hp]) => ({ id: name, name, u, hp, remove: <Button variant="ghost" iconOnly="x" aria-label={`Remove ${name}`} onClick={() => setRows((rs) => rs.filter((r) => r[0] !== name))} /> }))
   return (
     <Rail role="bottom" open={open} onClose={onClose} variant={tier} nav={<RailNav items={VIEWS} value={tab} onChange={setTab} />} header={<RailHeader title={view.label} />}>
       {tab === 'edit' ? (
         <div className="grid min-w-0 grid-cols-1 gap-8 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
-          <RailSection label="Case">
+          <LabeledControlSection label="Case">
             <Table variant="simple" compact width="column" columns={columns} rows={caseRows} className="w-full" />
             <div className="flex items-center gap-2">
-              <Button size="xs" variant="secondary" onClick={() => setRows((rs) => [...rs, [`Row ${rs.length + 1}`, '1U', '104hp']])}>Add 1U row</Button>
-              <Button size="xs" variant="secondary" onClick={() => setRows((rs) => [...rs, [`Row ${rs.length + 1}`, '3U', '104hp']])}>Add 3U row</Button>
+              <Button size="xs" variant="primary" onClick={() => setRows((rs) => [...rs, [`Row ${rs.length + 1}`, '1U', '104hp']])}>Add 1U row</Button>
+              <Button size="xs" variant="primary" onClick={() => setRows((rs) => [...rs, [`Row ${rs.length + 1}`, '3U', '104hp']])}>Add 3U row</Button>
             </div>
-          </RailSection>
-          <RailSection label="Parked">
+          </LabeledControlSection>
+          <LabeledControlSection label="Parked">
             <RailHint>Nothing parked. A module sent to the bench waits here until it returns to the rack.</RailHint>
-          </RailSection>
+          </LabeledControlSection>
         </div>
       ) : (
         <div className="flex h-full items-center justify-center kol-mono-12 text-meta">{view.label} — the view fills the height</div>
@@ -160,10 +160,10 @@ function Page({ label, open, toggle }) {
   const rows = [['patch', 'Patch table', 'P'], ['page', 'Page settings', 'H'], ['bottom', 'Bottom rail', 'E']]
   return (
     <PageShell mode="fixed" className="gap-10 [--kol-page-header-mb:0]">
-      <PageHeader title={label.toUpperCase()} />
+      <SectionText level="page" headline={label.toUpperCase()} />
       <div className="flex flex-wrap gap-2">
         {rows.map(([id, text, key]) => (
-          <Button key={id} size="xs" variant="secondary" pressed={open[id]} onClick={() => toggle(id)}>{text}<span className="ml-2 opacity-50">{key}</span></Button>
+          <Button key={id} size="xs" variant="primary" aria-expanded={open[id]} onClick={() => toggle(id)}>{text}<span className="ml-2 opacity-50">{key}</span></Button>
         ))}
       </div>
       <div className="flex-1 min-h-0 rounded border border-dashed border-oq-12" />

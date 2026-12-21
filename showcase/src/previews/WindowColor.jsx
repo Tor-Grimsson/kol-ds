@@ -9,7 +9,7 @@ export default function WindowColorPreview() {
   const hex = paint[paint.active]
   return (
     <>
-      <Button size="xs" pressed={open} onClick={() => setOpen(!open)}>Color</Button>
+      <Button size="xs" aria-expanded={open} onClick={() => setOpen(!open)}>Color</Button>
       {open && (
         <WindowColor hex={hex} fillHex={paint.fill} strokeHex={paint.stroke} activePaint={paint.active}
           onActivePaint={(active) => setPaint((p) => ({ ...p, active }))}

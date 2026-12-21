@@ -1,5 +1,18 @@
 # @kolkrabbi/kol-dashboards
 
+## 0.27.0 — 2026-12-21
+
+- BREAKING: the old names are gone: `SegmentBar`. Each one's replacement is in `docs/operations/01-release/04-retirements.md` under Dropped 2026-12-20.
+- The item window's fields are LabeledControls.
+- Its search fields are `<Input type="search">`.
+- Needs the kol-component and kol-theme released with it.
+
+## 0.26.1 — 2026-12-19
+
+- The item window's Delete is `variant="danger"`, Button's name for the red look again.
+- CaptureCard's and SourceCard's buttons are the grey fill, not the sunken one. The tables and tiles are pressed through `ButtonBase`; they look the same.
+- Needs kol-component >=0.459.0 and kol-theme >=0.300.0.
+
 ## 0.26.0 — 2026-12-19
 
 - Peers: `@kolkrabbi/kol-component` >=0.457.0, `@kolkrabbi/kol-theme` >=0.298.0.

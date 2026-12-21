@@ -56,8 +56,8 @@ const OWN = `:root[data-theme-variant="kolbox"] {
 /** One colour name: its line, and its swatch in light and in dark. */
 const Row = ({ token, line }) => (
   <li className="flex items-center gap-4 py-3">
-    <span data-theme="light" className="flex shrink-0"><Swatch hex={`var(${token})`} size={32} title={`${token}, light`} /></span>
-    <span data-theme="dark" className="flex shrink-0"><Swatch hex={`var(${token})`} size={32} title={`${token}, dark`} /></span>
+    <span data-theme="light" className="flex shrink-0"><Swatch frame hex={`var(${token})`} size={32} title={`${token}, light`} /></span>
+    <span data-theme="dark" className="flex shrink-0"><Swatch frame hex={`var(${token})`} size={32} title={`${token}, dark`} /></span>
     <span className="flex min-w-0 flex-col gap-1">
       <code className="kol-doc-code-inline w-fit">{token}</code>
       <span className="kol-ui-body text-body">{line}</span>

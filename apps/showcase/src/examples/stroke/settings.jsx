@@ -11,7 +11,7 @@ const BRUSHES = [
 ]
 const PROFILES = { uniform: Array(11).fill(1), taper: Array.from({ length: 11 }, (_, i) => 1 - i / 10), lens: Array.from({ length: 11 }, (_, i) => 1 - Math.abs((2 * i) / 10 - 1)) }
 
-export default function StrokeSettings() {
+export default function Example() {
   const [anchor, setAnchor] = useState(null)
   const [open, setOpen] = useState(false)
   const [value, setValue] = useState({
@@ -30,7 +30,7 @@ export default function StrokeSettings() {
   return (
     <>
       <span ref={setAnchor} className="inline-flex">
-        <Button size="md" variant="secondary" pressed={open} onClick={() => setOpen(!open)}>Stroke settings</Button>
+        <Button size="md" variant="primary" aria-expanded={open} onClick={() => setOpen(!open)}>Stroke settings</Button>
       </span>
       <Stroke variant="settings" anchor={anchor} open={open} onClose={() => setOpen(false)} value={value} brushes={BRUSHES} onChange={onChange} />
     </>

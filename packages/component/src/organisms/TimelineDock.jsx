@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import Input from '../atoms/Input.jsx'
-import Dropdown from '../molecules/Dropdown.jsx'
+import MenuDropdown from '../molecules/MenuDropdown.jsx'
 import { Tooltip } from '../utilities/Popover.jsx'
 import Button from '../atoms/Button.jsx'
 import Toggle from '../atoms/Toggle.jsx'
@@ -175,7 +175,7 @@ function SelectedKeyEditor({ tracks, selected, setSelected, writeKeys, easingOpt
         value={String(key.v)}
         onChange={(e) => patchKey({ v: isNum ? Number(e.target.value) || 0 : e.target.value })}
       />
-      <Dropdown
+      <MenuDropdown
         variant="subtle" size="xs"
         options={easingOptions}
         value={Array.isArray(key.easing) ? 'linear' : (key.easing ?? 'linear')}
@@ -238,7 +238,7 @@ function TimelineTimeCell({ value, unit, label, onCommit }) {
 }
 
 function TimelineRowToggle({ icon, label, on, onClick }) {
-  return <Toggle plain size="2xs" tone="accent" icon={icon} label={label} pressed={!!on} onClick={(e) => { e.stopPropagation(); onClick?.() }} />
+  return <Toggle variant="plain" size="2xs" color="accent" icon={icon} label={label} pressed={!!on} onClick={(e) => { e.stopPropagation(); onClick?.() }} />
 }
 
 function TimelineLayers({
@@ -285,7 +285,7 @@ function TimelineLayers({
             <span className="kol-timeline-time-rule w-px shrink-0" />
             <TimelineTimeCell value={ms} unit="ms" label="Milliseconds" onCommit={(n) => onSeek?.(clampK(seconds + n / 1000, 0, duration))} />
           </div>
-          <Button iconOnly="repeat" aria-label={loop ? 'Loop off' : 'Loop on'} pressed={loop} onClick={() => onLoop?.(!loop)} />
+          <Toggle icon="repeat" label={loop ? 'Loop off' : 'Loop on'} pressed={!!loop} onChange={onLoop} />
         </div>
         <div className="flex min-w-0 flex-1 items-center gap-2 px-4" data-timeline-toolbar>
           {title != null && (
@@ -302,7 +302,7 @@ function TimelineLayers({
             onClick={() => setZoom(ZOOMS_KOLBOX[(ZOOMS_KOLBOX.indexOf(zoom) + 1) % ZOOMS_KOLBOX.length])}>
             {zoom * 100}%
           </Button>
-          <Button iconOnly="nav-create" aria-label={expanded ? 'Fit the timeline to its lanes' : 'Expand the timeline'} pressed={expanded} onClick={() => setExpanded(!expanded)} />
+          <Button iconOnly="nav-create" aria-label={expanded ? 'Fit the timeline to its lanes' : 'Expand the timeline'} aria-expanded={expanded} onClick={() => setExpanded(!expanded)} />
         </div>
         <div className="kol-timeline-line flex w-11 shrink-0 items-center justify-center border-l">
           <Button iconOnly="panel-bottom" aria-label="Timeline" onClick={onClose} />

@@ -1,11 +1,11 @@
+import { LabeledControl } from '@kolkrabbi/kol-component'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import JackSocket from '../indicators/JackSocket.jsx'
 import LabeledJack from '../indicators/LabeledJack.jsx'
-import PanelKnob from '../value/Knob.jsx'
-import Toggle from '../switches/Toggle.jsx'
+import PanelKnob from '../value/KnobPanel.jsx'
+import LedToggle from '../switches/LedToggle.jsx'
 import FlipToggle from '../switches/FlipToggle.jsx'
-import IconButton from '../switches/IconButton.jsx'
-import PanelLabel from '../panel/PanelLabel.jsx'
+import LedKey from '../switches/LedKey.jsx'
 
 /**
  * ModuleMagneto — The body of the Magneto module. Four head tape echo processor 14HP 3U. Psychedelic analog video feedback. 4 delay heads with per-head rotation/scale/delay. Tape degradation (age/crinkle/wow/flutter/spring). Feedback transport. Inspired by Strymon Magneto.
@@ -108,12 +108,12 @@ export default function ModuleMagneto({ mode, dry, wet, speedPitch, recLvl, head
           <div style={{ display: 'flex', flexDirection: 'column', flex: 1, justifyContent: 'space-between', gap: 4 }}>
 
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', paddingBlock: 0, paddingInline: 8 }}>
-              <Knob value={dry} onChange={onDryChange} label="dry" size="lg" />
+              <Knob value={dry} onChange={onDryChange} label="dry" size="md" />
               <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', flex: 1, paddingBlock: 0, paddingInline: 8 }}>
                 <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8, paddingTop: 16 }}>
                   <span className="kol-hw-label text-fg-32" style={{ textTransform: 'uppercase', lineHeight: 1 }}>modes</span>
                   <div style={{ display: 'flex', gap: 4, alignItems: 'center' }}>
-                    <Toggle value={true} onChange={() => { const modes = ['echo','slit','smear']; onModeChange(modes[(modes.indexOf(mode) + 1) % 3]) }} size="md" />
+                    <LedToggle value={true} onChange={() => { const modes = ['echo','slit','smear']; onModeChange(modes[(modes.indexOf(mode) + 1) % 3]) }} size="md" />
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
                       {['echo', 'slit', 'smear'].map(m => (
                         <span key={m} className={`kol-hw-micro ${mode === m ? 'text-fg-72' : 'text-fg-16'}`} style={{
@@ -126,7 +126,7 @@ export default function ModuleMagneto({ mode, dry, wet, speedPitch, recLvl, head
                   <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8, paddingTop: 16 }}>
                     <span className="kol-hw-label text-fg-32" style={{ textTransform: 'uppercase', lineHeight: 1 }}>palette</span>
                     <div style={{ display: 'flex', gap: 4, alignItems: 'center' }}>
-                      <Toggle value={true} onChange={() => onPaletteChange((palette + 1) % 3)} size="md" />
+                      <LedToggle value={true} onChange={() => onPaletteChange((palette + 1) % 3)} size="md" />
                       <div style={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
                         {['70s', 'neon', 'mono'].map((p, i) => (
                           <span key={p} className={`kol-hw-micro ${palette === i ? 'text-fg-72' : 'text-fg-16'}`} style={{
@@ -136,11 +136,11 @@ export default function ModuleMagneto({ mode, dry, wet, speedPitch, recLvl, head
                       </div>
                     </div>
                   </div>
-                <Knob value={speedPitch} onChange={onSpeedPitchChange} label="spd/pitch" size="xl" />
+                <Knob value={speedPitch} onChange={onSpeedPitchChange} label="spd/pitch" size="lg" />
                 <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8, paddingTop: 16 }}>
                   <span className="kol-hw-label text-fg-32" style={{ textTransform: 'uppercase', lineHeight: 1 }}>tap</span>
                   <div style={{ display: 'flex', gap: 4, alignItems: 'center' }}>
-                    <Toggle value={true} onChange={tapEditMode ? () => onTapModeCycle() : onTap} size="md" momentary blink={!tapEditMode} blinkPeriodMs={Math.max(40, 0.3 * (2 - speedPitch / 50) * 1000)} forceLit={tapEditMode} color={tapEditMode ? 'var(--kol-ctl-cv-attenuate)' : 'var(--kol-ctl-led-yellow)'} onLongPress={onTapEditToggle} />
+                    <LedToggle value={true} onChange={tapEditMode ? () => onTapModeCycle() : onTap} size="md" momentary blink={!tapEditMode} blinkPeriodMs={Math.max(40, 0.3 * (2 - speedPitch / 50) * 1000)} forceLit={tapEditMode} color={tapEditMode ? 'var(--kol-ctl-cv-attenuate)' : 'var(--kol-ctl-led-yellow)'} onLongPress={onTapEditToggle} />
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
                       {['splice', 'hold', 'quantize'].map((t, i) => (
                         <span key={t} className={`kol-hw-micro ${tapMode === i ? 'text-fg-72' : 'text-fg-32'}`} style={{
@@ -151,13 +151,13 @@ export default function ModuleMagneto({ mode, dry, wet, speedPitch, recLvl, head
                   </div>
                 </div>
               </div>
-              <Knob value={wet} onChange={onWetChange} label="wet" size="lg" />
+              <Knob value={wet} onChange={onWetChange} label="wet" size="md" />
             </div>
 
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', paddingBlock: 0, paddingInline: 8 }}>
               <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
-                  <Knob value={recLvl} onChange={onRecLvlChange} label="rec lvl" size="lg" />
+                  <Knob value={recLvl} onChange={onRecLvlChange} label="rec lvl" size="md" />
                   <div style={{ width: 8, height: 8, borderRadius: '50%', backgroundColor: recLvl >= 90 ? 'var(--kol-ctl-led-red)' : recLvl >= 60 ? 'var(--kol-ctl-led-yellow)' : 'var(--kol-ctl-led-green)', opacity: (recLvl > 0 && fbPlay && !fbPause && !fbInf && inConn) ? 1 : 0.3, transition: 'opacity 0.1s, background-color 0.15s' }} />
                 </div>
                 <div style={{ paddingTop: 24, alignSelf: 'flex-start', display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 2 }}>
@@ -187,44 +187,44 @@ export default function ModuleMagneto({ mode, dry, wet, speedPitch, recLvl, head
               <div style={{ display: 'flex', gap: 12, alignItems: 'flex-end', paddingTop: 24 }}>
                 <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6 }}>
                   <LabeledJack {...kit} type="out" port="h1" moduleId={id} signalRef={h1Ref} size="sm" />
-                  <Knob value={headLevels[0]} onChange={v => onHeadLevelChange(0, v)} size="lg" />
+                  <Knob value={headLevels[0]} onChange={v => onHeadLevelChange(0, v)} size="md" />
                   <div className="bg-fg-72" style={{ width: 16, height: 16, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                     <span className="kol-hw-label text-fg-inverse-88" style={{ lineHeight: 1 }}>1</span>
                   </div>
-                  <Toggle value={headOn[0]} onChange={() => onHeadToggle(0)} size="md" />
-                  <IconButton iconComponent={Icon} icon="tr-inf" active={fbInf} onClick={() => onHeadTransport(0)} disabled={!transportMode} title="Infinite (toggle)" />
+                  <LedToggle value={headOn[0]} onChange={() => onHeadToggle(0)} size="md" />
+                  <LedKey iconComponent={Icon} icon="tr-inf" active={fbInf} onClick={() => onHeadTransport(0)} disabled={!transportMode} title="Infinite (toggle)" />
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6 }}>
                   <LabeledJack {...kit} type="out" port="h2" moduleId={id} signalRef={h2Ref} size="sm" />
-                  <Knob value={headLevels[1]} onChange={v => onHeadLevelChange(1, v)} size="lg" />
+                  <Knob value={headLevels[1]} onChange={v => onHeadLevelChange(1, v)} size="md" />
                   <div className="bg-fg-72" style={{ width: 16, height: 16, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                     <span className="kol-hw-label text-fg-inverse-88" style={{ lineHeight: 1 }}>2</span>
                   </div>
-                  <Toggle value={headOn[1]} onChange={() => onHeadToggle(1)} size="md" />
-                  <IconButton iconComponent={Icon} icon="tr-carets" active={rev} onClick={() => onHeadTransport(1)} disabled={!transportMode} title="Reverse (toggle)" />
+                  <LedToggle value={headOn[1]} onChange={() => onHeadToggle(1)} size="md" />
+                  <LedKey iconComponent={Icon} icon="tr-carets" active={rev} onClick={() => onHeadTransport(1)} disabled={!transportMode} title="Reverse (toggle)" />
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6 }}>
                   <LabeledJack {...kit} type="out" port="h3" moduleId={id} signalRef={h3Ref} size="sm" />
-                  <Knob value={headLevels[2]} onChange={v => onHeadLevelChange(2, v)} size="lg" />
+                  <Knob value={headLevels[2]} onChange={v => onHeadLevelChange(2, v)} size="md" />
                   <div className="bg-fg-72" style={{ width: 16, height: 16, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                     <span className="kol-hw-label text-fg-inverse-88" style={{ lineHeight: 1 }}>3</span>
                   </div>
-                  <Toggle value={headOn[2]} onChange={() => onHeadToggle(2)} size="md" />
-                  <IconButton iconComponent={Icon} icon="tr-skip" momentary onClick={() => onHeadTransport(2)} disabled={!transportMode} title="Restart (trigger)" />
+                  <LedToggle value={headOn[2]} onChange={() => onHeadToggle(2)} size="md" />
+                  <LedKey iconComponent={Icon} icon="tr-skip" momentary onClick={() => onHeadTransport(2)} disabled={!transportMode} title="Restart (trigger)" />
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6 }}>
                   <LabeledJack {...kit} type="out" port="h4" moduleId={id} signalRef={h4Ref} size="sm" />
-                  <Knob value={headLevels[3]} onChange={v => onHeadLevelChange(3, v)} size="lg" />
+                  <Knob value={headLevels[3]} onChange={v => onHeadLevelChange(3, v)} size="md" />
                   <div className="bg-fg-72" style={{ width: 16, height: 16, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                     <span className="kol-hw-label text-fg-inverse-88" style={{ lineHeight: 1 }}>4</span>
                   </div>
-                  <Toggle value={headOn[3]} onChange={() => onHeadToggle(3)} size="md" />
-                  <IconButton iconComponent={Icon} icon="tr-pause" active={fbPause} onClick={() => onHeadTransport(3)} disabled={!transportMode} title="Pause (toggle)" />
+                  <LedToggle value={headOn[3]} onChange={() => onHeadToggle(3)} size="md" />
+                  <LedKey iconComponent={Icon} icon="tr-pause" active={fbPause} onClick={() => onHeadTransport(3)} disabled={!transportMode} title="Pause (toggle)" />
                 </div>
               </div>
 
               <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 }}>
-                <Knob value={repeats} onChange={onRepeatsChange} label="repeats" size="lg" />
+                <Knob value={repeats} onChange={onRepeatsChange} label="repeats" size="md" />
                 <div style={{ paddingTop: 24, display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 2 }}>
                   <span className="kol-hw-label text-fg-32" style={{ textTransform: 'uppercase', lineHeight: 1 }}>pan</span>
                   <div style={{ display: 'flex', gap: 4, alignItems: 'center' }}>
@@ -251,18 +251,18 @@ export default function ModuleMagneto({ mode, dry, wet, speedPitch, recLvl, head
             </div>
 
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', paddingTop: 16, paddingRight: 8, paddingBottom: 24, paddingLeft: 8, position: 'relative' }}>
-              <Knob value={lowCut} onChange={onLowCutChange} label="clr" size="lg" />
-              <Knob value={tapeAge} onChange={onTapeAgeChange} label="age" size="lg" />
+              <Knob value={lowCut} onChange={onLowCutChange} label="clr" size="md" />
+              <Knob value={tapeAge} onChange={onTapeAgeChange} label="age" size="md" />
               <div style={{ position: 'absolute', left: '38%', top: '50%', transform: 'translate(calc(-50% + var(--kol-hw-px) * 18), calc(-50% + var(--kol-hw-px) * 22))' }}>
-                <PanelLabel label="transport" labelClass="kol-hw-micro">
-                  <Toggle value={transportMode} onChange={onTransportMode} size="md" color="var(--kol-fg-72)" />
-                </PanelLabel>
+                <LabeledControl variant="panel" label="transport" labelClass="kol-hw-micro">
+                  <LedToggle value={transportMode} onChange={onTransportMode} size="md" color="var(--kol-fg-72)" />
+                </LabeledControl>
               </div>
-              <Knob value={scl} onChange={onSclChange} label="scl" size="lg" />
-              <Knob value={ofs} onChange={onOfsChange} label="ofs" size="lg" />
-              <Knob value={crinkle} onChange={onCrinkleChange} label="crnk" size="lg" />
-              <Knob value={wow} onChange={onWowChange} label="wow" size="lg" />
-              <Knob value={spring} onChange={onSpringChange} label="sprng" size="lg" />
+              <Knob value={scl} onChange={onSclChange} label="scl" size="md" />
+              <Knob value={ofs} onChange={onOfsChange} label="ofs" size="md" />
+              <Knob value={crinkle} onChange={onCrinkleChange} label="crnk" size="md" />
+              <Knob value={wow} onChange={onWowChange} label="wow" size="md" />
+              <Knob value={spring} onChange={onSpringChange} label="sprng" size="md" />
             </div>
           </div>
         </div>

@@ -4,7 +4,7 @@ import { IconLoader } from '@kolkrabbi/kol-icons'
 import JackSocket from '../indicators/JackSocket.jsx'
 import LabeledJack from '../indicators/LabeledJack.jsx'
 import LED from '../indicators/LED.jsx'
-import PanelKnob from '../value/Knob.jsx'
+import PanelKnob from '../value/KnobPanel.jsx'
 import FlipToggle from '../switches/FlipToggle.jsx'
 
 const CHS = [1, 2, 3, 4]
@@ -89,7 +89,7 @@ function Channel({ ch, level, atten, curve, boost,
       <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
         <LabeledJack {...kit} type="in" port={`cv${ch}`} moduleId={id} active={cvConn} signalRef={cvRef} size="sm" />
         <SignalLED signalRef={cvRef} />
-        <Knob value={atten} onChange={onAttenChange} bipolar size="sm" />
+        <Knob value={atten} onChange={onAttenChange} bipolar size="xs" />
       </div>
 
       <DashedSpacer />
@@ -101,7 +101,7 @@ function Channel({ ch, level, atten, curve, boost,
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
           <Icon name="curve-log" size={8} style={{ color: 'var(--kol-ctl-led-red)' }} />
-          <Knob value={curve} onChange={onCurveChange} size="sm" />
+          <Knob value={curve} onChange={onCurveChange} size="xs" />
           <Icon name="curve-exp" size={8} style={{ color: 'var(--kol-ctl-led-red)' }} />
         </div>
       </div>
@@ -109,7 +109,7 @@ function Channel({ ch, level, atten, curve, boost,
       <DashedSpacer />
 
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2 }}>
-        <Knob value={level} onChange={onLevelChange} size="lg" />
+        <Knob value={level} onChange={onLevelChange} size="md" />
         <span className="kol-hw-label text-fg-32" style={{
           textTransform: 'uppercase', lineHeight: 1,
         }}>{`channel ${ch}`}</span>

@@ -1,5 +1,124 @@
 # @kolkrabbi/kol-component
 
+## 0.460.0 — 2026-12-21
+
+- BREAKING: five second names leave the exports; the parts stay. `BezierPathEditor` is `Bezier`, `ColorPicker` is `PickerFill` (`PopoverPaint` keeps its own default of every fill beside your button), `ControlGradient` is `ObjectControlGradient`, `Combobox` is `InputSuggest` and `MultiSelect` is `MenuSelect` with a radio group per setting.
+- `MenuSelect` (new, moved in from the demo page): a button that opens a menu of actions and of settings that tick or pick; the button keeps its own name. Rows are Menu's. `variant` is Button's looks, `icon` and `iconOnly`, `avatar` in place of the button, `size`, `align` and `minWidth`. Its file is `molecules/MenuSelect.jsx`.
+- Dropdown is MenuDropdown, beside Menu, MenuPanel and MenuSelect; its file is `molecules/MenuDropdown.jsx`. `Dropdown` still draws the same and warns once. Classes (`kol-dd-*`) and props are unchanged.
+- MenuPanel, Menu, Dropdown and InputSuggest take `ground`: `tertiary` (the default), `sunken`, `primary` or `secondary`, the menu's ground.
+- InputSuggest takes `lg`, and its list's rows follow its size, as Dropdown's do (they were fixed at xs, in mono).
+- ControlSlider's `variant` is `simple` (the default), `fader`, `scrub` or `panel`, and `knobs={2}` gives two handles; `single` and `range` still work and warn once. The part between two handles drags both, and two handles can stand with `direction="vertical"`. `size` is `sm`, a 12 handle, or `lg`, a 16, each with a ring of the ground around it.
+- `ControlSliderGroup` (new): a ControlSlider with marks beside its track: `scale` `lines` (with `numbers`) or `stops` (`type` dots or led, `side` one, both or in the track, `snap`). `variant` is `fader`, a wide cap, or `simple`; `valueOnCap` puts the value on the cap to type in. `<ControlSlider variant="fader">` is it with no marks.
+- ControlGroup puts a label and fields on any control: `label`, `direction` (`row` or `stacked`), `input` (`filled`, `ghost`, `cap` or `none`) and `labelSide`. Its field is 43, 47, 54 or 62 wide by `size` and centred, unless you set `chars`; two values give a field at each end; a ControlSlider in it takes the slider size that goes with the field. A ControlKnobGroup with a `scale` puts the fields on its marks.
+- `utilities/Lights` (new, not in the index): the row or ring of lights ControlSliderGroup and kol-hardware's ControlKnob draw, and the press and key helpers they drag with.
+- Dropdown `variant="text"` (new): the word and its chevron, 8 apart, with no box, padding or hover; the chevron is faint until the list opens. `secondary` and `accent` are Button's own. Only outline, ghost and text have a hover.
+- Dropdown `multiple` and `label` are deprecated: several picks are a MenuSelect with checkbox rows. They warn once and still work.
+- A Dropdown option takes `disabled`: the row shows and cannot be picked.
+- Menu rows can tick or pick: `type: 'checkbox'` with `checked` (true, false or 'mixed', drawn as a dash) and radio groups `{ group, value, onChange, rows }`. They carry `menuitemcheckbox` and `menuitemradio`, stay open on a press and on Space, and Enter picks and closes the whole menu. A row's `closeOnSelect` overrides. Plain `checked` rows behave as before.
+- Menu: Home and End go to the first and last row; type-ahead matches a few letters typed within half a second; `size="sm"` gives 28 px rows; rows passed in `groups` keep their `onClick`, `tone`, `indicator`, `href` and `tooltip`.
+- MultiSelect's deprecation now points at MenuSelect with a radio group per setting.
+- BREAKING: Dropdown's `iconOnly` is gone; it warns and draws the word. An icon that opens a list is a Button with a Menu.
+- A Dropdown's list opens above its trigger when there is no room below (Menu flips a fused list too). Its rows have 8 at the sides at every size.
+- `InputSuggest` is Combobox's new name, a field with a list under it that filters as you type. `Combobox` still works until it drops. Its list opens upwards too.
+- MultiSelect is deprecated: several one-pick settings in one button are a Menu with a `{ heading }` row over each setting and the pick `checked`. Until it drops, MultiSelect draws that Menu, not columns.
+- Input and Textarea `variant="primary"` is the old `filled`, which warns. Input `ghost` is its own look, no fill and no line until you type; it was an outline.
+- SegmentedField `valid`: the code in green. `groups` are joined by InputGroup's bridge, as many as you like, in place of a dash.
+- `ControlSlider` (new): the slider, only its track. `variant` is `single` (the default), `range` with two handles and `value={[low, high]}`, `scrub` or `panel`. Both handles of a range have their own name for a screen reader.
+- `ControlGroup` (new): a control with its value beside it, a field to type in or text; a range reads `25 to 75`. It takes a ControlSlider, a ControlKnob, or any part with `value` and `onChange`.
+- `Slider` still works for a release and warns: it is a ControlSlider in a ControlGroup, with its label from a LabeledControl. Every slider in KOL is moved over, so the labels in TypeTester, VariableLoader and VariablePlayer are LabeledControl's own.
+- SliderStops `resizable`: drag the bar's lower edge down for a bigger view, double press it to put it back. PickerFill's ramp has it.
+- PickerFill's icons are one set in one frame, in full color, and every button on the right sits in one column, 8 from the window's edge.
+- Input's `unit` is part of the text when there is an `onCommit`: a press selects the number and the unit. `onCommit` still gets the value without it.
+- `PickerColor` (new): picks one color. `format` is `hex`, `rgb`, `css`, `hsl`, `hsb` or `grs`, changed in the Dropdown beside the value; the value and the opacity are one InputGroup.
+- `PickerFill` (new): the window that picks a color, a gradient, a pattern, an image or a video, with PickerColor inside. `ColorPicker` draws it for now.
+- PickerFill's gradient is a ramp and a list of its stops, with no color square: each stop has its position, color and opacity, and a press on the color opens a PickerColor. Buttons flip and rotate it (`onRotate`). `onAdd` also gets the color and opacity at that spot, and `onColor` the number of the stop.
+- PickerFill's gradient can be a `mesh`: nine points over a square. Drag one to bend the colors, press it to change its color. `drawMesh` draws the mesh on a canvas; `meshFromStops`, `meshMove`, `meshFlip` and `meshRotate` make and change its points.
+- PickerFill `onBlend`: a drop at the end of the icons opens the blend modes. `inline="panel"` puts it in the page in its own window. With `library`, lines part the tabs, the icons and the fill.
+- PickerFill's pattern is a tiled image with `tile` (`grid` or `hexagonal`), `direction`, `scale`, `spacing` and `align`. `sources` and `params` still draw your own list.
+- `ControlGradient` (new): a gradient's handles over the object it fills, for `linear`, `radial`, `angular` and `diamond`: the start, the end, the width, and a flag for each stop. `drawGradient` draws the gradient on a canvas from the same points; `gradientPoints`, `gradientMove` and `gradientTurn` make and change them.
+- `gradientCss`, `gradientRamp` and `gradientAt` (new): a gradient as CSS (`linear`, `radial`, `angular` or `diamond`), its ramp, and its color at one spot.
+- SliderStops is 32 high with a flag over each stop, and draws the ramp itself when `background` is unset.
+- OriginPicker `wide`: the box fills its cell, two fields tall.
+- The ring of a `halo` Swatch is a solid grey, so nothing shows through where two overlap. SwatchStack's swap arrow has one color in all three variants, and stands 2 px further out in `compact` and `square`.
+- BREAKING: no colour looks the same everywhere, white with a red line up to the right. `transparentTone` is gone from Swatch and ColorInputRow. SwatchStack draws its chips and its small marker with `Swatch` in all three variants.
+- BREAKING: Swatch has no line unless you ask for it with `frame`, and the line is faint and see-through. SwatchGrid and SwatchTile ask for it.
+- SwatchGrid draws its colors with `Swatch`. New `size`, 16 unset: the swatches keep it, and as many as fit go on a row. It was always 8 across, stretched to the width.
+- ColorInputRow's joined row draws its color with `Swatch`: 16 at `xs`, `sm` and `md`, 20 at `lg`.
+- The first press anywhere in an Input selects all of its text, also on the padding, the prefix or the suffix; the next press puts the cursor there.
+- ButtonSplit's `onRename` works on `inverse`, `accent` and `danger` too. While you type, the field covers the chevron and looks the same in every variant: the surface colour, with one blue line around it, and the chevron is back after. At rest the field has Button's space at the sides and the same hover as the other half.
+- ButtonSplit's `icon` is now `iconLeft`, as on Button. `icon` works for one release and warns.
+- `ButtonExpand` (new): a button that opens sideways to show what is in it, such as an Input, a Slider or Buttons.
+- ToggleGroup `variant="joined"`: the look of `multiple`, with one on. `variant="icons"`: the same, and only the icon of the one that is on lights up.
+- BREAKING: Toggle's `tone` is `color`, with the same values: `default`, `accent`, `danger`, `starred`. `tone` is gone.
+- BREAKING: the old names are gone: every old component name. Among them CopyButton, CloseButton, ActionButton, RowMenuButton, SearchInput, PasswordInput, PageHeader, Field, SettingsRow, SettingsSwitch, SettingsChoice, ToggleSwitch, ToggleCheckbox, ProgressBar, Pill, Dialog and Knob. Each one's replacement is in `docs/operations/01-release/04-retirements.md` under Dropped 2026-12-20.
+- The icon buttons on cards and rows use Button's own looks: `primary` at `md` over a photo, `ghost` in a row. They no longer carry `kol-media-control` or `kol-inline-control`.
+- A Menu or Dropdown with `stayOpen` lets the page scroll while it is open.
+- `Knob` is in kol-hardware. The copy here warns and goes with the other old names.
+- NavRow takes `children`: rows under it, opened and folded by a press, with `open`, `defaultOpen`, `onOpenChange` and `fold`. `heading` draws it as a quiet label over a part of the rail.
+- LabeledControl takes over from `Field`, `SettingsRow` and their parts, which are deprecated. New `error`, under the control, and `align`: `end` puts the control at the right end of a settings row, `fill` lets it fill the row. At `md`, or with a `description` or an `error`, it ties the label, the help and the error to the control by itself.
+- `SettingsSwitch` is `<Switch size="sm">` and `SettingsChoice` is `<Dropdown className="w-full">`; both are deprecated. Dropdown's `options` may be words or numbers.
+- Input takes over from `SearchInput` and `PasswordInput`, which are deprecated: `type="search"` brings the search icon, `type="password"` the eye. New `shortcut`, a key at the end while the field is empty, and `expanding`, an icon that opens into the field.
+- `InputMode` and `DropdownStepper` are deprecated: each is an InputGroup. A Dropdown and a Menu's Button now join an InputGroup with its line and corners.
+- `RailField` and `RailFieldMode` are deprecated: an Input, or an InputGroup with a Menu. New `onSum(fn)` reads what was typed as a sum and hands over the number.
+- FieldPair's `fields` is deprecated: two fields are `<InputGroup variant="linked" link={false}>`.
+- Button's tick, every chevron that turns and the search that opens use kol-theme's three named motions.
+- `CopyButton`, `CloseButton`, `ActionButton`, `RowMenuButton` and `MobileActionsPill` are deprecated: each is a Button, a Toggle or a ButtonGroup, which it draws. New `copyText(text)` puts text on the clipboard.
+- Button's `confirmIcon` waits for the press: the tick shows when `onClick` has finished, and not when it failed. A link with `confirmIcon` shows it too.
+- Toggle's `onChange` gives the event after the value.
+- ToolSplit's `icon` takes an IconLoader of your own as well as a name.
+- New `InputGroup`: Inputs and Buttons side by side as one field, or two fields with a bridge between them (plan-2026-12-19-button-seven-looks W8).
+- BREAKING: a field's error words have no icon and are 12 px, 14 at `lg`; `FieldDescription` and LabeledControl's `description` at `md` are 12 too.
+- Input's x is 16 and lights up on hover. Pressing beside the text of a field with a `slotLeft` button puts the cursor in the field and no longer presses the button.
+- BREAKING: Stepper has one look, a button on each side of the field, with `icons`, `labels`, `corner` and `disabled`. The small up and down arrows inside a field are `<Input stepper>`; a Stepper in a narrow place moves to it. `layout` goes: `inline` and `stacked` warn.
+- Input's `stepper` keeps to `min` and `max`, goes `step` at a time, and takes `options`, a list in place of numbers.
+- `QuantityInput` is deprecated: `<Stepper icons={['minus', 'plus']}>`, which it draws. BREAKING: its two pills, `controls="chevron"` and `controls="split"`, are gone and draw the Stepper, and a typed number is no longer rounded to `step`.
+- Stepper's last press goes to `min` or `max` when a whole `step` would pass it. Its minus and plus are 12 px icons at every size, as its chevrons.
+- ColorInputRow's `joined` is an InputGroup with `size`; its swatch is 16 with the same room on three sides.
+- FieldPair and RailSizeRow take `link`, the bridge between width and height; RailLayout draws it while the proportions are kept, with the `aspect-ratio` icon in blue.
+- TransformationsPanel and PaletteGenerator use Input's `stepper`.
+- BREAKING: Button's looks have new meanings, and ButtonSplit's with them. `primary` is the grey fill (it was `secondary`), `inverse` is the text color as the fill (it was `primary`), and `secondary` is a new, stronger grey. Rename in the same change as the update: every `primary` to `inverse` first, then every `secondary` to `primary`. Nothing warns, since both words still exist. Badge, Tag, IconFrame and Dropdown keep their own names.
+- ToggleGroup has one `variant`: `primary` (the default, a bar with the one that is on lighter inside it), `outline` (darker with a line) and `multiple` (several on, as joined buttons). It has no hover. `track`, `icons` and `multiple` as settings draw for one release and warn. A group with none of them was joined buttons and is the bar now.
+- ToggleGroup's icons take Button's sizes: 16, 16, 20 and 24 alone, 16, 16, 16 and 18 beside words.
+- ButtonSplit takes `menuIcon`, the icon of its menu half, `chevron-down` when unset. Only the chevron turns over while the menu is open.
+- ButtonGroup's `icons` takes `disabled`, for the group and for each option.
+- The old `tone` names give the same looks as before: the greys `primary`, `inverted` `inverse`. Old `tone="inverse"` is still the grey.
+- Toggle has one `variant`: `ghost` (the default), `primary` (was `filled`) and `plain`, which takes words too. `filled` and `plain` draw for one release and warn.
+- ButtonGroup: `variant` is the look, `buttons` (default) or `icons`, and `direction` the way it runs, `row` (default) or `stack` (plan-2026-12-19-button-seven-looks 5.2). `wrap` breaks a row onto the next line, `columns` sets equal columns. `layout` still works for one release and warns once in dev; a `layout="joined"` with a `value` is ToggleGroup, and so is `tone="sunken"`.
+- ButtonGroup's row has 8 between its buttons, as the stack, wrap and columns; it was 16 from `sm` up.
+- New `ToolSplit`, an icon with a narrow chevron: the tool bar's tools and the play button. It was ButtonSplit's `iconOnly`, which still draws it and warns. `icon` and `label` replace `iconOnly` and `aria-label`, and the tooltip is the label unless `tooltip` says otherwise.
+- A ToolSplit with no menu has no chevron (5.4). `lit` is a switch that is on, in grey; `join` sets two together; other props go on the icon's button.
+- `ToolRailSlot` is the old name of that ToolSplit: it still draws for one release and warns. `active` is `pressed`, `kbd` is `shortcut`. A disabled one that is on fades now, and in Classic its focus ring is ButtonBase's.
+- ToolSplit's open chevron is grey in every look; `accent` turns it blue (5.5).
+- ToolSplit's tool chevron has a fill on hover. Disabled, both halves are faded and neither can be pressed.
+- ButtonSplit is words and a chevron. `disabled` covers both halves; the chevron stayed live before. An outline split's two halves share one line. `joined` goes: `onMenu` alone says the menu is yours.
+- ButtonSplit takes `accent`, as ToolSplit: the open chevron is blue on primary, secondary, outline and ghost.
+- CollectionTable's Preview has the `preview-solid` icon.
+- TransformationsPanel's origin and lock buttons are Toggles; they still passed Button's old `pressed`.
+- ButtonSplit's `onRename`: the words half is one Input all the time, where a second field was swapped in on a click (plan-2026-12-19-button-seven-looks 7.4). The field and the menu are never both open. It works on primary, secondary, outline and ghost; on the others it warns and the words stay a button. `renameLabel` names it, and a `renameValue` without `onRename` can only be read.
+- Dropdown's `variant` works with `fused={false}` too: `primary` is the grey fill and `outline` the line, as with nothing set. `tone="primary"` there draws as before for one release and warns. The fill's text starts at 8, where an Input's does; it was 12.
+- Needs the kol-theme and kol-icons released with it.
+- `ObjectControlGradient` is ControlGradient's new name, an organism now. It also takes `kind="mesh"` and `kind="freeform"` with `mesh`, `onMesh`, `freeform` and `onFreeform`: their points on the object, as the picker shows them, over the gradient they draw. `ControlGradient` still works and warns once until it drops.
+- PickerFill: a press on a mesh adds a row and a column through that spot, with the colors already there; Delete on an inner point takes them away, never below 3 by 3. New `meshAdd` and `meshRemove`.
+- PickerFill `gradient.kind="freeform"` (new): loose color points, each with a spread ring, and lines through them that carry the color, one side of a line sharp if you like. Press to add a point, drag to move it, press it to change its color, Delete to remove it. New `drawFreeform`, `freeformFromStops`, `freeformMove`, `freeformSet`, `freeformRemove`, `freeformFlip` and `freeformRotate`.
+- PickerColor: the opacity field is 45 wide and grows only for 100, and the CSS text is centered.
+- Swatch: unset, the corners follow the size, 2 under 16, 4 up to 24 and 6 above. With `showTransparent` the red line is 2 px from 24 up. SwatchGrid's swatches follow the same corners in place of 2.
+
+## 0.459.0 — 2026-12-19
+
+- LeftRail: the Pages head shows search, then the plus, with one page too (PagesSearchAndFindBar, kol-fxr).
+- RailFind: a line under the bar, before anything is typed too; 12 above and below the field, the close 16 from the rail's edge, the options icon `settings-sliders-vertical`. The Replace rows are as they were.
+- Button: the red look is `variant="danger"` again; `destructive` still draws it and warns once in dev. AlertDialog asks for `danger`.
+- Button has seven looks, all through `variant`: primary, accent, secondary, outline, ghost, danger and text (plan-2026-12-19-button-seven-looks). `text` is words alone: it took over `link` and `disclosure`, underlines on hover only with an `href`, and its chevron turns with `aria-expanded`.
+- New `RailFieldButton`, the right rail's row for a fill or an effect; it was Button's `field`.
+- Old names still draw for one release and warn once in dev: `kind`, `tone`, `selected` (`pressed`), `quiet` (ghost), `narrow` (the size's space), and the looks `nav` (ghost), `link`, `destructive`, `tab`, `tab-filled`, `field`, `bare` and `plain` (ButtonBase). `tone="sunken"` and the page-colored `tone="secondary"` now draw the grey fill.
+- BREAKING: Button no longer takes `iconLeftHover`, `iconRightHover`, `iconOnlyHover`, `animateIcon`, `iconGap`, `glyph`, `kbd` or `keepFocus`; nothing in the apps passed them.
+- ButtonSplit takes `variant` for its look and `joined` for the pair; `tone` and `variant="joined"` still work and warn.
+- A Button with an `href` can be disabled. Pagination's Previous and Next take the size's space at the sides. `ButtonDisclosure` is deprecated. Needs the kol-theme released with it.
+- Button no longer documents `pressed`; it still draws for one release and warns. A button that stays on is a Toggle, and one that opens something takes `aria-expanded`, which holds its hover fill while it is open. The parts that used it moved: Toggles in ColorInputRow, AppItemMenuProvider, ColorPicker, FindBar, RailRack, RailSections, TimelineDock and WindowColorModes; `aria-expanded` in VariantsControl, PlaybackBar, PopoverEffect, TimelineDock and MediaLibrary.
+- Toggle's `plain` look stands on ButtonBase; it looks the same. Pagination's current page is a secondary Button with `aria-current`. `RailAct` and `RailHeadAct` take `open` for a button that opens something; `lit` draws a Toggle.
+- `Link` is deprecated: `<Button variant="text">`, which it draws now, so it is grey and not teal. Toast's and RailFind's actions are text Buttons.
+- MenuFilter, MenuMore and DatePicker no longer take `variant`; it did nothing.
+
 ## 0.458.0 — 2026-12-19
 
 - ToggleGroup `icons`: icon buttons joined in one outlined group with a line between them, the look of ButtonGroup's `joined` `icons`, keeping ToggleGroup's `aria-pressed` and arrow keys (BrowseViewSwitchLook, kol-fxr). A showcase example, Icons.

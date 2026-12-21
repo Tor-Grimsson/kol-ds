@@ -1,4 +1,4 @@
-import Button from '../atoms/Button.jsx'
+import RailFieldButton from '../atoms/RailFieldButton.jsx'
 import FieldPair from '../molecules/FieldPair.jsx'
 import IconGlyph from '../utilities/IconGlyph.jsx'
 import { RailAct } from './RailSections.jsx'
@@ -24,10 +24,10 @@ export default function RailEffectRow({ rowRef, icon, label, on, lit, onOpen, on
           <RailAct icon="minus" label="Remove effect" onClick={onRemove} />
         </>
       )} first={(
-        <Button variant="field" onClick={onOpen} disabled={!onOpen} pressed={lit} muted={!on}
-          iconComponent={icon ? <IconGlyph name={icon} className="text-oq-64" /> : <span className="size-4 shrink-0" />}>
+        <RailFieldButton onClick={onOpen} disabled={!onOpen} pressed={lit} muted={!on}
+          icon={icon ? <IconGlyph name={icon} className="text-oq-64" /> : <span className="size-4 shrink-0" />}>
           {label}
-        </Button>
+        </RailFieldButton>
       )} />
     </div>
   )

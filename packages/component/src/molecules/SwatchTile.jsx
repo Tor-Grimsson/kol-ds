@@ -48,7 +48,7 @@ export default function SwatchTile({
   if (size === 'grid') return (
     <div className={`flex min-w-0 flex-col gap-1.5 ${className}`.trim()}>
       <div className="relative">
-        <Swatch {...chip} size="fill" />
+        <Swatch frame {...chip} size="fill" />
         {anchor && value && (
           <span className="absolute inset-0 flex items-center justify-center" aria-hidden="true">
             <span className="w-2.5 h-2.5 rounded-full" style={{ background: isLight(value) ? '#000' : '#fff' }} />
@@ -63,7 +63,7 @@ export default function SwatchTile({
 
   if (typeof size === 'number') return (
     <div className={`flex flex-col items-start gap-1.5 ${className}`.trim()}>
-      <Swatch {...chip} size={size} />
+      <Swatch frame {...chip} size={size} />
       <SwatchCaption name={name} value={value} meta={meta} />
     </div>
   )
@@ -71,7 +71,7 @@ export default function SwatchTile({
   return (
     <div className={`flex flex-col ${className}`.trim()} style={{ gap: 6 }}>
       <div className="relative w-full" style={{ height }}>
-        <Swatch {...chip} size="stretch" />
+        <Swatch frame {...chip} size="stretch" />
         {anchor && (
           <span
             aria-label="Canonical anchor"

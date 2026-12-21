@@ -36,6 +36,8 @@ Live work only: every row here is a file in `inbox/`.
 
 | | Entry | About | Staged | State |
 |---|---|---|---|---|
+| 🔵 | [KolTerminal](inbox/KolTerminal.md) | `@kolkrabbi/kol-terminal`: the kolkrabbi.io terminal's shell core (pipes, Ctrl+C, line editor, file tree) and its Rail frame as a package (kol-website) | 2026-12-21 | 🔵 `filed` |
+| 🟢 | [FolioLibraryToHisDesigns](done/FolioLibraryToHisDesigns.md) | Folio's front and two readers built to his 9 pictures, with a parts check that blocks a publish when one goes missing (kol-website) | 2026-12-21 | 🟢 closed 2026-12-21, kol-folio 0.17.0 |
 
 ## Closed
 
@@ -64,6 +66,9 @@ Tickets this repo filed into another lobby, while they are waiting there. A fini
 
 | | Receipt | Destination | Last known | Remainder here |
 |---|---|---|---|---|
+| 🔵 | [ButtonSevenLooks-website](outbox/ButtonSevenLooks-website.md) | **kol-website** — `~/dev/projects/kol-website/lobby/INDEX.md` | 🔵 `filed` 2026-12-19 | none until it returns |
+| 🔵 | [ButtonSevenLooks-branding](outbox/ButtonSevenLooks-branding.md) | **kol-branding** — `~/dev/projects/kol-branding/lobby/INDEX.md` | 🔵 `filed` 2026-12-19 | none until it returns |
+| 🔵 | [ButtonSevenLooks-fxr](outbox/ButtonSevenLooks-fxr.md) | **kol-fxr** — `~/dev/projects/kol-fxr/lobby/INDEX.md` | 🔵 `filed` 2026-12-19 | none until it returns |
 | 🟢 | [RecordOffDocumentLibraryAndDeck-website](outbox/RecordOffDocumentLibraryAndDeck-website.md) | **kol-website** — `~/dev/projects/kol-website/lobby/INDEX.md` | 🟢 `closed` 2026-12-19 | plan 2.5 is free to go |
 | 🟢 | [A4PagesCutsLines-branding](outbox/A4PagesCutsLines-branding.md) | **kol-branding** — `~/dev/projects/kol-branding/lobby/INDEX.md` | 🟢 `closed` 2026-12-19 — moved to KOL from here | FolioResumeApplications part 3 now rides on RecordOffDocumentLibraryAndDeck |
 | 🟢 | [BrandColoursHome-branding](outbox/BrandColoursHome-branding.md) | **kol-branding** — `~/dev/projects/kol-branding/lobby/INDEX.md` | 🟢 `closed` 2026-12-16 — kol-brand 0.3.0 | none — retired 2026-12-16, kol-theme 0.294.0, kol-framework 0.88.0 |
@@ -97,6 +102,7 @@ Tickets this repo filed into another lobby, while they are waiting there. A fini
 | 🔵 | [MarkdownPageComesToBranding](outbox/MarkdownPageComesToBranding.md) | **kol-branding** — `~/dev/projects/kol-branding/lobby/INDEX.md` | 🔵 filed 2026-12-09 | none, follow-up in AGENT-CONTEXT |
 | ⚪ | [MarkdownPageFromStyleguide](outbox/MarkdownPageFromStyleguide.md) | **kol-website** — `~/dev/projects/kol-website/lobby/INDEX.md` | ⚪ parked 2026-12-09 (on hold until kol-branding publishes) | none, follow-up in AGENT-CONTEXT |
 | 🔵 | [TgFontsWoff2-hq](outbox/TgFontsWoff2-hq.md) | **kol-hq** — `~/dev/projects/kol-hq/lobby/INDEX.md` | 🔵 filed 2026-12-06 | none |
+| 🔵 | [MenuPartsAndPickers-fxr](outbox/MenuPartsAndPickers-fxr.md) | **kol-fxr** — `~/dev/projects/kol-fxr/lobby/INDEX.md` | 🔵 filed 2026-12-21 |
 | 🔵 | [TgTtfRetired-branding](outbox/TgTtfRetired-branding.md) | **kol-branding** — `~/dev/projects/kol-branding/lobby/INDEX.md` | 🔵 filed 2026-12-06 | none |
 | 🔵 | [IdentityMarksMoveToKolIdentity-monitor](outbox/IdentityMarksMoveToKolIdentity-monitor.md) | **kol-monitor** — `~/dev/projects/kol-monitor/lobby/INDEX.md` | 🔵 filed 2026-12-05 | **none** |
 | 🔵 | [IdentityMarksMoveToKolIdentity-mirror](outbox/IdentityMarksMoveToKolIdentity-mirror.md) | **kol-mirror** — `~/dev/projects/kol-mirror/lobby/INDEX.md` | 🔵 filed 2026-12-05 | **none** |
@@ -105,6 +111,11 @@ Tickets this repo filed into another lobby, while they are waiting there. A fini
 
 | Date | Event |
 |---|---|
+| 2026-12-21 | 🟢 **`FolioLibraryToHisDesigns` closed**: kol-folio 0.17.0 |
+| 2026-12-21 | 🔵 **`MenuPartsAndPickers-fxr` filed to kol-fxr** |
+| 2026-12-21 | 🔵 **`KolTerminal` filed from kol-website**: the terminal's core and frame as `@kolkrabbi/kol-terminal` |
+| 2026-12-21 | 🔵 **`FolioLibraryToHisDesigns` filed from kol-website**: the front, the ebook and article readers, cross references, and a parts check, to his pictures |
+| 2026-12-19 | 🔵 **`ButtonSevenLooks` filed to kol-website, kol-branding and kol-fxr**; the open `KolRelease1217` tickets (atlas, chess, foundry, hq, mirror, monitor) amended with the Button release |
 | 2026-12-19 | 🟢 **`FxrTextAndHoverAfterRelease` closed** → **kol-theme@0.299.0**: control text 11 unless `comfortable`, chip ring, split hover, no menu line, 2px track; receipt to kol-fxr |
 | 2026-12-19 | 🟢 **`FolioResumeApplications` closed** → **kol-folio@0.16.0**: the PDF button, the check and Applications in Folio's Resume; receipt to kol-website |
 | 2026-12-19 | 🟢 **`BrowseViewSwitchLook` closed** → **kol-component@0.458.0** ToggleGroup `icons`, **kol-shell@0.175.0** BrowseControls uses it; receipt to kol-fxr |
@@ -1136,3 +1147,12 @@ Verified from the published tarball, not the version doc: npm was serving 200 on
 | 2026-12-17 | 🔵 DashboardWall filed from kol-website |
 | 2026-12-17 | 🔵 BrowserMenuOnPhone filed from kol-website |
 | 2026-12-19 | 🔵 FxrTextAndHoverAfterRelease filed from kol-fxr |
+| 2026-12-19 | 🔵 MenuButtonKeepsItsFill filed from kol-fxr |
+| 2026-12-19 | 🟡 MenuButtonKeepsItsFill read; fixed in kol-theme, waits on the publish |
+| 2026-12-19 | 🔵 SplitArrowGreyWhenOpen filed from kol-fxr |
+| 2026-12-19 | 🟡 SplitArrowGreyWhenOpen read; fixed in kol-theme, waits on the publish |
+| 2026-12-19 | 🔵 PagesSearchAndFindBar filed from kol-fxr |
+| 2026-12-19 | 🟡 PagesSearchAndFindBar read; built in kol-component, waits on the publish |
+| 2026-12-19 | **`MenuButtonKeepsItsFill` closed** → **kol-theme@0.300.0**. A Button that opens a menu and has no `variant` keeps its grey fill and its ink at rest, hovered, pressed and open. |
+| 2026-12-19 | **`SplitArrowGreyWhenOpen` closed** → **kol-theme@0.300.0**. The open arrow of a joined ButtonSplit is grey with the plain ink in every look without a color of its own. |
+| 2026-12-19 | **`PagesSearchAndFindBar` closed** → **kol-component@0.459.0**. The Pages head shows search and then the plus with one page too. RailFind has the line under it, the spacing asked for and the `settings-sliders-vertical` icon. |

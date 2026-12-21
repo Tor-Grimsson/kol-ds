@@ -23,7 +23,7 @@ const PAYMENTS = [
 const PER_PAGE = 5
 const HIDEABLE = [{ key: 'status', label: 'Status' }, { key: 'email', label: 'Email' }, { key: 'amount', label: 'Amount' }]
 
-export default function TableDataTable() {
+export default function Example() {
   const [query, setQuery] = useState('')
   const [sort, setSort] = useState({ key: null, dir: 'asc' })
   const [hidden, setHidden] = useState([])

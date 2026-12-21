@@ -10,7 +10,7 @@ const TABS = [
   { value: 'cover', label: 'cover.kol', icon: 'file' },
 ]
 
-export default function TabsDocumentPinned() {
+export default function Example() {
   const [at, setAt] = useState('poster')
   return <div className="w-full"><TabsDocument tabs={TABS} value={at} onChange={setAt} onClose={() => {}} /></div>
 }

@@ -1,0 +1,52 @@
+{
+  "name": "@kolkrabbi/kol-terminal",
+  "version": "0.1.0",
+  "description": "A shell any KOL app can host",
+  "license": "MIT",
+  "type": "module",
+  "main": "./src/index.js",
+  "module": "./src/index.js",
+  "scripts": {
+    "test": "node src/core/shell.check.mjs",
+    "prepublishOnly": "node ../../scripts/validate-all.mjs"
+  },
+  "exports": {
+    ".": "./src/index.js",
+    "./core": "./src/core/index.js",
+    "./kol-terminal.css": "./kol-terminal.css"
+  },
+  "peerDependencies": {
+    "@kolkrabbi/kol-theme": ">=0.300.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    }
+  },
+  "files": [
+    "src",
+    "*.css",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "keywords": [
+    "kol",
+    "kolkrabbi",
+    "design-system",
+    "terminal",
+    "shell"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Tor-Grimsson/kol-ds.git",
+    "directory": "packages/terminal"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

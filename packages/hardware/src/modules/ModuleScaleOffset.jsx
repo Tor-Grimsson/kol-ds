@@ -1,7 +1,7 @@
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import JackSocket from '../indicators/JackSocket.jsx'
 import LabeledJack from '../indicators/LabeledJack.jsx'
-import PanelKnob from '../value/Knob.jsx'
+import PanelKnob from '../value/KnobPanel.jsx'
 
 /**
  * ModuleScaleOffset — The body of the ScaleOffset module. Multiply and offset a signal 4HP

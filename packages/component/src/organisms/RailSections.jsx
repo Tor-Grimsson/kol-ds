@@ -1,14 +1,17 @@
 import { useState } from 'react'
 import Button from '../atoms/Button.jsx'
+import Toggle from '../atoms/Toggle.jsx'
+import RailFieldButton from '../atoms/RailFieldButton.jsx'
 import Input from '../atoms/Input.jsx'
 import AlignmentGrid from '../molecules/AlignmentGrid.jsx'
 import ButtonGroup from '../molecules/ButtonGroup.jsx'
-import ButtonSplit from '../molecules/ButtonSplit.jsx'
-import Dropdown from '../molecules/Dropdown.jsx'
+import ToolSplit from '../molecules/ToolSplit.jsx'
+import MenuDropdown from '../molecules/MenuDropdown.jsx'
 import FieldPair from '../molecules/FieldPair.jsx'
-import InputMode from '../molecules/InputMode.jsx'
+import InputGroup from '../molecules/InputGroup.jsx'
+import { Menu } from '../molecules/Menu.jsx'
 import { Tooltip } from '../utilities/Popover.jsx'
-import { readSum } from '../hooks/sum.js'
+import { onSum } from '../hooks/sum.js'
 import {LabeledControlSection } from './SettingsPanel.jsx'
 
 /* taxonomy-ok: organism — an editor right rail's sections (Position, Layout, Appearance) and their small parts */
@@ -23,12 +26,9 @@ import {LabeledControlSection } from './SettingsPanel.jsx'
  *   RailHeadAct      the selection head's icon button at its own size, its label under it
  *   RailHeadSplit    the selection head's boolean: the operation and the ⌄ that opens the menu
  *   RailDim          a group of controls dimmed with its reason, one tip over the group
- *   RailField        a number cell (`onCommit(n)`; a sum such as `100*2` is read, text that is no sum is dropped); a string
- *                    `trailing` is its unit; dragging its lead or icon sideways changes the number (`onScrubStart`, `onScrubEnd`)
- *   RailFieldMode    W or H with its sizing (`sizing: { modes, mode, onMode }`)
  *   RailAlignment    the alignment strips (`onAlign(axis, mode)`)
  *   RailPosition     alignment, X and Y, rotation, rotate 90 and the flips
- *   RailSizeRow      W and H (each with its sizing when given) and a trailing action
+ *   RailSizeRow      W and H (each with its sizing when given) and a trailing action; `link` draws the bridge between them
  *   RailLayout       the size row with Constrain proportions, then `children`
  *   RailAppearance   eye and blend in the head; opacity, corner radius and Independent corners
  *   RailHeaderActions  Use as mask, the boolean, Edit object
@@ -36,19 +36,21 @@ import {LabeledControlSection } from './SettingsPanel.jsx'
  *   RailStrokeLine   the stroke's position and weight, its settings and Individual sides
  */
 
-const num = readSum
+const HeadButton = ({ icon, label, lit, open, onClick, ...props }) => (lit == null
+  ? <Button iconOnly={icon} aria-label={label} aria-expanded={open} onClick={onClick} {...props} />
+  : <Toggle icon={icon} label={label} pressed={!!lit} onChange={() => onClick?.()} {...props} />)
 
-export const RailAct = ({ className = '', icon, label, lit, reason, ...props }) => {
-  const btn = <Button iconOnly={icon} aria-label={label} pressed={lit} {...props} disabled={!!reason || props.disabled} className={`size-4! rounded-xs ${className}`}/>
+export const RailAct = ({ className = '', reason, ...props }) => {
+  const btn = <HeadButton {...props} disabled={!!reason || props.disabled} className={`size-4! rounded-xs ${className}`}/>
   return reason ? <Tooltip label={reason}>{btn}</Tooltip> : btn
 }
-export const RailHeadAct = ({ icon, label, lit, reason, ...props }) => (
-  <Tooltip label={reason ?? label} triggerClassName="inline-flex">
-    <Button iconOnly={icon} aria-label={label} pressed={lit} {...props} disabled={!!reason || props.disabled} />
+export const RailHeadAct = ({ reason, ...props }) => (
+  <Tooltip label={reason ?? props.label} triggerClassName="inline-flex">
+    <HeadButton {...props} disabled={!!reason || props.disabled} />
   </Tooltip>
 )
 export const RailHeadSplit = ({ icon, label, menuLabel, open, reason, onClick, onMenu }) => (
-  <ButtonSplit variant="action" iconOnly={icon} size="xs" aria-label={label} tooltip={reason ?? label} menuLabel={menuLabel} menuOpen={open} disabled={!!reason} onClick={onClick} onMenu={onMenu} />
+  <ToolSplit variant="action" icon={icon} size="xs" label={label} tooltip={reason ?? label} menuLabel={menuLabel} menuOpen={open} disabled={!!reason} onClick={onClick} onMenu={onMenu} />
 )
 export const RailDim = ({ reason, children }) => (
   <Tooltip label={reason}>
@@ -58,26 +60,22 @@ export const RailDim = ({ reason, children }) => (
   </Tooltip>
 )
 
-export function RailFieldMode({ value, onCommit, lead, sizing, ...rest }) {
-  return <InputMode size="xs" prefix={lead} value={value} className="w-full" hug
-    modes={sizing.modes} mode={sizing.mode} modeTag={sizing.mode !== 'fixed'} onModeChange={sizing.onMode}
-    onCommit={(text) => { const n = num(text); if (n != null) onCommit?.(n) }} {...rest} />
-}
-export function RailField({ value, onCommit, lead, icon, trailing, ...rest }) {
-  const unit = typeof trailing === 'string'
-  const glued = unit && value !== '' && value != null
+const FIELD = { size: 'xs', className: 'w-full', hug: true, scrub: true }
+
+function SizeField({ value, onCommit, lead, sizing, ...rest }) {
+  const field = <Input {...FIELD} prefix={lead} value={value} onCommit={onSum(onCommit)} {...rest} />
+  if (!sizing) return field
+  const modes = sizing.modes.map((m) => (typeof m === 'string' ? { value: m, label: m } : m))
+  const picked = modes.find((m) => String(m.value) === String(sizing.mode))
+  const word = sizing.mode !== 'fixed' && picked?.label
   return (
-    <Input size="xs"
-      prefix={lead}
-      iconLeft={icon}
-      {...(glued ? {} : unit ? { suffix: trailing } : { slotRight: trailing })}
-      value={glued ? `${value}${trailing}` : value}
-      onCommit={(text) => { const n = num(text); if (n != null) onCommit?.(n) }}
-      className="w-full"
-      hug
-      scrub
-      {...rest}
-    />
+    <InputGroup size="xs" className="w-full">
+      <Input {...FIELD} scrub={false} className="min-w-0 flex-1 pr-0!" prefix={lead} value={value} onCommit={onSum(onCommit)} inputClassName={word ? 'kol-input-value--quiet' : ''} {...rest} />
+      <Menu align="end" aria-label={`${rest['aria-label']} sizing`} items={modes.map((m) => ({ label: m.label, checked: m === picked, onClick: () => sizing.onMode?.(m.value) }))}
+        trigger={({ props }) => (word
+          ? <Button size="xs" className="px-1.5!" {...props}>{word}</Button>
+          : <Button variant="primary" size="xs" iconOnly="chevron-down" iconSize={8} aria-label={picked?.label} className="w-5!" {...props} />)} />
+    </InputGroup>
   )
 }
 
@@ -85,45 +83,57 @@ const ALIGN_H = [['start', 'align-horizontal-left-solid', 'Align left'], ['cente
 const ALIGN_V = [['start', 'align-vertical-top-solid', 'Align top'], ['center', 'align-vertical-center-solid', 'Align vertical centers'], ['end', 'align-vertical-bottom-solid', 'Align bottom']]
 
 const ALIGN_ITEMS = [...ALIGN_H.map(([mode, icon, title]) => ({ axis: 'h', mode, icon, title })), ...ALIGN_V.map(([mode, icon, title]) => ({ axis: 'v', mode, icon, title }))]
-export function RailAlignment({ onAlign, reason }) {
+const MORE_KEYS = { tidy: '⌃⌥T', v: '⌃⌥V', h: '⌃⌥H' }
+export function RailMoreActions({ onDistribute, distributeReason, onTidy }) {
+  return (
+    <Menu align="end" aria-label="More actions" items={[
+      { label: 'Tidy up', icon: 'grid', kbd: MORE_KEYS.tidy, disabled: !onTidy, onClick: () => onTidy?.() },
+      { label: 'Distribute vertical spacing', icon: 'space-evenly-vertical', kbd: MORE_KEYS.v, disabled: !!distributeReason, tooltip: distributeReason, onClick: () => onDistribute('v') },
+      { label: 'Distribute horizontal spacing', icon: 'space-evenly-horizontal', kbd: MORE_KEYS.h, disabled: !!distributeReason, tooltip: distributeReason, onClick: () => onDistribute('h') },
+    ]}
+      trigger={({ open, props }) => <RailAct icon="space-evenly-vertical" label="More actions" open={open} data-more-actions {...props} />} />
+  )
+}
+
+export function RailAlignment({ onAlign, reason, onDistribute, distributeReason, onTidy }) {
+  const more = onDistribute ? <RailMoreActions onDistribute={onDistribute} distributeReason={distributeReason} onTidy={onTidy} /> : undefined
+  if (more) return <AlignmentGrid layout="strips" items={ALIGN_ITEMS} onAlign={onAlign} disabled={!!reason || !onAlign} trailing={more} />
   const grid = <AlignmentGrid layout="strips" items={ALIGN_ITEMS} onAlign={onAlign}/>
   return reason || !onAlign ? <RailDim reason={reason ?? 'Nothing to align to'}>{grid}</RailDim> : grid
 }
 
-export function RailPosition({ x, y, rotation = 0, onX, onY, onRotation, onAlign, alignReason, onRotate, onFlip, flipX = false, flipY = false, rotatable = true, alignable = true }) {
+export function RailPosition({ x, y, rotation = 0, onX, onY, onRotation, onAlign, alignReason, onDistribute, distributeReason, onRotate, onFlip, flipX = false, flipY = false, rotatable = true, alignable = true }) {
   const flips = [
     { icon: 'flip-horizontal', ariaLabel: 'Flip horizontal', pressed: flipX, onPress: () => onFlip?.('h') },
     { icon: 'flip-vertical', ariaLabel: 'Flip vertical', pressed: flipY, onPress: () => onFlip?.('v') },
   ]
   return (
     <LabeledControlSection variant="editor" label="Position">
-      {alignable && <RailAlignment onAlign={onAlign} reason={alignReason} />}
+      {alignable && <RailAlignment onAlign={onAlign} reason={alignReason} onDistribute={onDistribute} distributeReason={distributeReason} />}
       <FieldPair size="xs"
-        first={<RailField lead="X" aria-label="X position" value={Math.round(x ?? 0)} onCommit={(n) => onX(Math.round(n))} />}
-        second={<RailField lead="Y" aria-label="Y position" value={Math.round(y ?? 0)} onCommit={(n) => onY(Math.round(n))} />}
+        first={<Input {...FIELD} prefix="X" aria-label="X position" value={Math.round(x ?? 0)} onCommit={onSum((n) => onX(Math.round(n)))} />}
+        second={<Input {...FIELD} prefix="Y" aria-label="Y position" value={Math.round(y ?? 0)} onCommit={onSum((n) => onY(Math.round(n)))} />}
       />
       <FieldPair size="xs"
-        first={rotatable ? <RailField icon="angle" aria-label="Rotation" value={`${Math.round(rotation)}°`} onCommit={onRotation} /> : <ButtonGroup layout="joined" variant="icons" className="w-full" options={flips}/>}
-        second={rotatable ? <ButtonGroup layout="joined" variant="icons" className="w-full" options={[{ icon: 'rotate-object', ariaLabel: 'Rotate 90° right', onPress: onRotate }, ...flips]}/> : null}
+        first={rotatable ? <Input {...FIELD} iconLeft="angle" aria-label="Rotation" value={`${Math.round(rotation)}°`} onCommit={onSum(onRotation)} /> : <ButtonGroup variant="icons" className="w-full" options={flips}/>}
+        second={rotatable ? <ButtonGroup variant="icons" className="w-full" options={[{ icon: 'rotate-object', ariaLabel: 'Rotate 90° right', onPress: onRotate }, ...flips]}/> : null}
       />
     </LabeledControlSection>
   )
 }
 
-export function RailSizeRow({ w, h, onW, onH, sizing, trailing }) {
-  const F = (axis) => (sizing?.[axis] ? RailFieldMode : RailField)
-  const W = F('w'), H = F('h')
-  return <FieldPair size="xs"
-    first={<W lead="W" aria-label="Width" value={Math.round(w ?? 0)} onCommit={onW} sizing={sizing?.w} />}
-    second={<H lead="H" aria-label="Height" value={Math.round(h ?? 0)} onCommit={onH} sizing={sizing?.h} />}
+export function RailSizeRow({ w, h, onW, onH, sizing, link, trailing }) {
+  return <FieldPair size="xs" link={link}
+    first={<SizeField lead="W" aria-label="Width" value={Math.round(w ?? 0)} onCommit={onW} sizing={sizing?.w} />}
+    second={<SizeField lead="H" aria-label="Height" value={Math.round(h ?? 0)} onCommit={onH} sizing={sizing?.h} />}
     trailing={trailing}
   />
 }
 export function RailLayout({ w, h, onW, onH, locked = false, onLock, lockReason, sizing, children }) {
   return (
     <LabeledControlSection variant="editor" label="Layout">
-      <RailSizeRow w={w} h={h} onW={onW} onH={onH} sizing={sizing}
-        trailing={<RailAct icon="expand" label="Constrain proportions" lit={locked} onClick={onLock} reason={onLock ? undefined : lockReason ?? 'This layer has no size to keep'} />} />
+      <RailSizeRow w={w} h={h} onW={onW} onH={onH} sizing={sizing} link={locked}
+        trailing={<RailAct icon="aspect-ratio" label="Constrain proportions" lit={locked} className={locked ? 'bg-(--kol-ui-selected)! [&_.kol-btn-svg]:text-(--kol-ui-selected-ink)!' : ''} onClick={onLock} reason={onLock ? undefined : lockReason ?? 'This layer has no size to keep'} />} />
       {children}
     </LabeledControlSection>
   )
@@ -135,20 +145,20 @@ export function RailAppearance({ visible = true, onVisible, blendRef, blendLit =
   const mixed = radius == null || (Array.isArray(radii) && radii.some((r) => r !== radii[0]))
   const opacityMixed = opacity == null
   const corner = (i) => Math.round((Array.isArray(radii) ? radii[i] : radius) ?? 0)
-  const cornerField = ([i, icon, label]) => <RailField icon={icon} aria-label={label} value={corner(i)} onCommit={(n) => onRadii?.(i, Math.max(0, Math.round(n)))} />
-  const radiusField = <RailField icon="corner-independent" aria-label="Corner radius" value={mixed ? '' : Math.round(radius)} placeholder={mixed ? 'Mixed' : undefined} onCommit={(n) => onRadius?.(Math.max(0, Math.round(n)))} disabled={!onRadius} />
+  const cornerField = ([i, icon, label]) => <Input {...FIELD} iconLeft={icon} aria-label={label} value={corner(i)} onCommit={onSum((n) => onRadii?.(i, Math.max(0, Math.round(n))))} />
+  const radiusField = <Input {...FIELD} iconLeft="corner-independent" aria-label="Corner radius" value={mixed ? '' : Math.round(radius)} placeholder={mixed ? 'Mixed' : undefined} onCommit={onSum((n) => onRadius?.(Math.max(0, Math.round(n))))} disabled={!onRadius} />
   return (
     <LabeledControlSection variant="editor"
       label="Appearance"
       end={(
         <>
           <RailAct icon={visible ? 'eye-on' : 'eye-off'} label={visible ? 'Hide layer' : 'Show layer'} onClick={onVisible} />
-          <span ref={blendRef} className="inline-flex"><RailAct icon="paint-drop" label="Blend mode" lit={blendLit} onClick={onBlend} /></span>
+          <span ref={blendRef} className="inline-flex"><RailAct icon="paint-drop" label="Blend mode" open={!!blendLit} onClick={onBlend} /></span>
         </>
       )}
     >
       <FieldPair size="xs"
-        first={<RailField icon="opacity" aria-label="Opacity" value={opacityMixed ? '' : Math.round(opacity)} placeholder={opacityMixed ? 'Mixed' : undefined} trailing="%" onCommit={(n) => onOpacity?.(Math.min(100, Math.max(0, n)))} />}
+        first={<Input {...FIELD} iconLeft="opacity" aria-label="Opacity" value={opacityMixed ? '' : `${Math.round(opacity)}%`} placeholder={opacityMixed ? 'Mixed' : undefined} onCommit={onSum((n) => onOpacity?.(Math.min(100, Math.max(0, n))))} />}
         second={onRadius ? radiusField : <RailDim reason={radiusReason}>{radiusField}</RailDim>}
         trailing={<RailAct icon="corner-independent" label="Independent corners" lit={corners} onClick={() => setCorners((c) => !c)} reason={onRadii ? undefined : radiusReason} />}
       />
@@ -179,10 +189,10 @@ export function RailHeaderActions({ frame = false, mask = false, onMask, maskRea
 export function RailPaintField({ swatch, label, row, kind, lit, onOpen, actions }) {
   return (
     <FieldPair size="xs" span data-fill-row={row} data-paint-field={kind} trailing={actions} first={(
-      <Button variant="field" onClick={onOpen} aria-label={`Edit ${kind.toLowerCase()}`} aria-expanded={lit}
-        iconComponent={<span aria-hidden className="size-4 shrink-0 rounded-sm bg-cover bg-center" style={swatch} />}>
+      <RailFieldButton onClick={onOpen} aria-label={`Edit ${kind.toLowerCase()}`} aria-expanded={lit}
+        icon={<span aria-hidden className="size-4 shrink-0 rounded-sm bg-cover bg-center" style={swatch} />}>
         {label}
-      </Button>
+      </RailFieldButton>
     )} />
   )
 }
@@ -194,13 +204,13 @@ export function RailStrokeLine({ layer, canAlign, canSides, onPatch, settings, l
   const weight = layer.strokeWidth === null ? { value: '', placeholder: 'Mixed' } : { value: sw }
   const align = positions.length === 1 ? 'center' : layer.strokeAlign ?? (layer.type === 'path' ? 'center' : 'inside')
   const word = align[0].toUpperCase() + align.slice(1)
-  const side = ([i, name]) => <RailField lead={name[0]} aria-label={`${name} stroke weight`} value={sides[i]} onCommit={(n) => { const next = [...sides]; next[i] = Math.max(0, n); onPatch({ strokeSides: next }) }} />
+  const side = ([i, name]) => <Input {...FIELD} prefix={name[0]} aria-label={`${name} stroke weight`} value={sides[i]} onCommit={onSum((n) => { const next = [...sides]; next[i] = Math.max(0, n); onPatch({ strokeSides: next }) })} />
   return (
     <>
       <div ref={lineRef} data-stroke-line>
       <FieldPair size="xs"
-        first={canAlign ? <span className="flex w-full min-w-0"><Dropdown fused={false} tone="primary" ariaLabel="Stroke position" value={word} options={positions} onChange={(v) => onPatch({ strokeAlign: String(v).toLowerCase() })} className="w-full" /></span> : <RailField icon="line" aria-label="Stroke weight" {...weight} onCommit={(n) => onPatch({ strokeWidth: Math.max(0, n) })} />}
-        second={canAlign ? (sides ? null : <RailField icon="stroke-weight" aria-label="Stroke weight" {...weight} onCommit={(n) => onPatch({ strokeWidth: Math.max(0, n) })} />) : null}
+        first={canAlign ? <span className="flex w-full min-w-0"><MenuDropdown fused={false} variant="primary" ariaLabel="Stroke position" value={word} options={positions} onChange={(v) => onPatch({ strokeAlign: String(v).toLowerCase() })} className="w-full" /></span> : <Input {...FIELD} iconLeft="line" aria-label="Stroke weight" {...weight} onCommit={onSum((n) => onPatch({ strokeWidth: Math.max(0, n) }))} />}
+        second={canAlign ? (sides ? null : <Input {...FIELD} iconLeft="stroke-weight" aria-label="Stroke weight" {...weight} onCommit={onSum((n) => onPatch({ strokeWidth: Math.max(0, n) }))} />) : null}
         trailing={(
           <>
             {settings}

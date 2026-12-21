@@ -4,7 +4,7 @@ import { SwatchStack } from '@kolkrabbi/kol-component'
 export const title = 'Compact and square'
 export const text = '`compact` and `square` fit a 32 cell in a tool rail. `square` draws the stroke as a ring.'
 
-export default function SwatchStackVariant() {
+export default function Example() {
   const [fill, setFill] = useState('#F2C14E')
   const [stroke, setStroke] = useState('#1F3A5F')
   const [active, setActive] = useState('fill')

@@ -7,6 +7,6 @@ const AXES = [
   { tag: 'wdth', label: 'Width', min: 64, max: 172, value: 100 },
 ]
 
-export default function VariableLoaderBasic() {
+export default function Example() {
   return <VariableLoader src="/fonts/tg-typefaces/TGRotVF.woff2" name="TG Rot" axes={AXES} />
 }

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Button, Dropdown, Input, Textarea } from '@kolkrabbi/kol-component'
+import { Button, MenuDropdown, Input, Textarea } from '@kolkrabbi/kol-component'
 import { flow, frontmatter, paginateInDocument, printHtml, footLine, toDocxBlob, toMarkdown } from './index.js'
 
 /**
@@ -81,7 +81,7 @@ export default function PrintStudio({ studio = {}, logoSvg = '', logoPngUrl, met
       <aside className="flex flex-col gap-4 p-4 md:w-[380px] md:shrink-0 md:overflow-y-auto">
         <label className="flex flex-col gap-1">
           <span className="kol-mono-10 text-meta uppercase">Layout</span>
-          <Dropdown size="xs" value={layout} onChange={setLayout} ariaLabel="Layout"
+          <MenuDropdown size="xs" value={layout} onChange={setLayout} ariaLabel="Layout"
             options={[{ value: 'document', label: 'Document' }, ...templates.map((t) => ({ value: t.id, label: t.label }))]} />
         </label>
         {!template && (
@@ -99,7 +99,7 @@ export default function PrintStudio({ studio = {}, logoSvg = '', logoPngUrl, met
           </>
         )}
         <div className="flex flex-wrap gap-2">
-          <Button size="xs" variant="primary" onClick={printPdf} disabled={!sheetCount}>PDF</Button>
+          <Button size="xs" variant="inverse" onClick={printPdf} disabled={!sheetCount}>PDF</Button>
           <Button size="xs" onClick={saveDocx} disabled={!!template || !pages.length}>DOCX</Button>
           <Button size="xs" onClick={saveMd} disabled={!!template || !md.trim()}>MD</Button>
         </div>

@@ -3,7 +3,7 @@ import { Skeleton } from '@kolkrabbi/kol-component'
 export const title = 'Avatar'
 export const text = 'A person while they load, as an Avatar beside a name and a line.'
 
-export default function SkeletonAvatar() {
+export default function Example() {
   return (
     <div className="flex items-center gap-3">
       <Skeleton className="size-10 rounded-full" />

@@ -1,6 +1,6 @@
+import Button from '../atoms/Button.jsx'
 import { createContext, useContext } from 'react'
 import { IconLoader } from '@kolkrabbi/kol-icons'
-import ActionButton from './ActionButton.jsx'
 import { Tooltip } from '../utilities/Popover.jsx'
 import { useModal } from './Modal.jsx'
 import formatSize from '../utilities/formatSize.js'
@@ -48,8 +48,8 @@ function AppPlate({ name, verbs, onSettings }) {
   const ask = useAsk()
   return (
     <div className="flex h-full flex-col items-center justify-between" onClick={(e) => e.stopPropagation()}>
-      {onSettings && <ActionButton chrome="inline" size="xs" icon="settings-01" confirmIcon="settings-01" label="Settings" onAction={onSettings} />}
-      {verbs?.remove && <ActionButton chrome="inline" size="xs" icon="trash" confirmIcon="trash" label="Delete" onAction={() => ask.remove(name, verbs)} />}
+      {onSettings && <Button variant="ghost" iconOnly="settings-01" aria-label="Settings" onClick={onSettings} />}
+      {verbs?.remove && <Button variant="ghost" iconOnly="trash" aria-label="Delete" onClick={() => ask.remove(name, verbs)} />}
     </div>
   )
 }
@@ -85,7 +85,7 @@ export function useAppItem(variant, { title, verbs, download, menuItems, date, s
     date: dateText,
     size: sizeText,
     media: typeof media === 'string' ? <img src={media} alt={title ?? ''} className="size-full object-cover" /> : media ?? placeholder,
-    control: download ? <ActionButton chrome="media" icon="download" confirmIcon="check" label="Download" confirmLabel="Downloaded" onAction={(e) => { e?.stopPropagation(); return download(e) }} /> : undefined,
+    control: download ? <Button variant="primary" size="md" iconOnly="download" confirmIcon="check" aria-label="Download" onClick={(e) => { e?.stopPropagation(); return download(e) }} /> : undefined,
     controlStart: mark?.icon ? (
       <Tooltip label={mark.label}>
         <span className="kol-media-control" role="img" aria-label={mark.label} style={{ cursor: 'default' }}>
@@ -93,11 +93,11 @@ export function useAppItem(variant, { title, verbs, download, menuItems, date, s
         </span>
       </Tooltip>
     ) : onInsert && !row ? (
-      <ActionButton chrome="media" icon="plus" confirmIcon="check" label="Insert" confirmLabel="Inserted" onAction={(e) => { e?.stopPropagation(); return onInsert(e) }} />
+      <Button variant="primary" size="md" iconOnly="plus" confirmIcon="check" aria-label="Insert" onClick={(e) => { e?.stopPropagation(); return onInsert(e) }} />
     ) : undefined,
     actions: openInfo || verbs?.remove || (onInsert && row) ? (
       <div className="flex h-full items-stretch gap-2">
-        {onInsert && row && <div className="flex items-center" onClick={(e) => e.stopPropagation()}><ActionButton chrome="inline" size="xs" icon="plus" confirmIcon="check" label="Insert" confirmLabel="Inserted" onAction={(e) => { e?.stopPropagation(); return onInsert(e) }} /></div>}
+        {onInsert && row && <div className="flex items-center" onClick={(e) => e.stopPropagation()}><Button variant="ghost" iconOnly="plus" confirmIcon="check" aria-label="Insert" onClick={(e) => { e?.stopPropagation(); return onInsert(e) }} /></div>}
         {(openInfo || verbs?.remove) && <AppPlate name={title} verbs={verbs} onSettings={openInfo} />}
       </div>
     ) : undefined,

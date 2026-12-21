@@ -3,12 +3,14 @@ import { IconLoader } from '@kolkrabbi/kol-icons'
 import Button from '../atoms/Button.jsx'
 import Input from '../atoms/Input.jsx'
 import ColorInputRow from '../molecules/ColorInputRow.jsx'
-import Dropdown from '../molecules/Dropdown.jsx'
-import Slider from '../molecules/Slider.jsx'
+import MenuDropdown from '../molecules/MenuDropdown.jsx'
+import ControlGroup from '../molecules/ControlGroup.jsx'
+import FieldPair from '../molecules/FieldPair.jsx'
+import ControlSlider from '../molecules/ControlSlider.jsx'
 import TabsRow from '../molecules/TabsRow.jsx'
 import ToggleGroup from '../molecules/ToggleGroup.jsx'
 import { PopoverPanel, Tooltip } from '../utilities/Popover.jsx'
-import { PopoverSolid } from './ColorPicker.jsx'
+import { PopoverSolid } from './PopoverPaint.jsx'
 import { RailAct, RailStrokeLine } from './RailSections.jsx'
 import { LabeledControlSection } from './SettingsPanel.jsx'
 
@@ -64,7 +66,7 @@ function EndGlyph({ end, start }) {
 /** EndPointSelect — One line end's dropdown. */
 export function EndPointSelect({ end, start = false, onChange, className = '' }) {
   return (
-    <Dropdown fused={false} ariaLabel={start ? 'Start point' : 'End point'} value={end}
+    <MenuDropdown fused={false} ariaLabel={start ? 'Start point' : 'End point'} value={end}
       options={Object.keys(END_WORDS).map((k) => ({ value: k, label: <span className="flex items-center gap-2"><EndGlyph end={k} start={start} /><span data-end-word>{END_WORDS[k]}</span></span> }))}
       onChange={onChange} className={`[&_[data-end-word]]:hidden ${className}`} />
   )
@@ -80,7 +82,6 @@ function EndPointsPair({ ends, onChange }) {
 
 export const ENDS = [['flat', 'cap-butt', 'Flat'], ['round', 'cap-round', 'Round'], ['square', 'cap-square', 'Square']]
 export const JOINS = [['miter', 'join-miter', 'Miter'], ['round', 'join-round', 'Round'], ['bevel', 'join-bevel', 'Bevel']]
-const SIDES = [['1', 'align-horizontal-left', 'Left of the line'], ['0', 'align-horizontal-center', 'On the line'], ['-1', 'align-horizontal-right', 'Right of the line']]
 const ALIGNS = ['Inside', 'Center', 'Outside']
 
 const BRUSH_WORDS = { taper: 'Taper', blob: 'Blob', ribbon: 'Ribbon', chisel: 'Chisel', dot: 'Dot', dash: 'Dash', cross: 'Cross', leaf: 'Leaf' }
@@ -137,7 +138,7 @@ function StrokeRail({ value = {}, onChange, brushes }) {
       <RailStrokeLine lineRef={line} canAlign positions={ALIGNS}
         layer={{ type: 'rect', strokeWidth: value.weight ?? 1, strokeAlign: align }}
         onPatch={(p) => onChange?.(p.strokeAlign ? { align: p.strokeAlign } : { weight: p.strokeWidth })}
-        settings={<RailAct icon="sliders-rows" label="Stroke settings" lit={open} onClick={() => setOpen(!open)} />} />
+        settings={<RailAct icon="sliders-rows" label="Stroke settings" open={open} onClick={() => setOpen(!open)} />} />
       {value.ends && <EndPointsPair ends={value.ends} onChange={(ends) => onChange?.({ ends })} />}
       <StrokeSettings anchor={line} open={open} onClose={() => setOpen(false)} value={value} brushes={brushes} onChange={onChange} />
     </LabeledControlSection>
@@ -148,7 +149,7 @@ function StrokeSettings({ anchor, open, onClose, value = { style: 'Solid', join:
   const mode = value.mode ?? 'basic'
   const dyn = value.dynamic, br = value.brush
   const slider = (label, v, set, max = 100, min = 0) => (
-    <Row label={label}><Slider variant="minimal" readout="input" className="min-w-0 flex-1" aria-label={label} min={min} max={max} step={1} value={v} onChange={(n) => set(Math.round(n))} /></Row>
+    <Row label={label}><ControlGroup className="min-w-0 flex-1" aria-label={label} min={min} max={max} step={1} value={v} onChange={(n) => set(Math.round(n))}><ControlSlider /></ControlGroup></Row>
   )
   const p = value.profile
   const profiles = p && [...Object.keys(PRESET_SAMPLES).map((k) => ({ value: k, label: <ProfileGlyph samples={k === p.key ? p.samples : PRESET_SAMPLES[k]} title={PRESET_WORDS[k]} /> })),
@@ -169,10 +170,10 @@ function StrokeSettings({ anchor, open, onClose, value = { style: 'Solid', join:
         {mode === 'brush' && (
           <>
             <Row label="Brush">
-              <Dropdown fused={false} ariaLabel="Brush" value={br.brush} options={brushes.map((b) => ({ value: b.value, label: <BrushGlyph brush={b.value} body={b.body} /> }))} onChange={(brush) => onChange?.({ brush: { brush } })} className="w-full" />
+              <MenuDropdown fused={false} ariaLabel="Brush" value={br.brush} options={brushes.map((b) => ({ value: b.value, label: <BrushGlyph brush={b.value} body={b.body} /> }))} onChange={(brush) => onChange?.({ brush: { brush } })} className="w-full" />
             </Row>
             <Row label="Direction">
-              <ToggleGroup track ariaLabel="Direction" className="w-full" value={br.direction} onChange={(direction) => onChange?.({ brush: { direction } })}
+              <ToggleGroup ariaLabel="Direction" className="w-full" value={br.direction} onChange={(direction) => onChange?.({ brush: { direction } })}
                 options={DIRECTIONS.map(([v, icon, label]) => ({ value: v, icon, ariaLabel: label }))} />
             </Row>
             {scatter && (
@@ -185,12 +186,12 @@ function StrokeSettings({ anchor, open, onClose, value = { style: 'Solid', join:
         )}
         {mode !== 'brush' && (
           <Row label="Style">
-            <Dropdown fused={false} ariaLabel="Stroke style" value={value.style ?? 'Solid'} options={Object.keys(STYLES).map(styleOption)} onChange={(style) => onChange?.({ style })} className="flex-1" />
+            <MenuDropdown fused={false} ariaLabel="Stroke style" value={value.style ?? 'Solid'} options={Object.keys(STYLES).map(styleOption)} onChange={(style) => onChange?.({ style })} className="flex-1" />
           </Row>
         )}
         {profiles && (
           <Row label="Width profile">
-            <Dropdown fused={false} ariaLabel="Width profile" value={p.key} options={profiles} onChange={(key) => key !== 'custom' && onChange?.({ profile: key })} className="w-full" />
+            <MenuDropdown fused={false} ariaLabel="Width profile" value={p.key} options={profiles} onChange={(key) => key !== 'custom' && onChange?.({ profile: key })} className="w-full" />
             <Button iconOnly="flip-horizontal" aria-label="Flip width profile" disabled={p.key === 'uniform'} onClick={() => onChange?.({ flip: true })} />
           </Row>
         )}
@@ -203,7 +204,7 @@ function StrokeSettings({ anchor, open, onClose, value = { style: 'Solid', join:
         {mode !== 'brush' && (<>
           <div className="-mx-4 my-1 h-px bg-(--kol-oq-08)" />
           <Row label="Join">
-            <ToggleGroup track ariaLabel="Join" className="w-full" value={value.join ?? 'miter'} onChange={(join) => onChange?.({ join })}
+            <ToggleGroup ariaLabel="Join" className="w-full" value={value.join ?? 'miter'} onChange={(join) => onChange?.({ join })}
               options={JOINS.map(([v, icon, label]) => ({ value: v, icon, ariaLabel: label }))} />
           </Row>
           <Row label="Miter angle">
@@ -219,7 +220,7 @@ function StrokeSettings({ anchor, open, onClose, value = { style: 'Solid', join:
 const r1 = (v) => Math.round(v * 10) / 10
 const toNum = (raw) => { const n = parseFloat(raw); return Number.isFinite(n) ? n : null }
 const Pick = ({ label, set, value, onChange }) => (
-  <ToggleGroup track ariaLabel={label} className="w-full" value={value} onChange={onChange}
+  <ToggleGroup ariaLabel={label} className="w-full" value={value} onChange={onChange}
     options={set.map(([v, icon, word]) => ({ value: v, icon, ariaLabel: word }))} />
 )
 function NibField({ value, onCommit, trailing, ...rest }) {
@@ -237,33 +238,27 @@ const Dim = ({ reason, children }) => (
   </Tooltip>
 )
 
+const SIDE_WORDS = [['1', 'Left'], ['0', 'Center'], ['-1', 'Right']]
 function StrokeNib({ size = {}, onSize, side, onSide, end, onEnd, join, onJoin, corners }) {
   const { W, H } = size
   const sizeField = (which, label) => (
-    <NibField aria-label={label} value={W == null ? '' : String(r1(which === 'W' ? W : H))} placeholder="Mixed" data-stroke-size={which}
+    <NibField aria-label={label} prefix={which} value={W == null ? '' : String(r1(which === 'W' ? W : H))} placeholder="Mixed" data-stroke-size={which}
       onCommit={(v) => v > 0 && onSize?.(which, v)} />
   )
   const joins = <Pick label="Corners" set={JOINS} value={join ?? ''} onChange={onJoin} />
+  const sideNow = side == null ? 'Mixed' : String(Math.sign(side))
   return (
     <LabeledControlSection variant="editor" label="Stroke">
-      <div className="flex flex-col gap-2" data-stroke-panel>
-        <div className="flex items-center gap-2">
-          <Tooltip label="Width"><span className="flex size-4 shrink-0 rotate-90 text-(--kol-oq-64)"><IconLoader name="arrows-vertical" size={16} /></span></Tooltip>
-          <span className="min-w-0 flex-1">{sizeField('W', 'Stroke width')}</span>
-          <Tooltip label="Height"><span className="flex size-4 shrink-0 text-(--kol-oq-64)"><IconLoader name="arrows-vertical" size={16} /></span></Tooltip>
-          <span className="min-w-0 flex-1">{sizeField('H', 'Stroke height')}</span>
-        </div>
-        <div className="flex items-center gap-2">
-          <div className="flex w-[78px] shrink-0" data-stroke-side>
-            <ToggleGroup track ariaLabel="Side of the line" className="w-full min-w-0" value={side == null ? '' : String(Math.sign(side))}
-              onChange={(v) => onSide?.(Number(v) || null)}
-              options={SIDES.map(([v, icon, word]) => ({ value: v, icon, ariaLabel: word }))} />
-          </div>
-          <NibField aria-label="Side, percent" trailing="%" value={side == null ? '' : String(Math.round(side * 100))} placeholder="Mixed" className="w-[74px]! shrink-0" data-stroke-pos
-            onCommit={(v) => onSide?.(Math.max(-1, Math.min(1, v / 100)) || null)} />
-        </div>
-        <div className="mx-auto w-[78px]" data-stroke-ends><Pick label="Ends" set={ENDS} value={end ?? ''} onChange={onEnd} /></div>
-        <div className="mx-auto w-[78px]" data-stroke-corners>{corners ? joins : <Dim reason="This letter's lines have no corners">{joins}</Dim>}</div>
+      <div className="contents" data-stroke-panel>
+        <FieldPair size="xs" first={sizeField('W', 'Stroke width')} second={sizeField('H', 'Stroke height')} />
+        <FieldPair size="xs"
+          first={<span className="flex w-full min-w-0" data-stroke-side><MenuDropdown fused={false} variant="primary" ariaLabel="Side of the line" className="w-full"
+            value={sideNow} options={SIDE_WORDS.map(([value, label]) => ({ value, label }))} onChange={(v) => onSide?.(Number(v) || null)} /></span>}
+          second={<NibField aria-label="Side, percent" trailing="%" value={side == null ? '' : String(Math.round(side * 100))} placeholder="Mixed" data-stroke-pos
+            onCommit={(v) => onSide?.(Math.max(-1, Math.min(1, v / 100)) || null)} />} />
+        <FieldPair size="xs"
+          first={<span className="flex w-full min-w-0" data-stroke-ends><Pick label="Ends" set={ENDS} value={end ?? ''} onChange={onEnd} /></span>}
+          second={<span className="flex w-full min-w-0" data-stroke-corners>{corners ? joins : <Dim reason="This letter's lines have no corners">{joins}</Dim>}</span>} />
       </div>
     </LabeledControlSection>
   )

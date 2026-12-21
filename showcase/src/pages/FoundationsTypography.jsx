@@ -1,6 +1,7 @@
 import { createRef } from 'react'
 import { Table } from '@kolkrabbi/kol-component'
-import { DocHeader, DocSection, usePageMeta } from '@kolkrabbi/kol-workshop'
+import { DocHeader, DocSection } from '@kolkrabbi/kol-workshop'
+import { usePageMeta } from '@kolkrabbi/kol-shell'
 import { relatedDocs } from '../nav/vault.js'
 import { LiveValue, LiveClassValue, LiveNodeValue, LiveNodeFace } from '../lib/resolve-css-var.jsx'
 import { TYPOGRAPHY_SECTIONS } from '../data/typography.js'

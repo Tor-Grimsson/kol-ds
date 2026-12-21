@@ -11,6 +11,6 @@ const SOURCE = `# Heading one
 
 A paragraph of body text, with words in **bold** and in *italic*, and [a link](#text-styles) to another page.`
 
-export default function RichTextStyles() {
+export default function Example() {
   return <MarkdownBody variant="article" source={SOURCE} className="w-full max-w-md" />
 }

@@ -20,7 +20,7 @@ export const Paged = () => {
 
 export const WithFooter = () => (
   <QuickLookFrame title="voice.wav" meta="2.1 MB · 0:42" onClose={() => {}}
-    footer={<div style={{ display: 'flex', alignItems: 'center', height: '100%', padding: '0 16px' }}><Button variant="nav" size="sm" iconOnly="play" aria-label="Play" /></div>}>
+    footer={<div style={{ display: 'flex', alignItems: 'center', height: '100%', padding: '0 16px' }}><Button variant="ghost" size="sm" iconOnly="play" aria-label="Play" /></div>}>
     <FileIcon ext="wav" glyph="music-note" className="w-[160px] m-16" />
   </QuickLookFrame>
 )

@@ -5,7 +5,7 @@ export const text = 'Long lines scroll sideways. `wrap` turns them at the edge, 
 
 const CODE = `node scripts/export-prints.mjs --sizes sm,md,lg --quality 86 --format avif,webp --out public/prints --clean`
 
-export default function CodeBlockWrap() {
+export default function Example() {
   return (
     <div className="flex w-full max-w-lg flex-col gap-4 [&_.kol-codeblock-wrapper]:m-0">
       <CodeBlock filename="Scrolls" language="bash" code={CODE} />

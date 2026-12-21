@@ -27,7 +27,7 @@ export default function SortableGrid({ items = [], getId = (it) => it.id, render
       {items.map((item, i) => {
         const handle = onReorder ? (
           <Button
-            variant="nav" size="xs" iconOnly="drag-handle" aria-label="Drag to reorder"
+            variant="ghost" size="xs" iconOnly="drag-handle" aria-label="Drag to reorder"
             className="kol-sortable-handle"
             draggable
             onDragStart={(e) => { e.dataTransfer.setData(TYPE, String(i)); e.dataTransfer.effectAllowed = 'move'; setDrag(i) }}

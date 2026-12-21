@@ -414,7 +414,7 @@ function ContentCardRecord({ file, media, meta, onOpen, onSelect, selected = fal
         )}
         <span className="absolute top-4 right-4 flex gap-1">
           {onDownload && <Tooltip label="Download"><Button iconOnly="download" aria-label="Download" onClick={stop(onDownload)} onDoubleClick={(e) => e.stopPropagation()} className="kol-content-card-on-panel size-6!" /></Tooltip>}
-          {onStar && <Toggle plain icon="star" iconOn="star-solid" label="Star" title={file.starred ? 'Unstar' : 'Star'} tone="starred" pressed={!!file.starred} onChange={() => onStar(file)} onDoubleClick={(e) => e.stopPropagation()} className={`kol-content-card-on-panel ${file.starred ? '' : 'invisible group-hover:visible group-focus-within:visible group-data-selected:visible [@media(hover:none)]:visible'}`} data-file-star />}
+          {onStar && <Toggle variant="plain" icon="star" iconOn="star-solid" label="Star" title={file.starred ? 'Unstar' : 'Star'} color="starred" pressed={!!file.starred} onChange={() => onStar(file)} onDoubleClick={(e) => e.stopPropagation()} className={`kol-content-card-on-panel ${file.starred ? '' : 'invisible group-hover:visible group-focus-within:visible group-data-selected:visible [@media(hover:none)]:visible'}`} data-file-star />}
         </span>
       </div>
       <div className={`kol-content-card-foot flex h-[59px] shrink-0 items-center gap-3 border-t px-4 py-3 ${ratio ? 'absolute inset-x-0 bottom-0 bg-inherit' : ''}`}>

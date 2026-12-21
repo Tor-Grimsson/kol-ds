@@ -31,6 +31,8 @@ import { IconLoader } from '@kolkrabbi/kol-icons'
 >
 > **`variant` is back in 0.60.0 (2026-11-01), as a pointer and not as a cut.** `<IconLoader name="cloud-storm" variant="solid" />` renders the drawn twin `cloud-storm-solid`. A name with no `-solid` twin renders its outline, and the `-solid` names still resolve on their own. No parallel tree comes back: a solid exists only where it was drawn (72 pairs today). In Figma each pair is one component set with `variant=outline|solid`.
 
+- **`scale="large"`** draws an icon's larger drawing in the same size: `<IconLoader name="play" scale="large" />`. `play` and `pause` have one, stored as `play-large` and `pause-large`; any other icon draws as it is. A part that takes an icon by name (ToolSplit, a Menu row, Button) takes this element in its place.
+
 ## Search tags
 
 ```js

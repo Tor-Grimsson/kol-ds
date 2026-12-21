@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { ShellHeader } from '@kolkrabbi/kol-framework'
-import { ShellNavColumn, ShellRail, RightRail } from '@kolkrabbi/kol-workshop'
+import { ShellNavColumn, ShellRail, RightRail } from '@kolkrabbi/kol-shell'
 import { TabsRow } from '@kolkrabbi/kol-component'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 

@@ -1,5 +1,19 @@
 # @kolkrabbi/kol-icons
 
+## 0.84.0 — 2026-12-21
+
+- New `paint-solid`, `paint-pattern` and `paint-image`, in the frame `paint-gradient` and `paint-video` have. New `rotate-object-right`. `paint-solid`, `paint-pattern` and `paint-image` were old names for `paint-bucket`, `grid-three-by-three` and `image`; they now draw their own icons.
+- `rotate-object` fills the 18 by 18 keyline, centered (15 by 17 before). `swap` is 16 by 15, a little smaller so the two look the same size (14 by 14 before).
+- New `dots-hexagonal`: ten dots in three rows, the middle row moved half a step.
+- An icon stays on the page while its part redraws. It was taken out and put back every time, which made dragging slow on a large page.
+- BREAKING: the old names are gone: `Icon`. Each one's replacement is in `docs/operations/01-release/04-retirements.md` under Dropped 2026-12-20.
+- `layer-text` is retired: it was `font` drawn smaller. `layer-text` and `tool-text` still work and draw `font`.
+- The player icons are redrawn from one triangle and one bar, 16 high (14.6 before), and the wide ones use the box: `rewind` and `fast-forward` are 22 wide (plan-2026-12-19-button-seven-looks 5.3 and 7.2): `play`, `play-reverse`, `pause`, `stop`, `rewind`, `fast-forward`, `reverse`, `skip-start`, `skip-end`, their `-solid`, `step-back` and `step-forward`. `skip-back`, `skip-forward` and their `-solid` names draw the steps.
+- `aspect-ratio` is a square, 18 by 18 (20 by 16 before).
+- New `record` and `record-solid`, the circle. `IconLoader` takes `scale="large"`, a larger drawing in the same size: `play` and `pause` have one, 18.5 high, outline and solid. `preview`, `preview-pause` and their `-solid` are old names for them.
+- `expand` is redrawn 18 across, as large as `pointer-node`; it was 12.
+- `tool-select` draws `pointer-node`; it was `pointer`.
+
 ## 0.83.0 — 2026-12-19
 
 - `corner-top-left`, `corner-top-right`, `corner-bottom-left` and `corner-bottom-right` are redrawn as one round quarter (radius 12, legs 3), as in `corner-independent`; they read as a bracket before.

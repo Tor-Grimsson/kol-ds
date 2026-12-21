@@ -1,5 +1,26 @@
 # @kolkrabbi/kol-hardware
 
+## 0.14.0 — 2026-12-21
+
+- ControlKnob has the looks drawn on the demo page: `variant` is `flat` (the default), `cap`, `scalloped`, `bar`, `chickenhead` or `wheel`, with `finish` (`dark`, `light`, `outline`), `pointer`, `color`, `glow` and `endless`. `size` is `xs` 24, `md` 40 or `lg` 64. Drag up to turn it up, sideways on the wheel. `panel` stays as it was.
+- `variant="dial"` is gone: it draws `flat` and warns once. A number for `size` warns once and takes the nearest size. The dial's `label` and `formatValue` are gone (`formatValue` warns once); a ControlGroup puts the label and the value beside it.
+- `ControlKnobGroup` (new): a ControlKnob with marks around it (`scale` `ticks`, `numbers` or `led`, with `marks`, `ends`, `side`, `ring`, `endless`), or a `range` of two points on its ring. In a ControlGroup its fields sit on the marks, and on the wheel and with `limits` the value shows in a tooltip while you turn it and for ten seconds after.
+- BREAKING: the panel knob's sizes shift one name down: 24, 32, 40 and 64 are `xs`, `sm`, `md` and `lg` (they were `sm`, `md`, `lg` and `xl`). The default is still 24. Every module here is moved over; a `size` of your own on `variant="panel"`, KnobCv or ModuleKnob needs the new name.
+- Needs the kol-component released with it: ControlKnob draws with its `utilities/Lights` and ControlKnobGroup uses ControlGroup's field.
+- `Knob` is `ControlKnob`, with the same props, an `id` and an `aria-label`. The old name warns for a release.
+- SliderCv, ParamSheet and the envelope's zoom use kol-component's ControlSlider and ControlGroup. Needs the kol-component released with it.
+- BREAKING: the old names are gone: `Fader`, `PanelLabel`, `IconButton`, `IconButtonSelect` and `Toggle`. Each one's replacement is in `docs/operations/01-release/04-retirements.md` under Dropped 2026-12-20.
+- **The knob lives here**, with both its looks and the same props as kol-component's. It is the dial unless `variant="panel"`; the old `Knob` of this package took the label's place as `variant`, which is `labelPlacement`.
+- `IconButton` is `LedKey`, `IconButtonSelect` is `LedKeyGrid` and `Toggle` is `LedToggle`. They look the same; the old names warn.
+- ModuleRaster and ModuleRecorder use the new Stepper; in ModuleRaster it has its own line above the knobs. Needs the kol-component and kol-theme released with it.
+
+## 0.13.8 — 2026-12-19
+
+- ModuleRecorder's record button is `variant="danger"`, Button's name for the red look again.
+- ModuleOscilloscope's icon button is a ghost Button; it looks the same.
+- SignalReference's buttons use `aria-expanded` while open.
+- Needs kol-component >=0.459.0 and kol-theme >=0.300.0.
+
 ## 0.13.7 — 2026-12-19
 
 - Every Button here passes `variant` in place of `tone` (outline, ghost, and `primary` as `secondary`, the same look), so a rack page shows no KOL warning (HardwareButtonTone, kol-fxr). Peer `@kolkrabbi/kol-component` >=0.457.0.

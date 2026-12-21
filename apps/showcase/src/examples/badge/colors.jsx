@@ -5,7 +5,7 @@ export const text = 'Set `color` to one of the palette\'s colors, to tell kinds 
 
 const KINDS = [['blue', 'Photo'], ['green', 'Audio'], ['yellow', 'Draft'], ['orange', 'Print'], ['red', 'Video'], ['purple', 'Type'], ['teal', 'Data']]
 
-export default function BadgeColors() {
+export default function Example() {
   return (
     <div className="flex flex-wrap items-center justify-center gap-2">
       {KINDS.map(([color, label]) => <Badge key={color} color={color}>{label}</Badge>)}

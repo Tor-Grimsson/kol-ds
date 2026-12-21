@@ -1,13 +1,13 @@
 import { useState } from 'react'
 import { ToggleGroup } from '@kolkrabbi/kol-component'
 
-const STYLES = [
-  { value: 'bold', icon: 'bold', ariaLabel: 'Bold' },
-  { value: 'italic', icon: 'italic', ariaLabel: 'Italic' },
-  { value: 'underline', icon: 'underline', ariaLabel: 'Underline' },
+const ALIGN = [
+  { value: 'left', icon: 'text-align-left', ariaLabel: 'Left' },
+  { value: 'center', icon: 'text-align-center', ariaLabel: 'Center' },
+  { value: 'right', icon: 'text-align-right', ariaLabel: 'Right' },
 ]
 
-export default function ToggleGroupBasic() {
-  const [on, setOn] = useState(['bold', 'italic'])
-  return <ToggleGroup size="md" multiple ariaLabel="Style" options={STYLES} value={on} onChange={setOn} />
+export default function Example() {
+  const [align, setAlign] = useState('left')
+  return <ToggleGroup size="md" ariaLabel="Alignment" options={ALIGN} value={align} onChange={setAlign} />
 }

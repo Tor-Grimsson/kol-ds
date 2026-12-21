@@ -11,7 +11,7 @@ const SECTIONS = [
   { id: 'colour', heading: 'The colour', body: 'Ink and paper first, then a few accents that each mean one thing.' },
 ]
 
-export default function InThisArticle() {
+export default function Example() {
   const body = useRef(null)
   const [at, setAt] = useState(0)
   const onScroll = () => {

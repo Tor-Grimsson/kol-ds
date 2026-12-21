@@ -3,7 +3,7 @@ title: Compositions
 type: index
 status: active
 created: 2026-08-01
-updated: 2026-12-05
+updated: 2026-12-21
 description: The layers built above components
 tags:
   - domain/compositions

@@ -4,13 +4,14 @@ import Input from '../atoms/Input.jsx'
 import ToggleGroup from '../molecules/ToggleGroup.jsx'
 import ColorInputRow from '../molecules/ColorInputRow.jsx'
 import DividerLabel from '../molecules/DividerLabel.jsx'
-import Dropdown from '../molecules/Dropdown.jsx'
+import MenuDropdown from '../molecules/MenuDropdown.jsx'
 import LabeledControl from '../molecules/LabeledControl.jsx'
-import Slider from '../molecules/Slider.jsx'
+import ControlGroup from '../molecules/ControlGroup.jsx'
+import ControlSlider from '../molecules/ControlSlider.jsx'
 import TabsRow from '../molecules/TabsRow.jsx'
 import { PopoverPanel, Tooltip } from '../utilities/Popover.jsx'
 
-/* taxonomy-ok: organism — composes PopoverPanel, TabsRow, LabeledControl, ButtonGroup, Slider, Dropdown and ColorInputRow */
+/* taxonomy-ok: organism — composes PopoverPanel, TabsRow, LabeledControl, ButtonGroup, ControlSlider, MenuDropdown and ColorInputRow */
 /**
  * PopoverTypeSettings — A text layer's type settings. a text layer's Type settings beside a rail, from kol-fxr's
  * `editor/shell/properties/Typography.jsx` (kol-ds-ui plan-2026-12-09-fxr-forks-home 3.12): the type settings. Three
@@ -84,12 +85,10 @@ function Underline({ layer, set, patch, underline: u, picker }) {
           <TabsRow variant="track" className={TABS} onChange={(v) => set('underlineStyle', v === 'solid' ? undefined : v)} value={u.style} tabs={STYLE_TABS} />
         </Row>
         <LabeledControl label="Thickness">
-          <Slider variant="minimal" readout="input" className="min-w-0 flex-1" aria-label="Underline thickness" min={0.5} max={20} step={0.01}
-            value={pct(u.thickness ?? u.auto.thickness)} formatValue={(v) => (u.thickness == null ? 'Auto' : `${v}%`)} onChange={(v) => metric('Thickness', v)} />
+          <ControlGroup className="min-w-0 flex-1" aria-label="Underline thickness" min={0.5} max={20} step={0.01} value={pct(u.thickness ?? u.auto.thickness)} formatValue={(v) => (u.thickness == null ? 'Auto' : `${v}%`)} onChange={(v) => metric('Thickness', v)}><ControlSlider /></ControlGroup>
         </LabeledControl>
         <LabeledControl label="Offset">
-          <Slider variant="minimal" readout="input" className="min-w-0 flex-1" aria-label="Underline offset" min={0} max={25} step={0.01}
-            value={pct(u.offset ?? u.auto.offset)} formatValue={(v) => (u.offset == null ? 'Auto' : `${v}%`)} onChange={(v) => metric('Offset', v)} />
+          <ControlGroup className="min-w-0 flex-1" aria-label="Underline offset" min={0} max={25} step={0.01} value={pct(u.offset ?? u.auto.offset)} formatValue={(v) => (u.offset == null ? 'Auto' : `${v}%`)} onChange={(v) => metric('Offset', v)}><ControlSlider /></ControlGroup>
         </LabeledControl>
         <Row label="Skip ink"><OffOn on={!!layer.underlineSkipInk} onChange={(v) => set('underlineSkipInk', v || undefined)} /></Row>
         <Row label="Color">
@@ -130,7 +129,7 @@ function Basics({ layer, set, cases, onMore }) {
       </Row>
       <Row label="Truncate text"><OffOn on={!!layer.truncate} onChange={(v) => set('truncate', v)} /></Row>
       <Row label="Wrap style">
-        <Dropdown fused={false} ariaLabel="Wrap style" value={layer.wrap === 'balance' ? 'balance' : 'auto'} options={[{ value: 'auto', label: 'Auto' }, { value: 'balance', label: 'Balanced' }]} onChange={(v) => set('wrap', v === 'auto' ? undefined : v)} className="w-full" />
+        <MenuDropdown fused={false} ariaLabel="Wrap style" value={layer.wrap === 'balance' ? 'balance' : 'auto'} options={[{ value: 'auto', label: 'Auto' }, { value: 'balance', label: 'Balanced' }]} onChange={(v) => set('wrap', v === 'auto' ? undefined : v)} className="w-full" />
       </Row>
     </>
   )
@@ -198,14 +197,11 @@ function Variable({ layer, patch, vf }) {
     <>
       {vf.slnt != null && (
         <LabeledControl label="Slant">
-          <Slider variant="minimal" readout="input" className="min-w-0 flex-1" aria-label="Slant" min={vf.slnt} max={0} step={0.5}
-            value={Number.isFinite(layer.slant) ? layer.slant : layer.italic ? vf.slnt : 0}
-            onChange={(v) => patch({ slant: v, italic: v < 0 })} />
+          <ControlGroup className="min-w-0 flex-1" aria-label="Slant" min={vf.slnt} max={0} step={0.5} value={Number.isFinite(layer.slant) ? layer.slant : layer.italic ? vf.slnt : 0} onChange={(v) => patch({ slant: v, italic: v < 0 })}><ControlSlider /></ControlGroup>
         </LabeledControl>
       )}
       <LabeledControl label="Weight">
-        <Slider variant="minimal" readout="input" className="min-w-0 flex-1" aria-label="Weight" min={vf.min} max={vf.max} step={1} value={vf.weight}
-          stops={vf.stops} onChange={(v) => patch({ weight: Math.round(v) })} />
+        <ControlGroup className="min-w-0 flex-1" aria-label="Weight" min={vf.min} max={vf.max} step={1} value={vf.weight} onChange={(v) => patch({ weight: Math.round(v) })}><ControlSlider stops={vf.stops} /></ControlGroup>
       </LabeledControl>
     </>
   )

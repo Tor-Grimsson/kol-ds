@@ -11,7 +11,7 @@ const FACTS = [
   ['Signed', 'On the back'],
 ]
 
-export default function ItemList() {
+export default function Example() {
   return (
     <div className="flex w-full max-w-md flex-col">
       {FACTS.map(([label, value], i) => (

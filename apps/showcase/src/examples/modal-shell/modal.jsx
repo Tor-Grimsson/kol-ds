@@ -9,12 +9,12 @@ function Ask() {
   const [name, setName] = useState('')
   return (
     <div className="flex items-center gap-3">
-      <Button size="md" variant="secondary" onClick={async () => setName((await prompt('Name this frame', 'Frame 1')) ?? '')}>Name a frame</Button>
+      <Button size="md" variant="primary" onClick={async () => setName((await prompt('Name this frame', 'Frame 1')) ?? '')}>Name a frame</Button>
       {name && <span className="text-meta">{name}</span>}
     </div>
   )
 }
 
-export default function ModalShellModal() {
+export default function Example() {
   return <ModalProvider><Ask /></ModalProvider>
 }

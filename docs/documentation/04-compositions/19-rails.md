@@ -72,7 +72,7 @@ The anatomy is fxr's inspector (`kol-fxr/src/editor/labs/LabsView.jsx` LabsRail,
 | `RailHeader` | the title line — helper-14 uppercase title, a subtitle, the actions before the × (`Rail` draws the ×) | the rail's title |
 | `RailTabs` | segmented tabs across the rail | Generate · Style · Animation |
 | `RailSection` | = `LabeledControlSection` — an eyebrow over its rows, `divided` for the hairline above | `LabeledControlSection divided` |
-| `RailRow` | = `SettingsRow` — label · control; the label column is 160 in the settings rail, **112 in an inspector** (fxr's `RAIL_LABEL_W`, its one deviation: a ~300 inspector is not a drawer), `labelWidth="auto"` beside a wide control | TYPE · CATEGORY · PRESET |
+| `LabeledControl align` | label · control; the label column is 160 in the settings rail, **112 in an inspector** (fxr's `RAIL_LABEL_W`, its one deviation: a ~300 inspector is not a drawer), `labelWidth="auto"` beside a wide control | TYPE · CATEGORY · PRESET |
 | `RailHint` | one quiet line under a row or a group (mono-10, meta ink) | the hint line |
 | `RailActions` | full-width buttons stacked; `row` for a line of icon buttons | the action buttons and the icon row |
 | `RailFoot` | the pinned foot for `Rail footer` — its own tabs, then the slot (the rule is the Rail's band) | Transport · Output · File and the transport row |

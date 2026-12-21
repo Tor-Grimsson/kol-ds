@@ -1,7 +1,9 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import Button from '../atoms/Button.jsx'
 import ControlsCard from './ControlsCard.jsx'
-import Slider from './Slider.jsx'
+import ControlGroup from './ControlGroup.jsx'
+import ControlSlider from './ControlSlider.jsx'
+import LabeledControl from './LabeledControl.jsx'
 
 const WEIGHT = [{ tag: 'wght', label: 'Weight', min: 100, max: 900, value: 400 }]
 
@@ -57,8 +59,7 @@ export default function VariableLoader({ src, name, axes = WEIGHT, text = 'Quiet
       <Button size="md" iconLeft="upload" onClick={() => input.current?.click()}>Load a font</Button>
       <input ref={input} type="file" accept=".ttf,.otf,.woff,.woff2" className="hidden" onChange={(e) => fromFile(e.target.files?.[0])} />
       {axes.map((a) => (
-        <Slider key={a.tag} label={a.label ?? a.tag} min={a.min} max={a.max} value={values[a.tag]} disabled={state !== 'ready'}
-          onChange={(v) => setValues((all) => ({ ...all, [a.tag]: v }))} displayWidth={4} className="w-56" />
+        <LabeledControl key={a.tag} horizontal labelWidth="fit-content" label={a.label ?? a.tag} className="w-56"><ControlGroup aria-label={a.label ?? a.tag} min={a.min} max={a.max} value={values[a.tag]} disabled={state !== 'ready'} onChange={(v) => setValues((all) => ({ ...all, [a.tag]: v }))} chars={4}><ControlSlider /></ControlGroup></LabeledControl>
       ))}
     </ControlsCard>
   )

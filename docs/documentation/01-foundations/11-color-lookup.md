@@ -3,7 +3,7 @@ title: Color lookup
 type: reference
 status: canonical
 created: 2026-09-03
-updated: 2026-12-16
+updated: 2026-12-20
 verified: 2026-09-03
 description: Every color value in the system
 aliases:
@@ -81,7 +81,9 @@ Every theme colour names one of these (`kol-color-bases.css`).
 | `--kol-base-default-blue-470` | `#3740d3` |
 | `--kol-base-default-green-904` | `#d4e6cb` |
 | `--kol-base-default-green-656` | `#66a44c` |
+| `--kol-base-default-green-723` | `#22c55e` |
 | `--kol-base-default-green-627` | `#16a34a` |
+| `--kol-base-default-green-527` | `#15803d` |
 | `--kol-base-default-red-871` | `#f0caca` |
 | `--kol-base-default-red-585` | `#ce4646` |
 | `--kol-base-default-red-577` | `#dc2626` |
@@ -162,3 +164,17 @@ The default theme's one accent, in `kol-color.css`.
 | `--ui-warning` | `—` | `#b88003` |
 | `--ui-info` | `—` | `#2563eb` |
 | `--ui-success` | `—` | `#16a34a` |
+
+## Control fills
+
+What a Button's looks come out as in kolbox, measured on the running page (2026-12-20); MenuDropdown, Input and Textarea take the same fills. A grey fill is the ink laid over the ground, `#282828` dark and `#FAFAFA` light; the hover is a layer over the rest, never stored as a solid, and the table gives what it comes out as. Outline and ghost hover over the canvas, `#212121` dark.
+
+| Look | Dark rest | Dark hover | Light rest | Light hover | Hover layer |
+|---|---|---|---|---|---|
+| primary | `#353535` | `#414141` | `#F2F2F2` | `#E4E4E4` | 6% ink |
+| secondary | `#424242` | `#4D4D4D` | `#E6E6E6` | `#D8D8D8` | 6% ink |
+| inverse | `#FFFFFF` | `#D6D6D6` | `#000000` | `#292929` | 16% of the opposite |
+| accent | `#0C8CE9` | `#096AB1` | `#0D99FF` | `#47B1FF` | 24% black dark, 24% white light |
+| outline | line `#444444` | `#2E2E2E` | line `#E6E6E6` | `#EBEBEB` | 6% ink |
+| ghost | none | `#2E2E2E` | none | `#EBEBEB` | 6% ink |
+| danger | `#3D2D2C` | `#48302E` | `#F5E6E6` | `#F0D8D9` | 6% red |

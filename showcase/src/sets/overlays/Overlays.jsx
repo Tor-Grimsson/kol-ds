@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import {Button, ModalDialog, FullscreenOverlay, LabeledControlSection, QuickLookFrame, ModalProvider, SettingsPanel, SettingsRow, shortcutInScope, useModal, } from '@kolkrabbi/kol-component'
+import { Button, FullscreenOverlay, LabeledControl, LabeledControlSection, ModalDialog, ModalProvider, QuickLookFrame, SettingsPanel, shortcutInScope, useModal } from '@kolkrabbi/kol-component'
 import CommandModes, { KEYMAP } from './CommandModes.jsx'
 import Specimen from './Specimen.jsx'
 import SignIn from './SignIn.jsx'
@@ -10,7 +10,7 @@ function Group({ title, ships, children }) {
 
 const SHOTS = ['tt-01', 'tt-02', 'tt-03', 'tt-06', 'tt-07'].map((n) => ({ url: `/samples/photos/${n}.jpg`, kind: 'image', alt: n }))
 
-const Open = ({ onClick, children }) => <Button variant="secondary" size="xs" onClick={onClick}>{children}</Button>
+const Open = ({ onClick, children }) => <Button variant="primary" size="xs" onClick={onClick}>{children}</Button>
 
 function Dialogs() {
   const { prompt, confirm, alert } = useModal()
@@ -28,7 +28,7 @@ function Dialogs() {
       ))}
       <ModalDialog open={dialog != null} onClose={() => setDialog(null)} title="Filter by browser" variant={dialog ?? 'lift'}>
         <div className="flex flex-col gap-4 p-6">
-          <div className="flex gap-2"><Button variant="secondary" size="xs" onClick={() => setDialog(null)}>Apply filter</Button><Button variant="ghost" size="xs" onClick={() => setDialog(null)}>Cancel</Button></div>
+          <div className="flex gap-2"><Button variant="primary" size="xs" onClick={() => setDialog(null)}>Apply filter</Button><Button variant="ghost" size="xs" onClick={() => setDialog(null)}>Cancel</Button></div>
         </div>
       </ModalDialog>
     </>
@@ -42,9 +42,9 @@ export default function Overlays() {
   const shortcutsRail = KEYMAP.filter((sec) => shortcutInScope(sec, '/rack')).map((sec) => (
     <LabeledControlSection key={sec.section} label={sec.section} divided rowGap={1}>
       {sec.items.map((it) => (
-        <SettingsRow key={it.label + it.combo} label={it.label} text>
+        <LabeledControl key={it.label + it.combo} label={it.label} text align="end">
           <span className="kol-mono-12 text-fg-80">{it.combo}</span>
-        </SettingsRow>
+        </LabeledControl>
       ))}
     </LabeledControlSection>
   ))

@@ -22,3 +22,5 @@ import { Textarea } from '@kolkrabbi/kol-component'
 ```
 
 It starts at three lines and can be pulled taller. Give it a label with `LabeledControl`.
+
+Its looks are `primary`, the field's fill, and `outline`, a line with no fill; while you type it has the blue line and no fill. The size sets the text and spacing, never the width.

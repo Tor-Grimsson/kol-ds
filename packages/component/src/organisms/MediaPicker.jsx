@@ -15,7 +15,7 @@ import { MediaLibraryBrowse, SETTINGS_BASE } from './MediaLibraryPages.jsx'
  * (`src/editor/shell/windows/WindowMediaPicker.jsx`, plan-2026-12-06-media-kolbox 3.1), its data handed in as a `client`
  * so every app opens the same window on its own store. In its order: one header, the bucket split (ButtonSplit, its Menu of
  * buckets) with Search, then the three views (columns, rows, grid) and the close; the listing; the crumb line with the
- * size Slider folded behind its button; the footer: the count
+ * size ControlSlider folded behind its button; the footer: the count
  * line, Cancel and Use (plan-2026-12-06-media-window-fold). A click picks a file (a folder
  * opens), Use or Enter takes it, a double click takes it at once; Use is live only for a kind `accept` takes. A phone
  * gets one level at a time and the pick shown above the count line. The look is the theme's (Kolbox: fxr's).
@@ -30,8 +30,8 @@ import { MediaLibraryBrowse, SETTINGS_BASE } from './MediaLibraryPages.jsx'
  * @param {string}   [title='Media']
  * @param {ReactNode} [note]  one line over the listing, the host's word on what it lists (kol-fxr: its sample library)
  * @param {'compact'|'explorer'} [layout='compact']  `compact` the window above; `explorer` the media explorer itself in a
- *   window (MediaLibrary's picker card: title, bucket Dropdown, crumb row with its tool wells, the bordered columns, the size
- *   Slider, Cancel and Use), the look media.kolkrabbi.io and monitor ship (his ruling 2026-12-07: one component, two layouts)
+ *   window (MediaLibrary's picker card: title, bucket MenuDropdown, crumb row with its tool wells, the bordered columns, the size
+ *   ControlSlider, Cancel and Use), the look media.kolkrabbi.io and monitor ship (his ruling 2026-12-07: one component, two layouts)
  * @param {Object}   [settings]  explorer only: the host's display settings, shared with the window (absent: the window's own, unsaved)
  * @param {Function} [onSettingsChange]  explorer only: with `settings`
  * @param {Function|false} [onOpenSettings]  explorer only: the gear opens the host's rail; `false` no gear (absent: the window's own rail)

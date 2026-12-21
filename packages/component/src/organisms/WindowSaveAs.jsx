@@ -2,7 +2,7 @@ import { useState } from 'react'
 import Button from '../atoms/Button.jsx'
 import Input from '../atoms/Input.jsx'
 import Checkbox from '../atoms/Checkbox.jsx'
-import Dropdown from '../molecules/Dropdown.jsx'
+import MenuDropdown from '../molecules/MenuDropdown.jsx'
 import LabeledControl from '../molecules/LabeledControl.jsx'
 import { ModalDialog, useModal } from '../molecules/Modal.jsx'
 
@@ -67,7 +67,7 @@ export default function WindowSaveAs({ onClose, engine }) {
           <Input size="xs" aria-label="Name" placeholder="Untitled" value={name} onChange={(e) => setName(e.target.value)} autoFocus className="w-full" />
         </LabeledControl>
         <LabeledControl label="Location">
-          <Dropdown ariaLabel="Location" options={folders} value={folder} onChange={pick} className="w-full" />
+          <MenuDropdown ariaLabel="Location" options={folders} value={folder} onChange={pick} className="w-full" />
         </LabeledControl>
         <div className="flex flex-col gap-3" data-keeps>
           <span className="kol-ui-label text-oq-64">Keep with the file</span>

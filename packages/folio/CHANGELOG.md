@@ -1,5 +1,18 @@
 # @kolkrabbi/kol-folio
 
+## 0.17.0 — 2026-12-21
+
+- The front and the two readers, built to his pictures (docs/documentation/09-apps/01-folio/10-design-reference.md): `/` opens on the Watercooler head, then The Library with Pick up where you left off, Fresh on the shelf, All documents and the Reference desk (`FolioLibrary.jsx`); a book of chapters opens in the ebook reader (Contents, Through the book, highlights and reading notes, the cover, Originals, the tick rail), a document of one chapter in the article reader (lede, byline, lead image, In this article, The idea in brief). Both end on Stay a little longer: the books it links to, the books linking to it, then shared tags (`related.js`). The reading position comes back after a reload. Every part carries a `data-part`; `src/parts.check.mjs` fails, naming the part, when one goes missing (gate `folio-parts` in `pnpm validate`).
+- Its search fields are `<Input type="search">`.
+- The paragraph fields and the image width are kol-component's Stepper with minus and plus.
+- Writer's play button is kol-component's `ToolSplit`; its icon is `preview`, at 22. Needs the kol-component released with it.
+
+## 0.16.2 — 2026-12-19
+
+- Its buttons ask for Button's new names. Export in the writer takes the size's space at the sides.
+- The writer's marks, alignment and languages are Toggles; its buttons that open something use `aria-expanded`.
+- Needs kol-component >=0.459.0 and kol-theme >=0.300.0.
+
 ## 0.16.1 — 2026-12-19
 
 - Resume's PDF, Create and New application buttons take the grey fill, not the ink one (the variants gate). Peer `@kolkrabbi/kol-theme` >=0.299.0.

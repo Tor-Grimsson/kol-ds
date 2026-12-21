@@ -3,9 +3,10 @@ import Button from '../atoms/Button.jsx'
 import Input from '../atoms/Input.jsx'
 import Switch from '../atoms/Switch.jsx'
 import ColorInputRow from '../molecules/ColorInputRow.jsx'
-import Dropdown from '../molecules/Dropdown.jsx'
+import MenuDropdown from '../molecules/MenuDropdown.jsx'
 import LabeledControl from '../molecules/LabeledControl.jsx'
-import Slider from '../molecules/Slider.jsx'
+import ControlGroup from '../molecules/ControlGroup.jsx'
+import ControlSlider from '../molecules/ControlSlider.jsx'
 import TabsRow from '../molecules/TabsRow.jsx'
 import { Tooltip } from '../utilities/Popover.jsx'
 import ColorPickerPopover from './ColorPickerPopover.jsx'
@@ -209,7 +210,7 @@ export default function WindowExport({ onClose, engine, picker = ColorPickerPopo
     >
       <Group title="What">
         <LabeledControl label="Content">
-          <Dropdown ariaLabel="Content" data-control="Content" options={targets} value={target} onChange={(v) => { setTarget(v); const m = marks.find((x) => x.value === v); const r = m ? [] : regionsOf(state, scoped(v)); setName(m ? m.label.replace(/^Mark: /, '') : r.length > 1 ? currentPresetName || 'Frames' : r[0]?.name ?? 'Untitled') }} className="w-full" />
+          <MenuDropdown ariaLabel="Content" data-control="Content" options={targets} value={target} onChange={(v) => { setTarget(v); const m = marks.find((x) => x.value === v); const r = m ? [] : regionsOf(state, scoped(v)); setName(m ? m.label.replace(/^Mark: /, '') : r.length > 1 ? currentPresetName || 'Frames' : r[0]?.name ?? 'Untitled') }} className="w-full" />
         </LabeledControl>
         {target === 'frames' && manyPages && (
           <LabeledControl label="Pages">
@@ -245,7 +246,7 @@ export default function WindowExport({ onClose, engine, picker = ColorPickerPopo
         )}
         {!mark && fmt !== 'svg' && (
           <LabeledControl label="Scale">
-            <Dropdown ariaLabel="Scale" data-control="Scale" options={scales} value={k} onChange={(v) => setScale(Number(v))} className="w-full" />
+            <MenuDropdown ariaLabel="Scale" data-control="Scale" options={scales} value={k} onChange={(v) => setScale(Number(v))} className="w-full" />
           </LabeledControl>
         )}
         {fmt === 'webm' && (
@@ -276,10 +277,10 @@ export default function WindowExport({ onClose, engine, picker = ColorPickerPopo
       {mark && (
         <Group title="Frame">
           <LabeledControl label="Ratio">
-            <Dropdown ariaLabel="Ratio" data-control="Ratio" options={MARK_RATIOS} value={ratio} onChange={setRatio} className="w-full" />
+            <MenuDropdown ariaLabel="Ratio" data-control="Ratio" options={MARK_RATIOS} value={ratio} onChange={setRatio} className="w-full" />
           </LabeledControl>
           <LabeledControl label="Fit">
-            <Slider readout="input" className="w-full" aria-label="Fit" data-control="Fit" value={fit} min={0.2} max={1} step={0.01} formatValue={(v) => Number(v).toFixed(2)} onChange={setFit} />
+            <ControlGroup className="w-full" aria-label="Fit" data-control="Fit" value={fit} min={0.2} max={1} step={0.01} formatValue={(v) => Number(v).toFixed(2)} onChange={setFit}><ControlSlider /></ControlGroup>
           </LabeledControl>
           <LabeledControl label="Foreground">
             <ColorInputRow joined picker={picker} label="Foreground" value={frameOpts.foreground ?? '#1e1e1e'} onChange={setForeground} />

@@ -8,7 +8,7 @@ function AnchorPopover() {
   const [open, setOpen] = useState(false)
   return (
     <>
-      <span ref={setAnchor}><Button pressed={open} onClick={() => setOpen(!open)}>Open popover</Button></span>
+      <span ref={setAnchor}><Button aria-expanded={open} onClick={() => setOpen(!open)}>Open popover</Button></span>
       <PopoverPanel anchor={anchor} open={open} onClose={() => setOpen(false)} placement="right-start" title="Stroke">
         <p className="kol-ui-help px-4 pb-4 text-oq-64">The body is the children.</p>
       </PopoverPanel>

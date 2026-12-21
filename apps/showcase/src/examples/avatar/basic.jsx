@@ -1,6 +1,6 @@
 import { Avatar, AvatarGroup } from '@kolkrabbi/kol-component'
 
-export default function AvatarBasic() {
+export default function Example() {
   return (
     <div className="flex flex-wrap items-center justify-center gap-12">
       <Avatar initial="TG" src="/samples/photos/torg-thg-02.jpg" alt="Tor" />

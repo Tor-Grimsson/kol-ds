@@ -11,7 +11,7 @@ export default function PopoverPaintPreview() {
   const [mode, setMode] = useState('fill')
   return (
     <>
-      <span ref={setAnchor}><Button pressed={open} onClick={() => setOpen(!open)}>Fill</Button></span>
+      <span ref={setAnchor}><Button aria-expanded={open} onClick={() => setOpen(!open)}>Fill</Button></span>
       <PopoverPaint anchor={anchor} open={open} onClose={() => setOpen(false)} kind={kind} onKind={setKind}
         color={solid.value} opacity={solid.opacity} onChange={setSolid}
         gradient={{

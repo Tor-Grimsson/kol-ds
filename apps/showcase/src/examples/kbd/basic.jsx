@@ -1,6 +1,6 @@
 import { KbdKeys } from '@kolkrabbi/kol-component'
 
-export default function KbdBasic() {
+export default function Example() {
   return (
     <div className="flex flex-col items-center gap-4">
       <KbdKeys keys="⌘⇧⌥⌃" />

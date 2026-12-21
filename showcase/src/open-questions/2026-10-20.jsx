@@ -1,4 +1,5 @@
-import { DocHeader, DocSection, usePageMeta } from '@kolkrabbi/kol-workshop'
+import { DocHeader, DocSection } from '@kolkrabbi/kol-workshop'
+import { usePageMeta } from '@kolkrabbi/kol-shell'
 import { IconLoader, KOL_ICON_SET_INTERFACE, KOL_ICON_SET_SIGNAL } from '@kolkrabbi/kol-icons'
 
 export const meta = {

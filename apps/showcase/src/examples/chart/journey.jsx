@@ -11,6 +11,6 @@ const JOURNEYS = [
   { items: ['/work', '/work/float'], count: 51 },
 ]
 
-export default function ChartJourney() {
+export default function Example() {
   return <div className="w-full"><JourneyExplorer journeys={JOURNEYS} /></div>
 }

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { SettingsSections, SettingsSwitch, SettingsChoice } from '@kolkrabbi/kol-component'
+import { Dropdown, SettingsSections, Switch } from '@kolkrabbi/kol-component'
 
 export const stage = 'md'
 
@@ -10,14 +10,14 @@ export default function SettingsSectionsPreview() {
     {
       label: 'Canvas',
       rows: [
-        { label: 'Default aspect', render: () => <SettingsChoice options={['1:1', '4:5', '16:9']} value={s.aspect} onChange={(v) => setS({ ...s, aspect: v })} /> },
-        { label: 'Clip to frame', render: () => <SettingsSwitch label="Clip to frame" on={s.clip} onChange={(v) => setS({ ...s, clip: v })} /> },
+        { label: 'Default aspect', render: () => <Dropdown options={['1:1', '4:5', '16:9']} value={s.aspect} onChange={(v) => setS({ ...s, aspect: v })} className="w-full" /> },
+        { label: 'Clip to frame', render: () => <Switch size="sm" aria-label="Clip to frame" checked={s.clip} onChange={(v) => setS({ ...s, clip: v })} /> },
       ],
     },
     {
       label: 'Playback',
       rows: [
-        { label: 'Autoplay', render: () => <SettingsSwitch label="Autoplay" on={s.autoplay} onChange={(v) => setS({ ...s, autoplay: v })} /> },
+        { label: 'Autoplay', render: () => <Switch size="sm" aria-label="Autoplay" checked={s.autoplay} onChange={(v) => setS({ ...s, autoplay: v })} /> },
       ],
     },
     {

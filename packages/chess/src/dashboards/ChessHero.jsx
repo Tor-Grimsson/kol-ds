@@ -7,7 +7,7 @@ const MetricCard = ({ icon, label, value, delta, trend = 'up' }) => {
     <div className="chess-hero-metric">
       <div className="chess-hero-metric__header">
         <div className="chess-hero-metric__icon"><IconLoader name={icon} size={20} className="text-oq-88" /></div>
-        <Button variant="secondary" size="xs" iconOnly="more" aria-label="More" className="chess-hero-metric__menu-btn" />
+        <Button variant="primary" size="xs" iconOnly="more" aria-label="More" className="chess-hero-metric__menu-btn" />
       </div>
       <div className="chess-hero-metric__label">{label}</div>
       <div className="chess-hero-metric__value">{value}</div>

@@ -29,7 +29,7 @@ A **story** is a single function that renders a component in one specific state.
 
 ```jsx
 // Button.stories.jsx
-export const Primary   = () => <Button variant="primary">Save</Button>
+export const Primary   = () => <Button variant="inverse">Save</Button>
 export const Disabled  = () => <Button disabled>Save</Button>
 export const Loading   = () => <Button loading>Save</Button>
 export const WithIcon  = () => <Button icon="check">Save</Button>

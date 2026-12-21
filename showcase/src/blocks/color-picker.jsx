@@ -1,7 +1,5 @@
 import { useState } from 'react'
-import {
-  LabeledControlSection, Divider, SpectrumControls, SwatchControls, ColorInputRow,
-} from '@kolkrabbi/kol-component'
+import { LabeledControlSection, Divider, SpectrumControls, SwatchControls, ColorInputRow } from '@kolkrabbi/kol-component'
 
 export const meta = {
   title: 'Color picker',

@@ -1,7 +1,7 @@
 /**
  * style.mjs — a page proves its Style and mode before anything is measured or pictured (plan-2026-12-13-checks-that-see W1).
  *
- * 40 Kolbox pictures were Default: the capture wrote the Style, the app ignored it, and nothing read it back. So a check or
+ * 40 Kolbox pictures were Classic: the capture wrote the Style, the app ignored it, and nothing read it back. So a check or
  * a capture script never trusts what it set:
  *
  *   await setStyle(context, { style, mode })      before the first goto: the saved words (`kol-style`, `kol-theme`) and
@@ -12,10 +12,10 @@
  *                                                 when the Style or the mode differs (an app that stamps its own wins
  *                                                 over the setting and fails here); never save or measure past it
  *
- * `readStyle(page)` returns what <html> shows: `{ style, mode }`, `default` when no `data-theme-variant` is set, the mode
+ * `readStyle(page)` returns what <html> shows: `{ style, mode }`, `kolbox` when no `data-theme-variant` is set, the mode
  * from `data-theme`, else a `dark`/`light` class, else the media query.
  */
-export const STYLES = ['default', 'kolbox']
+export const STYLES = ['classic', 'kolbox']
 export const MODES = ['light', 'dark']
 
 export async function setStyle(target, { style, mode }) {
@@ -27,8 +27,7 @@ export async function setStyle(target, { style, mode }) {
     } catch {}
     const stamp = () => {
       const html = document.documentElement
-      if (style === 'default') html.removeAttribute('data-theme-variant')
-      else html.setAttribute('data-theme-variant', style)
+      html.setAttribute('data-theme-variant', style)
       html.setAttribute('data-theme', mode)
     }
     if (document.documentElement) stamp()
@@ -39,7 +38,7 @@ export async function setStyle(target, { style, mode }) {
 export function readStyle(page) {
   return page.evaluate(() => {
     const html = document.documentElement
-    const style = html.getAttribute('data-theme-variant') || 'default'
+    const style = html.getAttribute('data-theme-variant') || 'kolbox'
     const attr = html.getAttribute('data-theme')
     const cls = html.classList.contains('dark') ? 'dark' : html.classList.contains('light') ? 'light' : null
     const mode = attr === 'light' || attr === 'dark' ? attr : cls ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')

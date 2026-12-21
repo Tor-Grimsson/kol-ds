@@ -2,7 +2,7 @@
 title: Eyedropper
 description: An eyedropper and the colour it last picked.
 was: [EyedropPick]
-related: [ColorPicker, Swatch, SwatchStack]
+related: [PickerFill, Swatch, SwatchStack]
 source: packages/component/src/molecules/Eyedropper.jsx
 parts:
   - Eyedropper

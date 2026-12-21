@@ -44,5 +44,5 @@ pnpm showcase
 |---|---|
 | Its place in the list | `apps/showcase/src/catalog.js` |
 | Its words | `apps/showcase/src/content/<slug>.md` |
-| Its examples | `apps/showcase/src/examples/<slug>/<id>.jsx` |
+| Its examples | `apps/showcase/src/examples/<slug>/<id>.jsx`; the function in every file is called `Example` (`pnpm validate:preview-files` fails on another name) |
 | Its props | the comment over the component in its package |

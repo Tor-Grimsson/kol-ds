@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Slider } from '@kolkrabbi/kol-component'
+import { ControlSlider } from '@kolkrabbi/kol-component'
 import LabeledJack from '../indicators/LabeledJack.jsx'
 import ParamSheet from './ParamSheet.jsx'
 
@@ -20,7 +20,7 @@ export default function SliderCv({ port, moduleId, active, signalRef, jackSize =
   return (
     <div className="flex w-full items-center gap-1">
       <LabeledJack type="in" port={port} moduleId={moduleId} active={active} signalRef={signalRef} size={jackSize} jackComponent={jackComponent} />
-      <Slider variant="panel" label={label} min={min} max={max} step={step} value={value} onChange={onChange} onHold={setHeld} />
+      <ControlSlider variant="panel" label={label} min={min} max={max} step={step} value={value} onChange={onChange} onHold={setHeld} />
       {held && <ParamSheet {...held} value={value} onChange={onChange} onClose={() => setHeld(null)} />}
     </div>
   )

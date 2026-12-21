@@ -91,7 +91,7 @@ export default function DocsSet() {
       if (a) { e.preventDefault(); setCurrent(a.getAttribute('href')) }
     }}>
       <div className="flex shrink-0 px-2 py-2 lg:hidden">
-        <Button variant="nav" iconOnly={open ? 'close' : 'hamburger'} aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)} />
+        <Button variant="ghost" iconOnly={open ? 'close' : 'hamburger'} aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)} />
       </div>
       <ReaderPage variant="docs" left={<DocsRail sections={SECTIONS} current={current} onPick={() => setOpen(false)} />}
         leftOpen={open} onLeftClose={() => setOpen(false)}

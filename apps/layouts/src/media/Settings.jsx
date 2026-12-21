@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Button, SettingsRow, SettingsChoice, useModal, listDrafts, clearDraft, mediaSettingsSections } from '@kolkrabbi/kol-component'
+import { Button, MenuDropdown, LabeledControl, clearDraft, listDrafts, mediaSettingsSections, useModal } from '@kolkrabbi/kol-component'
 
 const VIEWS = [
   { value: 'columns', label: 'Columns' },
@@ -51,9 +51,9 @@ export function useSettings({ client, media, view, setView, resetView }) {
   const sections = [
     { label: 'Browse', rows: [
       { label: 'Default view', hint: 'where Browse opens, for this bucket',
-        render: () => <SettingsChoice options={VIEWS} value={view.view ?? 'columns'} onChange={setDefaultView} ariaLabel="Default view" /> },
+        render: () => <MenuDropdown options={VIEWS} value={view.view ?? 'columns'} onChange={setDefaultView} ariaLabel="Default view" className="w-full" /> },
       { label: 'Default bucket', hint: 'which store Browse opens on',
-        render: () => <SettingsChoice options={media.buckets.map((b) => ({ value: b.id, label: b.label }))} value={bucket} onChange={(v) => media.switchBucket(v)} ariaLabel="Default bucket" /> },
+        render: () => <MenuDropdown options={media.buckets.map((b) => ({ value: b.id, label: b.label }))} value={bucket} onChange={(v) => media.switchBucket(v)} ariaLabel="Default bucket" className="w-full" /> },
     ] },
     { label: 'Data', rows: [
       { label: 'Unsaved drafts', hint: 'kept in this browser only, never sent anywhere',
@@ -72,12 +72,12 @@ export function useSettings({ client, media, view, setView, resetView }) {
       <div className="flex flex-col gap-2 max-w-[720px]">
         {tags.length === 0 && <p className="kol-mono-12 text-fg-48">No tags yet — add them in Browse, in a file's preview.</p>}
         {tags.map(([t, n]) => (
-          <SettingsRow key={t} label={`#${t}`} hint={`${n} item${n === 1 ? '' : 's'}`}>
+          <LabeledControl key={t} label={`#${t}`} hint={`${n} item${n === 1 ? '' : 's'}`} align="end">
             <span className="flex items-center gap-2">
-              <Button size="xs" variant="nav" onClick={() => renameTag(t)}>Rename</Button>
-              <Button size="xs" variant="nav" onClick={() => removeTag(t)}>Remove</Button>
+              <Button size="xs" variant="ghost" onClick={() => renameTag(t)}>Rename</Button>
+              <Button size="xs" variant="ghost" onClick={() => removeTag(t)}>Remove</Button>
             </span>
-          </SettingsRow>
+          </LabeledControl>
         ))}
       </div>
     ),

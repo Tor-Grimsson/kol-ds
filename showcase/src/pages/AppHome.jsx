@@ -1,5 +1,6 @@
 import { useParams } from 'react-router-dom'
-import { DocHeader, usePageMeta } from '@kolkrabbi/kol-workshop'
+import { DocHeader } from '@kolkrabbi/kol-workshop'
+import { usePageMeta } from '@kolkrabbi/kol-shell'
 import { Table } from '@kolkrabbi/kol-component'
 import { APPS, LAYERS } from './Apps.jsx'
 

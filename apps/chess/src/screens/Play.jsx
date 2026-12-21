@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { ChessBoard, NotationPanel } from '@kolkrabbi/kol-chess'
-import { Badge, Dropdown, EditorShell, LabeledControl, LabeledControlSection, LeftRail, RailAct, RailResize, Slider, Switch, TreeRow } from '@kolkrabbi/kol-component'
+import { Badge, ControlSlider, MenuDropdown, EditorShell, LabeledControl, LabeledControlSection, LeftRail, RailAct, RailResize, Switch, TreeRow } from '@kolkrabbi/kol-component'
 import { EditorRightRail, RailTop, RightRailTop, ToolRail } from '@kolkrabbi/kol-shell'
 import { ANY, BANDS, ENGINE_ELOS, OPP_BANDS, TIME_CLASSES, YEARS, usePlay } from '../play/PlayPage.jsx'
 import NewGameDialog from '../play/NewGameDialog.jsx'
@@ -13,7 +13,7 @@ import AccountChip from './AccountChip.jsx'
 export const engineSection = (engineElo, setEngineElo) => (
   <LabeledControlSection variant="editor" label="Engine strength">
     <LabeledControl label="ENGINE STRENGTH, OUT OF BOOK">
-      <Dropdown fused={false} size="xs" value={String(engineElo)} options={ENGINE_ELOS.map((e) => ({ value: String(e), label: `${e} Elo` }))} onChange={(v) => setEngineElo(Number(v))} />
+      <MenuDropdown fused={false} size="xs" value={String(engineElo)} options={ENGINE_ELOS.map((e) => ({ value: String(e), label: `${e} Elo` }))} onChange={(v) => setEngineElo(Number(v))} />
     </LabeledControl>
   </LabeledControlSection>
 )
@@ -21,10 +21,10 @@ export const engineSection = (engineElo, setEngineElo) => (
 export const eraRows = ({ year, setYear, band, setBand }) => (
   <>
     <LabeledControl label="ERA">
-      <Dropdown fused={false} size="xs" value={year} options={[ANY, ...YEARS].map((v) => ({ value: v, label: v === ANY ? 'All years' : v }))} onChange={setYear} />
+      <MenuDropdown fused={false} size="xs" value={year} options={[ANY, ...YEARS].map((v) => ({ value: v, label: v === ANY ? 'All years' : v }))} onChange={setYear} />
     </LabeledControl>
     <LabeledControl label="RATING BAND">
-      <Dropdown fused={false} size="xs" value={String(band)} options={[ANY, ...BANDS].map((v) => ({ value: String(v), label: v === ANY ? 'Whole career' : String(v) }))} onChange={setBand} />
+      <MenuDropdown fused={false} size="xs" value={String(band)} options={[ANY, ...BANDS].map((v) => ({ value: String(v), label: v === ANY ? 'Whole career' : String(v) }))} onChange={setBand} />
     </LabeledControl>
   </>
 )
@@ -126,15 +126,15 @@ export default function Play() {
               <>
                 {eraRows(p)}
                 <LabeledControl label="AGAINST OPPONENTS RATED">
-                  <Dropdown fused={false} size="xs" value={String(p.oppBand)} options={[ANY, ...OPP_BANDS].map((v) => ({ value: String(v), label: v === ANY ? 'Anyone' : `${v} ± 50` }))} onChange={p.setOppBand} />
+                  <MenuDropdown fused={false} size="xs" value={String(p.oppBand)} options={[ANY, ...OPP_BANDS].map((v) => ({ value: String(v), label: v === ANY ? 'Anyone' : `${v} ± 50` }))} onChange={p.setOppBand} />
                 </LabeledControl>
                 <LabeledControl label="TIME CLASS">
-                  <Dropdown fused={false} size="xs" value={p.timeClass} options={[ANY, ...TIME_CLASSES].map((v) => ({ value: v, label: v === ANY ? 'Any' : v }))} onChange={p.setTimeClass} />
+                  <MenuDropdown fused={false} size="xs" value={p.timeClass} options={[ANY, ...TIME_CLASSES].map((v) => ({ value: v, label: v === ANY ? 'Any' : v }))} onChange={p.setTimeClass} />
                 </LabeledControl>
               </>
             )}
             <LabeledControl label={`SHARPNESS, ${p.sharpness}`}>
-              <Slider min={0} max={4} step={1} value={p.sharpness} onChange={p.setSharpness} readout="none" />
+              <ControlSlider min={0} max={4} step={1} value={p.sharpness} onChange={p.setSharpness} />
             </LabeledControl>
           </LabeledControlSection>
           {engineSection(prefs.engineElo, p.setEngineElo)}
@@ -151,7 +151,7 @@ export default function Play() {
       left={left}
       right={right}
       toolbar={(
-        <ToolRail variant="dock"
+        <ToolRail
           tools={[
             { id: 'resign', icon: 'flag', label: 'Resign', disabled: over || !started, onClick: resign },
             { id: 'takeback', icon: 'step-back', label: 'Takeback', disabled: !started || over, onClick: takeback },

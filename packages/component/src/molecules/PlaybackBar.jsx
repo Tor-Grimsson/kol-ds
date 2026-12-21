@@ -1,6 +1,6 @@
 /* eslint-disable react-hooks/refs -- floating-ui's `refs.setReference` is a callback ref, as in the KOL Tooltip */
 import { useState } from 'react'
-import Slider from './Slider.jsx'
+import ControlSlider from './ControlSlider.jsx'
 import { usePopover, PopoverPanel } from '../utilities/Popover.jsx'
 import Button from '../atoms/Button.jsx'
 
@@ -35,12 +35,12 @@ export default function PlaybackBar({ playing, time, duration, rate = 1, onToggl
         <Button variant="ghost" size="xs" iconOnly="skip-forward-15" iconSize="var(--kol-playback-icon, 20px)" onClick={() => onSeek(time + 15)} aria-label="Forward 15 seconds" />
       </div>
       <span className="kol-playback-time px-1 tabular-nums">{clock(time)}</span>
-      <Slider variant="scrub" readout="none" className="min-w-0 flex-1" min={0} max={duration || 0} step={0.1} value={time} onChange={onSeek} aria-label="Scrub" />
+      <ControlSlider variant="scrub" className="min-w-0 flex-1" min={0} max={duration || 0} step={0.1} value={time} onChange={onSeek} aria-label="Scrub" />
       <span ref={pop.refs.setReference} {...pop.getReferenceProps()} className="inline-flex">
-        <Button variant="ghost" pressed={open} size="xs" iconOnly="speaker" iconSize="var(--kol-playback-icon, 20px)" onClick={() => {}} aria-label="Volume" />
+        <Button variant="ghost" aria-expanded={open} size="xs" iconOnly="speaker" iconSize="var(--kol-playback-icon, 20px)" onClick={() => {}} aria-label="Volume" />
       </span>
       <PopoverPanel popover={pop} className="p-2">
-        <Slider direction="vertical" readout="none" min={0} max={100} value={volume} onChange={(v) => { onVolume?.(v / 100); setVolume(v) }} aria-label="Volume" />
+        <ControlSlider direction="vertical" min={0} max={100} value={volume} onChange={(v) => { onVolume?.(v / 100); setVolume(v) }} aria-label="Volume" />
       </PopoverPanel>
       {onRate && (
         <span className="flex items-center gap-1">

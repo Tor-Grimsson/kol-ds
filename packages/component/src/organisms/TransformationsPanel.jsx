@@ -1,23 +1,31 @@
 import { useState } from 'react'
 import Button from '../atoms/Button.jsx'
+import Input from '../atoms/Input.jsx'
 import OriginPicker from '../atoms/OriginPicker.jsx'
+import Toggle from '../atoms/Toggle.jsx'
 import AlignmentGrid from '../molecules/AlignmentGrid.jsx'
 import ButtonGroup from '../molecules/ButtonGroup.jsx'
-import Dropdown from '../molecules/Dropdown.jsx'
+import MenuDropdown from '../molecules/MenuDropdown.jsx'
 import FieldPair from '../molecules/FieldPair.jsx'
-import Stepper from '../molecules/Stepper.jsx'
 import { Tooltip } from '../utilities/Popover.jsx'
 import {LabeledControlSection } from './SettingsPanel.jsx'
+import { RailMoreActions } from './RailSections.jsx'
 
-const Btn = ({ icon, label, ...rest }) => <Tooltip label={label} triggerClassName="relative inline-flex shrink-0"><Button iconOnly={icon} aria-label={label} iconSize={16} className="size-6! shrink-0" {...rest} /></Tooltip>
+const Btn = ({ icon, label, pressed, onClick, ...rest }) => (
+  <Tooltip label={label} triggerClassName="relative inline-flex shrink-0">
+    {pressed === undefined
+      ? <Button iconOnly={icon} aria-label={label} iconSize={16} className="size-6! shrink-0" onClick={onClick} {...rest} />
+      : <Toggle icon={icon} label={label} pressed={pressed} onChange={onClick} iconSize={16} className="size-6! shrink-0" {...rest} />}
+  </Tooltip>
+)
 
 function Row({ before, label, value, unit, onChange, after, disabled = false, ...rest }) {
-  const set = (e) => { const n = Number(e.target.value); if (e.target.value !== '' && Number.isFinite(n)) onChange(Math.round(n * 100) / 100) }
+  const set = (text) => { const n = parseFloat(text); if (Number.isFinite(n)) onChange(Math.round(n * 100) / 100) }
   return (
     <div className="flex items-center gap-2" {...rest}>
       {before}
       <fieldset disabled={disabled} className="m-0 min-w-0 flex-1 border-0 p-0">
-        <Stepper aria-label={label} value={value} unit={unit} onChange={set} className="w-full [&_input]:text-right" />
+        <Input stepper disabled={disabled} aria-label={label} value={`${value}${unit}`} onCommit={set} className="w-full" inputClassName="text-right" />
       </fieldset>
       {after ?? <span className="size-6 shrink-0" />}
     </div>
@@ -39,11 +47,13 @@ const COMBINE = [['union', 'boolean-unite-solid', 'Union'], ['subtract', 'boolea
  * @param {Function} onTransform  `(kind, ...amounts) => void`; kind is scale, rotate, slantX, slantY, flipX or flipY
  * @param {boolean} [canAlign=false]  the align buttons are on
  * @param {Function} [onAlign]  `(how) => void`: left, centre, right, top, middle or bottom
+ * @param {Function} [onDistribute]  `(axis) => void`, 'h' or 'v': gives the align row its More actions menu (Distribute horizontal and vertical spacing)
+ * @param {string} [distributeReason]  why distributing is off, shown on its rows
  * @param {boolean} [stroke=false]  a stroke letter, whose lines cannot be combined
  * @param {boolean} [canCombine=false]  the combine buttons are on
  * @param {Function} [onCombine]  `(op) => void`: union, subtract or intersect
  */
-export default function TransformationsPanel({ origin = {}, placing = false, onView, onTransform, canAlign = false, onAlign, stroke = false, canCombine = false, onCombine }) {
+export default function TransformationsPanel({ origin = {}, placing = false, onView, onTransform, canAlign = false, onAlign, onDistribute, distributeReason, stroke = false, canCombine = false, onCombine }) {
   const [v, setV] = useState({ scale: 110, scaleY: 110, locked: true, rotate: 5, slantX: 5, slantY: 5 })
   const put = (k) => (n) => setV((s) => ({ ...s, [k]: n }))
   const press = (kind, ...args) => onTransform?.(kind, ...args)
@@ -53,9 +63,9 @@ export default function TransformationsPanel({ origin = {}, placing = false, onV
       <div className="flex flex-col gap-2" data-transformations>
         <div className="flex items-center gap-2" data-transform-group="origin">
           <OriginPicker size="xs" ariaLabel="Transform origin" value={origin.pick} onChange={(pick) => onView?.({ origin: { ...origin, pick, at: null } })} />
-          <Btn icon="crosshair" label="Place the origin on the canvas" pressed={placing || !!origin.at} aria-pressed={placing || !!origin.at}
+          <Btn icon="crosshair" label="Place the origin on the canvas" pressed={placing || !!origin.at}
             onClick={() => onView?.(origin.at ? { origin: { ...origin, at: null }, placing: false } : { placing: !placing })} data-origin-place />
-          <Dropdown fused={false} ariaLabel="Origin on a metric line" className="min-w-0 flex-1" value={origin.line ?? 'box'}
+          <MenuDropdown fused={false} ariaLabel="Origin on a metric line" className="min-w-0 flex-1" value={origin.line ?? 'box'}
             options={LINES.map(([value, label]) => ({ value, label }))} onChange={(line) => onView?.({ origin: { ...origin, line: line === 'box' ? null : line, at: null } })} data-origin-line />
         </div>
         <div className="flex flex-col gap-1">
@@ -63,7 +73,7 @@ export default function TransformationsPanel({ origin = {}, placing = false, onV
             before={<Btn icon="contract-cross" label="Scale down" onClick={() => press('scale', 100 / v.scale, 100 / sy)} />}
             after={<Btn icon="expand-cross" label="Scale up" onClick={() => press('scale', v.scale / 100, sy / 100)} />} />
           <Row label="Scale height, in percent" unit="%" value={sy} onChange={put('scaleY')} disabled={v.locked} data-transform-group="scale-height"
-            before={<Btn icon={v.locked ? 'lock' : 'unlock'} label={v.locked ? 'Scale width and height apart' : 'Scale width and height together'} pressed={v.locked} aria-pressed={v.locked}
+            before={<Btn icon={v.locked ? 'lock' : 'unlock'} label={v.locked ? 'Scale width and height apart' : 'Scale width and height together'} pressed={v.locked}
               onClick={() => setV((s) => ({ ...s, locked: !s.locked, scaleY: s.scale }))} />} />
           <Row label="Rotate, in degrees" unit="°" value={v.rotate} onChange={put('rotate')} data-transform-group="rotate"
             before={<Btn icon="rotate-left" label="Rotate counter clockwise" onClick={() => press('rotate', v.rotate)} />}
@@ -76,17 +86,18 @@ export default function TransformationsPanel({ origin = {}, placing = false, onV
             after={<Btn icon="arrow-up" label="Slant up" onClick={() => press('slantY', v.slantY)} />} />
         </div>
         <FieldPair
-          first={<ButtonGroup layout="joined" variant="icons" className="w-full" data-transform-group="flip" options={[
+          first={<ButtonGroup variant="icons" className="w-full" data-transform-group="flip" options={[
             { icon: 'flip-horizontal', ariaLabel: 'Flip across', onPress: () => press('flipX') },
             { icon: 'flip-vertical', ariaLabel: 'Flip up', onPress: () => press('flipY') },
             { icon: 'rotate-object', ariaLabel: 'Turn a quarter', onPress: () => press('rotate', -90) },
           ]} />}
           second={<fieldset disabled={stroke || !canCombine} className="m-0 min-w-0 border-0 p-0" data-transform-group="combine">
-            <ButtonGroup layout="joined" variant="icons" className="w-full" options={COMBINE.map(([op, icon, label]) => (
+            <ButtonGroup variant="icons" className="w-full" options={COMBINE.map(([op, icon, label]) => (
               { icon, ariaLabel: stroke ? `${label}: a stroke letter's lines are not filled shapes` : label, onPress: () => onCombine?.(op) }
             ))} />
           </fieldset>} />
-        <AlignmentGrid layout="strips" disabled={!canAlign} onAlign={(axis, mode) => onAlign?.(ALIGN[axis][mode])} />
+        <AlignmentGrid layout="strips" disabled={!canAlign} onAlign={(axis, mode) => onAlign?.(ALIGN[axis][mode])}
+          trailing={onDistribute ? <RailMoreActions onDistribute={onDistribute} distributeReason={distributeReason} /> : undefined} />
       </div>
     </LabeledControlSection>
   )

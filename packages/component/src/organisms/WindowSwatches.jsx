@@ -1,13 +1,13 @@
+import Input from '../atoms/Input.jsx'
 import { useMemo, useState } from 'react'
 import Button from '../atoms/Button.jsx'
-import SearchInput from '../molecules/SearchInput.jsx'
 import Swatch from '../molecules/Swatch.jsx'
-import Dropdown from '../molecules/Dropdown.jsx'
+import MenuDropdown from '../molecules/MenuDropdown.jsx'
 import SwatchGrid from '../molecules/SwatchGrid.jsx'
 import WindowPane from './WindowPane.jsx'
 import { resolveCssVar } from '../hooks/cssVar.js'
 
-/* taxonomy-ok: organism — composes WindowPane, Dropdown, Swatch chips, SwatchGrid and Input */
+/* taxonomy-ok: organism — composes WindowPane, MenuDropdown, Swatch chips, SwatchGrid and Input */
 /**
  * WindowSwatches — The editor's Swatches window. the editor's Swatches window beside its left rail, from kol-fxr's
  * `editor/shell/windows/WindowSwatches.jsx` (kol-ds-ui plan-2026-12-09-fxr-forks-home 3.16): Recent, the palette picker
@@ -37,7 +37,7 @@ const PALETTES = [{ value: 'ac', label: 'AC' }, { value: 'standard', label: 'Sta
 const FIXED = [{ hex: null, name: 'None' }, { hex: '#000000', name: 'Black' }, { hex: '#808080', name: 'Grey' }, { hex: '#FFFFFF', name: 'White' }]
 
 const Chip = ({ hex, name, onClick }) => (
-  <Swatch size={16} hex={hex ?? undefined} showTransparent={!hex} title={name} aria-label={name} onClick={onClick} data-swatch-fixed={name} />
+  <Swatch size={16} frame hex={hex ?? undefined} showTransparent={!hex} title={name} aria-label={name} onClick={onClick} data-swatch-fixed={name} />
 )
 
 export default function WindowSwatches({ value, recent = [], custom = [], onPick, onAdd, onClose }) {
@@ -71,7 +71,7 @@ export default function WindowSwatches({ value, recent = [], custom = [], onPick
         </div>
       </div>
       <div className="flex items-center gap-2">
-        <Dropdown fused={false} ariaLabel="Palette" options={PALETTES} value={palette} onChange={setPalette} className="min-w-0 flex-1" />
+        <MenuDropdown fused={false} ariaLabel="Palette" options={PALETTES} value={palette} onChange={setPalette} className="min-w-0 flex-1" />
         <span className={value ? 'contents' : 'invisible pointer-events-none'}>
           <Button iconOnly="plus" aria-label="Add swatch" onClick={() => { if (value) { onAdd?.(value); setPalette('custom') } }}/>
         </span>
@@ -79,7 +79,7 @@ export default function WindowSwatches({ value, recent = [], custom = [], onPick
       </div>
       <SwatchGrid colors={[...new Set(shown.map((x) => x.hex))]} value={value?.toUpperCase()} onChange={pick} />
       {palette === 'custom' && custom.length === 0 && <span className="text-[11px] leading-[15px] text-oq-64">Add the current colour with +</span>}
-      <SearchInput aria-label="Search" placeholder="Search" onClear={() => setQuery('')} value={query} onChange={(e) => setQuery(e.target.value)}/>
+      <Input type="search" aria-label="Search" placeholder="Search" onClear={() => setQuery('')} value={query} onChange={(e) => setQuery(e.target.value)} />
     </WindowPane>
   )
 }

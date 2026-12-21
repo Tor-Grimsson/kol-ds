@@ -4,7 +4,7 @@ import { OriginPicker } from '@kolkrabbi/kol-component'
 export const title = 'Flow'
 export const text = 'For auto layout, `flow` draws the picked point as three bars laid the way the items run.'
 
-export default function OriginPickerFlow() {
+export default function Example() {
   const [across, setAcross] = useState([0, 0.5])
   const [down, setDown] = useState([0.5, 0])
   return (

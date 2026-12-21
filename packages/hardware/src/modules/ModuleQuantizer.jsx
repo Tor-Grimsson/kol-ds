@@ -1,7 +1,7 @@
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import JackSocket from '../indicators/JackSocket.jsx'
 import LabeledJack from '../indicators/LabeledJack.jsx'
-import PanelKnob from '../value/Knob.jsx'
+import PanelKnob from '../value/KnobPanel.jsx'
 
 /**
  * ModuleQuantizer — The body of the Quantizer module. Snap continuous signal to discrete steps 4HP

@@ -4,7 +4,7 @@ import { SwatchControls } from '@kolkrabbi/kol-component'
 export const title = 'SwatchControls'
 export const text = 'The fill and stroke chips with an eyedropper, the top row of a colour rail.'
 
-export default function SwatchSwatchControls() {
+export default function Example() {
   const [fill, setFill] = useState('#F2C14E')
   const [stroke, setStroke] = useState('#1F3A5F')
   const [sample, setSample] = useState('#49A0A2')

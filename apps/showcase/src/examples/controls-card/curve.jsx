@@ -33,7 +33,7 @@ function Plot({ curve }) {
   )
 }
 
-export default function ControlsCardCurve() {
+export default function Example() {
   const [curve, setCurve] = useState({ ...defaultCurveFor('polar'), range: [0, 6.28] })
   return (
     <CurveEditor size="md" className="w-full" value={curve} onChange={setCurve} validate={(expr, args) => !!compile(expr, args)}

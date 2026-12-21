@@ -1,6 +1,6 @@
 import { Skeleton } from '@kolkrabbi/kol-component'
 
-export default function SkeletonBasic() {
+export default function Example() {
   return (
     <div className="flex items-center gap-4">
       <Skeleton className="size-12 rounded-full" />

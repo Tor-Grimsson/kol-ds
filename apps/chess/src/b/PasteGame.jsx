@@ -45,7 +45,7 @@ const PasteGame = ({ onLoad }) => {
           />
           {error && <p className="kol-mono-12 text-fg-secondary">{error}</p>}
           <div className="flex items-center gap-2">
-            <Button variant="secondary" size="xs" onClick={handleLoad} disabled={busy || !input.trim()}>
+            <Button variant="primary" size="xs" onClick={handleLoad} disabled={busy || !input.trim()}>
               {busy ? 'Loading…' : 'Load game'}
             </Button>
           </div>

@@ -1,6 +1,6 @@
 {
   "name": "@kolkrabbi/kol-hardware",
-  "version": "0.13.7",
+  "version": "0.14.0",
   "private": false,
   "description": "Panel controls for instruments",
   "license": "MIT",
@@ -13,9 +13,9 @@
     "./*": "./src/*"
   },
   "peerDependencies": {
-    "@kolkrabbi/kol-component": ">=0.457.0",
+    "@kolkrabbi/kol-component": ">=0.460.0",
     "@kolkrabbi/kol-icons": ">=0.69.0",
-    "@kolkrabbi/kol-theme": ">=0.297.0",
+    "@kolkrabbi/kol-theme": ">=0.300.0",
     "react": "^18.3.0 || ^19.0.0",
     "react-dom": "^18.3.0 || ^19.0.0"
   },

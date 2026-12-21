@@ -1,5 +1,6 @@
 import { Routes, Route, Link } from 'react-router-dom'
-import { ShellLayout, TagModeProvider, DocumentationReader } from '@kolkrabbi/kol-workshop'
+import { TagModeProvider, DocumentationReader } from '@kolkrabbi/kol-workshop'
+import { ShellLayout } from '@kolkrabbi/kol-shell'
 import { buildInventory } from '@kolkrabbi/kol-workshop/engine'
 import { KolkrabbiWordmark, WorkshopWordmark } from '../lib/marks.jsx'
 

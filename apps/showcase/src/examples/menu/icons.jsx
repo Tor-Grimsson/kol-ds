@@ -10,6 +10,6 @@ const ITEMS = [
   { label: 'Delete', icon: 'trash', tone: 'danger' },
 ]
 
-export default function MenuIcons() {
+export default function Example() {
   return <Menu size="md" items={ITEMS} trigger={({ open, props }) => <MenuTrigger size="md" iconOnly open={open} aria-label="More" {...props} />} />
 }

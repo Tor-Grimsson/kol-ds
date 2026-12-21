@@ -167,6 +167,20 @@ ${table(['Token', 'Resolves to'], accents)}
 ## State
 
 ${table(['Token', 'Dark', 'Light'], uiState)}
+
+## Control fills
+
+What a Button's looks come out as in kolbox, measured on the running page (2026-12-20); Dropdown, Input and Textarea take the same fills. A grey fill is the ink laid over the ground, \`#282828\` dark and \`#FAFAFA\` light; the hover is a layer over the rest, never stored as a solid, and the table gives what it comes out as. Outline and ghost hover over the canvas, \`#212121\` dark.
+
+| Look | Dark rest | Dark hover | Light rest | Light hover | Hover layer |
+|---|---|---|---|---|---|
+| primary | \`#353535\` | \`#414141\` | \`#F2F2F2\` | \`#E4E4E4\` | 6% ink |
+| secondary | \`#424242\` | \`#4D4D4D\` | \`#E6E6E6\` | \`#D8D8D8\` | 6% ink |
+| inverse | \`#FFFFFF\` | \`#D6D6D6\` | \`#000000\` | \`#292929\` | 16% of the opposite |
+| accent | \`#0C8CE9\` | \`#096AB1\` | \`#0D99FF\` | \`#47B1FF\` | 24% black dark, 24% white light |
+| outline | line \`#444444\` | \`#2E2E2E\` | line \`#E6E6E6\` | \`#EBEBEB\` | 6% ink |
+| ghost | none | \`#2E2E2E\` | none | \`#EBEBEB\` | 6% ink |
+| danger | \`#3D2D2C\` | \`#48302E\` | \`#F5E6E6\` | \`#F0D8D9\` | 6% red |
 `)
 
 const typo = theme('kol-typography.css')

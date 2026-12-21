@@ -1,9 +1,10 @@
-import { PageHeader } from '@kolkrabbi/kol-component'
+import { SectionText } from '@kolkrabbi/kol-component'
 import { PageShell } from '@kolkrabbi/kol-shell'
 import Markdown from './markdown/App.jsx'
 import Search from './search/App.jsx'
 import Growth from './growth/App.jsx'
 import Catalog from './catalog/App.jsx'
+import Terminal from './terminal/App.jsx'
 
 const ROOT = import.meta.env.BASE_URL.replace(/\/$/, '')
 const TOOLS = [
@@ -11,12 +12,13 @@ const TOOLS = [
   { path: '/search', label: 'Search', pkg: '@kolkrabbi/kol-search', Tool: Search },
   { path: '/growth', label: 'Growth', pkg: '@kolkrabbi/kol-growth', Tool: Growth },
   { path: '/catalog', label: 'Catalog', pkg: '@kolkrabbi/kol-shell CatalogPage', Tool: Catalog },
+  { path: '/terminal', label: 'Terminal', pkg: '@kolkrabbi/kol-terminal', Tool: Terminal },
 ]
 
 function Index() {
   return (
     <PageShell mode="fixed" className="gap-10 [--kol-page-header-mb:0]">
-      <PageHeader title="TOOLS" />
+      <SectionText level="page" headline="TOOLS" />
       <ul className="flex flex-col">
         {TOOLS.map((t) => (
           <li key={t.path} className="border-t border-fg-08 py-4">

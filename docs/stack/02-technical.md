@@ -96,7 +96,7 @@ The workflow for a change that originates in a consumer:
 3. The consumer bumps, verifies, and the ticket closes.
 
 Since mid-August that loop has closed 326 tickets. The ledger shows what they were: a
-`MenuDropdownItem` rendered `inline-flex` so rows measured side by side; a `Dropdown` trigger
+`MenuDropdownItem` rendered `inline-flex` so rows measured side by side; a `MenuDropdown` trigger
 with no `ariaLabel` prop; a selection overlay's size label that rotated with its box. The fix
 for the first was one word. The round trip for it was the same as for a new component.
 

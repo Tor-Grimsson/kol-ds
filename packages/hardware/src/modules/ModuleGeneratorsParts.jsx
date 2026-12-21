@@ -1,33 +1,34 @@
 import { useState } from 'react'
-import { Knob, Slider } from '@kolkrabbi/kol-component'
+import ControlKnob from '../value/ControlKnob.jsx'
+import { ControlSlider } from '@kolkrabbi/kol-component'
 import ParamSheet from '../value/ParamSheet.jsx'
 import LabeledJack from '../indicators/LabeledJack.jsx'
-import IconButton from '../switches/IconButton.jsx'
+import LedKey from '../switches/LedKey.jsx'
 
 /**
- * ModuleKnob — The panel Knob; a touch hold opens `ParamSheet` for it (fxr's seam over the one Knob).
+ * ModuleKnob — The panel ControlKnob; a touch hold opens `ParamSheet` for it (fxr's seam over the one ControlKnob).
  *
- * @param {string}   variant   the label placement (Knob's `labelPlacement`)
- * @param {'sm'|'md'|'lg'} size  (default sm)
+ * @param {string}   variant   the label placement (ControlKnob's `labelPlacement`)
+ * @param {'xs'|'sm'|'md'|'lg'} size  24, 32, 40 or 64 (default xs)
  */
-export function ModuleKnob({ variant, size = 'sm', value, onChange, ...props }) {
+export function ModuleKnob({ variant, size = 'xs', value, onChange, ...props }) {
   const [held, setHeld] = useState(null)
   return (
     <>
-      <Knob variant="panel" labelPlacement={variant} size={size} value={value} onChange={onChange} onHold={setHeld} {...props} />
+      <ControlKnob variant="panel" labelPlacement={variant} size={size} value={value} onChange={onChange} onHold={setHeld} {...props} />
       {held && <ParamSheet {...held} value={value} onChange={onChange} onClose={() => setHeld(null)} />}
     </>
   )
 }
 
 /**
- * ModuleFader — The panel Slider; a touch hold opens `ParamSheet` for it.
+ * ModuleFader — The panel ControlSlider; a touch hold opens `ParamSheet` for it.
  */
 export function ModuleFader({ value, onChange, ...props }) {
   const [held, setHeld] = useState(null)
   return (
     <>
-      <Slider variant="panel" value={value} onChange={onChange} onHold={setHeld} {...props} />
+      <ControlSlider variant="panel" value={value} onChange={onChange} onHold={setHeld} {...props} />
       {held && <ParamSheet {...held} value={value} onChange={onChange} onClose={() => setHeld(null)} />}
     </>
   )
@@ -73,7 +74,7 @@ export function ModuleIconSelect({ value, onChange, items, columns = 2 }) {
   return (
     <div style={{ display: 'grid', gridTemplateColumns: `repeat(${columns}, 1fr)`, gap: 6 }}>
       {items.map(item => (
-        <IconButton
+        <LedKey
           key={item.value}
           icon={item.icon}
           title={item.label || item.value}

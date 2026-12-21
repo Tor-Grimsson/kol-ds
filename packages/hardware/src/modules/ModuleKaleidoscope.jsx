@@ -2,8 +2,8 @@ import { Divider } from '@kolkrabbi/kol-component'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import JackSocket from '../indicators/JackSocket.jsx'
 import LabeledJack from '../indicators/LabeledJack.jsx'
-import PanelKnob from '../value/Knob.jsx'
-import Toggle from '../switches/Toggle.jsx'
+import PanelKnob from '../value/KnobPanel.jsx'
+import LedToggle from '../switches/LedToggle.jsx'
 
 function CvKnob({ port, moduleId, active, signalRef, value, onChange, label, min, max, bipolar, variant, labelMinWidth, jackSize = 'sm', direction = 'horizontal', defaultValue, jackComponent, iconComponent, knobComponent: Knob }) {
   const vertical = direction === 'vertical'
@@ -88,10 +88,10 @@ export default function ModuleKaleidoscope({ seg, rot, zm, ofs, spd, fold, opa, 
       <Divider className="px-3" />
 
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', rowGap: 4, columnGap: 12, justifyItems: 'center' }}>
-        <Toggle value={mir} onChange={onMirChange} label="mir" size="sm" horizontal />
-        <Toggle value={cut} onChange={onCutChange} label="cut" size="sm" horizontal />
-        <Toggle value={fil} onChange={onFilChange} label="fil" size="sm" horizontal />
-        <Toggle value={ani} onChange={onAniChange} label="ani" size="sm" horizontal />
+        <LedToggle value={mir} onChange={onMirChange} label="mir" size="sm" horizontal />
+        <LedToggle value={cut} onChange={onCutChange} label="cut" size="sm" horizontal />
+        <LedToggle value={fil} onChange={onFilChange} label="fil" size="sm" horizontal />
+        <LedToggle value={ani} onChange={onAniChange} label="ani" size="sm" horizontal />
       </div>
 
       <Divider className="px-3" />

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { CollectionTable, SearchInput } from '@kolkrabbi/kol-component'
+import { CollectionTable, Input } from '@kolkrabbi/kol-component'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 
 export const meta = {
@@ -68,7 +68,7 @@ export default function RecordManagerCmsSet() {
   return (
     <div className="grid h-full min-h-0 w-full grid-rows-[auto_minmax(0,1fr)] md:grid-rows-1 md:grid-cols-[15rem_minmax(0,1fr)]">
       <aside className="flex min-w-0 flex-col gap-3 border-b border-fg-08 p-3 md:min-h-0 md:border-b-0 md:border-r">
-        <SearchInput size="xs" value={railQuery} onChange={(e) => setRailQuery(e.target.value)} onClear={() => setRailQuery('')} placeholder="Search" />
+        <Input type="search" value={railQuery} onChange={(e) => setRailQuery(e.target.value)} onClear={() => setRailQuery('')} placeholder="Search" />
         <nav aria-label="Collections" className="min-w-0">
           <ul className="m-0 flex list-none flex-row gap-[2px] overflow-x-auto p-0 md:flex-col md:overflow-x-visible">
             {COLLECTIONS.filter((c) => c.label.toLowerCase().includes(railQuery.toLowerCase())).map((c) => (

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import Button from '../atoms/Button.jsx'
 import IconGlyph from '../utilities/IconGlyph.jsx'
@@ -21,16 +21,17 @@ const MORE = <IconLoader name="more-vertical" size={16} />
  * @param {boolean} [filled=false] a grey fill at rest, for a button that stands on the page
  * @param {'xs'|'sm'|'md'|'lg'} [size=xs] the button's height
  */
-export function MenuTrigger({ open = false, iconOnly, icon, iconComponent, leading, chevron = false, filled = false, variant, size = 'xs', children, ...rest }) {
-  const look = filled ? 'tab-filled' : 'tab'
+export function MenuTrigger({ open = false, iconOnly, icon, iconComponent, leading, chevron = false, filled = false, size = 'xs', children, ...rest }) {
+  const look = filled ? 'kol-btn-tab-filled' : 'kol-btn-tab'
+  const lit = open ? ' kol-btn-pressed' : ''
   if (iconOnly) {
-    return <Button variant={look} size={size} pressed={open} iconOnly={iconOnly === true ? 'more-vertical' : iconOnly} iconComponent={iconOnly === true ? MORE : iconComponent} {...rest} className={`kol-menu-trigger ${rest.className ?? ''}`.trim()} />
+    return <Button size={size} aria-expanded={open} iconOnly={iconOnly === true ? 'more-vertical' : iconOnly} iconComponent={iconOnly === true ? MORE : iconComponent} {...rest} className={`${look} kol-menu-trigger${lit} ${rest.className ?? ''}`.trim()} />
   }
   const body = leading != null
     ? <span className="kol-menu-trigger-body inline-flex min-w-0 items-center">{leading}<span className="min-w-0 truncate">{children}</span></span>
     : chevron ? <span className="min-w-0 truncate">{children}</span> : children
-  const cls = `kol-menu-trigger kol-menu-trigger--quiet${leading != null ? ' kol-menu-trigger--lead' : ''}${chevron ? ' kol-menu-trigger--chevron' : ''} ${rest.className ?? ''}`.trim()
-  return <Button variant={look} size={size} pressed={open} iconLeft={leading != null ? undefined : icon} iconRight={chevron ? 'chevron-down' : undefined} iconComponent={iconComponent} {...rest} className={cls}>{body}</Button>
+  const cls = `${look} kol-menu-trigger kol-menu-trigger--quiet${leading != null ? ' kol-menu-trigger--lead' : ''}${chevron ? ' kol-menu-trigger--chevron' : ''}${lit} ${rest.className ?? ''}`.trim()
+  return <Button size={size} aria-expanded={open} iconLeft={leading != null ? undefined : icon} iconRight={chevron ? 'chevron-down' : undefined} iconComponent={iconComponent} {...rest} className={cls}>{body}</Button>
 }
 
 /** MenuHead — A menu's head with avatar and label. a menu's head (Menu's `head`): the avatar centred, the label under it; static, not in the arrow keys. */
@@ -41,8 +42,14 @@ export const MenuHead = ({ avatar, label, className = '' }) => (
   </div>
 )
 
-export const MenuPanel = ({ className = '', children, ...rest }) => (
-  <div className={`kol-menu-panel flex flex-col gap-[var(--kol-spacing-0-5)] ${className}`.replace(/\s+/g, ' ').trim()} {...rest}>{children}</div>
+/**
+ * MenuPanel — The box a MenuList stands in: its ground, corners, shadow and inside space.
+ *
+ * @param {'tertiary'|'sunken'|'primary'|'secondary'} [ground=tertiary] the menu's ground, one of four surfaces
+ * @param {string} [className] on the box
+ */
+export const MenuPanel = ({ ground, className = '', children, ...rest }) => (
+  <div className={`kol-menu-panel flex flex-col gap-[var(--kol-spacing-0-5)] ${ground ? `kol-menu-panel--${ground}` : ''} ${className}`.replace(/\s+/g, ' ').trim()} {...rest}>{children}</div>
 )
 
 export { MenuLabel }
@@ -77,9 +84,23 @@ const itemsOfGroups = (groups) => groups.flatMap((g, gi) => {
   return [
     ...(gi > 0 ? [{ divider: true, key: `d${gi}` }] : []),
     ...(title ? [{ heading: title, key: `h${gi}` }] : []),
-    ...rows.map((r, ri) => ({ key: `${gi}.${ri}`, label: r.label, icon: r.icon, check: r.check, kbd: r.shortcut || undefined, tag: r.tag, disabled: r.disabled, highlighted: r.highlighted, inset: r.inset, items: r.submenu ? itemsOfGroups(r.submenu) : undefined, row: r })),
+    ...rows.map((r, ri) => ({ ...r, key: r.key ?? `${gi}.${ri}`, kbd: r.shortcut || r.kbd || undefined, shortcut: undefined, items: r.submenu ? itemsOfGroups(r.submenu) : r.items, row: r })),
   ]
 })
+/** A radio group `{ group, value, onChange, rows }` becomes its heading and its radio rows, so search and the mark column see them. */
+const flatGroups = (rows) => rows?.flatMap((it, gi) => {
+  if (!it || !Array.isArray(it.rows) || it.group === undefined) return [it]
+  return [
+    ...(it.group ? [{ heading: it.group, key: it.key ?? `g${gi}` }] : []),
+    ...it.rows.map((r, ri) => ({
+      ...r, key: r.key ?? `g${gi}.${ri}`, type: 'radio', checked: r.value === it.value,
+      onClick: (e) => { it.onChange?.(r.value); r.onClick?.(e) },
+    })),
+  ]
+})
+/** The menu at the top of a chain of submenus: how to close all of it, and whether its picks close it. */
+const Root = (globalThis[Symbol.for('@kolkrabbi/kol-component/MenuRoot')] ??= createContext(null))
+const typed = (el) => ['menuitemcheckbox', 'menuitemradio'].includes(el?.getAttribute('role'))
 const anchorOf = (anchor) => (anchor && typeof anchor === 'object' && 'current' in anchor ? anchor.current : anchor)
 const pointRect = (x, y) => ({ getBoundingClientRect: () => ({ x, y, left: x, right: x, top: y, bottom: y, width: 0, height: 0 }) })
 const later = (a, b) => !!(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING)
@@ -90,13 +111,15 @@ const GAP = { 'left-start': 8, 'right-start': 8 }
 /**
  * Menu — A list of actions that opens from a button.
  *
- * Every list that floats over a trigger is this one: Dropdown, Combobox, ContextMenu and MenuBar draw it. Its look is
+ * Every list that floats over a trigger is this one: MenuDropdown, InputSuggest, ContextMenu and MenuBar draw it. Its look is
  * the theme's. Keys: the arrows move the lit row, Enter picks or opens a submenu, ArrowRight and ArrowLeft open and
  * close a submenu, a letter jumps to the next row that starts with it, Escape closes the top menu.
  *
  * @param {Function} [trigger] `({ open, props })`, the button that opens it; spread `props` on it
  * @param {Element|Object} [anchor] in place of a trigger: an element, a ref, or a point `{ x, y }`
- * @param {Array} [items] the rows: `{ label, onClick, icon, kbd, checked, indicator, disabled, tooltip, tone, items }`, `{ heading }`, `{ divider: true }`; a row with `items` opens a submenu
+ * @param {Array} [items] the rows: `{ label, onClick, icon, kbd, checked, indicator, disabled, tooltip, tone, items }`, `{ heading }`, `{ divider: true }`; a row with `items` opens a submenu.
+ *   `type: 'checkbox'` with `checked` (true, false or 'mixed') ticks on its own; `{ group, value, onChange, rows }` is a radio group under a heading.
+ *   Checkbox and radio rows keep the menu open on a press and on Space; Enter picks and closes; a row's `closeOnSelect` overrides
  * @param {Array} [groups] rows in groups, `[[row], { title, rows }]`, in place of `items`
  * @param {Function} [onSelect] `(row)` on any pick
  * @param {'bottom-start'|'bottom-end'|'left-start'|'right-start'|'over'} [placement=bottom-start] where it opens from an anchor
@@ -113,6 +136,7 @@ const GAP = { 'left-start': 8, 'right-start': 8 }
  * @param {boolean} [stayOpen=false] an outside press does not close it
  * @param {boolean} [fused=false] the list continues its trigger, at its width
  * @param {'xs'|'sm'|'md'|'lg'} [size=xs] the rows' height and text, as the trigger's of that size: 24 for `xs`, 28 for `sm`, 32 for `md`, 40 for `lg`
+ * @param {'tertiary'|'sunken'|'primary'|'secondary'} [ground=tertiary] the menu's ground, one of four surfaces
  * @param {string} [panelClassName] on the list
  * @param {Object} [panelStyle] on the list
  * @param {string} [aria-label] names the list
@@ -121,14 +145,15 @@ const GAP = { 'left-start': 8, 'right-start': 8 }
 export function Menu({
   items, groups, onSelect, trigger, anchor, placement, align = 'start', minWidth, offset, defaultOpen = false,
   open: openProp, onOpenChange, onClose, stayOpen = false, closeOnSelect = true, fused = false, search, role = 'menu',
-  panelClassName = '', panelStyle, rootClassName, className = '', 'aria-label': ariaLabel, nested = false, head, size,
+  panelClassName = '', panelStyle, rootClassName, className = '', 'aria-label': ariaLabel, nested = false, head, size, ground,
   children,
 }) {
   const [own, setOwn] = useState(defaultOpen)
   const controlled = openProp !== undefined
   const open = controlled ? openProp : own
   const setOpen = (v) => { if (!controlled) setOwn(v); onOpenChange?.(v); if (!v) onClose?.() }
-  const rows = useMemo(() => (groups ? itemsOfGroups(groups) : items), [groups, items])
+  const rows = useMemo(() => flatGroups(groups ? itemsOfGroups(groups) : items), [groups, items])
+  const root = useContext(Root)
 
   const a = anchorOf(anchor)
   const point = !trigger && a && typeof a === 'object' && !(a instanceof Element) && typeof a.getBoundingClientRect !== 'function' && a.x != null
@@ -155,7 +180,7 @@ export function Menu({
         crossAxis: (onRow ? 0 : pr.top - rr.top) + themeNum(p, '--kol-menu-flyout-dy', -5),
       }
     }) : offset ?? (fused ? -1 : GAP[where] ?? 4),
-    flip: !fused && where !== 'over',
+    flip: where !== 'over',
     matchReferenceWidth: fused,
     click: !!trigger,
     role,
@@ -222,6 +247,7 @@ export function Menu({
   const mount = useCallback((node) => { panel.current = node; if (node) { node.focus({ preventScroll: true }); requestAnimationFrame(measure) } }, [measure])
 
   const lit = useRef(null)
+  const typing = useRef('')
   const light = (el, keys) => {
     if (lit.current && lit.current !== el) lit.current.removeAttribute('data-active')
     lit.current = el
@@ -245,10 +271,22 @@ export function Menu({
     if (e.key === 'ArrowUp') { e.preventDefault(); light(live[at < 0 ? live.length - 1 : (at - 1 + live.length) % live.length], true) }
     const row = live[at]
     if (row && e.key === 'ArrowRight' && row.getAttribute('aria-haspopup')) { e.preventDefault(); if (row.getAttribute('aria-expanded') !== 'true') row.click() }
-    if (row && e.key === 'Enter' && e.target.tagName !== 'INPUT') { e.preventDefault(); if (row.getAttribute('aria-expanded') !== 'true') row.click() }
-    if (e.key.length === 1 && /\S/.test(e.key) && !e.metaKey && !e.ctrlKey && !e.altKey && e.target.tagName !== 'INPUT') {
-      const k = e.key.toLowerCase()
-      const next = [...live.slice(at + 1), ...live.slice(0, at + 1)].find((el) => el.textContent.trim().toLowerCase().startsWith(k))
+    const field = e.target.tagName === 'INPUT'
+    if (row && e.key === 'Enter' && !field) {
+      e.preventDefault()
+      if (row.getAttribute('aria-expanded') === 'true') return
+      row.click()
+      if (typed(row) && (root ? root.closes : closeOnSelect)) (root ? root.close : close)()
+    }
+    if (row && e.key === ' ' && !field && typed(row)) { e.preventDefault(); row.click() }
+    if (!field && (e.key === 'Home' || e.key === 'End')) { e.preventDefault(); light(e.key === 'Home' ? live[0] : live[live.length - 1], true) }
+    if (e.key.length === 1 && /\S/.test(e.key) && !e.metaKey && !e.ctrlKey && !e.altKey && !field) {
+      const now = Date.now()
+      typing.current = now - typing.at < 500 ? typing.current + e.key.toLowerCase() : e.key.toLowerCase()
+      typing.at = now
+      const k = typing.current
+      const from = k.length > 1 ? at : at + 1
+      const next = [...live.slice(Math.max(from, 0)), ...live.slice(0, Math.max(from, 0))].find((el) => el.textContent.trim().toLowerCase().startsWith(k))
       if (next) light(next, true)
     }
   }
@@ -262,14 +300,15 @@ export function Menu({
         </span>
       ) : !a && <span ref={here} hidden />}
       {open && (
-        <PopoverPanel popover={popover} panel={false} focus={false} lockScroll panelRef={mount}
-          className={`kol-menu-panel${fused ? ' kol-menu-panel--fused' : ' w-max'}${size === 'md' || size === 'lg' ? ` kol-menu-panel--${size}` : ''} outline-none ${panelClassName}`.replace(/\s+/g, ' ').trim()}
+        <Root.Provider value={root ?? { close, closes: closeOnSelect }}>
+        <PopoverPanel popover={popover} panel={false} focus={false} lockScroll={!stayOpen} panelRef={mount}
+          className={`kol-menu-panel${fused ? ' kol-menu-panel--fused' : ' w-max'}${size === 'sm' || size === 'md' || size === 'lg' ? ` kol-menu-panel--${size}` : ''}${ground ? ` kol-menu-panel--${ground}` : ''} outline-none ${panelClassName}`.replace(/\s+/g, ' ').trim()}
           style={{ ...ambient, ...(minWidth ? { minWidth } : null), ...panelStyle }}
           floatingProps={{
-            tabIndex: -1, 'aria-label': ariaLabel, 'data-menu-panel': '', 'data-overlay': 'menu', 'data-kolbox-overlay': 'menu', 'data-kolbox-menu': '',
+            tabIndex: -1, 'aria-label': ariaLabel, 'data-menu-panel': '', 'data-side': popover.placement?.split('-')[0], 'data-overlay': 'menu', 'data-kolbox-overlay': 'menu', 'data-kolbox-menu': '',
             onKeyDown, onPointerMove, onScroll: measure,
           }}>
-          <div role="none" className="flex flex-col gap-[var(--kol-menu-gap,var(--kol-spacing-0-5))] min-h-0" onClick={(e) => { if (closeOnSelect && e.target.closest('[data-menu-item]')) close() }}>
+          <div role="none" className="flex flex-col gap-[var(--kol-menu-gap,var(--kol-spacing-0-5))] min-h-0" onClick={(e) => { const item = e.target.closest('[data-menu-item]'); if (!item || item.hasAttribute('data-stay')) return; if (item.hasAttribute('data-close') || closeOnSelect) close() }}>
             {head != null && <div data-menu-head="" className="kol-menu-head sticky z-[1] shrink-0">{head}</div>}
             <MenuList items={rows} search={search} onSelect={onSelect}>
               {typeof children === 'function' ? children({ close }) : children}
@@ -277,6 +316,7 @@ export function Menu({
             {more && <MenuScroll panel={panel} />}
           </div>
         </PopoverPanel>
+        </Root.Provider>
       )}
     </>
   )
@@ -290,7 +330,7 @@ export function Menu({
  * the active filters live INSIDE the menu, an "Active" section on top (a row's click is `onPick` to edit it, its × is
  * `onRemove(f)`, "Clear all" at 2+ is `onClear`), and the trigger holds its pressed ground while any is set. No count.
  */
-export function MenuFilter({ groups = [], onPick, active = [], onRemove, onClear, label = 'Filter', icon = 'filter-lines', align = 'end', minWidth = 224, variant }) {
+export function MenuFilter({ groups = [], onPick, active = [], onRemove, onClear, label = 'Filter', icon = 'filter-lines', align = 'end', minWidth = 224 }) {
   const items = groups.map((g) => {
     if (g.divider) return g
     const one = g.fields?.length === 1 && !g.disabled
@@ -304,7 +344,7 @@ export function MenuFilter({ groups = [], onPick, active = [], onRemove, onClear
   const rowCls = 'kol-menu-row kol-helper-12'
   return (
     <Menu align={align} minWidth={minWidth} offset={8} items={items}
-      trigger={({ open, props }) => <MenuTrigger open={open || active.length > 0} icon={icon} variant={variant} {...props}>{label}</MenuTrigger>}>
+      trigger={({ open, props }) => <MenuTrigger open={open || active.length > 0} icon={icon} {...props}>{label}</MenuTrigger>}>
       {active.length > 0 && (
         <>
           <MenuLabel>Active</MenuLabel>
@@ -325,14 +365,10 @@ export function MenuFilter({ groups = [], onPick, active = [], onRemove, onClear
 }
 
 /** MenuMore — The more chip and its menu rows. the ⋮ chip and its rows (`items`, as `Menu`'s); `label` names it for a screen reader. */
-export function MenuMore({ label, items = [], align = 'end', minWidth = 224, defaultOpen, stayOpen, variant }) {
+export function MenuMore({ label, items = [], align = 'end', minWidth = 224, defaultOpen, stayOpen }) {
   return (
     <Menu align={align} minWidth={minWidth} offset={8} items={items} defaultOpen={defaultOpen} stayOpen={stayOpen}
-      trigger={({ open, props }) => <MenuTrigger open={open} iconOnly aria-label={label} variant={variant} {...props} />} />
+      trigger={({ open, props }) => <MenuTrigger open={open} iconOnly aria-label={label} {...props} />} />
   )
 }
 
-/** @deprecated 2026-11-29 → Menu (plan-2026-11-29-one-set-fold W3): kolbox's menu is the one Menu, its look the theme's */
-export const MenuKolbox = Menu
-/** @deprecated 2026-11-29 → Menu (plan-2026-11-29-one-set-fold W3): Folio wears the kolbox theme */
-export const MenuFolio = Menu

@@ -54,7 +54,7 @@ const isComment = (l) => {
   return t.startsWith('*') || t.startsWith('//') || t.startsWith('/*') || t.startsWith('{/*')
 }
 
-const SHELL = join(REPO, 'packages/workshop/src/shell/ShellLayout.jsx')
+const SHELL = join(REPO, 'packages/shell/src/ShellLayout.jsx')
 const shell = readFileSync(SHELL, 'utf8')
 const CAP = /max-w-\[var\(--kol-content-canvas\)\]/
 const ANY_CONTENT_CAP = /max-w-\[var\(--kol-content-/

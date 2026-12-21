@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Textarea } from '@kolkrabbi/kol-component'
 
-export default function TextareaBasic() {
+export default function Example() {
   const [note, setNote] = useState('')
   return (
     <div className="w-full max-w-sm">

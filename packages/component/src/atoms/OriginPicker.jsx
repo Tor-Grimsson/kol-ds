@@ -26,6 +26,7 @@ const BARS = { horizontal: ['h-1.75', 'h-2.5', 'h-1.25'], vertical: ['w-1.75', '
  * @param {(value: [number, number]) => void} onChange  called with the new point
  * @param {'2xs'|'xs'|'sm'|'md'} [size='xs']  the square matches a field of this size; `2xs` is a 16 icon
  * @param {'horizontal'|'vertical'} [flow]  for auto layout: the picked point draws three bars, and the box fills its cell, two fields tall
+ * @param {boolean} [wide=false]  the box fills its cell, two fields tall
  * @param {string} [tone='default']  the ground's tone
  * @param {string} [ariaLabel='Origin']  its name for a screen reader
  * @param {string} [className]  on the square
@@ -34,6 +35,7 @@ export default function OriginPicker({
   value = [0.5, 0.5],
   onChange,
   flow,
+  wide = false,
   size = 'xs',
   tone = 'default',
   ariaLabel = 'Origin',
@@ -63,10 +65,10 @@ export default function OriginPicker({
       role="radiogroup"
       aria-label={ariaLabel}
       className={[
-        `kol-origin-picker ${flow ? 'grid' : 'inline-grid'} grid-cols-3 shrink-0`,
-        flow ? 'bg-[var(--kol-input-bg,var(--kol-tone-bg,var(--kol-surface-secondary)))]' : 'bg-[var(--kol-tone-bg,var(--kol-surface-secondary))]',
+        `kol-origin-picker ${flow || wide ? 'grid' : 'inline-grid'} grid-cols-3 shrink-0`,
+        flow || wide ? 'bg-[var(--kol-input-bg,var(--kol-tone-bg,var(--kol-surface-secondary)))]' : 'bg-[var(--kol-tone-bg,var(--kol-surface-secondary))]',
         'has-[:focus-visible]:outline has-[:focus-visible]:outline-1 has-[:focus-visible]:outline-[var(--kol-focus-ring-quiet)] has-[:focus-visible]:-outline-offset-2',
-        flow ? FLOW_BOX : SIZE[size] ?? SIZE.xs,
+        flow || wide ? FLOW_BOX : SIZE[size] ?? SIZE.xs,
         toneClass(tone),
         className,
       ].filter(Boolean).join(' ')}
@@ -85,7 +87,7 @@ export default function OriginPicker({
             tabIndex={stop ? 0 : -1}
             onClick={() => pick(xi, yi, false)}
             onKeyDown={(e) => onKeyDown(e, xi, yi)}
-            className={`group grid place-items-center p-0 border-0 bg-transparent cursor-pointer outline-none ${flow ? 'size-full' : 'size-[var(--op-cell)]'}`}
+            className={`group grid place-items-center p-0 border-0 bg-transparent cursor-pointer outline-none ${flow || wide ? 'size-full' : 'size-[var(--op-cell)]'}`}
           >
             {flow && on ? (
               <span aria-hidden="true" className={`flex size-2.5 justify-center gap-0.5 ${flow === 'vertical' ? 'flex-col' : ''} ${ALIGN[flow === 'vertical' ? xi : yi]}`}>
@@ -93,7 +95,9 @@ export default function OriginPicker({
                   <span key={len} className={`block rounded-full bg-[var(--kol-accent-primary)] ${len} ${flow === 'vertical' ? 'h-0.5' : 'w-0.5'}`} />
                 ))}
               </span>
-            ) : flow ? (
+            ) : wide && on ? (
+              <span aria-hidden="true" className="block size-2.5 rounded-[var(--kol-radius-2)] bg-[var(--kol-accent-primary)]" />
+            ) : flow || wide ? (
               <span aria-hidden="true" className="block size-0.5 rounded-full transition-colors bg-[var(--kol-oq-48)] group-hover:bg-[var(--kol-oq-64)]" />
             ) : <span
               aria-hidden="true"

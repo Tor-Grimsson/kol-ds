@@ -34,7 +34,7 @@ export const ADJACENT = { xs: 14, sm: 16, 28: 16, md: 16, lg: 18 }
  * naming it (a dropdown caret, a sort arrow). Pairs 1:1 with the control's
  * mono text step, one step under ADJACENT: an indicator never outweighs the
  * label it points at. Promoted 2026-08-09 — Table's sort chevron and
- * Dropdown's caret each hand-typed their number (Dropdown took the ADJACENT
+ * MenuDropdown's caret each hand-typed their number (MenuDropdown took the ADJACENT
  * step, the oversize the user called): two transcriptions, the folklore
  * threshold. */
 export const INDICATOR = { xs: 12, sm: 12, md: 14, lg: 16 }

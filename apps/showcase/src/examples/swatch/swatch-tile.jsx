@@ -3,7 +3,7 @@ import { SwatchTile } from '@kolkrabbi/kol-component'
 export const title = 'SwatchTile'
 export const text = 'A swatch with its name and value under it.'
 
-export default function SwatchSwatchTile() {
+export default function Example() {
   return (
     <div className="grid w-full grid-cols-3 gap-4">
       <SwatchTile hex="#121215" name="Ink" height={64} />

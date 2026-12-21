@@ -1,7 +1,7 @@
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import JackSocket from '../indicators/JackSocket.jsx'
 import LabeledJack from '../indicators/LabeledJack.jsx'
-import PanelKnob from '../value/Knob.jsx'
+import PanelKnob from '../value/KnobPanel.jsx'
 
 /**
  * ModuleWindow — The body of the Window module. Clip input to a window, re-zero, offset 1U. out = (clamp(input, lo, hi) - lo) + ofs

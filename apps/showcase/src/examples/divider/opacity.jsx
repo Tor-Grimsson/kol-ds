@@ -3,7 +3,7 @@ import { Divider } from '@kolkrabbi/kol-component'
 export const title = 'Opacity'
 export const text = 'Raise `opacity` for a stronger line.'
 
-export default function DividerOpacity() {
+export default function Example() {
   return (
     <div className="flex w-full max-w-xs flex-col gap-6">
       <Divider opacity="08" />

@@ -22,7 +22,7 @@ export default function PopoverStrokePreview() {
   }))
   return (
     <>
-      <span ref={setAnchor}><Button pressed={open} onClick={() => setOpen(!open)}>Stroke settings</Button></span>
+      <span ref={setAnchor}><Button aria-expanded={open} onClick={() => setOpen(!open)}>Stroke settings</Button></span>
       <PopoverStroke anchor={anchor} open={open} onClose={() => setOpen(false)} value={value} brushes={BRUSHES} onChange={onChange} />
     </>
   )

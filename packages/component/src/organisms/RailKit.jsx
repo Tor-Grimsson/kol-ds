@@ -3,7 +3,7 @@ import Button from '../atoms/Button.jsx'
 import { Tooltip } from '../utilities/Popover.jsx'
 import { RAIL_ROW } from '../hooks/railRow.js'
 
-/* taxonomy-ok: organism — the parts a Rail's content is built from, beside SettingsPanel's LabeledControlSection and SettingsRow */
+/* taxonomy-ok: organism — the parts a Rail's content is built from, beside SettingsPanel's LabeledControlSection */
 
 /**
  * The rail kit — the parts of a Rail's content, so an app composes a rail instead of improvising one (RailKit,
@@ -15,14 +15,13 @@ import { RAIL_ROW } from '../hooks/railRow.js'
  * label column, a control column); a divider between groups; segmented Off / On rows; a hint line; full-width action
  * buttons and a row of icon buttons; a FOOT pinned under the scroller with its own tabs (Transport · Output · File)
  * and a transport row. Two of those parts the DS already shipped under the settings rail's names, and they are the same
- * components here — `RailSection` IS `LabeledControlSection`, `RailRow` IS `SettingsRow` (aliases in the barrel, not
- * copies). The rest are below. `SettingsPanel` wears `RailHeader`, so the settings rail and every page rail are one
+ * components here — `LabeledControlSection` and `LabeledControl align`. The rest are below. `SettingsPanel` wears `RailHeader`, so the settings rail and every page rail are one
  * thing; the SHELL (width, padding, scrim, the ×) is `Rail`'s, per tier (`variant="app" | "site"`).
  *
  *   RailHeader   title (helper-14 uppercase), a subtitle, the header's actions — the node Rail's `header` slot takes
  *   RailTabs     segmented tabs across the rail's width
- *   RailSection  = LabeledControlSection — an eyebrow over its rows, `divided` for the hairline above
- *   RailRow      = SettingsRow — label · control, the label column fixed (160) or `labelWidth="auto"` in a narrow rail
+ *   LabeledControlSection  an eyebrow over its rows, `divided` for the hairline above
+ *   LabeledControl align  label and control, the label column fixed (160) or `labelWidth="auto"` in a narrow rail
  *   RailHint     one quiet line under a row or a group (mono-10, meta ink — fxr's); `docked` the editor kit's
  *                help line, 11 on 15 in the row's family, oq-64 ink (kol-fxr's effect popover note, plan-2026-12-09-fxr-forks-home 3.17)
  *   RailActions  full-width buttons stacked, or `row` for a line of icon buttons
@@ -40,7 +39,7 @@ export { default as RailHeader } from '../molecules/RailHeader.jsx'
 
 /** RailTabs — Segmented tabs across the rail. segmented tabs across the rail: `tabs` `[{ value, label }]`, controlled by `value` / `onChange`. */
 export function RailTabs({ tabs = [], value, onChange, ariaLabel = 'Tabs', className = '' }) {
-  return <ToggleGroup track size="xs" className={`w-full ${className}`.trim()} options={tabs} value={value} onChange={onChange} ariaLabel={ariaLabel} />
+  return <ToggleGroup size="xs" className={`w-full ${className}`.trim()} options={tabs} value={value} onChange={onChange} ariaLabel={ariaLabel} />
 }
 
 /** RailHint — One quiet line of guidance. one quiet line of guidance under a row or a group; a sentence, never a label. */
@@ -80,7 +79,7 @@ export function RailNav({ items = [], value, onChange, iconComponent, ariaLabel 
             iconOnly={it.icon}
             iconSize={RAIL_ROW.glyph}
             iconComponent={iconComponent}
-            variant="nav"
+            variant="ghost"
             size="xs"
             aria-current={value === it.id ? 'page' : undefined}
             style={{ color: RAIL_ROW.active }}

@@ -3,9 +3,10 @@ import Button from '../atoms/Button.jsx'
 import Input from '../atoms/Input.jsx'
 import Switch from '../atoms/Switch.jsx'
 import ColorInputRow from '../molecules/ColorInputRow.jsx'
-import Dropdown from '../molecules/Dropdown.jsx'
+import MenuDropdown from '../molecules/MenuDropdown.jsx'
 import LabeledControl from '../molecules/LabeledControl.jsx'
-import Slider from '../molecules/Slider.jsx'
+import ControlGroup from '../molecules/ControlGroup.jsx'
+import ControlSlider from '../molecules/ControlSlider.jsx'
 import ColorPickerPopover from './ColorPickerPopover.jsx'
 import WindowFrame from './WindowFrame.jsx'
 
@@ -19,8 +20,8 @@ const defaultsOf = (def) => Object.fromEntries(def.params.map((r) => [r.key, r.d
 
 function Control({ r, value, set, picker }) {
   switch (r.type) {
-    case 'range': return <Slider readout="input" aria-label={r.label} value={Number(value)} min={r.min} max={r.max} step={r.step} formatValue={fmt(r)} onChange={set} className="w-full" />
-    case 'select': return <Dropdown ariaLabel={r.label} value={value} options={r.options} onChange={set} className="w-full" />
+    case 'range': return <ControlGroup aria-label={r.label} value={Number(value)} min={r.min} max={r.max} step={r.step} formatValue={fmt(r)} onChange={set} className="w-full"><ControlSlider /></ControlGroup>
+    case 'select': return <MenuDropdown ariaLabel={r.label} value={value} options={r.options} onChange={set} className="w-full" />
     case 'toggle': return <Switch aria-label={r.label} checked={!!value} onChange={set} />
     case 'color': return <ColorInputRow joined picker={picker} label={r.label} value={value} onChange={set} />
     case 'text': return <Input size="xs" aria-label={r.label} value={value ?? ''} onChange={(e) => set(e.target.value)} className="w-full" />
@@ -87,10 +88,10 @@ export default function MotionWindow({ onClose, generators: g, addLayer, plainLa
       actions={(
         <div className="mr-1 flex items-center gap-3">
           <LabeledControl horizontal labelWidth="auto" label="Style">
-            <Dropdown ariaLabel="Style" data-control="Style" value={def.id} options={styles} onChange={pickStyle} className="w-35" />
+            <MenuDropdown ariaLabel="Style" data-control="Style" value={def.id} options={styles} onChange={pickStyle} className="w-35" />
           </LabeledControl>
           <LabeledControl horizontal labelWidth="auto" label="Preset">
-            <Dropdown ariaLabel="Preset" data-control="Preset" value={edited ? 'custom' : preset.id} options={[...(edited ? [{ value: 'custom', label: 'Custom' }] : []), ...presetOptions]} onChange={(v) => v !== 'custom' && pick(presets.find((p) => p.id === v))} className="w-35" />
+            <MenuDropdown ariaLabel="Preset" data-control="Preset" value={edited ? 'custom' : preset.id} options={[...(edited ? [{ value: 'custom', label: 'Custom' }] : []), ...presetOptions]} onChange={(v) => v !== 'custom' && pick(presets.find((p) => p.id === v))} className="w-35" />
           </LabeledControl>
         </div>
       )}

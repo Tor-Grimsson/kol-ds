@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Button, FlipCard, ProgressBar, SortableGrid, StatusChip } from '@kolkrabbi/kol-component'
+import { Button, FlipCard, Progress, SortableGrid, StatusChip } from '@kolkrabbi/kol-component'
 
 export const stage = 'full'
 
@@ -30,13 +30,13 @@ function Project({ p, handle, onPatch }) {
             <span className="kol-sans-heading-04 text-emphasis flex-1 min-w-0">{p.title}</span>
             <StatusChip cycle options={STATUS} value={p.status} onChange={(status) => onPatch({ status })} ariaLabel="Status" />
           </div>
-          <ProgressBar value={done} max={p.tasks.length} caption={(v, m) => `${v}/${m} done`} />
-          <Button variant="nav" size="xs" className="mt-auto self-end" onClick={flip}>Details</Button>
+          <Progress value={done} max={p.tasks.length} caption={(v, m) => `${v}/${m} done`} />
+          <Button variant="ghost" size="xs" className="mt-auto self-end" onClick={flip}>Details</Button>
         </div>
       )}
       back={({ flip }) => (
         <div className="flex flex-col gap-2 p-4">
-          <Button variant="nav" size="xs" className="self-end" onClick={flip}>Back</Button>
+          <Button variant="ghost" size="xs" className="self-end" onClick={flip}>Back</Button>
           {p.tasks.length ? p.tasks.map((t, i) => <span key={i} className={`kol-sans-body-03 ${t.done ? 'text-meta line-through' : 'text-body'}`}>{t.text}</span>) : <span className="kol-sans-body-03 text-meta">No tasks.</span>}
         </div>
       )}

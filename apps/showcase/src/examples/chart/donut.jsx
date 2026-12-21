@@ -9,6 +9,6 @@ const SEGMENTS = [
   { label: 'Cards', value: 20, color: 'var(--kol-fg-48)' },
 ]
 
-export default function ChartDonut() {
+export default function Example() {
   return <DonutChart segments={SEGMENTS} size={160} thickness={24} centerLabel="100" showLegend />
 }

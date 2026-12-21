@@ -3,7 +3,7 @@ import { IconLoader } from '@kolkrabbi/kol-icons'
 import Button from '../atoms/Button.jsx'
 import Input from '../atoms/Input.jsx'
 import ColorInputRow from '../molecules/ColorInputRow.jsx'
-import Dropdown from '../molecules/Dropdown.jsx'
+import MenuDropdown from '../molecules/MenuDropdown.jsx'
 import LabeledControl from '../molecules/LabeledControl.jsx'
 import TabsRow from '../molecules/TabsRow.jsx'
 import { ModalDialog } from '../molecules/Modal.jsx'
@@ -61,7 +61,7 @@ function ColourDropdown({ engine, label, value, deck, onChange }) {
   const options = [...values.map((c) => ({ value: c, label: <span className="flex min-w-0 items-center gap-2">{swatch(c)}<span className="truncate">{colourName(engine, c)}</span></span> })), { value: '__custom', label: 'Custom…' }]
   return (
     <span ref={at} className="flex min-w-0 flex-1">
-      <Dropdown fused={false} ariaLabel={label} className="min-w-0 flex-1" options={options} value={value} data-bg-colour
+      <MenuDropdown fused={false} ariaLabel={label} className="min-w-0 flex-1" options={options} value={value} data-bg-colour
         onChange={(v) => (v === '__custom' ? setCustom(true) : onChange(v))} />
       <ColorPickerPopover variant="panel" anchor={at} open={custom} onClose={() => setCustom(false)} placement="bottom-start" color={hexOf(engine, value)}
         onChange={({ value: v }) => v && onChange(toHex(v))} />
@@ -124,11 +124,11 @@ export default function DeckSections({ ed, engine }) {
       {one?.type === 'text' && (
         <LabeledControlSection variant="editor" label="Text">
           <LabeledControl horizontal label="Font">
-            <Dropdown fused={false} ariaLabel="Font" className="min-w-0 flex-1" options={engine.FONT_OPTIONS} value={one.font ?? 'sans'} onChange={set('font')} data-text-font />
+            <MenuDropdown fused={false} ariaLabel="Font" className="min-w-0 flex-1" options={engine.FONT_OPTIONS} value={one.font ?? 'sans'} onChange={set('font')} data-text-font />
           </LabeledControl>
           <LabeledControl horizontal label="Size"><Field aria-label="Size" value={String(one.size ?? '')} onCommit={(n) => n > 0 && set('size')(n)} data-text-size /></LabeledControl>
           <LabeledControl horizontal label="Weight">
-            <Dropdown fused={false} ariaLabel="Weight" className="min-w-0 flex-1" options={WEIGHTS} value={one.weight ?? 400} onChange={(v) => set('weight')(Number(v))} />
+            <MenuDropdown fused={false} ariaLabel="Weight" className="min-w-0 flex-1" options={WEIGHTS} value={one.weight ?? 400} onChange={(v) => set('weight')(Number(v))} />
           </LabeledControl>
           <LabeledControl horizontal label="Tracking">
             <Field aria-label="Tracking" trailing="em" value={String(parseFloat(one.tracking) || 0)} onCommit={(n) => set('tracking')(`${n}em`)} />
@@ -166,7 +166,7 @@ export function TemplateWindow({ ed, engine, onClose }) {
         <LabeledControlSection variant="editor" label="Fonts">
           {[['sans', 'Sans'], ['mono', 'Mono']].map(([k, label]) => (
             <LabeledControl key={k} horizontal label={label}>
-              <Dropdown fused={false} ariaLabel={label} className="min-w-0 flex-1" options={engine.FONT_OPTIONS} value={fonts[k]} onChange={(v) => setFont(k, v)} data-template-font={k} />
+              <MenuDropdown fused={false} ariaLabel={label} className="min-w-0 flex-1" options={engine.FONT_OPTIONS} value={fonts[k]} onChange={(v) => setFont(k, v)} data-template-font={k} />
             </LabeledControl>
           ))}
         </LabeledControlSection>

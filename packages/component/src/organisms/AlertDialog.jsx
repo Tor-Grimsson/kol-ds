@@ -53,8 +53,8 @@ export default function AlertDialog({ open, title, description, cancel = 'Cancel
         className="max-w-[90vw] min-w-80 transition-[scale] duration-200 ease-(--kol-ease-house) starting:scale-95 motion-reduce:transition-none"
         footer={(
           <>
-            <Button variant="secondary" size="xs" onClick={onCancel} data-alert-cancel>{cancel}</Button>
-            <Button variant={danger ? 'destructive' : 'primary'} size="xs" onClick={onAction}>{action}</Button>
+            <Button variant="primary" size="xs" onClick={onCancel} data-alert-cancel>{cancel}</Button>
+            <Button variant={danger ? 'danger' : 'inverse'} size="xs" onClick={onAction}>{action}</Button>
           </>
         )}
       >

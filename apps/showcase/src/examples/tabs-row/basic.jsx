@@ -11,7 +11,7 @@ const TABS = [
   { id: 'settings', label: 'Settings' },
 ]
 
-export default function TabsRowBasic() {
+export default function Example() {
   const [tab, setTab] = useState('overview')
   return <TabsRow size="md" tabs={TABS} value={tab} onChange={setTab} />
 }

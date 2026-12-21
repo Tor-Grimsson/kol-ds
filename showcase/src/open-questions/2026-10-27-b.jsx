@@ -1,4 +1,5 @@
-import { DocHeader, DocSection, usePageMeta } from '@kolkrabbi/kol-workshop'
+import { DocHeader, DocSection } from '@kolkrabbi/kol-workshop'
+import { usePageMeta } from '@kolkrabbi/kol-shell'
 import { Button } from '@kolkrabbi/kol-component'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 
@@ -61,9 +62,9 @@ function AppRail() {
     <div className="kol-shell-rail bg-surface-primary border border-fg-08 rounded overflow-hidden" style={{ width: 320, maxWidth: '100%' }}>
       <div className="flex flex-col items-start pt-4 pb-4 px-2 gap-2">
         <div className="flex items-center gap-3 w-full overflow-hidden shrink-0">
-          <Button iconOnly="globe" iconSize={20} variant="nav" size="xs" className="shrink-0" style={ink} aria-label="Labs" />
+          <Button iconOnly="globe" iconSize={20} variant="ghost" size="xs" className="shrink-0" style={ink} aria-label="Labs" />
           <span className="kol-helper-12 uppercase text-oq-96 flex-1 min-w-0 truncate">Labs</span>
-          <Button iconOnly="chevron-right" iconSize={16} variant="nav" size="xs" className="shrink-0" style={ink} aria-label="Labs sub categories" />
+          <Button iconOnly="chevron-right" iconSize={16} variant="ghost" size="xs" className="shrink-0" style={ink} aria-label="Labs sub categories" />
         </div>
       </div>
     </div>

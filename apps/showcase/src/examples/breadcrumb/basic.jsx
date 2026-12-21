@@ -1,5 +1,5 @@
 import { Breadcrumb } from '@kolkrabbi/kol-component'
 
-export default function BreadcrumbBasic() {
+export default function Example() {
   return <Breadcrumb size="md" chevron max={3} items={[{ label: 'Home', onPress: () => {} }, { label: 'Shop', onPress: () => {} }, { label: 'Prints', onPress: () => {} }, 'Harbour at dawn']} />
 }

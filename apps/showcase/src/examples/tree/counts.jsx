@@ -13,6 +13,6 @@ const ITEMS = [
   { id: 'video', label: 'Video', count: 3, children: [] },
 ]
 
-export default function TreeCounts() {
+export default function Example() {
   return <Tree items={ITEMS} defaultOpen={['photos']} className="w-64" />
 }

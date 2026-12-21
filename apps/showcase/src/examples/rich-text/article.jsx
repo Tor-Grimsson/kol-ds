@@ -15,7 +15,7 @@ Seven photographs from the small room, printed on **cotton paper** and signed. R
 pnpm export --sizes sm,md,lg
 \`\`\``
 
-export default function RichTextArticle() {
+export default function Example() {
   return (
     <div className="max-h-104 w-full max-w-md overflow-y-auto">
       <MarkdownBody variant="article" source={SOURCE} />

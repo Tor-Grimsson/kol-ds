@@ -1,4 +1,4 @@
-import { Button, Dropdown } from '@kolkrabbi/kol-component'
+import { Button, MenuDropdown } from '@kolkrabbi/kol-component'
 
 /**
  * ModulePatch — The body of the Patch module. Two tabs: Preset (the patch picker, Load, Save, Clear and the cable
@@ -35,7 +35,7 @@ export default function ModulePatch({ tab, onTabChange, value, options, onValueC
       {tab === 'preset' && (
         <>
           <div style={{ display: 'flex', padding: '0 2px', lineHeight: 0 }}>
-            <Dropdown size="xs" tone="outline" value={value} options={options} onChange={onValueChange} />
+            <MenuDropdown size="xs" tone="outline" value={value} options={options} onChange={onValueChange} />
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 3, padding: '0 2px' }}>
             <div style={{ display: 'flex', gap: 3 }}>

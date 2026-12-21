@@ -30,7 +30,7 @@ export default function Collapsible({ label, note, summary, defaultOpen = false,
     <div className={`kol-collapsible kol-ui-body flex flex-col text-emphasis ${className}`.trim()} data-open={open || undefined}>
       <button type="button" aria-expanded={open} aria-controls={id} onClick={toggle}
         className="group flex h-8 w-full cursor-pointer items-center gap-2 rounded-[var(--kol-radius-4)] border-0 bg-transparent px-0 text-left font-[var(--kol-ui-label-weight,500)] kol-press">
-        <span className={`inline-flex shrink-0 text-oq-64 transition-transform duration-300 ease-(--kol-ease-house) motion-reduce:transition-none ${open ? 'rotate-90' : ''}`} aria-hidden="true"><IconLoader name="chevron-right" size={12} /></span>
+        <span className={`inline-flex shrink-0 text-oq-64 kol-motion-turn kol-motion-turn--fold ${open ? 'rotate-90' : ''}`} aria-hidden="true"><IconLoader name="chevron-right" size={12} /></span>
         <span className="min-w-0 flex-1 truncate">{label}</span>
         {note && <span className="shrink-0 font-normal text-meta">{note}</span>}
       </button>

@@ -1,10 +1,10 @@
+import Input from '../atoms/Input.jsx'
 import { useEffect, useState, useMemo } from 'react'
 import Tag from '../atoms/Tag.jsx'
 import Divider from '../atoms/Divider.jsx'
 import Button from '../atoms/Button.jsx'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import { glyphSize } from '../hooks/glyphLadders.js'
-import SearchInput from '../molecules/SearchInput.jsx'
 import IconFrame from '../atoms/IconFrame.jsx'
 import { Tooltip } from '../utilities/Popover.jsx'
 import { filterItems } from '../utilities/searchItems.js'
@@ -136,14 +136,12 @@ const ContentFilters = ({
     setInternalLayout(next)
     onLayoutChange?.(next)
   }
-  const [searchOpen, setSearchOpen] = useState(!!searchValue)
   const [internalSearch, setInternalSearch] = useState('')
   const searchText = searchValue !== undefined ? searchValue : internalSearch
   const setSearchText = (next) => {
     setInternalSearch(next)
     onSearchChange?.(next)
   }
-  useEffect(() => { if (searchValue) setSearchOpen(true) }, [searchValue])
 
   const toggleFilter = (filterType, value) => {
     const newFilters = new Set(activeFilters)
@@ -198,7 +196,7 @@ const ContentFilters = ({
     })
   }, [items, liveFilters, customFilterKeys, searchText, searchKeys])
 
-  const showCount = !showCountOnlyWhenFiltering || isExpanded || searchOpen || liveFilters.size > 0
+  const showCount = !showCountOnlyWhenFiltering || isExpanded || searchText || liveFilters.size > 0
 
   const layoutStrip = layoutOptions ? (
     <div className="flex items-center gap-4">
@@ -264,12 +262,12 @@ const ContentFilters = ({
   return (
     <div className={`w-full ${className}`.trim()} style={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0 }}>
       <div className="flex items-center justify-between" style={{ marginBottom: 'var(--kol-spacing-3)' }}>
-        <div className="flex items-center gap-3 md:gap-6">
-          <h2 className={`flex items-center gap-2 md:gap-4 ${searchOpen ? 'max-md:hidden' : ''}`}>
+        <div className="group flex items-center gap-3 md:gap-6">
+          <h2 className="flex items-center gap-2 md:gap-4 max-md:group-has-[.kol-motion-open[data-state=open]]:hidden">
             {titleIcon && <IconFrame name={titleIcon} variant="secondary" size="sm" />}
             <span className={`${titleClassName} pr-2 md:pr-4`} style={titleUppercase ? { textTransform: 'uppercase', letterSpacing: 1 } : undefined}>{title}</span>
           </h2>
-          <Divider variant="vertical" className={searchOpen ? 'max-md:hidden' : ''} />
+          <Divider variant="vertical" className="max-md:group-has-[.kol-motion-open[data-state=open]]:hidden" />
           <div className="flex items-center gap-1 min-w-0 max-md:flex-1">
             <IconFrame
               name="filter"
@@ -279,21 +277,7 @@ const ContentFilters = ({
               onClick={() => setIsExpanded(!isExpanded)}
               aria-label="Toggle filters"
             />
-            <SearchInput
-              expanding
-              tone={tone}
-              open={searchOpen}
-              onOpenChange={(next) => { setSearchOpen(next); if (!next) setSearchText('') }}
-              value={searchText}
-              onChange={(e) => setSearchText(e.target.value)}
-              expandedWidth={200}
-              className="max-w-full"
-              triggerLabel="Search"
-              placeholder=""
-              size="xs"
-              iconSize={16}
-              fieldHeight={28}
-            />
+            <Input type="search" expanding tone={tone} onClear={() => setSearchText('')} value={searchText} onChange={(e) => setSearchText(e.target.value)} width={200} className="max-w-full" aria-label="Search" placeholder="" size="sm" />
             {headerActions}
           </div>
           {liveFilters.size > 0 && (

@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import Button from '../atoms/Button.jsx'
-import Slider from '../molecules/Slider.jsx'
+import ControlGroup from '../molecules/ControlGroup.jsx'
+import ControlSlider from '../molecules/ControlSlider.jsx'
 import WindowPane from './WindowPane.jsx'
 
 /**
@@ -36,7 +37,7 @@ export default function WindowNavigator({ zoom = 100, onZoomBy, src, ratio = 1, 
     <WindowPane title="Navigator" name="navigator" onClose={onClose}>
       <div className="flex items-center gap-1">
         <Button iconOnly="minus" aria-label="Zoom out" onClick={() => onZoomBy?.(0.8)} />
-        <Slider variant="minimal" readout="value" className="min-w-0 flex-1" aria-label="Zoom" min={10} max={800} step={1} value={Math.min(800, Math.max(10, zoom))} formatValue={(v) => `${v}%`} onChange={(next) => onZoomBy?.(next / zoom)} />
+        <ControlGroup className="min-w-0 flex-1" aria-label="Zoom" min={10} max={800} step={1} value={Math.min(800, Math.max(10, zoom))} formatValue={(v) => `${v}%`} onChange={(next) => onZoomBy?.(next / zoom)} readout="text"><ControlSlider /></ControlGroup>
         <Button iconOnly="plus" aria-label="Zoom in" onClick={() => onZoomBy?.(1.25)} />
       </div>
       <div className="flex h-50 items-center justify-center">

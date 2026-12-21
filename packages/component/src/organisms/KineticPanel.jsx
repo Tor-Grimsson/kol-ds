@@ -5,11 +5,12 @@ import Textarea from '../atoms/Textarea.jsx'
 import Checkbox from '../atoms/Checkbox.jsx'
 import ButtonGroup from '../molecules/ButtonGroup.jsx'
 import ColorInputRow from '../molecules/ColorInputRow.jsx'
-import Dropdown from '../molecules/Dropdown.jsx'
-import DropdownStepper from '../molecules/DropdownStepper.jsx'
+import MenuDropdown from '../molecules/MenuDropdown.jsx'
+import InputGroup from '../molecules/InputGroup.jsx'
 import LabeledControl from '../molecules/LabeledControl.jsx'
 import { Menu } from '../molecules/Menu.jsx'
-import Slider from '../molecules/Slider.jsx'
+import ControlGroup from '../molecules/ControlGroup.jsx'
+import ControlSlider from '../molecules/ControlSlider.jsx'
 import TabsRow from '../molecules/TabsRow.jsx'
 import {LabeledControlSection } from './SettingsPanel.jsx'
 
@@ -83,7 +84,7 @@ export default function KineticPanel({
           <LabeledControlSection variant="editor" label="Elements">
             <ElementList insts={elements} idx={idx} onSelect={onSelect} marked={marked} onMark={onMark} onGroup={onGroup} onUngroup={onUngroup}
               onAdd={onAdd} onDuplicate={onDuplicate} onRemove={onRemove} onMove={onMove} />
-            <Button variant="secondary" className="w-full" aria-label={EDIT_TIP} onClick={() => onEditOnCanvas?.()}>
+            <Button variant="primary" className="w-full" aria-label={EDIT_TIP} onClick={() => onEditOnCanvas?.()}>
               Edit on canvas
             </Button>
           </LabeledControlSection>
@@ -92,7 +93,7 @@ export default function KineticPanel({
               <Textarea rows={2} aria-label="Text" value={selInst?.text ?? ''} onChange={(e) => onText?.(e.target.value)} />
             </LabeledControl>
             <LabeledControl horizontal label={mixedLabel('Theme', mixed.theme)}>
-              <Dropdown fused={false} className="min-w-0 flex-1" options={theme.options ?? []} value={theme.value} onChange={(id) => theme.onChange?.(id, !!theme.invert)} />
+              <MenuDropdown fused={false} className="min-w-0 flex-1" options={theme.options ?? []} value={theme.value} onChange={(id) => theme.onChange?.(id, !!theme.invert)} />
             </LabeledControl>
             <LabeledControl horizontal label={mixedLabel('Invert', mixed.invert)}>
               <TabsRow variant="track" className="w-full" tabs={OFF_ON} value={theme.invert ? 'on' : 'off'} onChange={(v) => theme.onChange?.(theme.value, v === 'on')} />
@@ -102,16 +103,16 @@ export default function KineticPanel({
             </LabeledControl>
           </LabeledControlSection>
           <LabeledControlSection variant="editor">
-            <Button variant="secondary" className="w-full" onClick={rolls.onPreset}>Randomize preset</Button>
+            <Button variant="primary" className="w-full" onClick={rolls.onPreset}>Randomize preset</Button>
             <div className="flex gap-2">
-              <Button variant="secondary" className="min-w-0 flex-1" onClick={() => rolls.onRandomise?.(null)}>Randomize all</Button>
+              <Button variant="primary" className="min-w-0 flex-1" onClick={() => rolls.onRandomise?.(null)}>Randomize all</Button>
               <Button iconOnly="refresh" aria-label="Reset to defaults" onClick={rolls.onReset} />
             </div>
-            <ButtonGroup layout="grid">
-              <Button variant="secondary" onClick={rolls.onColor}>Color</Button>
-              <Button variant="secondary" onClick={() => rolls.onRandomise?.(['style'])}>Type</Button>
-              <Button variant="secondary" onClick={() => rolls.onRandomise?.(['anim'])}>Motion</Button>
-              <Button variant="secondary" onClick={rolls.onAllElements}>All elements</Button>
+            <ButtonGroup columns={2}>
+              <Button variant="primary" onClick={rolls.onColor}>Color</Button>
+              <Button variant="primary" onClick={() => rolls.onRandomise?.(['style'])}>Type</Button>
+              <Button variant="primary" onClick={() => rolls.onRandomise?.(['anim'])}>Motion</Button>
+              <Button variant="primary" onClick={rolls.onAllElements}>All elements</Button>
             </ButtonGroup>
             <LabeledControl horizontal label="Seed">
               <Input size="xs" className="min-w-0 flex-1" aria-label="Seed" value={String(seed.value ?? '')}
@@ -154,19 +155,24 @@ function KineticPicker({ tree = [], list = [], current, onPick, mixed }) {
   const next = (items, at, dir) => items[(items.indexOf(at) + dir + items.length) % items.length]
   const toType = (t) => { if (t) onPick?.(firstOf(t.subs[0])) }
   const inSub = list.filter((p) => p.sub === current.sub)
+  const steps = (name, value, options, onChange, onStep) => (
+    <InputGroup size="xs" className="w-full">
+      {options.length > 1 && <Button variant="primary" iconOnly="chevron-left" aria-label={`Previous ${name}`} onClick={() => onStep(-1)} />}
+      <MenuDropdown className="min-w-0 flex-1" value={value} options={options} onChange={onChange} />
+      {options.length > 1 && <Button variant="primary" iconOnly="chevron-right" aria-label={`Next ${name}`} onClick={() => onStep(1)} />}
+    </InputGroup>
+  )
+  const words = (list) => list.map((label) => ({ value: label, label }))
   return (
     <>
       <LabeledControl horizontal label="Type">
-        <DropdownStepper fused={false} value={type.label} options={tree.map((t) => t.label)} onChange={(l) => toType(tree.find((x) => x.label === l))}
-          onStep={(d) => toType(next(tree, type, d))} prevLabel="Previous type" nextLabel="Next type" />
+        {steps('type', type.label, words(tree.map((t) => t.label)), (l) => toType(tree.find((x) => x.label === l)), (d) => toType(next(tree, type, d)))}
       </LabeledControl>
       <LabeledControl horizontal label="Category">
-        <DropdownStepper fused={false} value={current.sub} options={type.subs} onChange={(s) => onPick?.(firstOf(s))}
-          onStep={(d) => onPick?.(firstOf(next(type.subs, current.sub, d)))} prevLabel="Previous category" nextLabel="Next category" />
+        {steps('category', current.sub, words(type.subs), (s) => onPick?.(firstOf(s)), (d) => onPick?.(firstOf(next(type.subs, current.sub, d))))}
       </LabeledControl>
       <LabeledControl horizontal label={mixedLabel('Preset', mixed)}>
-        <DropdownStepper fused={false} value={current.id} options={inSub.map((p) => ({ value: p.id, label: p.label }))} onChange={(id) => onPick?.(list.find((p) => p.id === id))}
-          onStep={(d) => onPick?.(next(inSub, inSub.find((p) => p.id === current.id) ?? inSub[0], d))} prevLabel="Previous preset" nextLabel="Next preset" />
+        {steps('preset', current.id, inSub.map((p) => ({ value: p.id, label: p.label })), (id) => onPick?.(list.find((p) => p.id === id)), (d) => onPick?.(next(inSub, inSub.find((p) => p.id === current.id) ?? inSub[0], d)))}
       </LabeledControl>
     </>
   )
@@ -195,13 +201,13 @@ function ElementList({ insts, idx, onSelect, marked, onMark, onGroup, onUngroup,
         })}
       </div>
       {marked.length > 0 && (
-        <ButtonGroup layout="grid">
-          {marked.length >= 2 && <Button variant="secondary" onClick={onGroup}>Group</Button>}
-          <Button variant="secondary" onClick={onUngroup}>Ungroup</Button>
+        <ButtonGroup columns={2}>
+          {marked.length >= 2 && <Button variant="primary" onClick={onGroup}>Group</Button>}
+          <Button variant="primary" onClick={onUngroup}>Ungroup</Button>
         </ButtonGroup>
       )}
       <div className="flex items-center gap-1">
-        <Button variant="secondary" className="min-w-0 flex-1" iconLeft="plus" onClick={onAdd}>Add element</Button>
+        <Button variant="primary" className="min-w-0 flex-1" iconLeft="plus" onClick={onAdd}>Add element</Button>
         <span className={idx <= 0 ? 'invisible pointer-events-none' : 'contents'} aria-hidden={idx <= 0 || undefined}>
           <Button iconOnly="chevron-down" className="rotate-180" aria-label="Move element up" onClick={() => onMove?.(-1)} />
         </span>
@@ -219,7 +225,7 @@ function KineticKnob({ knob: k, picker }) {
     return <LabeledControl horizontal label={label}><ColorInputRow variant="joined" picker={picker} label={k.label} value={k.value} resolved={k.resolved} onChange={k.onChange} /></LabeledControl>
   }
   if (k.type === 'select') {
-    return <LabeledControl horizontal label={label}><Dropdown fused={false} className="min-w-0 flex-1" options={(k.options ?? []).map((o) => ({ value: String(o.value), label: String(o.label) }))} value={String(k.value ?? '')} onChange={k.onChange} /></LabeledControl>
+    return <LabeledControl horizontal label={label}><MenuDropdown fused={false} className="min-w-0 flex-1" options={(k.options ?? []).map((o) => ({ value: String(o.value), label: String(o.label) }))} value={String(k.value ?? '')} onChange={k.onChange} /></LabeledControl>
   }
   const dec = decimals(k.step)
   const num = typeof k.value === 'number' ? k.value : k.min
@@ -227,7 +233,7 @@ function KineticKnob({ knob: k, picker }) {
     <LabeledControl horizontal label={label}>
       {k.bound
         ? <span className={`flex-1 px-1 ${HELP} text-oq-64 italic`}>animated</span>
-        : <Slider variant="minimal" readout="input" className="min-w-0 flex-1" min={k.min} max={k.max} step={k.step ?? 1} value={dec ? Number(num.toFixed(dec)) : num} aria-label={k.label} onChange={k.onChange} />}
+        : <ControlGroup className="min-w-0 flex-1" min={k.min} max={k.max} step={k.step ?? 1} value={dec ? Number(num.toFixed(dec)) : num} aria-label={k.label} onChange={k.onChange}><ControlSlider /></ControlGroup>}
     </LabeledControl>
   )
 }
@@ -239,7 +245,7 @@ function OpenTypeMenu({ features = [], value = {}, onToggle }) {
   const count = features.filter((f) => value[f.tag]).length
   return (
     <>
-      <Button ref={ref} variant="secondary" className="w-full justify-between" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(!open)}>
+      <Button ref={ref} variant="primary" className="w-full justify-between" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(!open)}>
         {count ? `${count} feature${count > 1 ? 's' : ''}` : 'None'}
       </Button>
       <Menu
@@ -280,9 +286,9 @@ function CustomPathPoints({ points = [], onPoints }) {
             className="pointer-events-auto absolute size-2.5 -translate-1/2 cursor-grab rounded-full bg-accent-primary active:cursor-grabbing" style={{ left: `${x * 100}%`, top: `${y * 100}%` }} />
         ))}
       </div>
-      <ButtonGroup layout="grid">
-        <Button variant="secondary" onClick={() => onPoints?.([...shown, [0.5, 0.5]])}>Add point</Button>
-        {shown.length > 2 && <Button variant="secondary" onClick={() => onPoints?.(shown.slice(0, -1))}>Remove point</Button>}
+      <ButtonGroup columns={2}>
+        <Button variant="primary" onClick={() => onPoints?.([...shown, [0.5, 0.5]])}>Add point</Button>
+        {shown.length > 2 && <Button variant="primary" onClick={() => onPoints?.(shown.slice(0, -1))}>Remove point</Button>}
       </ButtonGroup>
     </div>
   )
@@ -293,7 +299,7 @@ function MorphBlend({ value = 0.5, bound, onChange }) {
     <LabeledControl horizontal label="Morph blend">
       {bound
         ? <span className={`flex-1 px-1 ${HELP} text-oq-64 italic`}>animated</span>
-        : <Slider variant="minimal" readout="input" className="min-w-0 flex-1" min={0} max={1} step={0.01} value={Number(value.toFixed(2))} aria-label="Morph blend" onChange={onChange} />}
+        : <ControlGroup className="min-w-0 flex-1" min={0} max={1} step={0.01} value={Number(value.toFixed(2))} aria-label="Morph blend" onChange={onChange}><ControlSlider /></ControlGroup>}
     </LabeledControl>
   )
 }

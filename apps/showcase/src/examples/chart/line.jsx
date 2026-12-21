@@ -5,7 +5,7 @@ export const title = 'Line'
 export const text = 'LineChart draws one line a series, with Legend under it.'
 export const height = 384
 
-export default function ChartLine() {
+export default function Example() {
   return (
     <div className="flex w-full flex-col gap-4">
       <LineChart height={200} xLabels={MONTHS} showArea

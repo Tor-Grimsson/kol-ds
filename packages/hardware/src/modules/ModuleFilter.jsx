@@ -1,8 +1,8 @@
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import JackSocket from '../indicators/JackSocket.jsx'
 import LabeledJack from '../indicators/LabeledJack.jsx'
-import PanelKnob from '../value/Knob.jsx'
-import IconButton from '../switches/IconButton.jsx'
+import PanelKnob from '../value/KnobPanel.jsx'
+import LedKey from '../switches/LedKey.jsx'
 
 const FILTER_ITEMS = [
   { value: 'lp', icon: 'filter-lp', label: 'low-pass' },
@@ -15,7 +15,7 @@ function IconSelect({ value, onChange, items, columns = 2, iconComponent }) {
   return (
     <div style={{ display: 'grid', gridTemplateColumns: `repeat(${columns}, 1fr)`, gap: 6 }}>
       {items.map(item => (
-        <IconButton
+        <LedKey
           key={item.value}
           iconComponent={iconComponent}
           icon={item.icon}

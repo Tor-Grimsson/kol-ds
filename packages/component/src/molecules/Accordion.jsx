@@ -52,7 +52,7 @@ export function AccordionPanel({
       >
         <span className="kol-accordion-title min-w-0 flex-1 underline decoration-transparent underline-offset-4 transition-[text-decoration-color] duration-200 ease-(--kol-ease-house) group-hover:decoration-current motion-reduce:transition-none">{title}</span>
         {meta && <span className="kol-accordion-meta font-normal text-meta">{meta}</span>}
-        <span className={`kol-accordion-chevron inline-flex shrink-0 text-oq-48 transition-transform duration-300 ease-(--kol-ease-house) motion-reduce:transition-none${open ? ' rotate-180' : ''}`} aria-hidden="true"><IconLoader name="chevron-down" size={12} /></span>
+        <span className={`kol-accordion-chevron inline-flex shrink-0 text-oq-48 kol-motion-turn kol-motion-turn--fold${open ? ' rotate-180' : ''}`} aria-hidden="true"><IconLoader name="chevron-down" size={12} /></span>
       </button>
       <div className={`grid transition-[grid-template-rows,opacity,visibility] duration-300 ease-(--kol-ease-house) motion-reduce:transition-none ${open ? 'visible grid-rows-[1fr] opacity-100' : 'invisible grid-rows-[0fr] opacity-0'}`}>
         <div className="min-h-0 overflow-hidden">

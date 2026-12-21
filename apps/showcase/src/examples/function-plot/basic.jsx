@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { FunctionPlot } from '@kolkrabbi/kol-component'
 
-export default function FunctionPlotBasic() {
+export default function Example() {
   const [u, setU] = useState(0)
   useEffect(() => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) { setU(0.3); return }

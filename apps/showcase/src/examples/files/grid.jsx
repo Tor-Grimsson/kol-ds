@@ -5,6 +5,6 @@ export const title = 'Grid'
 export const text = 'Solid folders and pictures. Double click a folder to go in; the path above goes back.'
 export const height = 480
 
-export default function FilesGrid() {
+export default function Example() {
   return <Files objects={OBJECTS} view="grid" className="w-full" />
 }

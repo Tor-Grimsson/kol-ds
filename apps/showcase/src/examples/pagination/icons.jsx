@@ -4,7 +4,7 @@ import { Pagination } from '@kolkrabbi/kol-component'
 export const title = 'Arrows only'
 export const text = 'Turn off `labels` and `numbers` for a pair of arrows beside a count of your own.'
 
-export default function PaginationIcons() {
+export default function Example() {
   const [page, setPage] = useState(1)
   return (
     <div className="flex items-center gap-3">

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
-import { CodeBlock, Dropdown, PageHeader, ToggleGroup, Table, Tag, Textarea, Tooltip } from '@kolkrabbi/kol-component'
+import { CodeBlock, MenuDropdown, SectionText, ToggleGroup, Table, Tag, Textarea, Tooltip } from '@kolkrabbi/kol-component'
 import { PageShell, ShortcutsOverlay } from '@kolkrabbi/kol-shell'
 import { DocumentationReader } from '@kolkrabbi/kol-workshop'
 import {
@@ -200,13 +200,13 @@ export default function App() {
 
   const actions = (
     <Tooltip label="Fixture doc">
-      <Dropdown value={path} onChange={pick} options={DOC_OPTIONS} maxRows={12} />
+      <MenuDropdown value={path} onChange={pick} options={DOC_OPTIONS} maxRows={12} />
     </Tooltip>
   )
 
   return (
     <PageShell mode="fixed" className="gap-10 [--kol-page-header-mb:0]">
-      <PageHeader title="MARKDOWN" actions={actions} />
+      <SectionText level="page" headline="MARKDOWN" actions={actions} />
       <div className="grid min-h-0 flex-1 grid-cols-1 gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <div className="flex min-h-0 flex-col gap-3">
           <h2 className="kol-doc-eyebrow">Source</h2>
@@ -220,7 +220,7 @@ export default function App() {
           />
         </div>
         <div className="flex min-h-0 flex-col gap-4">
-          <ToggleGroup track value={view} onChange={setView} options={VIEWS} size="xs" ariaLabel="View" />
+          <ToggleGroup value={view} onChange={setView} options={VIEWS} size="xs" ariaLabel="View" />
           <div className="flex min-h-0 flex-1 flex-col gap-8 overflow-y-auto pb-12">
             {view === 'rendered' && <Rendered path={path} raw={raw} />}
             {view === 'frontmatter' && <Frontmatter raw={raw} />}

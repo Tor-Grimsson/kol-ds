@@ -17,7 +17,7 @@ export default function SectionSplitPreview({ variant = 'right' }) {
       actions={
         <>
           <Button>Explore the fleet</Button>
-          <Button variant="primary">Read the log</Button>
+          <Button variant="inverse">Read the log</Button>
         </>
       }
       media={

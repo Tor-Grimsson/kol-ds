@@ -1,7 +1,7 @@
 ---
 title: JackSocket
 description: A patch jack, an input or an output, and the cables that hang between them.
-related: [Knob, LED, FlipToggle]
+related: [ControlKnob, LED, FlipToggle]
 source: packages/hardware/src/indicators/JackSocket.jsx
 parts:
   - JackSocket

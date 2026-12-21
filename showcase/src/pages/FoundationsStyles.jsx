@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
-import { TabChips } from '@kolkrabbi/kol-component'
-import { DocHeader, DocSection, usePageMeta } from '@kolkrabbi/kol-workshop'
+import { TabsRow } from '@kolkrabbi/kol-component'
+import { DocHeader, DocSection } from '@kolkrabbi/kol-workshop'
+import { usePageMeta } from '@kolkrabbi/kol-shell'
 import STYLES from '../usage/styles.json'
 import { relatedDocs } from '../nav/vault.js'
 
@@ -136,7 +137,7 @@ export default function FoundationsStyles() {
       {SECTIONS.map(([id, title, lede]) => (
         <DocSection key={id} id={id} title={title} lede={lede}>
           {id === 'rich' && (
-            <div className="mb-4"><TabChips tabs={SETS.map((x) => ({ id: x, label: x }))} value={set} onChange={setSet} ariaLabel="Markdown set" /></div>
+            <div className="mb-4"><TabsRow variant="chip" tabs={SETS.map((x) => ({ id: x, label: x }))} value={set} onChange={setSet} ariaLabel="Markdown set" /></div>
           )}
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             <Column style="default" mode={mode} section={id} set={set} />

@@ -52,7 +52,7 @@ export function MenuItem({
             <IconLoader
               name="chevron-down"
               size={10}
-              style={{ transform: open ? 'rotate(180deg)' : 'rotate(0deg)', transition: 'transform 200ms' }}
+              className={`kol-motion-turn ${open ? 'rotate-180' : ''}`}
             />
           )}
         </ButtonBase>
@@ -70,6 +70,8 @@ export function MenuItem({
  * @param {string} [href] makes the row a link
  * @param {ReactNode} [iconLeft] an icon before the text
  * @param {ReactNode} [prefix] anything wider than an icon before the text, such as a strip of swatches
+ * @param {'checkbox'|'radio'} [kind] a row that ticks on its own, or one pick of a group; `check` is then true, false or 'mixed'
+ * @param {boolean} [stay] true keeps the menu open on a pick, false closes it whatever the menu says
  * @param {'dot'|'check'|'chevron'} [indicator] the picked one of several, a row that is on, or a row that opens more
  * @param {string} [kbd] a key, drawn as `Kbd`
  * @param {'danger'} [tone] a row that deletes or signs out
@@ -81,7 +83,7 @@ const ROW_SM = 'kol-control-xs px-[var(--kol-menu-item-px,calc(var(--spacing)*2)
 const ROW_BY_SIZE = { xs: ROW_SM, sm: ROW_SM, md: ROW_SM, lg: ROW_SM }
 const INDICATOR = { dot: 'ascii-dot', check: 'check', chevron: 'chevron-right' }
 
-export function MenuRow({ href, onClick, onPointerEnter, onPointerLeave, onPointerMove, disabled, prefix, iconLeft, indicator, kbd, shortcut, hover = true, height, size = 'xs', rowClass, tone, check, lead = false, tag, flyout = false, expanded, chosen, rowRef, children }) {
+export function MenuRow({ kind, stay, href, onClick, onPointerEnter, onPointerLeave, onPointerMove, disabled, prefix, iconLeft, indicator, kbd, shortcut, hover = true, height, size = 'xs', rowClass, tone, check, lead = false, tag, flyout = false, expanded, chosen, rowRef, children }) {
   const caps = kbd != null || typeof shortcut === 'string'
   return (
     <ButtonBase
@@ -96,8 +98,10 @@ export function MenuRow({ href, onClick, onPointerEnter, onPointerLeave, onPoint
       onPointerLeave={onPointerLeave}
       onPointerMove={onPointerMove}
       disabled={disabled}
-      role={check === undefined ? 'menuitem' : 'menuitemcheckbox'}
-      aria-checked={check === undefined ? undefined : !!check}
+      role={kind === 'radio' ? 'menuitemradio' : check === undefined ? 'menuitem' : 'menuitemcheckbox'}
+      aria-checked={check === undefined ? undefined : check === 'mixed' ? 'mixed' : !!check}
+      data-stay={stay === true ? '' : undefined}
+      data-close={stay === false ? '' : undefined}
       aria-haspopup={flyout ? 'menu' : undefined}
       aria-expanded={flyout ? !!expanded : undefined}
       style={height != null ? { height } : undefined}
@@ -106,7 +110,7 @@ export function MenuRow({ href, onClick, onPointerEnter, onPointerLeave, onPoint
       {prefix && <span className="shrink-0 inline-flex items-center">{prefix}</span>}
       {iconLeft && <span className="kol-menu-lead-icon shrink-0 inline-flex items-center justify-center">{iconLeft}</span>}
       <span className="flex-1 truncate leading-normal">{children}</span>
-      {lead && <span className="kol-menu-check">{check ? <IconLoader name="check" size={14} /> : null}</span>}
+      {lead && <span className="kol-menu-check">{check === 'mixed' ? <IconLoader name="minus" size={14} /> : check ? <IconLoader name="check" size={14} /> : null}</span>}
       {indicator === 'dot' && <span aria-hidden="true" className="kol-menu-pick-check"><IconLoader name="check" size={14} /></span>}
       {(indicator || caps || (shortcut && typeof shortcut !== 'string')) && (
         <span className="shrink-0 inline-flex items-center gap-2 text-oq-88">
@@ -198,8 +202,7 @@ function MenuAccordionNest({ prefix, iconLeft, label, disabled, children }) {
         <IconLoader
           name="chevron-down"
           size={10}
-          className="text-emphasis shrink-0"
-          style={{ transform: open ? 'rotate(0deg)' : 'rotate(-90deg)', transition: 'transform 200ms' }}
+          className={`kol-motion-turn text-emphasis shrink-0 ${open ? '' : '-rotate-90'}`}
         />
       </ButtonBase>
       {open && (
@@ -265,9 +268,3 @@ function MenuFlyoutNest({ prefix, iconLeft, label, disabled, scroll, rowClass, p
   )
 }
 
-/** @deprecated 2026-10-31 → MenuRow (the Menu* family, metric Round 4) */
-export const MenuDropdownItem = MenuRow
-/** @deprecated 2026-10-31 → MenuDivider */
-export const MenuDropdownDivider = MenuDivider
-/** @deprecated 2026-10-31 → MenuFlyout */
-export const MenuDropdownNest = MenuFlyout

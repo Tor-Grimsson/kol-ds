@@ -3,10 +3,11 @@ title: Reader
 type: reference
 status: active
 created: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-21
 description: One document
 sources:
   - packages/folio/src/FolioDocument.jsx
+  - packages/folio/src/related.js
 tags:
   - domain/compositions
   - domain/app-shell
@@ -17,11 +18,12 @@ related:
   - "[[01-library|Library]]"
   - "[[02-landing|Landing]]"
   - "[[04-writer|Writer]]"
+  - "[[10-design-reference|Design reference]]"
 ---
 
 # Reader
 
-One document, laid out to be read, with its chapters beside it.
+One document, laid out to be read, with its chapters beside it. A book of two or more chapters opens in the ebook reader, a document of one chapter in the article reader; their parts are on [[10-design-reference|Design reference]].
 
 ![[../_assets/folio/reader.png]]
 
@@ -36,10 +38,10 @@ The frame's own rules are on [[../../04-compositions/29-chassis|Chassis]].
 | Region | Here it holds |
 |---|---|
 | Switcher | the pages, none lit |
-| Left rail | back to the shelf, the book and its chapters |
-| Top bar | the path, language, Originals, Print, Edit in a dev build |
-| Canvas | the document |
-| Right rail | its contents, tags and related books |
+| Left rail | back to the shelf; ebook: the book, Contents, Through the book, Reading position saved; article: In this article, Save to my library, Copy article link |
+| Top bar | the path, language, Originals (article), Print, Edit in a dev build |
+| Canvas | the chapter label, title and text with highlights, footnotes and Previous and Next (ebook); headline, lede, byline, lead image and text (article); Stay a little longer in both |
+| Right rail | ebook: the cover, reading notes, Originals, tags, and the headings as a tick rail at its edge; article: The idea in brief |
 
 ## Host
 
@@ -63,4 +65,4 @@ The library's rail stands over the page in place of the switcher, so every page 
 
 ## States
 
-No such document: one line and the way back to the library. Originals you are not signed in for: a button that signs you in. A place in the text is kept in the browser.
+No such document: one line and the way back to the library. Originals you are not signed in for: a button that signs you in. A place in the text is kept in the browser and comes back on a reload. Highlights are kept in the browser, by chapter.

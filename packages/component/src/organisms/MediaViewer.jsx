@@ -195,7 +195,7 @@ function ViewerWindow({ files = [], index, onIndex, onClose, urlOf = (f) => f.ur
   const frame = {
     title: nameOf(f),
     meta: facts,
-    actions: <>{actions}{download && url && <Button variant="nav" size="xs" iconOnly="download" href={url} download={nameOf(f)} aria-label="Download" />}</>,
+    actions: <>{actions}{download && url && <Button variant="ghost" size="xs" iconOnly="download" href={url} download={nameOf(f)} aria-label="Download" />}</>,
     onClose,
     nav,
   }

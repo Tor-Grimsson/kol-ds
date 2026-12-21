@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import {Button, Input, LabeledControl, SettingsPanel, LabeledControlSection, SettingsRow, SettingsSwitch, SettingsChoice, SettingsMulti, SettingsFooter, } from '@kolkrabbi/kol-component'
+import { Button, Dropdown, Input, LabeledControl, LabeledControlSection, SettingsFooter, SettingsMulti, SettingsPanel, Switch, Tooltip } from '@kolkrabbi/kol-component'
 
 export const variants = ['drawer', 'overlay', 'rail', 'section']
 
@@ -38,20 +38,20 @@ export default function SettingsPanelPreview({ variant = 'drawer' }) {
       <Button size="xs" onClick={() => setOpen(true)}>Display settings</Button>
       <SettingsPanel open={open} variant={variant} title="Display settings" onClose={() => setOpen(false)} footer={<SettingsFooter onReset={() => setS(DEFAULTS)} />}>
         <LabeledControlSection label="Structure" divided rowGap={1}>
-          <SettingsRow label="Columns" hint="Finder-style columns instead of folder rows"><SettingsSwitch label="Columns" on={s.columns} onChange={(v) => set({ columns: v })} /></SettingsRow>
-          <SettingsRow label="Flat" hint="ignore folders, show the whole subtree"><SettingsSwitch label="Flat" on={s.flat} onChange={(v) => set({ flat: v })} /></SettingsRow>
-          <SettingsRow label="Group resolutions" hint="197 sets — previews the smallest file"><SettingsSwitch label="Group resolutions" on={s.groupVariants} onChange={(v) => set({ groupVariants: v })} /></SettingsRow>
-          <SettingsRow label="Fold HLS segments" hint="no segments in this bucket"><SettingsSwitch label="Fold HLS segments" on={false} disabled disabledHint="nothing to fold here" /></SettingsRow>
+          <LabeledControl label="Columns" hint="Finder-style columns instead of folder rows" align="end"><Switch size="sm" aria-label="Columns" checked={s.columns} onChange={(v) => set({ columns: v })} /></LabeledControl>
+          <LabeledControl label="Flat" hint="ignore folders, show the whole subtree" align="end"><Switch size="sm" aria-label="Flat" checked={s.flat} onChange={(v) => set({ flat: v })} /></LabeledControl>
+          <LabeledControl label="Group resolutions" hint="197 sets — previews the smallest file" align="end"><Switch size="sm" aria-label="Group resolutions" checked={s.groupVariants} onChange={(v) => set({ groupVariants: v })} /></LabeledControl>
+          <LabeledControl label="Fold HLS segments" hint="no segments in this bucket" align="end"><Tooltip label="nothing to fold here"><Switch size="sm" aria-label="Fold HLS segments" checked={false} disabled /></Tooltip></LabeledControl>
         </LabeledControlSection>
         <LabeledControlSection label="Loading" divided>
-          <SettingsRow label="Kinds" align="fill"><SettingsMulti options={KINDS} selected={s.kinds} onToggle={toggleKind} /></SettingsRow>
-          <SettingsRow label="Page size" hint="entries mounted at once" align="fill"><SettingsChoice options={[100, 200, 500, { value: 0, label: 'All' }]} value={s.pageSize} onChange={(v) => set({ pageSize: v })} ariaLabel="Page size" /></SettingsRow>
-          <SettingsRow label="Video preview" hint="poster uses the sibling image; autoload fetches the file" align="fill"><SettingsChoice options={[{ value: 'poster', label: 'Poster' }, { value: 'none', label: 'None' }, { value: 'autoload', label: 'Autoload' }]} value={s.video} onChange={(v) => set({ video: v })} ariaLabel="Video preview" /></SettingsRow>
+          <LabeledControl label="Kinds" align="fill"><SettingsMulti options={KINDS} selected={s.kinds} onToggle={toggleKind} /></LabeledControl>
+          <LabeledControl label="Page size" hint="entries mounted at once" align="fill"><Dropdown options={[100, 200, 500, { value: 0, label: 'All' }]} value={s.pageSize} onChange={(v) => set({ pageSize: v })} ariaLabel="Page size" className="w-full" /></LabeledControl>
+          <LabeledControl label="Video preview" hint="poster uses the sibling image; autoload fetches the file" align="fill"><Dropdown options={[{ value: 'poster', label: 'Poster' }, { value: 'none', label: 'None' }, { value: 'autoload', label: 'Autoload' }]} value={s.video} onChange={(v) => set({ video: v })} ariaLabel="Video preview" className="w-full" /></LabeledControl>
         </LabeledControlSection>
         <LabeledControlSection label="Layout" divided>
-          <SettingsRow label="View" align="fill"><SettingsChoice options={[{ value: 'off', label: 'Off' }, { value: 'grid', label: 'Grid' }, { value: 'list', label: 'List' }]} value={s.layout} onChange={(v) => set({ layout: v })} ariaLabel="View" /></SettingsRow>
-          <SettingsRow label="Sort" align="fill"><SettingsChoice options={[{ value: 'name', label: 'Name' }, { value: 'date', label: 'Date' }, { value: 'size', label: 'Size' }, { value: 'kind', label: 'Kind' }]} value={s.sortBy} onChange={(v) => set({ sortBy: v })} ariaLabel="Sort" /></SettingsRow>
-          <SettingsRow label="Direction" align="fill"><SettingsChoice options={[{ value: 'asc', label: '↓ Asc' }, { value: 'desc', label: '↑ Desc' }]} value={s.sortDir} onChange={(v) => set({ sortDir: v })} ariaLabel="Direction" /></SettingsRow>
+          <LabeledControl label="View" align="fill"><Dropdown options={[{ value: 'off', label: 'Off' }, { value: 'grid', label: 'Grid' }, { value: 'list', label: 'List' }]} value={s.layout} onChange={(v) => set({ layout: v })} ariaLabel="View" className="w-full" /></LabeledControl>
+          <LabeledControl label="Sort" align="fill"><Dropdown options={[{ value: 'name', label: 'Name' }, { value: 'date', label: 'Date' }, { value: 'size', label: 'Size' }, { value: 'kind', label: 'Kind' }]} value={s.sortBy} onChange={(v) => set({ sortBy: v })} ariaLabel="Sort" className="w-full" /></LabeledControl>
+          <LabeledControl label="Direction" align="fill"><Dropdown options={[{ value: 'asc', label: '↓ Asc' }, { value: 'desc', label: '↑ Desc' }]} value={s.sortDir} onChange={(v) => set({ sortDir: v })} ariaLabel="Direction" className="w-full" /></LabeledControl>
         </LabeledControlSection>
       </SettingsPanel>
     </>

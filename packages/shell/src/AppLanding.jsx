@@ -1,4 +1,4 @@
-import { Button, Carousel, SectionSplit, useMediaQuery } from '@kolkrabbi/kol-component'
+import { Button, ButtonBase, Carousel, SectionSplit, useMediaQuery } from '@kolkrabbi/kol-component'
 
 /* taxonomy-ok: organism — a whole signed-out page: a header, the hero with its picture and action, the screens and a footer */
 /**
@@ -24,7 +24,7 @@ import { Button, Carousel, SectionSplit, useMediaQuery } from '@kolkrabbi/kol-co
  * @param {ReactNode} [footer]
  */
 const Act = ({ phone, primary, ...p }) => (phone
-  ? <Button size="md" {...(primary ? { variant: 'accent' } : { tone: 'primary' })} className="px-5" {...p} />
+  ? <Button size="md" {...(primary ? { variant: 'accent' } : { variant: 'primary' })} className="px-5" {...p} />
   : <Button {...(primary ? { variant: 'accent' } : {})} {...p} />)
 
 export default function AppLanding({ mark, name, headerAction, title, lede, actions = [], note, picture, stills = [], footer, children }) {
@@ -74,7 +74,7 @@ export function DemoBar({ phone, text, phoneText = text, action, onAction }) {
   if (phone) return (
     <div className="fixed inset-x-0 top-0 z-[60] flex h-[47px] items-center justify-between gap-3 bg-accent-tint px-4 font-sans text-[15px] leading-5 text-surface-on-primary" data-demo-bar>
       <span>{phoneText}</span>
-      <Button size="md" variant="bare" onClick={onAction}>{action}</Button>
+      <ButtonBase hover={false} onClick={onAction}>{action}</ButtonBase>
     </div>
   )
   return (

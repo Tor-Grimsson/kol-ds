@@ -81,8 +81,8 @@ export default function CatalogPagePreview({ variant = 'catalog' }) {
       view={view}
       onViewChange={setView}
       toCard={(c, { view: v }) => ({ key: c.name, title: c.title, detail: c.detail, media: v === 'recent' ? <img src={c.img} alt="" /> : undefined, onClick: () => {} })}
-      walkthrough={{ open: tour, steps: [{ title: '1. Pick a chrome', text: ['Placeholder.'] }, { title: 'Get Started', actions: <Button variant="secondary" size="xs" onClick={() => setTour(false)}>Open Editor</Button> }] }}
-      actions={<><Button variant="secondary" size="xs">New File</Button><Button variant="secondary" size="xs" onClick={() => setTour((t) => !t)}>{tour ? 'Close' : 'Walkthrough'}</Button></>}
+      walkthrough={{ open: tour, steps: [{ title: '1. Pick a chrome', text: ['Placeholder.'] }, { title: 'Get Started', actions: <Button variant="primary" size="xs" onClick={() => setTour(false)}>Open Editor</Button> }] }}
+      actions={<><Button variant="primary" size="xs">New File</Button><Button variant="primary" size="xs" onClick={() => setTour((t) => !t)}>{tour ? 'Close' : 'Walkthrough'}</Button></>}
     />
   )
 }

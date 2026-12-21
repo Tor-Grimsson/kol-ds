@@ -26,7 +26,7 @@ export const COMPONENTS = [
   c('SearchInput', 'Molecules', 'input', 'Input with a search glyph and a clear button.', ['pattern/input', 'domain/search']),
   c('LabeledField', 'Molecules', 'input', 'A label, a control and a hint, aligned.', ['pattern/input']),
   c('SegmentedToggle', 'Molecules', 'input', 'Two to five exclusive options in one strip.', ['pattern/input']),
-  c('Dropdown', 'Molecules', 'input', 'A button that opens a list of options.', ['pattern/input', 'pattern/overlay']),
+  c('MenuDropdown', 'Molecules', 'input', 'A button that opens a list of options.', ['pattern/input', 'pattern/overlay']),
   c('Popover', 'Molecules', 'overlay', 'Floating panel anchored to a trigger.', ['pattern/overlay']),
   c('Table', 'Organisms', 'display', 'Rows and columns with opaque seams.', ['pattern/display', 'domain/layout']),
   c('MediaLibrary', 'Organisms', 'media', 'Browse, filter and preview files in a bucket.', ['domain/media', 'domain/search']),
@@ -45,6 +45,6 @@ export const BLOCKS = [
 ]
 
 export const SETS = [
-  { key: 'controls', title: 'Controls', description: 'Every input at every size.', members: ['Button', 'Input', 'Textarea', 'Toggle', 'Dropdown', 'SegmentedToggle'] },
-  { key: 'overlays', title: 'Overlays', description: 'Everything that floats.', members: ['Tooltip', 'Popover', 'Dropdown', 'ShortcutsSheet', 'SearchModal'] },
+  { key: 'controls', title: 'Controls', description: 'Every input at every size.', members: ['Button', 'Input', 'Textarea', 'Toggle', 'MenuDropdown', 'SegmentedToggle'] },
+  { key: 'overlays', title: 'Overlays', description: 'Everything that floats.', members: ['Tooltip', 'Popover', 'MenuDropdown', 'ShortcutsSheet', 'SearchModal'] },
 ]

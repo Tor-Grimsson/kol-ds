@@ -1,4 +1,4 @@
-import { SettingsRow } from '@kolkrabbi/kol-component'
+import { LabeledControl } from '@kolkrabbi/kol-component'
 
 /**
  * SettingsShortcuts — The shortcuts block of a settings page. the keyboard-shortcuts block of a settings page
@@ -40,9 +40,9 @@ export default function SettingsShortcuts({ sections = [], comboLabel = (c) => c
         <div key={section} style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
           <span className="kol-eyebrow text-strong mb-2">{section}</span>
           {items.map((k) => (
-            <SettingsRow key={k.id ?? k.label} label={k.label} align="fill" labelWidth="auto">
+            <LabeledControl key={k.id ?? k.label} label={k.label} align="fill" labelWidth="auto">
               <span className="text-fg-32 kol-helper-12 whitespace-nowrap">{comboLabel(k.combo)}</span>
-            </SettingsRow>
+            </LabeledControl>
           ))}
         </div>
       ))}

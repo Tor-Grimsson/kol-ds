@@ -66,9 +66,4 @@ const Badge = ({
   )
 }
 
-const PILL = { primary: 'secondary', subtle: 'secondary', secondary: 'outline', outline: 'outline', inverse: 'default' }
-
-/** @deprecated → Badge */
-export const Pill = ({ variant = 'primary', size = 'sm', ...props }) => <Badge variant={PILL[variant] ?? 'secondary'} size={size} {...props} />
-
 export default Badge

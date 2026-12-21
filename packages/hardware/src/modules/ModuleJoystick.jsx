@@ -1,5 +1,5 @@
 import { useRef, useCallback } from 'react'
-import Toggle from '../switches/Toggle.jsx'
+import LedToggle from '../switches/LedToggle.jsx'
 import LabeledJack from '../indicators/LabeledJack.jsx'
 
 /**
@@ -71,7 +71,7 @@ export default function ModuleJoystick({ jack, id, x, y, z, snap, onMove, onZCha
   return (
     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: '100%', padding: '0 4px' }}>
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 }}>
-        <Toggle value={snap} onChange={onSnapChange} label="snap" size="sm" horizontal />
+        <LedToggle value={snap} onChange={onSnapChange} label="snap" size="sm" horizontal />
         <LabeledJack jackComponent={jack} type="out" port="y" moduleId={id} signalRef={yOutRef} label="a" labelPosition="right" />
         <LabeledJack jackComponent={jack} type="out" port="x" moduleId={id} signalRef={xOutRef} label="b" labelPosition="right" />
         <LabeledJack jackComponent={jack} type="out" port="z" moduleId={id} signalRef={zOutRef} label="c" labelPosition="right" />

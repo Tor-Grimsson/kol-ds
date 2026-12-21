@@ -6,7 +6,7 @@ const Row = ({ name, value }) => (
   </div>
 )
 
-export default function CollapsibleBasic() {
+export default function Example() {
   return (
     <Collapsible className="w-80" label="Export" note="PNG" summary={<Row name="Size" value="2x" />}>
       <div className="flex flex-col gap-2">

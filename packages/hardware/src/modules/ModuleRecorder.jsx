@@ -64,14 +64,14 @@ export default function ModuleRecorder({
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
-          <Stepper size="xs" layout="inline" className="uppercase" options={resOptions} value={resolution} onChange={(e) => setResolution(e.target.value)} />
-          <Stepper size="xs" layout="inline" className="uppercase" options={fpsOptions} value={fps} onChange={(e) => setFps(e.target.value)} />
-          <Stepper size="xs" layout="inline" className="uppercase" options={aspectOptions} value={aspect} onChange={(e) => setAspect(e.target.value)} />
+          <Stepper size="xs" className="uppercase" options={resOptions} value={resolution} onChange={(e) => setResolution(e.target.value)} />
+          <Stepper size="xs" className="uppercase" options={fpsOptions} value={fps} onChange={(e) => setFps(e.target.value)} />
+          <Stepper size="xs" className="uppercase" options={aspectOptions} value={aspect} onChange={(e) => setAspect(e.target.value)} />
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
-          <ModuleKnob value={duration} onChange={setDuration} min={1} max={60} label="dur" size="sm" variant="row" />
-          <ModuleKnob value={trails} onChange={setTrails} label="trails" size="sm" variant="row" />
+          <ModuleKnob value={duration} onChange={setDuration} min={1} max={60} label="dur" size="xs" variant="row" />
+          <ModuleKnob value={trails} onChange={setTrails} label="trails" size="xs" variant="row" />
           <FlipToggle
             value={mode === 'offline'}
             onChange={(v) => setMode(v ? 'offline' : 'rt')}
@@ -79,10 +79,10 @@ export default function ModuleRecorder({
             labelB="rndr"
             variant="horizontal"
           />
-          <Button variant="destructive" size="xs" onClick={onRecord} disabled={isActive}>
+          <Button variant="danger" size="xs" onClick={onRecord} disabled={isActive}>
             {status === 'rendering' ? 'RENDER' : 'REC'}
           </Button>
-          <Button variant="secondary" size="xs" onClick={isActive ? onStop : onClear} disabled={!(isActive || status === 'done')}>
+          <Button variant="primary" size="xs" onClick={isActive ? onStop : onClear} disabled={!(isActive || status === 'done')}>
             {isActive ? 'STOP' : status === 'done' ? 'CLR' : 'STOP'}
           </Button>
           {blobUrl && (

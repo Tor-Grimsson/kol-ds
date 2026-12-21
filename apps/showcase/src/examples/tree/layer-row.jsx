@@ -12,7 +12,7 @@ const SEED = [
   { id: 'bg', name: 'Background', icon: 'layers', depth: 0, visible: true, locked: true },
 ]
 
-export default function TreeLayerRow() {
+export default function Example() {
   const [layers, setLayers] = useState(SEED)
   const [picked, setPicked] = useState('cover')
   const [open, setOpen] = useState(true)

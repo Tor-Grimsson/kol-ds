@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Tooltip } from '@kolkrabbi/kol-component'
-import { DocHeader, DocSection, usePageMeta } from '@kolkrabbi/kol-workshop'
+import { DocHeader, DocSection } from '@kolkrabbi/kol-workshop'
+import { usePageMeta } from '@kolkrabbi/kol-shell'
 import STYLES from '../usage/styles.json'
 import { relatedDocs } from '../nav/vault.js'
 

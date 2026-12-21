@@ -1,6 +1,7 @@
 import { useState } from 'react'
-import { DocHeader, DocSection, RailRow, ResultRow, usePageMeta } from '@kolkrabbi/kol-workshop'
-import { Button, Dropdown, MultiSelect, SegmentedToggle, TabChips, TabsRow } from '@kolkrabbi/kol-component'
+import { DocHeader, DocSection, ResultRow } from '@kolkrabbi/kol-workshop'
+import { usePageMeta } from '@kolkrabbi/kol-shell'
+import { Button, Dropdown, Menu, MenuTrigger, ToggleGroup, TabsRow, NavRow } from '@kolkrabbi/kol-component'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 
 export const meta = {
@@ -18,9 +19,9 @@ function Tabs() {
   const [v, setV] = useState('pnpm')
   return (
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-      <div className={cell}><TabChips tabs={TABS.map((t) => ({ id: t.key, label: t.label }))} value={v} onChange={setV} /><span className={cap}>A — ANSWERED 2026-10-01: these chips, shipped as kol-component `TabChips`</span></div>
+      <div className={cell}><TabsRow variant="chip" tabs={TABS.map((t) => ({ id: t.key, label: t.label }))} value={v} onChange={setV} /><span className={cap}>A — ANSWERED 2026-10-01: these chips, shipped as kol-component `TabChips`</span></div>
       <div className={cell}><TabsRow tabs={TABS.map((t) => ({ id: t.key, label: t.label }))} value={v} onChange={setV} /><span className={cap}>B — TabsRow (kol-component)</span></div>
-      <div className={cell}><SegmentedToggle size="sm" options={TABS.map((t) => ({ value: t.key, label: t.label }))} value={v} onChange={setV} /><span className={cap}>C — SegmentedToggle (kol-component)</span></div>
+      <div className={cell}><ToggleGroup size="sm" options={TABS.map((t) => ({ value: t.key, label: t.label }))} value={v} onChange={setV} /><span className={cap}>C — SegmentedToggle (kol-component)</span></div>
     </div>
   )
 }
@@ -52,7 +53,7 @@ function Knobs() {
         <div className="flex items-center gap-2">
           <Dropdown size="xs" options={V.map((v) => ({ value: v, label: v }))} value={variant} onChange={setVariant} />
           <Dropdown size="xs" options={T.map((v) => ({ value: v, label: v }))} value={tone} onChange={setTone} />
-          <SegmentedToggle size="sm" options={S.map((v) => ({ value: v, label: v }))} value={size} onChange={setSize} />
+          <ToggleGroup size="sm" options={S.map((v) => ({ value: v, label: v }))} value={size} onChange={setSize} />
         </div>
         <span className={cap}>A — today: two unnamed dropdowns and a bordered toggle</span>
       </div>
@@ -66,10 +67,9 @@ function Knobs() {
       </div>
       <div className={cell}>
         <div className="flex items-center gap-2">
-          <MultiSelect
-            groups={GROUPS.map(([name, list]) => ({ id: name, label: name, options: list.map((v) => ({ value: v, label: v })) }))}
-            value={{ Variant: variant, Tone: tone, Size: size }}
-            onChange={(id, v) => GROUPS.find(([name]) => name === id)[3](v)}
+          <Menu closeOnSelect={false}
+            items={GROUPS.flatMap(([name, list, value, set], k) => [...(k ? [{ divider: true, key: `d${name}` }] : []), { heading: name, key: `h${name}` }, ...list.map((v) => ({ key: `${name}:${v}`, label: v, checked: v === value, onClick: () => set(v) }))])}
+            trigger={({ open, props }) => <MenuTrigger {...props} open={open} chevron filled>{[variant, tone, size].join(', ')}</MenuTrigger>}
           />
         </div>
         <span className={cap}>C — kol-component `MultiSelect`: one dropdown, a popover with a column per setting</span>
@@ -125,13 +125,13 @@ export default function OpenQuestionsRound6() {
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           <div className={cell}>
             <nav className="shell-nav-items">
-              {['Names', 'Opacity', 'Sizes', 'Color'].map((l) => <RailRow key={l} onClick={() => {}}>{l}</RailRow>)}
+              {['Names', 'Opacity', 'Sizes', 'Color'].map((l) => <NavRow key={l} onClick={() => {}} label={l} />)}
             </nav>
             <span className={cap}>A — today: text only</span>
           </div>
           <div className={cell}>
             <nav className="shell-nav-items">
-              {[['Names', 'book-open'], ['Opacity', 'layers'], ['Sizes', 'grid'], ['Color', 'paint-drop']].map(([l, i]) => <RailRow key={l} icon={<IconLoader name={i} size={14} />} onClick={() => {}}>{l}</RailRow>)}
+              {[['Names', 'book-open'], ['Opacity', 'layers'], ['Sizes', 'grid'], ['Color', 'paint-drop']].map(([l, i]) => <NavRow key={l} icon={<IconLoader name={i} size={14} />} onClick={() => {}} label={l} />)}
             </nav>
             <span className={cap}>B — ANSWERED 2026-10-01: a glyph per row</span>
           </div>

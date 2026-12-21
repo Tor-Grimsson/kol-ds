@@ -34,7 +34,7 @@ export default function MenuFloatRows({ actions = [], items = [], active, onPick
         const nests = level && a.sub?.length > 0
         if (a.avatar && !nests) return <ModalHeader key={a.label} avatar={a.avatar} title={a.label} onClick={() => { onPick?.(a); a.onPress?.() }} />
         return (
-          <Button key={a.label} variant="nav" size="lg" iconLeft={a.checked === undefined && !nests ? a.icon : undefined} iconSize={glyph} iconComponent={iconComponent} disabled={a.disabled}
+          <Button key={a.label} variant="ghost" size="lg" iconLeft={a.checked === undefined && !nests ? a.icon : undefined} iconSize={glyph} iconComponent={iconComponent} disabled={a.disabled}
             className={rowCls} style={nests ? { gap: 8 } : undefined}
             aria-haspopup={nests ? 'menu' : undefined} aria-expanded={nests ? level.isOpen(a) : undefined}
             onClick={(e) => { if (nests) { level.open(a, e.currentTarget); return } onPick?.(a); a.onPress?.() }}>
@@ -52,7 +52,7 @@ export default function MenuFloatRows({ actions = [], items = [], active, onPick
       {items.map((i) => (
         <Button
           key={i.path ?? i.id ?? i.label}
-          variant="nav"
+          variant="ghost"
           size="lg"
           iconLeft={i.icon}
           iconSize={glyph}
@@ -115,7 +115,7 @@ export function MenuFloat({ beside = false, cardClass = '', onLeaf, title, title
   if (!beside && trail.length) {
     const d = trail.length
     return <>{head}{level(d, trail[d - 1].row.sub, (
-      <Button variant="nav" size="lg" iconLeft="chevron-left" iconSize="var(--kol-app-ic)" className={FLOAT_ROW} onClick={() => back(d)}>{trail[d - 1].row.label}</Button>
+      <Button variant="ghost" size="lg" iconLeft="chevron-left" iconSize="var(--kol-app-ic)" className={FLOAT_ROW} onClick={() => back(d)}>{trail[d - 1].row.label}</Button>
     ))}</>
   }
   return (

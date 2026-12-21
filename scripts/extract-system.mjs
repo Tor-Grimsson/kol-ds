@@ -59,7 +59,7 @@ const GATES = {
 }
 const named = (g, file, classes) => !g.clean && (g.out.includes(file) || classes.some((c) => g.out.includes(c)))
 
-const LADDER = ['Button', 'Input', 'IconFrame', 'IconToggle', 'Dropdown', 'Stepper', 'SearchInput', 'Combobox', 'ViewToggle', 'Textarea', 'ButtonGroup', 'TabsRow', 'Tag', 'Slider', 'ToggleSwitch']
+const LADDER = ['Button', 'Input', 'IconFrame', 'IconToggle', 'Dropdown', 'Stepper', 'SearchInput', 'Combobox', 'ViewToggle', 'Textarea', 'ButtonGroup', 'TabsRow', 'Tag', 'ControlSlider', 'ToggleSwitch']
 const lineOf = (src, re) => { const i = src.search(re); return i < 0 ? 0 : src.slice(0, i).split('\n').length }
 const STYLE_FACE = /var\(\s*--kol-type-(?:text|label)-font\s*,\s*var\(\s*--kol-font-family-mono\s*\)\s*\)/g
 const kolboxCss = readdirSync(themeDir).filter((x) => x.endsWith('.css')).map((f) => readFileSync(join(themeDir, f), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')).join('\n')

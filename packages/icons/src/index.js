@@ -21,7 +21,7 @@
  * consumers register their own SVGs via registerIcons() or promote a glyph.
  */
 
-export { default as IconLoader, default as Icon, registerIcons, RENAMED_ICONS, ALIASES as KOL_ICON_ALIASES } from './IconLoader.jsx';
+export { default as IconLoader, registerIcons, RENAMED_ICONS, ALIASES as KOL_ICON_ALIASES } from './IconLoader.jsx';
 import { RENAMED_ICONS, ALIASES } from './IconLoader.jsx';
 import CUTS from './cuts.json';
 import TAGS from './tags.json';

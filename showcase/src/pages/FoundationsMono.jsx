@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { CodeCell } from '@kolkrabbi/kol-component'
-import { DocHeader, DocSection, usePageMeta } from '@kolkrabbi/kol-workshop'
+import { DocHeader, DocSection } from '@kolkrabbi/kol-workshop'
+import { usePageMeta } from '@kolkrabbi/kol-shell'
 import { relatedDocs } from '../nav/vault.js'
 
 const WEIGHTS = [100, 200, 300, 400, 500, 600, 700, 800]

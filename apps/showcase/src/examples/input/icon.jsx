@@ -4,7 +4,7 @@ import { Input } from '@kolkrabbi/kol-component'
 export const title = 'Icon'
 export const text = '`iconLeft` puts one of your icons at the start. Put your own at the end with `slotRight`.'
 
-export default function InputIcon() {
+export default function Example() {
   return (
     <div className="flex w-full max-w-xs flex-col gap-4">
       <Input size="md" iconLeft="email" placeholder="Email" aria-label="Email" />

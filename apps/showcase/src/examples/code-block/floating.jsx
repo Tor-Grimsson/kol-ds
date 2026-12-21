@@ -8,6 +8,6 @@ cd kol-ds-ui
 pnpm install
 pnpm --filter showcase dev`
 
-export default function CodeBlockFloating() {
+export default function Example() {
   return <div className="w-full max-w-lg [&>*]:m-0"><CodeBlock language="bash" code={CODE} /></div>
 }

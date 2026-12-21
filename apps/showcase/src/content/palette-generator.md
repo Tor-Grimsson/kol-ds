@@ -2,7 +2,7 @@
 title: PaletteGenerator
 description: Roll, tune, lock and save a palette of colours.
 was: [PaletteBody]
-related: [ColorPicker, Swatch]
+related: [PickerFill, Swatch]
 source: packages/component/src/organisms/PaletteGenerator.jsx
 parts:
   - PaletteGenerator

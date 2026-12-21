@@ -1,5 +1,5 @@
+import Input from '../atoms/Input.jsx'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import SearchInput from '../molecules/SearchInput.jsx'
 import NavRow from '../molecules/NavRow.jsx'
 import { ModalDialog } from '../molecules/Modal.jsx'
 
@@ -54,7 +54,7 @@ export default function StepPicker({ open = false, onClose, rows = [], onPick })
   return (
     <ModalDialog open={open} onClose={onClose} title="Add step">
       <div className="flex flex-col gap-3 px-4 pb-4" data-step-picker>
-        <SearchInput ref={field} placeholder="Search presets and files" value={query} onChange={(e) => setQuery(e.target.value)} onKeyDown={onKey} aria-label="Search presets and files" />
+        <Input type="search" ref={field} placeholder="Search presets and files" value={query} onChange={(e) => setQuery(e.target.value)} onKeyDown={onKey} aria-label="Search presets and files" />
         <div className="flex max-h-96 flex-col gap-3 overflow-y-auto">
           {groups.map((g) => (
             <div key={g.name} className="flex flex-col gap-1">

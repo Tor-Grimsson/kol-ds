@@ -4,7 +4,7 @@ import { ResizeHandle } from '@kolkrabbi/kol-component'
 export const title = 'Up and down'
 export const text = 'With `axis="y"` it sits on the bottom edge and changes the height.'
 
-export default function ResizeHandleVertical() {
+export default function Example() {
   const [height, setHeight] = useState(140)
   const from = useRef(140)
   return (

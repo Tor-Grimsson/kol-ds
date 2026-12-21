@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ColorPickerPopover, ColorSwatch, Button } from '@kolkrabbi/kol-component'
+import { ColorPickerPopover, Swatch, Button } from '@kolkrabbi/kol-component'
 
 export const sizes = ['xs', 'sm']
 export const variants = ['default', 'footer', 'panel', 'swatches']
@@ -46,7 +46,7 @@ function footerFor(variant, set) {
       <div className="flex gap-1">
         {PALETTE.map((p) => (
           <button key={p} type="button" aria-label={p} className="border-0 bg-transparent p-0" onClick={() => { set(p); close() }}>
-            <ColorSwatch hex={p} size={16} hoverable={false} />
+            <Swatch hex={p} size={16} hoverable={false} />
           </button>
         ))}
       </div>

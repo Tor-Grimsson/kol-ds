@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Files, ToggleGroup } from '@kolkrabbi/kol-component'
 import { OBJECTS } from './data.js'
 
-export default function FilesBasic() {
+export default function Example() {
   const [view, setView] = useState('rows')
   return (
     <div className="flex w-full flex-col gap-4">

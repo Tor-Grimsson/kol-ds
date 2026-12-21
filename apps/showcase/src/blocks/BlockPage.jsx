@@ -1,6 +1,7 @@
 import { useContext, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { CodeBlock, ToggleGroup } from '@kolkrabbi/kol-component'
-import { DocHeader, DocSection, ShellTocCollapsedContext } from '@kolkrabbi/kol-workshop'
+import { DocHeader, DocSection } from '@kolkrabbi/kol-workshop'
+import { ShellTocCollapsedContext } from '@kolkrabbi/kol-shell'
 import { blockOf } from './blocks.js'
 
 const WIDTHS = [

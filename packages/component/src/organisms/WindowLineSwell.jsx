@@ -1,5 +1,5 @@
+import Input from '../atoms/Input.jsx'
 import { useState } from 'react'
-import SearchInput from '../molecules/SearchInput.jsx'
 import DividerLabel from '../molecules/DividerLabel.jsx'
 import MediaTile from '../molecules/MediaTile.jsx'
 import { PopoverPanel } from '../utilities/Popover.jsx'
@@ -21,7 +21,7 @@ export default function WindowLineSwell({ anchor, groups = [], picture, onPick, 
   return (
     <PopoverPanel anchor={anchor} open onClose={onClose} title="Line Swell" aria-label="Line Swell" className="max-h-120">
       <div className="sticky top-0 z-10 bg-surface-secondary px-4 pb-2">
-        <SearchInput aria-label="Search Line Swell" placeholder="Search" value={q} onChange={(e) => setQ(e.target.value)} autoFocus />
+        <Input type="search" aria-label="Search Line Swell" placeholder="Search" value={q} onChange={(e) => setQ(e.target.value)} autoFocus />
       </div>
       <div className="flex flex-col gap-3 px-4 pb-4" data-line-swell-picker>
         {shown.map((g) => (

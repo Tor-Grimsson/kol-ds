@@ -8,7 +8,7 @@
  * regardless of container size.
  *
  * Props:
- *   tone — 'warning' (default, yellow) | 'error' (red) | 'info' (blue) |
+ *   tone — 'error' (default, red) | 'warning' (yellow) | 'info' (blue) |
  *          'success' (green). Maps to `var(--ui-{tone})`.
  */
 const TONE_VAR = {
@@ -18,7 +18,7 @@ const TONE_VAR = {
   success: 'var(--ui-success)',
 }
 
-export default function TransparentX({ tone = 'warning', className = '' }) {
+export default function TransparentX({ tone = 'error', className = '' }) {
   return (
     <svg
       aria-hidden="true"
@@ -28,7 +28,7 @@ export default function TransparentX({ tone = 'warning', className = '' }) {
     >
       <line
         x1="0" y1="24" x2="24" y2="0"
-        stroke={TONE_VAR[tone] ?? TONE_VAR.warning}
+        stroke={TONE_VAR[tone] ?? TONE_VAR.error}
         strokeWidth="1"
         vectorEffect="non-scaling-stroke"
       />

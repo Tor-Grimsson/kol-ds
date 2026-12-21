@@ -1,5 +1,6 @@
 /* taxonomy-ok: molecule — lays out a caller's preview node and a name; its one DS part is the touch `···`. */
-import RowMenuButton from './RowMenuButton.jsx'
+import useCoarsePointer from '../hooks/useCoarsePointer.js'
+import Button from '../atoms/Button.jsx'
 import '../utilities/keyTravel.js'
 
 /**
@@ -32,6 +33,7 @@ import '../utilities/keyTravel.js'
  *                              Other props (`aria-label`, `title`, `data-*`) land on the pick tile's button.
  */
 export default function MediaTile({ preview, name, selected = false, markKey, onClick, onDoubleClick, onContextMenu, variant, disabled, aspect = '1/1', nameWrap = false, nameInside = false, className = '', ...rest }) {
+  const touch = useCoarsePointer()
   if (variant === 'pick') {
     const caption = name != null && <span className={`kol-media-tile-pick-name ${nameWrap ? 'line-clamp-2' : 'truncate'} ${nameInside ? 'text-center' : 'px-1'}`}>{name}</span>
     return (
@@ -50,7 +52,7 @@ export default function MediaTile({ preview, name, selected = false, markKey, on
       onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); onDoubleClick?.(e) } }}>
       <div className="kol-media-tile-thumb">{preview}</div>
       <span className="kol-media-tile-name kol-item-name">{name}</span>
-      <RowMenuButton variant="grey" onOpen={onContextMenu} className="absolute top-1 right-1" />
+      {touch && onContextMenu && <Button variant="primary" iconOnly="more" aria-label="More actions" onClick={onContextMenu} className="shrink-0 absolute top-1 right-1" />}
     </div>
   )
 }

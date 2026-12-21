@@ -2,7 +2,7 @@ import { useRef, useState } from 'react'
 import Button from '../atoms/Button.jsx'
 import Input from '../atoms/Input.jsx'
 import ButtonGroup from '../molecules/ButtonGroup.jsx'
-import Dropdown from '../molecules/Dropdown.jsx'
+import MenuDropdown from '../molecules/MenuDropdown.jsx'
 import LabeledControl from '../molecules/LabeledControl.jsx'
 import NavRow from '../molecules/NavRow.jsx'
 import TabsRow from '../molecules/TabsRow.jsx'
@@ -31,7 +31,7 @@ const opts = (options) => options.map((o) => (typeof o === 'object' && o !== nul
   : { value: String(o), label: String(o) }))
 
 function ParamSelect({ value, options, onChange, className = 'min-w-0 flex-1' }) {
-  return <Dropdown fused={false} value={String(value)} options={opts(options)} className={className} onChange={(v) => onChange(options.find((o) => String(o?.value ?? o) === v)?.value ?? v)} />
+  return <MenuDropdown fused={false} value={String(value)} options={opts(options)} className={className} onChange={(v) => onChange(options.find((o) => String(o?.value ?? o) === v)?.value ?? v)} />
 }
 
 const OFF_ON = [{ value: 'off', label: 'Off' }, { value: 'on', label: 'On' }]
@@ -60,9 +60,9 @@ function AboutButton({ about }) {
 function RollScopes({ scopes, onRoll, onReset, extra = null }) {
   if (!scopes.length && !extra) return null
   return (
-    <ButtonGroup layout="grid" data-roll-scopes>
+    <ButtonGroup columns={2} data-roll-scopes>
       {scopes.map((s) => (
-        <Button key={s.id} variant="secondary" className="min-w-0 pr-1 pl-1" onClick={(e) => (e.altKey ? onReset(s) : onRoll(s))}>
+        <Button key={s.id} variant="primary" className="min-w-0 pr-1 pl-1" onClick={(e) => (e.altKey ? onReset(s) : onRoll(s))}>
           <span className="truncate">{s.label}</span>
         </Button>
       ))}
@@ -110,7 +110,7 @@ function StageRolls({ engine, def, view, tab, onPatch, levels }) {
       )}
       {all.length > 0 && (
         <div className="flex flex-wrap items-center gap-2">
-          {levels ?? <Button variant="secondary" className="min-w-0 flex-1" onClick={(e) => (e.altKey ? reset(all) : roll(all))}>{motion ? 'Randomize motion' : 'Randomize all'}</Button>}
+          {levels ?? <Button variant="primary" className="min-w-0 flex-1" onClick={(e) => (e.altKey ? reset(all) : roll(all))}>{motion ? 'Randomize motion' : 'Randomize all'}</Button>}
           <Button iconOnly="refresh" aria-label="Reset to defaults" onClick={() => reset(all)} />
         </div>
       )}
@@ -144,7 +144,7 @@ export function EffectChips({ engine, layer }) {
   const cat = engine.effectCategories(engine.FILTERS).find((c) => c.id === engine.categoryOf(stage?.id))
   if (layer.fxGroup || cat?.id !== 'halftone') return null
   return (
-    <Dropdown fused={false}
+    <MenuDropdown fused={false}
       className="w-full"
       value={stage?.id ?? ''}
       options={cat.filters.map((f) => ({ value: f.id, label: f.label }))}
@@ -210,14 +210,14 @@ export default function EffectBody({ engine, parts, layer, tab, editor = false }
           <StageRolls engine={engine} def={stage.def} view={view} tab="effect" onPatch={patchStage} levels={(
             <>
               {[['type', 'Type'], ['category', 'Category'], ['preset', 'Preset']].filter(([lvl]) => engine.canEffectLevel(stage.def, lvl)).map(([lvl, label]) => (
-                <Button key={lvl} variant="secondary" aria-label={`Randomize ${label.toLowerCase()}`} onClick={() => {
+                <Button key={lvl} variant="primary" aria-label={`Randomize ${label.toLowerCase()}`} onClick={() => {
                   const rand = engine.mulberry32(engine.randomSeed() >>> 0)
                   if (lvl === 'preset') { const v = engine.randomEffectPreset(stage.def, view, rand); if (v != null) patchStage(engine.presetPatchFor(stage.def, v)); return }
                   const id = engine.randomEffectId(stage.id, lvl, rand)
                   if (id) replaceFilter(layer.id, at, id)
                 }}>{label}</Button>
               ))}
-              <Button variant="secondary" aria-label="Randomize settings" onClick={() => patchStage(engine.nudgeSettings(view, engine.allScopeParams(params, view), engine.mulberry32(engine.randomSeed() >>> 0)))}>Settings</Button>
+              <Button variant="primary" aria-label="Randomize settings" onClick={() => patchStage(engine.nudgeSettings(view, engine.allScopeParams(params, view), engine.mulberry32(engine.randomSeed() >>> 0)))}>Settings</Button>
               <AboutButton about={engine.aboutOf(stage.def, true)} />
             </>
           )} />

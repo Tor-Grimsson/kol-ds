@@ -25,8 +25,8 @@ export default function FontWindow({
           <LabeledControlSection variant="editor" label="Shape">{shapeRows}</LabeledControlSection>
           <LabeledControlSection variant="editor">
             <div className="flex gap-2">
-              <Button variant="secondary" iconLeft="shuffle" className="min-w-0 flex-1" onClick={onRandomise} data-randomise>Randomise</Button>
-              <Button variant="secondary" iconLeft="rotate-left" className="min-w-0 flex-1" onClick={onReset} data-reset>Reset</Button>
+              <Button variant="primary" iconLeft="shuffle" className="min-w-0 flex-1" onClick={onRandomise} data-randomise>Randomise</Button>
+              <Button variant="primary" iconLeft="rotate-left" className="min-w-0 flex-1" onClick={onReset} data-reset>Reset</Button>
             </div>
             <LabeledControl horizontal label={target ? `Lock ${target}` : 'Lock a letter'}>
               <span className="flex flex-1 justify-end"><Switch variant="bare" aria-label="Lock the picked letter" checked={lockOn} disabled={!target} onChange={onLock} /></span>

@@ -1,4 +1,4 @@
-import Toggle from '../switches/Toggle.jsx'
+import LedToggle from '../switches/LedToggle.jsx'
 import LabeledJack from '../indicators/LabeledJack.jsx'
 import { ModuleKnob } from './ModuleGeneratorsParts.jsx'
 
@@ -20,8 +20,8 @@ export default function ModuleRGBOscillator({ jack: Jack, words = {}, rRate, gRa
     }}>
       <div style={rowStyle}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 2, alignItems: 'center' }}>
-          <Toggle size="sm" value={rOsc} onChange={onROscChange} label={words.osc} />
-          <Toggle size="sm" value={rScl} onChange={onRSclChange} label={words.scl} />
+          <LedToggle size="sm" value={rOsc} onChange={onROscChange} label={words.osc} />
+          <LedToggle size="sm" value={rScl} onChange={onRSclChange} label={words.scl} />
         </div>
         <LabeledJack jackComponent={Jack} type="in" port="r" moduleId={id} active={rConn} signalRef={rInRef} label={words.in} size="sm" />
         <ModuleKnob value={rRate} onChange={onRRateChange} label={words.r} />
@@ -29,8 +29,8 @@ export default function ModuleRGBOscillator({ jack: Jack, words = {}, rRate, gRa
       </div>
       <div style={rowStyle}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 2, alignItems: 'center' }}>
-          <Toggle size="sm" value={gOsc} onChange={onGOscChange} label={words.osc} />
-          <Toggle size="sm" value={gScl} onChange={onGSclChange} label={words.scl} />
+          <LedToggle size="sm" value={gOsc} onChange={onGOscChange} label={words.osc} />
+          <LedToggle size="sm" value={gScl} onChange={onGSclChange} label={words.scl} />
         </div>
         <LabeledJack jackComponent={Jack} type="in" port="g" moduleId={id} active={gConn} signalRef={gInRef} label={words.in} size="sm" />
         <ModuleKnob value={gRate} onChange={onGRateChange} label={words.g} />
@@ -38,8 +38,8 @@ export default function ModuleRGBOscillator({ jack: Jack, words = {}, rRate, gRa
       </div>
       <div style={rowStyle}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 2, alignItems: 'center' }}>
-          <Toggle size="sm" value={bOsc} onChange={onBOscChange} label={words.osc} />
-          <Toggle size="sm" value={bScl} onChange={onBSclChange} label={words.scl} />
+          <LedToggle size="sm" value={bOsc} onChange={onBOscChange} label={words.osc} />
+          <LedToggle size="sm" value={bScl} onChange={onBSclChange} label={words.scl} />
         </div>
         <LabeledJack jackComponent={Jack} type="in" port="b" moduleId={id} active={bConn} signalRef={bInRef} label={words.in} size="sm" />
         <ModuleKnob value={bRate} onChange={onBRateChange} label={words.b} />

@@ -42,7 +42,7 @@ export default function Item({ title, description, icon, media, actions, childre
         {description != null && <span className="kol-field-description line-clamp-2">{description}</span>}
       </span>
       {actions != null && <span className="flex shrink-0 items-center gap-2">{actions}</span>}
-      {opens && <IconLoader name="chevron-down" size={16} className={`shrink-0 text-(--kol-ui-icon) transition-transform duration-200 motion-reduce:transition-none ${open ? 'rotate-180' : ''}`} />}
+      {opens && <IconLoader name="chevron-down" size={16} className={`shrink-0 text-(--kol-ui-icon) kol-motion-turn ${open ? 'rotate-180' : ''}`} />}
     </>
   )
   const keys = (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target === e.currentTarget) { e.preventDefault(); press(e) } }

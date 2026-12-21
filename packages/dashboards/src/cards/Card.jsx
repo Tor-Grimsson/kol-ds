@@ -1,16 +1,16 @@
-import { Button, Menu } from '@kolkrabbi/kol-component'
+import { Button, ButtonBase, Menu } from '@kolkrabbi/kol-component'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 
 const TabButton = ({ active, open, children, ...rest }) => (
-  <Button
-    variant="bare"
+  <ButtonBase
+    hover={false}
     {...rest}
     style={{ height: 'var(--kol-ctl-xs)' }}
     className={`relative inline-flex items-start whitespace-nowrap transition-colors ${active || open ? 'text-[var(--kol-ui-row-ink,var(--kol-fg-96))]' : 'text-[var(--kol-ui-meta-ink,var(--kol-fg-48))] hover:text-[var(--kol-ui-row-ink,var(--kol-fg-80))]'}`}
   >
     <span className="inline-flex items-start kol-dash-text kol-dash-text--tab">{children}</span>
     {active && <span className="absolute left-0 right-0 -bottom-px h-0.5 bg-fg-96" />}
-  </Button>
+  </ButtonBase>
 )
 
 export default function Card({ title, tabs, tab, onTab, controls, onExpand, footLeft, footRight, footPad = 'pt-4', className = '', children }) {
@@ -29,7 +29,7 @@ export default function Card({ title, tabs, tab, onTab, controls, onExpand, foot
                 trigger={({ open, props }) => (
                   <TabButton active={active} open={open} {...props}>
                     {(t.search ? t : t.options.find((o) => o.key === current) || t).label}
-                    <IconLoader name="chevron-down" size={10} className="ml-2" style={{ transform: open ? 'rotate(180deg)' : undefined, transition: 'transform 200ms' }} />
+                    <IconLoader name="chevron-down" size={10} className={`kol-motion-turn ml-2 ${open ? 'rotate-180' : ''}`} />
                   </TabButton>
                 )}
                 items={t.options.map((o) => ({ key: o.key, label: o.label, current: o.key === current, checked: o.key === current, onClick: () => pick(o.key) }))} />

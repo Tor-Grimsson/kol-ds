@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { Navigate, Route, Routes, useLocation, useSearchParams } from 'react-router-dom'
 import { SiteHero, CategoryPage, PageHero, PageSection, SiteLayout } from '@kolkrabbi/kol-framework'
-import { PageHeader, useScrollSpy } from '@kolkrabbi/kol-component'
+import { SectionText, useScrollSpy } from '@kolkrabbi/kol-component'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import { IconIdentity, KOL_IDENTITY_NAMES } from '@kolkrabbi/kol-identity'
 import { VOYAGER } from 'layouts-fixture'
@@ -55,7 +55,7 @@ function Home() {
 
 const Placeholder = ({ label }) => (
   <div className="kol-page">
-    <PageHeader title={label} subtitle="A row on the rail. The page is the site's own." size="sm" voice="mono" />
+    <SectionText level="page" headline={label} body="A row on the rail. The page is the site's own." />
   </div>
 )
 

@@ -1,5 +1,6 @@
+import useCoarsePointer from '../hooks/useCoarsePointer.js'
+import Button from '../atoms/Button.jsx'
 import TreeRow from './TreeRow.jsx'
-import RowMenuButton from './RowMenuButton.jsx'
 
 /**
  * FileRow — One folder or file in a list of files: Tree's row with the file's columns in it and its menu beside it.
@@ -25,6 +26,7 @@ import RowMenuButton from './RowMenuButton.jsx'
  * @param {string}              [className]      on the line
  */
 export default function FileRow({ name, folder = false, thumb, icon, size = 'xs', depth = 0, expanded, onToggle, columns, selected = false, current = false, onClick, onDoubleClick, onContextMenu, markKey, hit, className = '', ...rest }) {
+  const touch = useCoarsePointer()
   return (
     <li {...rest} onContextMenu={onContextMenu} data-marquee-key={markKey} data-hit-zone className={`kol-file-row flex min-w-0 items-center gap-3 ${className}`.trim()}>
       <div className="min-w-0 flex-1">
@@ -49,7 +51,7 @@ export default function FileRow({ name, folder = false, thumb, icon, size = 'xs'
           )}
         />
       </div>
-      {onContextMenu && <RowMenuButton onOpen={onContextMenu} className="-my-1 -mr-1" />}
+      {touch && onContextMenu && <Button variant="ghost" iconOnly="more" aria-label="More actions" onClick={onContextMenu} className="shrink-0 -my-1 -mr-1" />}
     </li>
   )
 }

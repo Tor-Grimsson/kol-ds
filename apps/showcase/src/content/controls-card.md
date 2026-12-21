@@ -2,7 +2,7 @@
 title: ControlsCard
 description: A preview with the controls that change it beside it, a menu and then fields or sliders.
 was: [CurveEditor]
-related: [TypeTester, Dropdown, Slider, LabeledControl]
+related: [TypeTester, MenuDropdown, ControlGroup, ControlSlider, LabeledControl]
 source: packages/component/src/molecules/ControlsCard.jsx
 parts:
   - ControlsCard
@@ -15,10 +15,12 @@ tags:
 ---
 
 ```jsx
-import { ControlsCard, Slider } from '@kolkrabbi/kol-component'
+import { ControlGroup, ControlsCard, ControlSlider, LabeledControl } from '@kolkrabbi/kol-component'
 
 <ControlsCard label="Shape" options={shapes} value={shape} onChange={setShape} preview={<Shape />}>
-  <Slider label="Size" value={size} onChange={setSize} />
+  <LabeledControl horizontal label="Size">
+    <ControlGroup aria-label="Size" value={size} onChange={setSize}><ControlSlider /></ControlGroup>
+  </LabeledControl>
 </ControlsCard>
 ```
 

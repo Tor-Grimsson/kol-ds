@@ -12,6 +12,6 @@ const ITEMS = [
   { label: 'Delete', tone: 'danger', kbd: '⌘⌫' },
 ]
 
-export default function MenuBasic() {
+export default function Example() {
   return <Menu size="md" items={ITEMS} trigger={({ open, props }) => <MenuTrigger filled size="md" open={open} {...props}>Open</MenuTrigger>} />
 }

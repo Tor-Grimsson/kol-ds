@@ -12,7 +12,7 @@ const EVENTS = [
   { label: 'Studio closed', start: '2026-12-24', end: '2027-01-01' },
 ]
 
-export default function ScheduleOpenADay() {
+export default function Example() {
   const [view, setView] = useState('month')
   const [date, setDate] = useState('2026-12-16')
   const open = (day) => { setDate(day); setView('day') }

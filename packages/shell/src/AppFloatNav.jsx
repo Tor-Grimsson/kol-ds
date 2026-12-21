@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Button, TabsRow, Tooltip, TABBAR_H, TABBAR_PILL_H, TABBAR_PILL_INSET, tabbarPillWidth, tabbarPillSlot, floatSurfaceClass, usePopover, PopoverPanel, useMediaQuery } from '@kolkrabbi/kol-component'
+import { TabsRow, Tooltip, TABBAR_H, TABBAR_PILL_H, TABBAR_PILL_INSET, tabbarPillWidth, tabbarPillSlot, floatSurfaceClass, usePopover, PopoverPanel, useMediaQuery, Toggle } from '@kolkrabbi/kol-component'
 import { hasIcon, IconLoader } from '@kolkrabbi/kol-icons'
 import { MenuFloatRows, MenuFloat } from '@kolkrabbi/kol-component'
 import Timecode from './Timecode.jsx'
-import { ToolRailSlot } from '@kolkrabbi/kol-component'
-import ToolRail from './ToolRail.jsx'
-import { Input, Menu } from '@kolkrabbi/kol-component'
+import { ToolSplit } from '@kolkrabbi/kol-component'
+import PlayBar from './Transport.jsx'
+import { Menu } from '@kolkrabbi/kol-component'
 
 /* taxonomy-ok: molecule — TabsRow's pill + MenuFloatRows sheets of Buttons */
 
@@ -101,9 +101,7 @@ import { Input, Menu } from '@kolkrabbi/kol-component'
  *                              `[{ id, icon, label, onPress?, selected? }]`, `sheetFor` `{ [id]: rows }` opens rows above a
  *                              slot, it folds to the RIGHT edge; see `Transport` below
  * @param {'toolbar'|'phone'} variant  THE EDITOR'S TWO (kolbox's, plain variants since plan-2026-11-29-one-set-fold W4 run 2):
- *                              `toolbar` the transport on ToolRail's dock (play, pause, rewind, stop, the time, loop and its
- *                              length), `phone` the phone's page nav (four slots in a pill and More); see below. With
- *                              `toolbar`, a string `time` shows as given, and the loop and its length show only with `onLoop`
+ *                              `toolbar` the old name of `Transport`, `phone` the phone's page nav (four slots in a pill and More); see below.
  * @param {boolean} labels      with `phone`: kol-fxr's tab bar, the glyph over the label (PhoneNavTabs below); up to five in
  *                              the bar, more than five the first four and More listing the rest. Items take `size` (the glyph)
  */
@@ -350,7 +348,7 @@ function Transport({ items = [], sheetFor = {}, placement = 'bottom', collapsibl
     const shown = canH ? tabs.slice(0, -1).filter((t) => !isH || t.selected) : tabs
     const slot = (t) => (
       <Tooltip key={t.value} placement={top ? 'bottom' : 'top'} offset={12} label={t.label}>
-        <Button variant="ghost" iconOnly={t.icon} iconComponent={iconComponent} aria-label={t.label} pressed={t.selected} onClick={() => press(t.value)} />
+        <Toggle icon={t.icon} iconComponent={iconComponent} label={t.label} pressed={t.selected} onChange={() => press(t.value)} />
       </Tooltip>
     )
     const order = main ? [...shown, main] : shown
@@ -416,42 +414,22 @@ function Transport({ items = [], sheetFor = {}, placement = 'bottom', collapsibl
   )
 }
 
-function TransportToolbar({ playing = false, time = 0, loop = false, loopLength = 4, timeline = false, onPlay, onRewind, onStop, onLoop, onLoopLength, onTimeline, more, rewindLabel = 'Rewind', className = '' }) {
-  const length = `${loopLength} s`
-  const commit = (e) => {
-    const n = parseFloat(e.target.value)
-    if (n > 0) onLoopLength?.(n)
-    else e.target.value = length
-  }
-  return (
-    <ToolRail
-      variant="dock"
-      className={`kol-transport--toolbar ${className}`.trim()}
-      end={
-        <>
-          {onLoop && <ToolRailSlot icon="repeat" label="Loop" lit={loop} onClick={() => onLoop(!loop)} />}
-          {onLoop && <Input size="xs"
-            key={length}
-            prefix="Loop /"
-            aria-label="Loop length in seconds"
-            defaultValue={length}
-            onBlur={commit}
-            onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()}
-            hug
-            className="[&>span:first-child]:w-auto [&>span:first-child]:whitespace-nowrap"
-          />}
-          {onTimeline && <ToolRailSlot icon="panel-bottom" label="Timeline" lit={timeline} onClick={onTimeline} />}
-          {more}
-        </>
-      }
-    >
-      <ToolRailSlot icon="play" label="Play" lit={playing} onClick={() => onPlay?.(true)} />
-      <ToolRailSlot icon="pause" label="Pause" lit={!playing} onClick={() => onPlay?.(false)} />
-      <ToolRailSlot icon="rewind" label={rewindLabel} onClick={onRewind} />
-      <ToolRailSlot icon="stop" label="Stop" onClick={onStop} />
-      <span className="kol-transport-time w-16 px-2 tabular-nums">{typeof time === 'string' ? time : `${time.toFixed(2)} s`}</span>
-    </ToolRail>
+let warnedToolbar = false
+function TransportToolbar({ playing, time, loop, loopLength = 4, timeline = false, onPlay, onRewind, onStop, onLoop, onLoopLength, onTimeline, more, rewindLabel = 'Rewind', className }) {
+  if (import.meta.env?.DEV && !warnedToolbar) { warnedToolbar = true; console.warn('AppFloatNav: variant="toolbar" is now Transport') }
+  const left = (onRewind || onStop) && (
+    <>
+      {onRewind && <ToolSplit icon="rewind" label={rewindLabel} onClick={onRewind} />}
+      {onStop && <ToolSplit icon="stop" label="Stop" onClick={onStop} />}
+    </>
   )
+  const right = (onTimeline || more) && (
+    <>
+      {onTimeline && <ToolSplit icon="panel-bottom" label="Timeline" lit={timeline} onClick={onTimeline} />}
+      {more}
+    </>
+  )
+  return <PlayBar playing={playing} onPlay={onPlay} time={time} before={left} end={right} loop={loop} onLoop={onLoop} length={onLoop && loopLength} onLength={onLoop && onLoopLength} className={className} />
 }
 
 const PHONE_IN_BAR = 4

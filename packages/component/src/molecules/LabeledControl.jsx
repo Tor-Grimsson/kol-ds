@@ -1,13 +1,19 @@
+import { Children, cloneElement, isValidElement, useId } from 'react'
+import FieldError from '../atoms/FieldError.jsx'
+import { Tooltip } from '../utilities/Popover.jsx'
+
 /**
  * LabeledControl — A label, a control and a description, as one.
  *
  * @param {ReactNode}               [label]                  the label
  * @param {ReactNode}               children                 the control
- * @param {ReactNode}               [description]            a line under the control
- * @param {ReactNode}               [hint]                   a note after the label, such as a value or a unit
+ * @param {ReactNode}               [description]            a line under the control, read out with it
+ * @param {ReactNode}               [error]                  what is wrong, under the control; it marks the control invalid
+ * @param {ReactNode}               [hint]                   a note after the label, such as a value or a unit; with `align` at `sm`, a tooltip on the control
  * @param {'sm'|'md'}               [size='sm']              `sm` for a tool's rail, `md` for a form
- * @param {string}                  [htmlFor]                the `id` of the control, so a press on the label reaches it
+ * @param {string}                  [htmlFor]                the `id` of the control; set for you on one control at `md`, or with a `description` or an `error`
  * @param {boolean}                 [horizontal=false]       the label beside the control
+ * @param {'end'|'fill'}            [align]                  a row of settings: the control at the right end, or filling the row
  * @param {number|'auto'}           [labelWidth]             the width of the label beside the control; `auto` gives the control its own width
  * @param {boolean}                 [controlFirst=false]     the control first, then the label
  * @param {boolean}                 [text=false]             the value is text, on the label's line
@@ -35,10 +41,54 @@ export default function LabeledControl({
   gap = 0,
   controlFirst = false,
   description,
+  error,
+  align,
   size = 'sm',
-  htmlFor,
+  htmlFor: forProp,
   ...rest
 }) {
+  const id = useId()
+  const md = size === 'md'
+  const wrong = error != null && error !== false && error !== ''
+  const only = Children.count(children) === 1 && isValidElement(children) ? children : null
+  const tied = only && (md || description != null || wrong)
+  const htmlFor = forProp ?? (tied ? only.props.id ?? `${id}-control` : undefined)
+  if (tied) {
+    children = cloneElement(only, {
+      id: only.props.id ?? htmlFor,
+      'aria-describedby': [only.props['aria-describedby'], description != null && `${id}-help`, wrong && `${id}-error`].filter(Boolean).join(' ') || undefined,
+      ...(wrong && { 'aria-invalid': true }),
+    })
+  }
+  const note = md ? 'kol-field-note' : 'kol-labeled-control-description'
+  const help = (description != null || wrong) && (
+    <>
+      {description != null && <span id={`${id}-help`} className={note}>{description}</span>}
+      {wrong && <FieldError id={`${id}-error`}>{error}</FieldError>}
+    </>
+  )
+  if (md && (controlFirst || align === 'end')) {
+    const words = (
+      <span className="flex min-w-0 flex-1 flex-col gap-1 [&>.kol-field-note]:pl-0!">
+        <label htmlFor={htmlFor} className="kol-field-label w-fit select-none">{label}</label>
+        {help}
+      </span>
+    )
+    return (
+      <div data-labeled-control="" {...rest} className={`kol-labeled-control--md flex min-w-0 gap-3 ${help ? 'items-start' : 'items-center'} ${className}`.trim()}>
+        {controlFirst ? <>{children}{words}</> : <>{words}{children}</>}
+      </div>
+    )
+  }
+  if (align) {
+    const across = horizontal ?? true
+    const cell = `flex min-h-6 w-full items-center ${align === 'end' && across ? 'justify-end' : ''}`.trim()
+    children = hint ? <Tooltip label={hint} triggerClassName={cell}>{children}</Tooltip> : <span className={cell}>{children}</span>
+    hint = undefined
+    horizontal = across
+    labelWidth ??= 160
+    className = `kol-settings-row ${className}`.trim()
+  }
   if (controlFirst) {
     return (
       <div data-labeled-control="" {...rest} className={`flex items-center gap-2 pl-1 ${className}`.trim()}>
@@ -71,7 +121,6 @@ export default function LabeledControl({
   const display = DISPLAY.test(className) ? '' : 'flex'
   const ownGap = /(^|\s)gap-/.test(className)
   const Label = htmlFor ? 'label' : 'span'
-  const help = description != null && <span className={size === 'md' ? 'kol-field-description' : 'kol-labeled-control-description'}>{description}</span>
   const labelInner = (
     <>
       {label}

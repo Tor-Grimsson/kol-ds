@@ -56,7 +56,7 @@ fxr is the origin (ARCHITECTURE §12). Its files are under `kol-fxr/src/editor/`
 | Left rail | Where you are in the file | The file's name and menu, its pages, layers or chapters | A setting for the selection | `LeftRail`, `Rail mode="docked"` (kol-component) | `ui/LeftRail.jsx` |
 | Canvas | The work itself | The document, the board, the player | Permanent controls; they go in a rail or the dock | `EditorShell`'s `children` (kol-component) | `pages/Editor.jsx` |
 | Right rail | Settings for the selection or the screen | Account, Preview and Export on top, then sections | Navigation, a list of files | `EditorRightRail` (kol-shell), `LabeledControlSection` | `ui/RightRail.jsx` |
-| Dock | The tools in hand | Tools, or a transport's play and step buttons | Settings, menus of files | `ToolRail variant="dock"`, `AppFloatNav variant="toolbar"` (kol-shell) | `shell/tools/ToolDockEditor.jsx` |
+| Dock | The tools in hand | Tools, or a transport's play and step buttons | Settings, menus of files | `ToolRail`, `Transport` (kol-shell) | `shell/tools/ToolDockEditor.jsx` |
 | Timeline | Time, at the canvas's foot | Tracks, keys, the playhead; it covers the dock | Anything with no time in it | `TimelineDock` (kol-component) | `pages/Morph.jsx` |
 | Search | Reaching anything by name | The field on Home's rail and its panel, the results in the canvas, a place's own field in the top bar, ⌘K | Two searches that answer differently, being the only way to a thing | `useSearch`, `SearchPopover`, `CommandOverlay` (kol-component), `CatalogSearch` (kol-shell) | `search/ModalSearchHost.jsx` |
 | Windows | Work that floats over a live canvas | Settings, shortcuts, one effect, one generator | An address; a window is never a page | `HubSettingsRail frame="window"`, `ShortcutsOverlay`, `PopoverPanel` | `shell/windows/WindowSettings.jsx` |
@@ -142,7 +142,7 @@ chess, the same two:
    import { EditorShell, LeftRail } from '@kolkrabbi/kol-component'
    import { EditorRightRail, ToolRail } from '@kolkrabbi/kol-shell'
 
-   <EditorShell docked left={<LeftRail />} right={<EditorRightRail />} toolbar={<ToolRail variant="dock" />}>
+   <EditorShell docked left={<LeftRail />} right={<EditorRightRail />} toolbar={<ToolRail />}>
      {canvas}
    </EditorShell>
    ```
@@ -228,9 +228,9 @@ Where nothing was ruled, the reference editor was read.
 | Field | Differing values read "Mixed"; an edit applies to all | the many-selected inspector |
 | Mixed content | Several layers selected (15.5, Figma): Effects whose layers do not carry the same rows in the same order, and Fill or Stroke whose lists differ (a layer with none is left out; a styled row matches by its style), list nothing and read "Click + to replace mixed content"; the plus replaces every layer's rows with the new one in one undo step. The same rows draw once; an effect setting, a stroke weight or position the layers do not share reads "Mixed" in its field | `editor/Properties.jsx` (`MultiProperties`, `paintsOf`, `fxSigOf`), `ui/PopoverEffect.jsx` (`mixed`) |
 | Effect | With several layers selected every effect opens on the selection: each layer carries its own copy with the same settings (never one combined shape), one undo step. Generate and Repeat's window shows the first layer's row, reads Mixed beside a control the rows disagree on, and its Apply, Live preview, Cancel and Expand act on every row (a Repeat of its own layer stays its own). Tune's stage shows the first shape; Done writes each tunable layer its own Tune row, fitted to its box (Modify on the layer's outline reads each layer's own). Pattern, kinetic type and loop open their card on the first row and write the same patch to every row | `editor/generate/GeneratorWindow.jsx` (`editContentAll`), `editor/generate/ContentScopeAll.jsx`, `editor/tune/TuneMode.jsx` (`openTune`'s `more`) |
-| Menu | Opens with no row lit; the accent follows the pointer or the keys; the current choice carries a check, no fill | `Menu variant="kolbox"` (`highlighted` marks the chosen row only), `Dropdown variant="kolbox"` |
+| Menu | Opens with no row lit; the accent follows the pointer or the keys; the current choice carries a check, no fill | `Menu variant="kolbox"` (`highlighted` marks the chosen row only), `MenuDropdown variant="kolbox"` |
 | Menu | A letter moves to the next row starting with it; Escape closes | `Menu variant="kolbox"` |
-| Menu | A Dropdown's list opens under its field, 4 apart, and over it only when there is no room under; `align="right"` puts the right edges together (2026-11-28, was laid over the field) | `Dropdown variant="kolbox"`, `PopoverLayer` `bottom-start` / `bottom-end` |
+| Menu | A MenuDropdown's list opens under its field, 4 apart, and over it only when there is no room under; `align="right"` puts the right edges together (2026-11-28, was laid over the field) | `MenuDropdown variant="kolbox"`, `PopoverLayer` `bottom-start` / `bottom-end` |
 | Menu | A row that does not apply is greyed, no tooltip, as the reference's menu rows | `Menu variant="kolbox"` |
 | Window | A window beside the rail holds through a press on the empty canvas (the press is spent, so the selection it edits stays); a press on a layer selects that layer; it closes by its close, Escape or its caller's toggle | `PopoverPanel variant="kolbox"` (`PopoverLayer` kind `popover`) |
 | Window | A dialog (Settings, Media, the search modal, a confirm) closes on a press outside | `ModalDialog variant="kolbox"`, `CommandOverlay` |

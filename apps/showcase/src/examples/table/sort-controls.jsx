@@ -10,7 +10,7 @@ const FIELDS = [
   { value: 'size', label: 'Size' },
 ]
 
-export default function TableSortControls() {
+export default function Example() {
   const [sort, setSort] = useState({ by: 'date', dir: 'desc' })
   const onSort = (field) => setSort((s) => (s.by === field ? { by: field, dir: s.dir === 'asc' ? 'desc' : 'asc' } : { by: field, dir: 'asc' }))
   return <SortControls options={FIELDS} sortBy={sort.by} sortDir={sort.dir} onSort={onSort} />

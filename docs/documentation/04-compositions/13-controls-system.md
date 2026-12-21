@@ -3,7 +3,7 @@ title: Hardware system
 type: reference
 status: canonical
 created: 2026-09-01
-updated: 2026-11-04
+updated: 2026-12-20
 verified: 2026-09-27
 description: Hardware panel controls and the signal engine
 aliases:
@@ -34,7 +34,7 @@ Hardware panel controls for instruments — mixers, synths, racks, decks: everyt
 
 ## Tier
 
-A `kol-component` `Slider` is app chrome. A `Fader` is a 2px track on a 24px-tall eurorack panel. The two coexist; the rack never swaps its controls for app atoms (user ruling 2026-08-30: churn for a checker's benefit). Two exports are renamed only where the name already lives in kol-component: `Fader` (the rack `Slider`) and `PanelLabel` (was `LabeledControl`). The panel's text field, select and ‹ value › stepper are NOT here: they are `Input size="xs" onCommit`, `Dropdown size="xs"` and `Stepper size="xs" options` — the `xs` step (ControlsXsStep, 2026-09-01) is what let them collapse onto the app atoms; `IconButton` stays because its lit border and momentary pulse are hardware semantics. The float look (`variant="float"` on the app atoms — capsules 28 · 36 · 44 in Inter, float-everything 2026-11-04) is app chrome too: a rack never takes it, and a float control never sits on a panel.
+A `kol-component` `Slider` is app chrome. A `Fader` is a 2px track on a 24px-tall eurorack panel. The two coexist; the rack never swaps its controls for app atoms (user ruling 2026-08-30: churn for a checker's benefit). Two exports are renamed only where the name already lives in kol-component: `Fader` (the rack `Slider`) and `PanelLabel` (was `LabeledControl`). The panel's text field, select and ‹ value › stepper are NOT here: they are `Input size="xs" onCommit`, `MenuDropdown size="xs"` and `Stepper size="xs" options` — the `xs` step (ControlsXsStep, 2026-09-01) is what let them collapse onto the app atoms; `LedKey` stays because its lit border and momentary pulse are hardware semantics. The float look (`variant="float"` on the app atoms — capsules 28 · 36 · 44 in Inter, float-everything 2026-11-04) is app chrome too: a rack never takes it, and a float control never sits on a panel.
 
 ## Groups
 
@@ -43,7 +43,7 @@ The package is grouped (user ruling 2026-09-27), one folder per group under `src
 | Group | Exports |
 |---|---|
 | **value** — things you turn, slide or shape | `Knob` · `Fader` · `ParamSheet` · `armLongPress` · `EnvelopeGenerator` · `Modulatable` · `useExpressionValue` |
-| **switches** — hardware switches and buttons | `Toggle` · `FlipToggle` · `RockerSwitch` · `IconButton` |
+| **switches** — hardware switches and buttons | `LedToggle` · `FlipToggle` · `RockerSwitch` · `LedKey` |
 | **indicators** — lights, patching, traces | `LED` · `JackSocket` · `LabeledJack` · `SignalScope` |
 | **panel** — panel furniture | `PanelLabel` · `ModuleHeader` · `SignalReference` · `TimeStrip` · `Scrubber` · `useTransport` · `useTransportNow` · `useTransportPlaying` |
 | **frames** — the shells a module is built in | `ModuleFrame` · `ChannelStrip` · `FlipCard` · `useFloating` |
@@ -59,10 +59,10 @@ The package is grouped (user ruling 2026-09-27), one folder per group under `src
 | `Modulatable` | any value control made patchable (0.8.0, kol-mirror's RotaryDial adapter): wraps the panel `Knob` or `Slider` (kol-component); the readout takes a number or an expression (`wave(t)`, `A * 0.5`) that runs on the `clock`, ⌥-click clears; right-click picks a source on the `bus`, a 5px LED dot marks it. A wrapper, because kol-component cannot import the compiler and `Knob` / `Fader` here are ledger aliases |
 | `TimeStrip` · `Scrubber` | the transport's face (0.8.0, kol-mirror's): readout, ruler, head, the loop window with IN marked "1"; drag moves the head and never starts the clock; `children` lie under the bar on its span (fxr's keyframe lanes). Docked in a host panel (0.9.0): `framed={false}` sits in flow, `span="loop"` makes the loop window the full width (or `span={seconds}`), `gutter={px}` gives a label column the ruler, bar and lanes share |
 | `useFloating` | a panel dragged by its body and scaled from a corner grip (`cursor: nwse-resize`), 0.35–2.5 — monitor's and mirror's hook, one copy (0.8.0) |
-| `Toggle` | LED-dot toggle — momentary, blink, long-press, `forceLit` |
+| `LedToggle` | LED-dot toggle — momentary, blink, long-press, `forceLit` |
 | `FlipToggle` | 2/3-position flip switch, either axis |
 | `RockerSwitch` | I/O rocker, backlit paddle |
-| `IconButton` | 1px-bordered icon key, momentary pulse |
+| `LedKey` | 1px-bordered icon key, momentary pulse |
 | `LED` | 6 / 8px lamp — red · yellow · green · white · blue |
 | `JackSocket` · `LabeledJack` | the 3.5mm jack — presentational, glows with `signalRef` |
 | `SignalScope` | the oscilloscope — a trace of any `sample(t)`, the knob range dashed, a live playhead; zoom · pan · clock `rate` · `loop` / one-shot `trigger` · `height="fill"` |
@@ -78,7 +78,7 @@ The package is grouped (user ruling 2026-09-27), one folder per group under `src
 | `ModulePatch`, `ModulePerf`, `ModulePower` | the Patch, Perf and Power modules' bodies (kol-fxr's `utility/`) |
 | `ModuleAttenuator`, `ModuleClock`, `ModuleClockDivider`, `ModuleColorizer`, `ModuleComparator`, `ModuleConsole`, `ModuleConstant`, `ModuleDelay`, `ModuleDither`, `ModuleEnvelope`, `ModuleExpression`, `ModuleFilter`, `ModuleGenHifi`, `ModuleGenLofi`, `ModuleJoystick`, `ModuleKaleidoscope`, `ModuleLFO`, `ModuleLife`, `ModuleLineGen`, `ModuleLogic`, `ModuleMagneto`, `ModuleMaths`, `ModuleMixer`, `ModuleModulatorGen`, `ModuleMonitor`, `ModuleMult`, `ModuleNoise`, `ModuleOscilloscope`, `ModuleOutput`, `ModulePen`, `ModuleQuadVCA`, `ModuleQuantizer`, `ModuleRGBOscillator`, `ModuleRadialGen`, `ModuleRamp`, `ModuleRaster`, `ModuleRecorder`, `ModuleReverb`, `ModuleRingMod`, `ModuleRuttEtra`, `ModuleS2V`, `ModuleSMX3`, `ModuleSVG`, `ModuleSampleHold`, `ModuleScaleOffset`, `ModuleScope`, `ModuleSequencer`, `ModuleSlitEcho`, `ModuleSwitch`, `ModuleTransform`, `ModuleV2S`, `ModuleVCA`, `ModuleWaveform`, `ModuleWaveshaper`, `ModuleWindow`, `ModuleWireframe` | every other module's body, fxr's control, display, generators and math groups (4.4); fxr hands in its wired `jack`, the words and option lists, and keeps the engines |
 | `KnobCv`, `SliderCv` | a CV input jack beside its knob or slider, touch hold opens `ParamSheet`; the app's wired jack rides in through `jackComponent` (kol-fxr's `parametric/`) |
-| `IconButtonSelect` | a grid of `IconButton`s picking one value, the picked one lit (kol-fxr's `parametric/IconSelect.jsx`) |
+| `LedKeyGrid` | a grid of `LedKey`s picking one value, the picked one lit (kol-fxr's `parametric/IconSelect.jsx`) |
 
 ## Frames
 

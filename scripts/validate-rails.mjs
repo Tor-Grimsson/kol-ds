@@ -58,7 +58,7 @@ const REPO = join(dirname(fileURLToPath(import.meta.url)), '..')
 const errors = []
 
 const RAIL_FILES = [
-  'packages/workshop/src/shell/ShellRail.jsx',
+  'packages/shell/src/ShellRail.jsx',
   'packages/workshop/src/docs/DocumentationReader.jsx',
   'packages/component/src/molecules/DocsToc.jsx',
   'showcase/src/lib/ShellChrome.jsx',
@@ -77,9 +77,9 @@ const EYEBROW_BOXES = ['shell-sidebar-toggle', 'shell-sidebar-label', 'shell-nav
 const IS_EYEBROW = new RegExp(`\\b${LABEL_CLASS}\\b`)
 const INLINE_Y = /\b(padding|paddingTop|paddingBottom|paddingBlock|margin|marginTop|marginBottom|marginBlock|height)\s*:\s*['"]?[\d.]/
 
-const LADDER_OWNER = 'packages/workshop/src/shell/RailSection.jsx'
+const LADDER_OWNER = 'packages/component/src/molecules/NavRow.jsx'
 const ROW_OWNERS = [
-  'packages/workshop/src/shell/RailRow.jsx',
+  'packages/shell/src/placeRow.jsx',
   'packages/component/src/molecules/DocsToc.jsx',
 ]
 const ROW_CLASS_RE = /\bshell-nav-item\b/

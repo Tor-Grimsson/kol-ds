@@ -3,7 +3,7 @@ title: System tracker
 type: reference
 status: active
 created: 2026-12-13
-updated: 2026-12-19
+updated: 2026-12-21
 description: Every component against the one-system test
 covers:
   - how many components are on the system, failing, or unknown
@@ -30,7 +30,7 @@ control that takes `size`: height, text, geometry.
 
 ## Totals
 
-**603 of 613 components on the system (98%).** 1 failing, 9 unknown.
+**588 of 612 components on the system (96%).** 1 failing, 23 unknown.
 
 Not counted: 28 pages, 20 with no UI, 41 aliases, 10 showcase parts (`showcase/src/nav/kinds.js`).
 
@@ -38,18 +38,18 @@ Not counted: 28 pages, 20 with no UI, 41 aliases, 10 showcase parts (`showcase/s
 
 | Family | Components | On | Failing | Unknown |
 |---|---|---|---|---|
-| Core | 227 | 221 | 1 | 5 |
-| Editor | 107 | 104 | 0 | 3 |
+| Core | 225 | 206 | 1 | 18 |
+| Editor | 107 | 105 | 0 | 2 |
 | Type lab | 10 | 10 | 0 | 0 |
 | Media | 22 | 22 | 0 | 0 |
 | Timeline | 7 | 7 | 0 | 0 |
 | Dashboard | 52 | 51 | 0 | 1 |
 | Workbox | 14 | 14 | 0 | 0 |
 | Reader | 8 | 8 | 0 | 0 |
-| Website | 27 | 27 | 0 | 0 |
+| Website | 27 | 26 | 0 | 1 |
 | Docs | 31 | 31 | 0 | 0 |
 | Chess | 21 | 21 | 0 | 0 |
-| Hardware | 87 | 87 | 0 | 0 |
+| Hardware | 88 | 87 | 0 | 1 |
 
 ## Components
 
@@ -60,7 +60,7 @@ Not counted: 28 pages, 20 with no UI, 41 aliases, 10 showcase parts (`showcase/s
 | `Accordion` | on |  |
 | `AccordionPanel` | on |  |
 | `AccountForm` | on |  |
-| `ActionButton` | on | size: ruled its own scale, its glyph plus padding, floating over media and code, never in a row with a Button (09-sizes § Sweep) |
+| `ActionButton` | unknown | source: can't tell, no file defines it |
 | `AlphaStrip` | on |  |
 | `AnimatedTitle` | on |  |
 | `AppFloatNav` | on |  |
@@ -80,7 +80,6 @@ Not counted: 28 pages, 20 with no UI, 41 aliases, 10 showcase parts (`showcase/s
 | `CollectionTable` | on |  |
 | `ColorInputRow` | on |  |
 | `ColorRamp` | on |  |
-| `Combobox` | on |  |
 | `CompareGrid` | on | size: n/a, not a control: nothing to press or type in |
 | `ConstructionAnchor` | on |  |
 | `ConstructionDimension` | on |  |
@@ -95,12 +94,12 @@ Not counted: 28 pages, 20 with no UI, 41 aliases, 10 showcase parts (`showcase/s
 | `ContentRow` | on |  |
 | `ContentText` | on |  |
 | `ContextMenu` | unknown | height: can't tell, takes size but reads no size step and renders no ladder control |
-| `CopyButton` | on |  |
+| `CopyButton` | unknown | source: can't tell, no file defines it |
 | `CropOverlay` | on |  |
 | `Divider` | on |  |
 | `DividerLabel` | on |  |
-| `Dropdown` | on |  |
-| `DropdownStepper` | on |  |
+| `Dropdown` | unknown | source: can't tell, no file defines it |
+| `DropdownStepper` | unknown | source: can't tell, no file defines it |
 | `EmblaNav` | on | size: n/a, size is a pixel scale, not the ladder |
 | `EmptyState` | on |  |
 | `ErrorBoundary` | on |  |
@@ -121,20 +120,20 @@ Not counted: 28 pages, 20 with no UI, 41 aliases, 10 showcase parts (`showcase/s
 | `IconLoader` | on |  |
 | `IconPlate` | on | size: n/a, size is a pixel scale, not the ladder |
 | `InTooltip` | on |  |
-| `InputMode` | on |  |
+| `InputMode` | unknown | source: can't tell, no file defines it |
+| `InputSuggest` | on |  |
 | `Kbd` | on | size: ruled its own scale, a count and a key cap, sized to their text (09-sizes § Sweep) |
 | `KbdKeys` | on | size: n/a, not a control: nothing to press or type in |
 | `KeylineGuide` | on | size: n/a, size is a pixel scale, not the ladder |
-| `Knob` | on | size: n/a, size is a pixel scale, not the ladder |
 | `Label` | on |  |
 | `LabeledControl` | on | size: n/a, not a control: nothing to press or type in |
 | `LabeledControlSection` | on |  |
 | `LayerRow` | on |  |
 | `LeftRail` | on |  |
-| `Link` | on |  |
+| `Link` | unknown | source: can't tell, no file defines it |
 | `LinkPreview` | on |  |
 | `Menu` | on |  |
-| `MenuDatePicker` | on |  |
+| `MenuDatePicker` | unknown | height: can't tell, takes size but reads no size step and renders no ladder control |
 | `MenuDivider` | on |  |
 | `MenuFilter` | on |  |
 | `MenuFloat` | on |  |
@@ -148,7 +147,7 @@ Not counted: 28 pages, 20 with no UI, 41 aliases, 10 showcase parts (`showcase/s
 | `MenuPanel` | on |  |
 | `MenuRow` | on |  |
 | `MenuScroll` | on |  |
-| `MobileActionsPill` | on |  |
+| `MobileActionsPill` | unknown | source: can't tell, no file defines it |
 | `MobileAnnouncementCard` | on |  |
 | `MobileEmptyState` | on |  |
 | `MobileFileCard` | on |  |
@@ -162,7 +161,7 @@ Not counted: 28 pages, 20 with no UI, 41 aliases, 10 showcase parts (`showcase/s
 | `ModalHeader` | on |  |
 | `ModalProvider` | on |  |
 | `ModalShell` | on |  |
-| `MultiSelect` | on |  |
+| `MultiSelect` | unknown | source: can't tell, no file defines it |
 | `NavRail` | on |  |
 | `NavRow` | unknown | height: can't tell, takes size but reads no size step and renders no ladder control; text: can't tell, takes size but reads no text step and renders no ladder control |
 | `OriginPicker` | on | size: n/a, ruled not a ladder control, a 3 x 3 grid of cells: its size is the cell, like a glyph ladder |
@@ -175,19 +174,18 @@ Not counted: 28 pages, 20 with no UI, 41 aliases, 10 showcase parts (`showcase/s
 | `OverlaySoftforms` | on |  |
 | `PageBleed` | on |  |
 | `PageControls` | on |  |
-| `PageHeader` | on |  |
+| `PageHeader` | unknown | source: can't tell, no file defines it |
 | `PageHero` | on | size: n/a, size is not a ladder step ('intro') |
 | `PageSection` | on |  |
 | `PaletteHarmonyWheel` | on |  |
 | `PanelShell` | on |  |
 | `ParamBindDot` | on | size: n/a, ruled not a ladder control, an indicator dot (xs, sm, md), not a box in a row |
-| `PasswordInput` | on |  |
+| `PasswordInput` | unknown | source: can't tell, no file defines it |
 | `PlaybackBar` | on |  |
 | `PopoverLayer` | on |  |
 | `PopoverPanel` | on |  |
 | `ProfileCard` | on |  |
 | `ProgressBar` | on |  |
-| `QuantityInput` | on |  |
 | `QuickLookFrame` | on |  |
 | `Rail` | on |  |
 | `RailAct` | on |  |
@@ -213,10 +211,10 @@ Not counted: 28 pages, 20 with no UI, 41 aliases, 10 showcase parts (`showcase/s
 | `RailStrokeLine` | on |  |
 | `RailTabs` | on |  |
 | `RailTrigger` | on |  |
-| `ResizeHandle` | on | size: n/a, sizes OptionRow, ruled its own scale |
-| `RowMenuButton` | on |  |
+| `ResizeHandle` | on |  |
+| `RowMenuButton` | unknown | source: can't tell, no file defines it |
 | `SBSquare` | on |  |
-| `SearchInput` | on |  |
+| `SearchInput` | unknown | source: can't tell, no file defines it |
 | `SectionCardItem` | on |  |
 | `SectionHeader` | on |  |
 | `SectionSplit` | on |  |
@@ -250,7 +248,7 @@ Not counted: 28 pages, 20 with no UI, 41 aliases, 10 showcase parts (`showcase/s
 | `StudioDetail` | on |  |
 | `SwatchCaption` | on |  |
 | `SwatchControls` | on |  |
-| `SwatchGrid` | on |  |
+| `SwatchGrid` | on | size: n/a, size is a pixel scale, not the ladder |
 | `SwatchTile` | on | size: n/a, size is not a ladder step ('tile') |
 | `SwitcherTools` | on |  |
 | `Table` | unknown | height: can't tell, takes size but reads no size step and renders no ladder control |
@@ -293,7 +291,7 @@ Not counted: 28 pages, 20 with no UI, 41 aliases, 10 showcase parts (`showcase/s
 | `AlignmentGrid` | on |  |
 | `AppLanding` | on |  |
 | `Avatar` | on | size: ruled its own scale, a picture (09-sizes § Sweep) |
-| `BezierPathEditor` | unknown | source: can't tell, no file defines it |
+| `Bezier` | on |  |
 | `Breadcrumb` | on | size: n/a, ruled not a ladder control, a line of links: its size is its type, there is no box |
 | `BrowseBar` | on |  |
 | `BrowseControls` | on |  |
@@ -307,8 +305,8 @@ Not counted: 28 pages, 20 with no UI, 41 aliases, 10 showcase parts (`showcase/s
 | `CanvasStudio` | on |  |
 | `CatalogFile` | on |  |
 | `CatalogLibrary` | on |  |
-| `CloseButton` | on |  |
-| `ColorSwatch` | unknown | source: can't tell, no file defines it |
+| `CloseButton` | unknown | source: can't tell, no file defines it |
+| `ColorSwatch` | on | size: n/a, size is a pixel scale, not the ladder |
 | `CommandOverlay` | on |  |
 | `DeckScreenChrome` | on |  |
 | `DeckSections` | on |  |
@@ -419,7 +417,7 @@ Not counted: 28 pages, 20 with no UI, 41 aliases, 10 showcase parts (`showcase/s
 | `AppCarousel` | on |  |
 | `AudioTile` | on |  |
 | `Carousel` | on |  |
-| `ColumnBrowser` | on | size: n/a, sizes OptionRow, ruled its own scale |
+| `ColumnBrowser` | on |  |
 | `GalleryCarousel` | on |  |
 | `Image` | on |  |
 | `ImageBlock` | on |  |
@@ -499,10 +497,10 @@ Not counted: 28 pages, 20 with no UI, 41 aliases, 10 showcase parts (`showcase/s
 | `RecordsTable` | on |  |
 | `ScatterPlot` | on |  |
 | `SectionHead` | on |  |
-| `SegmentBar` | unknown | source: can't tell, no file defines it |
+| `SegmentBar` | on |  |
 | `SourceCard` | on |  |
 | `Sparkline` | on |  |
-| `StatTiles` | on |  |
+| `StatTiles` | unknown | height: can't tell, takes size but reads no size step and renders no ladder control |
 | `TopStats` | on |  |
 | `TrendChart` | on |  |
 | `WeeklyBars` | on |  |
@@ -570,7 +568,7 @@ Not counted: 28 pages, 20 with no UI, 41 aliases, 10 showcase parts (`showcase/s
 | `TimeSet` | on |  |
 | `WebsiteFooter` | on |  |
 | `WebsiteNavbar` | on |  |
-| `WorkViewToggle` | on |  |
+| `WorkViewToggle` | unknown | source: can't tell, no file defines it |
 
 ### Docs
 
@@ -642,12 +640,14 @@ Not counted: 28 pages, 20 with no UI, 41 aliases, 10 showcase parts (`showcase/s
 | `EnvelopeGenerator` | on |  |
 | `EnvelopeModeToggle` | on |  |
 | `FlipToggle` | on |  |
-| `IconButton` | on |  |
-| `IconButtonSelect` | on |  |
 | `JackSocket` | on | size: n/a, not a control: nothing to press or type in |
+| `Knob` | unknown | source: can't tell, no file defines it |
 | `KnobCv` | on | size: n/a, not a control: nothing to press or type in |
 | `LED` | on | size: n/a, size is a pixel scale, not the ladder |
 | `LabeledJack` | on |  |
+| `LedKey` | on |  |
+| `LedKeyGrid` | on |  |
+| `LedToggle` | on | size: n/a, size is a pixel scale, not the ladder |
 | `Modulatable` | on |  |
 | `ModuleAttenuator` | on |  |
 | `ModuleClock` | on |  |
@@ -724,7 +724,6 @@ Not counted: 28 pages, 20 with no UI, 41 aliases, 10 showcase parts (`showcase/s
 | `SignalReference` | on |  |
 | `SignalScope` | on |  |
 | `SliderCv` | on |  |
-| `Toggle` | on | size: n/a, size is a pixel scale, not the ladder |
 
 ## History
 
@@ -734,4 +733,6 @@ Not counted: 28 pages, 20 with no UI, 41 aliases, 10 showcase parts (`showcase/s
 | 2026-12-15 | 651 | 651 | 0 | 0 | plan-2026-12-13-family-pages, plan-2026-12-13-tracker-to-green W3 |
 | 2026-12-16 | 650 | 650 | 0 | 0 | plan-2026-12-13-family-pages, plan-2026-12-13-tracker-to-green W3 |
 | 2026-12-17 | 617 | 607 | 1 | 9 | plan-2026-12-13-family-pages, plan-2026-12-13-tracker-to-green W3 |
-| 2026-12-19 | 613 | 603 | 1 | 9 | plan-2026-12-13-family-pages, plan-2026-12-13-tracker-to-green W3 |
+| 2026-12-19 | 613 | 604 | 1 | 8 | plan-2026-12-13-family-pages, plan-2026-12-13-tracker-to-green W3 |
+| 2026-12-20 | 612 | 578 | 13 | 21 | plan-2026-12-13-family-pages, plan-2026-12-13-tracker-to-green W3 |
+| 2026-12-21 | 612 | 588 | 1 | 23 | plan-2026-12-13-family-pages, plan-2026-12-13-tracker-to-green W3 |

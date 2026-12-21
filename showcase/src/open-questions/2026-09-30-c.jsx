@@ -1,6 +1,7 @@
 import { useState } from 'react'
-import { DocHeader, DocSection, usePageMeta } from '@kolkrabbi/kol-workshop'
-import { Button, IconFrame, SegmentedToggle, SettingsSections, SettingsSwitch, ToggleSwitch, Tooltip } from '@kolkrabbi/kol-component'
+import { DocHeader, DocSection } from '@kolkrabbi/kol-workshop'
+import { usePageMeta } from '@kolkrabbi/kol-shell'
+import { Button, IconFrame, ToggleGroup, SettingsSections, Switch, Tooltip } from '@kolkrabbi/kol-component'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 
 export const meta = {
@@ -34,8 +35,8 @@ function SettingsToday() {
   return (
     <SettingsSections sections={[
       { label: 'Layout', rows: [
-        { id: 'l', label: 'Left rail', render: () => <SettingsSwitch on={a} onChange={setA} /> },
-        { id: 'r', label: 'Right rail', render: () => <SettingsSwitch on={b} onChange={setB} /> },
+        { id: 'l', label: 'Left rail', render: () => <Switch size="sm" checked={a} onChange={setA} /> },
+        { id: 'r', label: 'Right rail', render: () => <Switch size="sm" checked={b} onChange={setB} /> },
       ] },
     ]} />
   )
@@ -49,7 +50,7 @@ function SettingsBody() {
       {[['Left rail', a, setA], ['Right rail', b, setB]].map(([label, on, set]) => (
         <div key={label} className="flex items-center justify-between">
           <span className="kol-doc-body">{label}</span>
-          <SettingsSwitch on={on} onChange={set} />
+          <Switch size="sm" checked={on} onChange={set} />
         </div>
       ))}
     </div>
@@ -137,13 +138,13 @@ export default function OpenQuestionsRound3() {
           </div>
           <div className={card}>
             <span className={name}>#15 · primary hover — shipped, check it</span>
-            <div className="flex gap-2"><Button variant="secondary">Shape parameters</Button><Button variant="secondary">Hover me</Button></div>
+            <div className="flex gap-2"><Button variant="primary">Shape parameters</Button><Button variant="primary">Hover me</Button></div>
             <span className={note}>hover goes deeper (oq-ab-96), active deeper again (88) — your 2026-09-03 ruling. Still wrong?</span>
           </div>
           <div className={card}>
             <span className={name}>Panels · a boolean parameter</span>
-            <div className="flex items-center justify-between"><span className="kol-doc-body">Invert</span><ToggleSwitch checked={bool} onChange={setBool} /></div>
-            <div className="flex flex-col gap-1"><span className="kol-doc-eyebrow">Invert</span><SegmentedToggle value={seg} onChange={setSeg} options={[{ value: 'off', label: 'Off' }, { value: 'on', label: 'On' }]} size="sm" /></div>
+            <div className="flex items-center justify-between"><span className="kol-doc-body">Invert</span><Switch checked={bool} onChange={setBool} /></div>
+            <div className="flex flex-col gap-1"><span className="kol-doc-eyebrow">Invert</span><ToggleGroup value={seg} onChange={setSeg} options={[{ value: 'off', label: 'Off' }, { value: 'on', label: 'On' }]} size="sm" /></div>
             <span className={note}>inline switch, or an Off/On strip with the label above — one</span>
           </div>
           <div className={card}>

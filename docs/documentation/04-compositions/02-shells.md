@@ -3,7 +3,7 @@ title: Reference shells
 type: reference
 status: active
 created: 2026-08-01
-updated: 2026-12-05
+updated: 2026-12-20
 description: The documented app shells, and their uses
 aliases:
   - reference-shells
@@ -12,7 +12,7 @@ tags:
   - pattern/app-shell
 sources:
   - showcase/src/lib/ShellChrome.jsx
-  - packages/workshop/src/shell/ShellLayout.jsx
+  - packages/shell/src/ShellLayout.jsx
 related:
   - "[[../00-overview/05-names|names]]"
   - "[[../../operations/06-workflows/01-component-workbench|component workbench]]"
@@ -82,7 +82,7 @@ kol-website did **not** consume the package — `apps/web/vite.config.js:37` ali
 
 | Taken from the website | Where it landed |
 |---|---|
-| Tooltips on every icon-only control | `packages/framework/src/ShellHeader.jsx`, `packages/workshop/src/shell/{ShellLayout,ShellRail}.jsx`, `compositions/WorkshopRail.jsx`, `tags/TagModeOverlay.jsx` |
+| Tooltips on every icon-only control | `packages/framework/src/ShellHeader.jsx`, `packages/shell/src/{ShellLayout,ShellRail}.jsx`, `compositions/WorkshopRail.jsx`, `tags/TagModeOverlay.jsx` |
 | `<header>` landmark · `kol-mono-14` tabs · lg-step ThemeToggle | `ShellHeader.jsx` — the website's 158-line `WorkshopHeader` fork existed ONLY for these, so it is retired, not imported |
 | `aria-label` on nav/TOC asides · `id="main"` | `shell/ShellLayout.jsx` |
 | Brand link split — KOLKRABBI → site home, WORKSHOP → shell root | `shell/ShellLayout.jsx` |
@@ -150,7 +150,7 @@ The proof was already in the repo: **L3 is the one step a component already owne
 
 **`useScrollSpy` gained a `root`.** The shell scrolls `#main` internally (it is `fixed inset-0`), so an observer rooted at the viewport never fired — which is why the right rail could not highlight anything no matter what class it wore.
 
-`RailSection` (`packages/workshop/src/shell/RailSection.jsx`) is now that component for L1 and L2. It picks the step's class, it **places the count**, it owns the collapse. No rail writes a header again — you cannot misplace a count you never type.
+`RailSection` became that component for L1 and L2. Since 2026-12-20 it is NavRow with its rows as children (`packages/component/src/molecules/NavRow.jsx`; `heading` is L1). It picks the step's class, it **places the count**, it owns the collapse. No rail writes a header again — you cannot misplace a count you never type.
 
 **The count is an L2 affordance (user ruling 2026-08-01):** *"dont list counter next to eyebrow category, just inside."* A category eyebrow names a body of material; the tally belongs to the groups inside it, not to the label over them. `RailSection` **drops a `count` passed at L1** rather than rendering it — the step refuses it, so no call site can put one back. This settles the earlier same-level question by removing the affordance from that step entirely rather than duplicating it.
 
@@ -222,7 +222,7 @@ kol-fxr's labs rail, kol-monitor's rack sidebar and kol-mirror's surface sidebar
 
 ### THE SEARCH MODAL'S CONTRACT (documented 2026-08-01)
 
-**It is not `molecules/Dropdown`.** Dropdown is a SELECT — a trigger, a `value`, `onChange(value)`, rows that are options. This is a COMBOBOX: a text query filtering a live list whose rows carry a group, a hint, and may fire an action instead of selecting. Same ARIA family, different control; folding one into the other means building this inside Dropdown.
+**It is not `molecules/MenuDropdown`.** MenuDropdown is a SELECT — a trigger, a `value`, `onChange(value)`, rows that are options. This is a COMBOBOX: a text query filtering a live list whose rows carry a group, a hint, and may fire an action instead of selecting. Same ARIA family, different control; folding one into the other means building this inside MenuDropdown.
 
 | Field | Meaning |
 |---|---|

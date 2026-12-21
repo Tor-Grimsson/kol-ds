@@ -8,7 +8,7 @@ const PEOPLE = [
   { name: 'Jon Sund', mail: 'jon@example.com', initial: 'JS' },
 ]
 
-export default function ItemAvatar() {
+export default function Example() {
   return (
     <div className="flex w-full max-w-md flex-col gap-3">
       {PEOPLE.map((p) => (

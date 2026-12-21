@@ -31,9 +31,9 @@ export const meta = {
 ## Usage
 
 ```jsx
-import { MenuItem, MenuDropdownItem, MenuDropdownDivider, MenuDropdownNest } from '@kolkrabbi/kol-component'
+import { MenuItem, MenuRow, MenuDivider, MenuFlyout } from '@kolkrabbi/kol-component'
 
-<MenuItem label="File"><MenuDropdownItem>New</MenuDropdownItem></MenuItem>
+<MenuItem label="File"><MenuRow>New</MenuRow></MenuItem>
 ```
 
 ## Parts
@@ -46,9 +46,9 @@ Top-level menu entry: trigger button + popover panel, built on `usePopover`
 (`@floating-ui/react`) — portal-rendered panel that escapes overflow,
 auto-flip + viewport shift, click-outside / Escape dismiss, focus management.
 `align="end"` switches placement to `bottom-end` for right-aligned panels.
-Compose rows from [MenuDropdownItem](/components/menu-dropdown-item),
-[MenuDropdownNest](/components/menu-dropdown-nest) and
-[MenuDropdownDivider](/components/menu-dropdown-divider). For value-list
+Compose rows from [MenuRow](/components/menu-row),
+[MenuFlyout](/components/menu-flyout) and
+[MenuDivider](/components/menu-divider). For value-list
 selection (pick one of N with active state) use
 [Dropdown](/components/dropdown) instead — MenuItem is for **actions**.
 
@@ -61,5 +61,5 @@ selection (pick one of N with active state) use
   {"prop":"panelClassName","type":"string","def":"—","desc":"Classes on the popover panel."},
   {"prop":"buttonClassName","type":"string","def":"—","desc":"Classes on the trigger button."},
   {"prop":"offset","type":"number","def":"4","desc":"Panel gap under the trigger; negative overlaps."},
-  {"prop":"size","type":"xs | sm | md | lg","def":"md","desc":"Trigger height on the control ladder; xs also sets the trigger in `kol-mono-8 px-2`, its rows' face."}
+  {"prop":"size","type":"xs | sm | md | lg","desc":"Trigger height on the control ladder; xs also sets the trigger in `kol-mono-8 px-2`, its rows' face."}
 ]} />

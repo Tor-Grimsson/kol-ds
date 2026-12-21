@@ -4,7 +4,7 @@ import { KnobCv, SliderCv } from '@kolkrabbi/kol-hardware'
 export const title = 'With a knob or a slider'
 export const text = 'KnobCv and SliderCv set a CV input beside the control it moves. Hold the control to type a value.'
 
-export default function JackSocketKnobCv() {
+export default function Example() {
   const [cutoff, setCutoff] = useState(60)
   const [level, setLevel] = useState(40)
   return (

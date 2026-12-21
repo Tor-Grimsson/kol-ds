@@ -8,7 +8,7 @@ const PLACES = [
   { id: 'trash', icon: 'trash', label: 'Trash', count: 3 },
 ]
 
-export default function NavRowBasic() {
+export default function Example() {
   const [at, setAt] = useState('all')
   return (
     <nav className="flex w-56 flex-col gap-px">

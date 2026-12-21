@@ -4,6 +4,7 @@ import FolioShelf from './FolioShelf.jsx'
 import FolioDocument from './FolioDocument.jsx'
 import FolioWrite from './FolioWrite.jsx'
 import LibraryFront from './LibraryFront.jsx'
+import FolioLibrary from './FolioLibrary.jsx'
 import { Frame } from './Chrome.jsx'
 import FolioBrowser from './Browser.jsx'
 import { routedPlaces, trailOf } from './features.js'
@@ -35,6 +36,18 @@ function FolioFront() {
   )
 }
 
+function Home() {
+  const { search } = useLocation()
+  if (search) return <FolioShelf />
+  return (
+    <FolioBrowser place="all" bar={false}>
+      <div className="flex min-h-0 flex-1 flex-col overflow-y-auto max-md:flex-none max-md:overflow-visible" data-folio-page>
+        <FolioLibrary />
+      </div>
+    </FolioBrowser>
+  )
+}
+
 function ToRoot() {
   const { search } = useLocation()
   return <Navigate to={{ pathname: '/', search }} replace />
@@ -51,7 +64,7 @@ export default function FolioRoutes() {
     <Routes>
       {places.some((p) => p.id === 'resume') && <Route path="/sheet/*" element={<Suspense fallback={null}><Sheet /></Suspense>} />}
       <Route element={<Shell />}>
-        <Route path="/" element={<FolioShelf />} />
+        <Route path="/" element={<Home />} />
         <Route path="/landing" element={<FolioFront />} />
         <Route path="/library" element={<ToRoot />} />
         {places.map((p) => <Route key={p.path} path={`${p.path}/*`} element={<PlacePage place={p} />} />)}

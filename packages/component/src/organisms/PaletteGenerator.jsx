@@ -3,8 +3,8 @@ import { IconLoader } from '@kolkrabbi/kol-icons'
 import Button from '../atoms/Button.jsx'
 import ButtonGroup from '../molecules/ButtonGroup.jsx'
 import ButtonSplit from '../molecules/ButtonSplit.jsx'
-import Stepper from '../molecules/Stepper.jsx'
-import ColorPicker from './ColorPicker.jsx'
+import Input from '../atoms/Input.jsx'
+import PickerFill from './PickerFill.jsx'
 import { hexToHsl, hslToHex } from '../hooks/colorMath.js'
 
 const ROLE_LABELS = { bg: 'Background', fg: 'Ink', accent: 'Accent', dim: 'Dim', warm: 'Warm' }
@@ -96,14 +96,14 @@ export function PaletteGenerator({ engine, controlSize: cs }) {
   return (
     <div className="flex flex-col gap-4 p-4">
       <div className="flex items-center gap-2">
-        <ColorPicker color={base.toUpperCase()} onChange={({ value }) => changeBase(value)} size="sm" label="Base" />
+        <PickerFill color={base.toUpperCase()} onChange={({ value }) => changeBase(value)} size="sm" label="Base" />
         <span className="kol-helper-10 uppercase text-meta">Base</span>
         <span className="kol-mono-10 flex-1 text-meta">{base.toUpperCase()}</span>
         <span className="kol-helper-10 uppercase text-meta">Colors</span>
-        <Stepper size={cs} min={2} max={8} value={items.length} onChange={(e) => changeCount(e.target.value)} className="w-16" aria-label="Colors" />
+        <Input stepper size={cs} value={items.length} onCommit={(text) => { const n = parseInt(text, 10); if (Number.isFinite(n)) changeCount(Math.max(2, Math.min(8, n))) }} className="w-16" aria-label="Colors" />
       </div>
 
-      <ButtonSplit size={cs} icon="dices" onClick={() => roll()} menuLabel="Relationship"
+      <ButtonSplit size={cs} iconLeft="dices" onClick={() => roll()} menuLabel="Relationship"
         items={RELATIONS.map((r) => ({ label: r.label, onPress: () => roll(r.id) }))}>
         Roll {relLabel}
       </ButtonSplit>
@@ -113,10 +113,10 @@ export function PaletteGenerator({ engine, controlSize: cs }) {
       <div className="flex flex-col gap-1">
         {items.map((x, i) => (
           <div key={i} className="flex items-center gap-2">
-            <ColorPicker color={x.hex.toUpperCase()} onChange={({ value }) => edit(i, value)} size="sm" label={`Color ${i + 1}`} />
+            <PickerFill color={x.hex.toUpperCase()} onChange={({ value }) => edit(i, value)} size="sm" label={`Color ${i + 1}`} />
             <span className="kol-helper-10 flex-1 truncate uppercase text-meta">{rolesOf(x.hex)}</span>
             <span className="kol-mono-10 text-meta">{x.hex.toUpperCase()}</span>
-            <ButtonGroup layout="joined" variant="icons" size="xs" options={[
+            <ButtonGroup variant="icons" size="xs" options={[
               { icon: x.locked ? 'lock' : 'unlock', ariaLabel: `${x.locked ? 'Unlock' : 'Lock'} color ${i + 1}`, pressed: x.locked, onPress: () => toggleLock(i) },
               ...(items.length > 2 ? [{ icon: 'trash', ariaLabel: `Delete color ${i + 1}`, onPress: () => remove(i) }] : []),
             ]} />
@@ -127,14 +127,14 @@ export function PaletteGenerator({ engine, controlSize: cs }) {
         <span className="kol-mono-10 inline-flex items-center gap-1 text-meta"><IconLoader name="info" size={12} />Ink on background is under 4.5:1</span>
       )}
 
-      <ButtonGroup layout="row" align="left">
+      <ButtonGroup align="left">
         <ButtonSplit size={cs} onClick={() => addItem('palette', { name: palette.name, colors })} menuLabel="Load palette"
           items={saved.map((p) => ({ label: `Load ${p.name}`, onPress: () => load(p) }))}>
           Save
         </ButtonSplit>
         {schema
           ? <ButtonSplit size={cs} onClick={applyDocument} menuLabel="Apply to" items={[{ label: 'Apply to layer', onPress: apply }]}>Apply to document</ButtonSplit>
-          : <Button variant="secondary" size={cs} onClick={applyDocument}>Apply to document</Button>}
+          : <Button variant="primary" size={cs} onClick={applyDocument}>Apply to document</Button>}
       </ButtonGroup>
     </div>
   )

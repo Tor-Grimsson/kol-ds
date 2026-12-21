@@ -1,4 +1,4 @@
-import Toggle from '../switches/Toggle.jsx'
+import LedToggle from '../switches/LedToggle.jsx'
 import LabeledJack from '../indicators/LabeledJack.jsx'
 import { ModuleKnob } from './ModuleGeneratorsParts.jsx'
 
@@ -20,7 +20,7 @@ export default function ModuleEnvelope({ jack, id, attack, decay, sustain, relea
       justifyContent: 'space-between', height: '100%', padding: '4px 0',
     }}>
       <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'center', gap: 12 }}>
-        <Toggle value={cycle} onChange={onCycleChange} label="cyc" padding={0} />
+        <LedToggle value={cycle} onChange={onCycleChange} label="cyc" padding={0} />
         <LabeledJack jackComponent={jack} type="in" port="trig" moduleId={id} active={clkConnected} signalRef={clkInRef} label="trig" size="sm" />
       </div>
       <ModuleKnob value={attack} onChange={onAttackChange} label="A" />

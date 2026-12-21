@@ -1,4 +1,4 @@
-import { Button } from '@kolkrabbi/kol-component'
+import { ButtonBase } from '@kolkrabbi/kol-component'
 
 const COLS = {
   sm: 'grid-cols-2 sm:grid-cols-[repeat(auto-fit,minmax(min(160px,100%),1fr))]',
@@ -42,12 +42,12 @@ function Tile({ t, lg, on, onSelect }) {
       boxShadow: `inset 0 -2px 0 ${on ? t.color : 'transparent'}, inset 1px 0 0 var(--kol-oq-08)`,
     }
     return onSelect
-      ? <Button variant="bare" onClick={() => onSelect(t.key ?? t.label)} className={cls} style={style}>{body}</Button>
+      ? <ButtonBase hover={false} onClick={() => onSelect(t.key ?? t.label)} className={cls} style={style}>{body}</ButtonBase>
       : <div className={cls} style={style}>{body}</div>
   }
   const cls = 'flex flex-col gap-2 py-2 md:gap-3 md:py-3 pl-[17px] pr-4 min-w-0 shadow-[inset_1px_0_0_var(--kol-oq-08)]'
   return onSelect
-    ? <Button variant="bare" onClick={() => onSelect(t.key ?? t.label)} className={`text-left ${cls}`}
-        style={{ ...lit, boxShadow: `inset 0 -2px 0 ${on ? t.color : 'transparent'}, inset 1px 0 0 var(--kol-oq-08)` }}>{body}</Button>
+    ? <ButtonBase hover={false} onClick={() => onSelect(t.key ?? t.label)} className={`text-left ${cls}`}
+        style={{ ...lit, boxShadow: `inset 0 -2px 0 ${on ? t.color : 'transparent'}, inset 1px 0 0 var(--kol-oq-08)` }}>{body}</ButtonBase>
     : <div className={cls}>{body}</div>
 }

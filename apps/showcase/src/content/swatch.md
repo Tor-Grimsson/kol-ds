@@ -2,7 +2,7 @@
 title: Swatch
 description: A square of one colour.
 was: [ColorSwatch]
-related: [ColorPicker, Eyedropper, SwatchStack]
+related: [PickerFill, Eyedropper, SwatchStack]
 source: packages/component/src/molecules/Swatch.jsx
 parts:
   - Swatch

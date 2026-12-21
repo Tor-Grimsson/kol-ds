@@ -57,7 +57,7 @@ const failures = []
 let total = 0
 try {
   if (!(await waitFor(`${BASE}/`))) throw new Error('showcase dev server did not start')
-  const browser = await chromium.launch()
+  const browser = await chromium.launch().catch(() => chromium.launch({ channel: 'chrome' }))
   const ctx = await browser.newContext({ viewport: { width: 1600, height: 1000 } })
   const first = await ctx.newPage()
   await first.goto(`${BASE}/search/index`, { waitUntil: 'load', timeout: 60000 })

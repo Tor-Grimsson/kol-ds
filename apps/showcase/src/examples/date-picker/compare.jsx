@@ -7,7 +7,7 @@ export const text = 'Add a row under the ranges to set them against the period b
 const GROUPS = [[{ key: '7d', label: 'Last 7 days', kbd: 'W' }, { key: '28d', label: 'Last 28 days', kbd: 'F' }, { key: '12m', label: 'Last 12 months', kbd: 'L' }]]
 const labelOf = (key) => GROUPS.flat().find((r) => r.key === key)?.label
 
-export default function DatePickerCompare() {
+export default function Example() {
   const [range, setRange] = useState('28d')
   const [on, setOn] = useState(false)
   return (

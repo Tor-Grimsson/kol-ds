@@ -67,8 +67,8 @@ export default function StepList({
             )}
             {arrows && (
               <span className="flex shrink-0 items-center">
-                <Button variant="ghost" quiet iconOnly="chevron-up" size={size} aria-label={`Move step ${i + 1} up`} disabled={i === 0} onClick={(e) => { e.stopPropagation(); onMove(i, i - 1) }} />
-                <Button variant="ghost" quiet iconOnly="chevron-down" size={size} aria-label={`Move step ${i + 1} down`} disabled={i === items.length - 1} onClick={(e) => { e.stopPropagation(); onMove(i, i + 1) }} />
+                <Button variant="ghost" iconOnly="chevron-up" size={size} aria-label={`Move step ${i + 1} up`} disabled={i === 0} onClick={(e) => { e.stopPropagation(); onMove(i, i - 1) }} />
+                <Button variant="ghost" iconOnly="chevron-down" size={size} aria-label={`Move step ${i + 1} down`} disabled={i === items.length - 1} onClick={(e) => { e.stopPropagation(); onMove(i, i + 1) }} />
               </span>
             )}
             <span className="kol-helper-10 text-meta tabular-nums w-4 shrink-0">{i + 1}</span>
@@ -76,7 +76,7 @@ export default function StepList({
               <span aria-hidden="true" className="size-4 shrink-0 rounded-sm" style={{ background: it.swatch ?? 'var(--kol-oq-08)' }} />
             )}
             {it.shown !== undefined && (
-              <Button variant="ghost" quiet iconOnly={it.shown ? 'eye-on' : 'eye-off'} size={size} aria-pressed={it.shown}
+              <Button variant="ghost" iconOnly={it.shown ? 'eye-on' : 'eye-off'} size={size} aria-pressed={it.shown}
                 aria-label={`${it.shown ? 'Hide' : 'Show'} row ${i + 1}`} onClick={(e) => { e.stopPropagation(); onToggleShown?.(i) }} />
             )}
             <button
@@ -88,13 +88,13 @@ export default function StepList({
             </button>
             {it.control && <div className="flex-1 min-w-0" onClick={(e) => e.stopPropagation()}>{it.control}</div>}
             {it.actions?.map((a) => (
-              <Button key={a.label} variant="ghost" quiet iconOnly={a.icon} size={size} aria-label={a.label}
+              <Button key={a.label} variant="ghost" iconOnly={a.icon} size={size} aria-label={a.label}
                 aria-hidden={a.hidden || undefined} tabIndex={a.hidden ? -1 : undefined}
                 className={a.hidden ? 'invisible pointer-events-none' : undefined}
                 onClick={(e) => { e.stopPropagation(); if (!a.hidden) a.onClick?.() }} />
             ))}
             {!readOnly && onRemove && (
-              <Button variant="ghost" quiet iconOnly="x" size={size} aria-label={`Remove step ${i + 1}`} onClick={(e) => { e.stopPropagation(); onRemove(i) }} />
+              <Button variant="ghost" iconOnly="x" size={size} aria-label={`Remove step ${i + 1}`} onClick={(e) => { e.stopPropagation(); onRemove(i) }} />
             )}
           </li>
         )

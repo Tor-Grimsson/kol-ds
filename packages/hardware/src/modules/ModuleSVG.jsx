@@ -1,4 +1,4 @@
-import { Button, Dropdown } from '@kolkrabbi/kol-component'
+import { Button, MenuDropdown } from '@kolkrabbi/kol-component'
 import LabeledJack from '../indicators/LabeledJack.jsx'
 import { ModuleCvKnob } from './ModuleGeneratorsParts.jsx'
 
@@ -22,7 +22,7 @@ export default function ModuleSVG({ jack: Jack, words = {}, fileRef, onFile, acc
       <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', flex: 1, minWidth: 0, height: '100%' }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
           <div style={{ display: 'flex', lineHeight: 0 }}>
-            <Dropdown size="xs" tone="outline" value={current || words.library} options={names.map((o) => ({ value: o, label: o }))} onChange={onSelect} />
+            <MenuDropdown size="xs" tone="outline" value={current || words.library} options={names.map((o) => ({ value: o, label: o }))} onChange={onSelect} />
           </div>
           <Button variant="outline" size="xs" onClick={onLoad}>{words.Load}</Button>
           <Button variant="outline" size="xs" onClick={() => onSelect(null)}>{words.Clr}</Button>

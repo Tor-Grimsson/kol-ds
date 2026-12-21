@@ -51,7 +51,7 @@ const server = spawn('pnpm', ['--filter', 'showcase', 'exec', 'vite', '--port', 
 const out = {}
 try {
   if (!(await waitFor(`${BASE}/`))) throw new Error('showcase dev server did not start')
-  const browser = await chromium.launch()
+  const browser = await chromium.launch().catch(() => chromium.launch({ channel: 'chrome' }))
   const ctx = await browser.newContext({ viewport: { width: 1600, height: 1000 } })
   const seen = new Set(SEEDS)
   const queue = [...SEEDS]

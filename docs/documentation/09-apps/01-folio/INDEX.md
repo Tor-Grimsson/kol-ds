@@ -3,7 +3,7 @@ title: Folio
 type: index
 status: active
 created: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-21
 description: A library, its reader and its writer
 tags:
   - domain/compositions
@@ -29,3 +29,4 @@ A library of texts, its reader and its writer.
 | [[07-workbox-place\|Workbox]] | A to-do and planning board, as a place in the library. The picture is the demo's board, which it mounts as a page. |
 | [[08-settings\|Settings]] | The choices that hold for the whole app: light or dark, the library's view and order, the editor's rails. |
 | [[09-host-pages\|Host pages]] | The pages an app adds to Folio: Dashboard and Records are the worked examples, in `apps/folio`. |
+| [[10-design-reference\|Design reference]] | His pictures of the front and the two readers, every part numbered; a part leaves only on his word. |

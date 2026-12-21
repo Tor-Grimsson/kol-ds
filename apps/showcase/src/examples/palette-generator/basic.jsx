@@ -3,7 +3,7 @@ import { usePaletteEngine } from './engine.js'
 
 export const height = 480
 
-export default function PaletteGeneratorBasic() {
+export default function Example() {
   const engine = usePaletteEngine()
   return (
     <div className="w-80">

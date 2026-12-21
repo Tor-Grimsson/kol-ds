@@ -63,7 +63,7 @@ what differs.
 | Role | fxr | Read on | KOL variable | Media |
 |---|---|---|---|---|
 | Page ground (rails and main, one fill) | `#282828` | Home's rail `aside` and main; the editor's rails | `--kol-surface-secondary` | same |
-| Menu panel | `#1d2021` | every `.kol-menu-panel` | `--kol-menu-bg` (`--kol-surface-primary`) | same (2.1) |
+| Menu panel | `#1d2021` | every `.kol-menu-panel` | `--kol-menu-bg` (`--kol-surface-tertiary`, 2026-12-20; `.kol-menu-panel--sunken`, `--primary`, `--secondary` pick another) | same (2.1) |
 | Floating surface (dock, search popover) | `#282828`, radius 13, the four-part shadow | the tool dock, Home's search | `.kol-kolbox-surface`, `--kol-menu-shadow` | none drawn |
 | Window and popover panel | `#282828`, radius 12, the same shadow | Sign in, colour picker, style editor, Media window (`.kol-panel-shell`) | `.kol-panel-shell` | MediaPicker: see 5.1 |
 | Canvas | `#393939` | the editor's canvas | `--kol-ui-canvas` | not used (5.2) |
@@ -80,11 +80,11 @@ what differs.
 | Role | fxr | Read on | KOL variable | Media |
 |---|---|---|---|---|
 | Region line (rail edge, rail head, section top, popover rule, dock divider) | 1px `#444444` | `aside::before`, the rail head's `::before`, `.kol-section--kolbox::before`, `.kol-color-popover-rule--kolbox`, the dock's 1 by 24 divider | `--kol-ui-line` | same (1.1) |
-| Outlined field edge | 1px `#444444`, radius 4 | All types, Last modified, the bucket Dropdown | `--kol-ui-line` | same |
+| Outlined field edge | 1px `#444444`, radius 4 | All types, Last modified, the bucket MenuDropdown | `--kol-ui-line` | same |
 | Menu divider | 1px white 12%, the panel's full width, 7 above and below | the account, file and More menus, the Move to submenu | `--kol-menu-rule-ink` (`--kol-fg-12`), `--kol-menu-rule-my` | same |
-| Caret (Dropdown chevron) | 8 by 8, stroke 1px on screen (non-scaling), `#b2b2b2` | All types | `--kol-oq-64`, `.kol-dd-caret` | 0.75px on screen (5.3) |
+| Caret (MenuDropdown chevron) | 8 by 8, stroke 1px on screen (non-scaling), `#b2b2b2` | All types | `--kol-oq-64`, `.kol-dd-caret` | 0.75px on screen (5.3) |
 | Icon stroke | 1 in a 24 box, drawn at 16, `#b2b2b2` | Home's rail icons | `.kol-kolbox-icon` | same |
-| Focus | 1px solid `#b2b2b2`, offset 0, on `:focus-visible` only | a colour swatch reached by Tab; a Dropdown opened by mouse draws none | **none yet**: fxr forces it (`kolbox.css`, `outline-color: var(--color-muted) !important`); KOL draws `--kol-focus-ring`, the accent | accent (7.1) |
+| Focus | 1px solid `#b2b2b2`, offset 0, on `:focus-visible` only | a colour swatch reached by Tab; a MenuDropdown opened by mouse draws none | **none yet**: fxr forces it (`kolbox.css`, `outline-color: var(--color-muted) !important`); KOL draws `--kol-focus-ring`, the accent | accent (7.1) |
 
 ## Ink roles
 
@@ -142,10 +142,10 @@ row 6. These are assigned by role, not read.
 |---|---|---|---|
 | Button, filled | 24 or 32, radius 5, fill white 6%, 0 border, label 11/16 450 | Done, Cancel; Home's pills (radius full) | `.kol-btn`, `--kol-btn-r` (fxr sets 5, kol-theme 4) |
 | Button, primary | `#0c8ce9`, radius 5, label white | Export, Use, Sign in | `.kol-btn` primary |
-| ButtonSplit | 32 by 32 main plus 16 menu half, radius 5 split, no fill at rest; the picked tool fills accent | the play button, the dock's tools | `.kol-btn-split-*` |
-| Dropdown, outlined | 24, 1px `#444`, radius 4, padding 7 and 3, label 9 in | All types, Last modified, Media's bucket | `.kol-dd-field--outlined` |
-| Dropdown, filled | 24, radius 4, no fill at rest, fill white 6% while open, no border | the zoom `63%` | `.kol-dd-field--filled` |
-| Dropdown, the plain select | 24, the field fill as the Input (white 6% dark, ink 8% light), radius 4, no line; `variant="outline"` the 1px line on no fill | every plain `Dropdown` (not `variant="kolbox"`) | `.kol-dd-trigger`, filled in both Styles since 2026-12-12 |
+| ToolSplit | 32 by 32 main plus 16 menu half, radius 5 split, no fill at rest; the picked tool fills accent | the play button, the dock's tools | `.kol-btn-split-*` |
+| MenuDropdown, outlined | 24, 1px `#444`, radius 4, padding 7 and 3, label 9 in | All types, Last modified, Media's bucket | `.kol-dd-field--outlined` |
+| MenuDropdown, filled | 24, radius 4, no fill at rest, fill white 6% while open, no border | the zoom `63%` | `.kol-dd-field--filled` |
+| MenuDropdown, the plain select | 24, the field fill as the Input (white 6% dark, ink 8% light), radius 4, no line; `variant="outline"` the 1px line on no fill | every plain `MenuDropdown` (not `variant="kolbox"`) | `.kol-dd-trigger`, filled in both Styles since 2026-12-12 |
 | Field | 24 (32 for search), fill white 6%, radius 5 (8 for search), 0 border; value Inter 11/16 450 | Position, Search | `.kol-input`, `--kol-input-r` (fxr sets 5, kol-theme 4) |
 | Colour row | 24, fill white 6%, radius 4, swatch 14 radius 2, hex uppercase | Page, Fill | `.kol-color-row-*` |
 | Tabs, open track | track transparent, padding 4, radius 8 (the tab's 4 plus the padding, 2026-12-08); active tab white 6%, radius 4; idle ink `#b2b2b2` | Design, Prototype | `.kol-tabs-track--md` |
@@ -171,8 +171,8 @@ label at 44; a check and an icon both, check 18, icon 40, label 64; in a large m
 | 3 | A file's right-click | context menu | icon rows; Move to › | submenu: ✓ Drafts, divider, New folder… | icon |
 | 4 | Not signed in | the account chip | Sign in… (icon) | head: a grey label, `--kol-menu-label-*` | icon |
 | 5 | The editor's file | `Poster draft ⌄` | Save `⌘S` … Files… `⌘O` | three dividers | plain |
-| 6 | The play split | ButtonSplit's menu half | ✓ ▷ Present `⌥⌘⏎`, Preview `⇧Space` | none | choice with icons |
-| 7 | Zoom | `63% ⌄`, the filled Dropdown | Zoom in `⌘+` … Zoom to 100% `⌘1` | head: a 24 field (`.kol-input` sm) | plain |
+| 6 | The play split | ToolSplit's menu half | ✓ ▷ Present `⌥⌘⏎`, Preview `⇧Space` | none | choice with icons |
+| 7 | Zoom | `63% ⌄`, the filled MenuDropdown | Zoom in `⌘+` … Zoom to 100% `⌘1` | head: a 24 field (`.kol-input` sm) | plain |
 | 8 | Effects + | the section's plus | icon rows, four with ›, Tune and Morph dimmed | none | icon |
 | 9 | Home's More | the More pill | 40-high rows, coloured app tiles, icon rows | one divider | icon, large |
 
@@ -186,7 +186,7 @@ label at 44; a check and an icon both, check 18, icon 40, label 64; in a large m
 | Colour picker | 240 by 487 (399 in a shorter window), panel shell, filled tab track, spectrum, hex and alpha fields, a `#444` rule, swatch grid | `ColorPickerPopover` (panel); fxr's `PopoverPaint.jsx` is it carried class for class | ruled (10.1): KOL's is the one picker; fxr's four other paint kinds stay fxr's |
 | Search popover | 380, field 32, Type: By: In: chips with hints, Recent rows | `SearchPopover` (10.1) | built, read live equal |
 | Home rail | 240, account head, search, places, Starred, account chip | `HomeRail` (10.1), on `NavRow` with `iconColor` and `lit` | built, read live equal |
-| Media window | 820 by 656, panel shell, bucket Dropdown, crumbs, columns, count, slider, Cancel and Use | fxr's own `WindowMediaPicker.jsx`; KOL's `MediaPicker` (3.1) | **differs**, and fxr's own carries P8 (a darker `#1d2021` listing well, radius 4, no region lines) and P23 (a mono count): measure against the page rule in 5.1, not against this window |
+| Media window | 820 by 656, panel shell, bucket MenuDropdown, crumbs, columns, count, slider, Cancel and Use | fxr's own `WindowMediaPicker.jsx`; KOL's `MediaPicker` (3.1) | **differs**, and fxr's own carries P8 (a darker `#1d2021` listing well, radius 4, no region lines) and P23 (a mono count): measure against the page rule in 5.1, not against this window |
 
 ## Overrides
 

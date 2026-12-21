@@ -14,7 +14,7 @@ const ITEMS = [
   { label: 'Delete the page', icon: 'trash', tone: 'danger', kbd: '⌫' },
 ]
 
-export default function ContextMenuBasic() {
+export default function Example() {
   const menu = useContextMenu()
   return (
     <>

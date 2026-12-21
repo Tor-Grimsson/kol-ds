@@ -19,6 +19,6 @@ const EVENTS = [
   { label: 'Draft due', start: '2026-12-18' },
 ]
 
-export default function ScheduleDayView() {
+export default function Example() {
   return <Schedule className="w-full" views={['day']} now="14:20" today="2026-12-16" events={EVENTS} />
 }

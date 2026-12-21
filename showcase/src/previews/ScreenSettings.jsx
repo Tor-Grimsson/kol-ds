@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Dropdown, ToggleSwitch } from '@kolkrabbi/kol-component'
+import { Dropdown, Switch } from '@kolkrabbi/kol-component'
 import { ScreenSettings } from '@kolkrabbi/kol-shell'
 
 const Phone = ({ children }) => <div className="relative h-[926px] w-[428px] overflow-hidden bg-surface-primary [transform:translateZ(0)]" data-phone>{children}</div>
@@ -9,7 +9,7 @@ export default function ScreenSettingsPreview() {
   const [mode, setMode] = useState('dark')
   const sections = [
     ['Display', [['Mode', <Dropdown key="m" options={[{ value: 'dark', label: 'Dark' }, { value: 'light', label: 'Light' }, { value: 'system', label: 'System' }]} value={mode} onChange={setMode} ariaLabel="Mode" />]]],
-    ['Canvas', [['Snap to grid', <ToggleSwitch key="s" size="touch" checked={snap} onChange={setSnap} aria-label="Snap to grid" />]]],
+    ['Canvas', [['Snap to grid', <Switch key="s" size="touch" checked={snap} onChange={setSnap} aria-label="Snap to grid" />]]],
   ]
   return <Phone><ScreenSettings sections={sections} onClose={() => {}} /></Phone>
 }

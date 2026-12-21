@@ -1,21 +1,24 @@
 ---
-aka: [Button Group]
+aka: [Button Group, MobileActionsPill, Mobile Actions Pill]
 title: ButtonGroup
-description: Buttons that belong together, in a row, a column or joined, and the split button.
+description: Buttons that belong together, in a row, a column or one bar of icons, and the split buttons.
 related: [Button, ToggleGroup, Menu]
 source: packages/component/src/molecules/ButtonGroup.jsx
 parts:
   - ButtonGroup
   - ButtonSplit
+  - ToolSplit
+  - ButtonExpand
 examples:
   - basic
   - split
   - split-menu
-  - split-icon
+  - tool-split
+  - expand
   - stack
-  - joined
+  - icons
   - wrap
-  - grid
+  - columns
 tags:
   - domain/components
 ---
@@ -24,8 +27,8 @@ tags:
 import { Button, ButtonGroup, ButtonSplit } from '@kolkrabbi/kol-component'
 
 <ButtonGroup>
-  <Button tone="primary">Cancel</Button>
-  <Button tone="inverted">Save</Button>
+  <Button variant="primary">Cancel</Button>
+  <Button variant="inverse">Save</Button>
 </ButtonGroup>
 
 <ButtonSplit onClick={save} items={[{ label: 'Save a copy', onPress: saveCopy }]}>
@@ -33,4 +36,4 @@ import { Button, ButtonGroup, ButtonSplit } from '@kolkrabbi/kol-component'
 </ButtonSplit>
 ```
 
-A group holds actions. For a choice that stays on, use a ToggleGroup. A split button is two Buttons joined: the main action, and an arrow that opens a Menu of the others.
+A group holds actions. For a choice that stays on, use a ToggleGroup. A split button is two Buttons joined: the main action, and a chevron that opens a Menu of the others. A ToolSplit is an icon with a narrow chevron, for a tool bar or a play button. With no menu it has no chevron. A ButtonExpand opens sideways to what is in it: an Input, a Slider or more Buttons.

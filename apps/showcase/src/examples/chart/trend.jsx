@@ -13,7 +13,7 @@ const PREV = Array.from({ length: 30 }, (_, i) => 110 + Math.round(30 * Math.cos
 const VIEWS = [{ id: 'visitors', label: 'Visitors' }, { id: 'views', label: 'Views' }]
 const SERIES = [{ key: 'now', label: 'This month', color: 'var(--kol-palette-blue)' }, { key: 'before', label: 'Last month', color: 'var(--kol-fg-48)' }]
 
-export default function ChartTrend() {
+export default function Example() {
   const [view, setView] = useState('visitors')
   const [picked, setPicked] = useState(['now', 'before'])
   const scale = view === 'views' ? 3 : 1

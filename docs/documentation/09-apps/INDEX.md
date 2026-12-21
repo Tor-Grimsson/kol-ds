@@ -31,6 +31,7 @@ Every app that stands in the [[../04-compositions/29-chassis|Chassis]], a page f
 | Folio | Workbox | [[01-folio/07-workbox-place\|Workbox]] |
 | Folio | Settings | [[01-folio/08-settings\|Settings]] |
 | Folio | Dashboard, Studio, Prints, Records, Tools | [[01-folio/09-host-pages\|Host pages]] |
+| Folio | none | [[01-folio/10-design-reference\|Design reference]] |
 | Chess | Home | [[02-chess/01-chess-home\|Chess home]] |
 | Chess | Games | [[02-chess/02-games\|Games]] |
 | Chess | Board | [[02-chess/03-board\|Board]] |

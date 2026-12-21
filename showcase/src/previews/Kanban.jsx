@@ -59,9 +59,9 @@ export default function KanbanPreview() {
             </span>
           </>
         )}
-        cardActions={(c) => <Button variant="nav" size="xs" iconOnly="trash" aria-label="Delete" onClick={() => setCards((all) => all.filter((x) => x.id !== c.id))} />}
+        cardActions={(c) => <Button variant="ghost" size="xs" iconOnly="trash" aria-label="Delete" onClick={() => setCards((all) => all.filter((x) => x.id !== c.id))} />}
         columnActions={(col, list) => (col.id === 'done' && list.length > 0
-          ? <Button variant="nav" size="xs" onClick={() => setCards((all) => all.map((c) => (c.column === 'done' ? { ...c, archived: true } : c)))}>Archive</Button>
+          ? <Button variant="ghost" size="xs" onClick={() => setCards((all) => all.map((c) => (c.column === 'done' ? { ...c, archived: true } : c)))}>Archive</Button>
           : null)}
       />
     </div>

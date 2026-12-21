@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import { Modulatable } from '@kolkrabbi/kol-hardware'
+import { Knob, Modulatable } from '@kolkrabbi/kol-hardware'
 import { createTransport } from '@kolkrabbi/kol-hardware/signal'
-import { Knob, Slider } from '@kolkrabbi/kol-component'
+import { Slider } from '@kolkrabbi/kol-component'
 
 export const stage = 'md'
 

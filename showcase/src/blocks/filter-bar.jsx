@@ -30,7 +30,7 @@ export default function FilterBar() {
     <div className="flex h-full min-h-0 w-full flex-col gap-5 bg-surface-primary p-6">
       <div className="flex flex-col gap-3">
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-          <Input variant="filled" size="xs" placeholder="Search work…" value={q} onChange={(e) => setQ(e?.target?.value ?? e)} iconLeft="search" />
+          <Input variant="primary" size="xs" placeholder="Search work…" value={q} onChange={(e) => setQ(e?.target?.value ?? e)} iconLeft="search" />
           <div className="flex flex-wrap items-center gap-2">
             {TAGS.map((t) => (
               <button key={t} type="button" onClick={() => toggle(t)}>

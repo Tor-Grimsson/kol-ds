@@ -189,15 +189,15 @@ export default function DocumentEditor({
         actions={(
           <span className="flex items-center gap-2">
             <ToggleGroup ariaLabel="View" value={view} onChange={setView} options={views} />
-            {md && (onPickAsset || assets?.length > 0) && <Button variant="nav" size="xs" iconLeft="image" onClick={attach} aria-pressed={picking}>Attach</Button>}
-            {!isNew && value !== base && value != null && <Button variant="nav" size="xs" onClick={revert}>Revert</Button>}
+            {md && (onPickAsset || assets?.length > 0) && <Button variant="ghost" size="xs" iconLeft="image" onClick={attach} aria-pressed={picking}>Attach</Button>}
+            {!isNew && value !== base && value != null && <Button variant="ghost" size="xs" onClick={revert}>Revert</Button>}
             <Button size="xs" onClick={save} disabled={!dirty}>{isNew ? 'Create' : 'Save'}</Button>
           </span>
         )}>
         <div className="kol-doc-editor flex flex-col" style={inline ? { width: '100%', height: '100%' } : { width: 'min(1200px, var(--kol-ql-max-w))', height: 'min(760px, var(--kol-ql-media-h))' }}>
           {isNew && (
             <div className="flex flex-wrap items-center gap-3 p-4 border-b" style={{ borderColor: 'var(--kol-oq-08)' }}>
-              <Input variant="filled" size="xs" value={name} aria-label="File name" placeholder="File name"
+              <Input variant="primary" size="xs" value={name} aria-label="File name" placeholder="File name"
                 onChange={(e) => rename(e.target.value)} className="min-w-0 flex-1" />
               <ToggleGroup ariaLabel="File type" value={type} options={TYPES.map(({ value: v, label }) => ({ value: v, label }))}
                 onChange={(t) => { setType(t); const s = STARTER[t](name); setValue(s); latest.current = s; setView(t === 'md' ? 'split' : 'write') }} />
@@ -209,7 +209,7 @@ export default function DocumentEditor({
                 {md && parts && <FieldsForm fields={parts.fields} onChange={setFields} />}
                 {picking && (
                   <div className="flex flex-col gap-2 border rounded p-2" style={{ borderColor: 'var(--kol-oq-08)' }}>
-                    <Input variant="filled" size="xs" value={pickQuery} placeholder="Find a file to attach" aria-label="Find a file to attach"
+                    <Input variant="primary" size="xs" value={pickQuery} placeholder="Find a file to attach" aria-label="Find a file to attach"
                       onChange={(e) => setPickQuery(e.target.value)} autoFocus />
                     <div className="flex flex-col overflow-y-auto" style={{ maxHeight: 200 }}>
                       {pickList.length === 0 && <span className="kol-mono-12 text-meta p-2">No file matches.</span>}
@@ -222,7 +222,7 @@ export default function DocumentEditor({
                 )}
                 {value == null
                   ? <p className="kol-mono-12 text-meta">Loading…</p>
-                  : <Textarea variant="filled" size="xs" rows={18} axis="vertical" className="w-full flex-1"
+                  : <Textarea variant="primary" size="xs" rows={18} axis="vertical" className="w-full flex-1"
                       value={md ? parts.body : value} onChange={(e) => (md ? setBody(e.target.value) : change(e.target.value))}
                       spellCheck={kind === 'markdown' || kind === 'text'} aria-label="Document text"
                       placeholder={md ? 'Write in markdown — # heading, **bold**, - list' : ''} />}
@@ -248,24 +248,24 @@ function FieldsForm({ fields, onChange }) {
       <span className="kol-mono-12 text-meta">Fields</span>
       {fields.map(([key, v], i) => (
         <div key={i} className="flex items-center gap-2">
-          <Input variant="filled" size="xs" value={key} aria-label="Field name" className="w-28 shrink-0"
+          <Input variant="primary" size="xs" value={key} aria-label="Field name" className="w-28 shrink-0"
             onChange={(e) => set(i, e.target.value, v)} />
           {Array.isArray(v) || key.toLowerCase() === 'tags' ? (
-            <Input variant="filled" size="xs" className="flex-1 min-w-0" aria-label={`${key || 'Field'} value`}
+            <Input variant="primary" size="xs" className="flex-1 min-w-0" aria-label={`${key || 'Field'} value`}
               value={Array.isArray(v) ? v.join(', ') : v} placeholder="comma, separated"
               onCommit={(raw) => set(i, key, raw.split(',').map((t) => t.trim()).filter(Boolean))} />
           ) : (
-            <Input variant="filled" size="xs" className="flex-1 min-w-0" aria-label={`${key || 'Field'} value`}
+            <Input variant="primary" size="xs" className="flex-1 min-w-0" aria-label={`${key || 'Field'} value`}
               value={v} onChange={(e) => set(i, key, e.target.value)} />
           )}
-          <Button variant="nav" size="xs" iconOnly="x" aria-label={`Remove ${key}`} onClick={() => onChange(fields.filter((_, j) => j !== i))} />
+          <Button variant="ghost" size="xs" iconOnly="x" aria-label={`Remove ${key}`} onClick={() => onChange(fields.filter((_, j) => j !== i))} />
         </div>
       ))}
       <div className="flex flex-wrap items-center gap-1">
         {missing.map((s) => (
-          <Button key={s} variant="nav" size="xs" iconLeft="plus" onClick={() => onChange([...fields, [s, s === 'tags' ? [] : s === 'date' ? today() : '']])}>{s}</Button>
+          <Button key={s} variant="ghost" size="xs" iconLeft="plus" onClick={() => onChange([...fields, [s, s === 'tags' ? [] : s === 'date' ? today() : '']])}>{s}</Button>
         ))}
-        <Button variant="nav" size="xs" iconLeft="plus" onClick={() => onChange([...fields, ['', '']])}>Field</Button>
+        <Button variant="ghost" size="xs" iconLeft="plus" onClick={() => onChange([...fields, ['', '']])}>Field</Button>
       </div>
     </div>
   )

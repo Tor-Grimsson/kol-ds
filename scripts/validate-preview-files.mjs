@@ -11,6 +11,8 @@
  *   NO EXAMPLE       a page names an example in `examples:` that has no file
  *   UNLISTED         an example file its page does not name, so the page never shows it
  *   NO PAGE          an examples folder with no page
+ *   EXAMPLE NAME     an example's function is not called `Example`: the name shows in the code block only, so
+ *                    every file has the same one (plan-2026-12-19-button-seven-looks 13.4)
  *   TYPED MONO       an example sets the mono face itself: a KOL type class follows the Style
  *   TYPED COLOUR     an example types a colour: a token, unless its page's content is colour (CONTENT_COLOUR)
  */
@@ -20,7 +22,7 @@ import { barrelExports, readShowcase, drawnParts, SHOWCASE } from './lib/new-sho
 
 /** Pages whose examples are about colour: the colour typed in them is the content. */
 const CONTENT_COLOUR = {
-  'color-picker': 'the colours picked and shown are the content',
+  'picker-fill': 'the colours picked and shown are the content',
   eyedropper: 'the picked colour is the content',
   'palette-generator': 'the palette built from a colour is the content',
   stroke: 'the stroke\'s colour is the content',
@@ -47,6 +49,7 @@ for (const file of exampleFiles) {
   if (!page) { errors.push(`NO PAGE       ${slug.padEnd(20)} ${name}  (content/${slug}.md)`); continue }
   if (name?.endsWith('.jsx') && !page.examples.includes(name.replace(/\.jsx$/, ''))) errors.push(`UNLISTED      ${slug.padEnd(20)} ${name}  (name it in the page's examples:)`)
   const code = readFileSync(join(SHOWCASE, file), 'utf8').replace(/\/\*[\s\S]*?\*\/|(?<![:\w])\/\/[^\n]*/g, '')
+  if (name?.endsWith('.jsx') && !/export default (async )?function Example\(/.test(code)) errors.push(`EXAMPLE NAME  ${slug.padEnd(20)} ${name}  (export default function Example())`)
   if (TYPED_MONO.test(code)) errors.push(`TYPED MONO    ${slug.padEnd(20)} ${name}  (a KOL type class that follows the Style)`)
   if (TYPED_COLOUR.test(code) && !CONTENT_COLOUR[slug]) errors.push(`TYPED COLOUR  ${slug.padEnd(20)} ${name}  (a token, or give the page a CONTENT_COLOUR reason)`)
 }

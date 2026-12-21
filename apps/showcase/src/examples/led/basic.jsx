@@ -3,7 +3,7 @@ import { LED } from '@kolkrabbi/kol-hardware'
 
 const COLORS = ['red', 'yellow', 'green', 'blue', 'white']
 
-export default function LedBasic() {
+export default function Example() {
   const [on, setOn] = useState(['red', 'green'])
   const flip = (c) => setOn((list) => (list.includes(c) ? list.filter((x) => x !== c) : [...list, c]))
   return (

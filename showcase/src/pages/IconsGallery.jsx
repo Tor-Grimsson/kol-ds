@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { useParams, useSearchParams } from 'react-router-dom'
 import IconBrowser from '../lib/IconBrowser.jsx'
-import { PageHeader } from '@kolkrabbi/kol-component'
+import { SectionText } from '@kolkrabbi/kol-component'
 import { DocHeader } from '@kolkrabbi/kol-workshop'
 import HomeDoc from '../lib/HomeDoc.jsx'
 import { findCategory } from '../nav/icon-categories.js'
@@ -103,7 +103,7 @@ export default function IconsGallery() {
   if (!meta || (group && !meta.groups[group] && !category)) {
     return (
       <section id="icons-gallery">
-        <PageHeader size="sm" voice="mono" title="Unknown set" />
+        <SectionText level="page" headline="Unknown set" />
         <p className="kol-mono-12 text-fg-48 mt-6">No icon set named “{set}”{group ? ` with a group “${group}”` : ''}.</p>
       </section>
     )

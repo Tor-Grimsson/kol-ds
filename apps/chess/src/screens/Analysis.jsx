@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { ChessBoard, ChessControlsProvider, GameArchiveTable, GamePaste, GamePicker, MaterialSummary, NotationPanel, PiecePalette, PlaybackControls, SetupPanel, useChessControls, useChessKeyboardShortcuts } from '@kolkrabbi/kol-chess'
-import { Button, ButtonSplit, EditorShell, FullscreenOverlay, SearchInput, LabeledControlSection, LeftRail, Menu, RailPill, RailResize, TabsRow, ToolRailSlot, TreeRow } from '@kolkrabbi/kol-component'
-import { AppFloatNav, EditorRightRail, RailTop, RightRailTop } from '@kolkrabbi/kol-shell'
+import { Button, ButtonSplit, EditorShell, FullscreenOverlay, Input, LabeledControlSection, LeftRail, Menu, RailPill, RailResize, TabsRow, ToolSplit, TreeRow } from '@kolkrabbi/kol-component'
+import { EditorRightRail, RailTop, RightRailTop, Transport } from '@kolkrabbi/kol-shell'
 import AccountChip from './AccountChip.jsx'
 import * as chessData from '../data/sample-games.js'
 import { EngineProvider } from '../engine/EngineContext'
@@ -56,6 +56,7 @@ function Screen({ onGame }) {
 
   const q = find.trim().toLowerCase()
   const games = GAMES.filter((g) => g.id !== c.selectedGame?.id && (!q || titleOf(g).toLowerCase().includes(q) || g.month?.includes(q))).slice(0, 100)
+  const moves = c.notationPairs.length
   const sans = c.notationPairs.flatMap((p) => [p.white?.san, p.black?.san]).filter(Boolean)
 
   const left = (
@@ -65,7 +66,7 @@ function Screen({ onGame }) {
         onCollapse={() => setCollapsed(true)}
         file={(
           <span ref={fileRef} className="-my-px -ml-1.5 flex min-w-0 max-w-[calc(100%+0.375rem)]">
-            <ButtonSplit variant="joined" tone="ghost" menuLabel="File menu" aria-expanded={fileOpen}
+            <ButtonSplit variant="ghost" menuLabel="File menu" aria-expanded={fileOpen}
               onClick={() => setFileOpen((o) => !o)} onMenu={() => setFileOpen((o) => !o)}
               className="min-w-0 shrink! [&>button]:px-[5px]! [&>button:first-child]:min-w-0 [&>button:first-child]:overflow-hidden">
               <span className="truncate">{name}</span>
@@ -76,7 +77,7 @@ function Screen({ onGame }) {
         sections={[
           { id: 'games', label: 'Games', children: (
             <div className="flex flex-col gap-1 px-2">
-              <SearchInput placeholder="Search" aria-label="Search games" value={find} onChange={(e) => setFind(e.target.value)} />
+              <Input type="search" placeholder="Search" aria-label="Search games" value={find} onChange={(e) => setFind(e.target.value)} />
               {games.map((g) => <TreeRow list key={g.id} label={titleOf(g)} onClick={() => load(g)} />)}
             </div>
           ) },
@@ -144,21 +145,19 @@ function Screen({ onGame }) {
       right={right}
       toolbar={(
         <div data-b-region="playback" className="select-none">
-          <AppFloatNav variant="toolbar"
+          <Transport
             playing={c.isPlaying}
-            time={`${Math.ceil(c.moveIndex / 2)}/${c.notationPairs.length}`}
-            rewindLabel="Jump to start"
             onPlay={(on) => on !== c.isPlaying && c.togglePlayback()}
-            onRewind={c.goToStart}
-            onStop={() => { if (c.isPlaying) c.togglePlayback(); c.goToStart() }}
-            more={(
+            time={`${Math.ceil(c.moveIndex / 2)}/${moves}`}
+            timeLabel="Move"
+            onTime={(text) => { const n = parseInt(text, 10); if (Number.isFinite(n)) c.selectPly(Math.max(0, Math.min(n, moves) * 2 - 1)) }}
+            onStep={(by) => (by < 0 ? c.stepBackward() : c.stepForward())}
+            atStart={c.moveIndex <= 0}
+            atEnd={c.moveIndex >= c.snapshots.length - 1}
+            end={(
               <>
-                <ToolRailSlot icon="skip-back" label="Step backward" kbd="←" onClick={c.stepBackward} />
-                <ToolRailSlot icon="skip-forward" label="Step forward" kbd="→" onClick={c.stepForward} />
-                <ToolRailSlot icon="skip-end" label="Jump to end" kbd="End" onClick={c.goToEnd} />
-                <span className="kol-tool-rail-rule h-6 w-px shrink-0" />
-                <ToolRailSlot icon="refresh" label="Flip board" kbd="F" onClick={c.toggleOrientation} />
-                <ToolRailSlot icon="edit" label="Setup position" active={c.isEditMode} onClick={c.toggleEditMode} />
+                <ToolSplit icon="refresh" label="Flip board" shortcut="F" onClick={c.toggleOrientation} />
+                <ToolSplit icon="edit" label="Setup position" pressed={c.isEditMode} onClick={c.toggleEditMode} />
               </>
             )}
           />

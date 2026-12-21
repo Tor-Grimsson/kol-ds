@@ -9,7 +9,7 @@ const VIEWS = [
   { value: 'list', icon: 'list-bullet', label: 'List' },
 ]
 
-export default function ToggleGroupText() {
+export default function Example() {
   const [view, setView] = useState('grid')
   return <ToggleGroup size="md" ariaLabel="View" options={VIEWS} value={view} onChange={setView} />
 }

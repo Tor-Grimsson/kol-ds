@@ -4,7 +4,7 @@ import { XYPad } from '@kolkrabbi/kol-component'
 export const title = 'Range'
 export const text = 'Without ranges both values run from 0 to 1.'
 
-export default function XYPadRange() {
+export default function Example() {
   const [point, setPoint] = useState({ x: 0.5, y: 0.5 })
   return (
     <div className="flex w-40 flex-col gap-3">

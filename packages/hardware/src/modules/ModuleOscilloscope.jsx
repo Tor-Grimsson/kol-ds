@@ -48,7 +48,7 @@ function RefDropdown({ label, groups, onSelect }) {
 }
 
 function IconAction({ label, onClick }) {
-  return <Button variant="nav" size="xs" className="uppercase" onClick={onClick}>{label}</Button>
+  return <Button variant="ghost" size="xs" className="uppercase" onClick={onClick}>{label}</Button>
 }
 
 /**

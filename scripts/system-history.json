@@ -34,9 +34,25 @@
   {
     "date": "2026-12-19",
     "total": 613,
-    "on": 603,
+    "on": 604,
     "failing": 1,
-    "unknown": 9,
+    "unknown": 8,
+    "plan": "plan-2026-12-13-family-pages, plan-2026-12-13-tracker-to-green W3"
+  },
+  {
+    "date": "2026-12-20",
+    "total": 612,
+    "on": 578,
+    "failing": 13,
+    "unknown": 21,
+    "plan": "plan-2026-12-13-family-pages, plan-2026-12-13-tracker-to-green W3"
+  },
+  {
+    "date": "2026-12-21",
+    "total": 612,
+    "on": 588,
+    "failing": 1,
+    "unknown": 23,
     "plan": "plan-2026-12-13-family-pages, plan-2026-12-13-tracker-to-green W3"
   }
 ]

@@ -69,12 +69,12 @@ function TransportRow({ clock: c }) {
   const commit = (e) => { const n = parseFloat(e.target.value); if (n > 0) c.setLoopSeconds(n); else e.target.value = length }
   return (
     <div className="flex items-center gap-2">
-      <ButtonGroup layout="joined" variant="icons" options={[
+      <ButtonGroup variant="icons" options={[
         { icon: 'play', ariaLabel: 'Play', pressed: c.playing, onPress: c.play },
         { icon: 'pause', ariaLabel: 'Pause', pressed: !c.playing, onPress: c.pause },
       ]} />
       <Input size="xs" key={length} prefix="Loop /" aria-label="Loop length in seconds" defaultValue={length} onBlur={commit} onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()} className="flex-1" />
-      <ButtonGroup layout="joined" variant="icons" options={[
+      <ButtonGroup variant="icons" options={[
         { icon: 'stop', ariaLabel: 'Stop', onPress: c.stop },
         { icon: 'rewind', ariaLabel: 'Rewind', onPress: c.rewind },
       ]} />

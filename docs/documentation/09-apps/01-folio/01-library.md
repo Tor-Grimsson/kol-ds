@@ -3,7 +3,7 @@ title: Library
 type: reference
 status: active
 created: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-21
 description: Folio's Home
 sources:
   - packages/folio/src/FolioShelf.jsx
@@ -19,6 +19,7 @@ related:
   - "[[02-landing|Landing]]"
   - "[[03-reader|Reader]]"
   - "[[04-writer|Writer]]"
+  - "[[10-design-reference|Design reference]]"
 ---
 
 # Library
@@ -29,7 +30,7 @@ Folio's Home: every book, by shelf or place, and the results of a search.
 
 ## Address
 
-`/`, `/?shelf=<id>`, `/?shelf=<id>&sub=<id>`, `/?place=reading`, `/?place=starred`, and any search (`/?q=bingo&in=work`). `/library` lands on `/`.
+`/` is the front, his design ([[10-design-reference|Design reference]]): the Watercooler head, then The Library and its four sections. `/?shelf=<id>`, `/?shelf=<id>&sub=<id>`, `/?place=reading`, `/?place=starred`, and any search (`/?q=bingo&in=work`). `/library` lands on `/`.
 
 ## Regions
 

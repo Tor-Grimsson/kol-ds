@@ -4,7 +4,7 @@ export const title = 'Docked'
 export const text = 'With `mode="docked"` it is always at its edge, as in an editor.'
 export const height = 384
 
-export default function RailDocked() {
+export default function Example() {
   return (
     <div className="flex h-64 w-full overflow-hidden rounded-[var(--kol-radius-12)] border border-fg-08">
       <Rail mode="docked" side="left" aria-label="Library" header={<RailHeader docked title="Library" subtitle="12" />} className="w-56">

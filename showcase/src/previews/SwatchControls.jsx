@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { SwatchControls, SwatchStack, EyedropPick } from '@kolkrabbi/kol-component'
+import { SwatchControls, SwatchStack, Eyedropper } from '@kolkrabbi/kol-component'
 
 export const stage = 'md'
 export const variants = ['default', 'compact', 'square']
@@ -76,11 +76,11 @@ export default function SwatchControlsPreview({ variant = 'default' }) {
         </div>
         <div className="flex flex-col gap-2">
           <p className="kol-mono-12 text-fg-48">EyedropPick</p>
-          <EyedropPick sampleColor={sample} onPick={() => eyedrop(setSample)} />
+          <Eyedropper sampleColor={sample} onPick={() => eyedrop(setSample)} />
         </div>
         <div className="flex flex-col gap-2">
           <p className="kol-mono-12 text-fg-48">EyedropPick · disabled</p>
-          <EyedropPick sampleColor={sample} onPick={() => {}} disabled />
+          <Eyedropper sampleColor={sample} onPick={() => {}} disabled />
         </div>
       </div>
     </div>

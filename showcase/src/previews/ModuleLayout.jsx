@@ -1,5 +1,5 @@
-import { ModuleFrame, ModuleLayout, ModuleControls, ModuleRow, ModuleJacks, LabeledJack } from '@kolkrabbi/kol-hardware'
-import { Knob } from '@kolkrabbi/kol-component'
+import { Knob, LabeledJack, ModuleControls, ModuleFrame, ModuleJacks, ModuleLayout, ModuleRow } from '@kolkrabbi/kol-hardware'
+
 
 export const stage = 'md'
 

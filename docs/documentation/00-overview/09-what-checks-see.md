@@ -69,7 +69,7 @@ The 52 gates `pnpm validate` runs.
 | `icon-tags` | source | every glyph has search tags |
 | `motion` | source | the motion sheet stays one file |
 | `props` | source | docstring and signature agree |
-| `dd-trigger` | source | the Dropdown trigger has rest and open only |
+| `dd-trigger` | source | the MenuDropdown trigger has rest and open only |
 | `skin-geometry` | source | a skin sets colour, font, radius and density, nothing else |
 | `colour-roles` | source | grounds, fills, lines and inks name a surface or role |
 | `system` | source | the system tracker is current |

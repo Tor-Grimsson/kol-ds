@@ -29,7 +29,7 @@ export default function HubHomePreview() {
       action={{ label: 'New', onClick: () => {} }}
       walkthrough={[
         { title: '1. Home', text: ['What you opened last and what you saved.'] },
-        { title: 'Get started', actions: (close) => <Button variant="secondary" size="xs" onClick={close}>Start</Button> },
+        { title: 'Get started', actions: (close) => <Button variant="primary" size="xs" onClick={close}>Start</Button> },
       ]}
     />
   )

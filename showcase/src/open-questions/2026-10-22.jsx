@@ -1,6 +1,7 @@
 import { useState } from 'react'
-import { DocHeader, DocSection, usePageMeta } from '@kolkrabbi/kol-workshop'
-import { Button, Dropdown, PageHeader, PopoverPanel, usePopover } from '@kolkrabbi/kol-component'
+import { DocHeader, DocSection } from '@kolkrabbi/kol-workshop'
+import { usePageMeta } from '@kolkrabbi/kol-shell'
+import { Button, Dropdown, SectionText, PopoverPanel, usePopover } from '@kolkrabbi/kol-component'
 
 export const meta = {
   round: 16,
@@ -12,12 +13,12 @@ export const meta = {
 const cell = 'flex flex-col gap-3 rounded border border-fg-08 p-4'
 const label = 'kol-doc-eyebrow'
 
-const PICK = { icon: 'slider-01', size: 'lg', tone: 'inverted', shadow: 'lg' }
+const PICK = { icon: 'slider-01', size: 'lg', tone: 'primary', shadow: 'lg' }
 
 const AXES = [
   { key: 'icon', title: 'Icon', values: ['slider-01', 'variant-01', 'layers'], lede: 'What the button says before it is opened.' },
   { key: 'size', title: 'Size', values: ['md', 'lg'], lede: '32 or 40 — the two control heights a floating button can take.' },
-  { key: 'tone', title: 'Fill', values: ['inverted', 'primary'], lede: 'Inverted is the text color as fill, the loudest; primary is the page ground, carried by the shadow alone.' },
+  { key: 'tone', title: 'Fill', values: ['primary', 'secondary'], lede: 'Primary is the text color as fill, the loudest; secondary is the page ground, carried by the shadow alone.' },
   { key: 'shadow', title: 'Shadow', values: ['md', 'lg'], lede: 'The two shadow tokens. In dark they are a faint white haze, not a shadow — look at the dark pane before picking.' },
 ]
 
@@ -36,7 +37,7 @@ function VariantsButton({ icon, size, tone, shadow, theme }) {
   return (
     <>
       <span ref={popover.refs.setReference} {...popover.getReferenceProps()} className="inline-flex">
-        <Button iconOnly={icon} size={size} tone={tone} radius="full" aria-label="Variants" style={{ boxShadow: `var(--kol-shadow-${shadow})` }} pressed={open} />
+        <Button iconOnly={icon} size={size} variant={tone === 'primary' ? 'inverse' : 'primary'} radius="full" aria-label="Variants" style={{ boxShadow: `var(--kol-shadow-${shadow})` }} aria-expanded={open} />
       </span>
       <PopoverPanel popover={popover} panel={false}>
         <div data-theme={theme} className="kol-popover grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-2 p-3">
@@ -52,7 +53,7 @@ function VariantsButton({ icon, size, tone, shadow, theme }) {
 function Stage({ theme, spec }) {
   return (
     <div data-theme={theme} className="relative overflow-hidden rounded border border-fg-08 bg-surface-primary" style={{ padding: 'var(--kol-shell-page-pad)' }}>
-      <PageHeader level="app" title="Catalog" subtitle="18 items" />
+      <SectionText level="app" headline="Catalog" body="18 items" />
       <div className="absolute" style={{ top: 'var(--kol-shell-page-pad)', right: 'var(--kol-shell-page-pad)' }}>
         <VariantsButton {...spec} theme={theme} />
       </div>

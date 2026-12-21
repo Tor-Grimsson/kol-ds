@@ -10,13 +10,13 @@ function Side({ placement }) {
   return (
     <>
       <span ref={popover.refs.setReference} className="inline-flex" {...popover.getReferenceProps()}>
-        <Button size="md" variant="secondary">{placement}</Button>
+        <Button size="md" variant="primary">{placement}</Button>
       </span>
       <PopoverPanel popover={popover} className="kol-field-description w-48 p-3 text-(--kol-fg-body)">Opens at {placement}.</PopoverPanel>
     </>
   )
 }
 
-export default function PopoverPanelPlacement() {
+export default function Example() {
   return <div className="flex gap-2">{['bottom-start', 'bottom-end', 'right'].map((p) => <Side key={p} placement={p} />)}</div>
 }

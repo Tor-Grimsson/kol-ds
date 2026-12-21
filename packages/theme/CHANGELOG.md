@@ -1,5 +1,71 @@
 # @kolkrabbi/kol-theme
 
+## 0.301.0 — 2026-12-21
+
+- A kolbox menu row lights under the pointer in any MenuList, not only in an open Menu; with the arrow keys in use only the keyed row is lit.
+- BREAKING (look): kolbox menus stand on `--kol-surface-tertiary`, darker than the page (was `--kol-surface-primary`, the page's own ground). Every menu, Dropdown list and popover in every app. `.kol-menu-panel--tertiary`, `--sunken`, `--primary` or `--secondary` picks one of the four grounds.
+- Menu: `.kol-menu-panel--sm` (28 px rows, sm text); radio rows keep the empty mark column as checkbox rows do.
+- `.kol-menu-select` (new): a Button that opens a menu keeps Button's own hover and open looks.
+
+- A slider's handle has a ring of the ground around it where it lies on the line, 2 at `sm` and 4 at `lg`, also with two handles. `.control-slider--lg` makes it 16 (`--kol-slider-handle`, `--kol-slider-handle-ring`); the keyboard ring is unchanged.
+- BREAKING (look): a Dropdown's list is the Menu's panel again: 12 corners, 8 inside, the menu's ground, rows with 4 corners, rules from edge to edge, the picked row blue until another is pointed at. 0.298.0's field-colored list at the field's corner is gone.
+- Dropdown triggers: the word is full white on outline and ghost, and they get the 6% layer on hover; `.kol-dd-trigger--text` and `.kol-dd-panel--text` (new) draw the text look.
+- Textarea looks as Input: outline has no fill, no hover, typing the blue line with no fill. Each size sets its text, line height, spacing and corner (4 at xs and sm).
+- Input: while you type, a field standing alone loses its fill and keeps the blue line, in every look. `.kol-control--ghost` (new) has no fill and no line until you type.
+- BREAKING (look): `--ui-success` is the blue's own green, `#22C55E` in the dark themes and `#15803D` in light (new bases `--kol-base-default-green-723` and `-527`), in place of kolbox's yellow greens. Badges, live dots, progress and SegmentedField's `valid` follow.
+- A slider with two handles has the same 2 line as one with one, and dims when it is disabled. `.kol-control-group` (new) lays out ControlGroup.
+- While a finger drags a slider in a PhoneRail, its whole ControlGroup stays visible, value and all.
+- The fills of a field, a Button and the like are solid in dark, as they were in light: `--kol-ui-field`, `-lift`, `-hover`, `-strong` and `-deep` are mixed over the new `--kol-ui-base`. Nothing shows through them, and they are one color on the page and in a window. The `danger` Button is solid too.
+- Input's sides are the scale's at every size, everywhere: 10, 12, 14 and 16. With a letter or an icon first, `xs` starts 4 in and `sm` 8 in.
+- `.kol-control-gradient` (new): the handles, line and flags of ControlGradient.
+- A Button keeps its own fill on hover, with 6% of the text color over it (`--kol-btn-hover-layer`): `primary`, `secondary`, `outline`, `ghost` and `danger`, and the halves of a ButtonSplit. A Toggle that is off does the same, with 4% on `primary`. On a `primary` or `secondary` ButtonSplit 8%, in a ButtonGroup of icons 8%, and on `danger` 6% of its red. On `accent` and `inverse` the layer is the other theme's text color, 24% on `accent` and 16% on `inverse` (new `--kol-surface-on-flip`), so it is dark in dark and light in light. `--kol-btn-primary-hover-bg`, `--kol-btn-strong-hover-bg`, `--kol-btn-outline-hover-bg` and `--kol-btn-ghost-hover-bg` no longer change these in the default theme. New `--kol-ui-field-lift`.
+- The `unit` of an Input at `xs` and `sm` no longer covers the last digit.
+- Dropdown has Button's padding at every size: 10, 12, 14 and 16 beside the text, and 4 less beside the chevron. Its rows line up with it.
+- Every chevron in a Button has a 1 px line, as in a Dropdown and a menu button. It was 1.25.
+- The color in a joined ColorInputRow sits 10 in at `lg`, as far as it is from the top and bottom.
+- The words under a field sit 2 px in from its left edge.
+- A search Input at `lg` has 16 text, as any other Input at `lg`. It drew 12.
+- Button has 10, 12, 14 and 16 at the sides for `xs`, `sm`, `md` and `lg` (it was 12, 12, 12 and 16), and 4 less on the side with an icon. ButtonSplit has the same.
+- `.kol-inline-control` is deprecated; an icon button in a row is `<Button variant="ghost">`.
+- New motions in `kol-animation.css`: `--kol-motion-swap` (200 ms), `--kol-motion-fold` (300 ms) and `--kol-motion-open` (600 ms), with `.kol-motion-swap`, `.kol-motion-turn` and `.kol-motion-open`. Every chevron that turns uses them; the `kol-expand` classes are gone.
+- `.kol-media-control` holds its pressed look while Button shows its tick (`[data-confirmed]`). `.kol-media-control--pressed`, `.kol-inline-control--on` and `.kol-copy-btn` are deprecated.
+- Kolbox: a field has Button's space, 12 at the sides at xs, sm and md, 16 at lg, 8 between its parts, and 4 less on a side with an icon. In a rail, window, popover or dialog xs and sm keep 8 and 4.
+- Kolbox: a field's line is grey on hover and the accent while typing. `kol-control--outline` is a line with no fill, brighter on hover.
+- New `kol-input-group` (`--joined`, `--linked`), `kol-input-bridge`, `kol-input-clear` and `kol-field-note`.
+- `kol-color-row-field`, `-hex`, `-rule` and `-unit` are deprecated, kept for markup of your own; ColorInputRow's joined row is an InputGroup.
+- A ButtonSplit's open chevron holds its look's own hover fill in the primary, accent, danger and outline looks (plan-2026-12-19-button-seven-looks 5.2); accent, danger and primary had the accent tint, outline the grey. Secondary and ghost stay grey.
+- A ButtonSplit's chevron keeps its hover fill while the mouse is down; outline, primary and accent went a step stronger.
+- A ButtonSplit's text half no longer moves down when clicked.
+- `kol-btn-split--accent` makes a ButtonSplit's open chevron blue too, on every look but inverse, accent and danger.
+- `kol-btn-strong`, the stronger grey of Button's new `secondary` (plan W6 6.2): 12% at rest and 24% on hover in Kolbox dark, #e6e6e6 and #d6d6d6 in Kolbox light (`--kol-btn-strong-bg`, `--kol-btn-strong-hover-bg`).
+- A Button's icon side has 4 less space than its text side, in every size: 8 and 12 at `xs`. It was 2 less.
+- ButtonExpand has no look of its own while you press it, and its fill is there at once when it opens.
+- Slider's handle has no ring on hover. It keeps the one for the keyboard.
+- ToggleGroup: `joined`, `icons` and `multiple` have a hover: the icon or the words go from 64% to full and the fill stays. `outline` is laid out exactly as `primary`, and has no line.
+- ToggleGroup is drawn by its own cells, `kol-toggle-group-cell`, and no longer by Button or the tabs track; at phone density it is 44 high.
+- ButtonGroup's icons grow with the size, as Button's do: 16 at xs and sm, 20 at md, 24 at lg. They were 14 at every size.
+- A full-width ButtonGroup of `icons` (`w-full`) shares its width between them; they stayed square.
+- ButtonGroup's icons are in the full text color, look the same clicked as hovered, dim only their icon when disabled, and get the on fill when `pressed`.
+- A plain Toggle with words does not move when clicked.
+- A Toggle keeps its width when it is on; on added a 1px border, so it was 2 wider.
+- The tool chevron of an icon split (ToolSplit) has a fill on hover, and a disabled one is at 0.4 and does not light. Open, the chevron is grey in every look; `kol-btn-split--accent` makes it blue.
+- An icon split's `action` has a clicked look: the half under the mouse is one grey stronger than its hover while it is held down.
+- `kol-btn-split--single` is an icon split with no chevron, with `is-lit`, `is-join-left` and `is-join-right`. The `kol-tool-slot` classes are gone; update kol-component with this.
+- Joined icon buttons (ButtonGroup and ToggleGroup `icons`) take Button's corner at `md` and `lg`: 8 in Kolbox, 4 before.
+- A field or a ButtonSplit inside a ToolRail keeps its own corners, 8 when it is 32 high; the tools have 4 (plan-2026-12-19-button-seven-looks 7.6). `--kol-tool-rail-r` sets the bar's own corner.
+- `kol-tool-rail`, `kol-tool-chevron`, `kol-tool-search`, `kol-transport--toolbar` and `kol-transport-time` are deprecated: no part draws them.
+- PickerColor's format menu is as wide as its word, 8 and 4 at the sides with the word 28 wide, and the opacity field has 6 at the sides.
+- `.kol-swatch-grid-cell`, `.kol-swatch-none-marker`, `.kol-swatch-stack--compact`, `.kol-swatch-stack-chip--fill`, `.kol-swatch-stack-chip--stroke` and `.kol-swatch-stack-none` are back as deprecated rules for markup of your own; the parts draw Swatches instead.
+
+## 0.300.0 — 2026-12-19
+
+- A Button that opens a menu and has no `variant` keeps its grey fill and its ink while hovered, pressed and open (MenuButtonKeepsItsFill, kol-fxr): the one-fill rule ends on the same values as the rest rule, `--kol-ui-field` and `--kol-surface-on-primary`.
+- A joined ButtonSplit's open arrow is grey with the plain ink, not the accent tint, in every tone without a colour of its own (SplitArrowGreyWhenOpen, kol-fxr): `--kol-ui-field-hover` and `--kol-surface-on-primary`, as its `primary` tone already was. The accent, danger and inverted tones and the icon split are as they were.
+- `.kol-btn-text`, Button's words-alone look; `.kol-btn-link` and `.kol-btn-disclosure` are its aliases (plan-2026-12-19-button-seven-looks).
+- A danger Button that is an icon alone is red; it drew as a ghost one.
+- The current-page marks of `.kol-btn-nav` are on a ghost Button too. `.kol-btn-quiet` is deprecated.
+- A Button with `aria-expanded="true"` holds its look's hover fill and ink, but for the text look, a field, a tab and a button with `aria-haspopup`. `--kol-link-ink` is gone and `.kol-link` takes the text's color.
+
 ## 0.299.0 — 2026-12-19
 
 Six looks 0.298.0 changed in a dense app, put back (FxrTextAndHoverAfterRelease, kol-fxr):

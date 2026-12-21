@@ -3,7 +3,7 @@ import { ColorRamp } from '@kolkrabbi/kol-component'
 export const title = 'ColorRamp'
 export const text = 'One row of a colour scale, each chip with its name and value.'
 
-export default function SwatchColorRamp() {
+export default function Example() {
   return (
     <div className="w-full">
       <ColorRamp label="Clay" anchor="300"

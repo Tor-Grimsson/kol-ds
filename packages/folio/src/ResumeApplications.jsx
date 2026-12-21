@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
-import { Button, Dropdown, EmptyState, Input, LabeledControl, Pill, SectionText, Table, ToggleCheckbox } from '@kolkrabbi/kol-component'
+import { Button, MenuDropdown, EmptyState, Input, LabeledControl, Badge, SectionText, Table, Checkbox } from '@kolkrabbi/kol-component'
 import { KIT_PAGES, KIT_PAGE_IDS, TREATMENTS } from '@kolkrabbi/kol-resume'
 import ResumeKit from './ResumeKit.jsx'
 import ResumePdf from './ResumePdf.jsx'
@@ -28,9 +28,9 @@ function New({ onMade, onCancel }) {
       <LabeledControl label="Role"><Input size="xs" required aria-label="Role" value={f.role} onChange={set('role')} /></LabeledControl>
       <LabeledControl label="Link to the ad"><Input size="xs" type="url" aria-label="Link to the ad" value={f.ad} onChange={set('ad')} /></LabeledControl>
       <LabeledControl label="Due"><Input size="xs" type="date" aria-label="Due" value={f.due} onChange={set('due')} /></LabeledControl>
-      <LabeledControl label="Language"><Dropdown ariaLabel="Language" value={f.language} options={LANGS} onChange={set('language')} /></LabeledControl>
-      <LabeledControl label="Sheet"><Dropdown ariaLabel="Sheet" value={f.treatment} options={SHEETS} onChange={set('treatment')} /></LabeledControl>
-      <LabeledControl label="Start from"><Dropdown ariaLabel="Start from" value={f.from} options={from.map(({ value, label }) => ({ value, label }))} onChange={set('from')} /></LabeledControl>
+      <LabeledControl label="Language"><MenuDropdown ariaLabel="Language" value={f.language} options={LANGS} onChange={set('language')} /></LabeledControl>
+      <LabeledControl label="Sheet"><MenuDropdown ariaLabel="Sheet" value={f.treatment} options={SHEETS} onChange={set('treatment')} /></LabeledControl>
+      <LabeledControl label="Start from"><MenuDropdown ariaLabel="Start from" value={f.from} options={from.map(({ value, label }) => ({ value, label }))} onChange={set('from')} /></LabeledControl>
       <div className="flex items-end gap-2">
         <Button type="submit" size="xs">Create</Button>
         <Button type="button" size="xs" variant="outline" onClick={onCancel}>Cancel</Button>
@@ -51,7 +51,7 @@ function List({ all, open }) {
         <Table width="column" variant="simple" rows={all} onOpen={(a) => open(a.key)} columns={[
           { header: 'Company', accessor: 'company', sortable: true, render: (a) => <a href={`?open=${encodeURIComponent(a.key)}`} onClick={(e) => { e.preventDefault(); e.stopPropagation(); open(a.key) }} className="underline-offset-2 hover:underline">{a.company}</a> },
           { header: 'Role', accessor: 'role', sortable: true, wrap: true },
-          { header: 'Status', accessor: 'status', sortable: true, render: (a) => <Pill>{STATUS[a.status]}</Pill> },
+          { header: 'Status', accessor: 'status', sortable: true, render: (a) => <Badge size="sm" variant="secondary">{STATUS[a.status]}</Badge> },
           { header: 'Due', accessor: 'due', sortable: true },
           { header: 'Sent', accessor: 'sent', sortable: true },
         ]} />
@@ -80,19 +80,19 @@ function One({ a, back }) {
         <Button size="xs" variant="outline" onClick={back}>Applications</Button>
         {write ? (
           <>
-            <Dropdown ariaLabel="Language" value={a.language} options={LANGS} onChange={(language) => set({ language })} />
-            <Dropdown ariaLabel="Sheet" value={a.treatment} options={SHEETS} onChange={(treatment) => set({ treatment })} />
-            <Dropdown ariaLabel="Status" value={a.status} options={STATES} onChange={(status) => set({ status })} />
+            <MenuDropdown ariaLabel="Language" value={a.language} options={LANGS} onChange={(language) => set({ language })} />
+            <MenuDropdown ariaLabel="Sheet" value={a.treatment} options={SHEETS} onChange={(treatment) => set({ treatment })} />
+            <MenuDropdown ariaLabel="Status" value={a.status} options={STATES} onChange={(status) => set({ status })} />
             <Input size="xs" type="date" aria-label="Due" value={String(a.due ?? '')} onChange={(e) => set({ due: e.target.value })} />
             <Button size="xs" variant="outline" onClick={() => navigate(`/edit/${a.key}`)}>Edit letter</Button>
           </>
-        ) : <Pill>{STATUS[a.status]}</Pill>}
+        ) : <Badge size="sm" variant="secondary">{STATUS[a.status]}</Badge>}
         {a.ad && <a href={a.ad} target="_blank" rel="noreferrer" className="kol-sans-body-03 text-body underline underline-offset-2">The ad</a>}
         <ResumePdf key={a.source} sheet={`/sheet/a/${encodeURIComponent(a.key)}`} name={pdfName(a)} onMade={setMade} />
         {write && made && <Button size="xs" variant="outline" onClick={sent}>Mark sent</Button>}
         {write && kit && (
           <div className="flex basis-full flex-wrap items-center gap-x-5 gap-y-1">
-            {KIT_PAGES.map((p) => <ToggleCheckbox key={p.id} checked={a.parts.includes(p.id)} onChange={() => toggle(p.id)} label={p.label} />)}
+            {KIT_PAGES.map((p) => <Checkbox key={p.id} checked={a.parts.includes(p.id)} onChange={() => toggle(p.id)} label={p.label} />)}
           </div>
         )}
         {error && <p role="alert" className="basis-full kol-sans-body-03 text-emphasis">{error}</p>}

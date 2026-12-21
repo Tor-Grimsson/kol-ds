@@ -3,7 +3,7 @@ import { CanvasGuides, CanvasRuler } from '@kolkrabbi/kol-component'
 
 export const height = 384
 
-export default function CanvasRulerBasic() {
+export default function Example() {
   const box = useRef(null)
   const [guides, setGuides] = useState({ h: [270], v: [540] })
   return (

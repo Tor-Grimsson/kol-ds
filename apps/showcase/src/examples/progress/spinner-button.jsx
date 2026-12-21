@@ -3,7 +3,7 @@ import { Button, Spinner } from '@kolkrabbi/kol-component'
 export const title = 'Spinner in a button'
 export const text = 'Before the words while it works.'
 
-export default function SpinnerButton() {
+export default function Example() {
   return (
     <div className="flex flex-wrap items-center justify-center gap-4">
       <Button size="md" disabled><span className="flex items-center gap-2"><Spinner />Loading</span></Button>

@@ -26,7 +26,7 @@ related:
 
 Hardware panels and instruments (kol-hardware). Alias: `mirror`.
 
-87 components, 84 pictured. Default on the left, Kolbox on the right.
+88 components, 81 pictured. Default on the left, Kolbox on the right.
 
 | Component | Drawn |
 |---|---|
@@ -34,12 +34,14 @@ Hardware panels and instruments (kol-hardware). Alias: `mirror`.
 | EnvelopeGenerator | its own preview |
 | EnvelopeModeToggle | drawn in EnvelopeGenerator's preview |
 | FlipToggle | its own preview |
-| IconButton | its own preview |
-| IconButtonSelect | its own preview |
 | JackSocket | its own preview |
+| Knob | no preview: none yet |
 | KnobCv | its own preview |
 | LED | its own preview |
 | LabeledJack | its own preview |
+| LedKey | its own preview |
+| LedKeyGrid | its own preview |
+| LedToggle | its own preview |
 | Modulatable | its own preview |
 | ModuleAttenuator | drawn in Modules's preview |
 | ModuleClock | drawn in Modules's preview |
@@ -116,7 +118,6 @@ Hardware panels and instruments (kol-hardware). Alias: `mirror`.
 | SignalReference | its own preview |
 | SignalScope | its own preview |
 | SliderCv | its own preview |
-| Toggle | its own preview |
 
 ---
 
@@ -146,23 +147,17 @@ A eurorack flip switch.
 
 ![[../_assets/families/hardware/flip-toggle--default.png|320]] ![[../_assets/families/hardware/flip-toggle--kolbox.png|320]]
 
-## IconButton
-
-An icon-only panel key.
-
-![[../_assets/families/hardware/icon-button--default.png|320]] ![[../_assets/families/hardware/icon-button--kolbox.png|320]]
-
-## IconButtonSelect
-
-A grid of icon keys with one lit.
-
-![[../_assets/families/hardware/icon-button-select--default.png|320]] ![[../_assets/families/hardware/icon-button-select--kolbox.png|320]]
-
 ## JackSocket
 
 A patch jack.
 
 ![[../_assets/families/hardware/jack-socket--default.png|320]] ![[../_assets/families/hardware/jack-socket--kolbox.png|320]]
+
+## Knob
+
+Drag-to-set rotary knob numeric input.
+
+No preview: none yet.
 
 ## KnobCv
 
@@ -181,6 +176,21 @@ An indicator lamp.
 A jack with a label.
 
 ![[../_assets/families/hardware/labeled-jack--default.png|320]] ![[../_assets/families/hardware/labeled-jack--kolbox.png|320]]
+
+## LedKey
+
+
+
+
+## LedKeyGrid
+
+
+
+
+## LedToggle
+
+
+
 
 ## Modulatable
 
@@ -749,9 +759,3 @@ An oscilloscope trace of a signal.
 A CV jack and the slider it modulates.
 
 ![[../_assets/families/hardware/slider-cv--default.png|320]] ![[../_assets/families/hardware/slider-cv--kolbox.png|320]]
-
-## Toggle
-
-An LED on/off button.
-
-![[../_assets/families/hardware/toggle--default.png|320]] ![[../_assets/families/hardware/toggle--kolbox.png|320]]

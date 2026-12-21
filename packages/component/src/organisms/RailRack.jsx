@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react'
 import Button from '../atoms/Button.jsx'
+import Toggle from '../atoms/Toggle.jsx'
 import Input from '../atoms/Input.jsx'
-import Dropdown from '../molecules/Dropdown.jsx'
+import MenuDropdown from '../molecules/MenuDropdown.jsx'
 import LabeledControl from '../molecules/LabeledControl.jsx'
 import NavRow from '../molecules/NavRow.jsx'
 import RailHeader from '../molecules/RailHeader.jsx'
@@ -60,12 +61,12 @@ function PatchTable({ rows, adding, registry, patching = {}, defs }) {
     ))}
     {adding && <>
       <LabeledControl label="From">
-        <Dropdown fused={false} className="min-w-0 flex-1" options={placeholder('From module').concat(modules)} value={pick.from} onChange={pickFrom} ariaLabel="From module" />
-        <Dropdown fused={false} className="w-16" options={outs.length ? outs : placeholder('out')} value={pick.fromPort} onChange={(fromPort) => setPick((p) => ({ ...p, fromPort }))} ariaLabel="From port" />
+        <MenuDropdown fused={false} className="min-w-0 flex-1" options={placeholder('From module').concat(modules)} value={pick.from} onChange={pickFrom} ariaLabel="From module" />
+        <MenuDropdown fused={false} className="w-16" options={outs.length ? outs : placeholder('out')} value={pick.fromPort} onChange={(fromPort) => setPick((p) => ({ ...p, fromPort }))} ariaLabel="From port" />
       </LabeledControl>
       <LabeledControl label="To">
-        <Dropdown fused={false} className="min-w-0 flex-1" options={placeholder('To module').concat(modules)} value={pick.to} onChange={pickTo} ariaLabel="To module" />
-        <Dropdown fused={false} className="w-16" options={ins.length ? ins : placeholder('in')} value={pick.toPort} onChange={(toPort) => setPick((p) => ({ ...p, toPort }))} ariaLabel="To port" />
+        <MenuDropdown fused={false} className="min-w-0 flex-1" options={placeholder('To module').concat(modules)} value={pick.to} onChange={pickTo} ariaLabel="To module" />
+        <MenuDropdown fused={false} className="w-16" options={ins.length ? ins : placeholder('in')} value={pick.toPort} onChange={(toPort) => setPick((p) => ({ ...p, toPort }))} ariaLabel="To port" />
       </LabeledControl>
       <Button size="xs" disabled={!canAdd} onClick={() => addConnection(pick.from, pick.fromPort, pick.to, pick.toPort)}>Add cable</Button>
     </>}
@@ -93,8 +94,8 @@ export default function RailRack({
           <Button size="xs" iconOnly="plus" aria-label="Zoom in" onClick={() => onZoomChange?.(Math.min(2, (zoom || 1) + 0.1))} />
         </LabeledControl>
         <LabeledControl horizontal label="Cables">
-          <Button size="xs" iconOnly={cableLocked ? 'lock' : 'unlock'} aria-label="Cable lock" pressed={cableLocked} onClick={() => onCableLocked?.(!cableLocked)} />
-          <Dropdown fused={false} className="min-w-0 flex-1" value={cableVisibility} onChange={onCableVisibility} ariaLabel="Cable visibility"
+          <Toggle icon="unlock" iconOn="lock" label="Cable lock" pressed={!!cableLocked} onChange={onCableLocked} />
+          <MenuDropdown fused={false} className="min-w-0 flex-1" value={cableVisibility} onChange={onCableVisibility} ariaLabel="Cable visibility"
             options={[{ value: 'on', label: 'On' }, { value: 'trans', label: 'Trans' }, { value: 'off', label: 'Off' }]} />
         </LabeledControl>
       </LabeledControlSection>

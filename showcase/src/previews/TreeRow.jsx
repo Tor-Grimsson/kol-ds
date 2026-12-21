@@ -9,7 +9,7 @@ export const variants = ['default', 'list']
 export default function TreeRowPreview({ size = 'xs', variant = 'default' }) {
   if (variant === 'list') return (
     <div className="flex w-60 flex-col gap-1">
-      <TreeRow list label="Version 1" active leading={<Toggle plain size="2xs" icon="eye-on" label="Hide Version 1" pressed onClick={() => {}} />} />
+      <TreeRow list label="Version 1" active leading={<Toggle variant="plain" size="2xs" icon="eye-on" label="Hide Version 1" pressed onClick={() => {}} />} />
     </div>
   )
   return (

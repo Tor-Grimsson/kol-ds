@@ -3,7 +3,7 @@ import { TimelineDock } from '@kolkrabbi/kol-component'
 
 const DURATION = 12
 
-export default function TimelineDockBasic() {
+export default function Example() {
   const [time, setTime] = useState(3)
   const [playing, setPlaying] = useState(false)
   const [loop, setLoop] = useState(true)

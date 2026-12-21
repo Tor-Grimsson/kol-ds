@@ -1,3 +1,4 @@
+import Input from '../atoms/Input.jsx'
 import { Fragment, useMemo, useRef, useState } from 'react'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import Rail from './Rail.jsx'
@@ -6,7 +7,6 @@ import NavRow from '../molecules/NavRow.jsx'
 import AccountMenu from '../molecules/AccountMenu.jsx'
 import Avatar from '../atoms/Avatar.jsx'
 import Button from '../atoms/Button.jsx'
-import SearchInput from '../molecules/SearchInput.jsx'
 import { Menu, MenuHead, MenuTrigger } from '../molecules/Menu.jsx'
 import { Tooltip } from '../utilities/Popover.jsx'
 import SearchPopover from './SearchPopover.jsx'
@@ -120,7 +120,7 @@ export default function HomeRail({ title = 'Home', mark, homeMenu, headAction, a
     >
       <div className="flex flex-col gap-1 px-2 pb-3">
         <div ref={field} onFocus={() => recent && setPanel(true)}>
-          <SearchInput size="md" placeholder={searchLabel} aria-label={searchLabel} value={query} onChange={(e) => onQueryChange?.(e.target.value)} onClear={clear} className="mb-1.5" />
+          <Input type="search" size="md" placeholder={searchLabel} aria-label={searchLabel} value={query} onChange={(e) => onQueryChange?.(e.target.value)} onClear={clear} className="mb-1.5" />
         </div>
         {recent && <SearchPopover anchor={over} open={panel} onClose={() => setPanel(false)} query={query} onQueryChange={onQueryChange} onClear={clear} placeholder={searchLabel} {...recent} />}
         {children ?? (

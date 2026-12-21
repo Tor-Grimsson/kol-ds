@@ -6,7 +6,7 @@ export const height = 480
 
 const STYLES = [{ label: 'Regular', value: 400 }, { label: 'Bold', value: 700 }]
 
-export default function TypeTesterLadder() {
+export default function Example() {
   return (
     <div className="flex w-full flex-col gap-3">
       {[64, 32, 16].map((size) => (

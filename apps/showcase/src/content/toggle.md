@@ -1,4 +1,5 @@
 ---
+aka: [IconToggle, Icon Toggle]
 title: Toggle
 kind: control
 description: A button that stays on until you press it again.
@@ -9,7 +10,7 @@ parts:
 examples:
   - basic
   - icon
-  - filled
+  - primary
   - plain
   - disabled
 tags:

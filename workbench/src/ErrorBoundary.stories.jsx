@@ -5,7 +5,7 @@ function Bomb() {
   const [armed, setArmed] = useState(false)
   if (armed) throw new Error('Demo crash: the bomb went off')
   return (
-    <Button tone="primary" onClick={() => setArmed(true)}>
+    <Button variant="secondary" onClick={() => setArmed(true)}>
       Throw an error
     </Button>
   )
@@ -24,7 +24,7 @@ export const CustomFallback = () => (
     fallback={({ error, reset }) => (
       <div className="p-6 rounded bg-surface-secondary space-y-4">
         <p className="kol-mono-14">Custom fallback: {error?.toString()}</p>
-        <Button tone="primary" onClick={reset}>Reset</Button>
+        <Button variant="secondary" onClick={reset}>Reset</Button>
       </div>
     )}
   >

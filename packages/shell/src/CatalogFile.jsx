@@ -40,7 +40,7 @@ export default function CatalogFile({ back, title, subtitle, sections, actions =
               <div className="mt-auto flex flex-col gap-4 pt-6">
                 <div className="h-px bg-(--kol-ui-line)" />
                 <div className="flex gap-2">
-                  {actions.map(({ label, primary, ...a }) => <Button key={label} variant={primary ? 'secondary' : undefined} {...a}>{label}</Button>)}
+                  {actions.map(({ label, primary, ...a }) => <Button key={label} variant={primary ? 'primary' : undefined} {...a}>{label}</Button>)}
                 </div>
               </div>
             </div>

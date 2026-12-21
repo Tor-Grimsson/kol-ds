@@ -1,8 +1,6 @@
 import { useState } from 'react'
-import {
-  Toggle, LED, IconButton, LabeledJack, PanelLabel, ModuleFrame, ChannelStrip, FlipCard,
-} from '@kolkrabbi/kol-hardware'
-import {Button, Knob, Slider, Dropdown, ButtonGroup, ToggleSwitch, LabeledControl, LabeledControlSection, LayerStack, TimelineDock, CurveEditor, defaultCurveFor, } from '@kolkrabbi/kol-component'
+import { ChannelStrip, FlipCard, LedKey, Knob, LED, LabeledJack, ModuleFrame, LedToggle } from '@kolkrabbi/kol-hardware'
+import { Button, Slider, Dropdown, ButtonGroup, Switch, LabeledControl, LabeledControlSection, LayerStack, TimelineDock, CurveEditor, defaultCurveFor } from '@kolkrabbi/kol-component'
 import Specimen from '../Specimen.jsx'
 
 function ModuleFront() {
@@ -16,8 +14,8 @@ function ModuleFront() {
         <div className="grid grid-cols-2 place-items-center gap-y-4">
           <Knob variant="panel" value={rate} onChange={setRate} label="rate" size="md" />
           <Knob variant="panel" value={depth} onChange={setDepth} label="depth" size="md" />
-          <Toggle value={sync} onChange={setSync} label="sync" />
-          <PanelLabel label="clk"><LED color="yellow" active={on} size="md" /></PanelLabel>
+          <LedToggle value={sync} onChange={setSync} label="sync" />
+          <LabeledControl variant="panel" label="clk"><LED color="yellow" active={on} size="md" /></LabeledControl>
           <LabeledJack type="in" label="cv" color="#497DA2" />
           <LabeledJack type="out" label="out" />
         </div>
@@ -37,13 +35,13 @@ function ChannelFront() {
   const [tile, setTile] = useState(null)
   return (
     <ChannelStrip
-      power={<Toggle value={on} onChange={setOn} label="on" horizontal />}
+      power={<LedToggle value={on} onChange={setOn} label="on" horizontal />}
       controls={(
         <div className="grid grid-cols-3 gap-x-2 gap-y-1">
           {DIALS.map((d) => <Knob key={d} label={d} value={vals[d]} onChange={(x) => setVals((v) => ({ ...v, [d]: x }))} size={36} />)}
         </div>
       )}
-      actions={TILES.map((i) => <IconButton key={i} icon={i} active={tile === i} onClick={() => setTile((t) => (t === i ? null : i))} title={i} iconSize={14} />)}
+      actions={TILES.map((i) => <LedKey key={i} icon={i} active={tile === i} onClick={() => setTile((t) => (t === i ? null : i))} title={i} iconSize={14} />)}
       faders={(
         <>
           <Slider label="Speed" min={0} max={200} value={speed} onChange={setSpeed} formatValue={(x) => `${Math.round(x)}%`} />
@@ -72,7 +70,7 @@ function Channel() {
   return (
     <div className="flex flex-col items-start gap-3">
       <FlipCard flipped={flipped} width={320} front={<ChannelFront />} back={<ChannelBack />} />
-      <Button variant="secondary" size="xs" onClick={() => setFlipped((f) => !f)}>{flipped ? 'Show front' : 'Show back'}</Button>
+      <Button variant="primary" size="xs" onClick={() => setFlipped((f) => !f)}>{flipped ? 'Show front' : 'Show back'}</Button>
     </div>
   )
 }
@@ -94,7 +92,7 @@ function ParamsRail() {
         <LabeledControl label="THEME">
           <Dropdown value={theme} onChange={setTheme} variant="grey" size="xs" options={[{ value: 'kol', label: 'KOL' }, { value: 'paper', label: 'Paper' }, { value: 'dark', label: 'Dark' }]} />
         </LabeledControl>
-        <LabeledControl horizontal label="Invert" labelWidth="auto"><ToggleSwitch checked={invert} onChange={setInvert} aria-label="Invert" /></LabeledControl>
+        <LabeledControl horizontal label="Invert" labelWidth="auto"><Switch checked={invert} onChange={setInvert} aria-label="Invert" /></LabeledControl>
       </LabeledControlSection>
     </div>
   )

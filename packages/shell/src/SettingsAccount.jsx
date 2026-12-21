@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import {Avatar, Button, Input, LabeledControl, LabeledControlSection } from '@kolkrabbi/kol-component'
+import { Avatar, Button, Input, LabeledControl, LabeledControlSection } from '@kolkrabbi/kol-component'
 import Icon from '@kolkrabbi/kol-component/utilities/kolboxGlyph'
 import { MobileSettingsRow } from './PhoneScreens.jsx'
 

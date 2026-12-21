@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { AppHub, PageShell } from '@kolkrabbi/kol-shell'
-import { Button, Dropdown, PageHeader, SettingsChoice, SettingsSwitch, downloadBlob } from '@kolkrabbi/kol-component'
+import { Button, Dropdown, SectionText, Switch, downloadBlob } from '@kolkrabbi/kol-component'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import logomark from '@kolkrabbi/kol-identity/svg/kolkrabbi/kolkrabbi-logomark.svg?url'
 
@@ -67,11 +67,11 @@ export default function App() {
   const [files, setFiles] = useState(SEED)
   const sections = [
     { label: 'Defaults', rows: [
-      { label: 'Default aspect', render: () => <SettingsChoice options={['1:1', '4:5', '16:9'].map((v) => ({ value: v, label: v }))} value={prefs.aspect} onChange={set('aspect')} ariaLabel="Default aspect" /> },
-      { label: 'Show grid', render: () => <SettingsSwitch on={prefs.grid} onChange={set('grid')} /> },
+      { label: 'Default aspect', render: () => <Dropdown options={['1:1', '4:5', '16:9'].map((v) => ({ value: v, label: v }))} value={prefs.aspect} onChange={set('aspect')} ariaLabel="Default aspect" className="w-full" /> },
+      { label: 'Show grid', render: () => <Switch size="sm" checked={prefs.grid} onChange={set('grid')} /> },
     ] },
     { label: 'Transport', rows: [
-      { label: 'Autoplay', render: () => <SettingsSwitch on={prefs.autoplay} onChange={set('autoplay')} /> },
+      { label: 'Autoplay', render: () => <Switch size="sm" checked={prefs.autoplay} onChange={set('autoplay')} /> },
     ] },
   ]
 
@@ -79,7 +79,7 @@ export default function App() {
     { title: '1. Home', text: ['What you opened last and what you saved — RECENT and SAVED — one page, before you go looking.'], illustration: <Art name="home-01" /> },
     { title: '2. Tool', text: ['The work itself. Every app on the Hub brings its own; this one is a placeholder.'], illustration: <Art name="layers" /> },
     { title: '3. Keys', text: ['⌥1 is Home, then the rail in order. Comma opens Settings and closes it again. S shows every shortcut.'], illustration: <Art name="nav-settings" /> },
-    { title: 'Get started', actions: (close) => <Button variant="secondary" size="xs" onClick={() => { close(); navigate('/tool') }}>Open the tool</Button> },
+    { title: 'Get started', actions: (close) => <Button variant="primary" size="xs" onClick={() => { close(); navigate('/tool') }}>Open the tool</Button> },
   ]
 
   return (
@@ -113,7 +113,7 @@ export default function App() {
       }}
     >
       <PageShell>
-        <PageHeader title="Tool" subtitle="The work area — each app brings its own" size="sm" voice="mono" />
+        <SectionText level="page" headline="Tool" body="The work area — each app brings its own" />
       </PageShell>
     </AppHub>
   )

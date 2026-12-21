@@ -1,9 +1,10 @@
 import { useMemo, useRef, useState } from 'react'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import Swatch from './Swatch.jsx'
-import Button from '../atoms/Button.jsx'
-import Input, { selectOnFirstPress, useFieldCommit } from '../atoms/Input.jsx'
+import Toggle from '../atoms/Toggle.jsx'
+import Input, { useFieldCommit } from '../atoms/Input.jsx'
 import FieldPair from './FieldPair.jsx'
+import InputGroup from './InputGroup.jsx'
 import { usePopover, PopoverPanel, Tooltip } from '../utilities/Popover.jsx'
 
 /**
@@ -45,7 +46,6 @@ import { usePopover, PopoverPanel, Tooltip } from '../utilities/Popover.jsx'
  * (`expandHex`), anything else reverts, Escape restores, and the commit emits
  * onChange('#' + digits.toUpperCase()) — the `.toUpperCase()` is value
  * normalization, not copy casing. SwatchRow's dead `edited` prop is dropped;
- * `transparentTone` is an explicit prop, never inferred from the label.
  * Composition only — no color math, no store coupling.
  *
  * Props:
@@ -80,8 +80,6 @@ import { usePopover, PopoverPanel, Tooltip } from '../utilities/Popover.jsx'
  *   disabled        — opacity-30 + pointer-events-none + aria-disabled
  *   unused          — muted slot: transparent swatch, label/token drop to
  *                     text-meta/text-subtle, input dims
- *   transparentTone — TransparentX stroke tone for the null/unused swatch:
- *                     'warning' (default) | 'error' | 'info' | 'success'
  */
 function ColorInputRowDefault({
   value,
@@ -97,7 +95,6 @@ function ColorInputRowDefault({
   tokenName,
   disabled = false,
   unused = false,
-  transparentTone = 'warning',
   picker: Picker,
   inline = false,
   className = '',
@@ -135,7 +132,6 @@ function ColorInputRowDefault({
       hex={showTransparent ? null : (isVar ? value : displayHex)}
       size={swatchSize}
       showTransparent={showTransparent}
-      transparentTone={transparentTone}
     />
   )
 
@@ -155,6 +151,7 @@ function ColorInputRowDefault({
                 {refs.map((entry) => (
                   <Swatch
                     key={entry.value}
+                    frame
                     hex={entry.hex ?? resolveRef?.(entry.value) ?? '#000000'}
                     size="fill"
                     selected={value === entry.value}
@@ -166,9 +163,9 @@ function ColorInputRowDefault({
             )}
             <div className="flex gap-2">
               {autoValue != null && (
-                <Button tone="sunken" size="xs" className="flex-1 min-w-0" pressed={isVar} onClick={() => { onChange?.(autoValue); close() }}>Theme</Button>
+                <Toggle variant="primary" className="flex-1 min-w-0" pressed={isVar} onChange={() => { onChange?.(autoValue); close() }}>Theme</Toggle>
               )}
-              <Button tone="sunken" size="xs" className="flex-1 min-w-0" pressed={isNone} onClick={() => { onChange?.(null); close() }}>None</Button>
+              <Toggle variant="primary" className="flex-1 min-w-0" pressed={isNone} onChange={() => { onChange?.(null); close() }}>None</Toggle>
             </div>
           </div>
         )}
@@ -216,7 +213,7 @@ function ColorInputRowDefault({
 
   const hexInput = (
     <Input
-      variant="filled"
+      variant="primary"
       size={size}
       slotLeft={inBar ? swatchCell : undefined}
       prefix="#"
@@ -278,6 +275,7 @@ function ColorInputRowDefault({
               {refs.map((entry) => (
                 <Swatch
                   key={entry.value}
+                  frame
                   hex={entry.hex ?? resolveRef?.(entry.value) ?? null}
                   size="fill"
                   selected={entry.value === value}
@@ -312,7 +310,6 @@ function ColorInputRowDefault({
                 hex="#FFFFFF"
                 size={14}
                 showTransparent
-                transparentTone={transparentTone}
               />
               None
             </button>
@@ -332,7 +329,7 @@ export function expandHex(raw) {
   if (d.length === 3) return [...d].map((c) => c + c).join('')
   return d.length === 6 ? d : null
 }
-function ColorInputRowJoined({ label, value, resolved, onChange, onSwatch, opacity, onOpacity, actions, lit = false, hidden = false, clearable = false, picker: Picker }) {
+function ColorInputRowJoined({ size = 'xs', label, value, resolved, onChange, onSwatch, opacity, onOpacity, actions, lit = false, hidden = false, clearable = false, picker: Picker }) {
   const hex = HEX_KOLBOX.test(String(value ?? '').replace('#', '')) ? String(value).replace('#', '').toUpperCase() : null
   const swatch = resolved ?? (hex ? `#${hex}` : null)
   const swatchRef = useRef(null)
@@ -351,44 +348,27 @@ function ColorInputRowJoined({ label, value, resolved, onChange, onSwatch, opaci
     if (d) onChange?.(`#${d.toLowerCase()}`)
   }, { step: false })
   const op = opacity == null ? null : Math.round(opacity)
-  const opField = useFieldCommit(op, (text) => { const n = parseFloat(text); if (Number.isFinite(n)) onOpacity?.(Math.min(100, Math.max(0, n))) })
+  const setOp = (text) => { const n = parseFloat(text); if (Number.isFinite(n)) onOpacity?.(Math.min(100, Math.max(0, n))) }
+  const chip = (
+    <Swatch
+      ref={swatchRef}
+      hex={swatch}
+      size={size === 'lg' ? 20 : 16}
+      title={label}
+      aria-label={`${label}: ${swatch ?? hexField.value}`}
+      aria-expanded={onSwatch ? lit : picking}
+      className="kol-color-row-swatch outline-none focus-visible:outline-solid focus-visible:outline-1"
+      onClick={(e) => (onSwatch ? onSwatch(e) : setPicking((o) => !o))}
+    />
+  )
   const field = (
-      <div className={`kol-color-row-field flex h-(--kol-ctl) min-w-0 flex-1 items-stretch${lit || picking ? ' is-lit' : ''}`} data-fill-field>
-        <div className="flex min-w-0 flex-1 items-center gap-2 pr-2 pl-1.5" data-fill-hex>
-          <Tooltip asChild label={label}>
-          <button
-            ref={swatchRef}
-            type="button"
-            aria-label={`${label}: ${swatch ?? hexField.value}`}
-            aria-expanded={onSwatch ? lit : picking}
-            className="kol-color-row-swatch relative size-3.5 shrink-0 outline-none focus-visible:outline-solid focus-visible:outline-1"
-            style={{ background: swatch ?? 'transparent' }}
-            onClick={(e) => (onSwatch ? onSwatch(e) : setPicking((o) => !o))}
-          />
-          </Tooltip>
-          <input
-            className="kol-color-row-hex min-w-0 flex-1 self-stretch bg-transparent uppercase outline-none"
-            aria-label={`${label} hex`}
-            {...hexField}
-            onMouseDown={selectOnFirstPress}
-          />
-        </div>
-        {op != null && (
-          <>
-            <span className="kol-color-row-rule my-px w-px shrink-0" />
-            <label className="flex shrink-0 items-center gap-4 self-stretch pr-1 pl-2" data-fill-opacity>
-              <input
-                aria-label={`${label} opacity`}
-                readOnly={!onOpacity}
-                {...opField}
-                onMouseDown={selectOnFirstPress}
-                className="kol-color-row-opacity field-sizing-content min-w-0 self-stretch bg-transparent outline-none"
-              />
-              <span className="kol-color-row-unit">%</span>
-            </label>
-          </>
-        )}
-      </div>
+    <InputGroup size={size} aria-label={label} className="w-full flex-1" data-fill-field>
+      <Input size={size} slotLeft={chip} aria-label={`${label} hex`} {...hexField} className="min-w-0 flex-1" inputClassName="uppercase" data-fill-hex />
+      {op != null && (
+        <Input size={size} preset={size === 'xs' ? 'rail' : undefined} suffix="%" aria-label={`${label} opacity`} value={op} readOnly={!onOpacity} onCommit={setOp}
+          className={`shrink-0 ${size === 'xs' ? 'w-14' : size === 'lg' ? 'w-22' : 'w-18'}`} inputClassName="kol-color-row-opacity" data-fill-opacity />
+      )}
+    </InputGroup>
   )
   const picker = !onSwatch && Picker && (
         <Picker
@@ -404,7 +384,7 @@ function ColorInputRowJoined({ label, value, resolved, onChange, onSwatch, opaci
   const root = `kol-color-row--joined min-w-0 flex-1 ${hidden ? 'is-hidden' : ''}`
   return actions
     ? <><FieldPair span className={root} data-fill-row first={field} trailing={actions} />{picker}</>
-    : <div className={`${root} flex h-(--kol-ctl) items-center`} data-fill-row>{field}{picker}</div>
+    : <div className={`${root} flex items-center`} data-fill-row>{field}{picker}</div>
 }
 
 function ColorInputRowReadonly({ label, value, swatches, onChange, picker: Picker, className = '' }) {

@@ -3,7 +3,7 @@ import { Badge, Spinner } from '@kolkrabbi/kol-component'
 export const title = 'Spinner in a badge'
 export const text = 'Pass it as the badge\'s `icon`.'
 
-export default function SpinnerBadge() {
+export default function Example() {
   return (
     <div className="flex flex-wrap items-center justify-center gap-4">
       <Badge icon={<Spinner size={12} />}>Syncing</Badge>

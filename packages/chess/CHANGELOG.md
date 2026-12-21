@@ -1,5 +1,16 @@
 # @kolkrabbi/kol-chess
 
+## 0.20.0 — 2026-12-21
+
+- Its search fields are `<Input type="search">`.
+- Needs the kol-component and kol-theme released with it.
+
+## 0.19.2 — 2026-12-19
+
+- VariationTree's remove is `variant="danger"`, Button's name for the red look again.
+- The move you are on is a secondary Button with `aria-current`; edit mode is a Toggle; the buttons that open something use `aria-expanded`.
+- Needs kol-component >=0.459.0 and kol-theme >=0.300.0.
+
 ## 0.19.1 — 2026-12-16
 
 - Its search field is `SearchInput` and its labels are `Badge`s. Needs kol-component 0.456.0 and kol-theme 0.297.0.

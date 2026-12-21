@@ -4,11 +4,11 @@ import { IconLoader } from '@kolkrabbi/kol-icons'
 import { MenuCtx, useAsk, glyph } from '../molecules/AppItem.jsx'
 import ContextMenu, { useContextMenu } from '../molecules/ContextMenu.jsx'
 import { MenuList } from '../molecules/MenuList.jsx'
-import ActionButton from '../molecules/ActionButton.jsx'
 import Tag from '../atoms/Tag.jsx'
 import Input from '../atoms/Input.jsx'
 import Textarea from '../atoms/Textarea.jsx'
 import Button from '../atoms/Button.jsx'
+import Toggle from '../atoms/Toggle.jsx'
 import { Tooltip } from '../utilities/Popover.jsx'
 import { pickImage } from '../utilities/imageToDataUrl.js'
 import SettingsPanel, { SettingsFooter, LabeledControlSection } from './SettingsPanel.jsx'
@@ -96,7 +96,7 @@ function FileImages({ images, cover, back, editing, onImages, onCover, onBack })
                 </button>
                 {canEdit && (
                   <div className="kol-frame-control">
-                    <ActionButton chrome="media" icon="x" confirmIcon="x" label={`Remove ${label}`} onAction={() => remove(img)} />
+                    <Button variant="primary" size="md" iconOnly="x" aria-label={`Remove ${label}`} onClick={() => remove(img)} />
                   </div>
                 )}
               </div>
@@ -104,8 +104,8 @@ function FileImages({ images, cover, back, editing, onImages, onCover, onBack })
                 <span className="truncate text-body">{label}</span>
                 {editing && (onCover || onBack) ? (
                   <span className="flex shrink-0 gap-1">
-                    {onCover && <Button size="xs" variant="secondary" pressed={isCover} onClick={() => pickCover(img.src)} aria-label={`Use ${label} as cover`}>Cover</Button>}
-                    {onBack && <Button size="xs" variant="secondary" pressed={isBack} onClick={() => pickBack(img.src)} aria-label={`Use ${label} as back`}>Back</Button>}
+                    {onCover && <Toggle variant="primary" pressed={isCover} onChange={() => pickCover(img.src)} label={`Use ${label} as cover`}>Cover</Toggle>}
+                    {onBack && <Toggle variant="primary" pressed={isBack} onChange={() => pickBack(img.src)} label={`Use ${label} as back`}>Back</Toggle>}
                   </span>
                 ) : role ? <span className="shrink-0 text-meta">{role}</span> : null}
               </figcaption>
@@ -177,7 +177,7 @@ function FileRailBody({ item, editing, onRenamed }) {
       ? { label: 'Note', align: 'fill', render: () => <Textarea size="xs" rows={3} value={draftNote} onChange={(e) => setDraftNote(e.target.value)} onBlur={commitNote} placeholder="Add a note" aria-label="Note" /> }
       : { label: 'Note', text: true, value: text(draftNote.trim(), 'text-right') }] : []),
     ...((editing && onCover && !hasImages) ? [{ label: 'Cover', align: 'fill', render: () => (
-      <Button size="xs" variant="secondary" onClick={async () => { const src = await pickImage(); if (src) onCover(src) }}>Upload image</Button>
+      <Button size="xs" variant="primary" onClick={async () => { const src = await pickImage(); if (src) onCover(src) }}>Upload image</Button>
     ) }] : []),
   ]
   const detailSections = [
@@ -202,7 +202,7 @@ function fileRailFoot(item, ask, onClose, edit) {
   const { name, verbs, download } = item
   if (!(edit || download || verbs?.duplicate || verbs?.remove)) return undefined
   const verb = (icon, label, onClick) => (
-    <Tooltip label={label}><Button variant="nav" size="xs" iconOnly={icon} onClick={onClick} aria-label={label} /></Tooltip>
+    <Tooltip label={label}><Button variant="ghost" size="xs" iconOnly={icon} onClick={onClick} aria-label={label} /></Tooltip>
   )
   return (
     <SettingsFooter>

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Button, Input, Link, ModalDialog, PasswordInput } from '@kolkrabbi/kol-component'
+import { Button, Input, ModalDialog } from '@kolkrabbi/kol-component'
 
 /* taxonomy-ok: organism — a ModalDialog holding Inputs, a Link and the footer Buttons */
 /**
@@ -57,7 +57,7 @@ export default function WindowSignIn({ title, fields = [], okLabel, footer, onSu
       )}>
       <form id="kolbox-sign-in" onSubmit={submit} className="flex flex-col gap-2 px-4 pb-4" data-window="sign-in" data-side={side}>
         {fields.map((f, i) => {
-          const Field = f.type === 'password' ? PasswordInput : Input
+          const Field = f.type === 'password' ? Input : Input
           return (
             <Field size="sm" preset="rail" key={`${side ?? title}-${f.id}`} aria-label={f.placeholder} placeholder={f.placeholder}
               {...(f.type === 'password' ? {} : { type: f.type ?? 'text' })}
@@ -70,7 +70,7 @@ export default function WindowSignIn({ title, fields = [], okLabel, footer, onSu
         {footer && (
           <p className="text-[11px] leading-[15px] text-oq-64">
             {footer.text}{' '}
-            <Link onClick={footer.onPress}>{footer.link}</Link>
+            <Button variant="text" onClick={footer.onPress} className="h-auto! border-0! p-0! [font:inherit]! tracking-[inherit]!">{footer.link}</Button>
           </p>
         )}
       </form>

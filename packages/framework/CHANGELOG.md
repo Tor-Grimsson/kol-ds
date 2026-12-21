@@ -1,5 +1,16 @@
 # @kolkrabbi/kol-framework
 
+## 0.91.0 — 2026-12-21
+
+- BREAKING: the old names are gone: `PageLayout`, `SideNav` and `SubPageHero`. Each one's replacement is in `docs/operations/01-release/04-retirements.md` under Dropped 2026-12-20.
+- Its search field is `<Input type="search">`, and its close buttons are Buttons.
+- Needs the kol-component and kol-theme released with it.
+
+## 0.90.1 — 2026-12-19
+
+- Its menu button is a ghost Button.
+- Needs kol-component >=0.459.0 and kol-theme >=0.300.0.
+
 ## 0.90.0 — 2026-12-17
 
 - ThemeToggle defaults to `xs`.

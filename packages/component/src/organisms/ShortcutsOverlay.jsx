@@ -1,5 +1,6 @@
+import LabeledControl from '../molecules/LabeledControl.jsx'
 import { useState } from 'react'
-import SettingsPanel, { LabeledControlSection, SettingsRow } from './SettingsPanel.jsx'
+import SettingsPanel, { LabeledControlSection } from './SettingsPanel.jsx'
 import CommandOverlay from './CommandOverlay.jsx'
 
 /**
@@ -28,7 +29,7 @@ import CommandOverlay from './CommandOverlay.jsx'
  * they can grab"*). This sheet and `SettingsShortcuts` render the SAME keymap
  * array and had drifted into two anatomies — a bespoke two-column grid with a
  * plain `text-meta` heading and hand-rolled `<span>` pairs here, against
- * eyebrow sections over `SettingsRow`s there, down to the combo being `fg-96`
+ * eyebrow sections over LabeledControls there, down to the combo being `fg-96`
  * in one and `fg-32` in the other. Both go through `SettingsSections` now, the
  * same call the settings page and the settings drawer use, so a shortcut reads
  * identically wherever it is shown and a change to the row lands in all of
@@ -80,9 +81,9 @@ export default function ShortcutsOverlay({ shortcuts = [], onClose, currentPath,
       {sections.map((sec, n) => (
         <LabeledControlSection key={sec.section ?? n} label={sec.section} divided rowGap={1}>
           {(sec.items ?? []).map((it, i) => (
-            <SettingsRow key={it.id ?? `${i}:${it.label}`} label={it.label} text>
+            <LabeledControl key={it.id ?? `${i}:${it.label}`} label={it.label} text align="end">
               <span className="kol-mono-12 text-strong">{it.combo ?? it.keys}</span>
-            </SettingsRow>
+            </LabeledControl>
           ))}
         </LabeledControlSection>
       ))}

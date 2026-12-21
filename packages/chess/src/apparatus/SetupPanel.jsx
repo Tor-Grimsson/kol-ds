@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Button, SearchInput, Dropdown } from '@kolkrabbi/kol-component'
+import { Button, MenuDropdown, Input, Toggle } from '@kolkrabbi/kol-component'
 import { useChessControls } from '../context/ChessControlsContext.jsx'
 
 /**
@@ -58,23 +58,18 @@ export default function SetupPanel({ className = '', actions = null }) {
           <Button variant="ghost" size="xs" iconOnly="refresh" onClick={toggleOrientation} title="Flip board" aria-label="Flip board" />
           <Button variant="ghost" size="xs" iconOnly="x" onClick={loadEmptyPosition} title="Clear board" aria-label="Clear board" />
           <Button variant="ghost" size="xs" iconOnly="copy" onClick={handleExportPgn} title="Copy PGN" aria-label="Copy PGN" />
-          <Button variant="ghost" size="xs" iconOnly="edit" onClick={toggleEditMode} selected={isEditMode} title="Toggle edit mode" aria-label="Toggle edit mode" />
+          <Toggle icon="edit" onChange={() => toggleEditMode()} pressed={isEditMode} label="Toggle edit mode" />
           {actions}
         </div>
       </div>
 
       {showSearch && (
-        <SearchInput
-         
-          value={searchQuery}
-          onChange={(event) => setSearchQuery(event.target.value)}
-          placeholder="Search games"
-        />
+        <Input type="search" value={searchQuery} onChange={(event) => setSearchQuery(event.target.value)} placeholder="Search games" />
       )}
 
       <div className="flex items-center gap-2">
         <span className="kol-helper-10 text-fg-64">PIECE SET</span>
-        <Dropdown
+        <MenuDropdown
           size="xs"
           variant="grey"
           value={pieceSet}
@@ -90,7 +85,7 @@ export default function SetupPanel({ className = '', actions = null }) {
 
       <div className="flex items-center gap-2">
         <span className="kol-helper-10 text-fg-64">BOARD THEME</span>
-        <Dropdown
+        <MenuDropdown
           size="xs"
           variant="grey"
           value={boardTheme}

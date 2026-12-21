@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ActionButton, Button, ContentCard } from '@kolkrabbi/kol-component'
+import { Button, ContentCard, Toggle } from '@kolkrabbi/kol-component'
 
 export const frame = 400
 const bg = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900"><rect width="1600" height="900" fill="#6b7280"/></svg>')
@@ -56,11 +56,11 @@ const slide = (title, i) => (
     size={S.size}
     meta={`${12 + i} slides`}
     media={img}
-    control={<ActionButton chrome="media" icon="download" confirmIcon="check" label="Download" confirmLabel="Downloaded" onAction={() => {}} />}
+    control={<Button variant="primary" size="md" iconOnly="download" confirmIcon="check" aria-label="Download" onClick={() => {}} />}
     actions={
       <div className="flex h-full flex-col items-center justify-between" onClick={stop}>
-        <ActionButton chrome="inline" size="xs" icon="star" confirmIcon="star-solid" label="Favourite" toggle onAction={() => {}} />
-        <ActionButton chrome="inline" size="xs" icon="trash" confirmIcon="check" label="Delete" confirmLabel="Deleted" onAction={() => {}} />
+        <Switching color="starred" icon="star" label="Favourite" />
+        <Button variant="ghost" iconOnly="trash" confirmIcon="check" aria-label="Delete" onClick={() => {}} />
       </div>
     }
   />
@@ -92,7 +92,7 @@ function Specimens({ variant }) {
       <ContentCard variant="file" tone="primary" onClick={() => {}} title={S.title} date={S.date} size={S.size} />
       <ContentCard variant="file" tone="sunken" onClick={() => {}} title={S.title} date={S.date} size={S.size} />
       <ContentCard variant="file" title="Morph W 1791484577796 - a name far longer than the card" date={S.date} size={S.size}
-        actions={<div className="flex flex-col justify-between"><ActionButton chrome="inline" size="xs" icon="settings" label="Settings" onAction={() => {}} /><ActionButton chrome="inline" size="xs" icon="trash" label="Delete" onAction={() => {}} /></div>} />
+        actions={<div className="flex flex-col justify-between"><Button variant="ghost" iconOnly="settings" aria-label="Settings" onClick={() => {}} /><Button variant="ghost" iconOnly="trash" aria-label="Delete" onClick={() => {}} /></div>} />
     </div>
   )
   if (variant === 'catalog') return (
@@ -123,6 +123,11 @@ function Specimens({ variant }) {
   )
 }
 
+function Switching(props) {
+  const [on, setOn] = useState(false)
+  return <Toggle variant="plain" pressed={on} onChange={setOn} {...props} />
+}
+
 const TEXT = { title: S.title, date: S.date, size: S.size }
 const cellsOf = (state) =>
     state === 'no cover' ? [
@@ -131,9 +136,9 @@ const cellsOf = (state) =>
       ['media · a cover', { media: img }],
     ]
     : state === 'corner controls' ? [
-      ['control · top-right', { media: img, control: <ActionButton chrome="media" icon="download" confirmIcon="check" label="Download" confirmLabel="Downloaded" onAction={() => {}} /> }],
-      ['controlStart · top-left', { media: img, controlStart: <ActionButton chrome="media" icon="check" label="Select" toggle onAction={() => {}} /> }],
-      ['both', { media: img, control: <ActionButton chrome="media" icon="download" confirmIcon="check" label="Download" onAction={() => {}} />, controlStart: <ActionButton chrome="media" icon="check" label="Select" toggle onAction={() => {}} /> }],
+      ['control · top-right', { media: img, control: <Button variant="primary" size="md" iconOnly="download" confirmIcon="check" aria-label="Download" onClick={() => {}} /> }],
+      ['controlStart · top-left', { media: img, controlStart: <Switching variant="primary" size="md" icon="check" label="Select" /> }],
+      ['both', { media: img, control: <Button variant="primary" size="md" iconOnly="download" confirmIcon="check" aria-label="Download" onClick={() => {}} />, controlStart: <Switching variant="primary" size="md" icon="check" label="Select" /> }],
     ]
     : state === 'fit' ? ['cover', 'natural', 'compact'].map((f) => [`fit="${f}"`, { media: <img src={TALL} alt="" />, fit: f }])
     : state === 'ratio' ? ['1 / 1', '4 / 5', '16 / 9'].map((r) => [`ratio="${r}"`, { media: img, ratio: r }])

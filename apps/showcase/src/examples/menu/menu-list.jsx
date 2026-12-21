@@ -11,6 +11,6 @@ const ITEMS = [
   { label: 'Help', icon: 'help-circle' },
 ]
 
-export default function MenuListExample() {
+export default function Example() {
   return <MenuPanel className="w-56"><MenuList items={ITEMS} /></MenuPanel>
 }

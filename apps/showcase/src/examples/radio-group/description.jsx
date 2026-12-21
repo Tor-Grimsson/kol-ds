@@ -9,7 +9,7 @@ const PLANS = [
   { value: 'all', label: 'Everything', description: 'Files, settings and the history of each file.' },
 ]
 
-export default function RadioGroupDescription() {
+export default function Example() {
   const [plan, setPlan] = useState('files')
   return <RadioGroup className="max-w-sm" aria-label="What to back up" options={PLANS} value={plan} onChange={setPlan} />
 }

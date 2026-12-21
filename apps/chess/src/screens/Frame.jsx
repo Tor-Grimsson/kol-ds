@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { Outlet, useLocation, useNavigate } from 'react-router-dom'
-import { CommandOverlay, Dropdown, Menu, RailSwitcher, ShortcutsOverlay, useMediaQuery } from '@kolkrabbi/kol-component'
+import { CommandOverlay, MenuDropdown, Menu, RailSwitcher, ShortcutsOverlay, useMediaQuery } from '@kolkrabbi/kol-component'
 import { HubSettingsRail, applyStyle, useStyle } from '@kolkrabbi/kol-shell'
 import { useTheme } from '@kolkrabbi/kol-framework'
 import { BOARD_THEMES } from '@kolkrabbi/kol-chess'
@@ -166,8 +166,8 @@ export default function Frame({ base, style, homes = [''] }) {
 
   const sections = [
     { label: 'Board', rows: [
-      { label: 'Piece set', render: () => <Dropdown fused={false} size="xs" ariaLabel="Piece set" value={prefs.pieceSet} onChange={(v) => setPref('pieceSet', v)} options={PIECE_SETS} /> },
-      { label: 'Board colours', render: () => <Dropdown fused={false} size="xs" ariaLabel="Board colours" value={prefs.boardTheme} onChange={(v) => setPref('boardTheme', v)} options={BOARDS} /> },
+      { label: 'Piece set', render: () => <MenuDropdown fused={false} size="xs" ariaLabel="Piece set" value={prefs.pieceSet} onChange={(v) => setPref('pieceSet', v)} options={PIECE_SETS} /> },
+      { label: 'Board colours', render: () => <MenuDropdown fused={false} size="xs" ariaLabel="Board colours" value={prefs.boardTheme} onChange={(v) => setPref('boardTheme', v)} options={BOARDS} /> },
     ] },
     { label: 'Engine', rows: [
       { label: 'Depth', type: 'slider', min: 8, max: 24, step: 1, value: prefs.depth, onChange: (v) => setPref('depth', v) },

@@ -3,7 +3,7 @@ import { ProportionBar } from '@kolkrabbi/kol-dashboards'
 export const title = 'Proportion'
 export const text = 'ProportionBar: a whole split into its shares in one bar. With no color the shares step down the ink, the largest first.'
 
-export default function ChartProportion() {
+export default function Example() {
   return (
     <div className="flex w-full max-w-md flex-col gap-6">
       <ProportionBar segments={[{ label: 'Desktop', value: 69 }, { label: 'Phone', value: 27 }, { label: 'Tablet', value: 4 }]} />

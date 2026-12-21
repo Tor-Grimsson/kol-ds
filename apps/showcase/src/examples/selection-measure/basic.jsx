@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { SelectionMeasure } from '@kolkrabbi/kol-shell'
 
-export default function SelectionMeasureBasic() {
+export default function Example() {
   const [w, setW] = useState(240)
   const grow = (e) => {
     const x0 = e.clientX

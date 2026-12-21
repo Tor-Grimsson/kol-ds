@@ -12,13 +12,13 @@ const ROWS = [
   { id: 'jon', label: 'Jon', tab: 'people', icon: 'user' },
 ]
 
-export default function CommandOverlayTabs() {
+export default function Example() {
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState('')
   const q = query.toLowerCase()
   return (
     <>
-      <Button size="md" variant="secondary" iconLeft="search" onClick={() => setOpen(true)}>Search</Button>
+      <Button size="md" variant="primary" iconLeft="search" onClick={() => setOpen(true)}>Search</Button>
       <CommandOverlay open={open} onClose={() => { setOpen(false); setQuery('') }} query={query} onQueryChange={setQuery} tabs={TABS}
         suggestions={ROWS} results={ROWS.filter((r) => r.label.toLowerCase().includes(q))} onSelect={() => {}} placeholder="Search files and people" />
     </>

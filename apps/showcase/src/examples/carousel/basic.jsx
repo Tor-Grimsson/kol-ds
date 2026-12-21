@@ -4,7 +4,7 @@ export const height = 384
 
 const PHOTOS = ['tt-01', 'tt-02', 'tt-03', 'tt-04', 'tt-05']
 
-export default function CarouselBasic() {
+export default function Example() {
   return (
     <Carousel sides className="w-full max-w-lg" slideClassName="w-full" options={{ align: 'start' }}>
       {PHOTOS.map((p) => (

@@ -1,4 +1,5 @@
-import { DocHeader, DocSection, usePageMeta } from '@kolkrabbi/kol-workshop'
+import { DocHeader, DocSection } from '@kolkrabbi/kol-workshop'
+import { usePageMeta } from '@kolkrabbi/kol-shell'
 import { Button } from '@kolkrabbi/kol-component'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 
@@ -14,9 +15,9 @@ const ink = { color: 'var(--kol-oq-96)' }
 function AppRow({ icon, label, chevron, depth = 0, children }) {
   return (
     <div className="flex items-center gap-3 w-full overflow-hidden shrink-0" style={depth ? { paddingLeft: depth * 38 } : undefined}>
-      {icon ? <Button iconOnly={icon} iconSize={20} variant="nav" size={depth ? 'sm' : 'md'} className="shrink-0" style={ink} aria-label={label} /> : null}
+      {icon ? <Button iconOnly={icon} iconSize={20} variant="ghost" size={depth ? 'sm' : 'md'} className="shrink-0" style={ink} aria-label={label} /> : null}
       {children ?? <span className="kol-helper-12 uppercase text-oq-96 flex-1 min-w-0 truncate">{label}</span>}
-      {chevron && <Button iconOnly={chevron} iconSize={16} variant="nav" size="xs" className="shrink-0" style={ink} aria-label={`${label} sub categories`} />}
+      {chevron && <Button iconOnly={chevron} iconSize={16} variant="ghost" size="xs" className="shrink-0" style={ink} aria-label={`${label} sub categories`} />}
     </div>
   )
 }

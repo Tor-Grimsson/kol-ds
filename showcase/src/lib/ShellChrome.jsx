@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom'
-import { ShellLayout, ShellRail, RightRail, useTagMode, usePageMetaValue, TagPath, SHELL_SCROLL_ROOT } from '@kolkrabbi/kol-workshop'
+import { TagPath } from '@kolkrabbi/kol-workshop'
+import { ShellLayout, ShellRail, RightRail, useTagMode, usePageMetaValue, SHELL_SCROLL_ROOT } from '@kolkrabbi/kol-shell'
 import { buildTagCounts, cleanTitle } from '@kolkrabbi/kol-markdown'
-import { IconFrame, SettingsChoice, SettingsSwitch, TabsRow, Tooltip, useScrollSpy } from '@kolkrabbi/kol-component'
+import { Dropdown, IconFrame, Switch, TabsRow, Tooltip, useScrollSpy } from '@kolkrabbi/kol-component'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import { useGrouping, GROUP_OPTIONS } from './grouping.jsx'
 import { useFrontmatterToggle } from './frontmatter.jsx'
@@ -332,10 +333,10 @@ export default function ShellChrome() {
       barTools={[{ icon: 'social-github', ariaLabel: 'GitHub', onPress: () => window.open(REPO, '_blank', 'noopener,noreferrer') }]}
       settings={[{ label: 'Components', rows: [
         { id: 'group', label: 'Group by', render: () => (
-          <SettingsChoice value={mode} onChange={setMode} options={GROUP_OPTIONS} />
+          <Dropdown value={mode} onChange={setMode} options={GROUP_OPTIONS} className="w-full" />
         ) },
         { id: 'unpreviewed', label: 'Without a preview', render: () => (
-          <SettingsSwitch on={unpreviewed} onChange={setUnpreviewed} label="Without a preview" />
+          <Switch size="sm" checked={unpreviewed} onChange={setUnpreviewed} aria-label="Without a preview" />
         ) },
       ] }, { label: 'Type', rows: [
         { id: 'font', label: 'Font', type: 'choice', value: font, options: FONT_OPTIONS, onChange: setFont },

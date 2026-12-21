@@ -64,12 +64,12 @@ The parts, by family.
 | Family | Parts (kolbox's name → KOL's) | Where | Batch |
 |---|---|---|---|
 | Type | kolbox's eleven steps → `kol-ui-title` … `kol-ui-meta` | kol-theme | 0 |
-| Controls | Toggle → `Switch`, Checkbox → `Checkbox`, Button and IconButton → `Button` (`iconOnly`), SplitButton → `ButtonSplit`, IconGroup → `ButtonGroup layout="joined"`, Kbd and Keys → `Kbd`, `KbdKeys`, Link → `Link` (new), XYPad → `XYPad`, OriginPicker → `OriginPicker` (no variant) | kol-component | 1 to 3 |
+| Controls | Toggle → `Switch`, Checkbox → `Checkbox`, Button and IconButton → `Button` (`iconOnly`), SplitButton → `ButtonSplit` and `ToolSplit`, IconGroup → `ButtonGroup variant="icons"`, Kbd and Keys → `Kbd`, `KbdKeys`, Link → `Link` (new), XYPad → `XYPad`, OriginPicker → `OriginPicker` (no variant) | kol-component | 1 to 3 |
 | Fields | Input → `Input`, Textarea → `Textarea`, Slider → `Slider`, LabeledControl → `LabeledControl`, PropertyRow → `FieldPair`, Tabs → `TabsRow`, AlignmentRow → `AlignmentGrid`, GroupLabel → `DividerLabel` (new) | kol-component | 2, 3 |
-| Floating | Menu → `Menu` (+ `MenuScroll`, new), Dropdown → `Dropdown`, DropdownStepper (new), Tooltip → `Tooltip`, Popover → `PopoverPanel` (its shell `ModalShell`, its layer `PopoverLayer`), Modal → `ModalDialog`, the confirm and the prompt → `ModalProvider`, Toast (new), AccountChip → `AccountMenu` | kol-component | 4 |
+| Floating | Menu → `Menu` (+ `MenuScroll`, new), MenuDropdown → `MenuDropdown`, DropdownStepper (new), Tooltip → `Tooltip`, Popover → `PopoverPanel` (its shell `ModalShell`, its layer `PopoverLayer`), Modal → `ModalDialog`, the confirm and the prompt → `ModalProvider`, Toast (new), AccountChip → `AccountMenu` | kol-component | 4 |
 | Color | ColorField → `SBSquare`, HueSlider → `HueStrip`, OpacitySlider → `AlphaStrip`, ColorWheel → `WheelTriangle`, SwatchGrid (new), SwatchStack → `SwatchStack`, FillRow → `ColorInputRow`, PopoverColor → `ColorPickerPopover` | kol-component | 2, 4, 5 |
 | Rails | Rail → `Rail`, RailHeader → `RailHeader` (`size` md, sm), RailSection → `LabeledControlSection`, ListRow → `TreeRow` (`size` xs, sm, md, lg) | kol-component | 5 |
-| Editor chrome | Shell → `EditorShell`, ToolDock → `ToolRail` (its cell `ToolRailSlot`, new), ToolbarTransport → `AppFloatNav transport`, MotionTimeline → `TimelineDock`, RailPhone → `AppFloatNav`, the top rail's document title → `DocumentCapsule`, ModalSearch → `CommandOverlay`, BindDot → `ParamBindDot` | kol-component, kol-shell | 5 |
+| Editor chrome | Shell → `EditorShell`, ToolDock → `ToolRail` (its cell `ToolSplit`), ToolbarTransport → `AppFloatNav transport`, MotionTimeline → `TimelineDock`, RailPhone → `AppFloatNav`, the top rail's document title → `DocumentCapsule`, ModalSearch → `CommandOverlay`, BindDot → `ParamBindDot` | kol-component, kol-shell | 5 |
 | Home | Browser → `CatalogPage`, BrowserTitleRow → `SectionText`, FileGrid → `CatalogGrid`, FileCard → `ContentCard`, FileList with its head and rows → `Table` | kol-component, kol-shell | 5 |
 
 What is kolbox's own, in the editor engine since C3 (plan-2026-11-19-kolbox-whats-left, 2026-11-19): kol-fxr's
@@ -142,7 +142,7 @@ and handed to the editor as its `pages` prop. Each is built from the package par
   `--kol-ui-line`.
 - **Pages opens closed.** With the one page a file starts with, the left rail's Pages section is its title and a plus, 48 high; the plus adds a page, and from then on the list and the search are there.
 - **A chevron is a 12 box holding a 6 x 3 glyph at 1.25px.** The set's chevron spans 18 of its 24 grid, so it is drawn
-  at 8 inside the 12 box (`.kol-chevron`). Dropdown's caret and ButtonSplit's ⌄ draw it on the 1px non-scaling line
+  at 8 inside the 12 box (`.kol-chevron`). MenuDropdown's caret and ButtonSplit's ⌄ draw it on the 1px non-scaling line
   of every other kolbox glyph (KolboxCaretOnePxLine, 2026-11-28).
 - **The rail's document header** (`RailHeader variant="kolbox" size="sm"`) is 56 high: 8 above and below, 16 left, 12
   right, an 18 title row, 8, then a quiet 11 / 14 line (`subtitle`). Its title is `ButtonSplit variant="kolbox"

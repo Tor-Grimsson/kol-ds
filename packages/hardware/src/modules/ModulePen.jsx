@@ -1,4 +1,4 @@
-import Toggle from '../switches/Toggle.jsx'
+import LedToggle from '../switches/LedToggle.jsx'
 import LabeledJack from '../indicators/LabeledJack.jsx'
 import { ModuleKnob, ModuleIconSelect } from './ModuleGeneratorsParts.jsx'
 
@@ -45,7 +45,7 @@ export default function ModulePen({ jack, id, thickness, dash, gap, opacity, cap
       </div>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, width: '100%' }}>
         <ModuleKnob value={lofi} onChange={onLofiChange} label="lofi" />
-        <Toggle value={fill} onChange={onFillChange} label="FILL" size="sm" />
+        <LedToggle value={fill} onChange={onFillChange} label="FILL" size="sm" />
       </div>
       <div style={{ display: 'flex', gap: 8 }}>
         <LabeledJack jackComponent={jack} type="in" port="clr" moduleId={id} active={colorConn} signalRef={colorInRef} label="color" />

@@ -8,6 +8,7 @@ The maintenance home + npm host + showcase for the KOL design system. See `ARCHI
 
 ## Later — user ideas, not scheduled
 
+- **The solid player icons and the two steps** (2026-12-19, parked on his word, its own session). His words: "filled icons dont make any sense", and on `step-forward` and `step-back`, "its just terrible fucking icons, wayy to big and terrible". Picture: `_local/screenshots/433-player-icons-parked.png`. All eleven were redrawn at 18.5 high on 2026-12-19, unpublished; the drawings from before are in `_local/tmp/318-button-seven-looks/player-before/`. The chess app's Takeback uses `step-back`.
 - **The Chassis search opens around its field** (2026-12-16, parked on his word for the Chassis work: "see how the input does not move one pixel? the container creates AROUND input"). Today a press in the Home rail's field opens `SearchPopover`, which draws a second field in its own box, shifted and focused instead. Wanted, as Figma does it: one field that keeps its icon and text exactly where they are, with the panel drawn around it. TALK, same day: every search in the Chassis is the same search input (the Home rail's field, its panel, a place's own field in the top bar, ⌘K's), and the new showcase's header search with them (he pointed at the header's field and the one in the window it opens, `CommandOverlay`: there the text is larger, the corners tighter, with an outline and the ⌘K keys shown); the input itself is step 2.2b of `plan-2026-12-16-small-kol-code.md`. Files: `HomeRail.jsx`, `SearchPopover.jsx` (kol-component). His five pictures: `_local/tmp/284-chassis-search-panel/`.
 - **When the old names are gone everywhere** (2026-12-15, plan-2026-12-15-folio-host-pages 4.4). Two follow-ups wait on tickets in other repos. (1) When all seven OldNamesIconMenuRow and ToneGreyFaintToPrimary receipts close (kol-atlas, kol-fxr, kol-hq, kol-mirror, kol-monitor), drop the old names from KOL: `Icon`, `MenuDropdownItem`, `ControlSection`, `tone="grey"`, `tone="faint"` (`docs/operations/01-release/04-retirements.md`). (2) When MarkdownPageComesToBranding closes and MarkdownPageFromStyleguide is settled, `MarkdownPage`'s research and site variants, `[data-markdown="research"]`, `[data-markdown="site"]` and `.kol-sheet` go to `_local/retired/`.
 - **Media preview's star and tags, redrawn** (2026-12-07, parked on his word: "this components is ugly and text too small"). Out of the preview pane in both skins (plan-2026-12-06-media-explorer-back 5.1); Get Info keeps the tags, the context menu keeps the favourite. They come back redrawn at the facts' text size.
@@ -35,25 +36,24 @@ KOL Figma pages follow `~/.claude/skills/kol-figma/PAGE-SETUP.md` (the kol-figma
 
 **Figma, his ruling 2026-12-09:** grab from fxr's Figma file `fxr--kol` (`uaSKxmR49yOgWg9c3fTwpi`), do not draw from scratch; correct against the code. Open from that session: empty Media states, the Folio landing, the variable and component sync since 12-05 (`session-log/2026-12-09-figma-media-folio-workshop.md`). LAW: dropping checks never drops a law; a brief holds only what was talked about.
 
+## Current state (2026-12-21 — showcase into Figma, Folio library, kol-terminal)
+Menu-parts plan closed; showcase-figma plan through W3 (Figma pages simplified, 23 new sets, demo `/demo/tools`); Folio library ticket built with a `folio-parts` gate; kol-terminal 0.1.0 built but short of his bar (`plan-2026-12-21-kol-terminal.md`). Validate near green, nothing published; waiting on his calls (Button C3, mirror link, ref/note source, ASCII source). Log: `session-log/2026-12-21-showcase-figma-folio-terminal.md`.
+
+## Current state (2026-12-21 — demo pages, menu parts, MenuDropdown, Figma parts)
+
+Plan `plan-2026-12-20-menu-parts.md`: demo split into atoms, molecules and organisms; menu rows light on hover in any list and menus take `ground`; Dropdown is MenuDropdown (old name warns); Figma got 14 part sets and a first colour cut, with ~110 colours and 41 audit errors waiting on his ruling. Log: `session-log/2026-12-21-demo-pages-menu-parts-figma.md`.
+
+## Current state (2026-12-20 — button page review and Freeform)
+
+He is reviewing `/demo/button` section by section; next are SwatchStack, PickerFill, ObjectControlGradient and Dropdown to ToolRail. RULE, his: changes show on the demo page first (`_local/reference/`), and `packages/`, showcase and docs change only on his yes after he has seen them. Waiting there for that yes: the new ControlKnob looks, ControlKnobGroup, ControlGroup, swatch corners, picker spacing, the growing mesh and the Freeform gradient (`plan-2026-12-20-freeform-gradient.md`, W1 to W4 on the page). Nothing published (`session-log/2026-12-20-button-page-review-and-freeform.md`).
+
+## Current state (2026-12-20 — the button plan, built)
+
+plan-2026-12-19-button-seven-looks W9 to W14 built in code, nothing published: one Button for every press, one Input and InputGroup, LabeledControl for every label, Knob and the LED keys in kol-hardware, the docs shell in kol-shell (needs react-router-dom), NavRow with rows under it; old names warn. Next: his look at `/demo/button`, then on his yes the full check (W15). Publish and Figma are parked in their own plans (`session-log/2026-12-20-button-plan-built.md`).
+
 ## Current state (2026-12-19 — close the open tickets)
 
 plan-2026-12-19-close-open-tickets done (session-log/2026-12-19-close-open-tickets.md): kol-branding on the 12-17 release (tone, sizes, deprecated toggles gone, 0 KOL warnings); Resume's PDF button, check and Applications built in kol-folio 0.16.0; kol-resume 0.3.0 and kol-styleguide 0.37.0 published; KolRelease1217-branding, FolioResumeApplications and ResumeApplicationsAndPdf closed. Record's switch to Folio is kol-website's remainder. Later: kol-theme 0.299.0 put back six looks fxr lost in 0.298.0 (control text 11 unless `comfortable`, chip ring, split hover, menu line, slider track) and kol-folio 0.16.1 moved Resume's buttons to the grey fill.
-
-## Current state (2026-12-19 — tighten what KOL packages)
-
-kol-controls and kol-store retired, kol-scrape moved to kol-branding, A4Pages into kol-component (Unreleased, publish as 0.457.0 with kol-theme 0.298.0, which kol-styleguide 0.36.0 and kol-resume 0.2.3 name). Open: plan 2.3 TALK (DocumentLibrary, IconBrowser, kol-deck in use), W3 kol-growth parked; nothing published (`session-log/2026-12-19-tighten-packages.md`). Then 2.3 built in kol-branding (local copies, kol-deck retired), the fixture's decks retired here, `RecordOffDocumentLibraryAndDeck` ticketed to kol-website. Later: kol-hardware 0.13.7 (Buttons on `variant`), kol-component 0.458.0 (ToggleGroup `icons`) and kol-shell 0.175.0 (BrowseControls uses it) closed HardwareButtonTone and BrowseViewSwitchLook; kol-website finished its ticket, so kol-deck's npm deprecation is next.
-
-## Current state (2026-12-19 — code W6 and the Figma showcase)
-
-Overnight goal run: code plan 2.65 and W6 (phone, ModulePatch, folio pages, DashboardWall, browser menu, rail math, Popover) and Figma plan W1 (six kolbox Showcase pages in the library, instances only) built, nothing published. Next: his walk, then /upig closes the code plan; his look and rulings on the Figma plan's "For his review" list, then his library publish (`session-log/2026-12-19-code-w6-and-figma-showcase.md`).
-
-## Current state (2026-12-17 — small KOL, everything in code)
-
-plan-2026-12-16-small-kol-code built in code through W4.1, unpublished: Button after shadcn, heights 24/28/32/40, kolbox default (`classic` is the old), sets 5 and 6, Docs/Theme/Type/Blocks, public build is `apps/showcase` only. 138 of 144 notes hold (`_local/tmp/294-notes/notes.md`). Next: his walk, 2.28's two questions, the publish with `_local/tmp/295-code-run/publish-tickets.md` (`session-log/2026-12-17-small-kol-all-code.md`).
-
-## Current state (2026-12-16 — small KOL, the new showcase)
-
-The new showcase (`apps/showcase`, `pnpm showcase`) is a skeleton with one finished page, Accordion, and the tabs Home, Docs, Components (Core and Tools), Blocks, Charts, Theme, Type; the old one is `pnpm showcase:all`. Plan `plan-2026-12-16-small-kol-code.md`: W1 built, W2 to W4 open; the Figma plan starts after it. shadcn decides layout, kolbox the look; no checks in this rebuild; when he only states something, ask before changing it. NOT published: kol-component 0.456.0, kol-theme 0.297.0, kol-workshop 0.59.1, kol-shell 0.172.1, kol-framework 0.89.1, kol-store 0.5.2, kol-folio 0.13.1, kol-content 0.19.2, kol-notes 0.3.2, with tickets to consumers going out at publish (`session-log/2026-12-16-small-kol-new-showcase.md`).
 
 ## Repo standup (2026-06-15)
 

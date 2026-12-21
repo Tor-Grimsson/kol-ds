@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import Link from '../atoms/Link.jsx'
+import Button from '../atoms/Button.jsx'
 
 /**
  * Toast — A short message that floats up for a moment, with one action.
@@ -8,15 +8,15 @@ import Link from '../atoms/Link.jsx'
  *   <ToastHost />
  *
  * @param {ReactNode} [message]   what happened
- * @param {string}    [action]    the words of a link after it
- * @param {Function}  [onAction]  called by the link
+ * @param {string}    [action]    the words of a text Button after it
+ * @param {Function}  [onAction]  called by the button
  */
 export default function Toast({ message, action, onAction }) {
   return (
     <div role="status" data-toast
       className="kol-toast kol-overlay-surface flex items-center gap-3 overflow-clip py-2 pr-3 pl-4">
       <span className="kol-toast-message shrink-0 whitespace-nowrap">{message}</span>
-      {action && <Link onClick={onAction}>{action}</Link>}
+      {action && <Button variant="text" onClick={onAction} className="h-auto! border-0! p-0!">{action}</Button>}
     </div>
   )
 }

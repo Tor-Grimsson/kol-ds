@@ -631,3 +631,101 @@ File: https://www.figma.com/design/n48kE2bJtrFjl7wxst30xH · status: `✓` done+
 - InputMode set 3687:17948 modeTag true/false (label in place of the chevron, value fg-body). Sparkline, WeeklyBars, ProportionBar instances in their tier specimens; WeeklyBars' followers shifted 50.
 - Audit: only the allowed exceptions plus Menu-list gap 0 (MultiSelect columns, code-forced). Nesting 0 fakes on six pages. Port 5455 stopped.
 - Lesson: a plugin script with an empty `while` walking up parents (no step) hangs the call to its deadline; always advance the pointer.
+
+## 2026-12-21 01:14 plan-2026-12-20-menu-parts W1 to W3
+- W1: version "before colour cut 2026-12-21" saved; kol-color cut to the kept set; 29 old variables rebound and removed; about 110 unmatched colours kept and listed in `_local/tmp/320-figma-parts/unmatched-colours.md`; no small collection qualified for removal (each holds unmatched colours or is read by masters).
+- W2 on Atoms-worked: disabled out of _ButtonBase, Button, Toggle; Button inverse; Kbd, Input, Textarea, Checkbox, Switch, Divider, Badge, Avatar, Progress sets, size collections kol-input, kol-textarea, kol-badge, kol-avatar, kol-switch.
+- W3 on Molecules: kol-menu size collection; _MenuRow 3770:11759, _MenuList 3771:11722, MenuPanel 3771:11840 (list 119, panel 135 high, as the code).
+- Close: invalid assets 0; nesting 0 fakes on both pages; audit left with master-off-master-page (pages the brief named), instance-retired-master (audit reads every `_` set as retired), two-value-variant state rest/hover (plan's words) and _MenuRow hover accent fill (kolbox code).
+- Lesson: REST image export renders sets on transparent ground; composite onto #1E1E1E before looking, or white text vanishes.
+
+## 2026-12-21 01:21 plan-2026-12-20-menu-parts 3.4, 3.5 and _MenuRow hover
+- Menu 3778:12159 (section 3778:12140): Button secondary + MenuPanel tertiary, gap 4; closed trigger fill ui/field-hover (#424242 in code), open pressed ui/field; panel hidden when closed.
+- MenuDropdown 3778:12287 (section 3778:12268): Button field 160 wide, iconRight chevron-down, label left; fused MenuPanel 4 below, Grotesk row checkbox+hover (accent and check), Slab row plain.
+- _MenuRow: state rest/hover is now hover false/true; column labels follow.
+- Checks: nesting 0 fakes, invalid assets 0; audit only the known kinds (retired-master false positive, master off master page, _MenuRow hover accent).
+- Lesson: findOne on a hidden instance returns null; edit nested overrides before setting visible false.
+
+## 2026-12-21 02:01 plan-2026-12-20-menu-parts W2 and W3 3.0 to 3.2 (322)
+- W2.1 _MenuList body is slot rows (3783:83059); MenuDropdown open shows the demo's Sans and Serif rows. W2.2 Button chevron after label, 12; open swaps to chevron-up (an instance cannot rotate). W2.3 primary was the inverse look: now ui/field with white ink, icon-ink mode full; inverse label now wired to label.
+- 3.1 ControlSlider 3788:12005 (fader true/false, kol-control-slider sm/lg), Swatch 3788:12944 (showTransparent, selected; kol-swatch 16/20/24/32). 3.2 ButtonGroup 3790:12165 (icons, hover), ToggleGroup 3790:12387 (variant x5). Each in its own section.
+- Stopped before 3.3: Input master has no lead or suffix slot, which InputGroup, SegmentedField, InputSuggest and ButtonSplit typing need first.
+- Checks: invalid assets 0; nesting 0 fakes on Molecules and Atoms-worked; audit left with master-off-master-page (pages the brief named), Button and _ButtonBase two-value state, _ButtonBase retired-master false positive.
+- Lesson: a GRID set's track sizes need {type:'HUG'} with no value, or they come back FIXED 1 and the set clips its variants.
+
+## 2026-12-21 02:38 plan-2026-12-20-menu-parts W3 3.3 to 3.9 (322)
+- Input 3759:411 has prefix and suffix slots (showPrefix, showSuffix, hidden by default); every variant still 160x24.
+- New sets, each in its own section on Molecules: InputGroup 3797:12334, SegmentedField 3797:12448, ToolSplit 3800:12415, ButtonSplit 3800:13254, ButtonExpand 3800:13689, InputSuggest 3801:12900, ControlKnob 3807:13516, ControlKnobGroup 3811:13870, ControlSliderGroup 3805:12992, ControlGroup 3812:14227, SwatchGrid 3807:13340, SwatchStack 3807:13491, ToolRail 3808:14970.
+- New size collections: kol-knob (xs, md, lg), kol-tool-split (md, xs); ControlSliderGroup marks are on kol-control-slider.
+- Knob art comes from the live SVGs via createNodeFromSvg, with var() and currentColor resolved first. It is raw illustration colour.
+- Checks: invalid assets 0. Nesting: 0 fakes on Atoms-worked, and 6 on Molecules, which are false hits because Molecules is not on the script's master-page list. The audit is left with master-off-master-page, the _ButtonBase retired-master false positive, and the 4 empty SegmentedField cells.
+- Lesson: a variable bound to a layer inside a nested instance cannot be rebound or resized from the parent master. Change the size on the nested master instead.
+- Lesson: when a slot and a variant share a name (control, prefix), the audit flags a duplicate property. Give the boolean or the slot its own name.
+
+## 2026-12-21 03:32 plan-2026-12-20-menu-parts W4 4.0 to 4.5 (323)
+- 4.0: Molecules-worked 3815:14144 holds this round's 24 sections; Organisms-worked 3819:20 is new after Organisms. Both pages are kolbox dark.
+- 4.2 IconLoader 3816:85659 and 4.3 MenuSelect 3817:3362 sit on Molecules-worked.
+- 4.4 on Organisms-worked: SpectrumControls (SBSquare 3819:3113, HueStrip 3819:23, AlphaStrip 3819:25, GreyStrip 3819:27), PickerColor 3819:3526, LabeledControlSection 3819:4026, PickerFill 3823:1792 (header, body and footer are slots).
+- 4.5 ObjectControlGradient 3824:1157: kind linear, radial, angular, diamond, mesh, freeform. The first four use native gradient fills; mesh and freeform use a picture of the demo canvas.
+- New Iconset cells: paint-solid, paint-pattern, paint-image, rotate-object-right, dots-hexagonal.
+- Checks: invalid assets 0. Nesting: 0 fakes on all three worked pages, once they count as master pages. Audit errors left are master-off-master-page (the worked pages), the _ButtonBase retired-master false positive, the two-value states on Button and _ButtonBase, the hover fill on _MenuRow, the SegmentedField cells, and the spectrum runs that paint and do not clip (the code draws the handle past the edge).
+- Lesson: node.screenshot of a set alone drops the page's dark ground. Shoot the doc frame instead.
+- Lesson: a layer named like an icon (flag) counts as a fake nested part. Name it after the code's class.
+
+## 2026-12-21 04:50 plan-2026-12-20-menu-parts W1 and W2 (324)
+- W1: version saved first. Removed 68 colour variables. 118 are left: 65 kept, 36 kept with no match, and 17 in the held collections (tone, icon-ink, folio-jacket). There are 0 layers bound to a removed variable on any library or worked page.
+- W2.1: PickerColor triggers are 58. PickerFill stop rows are 240 and the gradient edge rows are 216. SliderStops 3842:2857 and _SliderStopsThumb 3842:2856 are new on Molecules-worked, and the PickerFill instance was swapped to them.
+- W2.2: 42 section strokes removed. Unstyled text was bound to the existing styles or to font/sans.
+- W2.3 and W2.4: added the law 16 kolbox line. audit.js and nesting-check.js now count the worked pages as master pages and treat `_` as a building block. one-source is clean.
+- Checks: invalid assets 0. Nesting: 0 fakes on all three worked pages. Audit: 0 on the acceptance rules. Still open: two-value variants on Button and _ButtonBase (hands-off), and clip-off on SliderStops, the thumb and SBSquare.
+- Lesson: a mode switch on a node resets a bound paint's opacity to 1. SegmentedField's 15% tint shows in dark only; kolbox light paints it solid.
+- Lesson: an instance refuses minWidth and resize on a nested layer. Reach the code's width with HUG plus padding.
+- 05:01 his rulings: new variables status/error-tint (3846:10) and status/success-tint (3846:11). The code has no named token, so each is SegmentedField's color-mix (status 15% over ui/field), made opaque per mode: kolbox dark #533b39 and #324b3b, kolbox light #e5cecf and #d1e1d7. The SegmentedField invalid and valid fills now bind them as one fill, correct in both kolbox modes.
+- SBSquare's clip is off, ruled the same as HueStrip, AlphaStrip and GreyStrip: the handle draws past the edge, as the code. The four are now audit.js EXEMPT lines. The audit on those sets is clean, with 7 exempt.
+
+## 2026-12-21 05:52 plan-2026-12-21-showcase-figma W2 2.1 to 2.5 (328)
+- Version "before simplify 2026-12-21" saved first. The list is `_local/tmp/328-figma-simplify/list.md`.
+- Pages now as the plan writes them: Atoms, Molecules, Organisms (old ids kept), Modules, Iconset, Utilities, Charts, Files, Workbox under Library; Folio under UI Views; the Showcase chapter and its pages, Media, Workshop, Docs and the img pages are gone (15 pages removed).
+- Trashed onto `_trash` with `_`: 115 items in 11 sections, one per source page. Held duplicates stay in `Held:` sections; masters no code names stay in `Ask:` sections, indexed in `ask/README.md`.
+- 2.4: classic shadow styles removed (10), their two uses moved to shadow/float. Pages pinned to classic Dark or Light moved to kolbox. The Input doc frame reads the same before and after in kolbox light and dark.
+- Not done: the Light and Dark colour modes stay. Iconset and Folio pin classic Dark and are hands-off; the mode change there was refused. Text styles stay, since the code still imports every family.
+- 2.5: Charts holds all 18 parts and Files all 4 the live routes name (own Vite on 5291, stopped).
+- Lesson: `_trash` no longer loads in one call; its page mode can still be set without loading it.
+- 06:08 close: invalid assets 0. Nesting fakes Atoms 0, Molecules 9, Organisms 8. Audit errors left: master-off-master-page on Charts (18) and Files (9), since audit.js MASTER_PAGES lacks 3565:69277 and 3565:69278; retired-master on _Button instances in Modal, WalkthroughPanel and RightRailTop, and on QuickLookFrame/pdf on Folio (hands-off), all waiting on his mapping to Button; plus older list-no-gap, two-value and clip-off-sheet on Tab.
+
+## 2026-12-21 06:32 plan-2026-12-21-showcase-figma W2 rulings 1 to 7 (328)
+- 1: audit.js MASTER_PAGES now has Charts, Files and Workbox (3565:69277 to 69279). one-source is clean.
+- 2: the old `_Button` instances now use Button, with the variant taken from the JSX: Modal (8, primary Cancel), WalkthroughPanel (iconOnly chevrons), RightRailTop, ProjectCard 1288:8739 (primary Details, arrow-right) and ReadingSettings 590:20506 (primary Reset defaults). The four Folio QuickLookFrame/pdf instances stay (3391:55124, 55963, 56608, 57253).
+- 3: Cover, Folio and Iconset are kolbox dark. The classic Light and Dark modes stay, and so do Folio's 28 pins, on main's word: apps/folio/index.html still runs `data-theme-variant="classic"`. Nothing new is built on classic. The Input doc pictures are in `_local/tmp/328-figma-simplify/figma/input-kolbox-{dark,light}-after-modes.png`.
+- 5: Glass 1449:4968 is now `_Glass` on `_trash`. 4: text styles untouched.
+- 6: Tab section 3859:7212 widened to 2400, and the 4 sections right of it moved. Menu items slot 3609:1112 has gap spacing/0-5, as `kol-menu-panel`. The fake ButtonGroup and ButtonSplit frames are now instances, and the fakes are in `_trash`.
+- Checks: invalid assets 0 and 0. Nesting: 0 fakes on Atoms 453, Molecules 1947 and Organisms 912. Audit errors left: two-value on Button and _ButtonBase (hands-off) and CloseButton (ask). list-no-gap where the code has gap 0 (DocsToc, RailSection, Tree, Files, RailSwitcher, SearchPopover, CommandOverlay md, type-spec-meta). row-selected-filled on StepList and TreeRow, as the code. clip-off-sheet on SliderStops and its thumb, where the arrow draws past the edge. not-instance-part on the MediaPicker header 3239:15340. retired-master on the Folio pdf instances.
+- 7: all 73 lines of `ask/ids.txt` have a picture, `ask/NN-<name>.png`, and README.md names each one.
+- Lesson: in zsh, `set -- $p` does not split words. Download loops go in a bash script.
+
+## 2026-12-21 07:06 plan-2026-12-21-showcase-figma W3 (329)
+- Built, each in its own section below the Ask rows: Atoms XYPad 3889:2249, FunctionPlot set 3889:2366 (labels), Bezier set 3889:2577 (closed). Molecules AlignmentGrid set 3886:12294 (strips), Eyedropper 3893:12212, VariableLoader set 3893:12469 (loaded), VariablePlayer set 3893:12633 (italic). Organisms PathNodeOverlay 3894:17896, TimeStrip 3894:17963.
+- Skipped as already masters: the 28 molecules of 3.1, the 7 organisms of 3.2, Chart, Files, Schedule, OriginPicker, CanvasRuler, TabsDocument, Timecode, TimelineDock, TypeTester.
+- Stopped, look not in the kept colours: LED, JackSocket, FlipToggle. Stopped, look needs the loaded variable font: GlyphMetrics.
+- Not reached this run: TransformationsPanel, Canvas, CanvasGuides, SelectionMeasure, PaletteGenerator, Stroke, Transport, PhoneRail and the two Sidebar blocks.
+- Checks on Atoms, Molecules, Organisms: invalid assets 0 and 0, nesting fakes 0 (460, 1969, 915 checked). Audit: my two clip-off-sheet errors fixed (xy-pad, loop-track); the 23 left are older (two-value on Button and _ButtonBase, list-no-gap, row-selected-filled, SliderStops, MediaPicker header).
+- Pictures in `_local/tmp/329-figma-w3/figma/01` to `09`. Own Vite on 5292 stopped; `.playwright-mcp/` moved into `_local/tmp/329-figma-w3/`.
+- Lesson: `fetch` does not exist in use_figma, so builder code is pasted inline. A text node made at width 0 needs WIDTH_AND_HEIGHT or it wraps to one letter a line.
+
+## 2026-12-21 08:32 plan-2026-12-21-showcase-figma W3, second run (329)
+- Built, each in its own section, measured live in kolbox dark on my own Vite 5291 (stopped): Organisms Transport set 3899:32102 (playing), SelectionMeasure set 3901:18086 (measure, children slot), CanvasGuides 3901:18139, TransformationsPanel 3904:18315, Stroke set 3905:18733 (nib). Atoms LED set 3906:2443, JackSocket set 3906:2548 (out, active), FlipToggle set 3906:2677 (horizontal, three, value). Molecules GlyphMetrics 3907:12425.
+- kol-color gained ctl/led-red, ctl/led-yellow, ctl/led-green, ctl/led-blue, ctl/hw-cap, ctl/hw-cap-edge, ctl/hw-on-cap, ctl/hw-well, ctl/hw-shade: the code's values in every mode (the same in kolbox dark and light), scopes All.
+- Not reached: Canvas, PaletteGenerator, PhoneRail and the two Sidebar blocks.
+- Departures: Transport has no loop property (loop on and off look the same at rest). Stroke and TransformationsPanel rows are frames named for the code (Row, RailStrokeLine, EndPointsPair, FieldPair), since the FieldPair master has no first, second and trailing slots; the Input stepper is not drawn; end-point dropdowns show the cap icon, not the code's 34x12 line end. GlyphMetrics is drawn in Inter with TG Rot's measured lines, since Figma has no TG Rot; its tiles are frames. LED, JackSocket and FlipToggle shadows and glow are raw effects; hardware labels are unstyled Inter 12; only the sm LED and md jack are built. SelectionMeasure ruler uses font-sets/ui/L6 (comfortable density).
+- Checks: invalid assets 0 and 0 (379 components); nesting fakes 0 (463, 1970, 925). Audit: my FlipToggle clip-off-sheet (10) and LED doc-frame-spill fixed after the run; the errors left are older.
+- Pictures `_local/tmp/329-figma-w3/figma/10` to `18`. `.playwright-mcp/` moved to `_local/tmp/329-figma-w3/playwright-mcp-2/`.
+- Lesson: an outline Button reads as empty in a white-ground screenshot; its ink is the kolbox dark fg. Look in the file, not the capture.
+
+## 2026-12-21 09:00 plan-2026-12-21-showcase-figma W3, third run (329)
+- Built on Organisms, each in its own section, measured live in kolbox dark and light on my own Vite 5291 (stopped): Canvas 3911:20841, PaletteGenerator 3912:18808, PhoneRail 3914:18927 (with PhoneButton set 3914:18879, PhoneHoldButton 3914:18884, PhoneTopBar 3914:18896), Sidebar to icons block 3914:32514 (AppShell + NavRail), Sidebar with sections block 3914:33363 (Rail docked + LabeledControlSection + NavRow + Tree).
+- Stopped: phone-density controls (44-high Input, InputGroup, Button) have no Figma mode, so PhoneRail's body shows desktop rows; PhoneCatalog not built.
+- Departures: PhoneRail 390 and the sections Rail 256 are the code's widths, not law 6's 240. PaletteGenerator's Base and Colors labels are bare text beside Input, as the code (raw-label x3); PickerFill sm drawn as a Swatch; no Input stepper. NavRow count=true master carries a baked selected fill, overridden per instance. Sidebar doc frames 1600, blocks 1280 wide.
+- Light check of the 18 earlier parts: 0 raw solid paints, text and panel colours match the code's light render; no fixes needed.
+- Checks: invalid assets 0 and 0 (385 components); nesting fakes 0 (463, 1970, 975). Audit: my clip-off-sheet on PhoneButton and the spectrum, and the FlipToggle annotation spill, fixed. FlipToggle track clip set off as the code (thumb shadow spills), which trades clip-cuts-shadow for clip-off-sheet; needs his ruling. Older errors left: two-value on Button, _ButtonBase, CloseButton; list-no-gap; row-selected-filled; SliderStops.
+- Pictures `_local/tmp/329-figma-w3/figma/19` to `23`, and `01` to `18` with `-light`. `.playwright-mcp/` moved to `_local/tmp/329-figma-w3/playwright-mcp-3/`.
+- Lesson: picture an unfilled component inside its doc frame; alone, alpha fg text renders invisible.

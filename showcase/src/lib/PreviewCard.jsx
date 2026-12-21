@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react'
-import { Button, CodeBlock, Input, MultiSelect, TabChips } from '@kolkrabbi/kol-component'
+import { CodeBlock, Input, Menu, MenuTrigger, TabsRow, Toggle } from '@kolkrabbi/kol-component'
 import PreviewStage from './PreviewStage.jsx'
 
 /**
@@ -106,7 +106,7 @@ export default function PreviewCard({
   return (
     <div className={`${CHROME[chrome] ?? CHROME.figure} ${CAPS[cap] ?? CAPS.panel}`.trim()}>
       <div className="flex items-center gap-2 border-b border-oq-08 px-3 py-2.5">
-        <TabChips tabs={tabs.map((t) => ({ id: t.key, label: t.label }))} value={tab} onChange={setTab} ariaLabel={tabsLabel} />
+        <TabsRow variant="chip" tabs={tabs.map((t) => ({ id: t.key, label: t.label }))} value={tab} onChange={setTab} ariaLabel={tabsLabel} />
         {description && (
           <>
             <ToolbarDivider />
@@ -115,18 +115,16 @@ export default function PreviewCard({
         )}
         <div className="ml-auto flex items-center gap-2">
           {tab === 'preview' && axes.length > 0 && (
-            <MultiSelect
-              size="xs"
-              groups={axes.map((a) => ({ id: a.id, label: a.label, options: a.options.map((v) => ({ value: v, label: a.labels?.[v] ?? capitalise(v) })) }))}
-              value={Object.fromEntries(axes.map((a) => [a.id, a.value]))}
-              onChange={(id, v) => axes.find((a) => a.id === id)?.set(v)}
+            <Menu size="xs" align="end" closeOnSelect={false}
+              items={axes.flatMap((a, k) => [...(k ? [{ divider: true, key: `d${a.id}` }] : []), { heading: a.label, key: `h${a.id}` }, ...a.options.map((v) => ({ key: `${a.id}:${v}`, label: a.labels?.[v] ?? capitalise(v), checked: v === a.value, onClick: () => a.set(v) }))])}
+              trigger={({ open, props }) => <MenuTrigger {...props} open={open} chevron filled>{axes.map((a) => a.labels?.[a.value] ?? capitalise(a.value)).join(', ')}</MenuTrigger>}
             />
           )}
           {tab === 'preview' && axes.some((a) => a.id === 'ground') && (
             <Input size="xs" className="w-20" placeholder="#" aria-label="Background colour" value={typed} onChange={(e) => typeGround(e.target.value.trim())} />
           )}
           {tab === 'preview' && Examples && (hasMore || all) && (
-            <Button size="xs" variant="ghost" pressed={all} onClick={() => setAll((v) => !v)}>Show all</Button>
+            <Toggle pressed={all} onChange={setAll}>Show all</Toggle>
           )}
           {actions && <div className="flex items-center gap-1">{actions(tab, { ...knobs, all, ground })}</div>}
         </div>

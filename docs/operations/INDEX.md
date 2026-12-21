@@ -20,6 +20,7 @@ Repo machinery — how the KOL packages get versioned, published, eyeballed, and
 | Section | What it covers |
 |---|---|
 | [[01-release/02-shipped-packages\|Shipped packages]] | **THE package list** — every `@kolkrabbi/*` package + current version, one table. Updated with every publish. |
+| [[01-release/05-button-move\|Button move]] | Button's old and new names, and which apps have moved. |
 | [[01-release/INDEX\|01 — Release]] | Changesets → Version PR → CI publish. Add a changeset, merge the auto-opened PR, CI ships to npm. |
 | [[02-workbench/INDEX\|02 — Workbench]] | The Ladle component workbench — render every component × every state in isolation. |
 | [[03-showcase/01-recovery-roadmap\|03 — Showcase]] | The 2026-07-30 review traced to source, and the [[../documentation/01-foundations/07-doc-card-sets|doc + card sets plan]]. |

@@ -4,7 +4,7 @@ import { PlaybackBar } from '@kolkrabbi/kol-component'
 export const title = 'PlaybackBar'
 export const text = 'The bar alone. It holds no media: you pass the time and answer its presses.'
 
-export default function MediaPlaybackBar() {
+export default function Example() {
   const [playing, setPlaying] = useState(false)
   const [time, setTime] = useState(42)
   const [rate, setRate] = useState(1)

@@ -2,7 +2,9 @@ import { useState } from 'react'
 import Button from '../atoms/Button.jsx'
 import Badge from '../atoms/Badge.jsx'
 import ControlsCard from './ControlsCard.jsx'
-import Slider from './Slider.jsx'
+import ControlGroup from './ControlGroup.jsx'
+import ControlSlider from './ControlSlider.jsx'
+import LabeledControl from './LabeledControl.jsx'
 import useAxisAnimation from '../hooks/useAxisAnimation.js'
 
 const FACES = [{ value: 'normal', label: 'Roman' }, { value: 'italic', label: 'Italic' }]
@@ -39,7 +41,7 @@ export default function VariablePlayer({ fontFamily, text = 'Variable', min = 30
     <ControlsCard stacked className={`w-full ${className}`.trim()} options={italic ? FACES : undefined} value={face} onChange={setFace} preview={stage}>
       <div className="flex min-w-0 flex-1 items-center gap-2">
         <Button size="md" iconOnly={playing ? 'pause' : 'play'} aria-label={playing ? 'Pause' : 'Play'} disabled={reduced} onClick={() => setRunning(!running)} />
-        <Slider label="Weight" min={min} max={max} value={weight} onChange={take} displayWidth={4} className="min-w-0 flex-1" />
+        <LabeledControl horizontal labelWidth="fit-content" label="Weight" className="min-w-0 flex-1"><ControlGroup aria-label="Weight" min={min} max={max} value={weight} onChange={take} chars={4}><ControlSlider /></ControlGroup></LabeledControl>
       </div>
     </ControlsCard>
   )

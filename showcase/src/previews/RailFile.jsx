@@ -9,7 +9,7 @@ export default function RailFilePreview() {
   const [file, setFile] = useState(FILE)
   return (
     <>
-      <Button size="xs" pressed={open} onClick={() => setOpen(!open)}>File</Button>
+      <Button size="xs" aria-expanded={open} onClick={() => setOpen(!open)}>File</Button>
       {open && (
         <RailFile file={file} onClose={() => setOpen(false)} onRename={(name) => setFile({ ...file, name })}
           onTags={(tags) => setFile({ ...file, tags })} onNote={(note) => setFile({ ...file, note })}

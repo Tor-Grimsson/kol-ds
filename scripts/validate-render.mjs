@@ -3,7 +3,7 @@
  * validate-render.mjs — what the apps actually RENDER, measured (pnpm validate:render).
  *
  * The static gates read source; these read the page. Each app under apps/ is served on its own free port from 5291 up
- * (started here, killed here, the apps in parallel), every route in ROUTES is opened in both Styles (Default, Kolbox) and
+ * (started here, killed here, the apps in parallel), every route in ROUTES is opened in both Styles (Classic, Kolbox) and
  * both modes (light, dark), at desktop (1440) and phone (390). Each view first proves its Style (scripts/lib/style.mjs): an
  * app that ignores the setting fails as STYLE and is not measured. Required before a publish
  * (plan-2026-09-29-apps-review D1; Styles, faces and paint added by plan-2026-12-13-checks-that-see W2, after 50 green
@@ -23,7 +23,7 @@
  *       `.kol-eyebrow`) paint the same fill and ink.
  *   R4  FACES (desktop) — every painted text node's face (the first family of its computed font-family) is one the
  *       active Style's type set names, read on :root in that Style: the families (`--kol-font-family-*`) and every
- *       UI role font (`--kol-ctl-font`, `--kol-ui-*-font`, `--kol-type-*-font`: Default sets them to the mono, Kolbox to the sans). The mono
+ *       UI role font (`--kol-ctl-font`, `--kol-ui-*-font`, `--kol-type-*-font`: Classic sets them to the mono, Kolbox to the sans). The mono
  *       (`--kol-font-family-mono`) is allowed in code (`code`, `pre`, `kbd`, `samp`, the code editor) in both Styles.
  *   R5  PAINT (desktop) — every painted background, border and text colour equals a value the active Style's tokens give
  *       (every `--kol-*` and `--ui-*` kol-theme declares, read on :root in the element's mode), or a token's colour at

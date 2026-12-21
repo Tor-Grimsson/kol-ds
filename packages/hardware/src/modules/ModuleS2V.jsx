@@ -2,7 +2,7 @@ import { Divider } from '@kolkrabbi/kol-component'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import JackSocket from '../indicators/JackSocket.jsx'
 import LabeledJack from '../indicators/LabeledJack.jsx'
-import IconButton from '../switches/IconButton.jsx'
+import LedKey from '../switches/LedKey.jsx'
 
 const MODES = [
   { value: 'bar', icon: 'gen-gradient', label: 'Bar' },
@@ -16,7 +16,7 @@ function IconSelect({ value, onChange, items, columns = 2, iconComponent }) {
   return (
     <div style={{ display: 'grid', gridTemplateColumns: `repeat(${columns}, 1fr)`, gap: 6 }}>
       {items.map(item => (
-        <IconButton
+        <LedKey
           key={item.value}
           iconComponent={iconComponent}
           icon={item.icon}

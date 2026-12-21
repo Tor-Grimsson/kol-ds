@@ -28,7 +28,7 @@ here when it is found or made.
 |---|---|---|
 | `pointer` | it can be clicked | every clickable control — buttons, rows, chips, tabs |
 | `default` | nothing to do here | static chrome that sits inside a clickable area |
-| `text` | it can be typed in | `Input`, `SearchInput` |
+| `text` | it can be typed in | `Input` |
 | `move` | drag it to move it | editor canvas layers, `PathNodeOverlay` |
 | `grab` | it can be picked up | `CurveOverlay`, `SelectionOverlay`, `TimelineDock`, `CollectionTable`, the deck editor, the kinetic panel |
 | `grabbing` | it is being dragged | the deck editor, the editor canvas, `SignalScope` |

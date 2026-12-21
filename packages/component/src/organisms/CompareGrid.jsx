@@ -67,11 +67,11 @@ export default function CompareGrid({ items = [], labels = { a: 'A', b: 'B' }, d
   return (
     <div className={`flex flex-col gap-6 ${className}`.trim()}>
       <div className="flex flex-wrap items-center gap-4">
-        <ToggleGroup track ariaLabel="Size" value={size} onChange={setSize} options={SIZES.map((v) => ({ value: v, label: String(v) }))} size="xs" />
+        <ToggleGroup ariaLabel="Size" value={size} onChange={setSize} options={SIZES.map((v) => ({ value: v, label: String(v) }))} size="xs" />
         <ToggleGroup ariaLabel="Ground" options={GROUNDS} value={ground} onChange={setGround} />
         <Toggle icon="grid" label="Guide" title="Keyline guide" pressed={guide} onChange={setGuide} size="xs" />
         {hasStates && (
-          <ToggleGroup track
+          <ToggleGroup
             ariaLabel="Show"
             value={filter}
             onChange={setFilter}

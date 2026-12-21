@@ -44,7 +44,7 @@ export default function PageControls({ toggles, views = [], count, jump, legend,
             </div>
           )}
           {views.map((v) => (
-            <ToggleGroup track key={v.label} ariaLabel={v.label} size="xs" value={v.value} onChange={v.onChange} options={v.options} />
+            <ToggleGroup key={v.label} ariaLabel={v.label} size="xs" value={v.value} onChange={v.onChange} options={v.options} />
           ))}
           {count != null && <span className="kol-mono-12 text-meta ml-auto">{count}</span>}
         </div>

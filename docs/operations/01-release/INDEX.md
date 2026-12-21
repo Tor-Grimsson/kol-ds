@@ -18,6 +18,7 @@ tags:
 related:
   - "[[02-shipped-packages|shipped packages]]"
   - "[[04-retirements|retirements]]"
+  - "[[05-button-move|button move]]"
   - "[[../../documentation/00-overview/09-what-checks-see|what checks see]]"
   - "[[../06-workflows/06-versioning-testing|versioning & testing]]"
   - "[[../06-workflows/05-distribution|distribution]]"

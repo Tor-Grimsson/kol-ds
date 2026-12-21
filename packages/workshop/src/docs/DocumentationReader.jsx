@@ -1,7 +1,7 @@
 import { Fragment, useContext, useEffect, useMemo, useState } from 'react'
 import { useParams, Link, useNavigate } from 'react-router-dom'
 import { CodeBlock, Divider, IconLoader, Table, useScrollSpy } from '@kolkrabbi/kol-component'
-import { ShellTocContext, RightRail, SHELL_SCROLL_ROOT } from '../shell/index.js'
+import { ShellTocContext, RightRail, SHELL_SCROLL_ROOT } from '@kolkrabbi/kol-shell'
 import { useTagMode } from '../tags/index.js'
 import TagPath from '../tags/TagPath.jsx'
 import { parseDocsMarkdown, isIndexFile } from '@kolkrabbi/kol-markdown'

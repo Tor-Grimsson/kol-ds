@@ -21,7 +21,7 @@ export default function SourceCard({ code, title, meta, status, message, detail,
       {message && <p className="kol-app-body text-fg-96 mt-5">{message}</p>}
       {detail && <p className="kol-app-hint text-fg-64 mt-2 max-w-[34ch]">{detail}</p>}
       {children && <div className="flex flex-col gap-3 self-stretch mt-5 min-w-0">{children}</div>}
-      {action && <Button tone="sunken" size="xs" className="mt-4" onClick={onAction}>{action}</Button>}
+      {action && <Button variant="primary" size="xs" className="mt-4" onClick={onAction}>{action}</Button>}
     </section>
   )
 }

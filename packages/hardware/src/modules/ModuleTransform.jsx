@@ -1,7 +1,7 @@
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import JackSocket from '../indicators/JackSocket.jsx'
 import LabeledJack from '../indicators/LabeledJack.jsx'
-import PanelKnob from '../value/Knob.jsx'
+import PanelKnob from '../value/KnobPanel.jsx'
 
 /**
  * ModuleTransform — The body of the Transform module. 2D/3D transform on points signals 8HP — translate, scale, rotate XYZ with CV inputs X/Y rotation simulates 3D via projection

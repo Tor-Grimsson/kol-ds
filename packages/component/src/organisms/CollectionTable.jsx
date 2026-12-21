@@ -1,8 +1,8 @@
+import Input from '../atoms/Input.jsx'
 import { useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import Button from '../atoms/Button.jsx'
-import SearchInput from '../molecules/SearchInput.jsx'
 import Checkbox from '../atoms/Checkbox.jsx'
 import Rail from './Rail.jsx'
 import FieldRow, { StatusChip } from '../molecules/FieldRow.jsx'
@@ -11,7 +11,7 @@ import Table from './Table.jsx'
 import MediaLibrary from './MediaLibrary.jsx'
 import usePointerSort from '../hooks/usePointerSort.js'
 
-const ToolbarIcon = ({ name, label, onClick, active = false, triggerClassName }) => (
+const ToolbarIcon = ({ name, scale, label, onClick, active = false, triggerClassName }) => (
   <Tooltip label={label} placement="bottom" triggerClassName={triggerClassName}>
     <button
       type="button"
@@ -20,7 +20,7 @@ const ToolbarIcon = ({ name, label, onClick, active = false, triggerClassName })
       onClick={onClick}
       className={`inline-flex cursor-pointer rounded-sm border-0 p-0.5 transition-colors duration-150 ${active ? 'bg-ui-field text-emphasis' : 'bg-transparent text-oq-64 hover:text-emphasis'}`}
     >
-      <IconLoader name={name} size={20} />
+      <IconLoader name={name} scale={scale} size={20} />
     </button>
   </Tooltip>
 )
@@ -41,7 +41,7 @@ const ToolbarIcon = ({ name, label, onClick, active = false, triggerClassName })
  * optional `type` this organism resolves before handing them down:
  *   'title'  → truncating cell + hover-reveal open affordance (opens the panel)
  *   'status' → StatusChip; column carries `options` + `onStatusChange(row, v)`
- *   'select' → Dropdown;   column carries `options` + `onSelectChange(row, v)`
+ *   'select' → MenuDropdown;   column carries `options` + `onSelectChange(row, v)`
  *   'thumb'  → small fixed-aspect thumbnail (row[accessor] = {thumb|url, name})
  *
  * Reorder is a ~50-line pointer sort (the brief's call: util before any
@@ -224,16 +224,7 @@ export default function CollectionTable({
           {onSortToggle && <ToolbarIcon name="arrows-vertical" label="Sort" active={sortActive} onClick={onSortToggle} />}
           {onFilterToggle && <ToolbarIcon name="filter-lines" label="Filter" active={filterActive} onClick={onFilterToggle} />}
           {onQueryChange && (searchOpen || query ? (
-            <SearchInput
-              autoFocus
-              size="xs"
-              className="w-56"
-              value={query ?? ''}
-              onChange={(e) => onQueryChange(e?.target ? e.target.value : e)}
-              placeholder={searchPlaceholder}
-              onClear={() => { onQueryChange(''); setSearchOpen(false) }}
-              onBlur={() => { if (!query) setSearchOpen(false) }}
-            />
+            <Input type="search" autoFocus className="w-56" value={query ?? ''} onChange={(e) => onQueryChange(e?.target ? e.target.value : e)} placeholder={searchPlaceholder} onClear={() => { onQueryChange(''); setSearchOpen(false) }} onBlur={() => { if (!query) setSearchOpen(false) }} />
           ) : (
             <ToolbarIcon name="search" label="Search" onClick={() => setSearchOpen(true)} />
           ))}
@@ -277,7 +268,7 @@ export default function CollectionTable({
               <ToolbarIcon name="more" label="More" onClick={() => onOverflow(record)} />
             )}
             {onPreview && (
-              <ToolbarIcon name="play-solid" label="Preview" onClick={() => onPreview(record)} />
+              <ToolbarIcon name="play-solid" scale="large" label="Preview" onClick={() => onPreview(record)} />
             )}
             {saveState != null && <span className="kol-helper-10 text-meta truncate leading-normal">{saveState}</span>}
             {onPublish && (

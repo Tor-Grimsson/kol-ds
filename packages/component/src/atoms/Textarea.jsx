@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef } from 'react'
 import { IconLoader } from '@kolkrabbi/kol-icons'
+import { warnOnce } from './buttonOldNames.jsx'
 
 const grow = (ta) => {
   if (ta && ta.scrollHeight > ta.clientHeight) ta.style.height = `${ta.scrollHeight + ta.offsetHeight - ta.clientHeight}px`
@@ -11,8 +12,8 @@ const grow = (ta) => {
  * @param {string}              [value]             the text
  * @param {Function}            [onChange]          called with the event on every key
  * @param {string}              [placeholder]       the words shown while it is empty
- * @param {'filled'|'outline'}  [variant='filled']  filled, or a border only
- * @param {'xs'|'sm'|'md'|'lg'} [size='xs']         the text size and the spacing
+ * @param {'primary'|'outline'} [variant='primary'] the field's fill, or a line with no fill; while you type, the blue line with no fill
+ * @param {'xs'|'sm'|'md'|'lg'} [size='xs']         the text, line height, spacing and corner; never the width, which comes from where it stands
  * @param {number}              [rows=3]            how many lines it shows before it grows with the text
  * @param {'both'|'y'}          [axis='both']       the directions its corner drags in
  * @param {boolean}             [disabled=false]    cannot be changed
@@ -22,7 +23,7 @@ const grow = (ta) => {
 export default function Textarea({
   value,
   onChange,
-  variant = 'filled',
+  variant = 'primary',
   size = 'xs',
   rows,
   axis = 'both',
@@ -31,7 +32,8 @@ export default function Textarea({
   className = '',
   ...props
 }) {
-  const resolvedVariant = variant === 'ghost' ? 'outline' : variant
+  if (variant === 'filled') warnOnce('Textarea:filled', 'Textarea: variant="filled" is now variant="primary"')
+  const resolvedVariant = variant === 'ghost' ? 'outline' : variant === 'primary' ? 'filled' : variant
   const ref = useRef(null)
   useLayoutEffect(() => grow(ref.current), [value])
 

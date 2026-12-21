@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { GameArchiveTable } from '@kolkrabbi/kol-chess'
 import * as chessData from '../data/sample-games.js'
-import { Icon } from '@kolkrabbi/kol-icons'
+import { IconLoader } from '@kolkrabbi/kol-icons'
 import PageHeader from './PageHeader'
 import { queueGame } from '../lib/gameHandoff'
 import PasteGame from './PasteGame'
@@ -45,7 +45,7 @@ export default function DatabasePage() {
             className="inline-flex items-center gap-1"
           >
             kol-scrape
-            <Icon name="external-link" size={12} />
+            <IconLoader name="external-link" size={12} />
           </a>{' '}
           → monthly JSON shards on the CDN.
         </p>

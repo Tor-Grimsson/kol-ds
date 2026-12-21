@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import Button from '../atoms/Button.jsx'
 import Input from '../atoms/Input.jsx'
-import SearchInput from '../molecules/SearchInput.jsx'
 import LabeledControl from '../molecules/LabeledControl.jsx'
 import NavRow from '../molecules/NavRow.jsx'
 import RailHeader from '../molecules/RailHeader.jsx'
@@ -53,7 +52,7 @@ export default function RailModules({ modules, rows, caseHp, totalHp, defs = {},
 
   const search = (
     <div className="px-4 pb-3">
-      <SearchInput placeholder="Search…" value={searchText} onChange={(e) => setSearchText(e.target.value)} />
+      <Input type="search" placeholder="Search…" value={searchText} onChange={(e) => setSearchText(e.target.value)} />
     </div>
   )
 

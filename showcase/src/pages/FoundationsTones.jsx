@@ -1,9 +1,8 @@
 import { useState } from 'react'
-import {
-  Button, Dropdown, IconFrame, Input, SearchInput, SettingsChoice, SettingsSwitch, ToggleGroup,
-} from '@kolkrabbi/kol-component'
+import { Button, Dropdown, IconFrame, Input, Switch, ToggleGroup } from '@kolkrabbi/kol-component'
 import { ThemeToggle } from '@kolkrabbi/kol-framework'
-import { DocHeader, DocSection, usePageMeta } from '@kolkrabbi/kol-workshop'
+import { DocHeader, DocSection } from '@kolkrabbi/kol-workshop'
+import { usePageMeta } from '@kolkrabbi/kol-shell'
 import { relatedDocs } from '../nav/vault.js'
 
 /**
@@ -77,15 +76,15 @@ export default function FoundationsTones() {
           </Row>
           <Row label="Dropdowns">
             <Dropdown className="w-40" size="xs" options={opts(['1:1', '4:5', '16:9'])} value={aspect} onChange={setAspect} aria-label="Aspect" />
-            <div className="w-40"><SettingsChoice options={['1:1', '4:5', '16:9']} value={aspect} onChange={setAspect} ariaLabel="Aspect (SettingsChoice)" /></div>
+            <div className="w-40"><Dropdown options={['1:1', '4:5', '16:9']} value={aspect} onChange={setAspect} ariaLabel="Aspect" className="w-full" /></div>
           </Row>
           <Row label="Fields">
             <div className="w-56"><Input size="xs" value={text} onChange={(e) => setText(e.target.value)} placeholder="Input" /></div>
-            <div className="w-56"><SearchInput size="xs" value={text} onChange={(e) => setText(e.target.value)} placeholder="Search" /></div>
+            <div className="w-56"><Input type="search" value={text} onChange={(e) => setText(e.target.value)} placeholder="Search" /></div>
           </Row>
           <Row label="Toggles">
             <ToggleGroup ariaLabel="View" value={view} onChange={setView} options={[{ value: 'grid', icon: 'grid', ariaLabel: 'Grid view' }, { value: 'list', icon: 'view-list', ariaLabel: 'List view' }]} />
-            <SettingsSwitch on={on} onChange={setOn} />
+            <Switch size="sm" checked={on} onChange={setOn} />
           </Row>
           </div>
         </div>

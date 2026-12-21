@@ -11,7 +11,7 @@ const SEATS = [
   { value: 'studio', label: 'Studio', description: 'Any number, with their own spaces.' },
 ]
 
-export default function RadioGroupChoice() {
+export default function Example() {
   const [seat, setSeat] = useState('team')
   return (
     <RadioGroup

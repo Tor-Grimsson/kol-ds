@@ -38,7 +38,7 @@ const Tile = ({ fen, label, verb, onClick }) => (
   <div className="flex min-w-0 flex-col gap-3">
     <Thumb fen={fen ?? 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR'} />
     <p className="kol-ui-row truncate text-fg-80">{label}</p>
-    <Button variant="secondary" size="xs" className="w-full" onClick={onClick}>{verb}</Button>
+    <Button variant="primary" size="xs" className="w-full" onClick={onClick}>{verb}</Button>
   </div>
 )
 
@@ -70,7 +70,7 @@ export default function Home() {
     { header: 'Result', render: (g) => RESULT_LABEL[g.playerResult] ?? g.playerResult },
     { header: 'Moves', render: (g) => movesOf(g.pgn) },
     { header: 'Date', render: (g) => dateOf(g) },
-    { header: '', width: 96, render: (g) => <Button variant="secondary" size="xs" onClick={(e) => { e.stopPropagation(); load(g) }}>Review</Button> },
+    { header: '', width: 96, render: (g) => <Button variant="primary" size="xs" onClick={(e) => { e.stopPropagation(); load(g) }}>Review</Button> },
     { header: '', width: 48, render: (g) => <Button iconOnly={starred.includes(g.id) ? 'star-solid' : 'star'} aria-label="Star" onClick={(e) => { e.stopPropagation(); toggleStar(g.id) }} /> },
   ]
 
@@ -103,10 +103,10 @@ export default function Home() {
                   <div className="grid gap-6 md:grid-cols-[240px_repeat(3,minmax(0,1fr))]">
                     <div className="flex flex-col gap-3">
                       <h2 className="kol-ui-title text-surface-on-primary">Play</h2>
-                      <ToggleGroup track ariaLabel="Time control" options={CONTROLS.map((id) => ({ value: id, label: id }))} value={control} onChange={setControl} />
+                      <ToggleGroup ariaLabel="Time control" options={CONTROLS.map((id) => ({ value: id, label: id }))} value={control} onChange={setControl} />
                       <Button variant="accent" size="md" className="w-full" onClick={() => go('play', { act: 'new', control })}>Start game</Button>
-                      <Button variant="secondary" size="xs" className="w-full" onClick={() => go('play')}>Play the bot</Button>
-                      <Button variant="secondary" size="xs" className="w-full" onClick={() => go('play')}>Play an engine</Button>
+                      <Button variant="primary" size="xs" className="w-full" onClick={() => go('play')}>Play the bot</Button>
+                      <Button variant="primary" size="xs" className="w-full" onClick={() => go('play')}>Play an engine</Button>
                     </div>
                     <Tile fen={latest ? finalFen(latest.pgn) : undefined} label={latest ? `vs ${latest.opponent?.username}` : 'Reading the archive…'} verb="Review game" onClick={() => load(latest)} />
                     <Tile label={LESSONS[0]?.title} verb="Next lesson" onClick={() => go('database')} />

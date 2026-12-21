@@ -3,8 +3,8 @@ import { IconLoader } from '@kolkrabbi/kol-icons'
 import JackSocket from '../indicators/JackSocket.jsx'
 import LabeledJack from '../indicators/LabeledJack.jsx'
 import LED from '../indicators/LED.jsx'
-import PanelKnob from '../value/Knob.jsx'
-import Toggle from '../switches/Toggle.jsx'
+import PanelKnob from '../value/KnobPanel.jsx'
+import LedToggle from '../switches/LedToggle.jsx'
 
 /**
  * ModuleMaths — The body of the Maths module. Dual function generator + dual attenuverter + utility bus 8HP. Ch1+Ch4: rise/fall/cycle/vari-response with CV. Ch2+Ch3: attenuverters. SUM/OR/INV outputs.
@@ -92,7 +92,7 @@ export default function ModuleMaths({ rise1, fall1, cycle1, vari1, rise2, fall2,
 
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'space-between', gap: 3, flex: 1 }}>
         <div style={{ display: 'flex', gap: 4, alignItems: 'center' }}>
-          <Toggle value={cycle1} onChange={onCycle1} label="cyc" size="sm" />
+          <LedToggle value={cycle1} onChange={onCycle1} label="cyc" size="sm" />
           <LabeledJack {...kit} type="in" port="sig1" moduleId={id} active={sig1Conn} signalRef={sig1Ref} label="in" />
           <LabeledJack {...kit} type="in" port="trig1" moduleId={id} active={trig1Conn} signalRef={trig1Ref} label="trig" />
         </div>
@@ -148,7 +148,7 @@ export default function ModuleMaths({ rise1, fall1, cycle1, vari1, rise2, fall2,
         <div style={{ display: 'flex', gap: 4, alignItems: 'center' }}>
           <LabeledJack {...kit} type="in" port="trig2" moduleId={id} active={trig2Conn} signalRef={trig2Ref} label="trig" />
           <LabeledJack {...kit} type="in" port="sig2" moduleId={id} active={sig2Conn} signalRef={sig2Ref} label="in" />
-          <Toggle value={cycle2} onChange={onCycle2} label="cyc" size="sm" />
+          <LedToggle value={cycle2} onChange={onCycle2} label="cyc" size="sm" />
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 16 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 3 }}>

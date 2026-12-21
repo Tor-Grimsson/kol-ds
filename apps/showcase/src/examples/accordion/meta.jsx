@@ -1,12 +1,9 @@
-import {
-  Accordion,
-  AccordionPanel,
-} from '@kolkrabbi/kol-component'
+import { Accordion, AccordionPanel } from '@kolkrabbi/kol-component'
 
 export const title = 'Meta'
 export const text = 'Use `meta` for a short note beside the title.'
 
-export default function AccordionMeta() {
+export default function Example() {
   return (
     <Accordion className="w-full max-w-md">
       <AccordionPanel title="Overview" meta="2 min">

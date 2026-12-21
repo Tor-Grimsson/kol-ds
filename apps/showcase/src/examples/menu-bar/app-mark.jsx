@@ -16,7 +16,7 @@ const ITEMS = [
   { label: 'Settings…', kbd: '⌘,' },
 ]
 
-export default function MenuBarAppMark() {
+export default function Example() {
   return (
     <div className="flex h-96 w-full items-start self-stretch">
       <Menu items={ITEMS} minWidth={196} aria-label="Main menu"

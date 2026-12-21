@@ -2,7 +2,7 @@ import { Skeleton } from '@kolkrabbi/kol-component'
 
 export const title = 'Card'
 
-export default function SkeletonCard() {
+export default function Example() {
   return (
     <div className="flex w-60 flex-col gap-3">
       <Skeleton className="aspect-video w-full rounded-[var(--kol-radius-12)]" />

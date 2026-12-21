@@ -2,7 +2,7 @@ import { Spinner } from '@kolkrabbi/kol-component'
 
 export const title = 'Spinner size'
 
-export default function SpinnerSize() {
+export default function Example() {
   return (
     <div className="flex items-center gap-6">
       <Spinner size={12} />

@@ -5,7 +5,7 @@ export const title = 'Locked'
 export const text = 'Turn `interactive` off and the lines only show.'
 export const height = 480
 
-export default function CanvasGuidesLocked() {
+export default function Example() {
   const box = useRef(null)
   const [guides, setGuides] = useState({ h: [270], v: [180, 900] })
   const [locked, setLocked] = useState(true)

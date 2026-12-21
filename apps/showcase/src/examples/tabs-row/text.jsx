@@ -6,7 +6,7 @@ export const text = 'Plain words, the lit one bright.'
 
 const TABS = ['Day', 'Week', 'Month', 'Year'].map((label) => ({ id: label, label }))
 
-export default function TabsRowText() {
+export default function Example() {
   const [tab, setTab] = useState('Week')
   return <TabsRow variant="text" size="md" tabs={TABS} value={tab} onChange={setTab} />
 }

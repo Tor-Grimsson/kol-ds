@@ -1,10 +1,9 @@
 import { Component as ReactComponent, Suspense, lazy, useEffect, useState } from 'react'
 import { BrowserRouter, Navigate, Outlet, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { SiteLayout, WebsiteLayout, useWorkView } from '@kolkrabbi/kol-framework'
-import { WorkViewToggle } from '@kolkrabbi/kol-content'
-import { VariantsControl, useScrollSpy } from '@kolkrabbi/kol-component'
-import { AppShell } from '@kolkrabbi/kol-shell'
-import { ShellLayout } from '@kolkrabbi/kol-workshop'
+import { Input, ToggleGroup, VariantsControl, useScrollSpy } from '@kolkrabbi/kol-component'
+import { AppShell, ShellLayout } from '@kolkrabbi/kol-shell'
+
 import { VOYAGER } from 'layouts-fixture'
 import { PAGE_INFO } from '../../../showcase/src/nav/placements.js'
 import { loadPage, peekPage } from './pages.jsx'
@@ -142,7 +141,12 @@ function Shell({ f }) {
 
 function WorkTools() {
   const { viewMode, setViewMode, searchQuery, setSearchQuery } = useWorkView()
-  return <WorkViewToggle className="max-sm:[&>:last-child]:hidden" view={viewMode} onView={setViewMode} query={searchQuery} onQuery={setSearchQuery} listIcon="view-list" />
+  return (
+    <div className="flex items-center gap-3">
+      <ToggleGroup size="md" ariaLabel="View" value={viewMode} onChange={setViewMode} options={[{ value: 'shelf', label: 'Shelf', icon: 'book-open' }, { value: 'list', label: 'List', icon: 'view-list' }]} />
+      <Input type="search" expanding onClear={() => setSearchQuery('')} size="md" value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} aria-label="Search projects" className="max-sm:hidden" />
+    </div>
+  )
 }
 
 function Website({ f }) {

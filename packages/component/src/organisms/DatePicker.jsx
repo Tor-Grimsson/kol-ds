@@ -22,11 +22,10 @@ import { toDate } from '../utilities/calendarDates.js'
  * @param {'start'|'end'}       [align='end']      the button's edge the menu lines up with
  * @param {number}              [minWidth=224]     the menu's least width
  * @param {'xs'|'md'}           [size='xs']        the button's height, 24 or 32
- * @param {string}              [variant]          passed to the button
  */
 export default function DatePicker({
   groups = [], value, onChange, date, onDate, range = false, min, max, label, placeholder = 'Pick a date',
-  icon = 'calendar', iconComponent, compare, align = 'end', minWidth = 224, size, variant,
+  icon = 'calendar', iconComponent, compare, align = 'end', minWidth = 224, size,
 }) {
   const items = [
     ...groups.flatMap((g, i) => [
@@ -35,7 +34,7 @@ export default function DatePicker({
     ]),
     ...(compare ? [{ divider: true }, { key: 'compare', label: compare.label, kbd: compare.kbd, onClick: compare.onClick }] : []),
   ]
-  const trigger = (text) => ({ open, props }) => <MenuTrigger open={open} icon={icon} iconComponent={iconComponent} size={size} variant={variant} filled={!!onDate} {...props}>{text}</MenuTrigger>
+  const trigger = (text) => ({ open, props }) => <MenuTrigger open={open} icon={icon} iconComponent={iconComponent} size={size} filled={!!onDate} {...props}>{text}</MenuTrigger>
   if (groups.length > 0 && !onDate) return <Menu align={align} minWidth={minWidth} offset={8} items={items} trigger={trigger(label)} />
   const day = (d) => (d ? toDate(d).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) : '')
   const picked = range ? (date?.from ? `${day(date.from)}${date.to ? ` – ${day(date.to)}` : ''}` : '') : day(date)

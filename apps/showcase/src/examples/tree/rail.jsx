@@ -18,7 +18,7 @@ const ITEMS = [
   { id: 'readme', label: 'README.md' },
 ]
 
-export default function TreeRail() {
+export default function Example() {
   const [picked, setPicked] = useState('page')
   return (
     <div className="flex h-80 w-full overflow-hidden rounded-[var(--kol-radius-12)] border border-fg-08">

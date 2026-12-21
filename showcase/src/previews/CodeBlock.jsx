@@ -9,7 +9,7 @@ export default function CodeBlockPreview({ size = 'md' }) {
     <CodeBlock language="jsx" size={size}>{`import { Button } from '@kolkrabbi/kol-component'
 
 export default function Save() {
-  return <Button tone="accent">Save changes</Button>
+  return <Button variant="accent">Save changes</Button>
 }`}</CodeBlock>
   )
 }

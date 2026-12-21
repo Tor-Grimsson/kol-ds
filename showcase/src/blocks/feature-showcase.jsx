@@ -1,4 +1,4 @@
-import { FeaturesCardSection, Button } from '@kolkrabbi/kol-component'
+import { SectionCards, Button } from '@kolkrabbi/kol-component'
 
 export const meta = {
   title: 'Feature showcase',
@@ -31,17 +31,17 @@ const FEATURES = [
 
 export default function FeatureShowcase() {
   return (
-    <FeaturesCardSection
+    <SectionCards
       sectionClassName="px-6 py-12 md:px-10"
-      headerLabel="Everything you need to ship"
-      headerDescription="A production-ready toolkit that scales from a single button to a full marketing page — no design debt, no divergence."
+      headline="Everything you need to ship"
+      body="A production-ready toolkit that scales from a single button to a full marketing page — no design debt, no divergence."
       features={FEATURES}
       headerClassName="w-full pt-4"
-      ctasClassName="pt-10 pb-4"
-      ctas={
+      actionsClassName="pt-10 pb-4"
+      actions={
         <>
           <Button variant="accent" size="xs" href="#docs">Read the docs</Button>
-          <Button variant="primary" size="xs" href="#components">Browse components</Button>
+          <Button variant="inverse" size="xs" href="#components">Browse components</Button>
         </>
       }
     />

@@ -4,7 +4,7 @@ import { Checkbox } from '@kolkrabbi/kol-component'
 export const title = 'Description'
 export const text = 'Say what the choice means with `description`.'
 
-export default function CheckboxDescription() {
+export default function Example() {
   const [on, setOn] = useState(true)
   return (
     <Checkbox

@@ -19,6 +19,6 @@ const ITEMS = [
   { id: 'package', label: 'package.json' },
 ]
 
-export default function TreeBasic() {
+export default function Example() {
   return <Tree items={ITEMS} defaultOpen={['src', 'components', 'icons']} className="w-72" />
 }

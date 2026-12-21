@@ -1,7 +1,7 @@
 export const title = 'Pull-out'
 export const text = 'A line lifted out of the text, between two rules, to stop the eye.'
 
-export default function RichTextPullOut() {
+export default function Example() {
   return (
     <div className="kol-prose w-full max-w-md">
       <p>The room was small enough that every print had to earn its wall.</p>

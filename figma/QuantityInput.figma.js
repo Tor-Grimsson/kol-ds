@@ -1,5 +1,5 @@
 // url=https://www.figma.com/design/n48kE2bJtrFjl7wxst30xH/library--kol-ds-ui?node-id=659-20591
-// source=packages/component/src/molecules/QuantityInput.jsx
+// source=packages/component/src/molecules/Stepper.jsx
 // component=QuantityInput
 import figma from 'figma'
 // variant float (the capsule, hugs its value); default with controls chevron, split or field (Button, Input sm with the unit as suffix, Button)

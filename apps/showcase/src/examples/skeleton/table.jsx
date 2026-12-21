@@ -3,7 +3,7 @@ import { Skeleton } from '@kolkrabbi/kol-component'
 export const title = 'Table'
 export const text = 'Rows of a Table while they load, one bar for each cell.'
 
-export default function SkeletonTable() {
+export default function Example() {
   return (
     <div className="flex w-full max-w-md flex-col">
       {[0, 1, 2, 3, 4].map((i) => (

@@ -10,7 +10,7 @@ const TOC = [
   { id: 'toc-shipping', label: 'Shipping' },
 ]
 
-export default function DocsTocBasic() {
+export default function Example() {
   return (
     <div className="flex w-full max-w-lg gap-6">
       <div data-toc-basic className="kol-field-description scrollbar-none h-56 flex-1 overflow-y-auto">

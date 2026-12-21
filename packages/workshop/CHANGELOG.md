@@ -1,5 +1,18 @@
 # @kolkrabbi/kol-workshop
 
+## 0.60.0 — 2026-12-21
+
+- BREAKING: the old names are gone: `RailRow`, `RailSection`, `ShellSidebar`, and the docs shell names, which are in kol-shell. Each one's replacement is in `docs/operations/01-release/04-retirements.md` under Dropped 2026-12-20.
+- The docs shell (ShellLayout, ShellRail, RightRail and their contexts) is in kol-shell, under the same names. The names here point there and go with the other old names.
+- `RailRow` and `RailSection` are NavRow from kol-component; the old names warn. The Rails draw as before.
+- Its search fields are `<Input type="search">`, and its copy and close buttons are Buttons.
+- Needs the kol-component and kol-theme released with it.
+
+## 0.59.2 — 2026-12-19
+
+- Its buttons ask for Button's new names: nav and tab are ghost.
+- Needs kol-component >=0.459.0 and kol-theme >=0.300.0.
+
 ## 0.59.1 — 2026-12-16
 
 - Its controls pass the new size names, 24 high as before. Needs kol-component 0.456.0 and kol-theme 0.297.0.

@@ -3,7 +3,7 @@ import { Avatar } from '@kolkrabbi/kol-component'
 export const title = 'Dot'
 export const text = 'Pass `dot` to show that someone is online.'
 
-export default function AvatarDot() {
+export default function Example() {
   return (
     <div className="flex items-center gap-4">
       <Avatar initial="TG" src="/samples/photos/torg-thg-02.jpg" alt="Tor" dot />

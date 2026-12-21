@@ -5,7 +5,7 @@ export const title = 'PaletteHarmonyWheel'
 export const text = 'Drag the ring to turn the hue. The colours follow the harmony you pick.'
 export const height = 384
 
-export default function PaletteGeneratorHarmonyWheel() {
+export default function Example() {
   const [harmony, setHarmony] = useState('analogous')
   const [hue, setHue] = useState(200)
   const colors = harmonyColors(hue, harmony, { saturation: 60, lightness: 55 })

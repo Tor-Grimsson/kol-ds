@@ -60,7 +60,7 @@ export default function StatesPage() {
       <DocSection id="try" title="Try them">
         <div className="flex flex-wrap items-center gap-4 rounded-[var(--kol-radius-12)] border border-fg-08 p-8">
           <Button size="md">Button</Button>
-          <Toggle size="md" filled icon="bookmark" label="Bookmark" pressed={bold} onChange={setBold} />
+          <Toggle size="md" variant="primary" icon="bookmark" label="Bookmark" pressed={bold} onChange={setBold} />
           <ToggleGroup size="md" value={view} onChange={setView} options={[{ value: 'grid', label: 'Grid' }, { value: 'list', label: 'List' }, { value: 'board', label: 'Board' }]} ariaLabel="View" />
           <Button size="md" disabled>Disabled</Button>
         </div>

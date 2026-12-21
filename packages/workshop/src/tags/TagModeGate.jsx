@@ -1,5 +1,5 @@
 import { Outlet } from 'react-router-dom'
-import { useTagMode } from './TagModeContext.jsx'
+import { useTagMode } from '@kolkrabbi/kol-shell'
 import TagModeOverlay from './TagModeOverlay.jsx'
 
 const TagModeGate = () => {

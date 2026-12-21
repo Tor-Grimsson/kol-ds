@@ -4,10 +4,10 @@ import { usePopover, PopoverPanel, Tooltip, Button } from '@kolkrabbi/kol-compon
 export const Tooltips = () => (
   <div style={{ display: 'flex', gap: 16, alignItems: 'center' }}>
     <Tooltip label="Settings" shortcut="S">
-      <Button tone="outline" iconOnly="settings-01" aria-label="Settings" />
+      <Button variant="outline" iconOnly="settings-01" aria-label="Settings" />
     </Tooltip>
     <Tooltip label="Search" placement="bottom">
-      <Button tone="outline" iconOnly="search" aria-label="Search" />
+      <Button variant="outline" iconOnly="search" aria-label="Search" />
     </Tooltip>
   </div>
 )

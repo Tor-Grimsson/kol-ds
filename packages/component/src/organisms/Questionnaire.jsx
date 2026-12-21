@@ -4,7 +4,7 @@ import Checkbox from '../atoms/Checkbox.jsx'
 import Progress from '../atoms/Progress.jsx'
 import Textarea from '../atoms/Textarea.jsx'
 import RadioGroup from '../molecules/RadioGroup.jsx'
-import { FieldError } from '../molecules/Field.jsx'
+import FieldError from '../atoms/FieldError.jsx'
 
 const CARD = 'w-full rounded-[var(--kol-radius-12)] bg-(--kol-state-rest) p-3'
 
@@ -86,10 +86,10 @@ export default function Questionnaire({ items = [], onSubmit, defaultValue = {},
         {error && <FieldError id={`${item.name}-error`}>{item.input != null ? 'Write an answer to go on.' : 'Pick an answer to go on.'}</FieldError>}
       </fieldset>
       <div className="flex items-center gap-2">
-        <Button size="md" variant="secondary" disabled={step === 0} onClick={() => go(step - 1)}>Previous</Button>
+        <Button size="md" variant="primary" disabled={step === 0} onClick={() => go(step - 1)}>Previous</Button>
         <span className="flex-1" />
         {!item.required && <Button size="md" variant="ghost" onClick={() => next(true)}>Skip</Button>}
-        <Button size="md" variant="primary" type="submit">{last ? submitLabel : 'Next'}</Button>
+        <Button size="md" variant="inverse" type="submit">{last ? submitLabel : 'Next'}</Button>
       </div>
     </form>
   )

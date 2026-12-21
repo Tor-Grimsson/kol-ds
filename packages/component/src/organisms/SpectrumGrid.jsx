@@ -68,7 +68,7 @@ export default function SpectrumGrid({ ramps, stops = DEFAULT_STOPS, brandAnchor
               <div
                 className="relative aspect-[5/3] rounded overflow-hidden transition-transform hover:scale-[1.04]"
               >
-                <Swatch hex={`var(--${ramp}-${stop})`} size="stretch" radius="none" frame={false} className="absolute inset-0" />
+                <Swatch hex={`var(--${ramp}-${stop})`} size="stretch" radius="none" className="absolute inset-0" />
                 <div className="pointer-events-none absolute inset-0 px-2 py-1.5" style={{ color: textColor }}>
                   <span className="kol-helper-12 font-bold block">{stop}</span>
                   <span className="kol-helper-10 opacity-[.78] absolute bottom-1.5 left-2 max-[900px]:hidden">{hex}</span>

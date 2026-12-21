@@ -1,7 +1,7 @@
 ---
 title: SwatchStack
 description: The fill and stroke chips, one over the other.
-related: [Swatch, Eyedropper, ColorPicker, Stroke]
+related: [Swatch, Eyedropper, PickerFill, Stroke]
 source: packages/component/src/molecules/SwatchControls.jsx
 parts:
   - SwatchStack

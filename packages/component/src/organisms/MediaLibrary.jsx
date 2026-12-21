@@ -1,9 +1,8 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
 import { IconLoader } from '@kolkrabbi/kol-icons'
-import ActionButton from '../molecules/ActionButton.jsx'
 import Button from '../atoms/Button.jsx'
 import Divider from '../atoms/Divider.jsx'
-import Dropdown from '../molecules/Dropdown.jsx'
+import MenuDropdown from '../molecules/MenuDropdown.jsx'
 import Input from '../atoms/Input.jsx'
 import ToggleGroup from '../molecules/ToggleGroup.jsx'
 import FullscreenOverlay from '../molecules/FullscreenOverlay.jsx'
@@ -534,12 +533,11 @@ function Toolbar({ viewMode, onViewMode }) {
       <div className="flex items-center justify-between gap-4">
         <div className="flex items-center gap-2">
           <Button
-            variant="nav"
+            variant={kinds.size > 0 ? 'primary' : 'ghost'}
             size="xs"
             iconOnly="filter"
             iconSize={16}
-            quiet
-            pressed={filterOpen || kinds.size > 0}
+            aria-expanded={filterOpen}
             aria-label="Toggle kind filter"
             onClick={() => setFilterOpen((v) => !v)}
           />
@@ -557,12 +555,10 @@ function Toolbar({ viewMode, onViewMode }) {
             />
           ) : (
             <Button
-              variant="nav"
+              variant={search.length > 0 ? 'primary' : 'ghost'}
               size="xs"
               iconOnly="search"
               iconSize={16}
-              quiet
-              pressed={search.length > 0}
               aria-label="Search"
               onClick={() => setSearchOpen(true)}
             />
@@ -625,9 +621,9 @@ function FilesBody({ files, viewMode, onOpen, onPick }) {
   }
   const actionsFor = (row) => (
     <div className="flex items-center gap-2">
-      {onPick && <ActionButton chrome="inline" size="xs" icon="plus" confirmIcon="check" label="Use" confirmLabel="Used" onAction={() => onPick(row)} />}
-      <ActionButton chrome="inline" size="xs" icon="copy" confirmIcon="check" label="Copy URL" confirmLabel="Copied" onAction={() => copy(urlFor(row))} />
-      <ActionButton chrome="inline" size="xs" icon="download" confirmIcon="check" label="Download" confirmLabel="Downloaded" href={urlFor(row)} />
+      {onPick && <Button variant="ghost" iconOnly="plus" confirmIcon="check" aria-label="Use" onClick={() => onPick(row)} />}
+      <Button variant="ghost" iconOnly="copy" confirmIcon="check" aria-label="Copy URL" onClick={() => copy(urlFor(row))} />
+      <Button variant="ghost" iconOnly="download" confirmIcon="check" aria-label="Download" href={urlFor(row)} />
     </div>
   )
   const nameFor = (row) => <Tooltip label={row.key} asChild><span>{row.displayKey}</span></Tooltip>
@@ -801,7 +797,7 @@ function LibraryChrome({ onOpen, onPick }) {
   )
   const kinds = useMemo(() => [...new Set(sorted.map((o) => o.kind))].sort(), [sorted])
   const store = (cls = '') => buckets.length > 1 && (
-    <Dropdown size="xs" className={`min-w-0 max-w-[45vw] md:w-48 md:max-w-none ${cls}`.trim()} options={buckets.map((b) => ({ value: b.id, label: b.label }))} value={bucket} onChange={setBucket} aria-label="Store" />
+    <MenuDropdown size="xs" className={`min-w-0 max-w-[45vw] md:w-48 md:max-w-none ${cls}`.trim()} options={buckets.map((b) => ({ value: b.id, label: b.label }))} value={bucket} onChange={setBucket} aria-label="Store" />
   )
 
   return (
@@ -882,7 +878,7 @@ function PickerShell({ onClose, onPick }) {
  * the content filters, one page for folder/files … bucket is a control, not a
  * page") the in-flow page is kol-r2b2's, cut in two:
  *
- *   `browse`   folder / files — the bucket Dropdown, the crumb line, ColumnBrowser
+ *   `browse`   folder / files — the bucket MenuDropdown, the crumb line, ColumnBrowser
  *              (or folder rows), the count line
  *   `library`  the content-filters wall — FILES · kinds · search · SELECT / FLAT ·
  *              grid | list | off · sort · the cards, paging, the inspector lightbox
@@ -964,7 +960,7 @@ export function PickerBrowse({ client, accept, onClose, onSelect, title = 'MEDIA
         footer={!phone && (
           <div className="mt-auto flex items-center justify-end gap-4">
             <span className="kol-mono-12 text-meta truncate mr-auto">{file ? file.key : 'Select a file'}</span>
-            <Button variant="secondary" size="xs" onClick={onClose}>Cancel</Button>
+            <Button variant="primary" size="xs" onClick={onClose}>Cancel</Button>
             <Button size="xs" disabled={!ok} onClick={() => use()}>Use</Button>
           </div>
         )}>

@@ -1,4 +1,5 @@
 ---
+aka: [RailRow, Rail Row, RailSection, Rail Section]
 title: NavRow
 description: A row in a Rail that takes you to a place, lit when you are there.
 source: packages/component/src/molecules/NavRow.jsx

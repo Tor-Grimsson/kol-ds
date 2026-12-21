@@ -1,4 +1,4 @@
-import { Button, Tooltip } from '@kolkrabbi/kol-component'
+import { ButtonBase, Tooltip } from '@kolkrabbi/kol-component'
 
 export default function MetricTiles({ items, selected, onSelect }) {
   return (
@@ -7,8 +7,8 @@ export default function MetricTiles({ items, selected, onSelect }) {
         {items.map((m) => {
           const sel = m.key === selected
           const tile = (
-            <Button
-              variant="bare"
+            <ButtonBase
+              hover={false}
               key={m.key}
               onClick={() => onSelect?.(m.key)}
               className={`w-full h-full text-left rounded px-3 py-3 transition-colors ${sel ? 'bg-fg-08' : 'hover:bg-fg-04'}`}
@@ -25,7 +25,7 @@ export default function MetricTiles({ items, selected, onSelect }) {
                   <div className="kol-helper-10 text-fg-40 mt-0.5">{m.compare.range}</div>
                 </>
               )}
-            </Button>
+            </ButtonBase>
           )
           return (
             <div key={m.key} className="px-1 border-r border-fg-08">

@@ -118,6 +118,7 @@ const off = (names, why) => Object.fromEntries(names.split(/\s+/).filter(Boolean
 
 /** Parts deliberately not on the new showcase, each with its reason. */
 export const OFF_SHOWCASE = {
+  ...off('ToolRailSlot', 'the old name of a ToolSplit with no menu, kept for one release'),
   ...off('A4Pages', 'a print part: content over A4 sheets, drawn by Folio\'s Resume and kol-branding\'s kit preview'),
   ...off(`ConstructionForm ConstructionFrameLine ConstructionGuide ConstructionAnchor ConstructionDimension ConstructionUnitBlock
     CurveOverlay IconPlate KeylineGuide FpsChip CodeCell CropOverlay OverlayShapeHandles OverlayGradientHandles OverlayLineSwell
@@ -128,8 +129,8 @@ export const OFF_SHOWCASE = {
     WindowNewSlide PresentChrome TunerScreenChrome WindowExportFrame GlyphCell GlyphArt RailResize RailResizeSplit EditBar FontBar
     StrokePanel FontWindow TypeScreenChrome TypeInfoLetter TypeInfoSelection RailRecipe WindowHistory WindowNavigator WindowOutput
     WindowStroke ModalRollScopes StepPicker EntryScreen CategoryScreen EffectScreen SourceScreen RailRandomiser WindowLineSwell
-    LineSwellSettings PopoverStroke PopoverEffect PopoverPaint PopoverStyles PopoverTypeSettings RailFind RailFile RailSchema PresentFrame
-    RailFieldMode RailPosition RailLayout RailAppearance RailHeaderActions RailPaintField RailForms RailCameraPoses RailEffectRow LeftRail
+    LineSwellSettings PopoverStroke PopoverEffect PopoverStyles PopoverTypeSettings RailFind RailFile RailSchema PresentFrame
+    RailPosition RailLayout RailAppearance RailHeaderActions RailPaintField RailForms RailCameraPoses RailEffectRow LeftRail
     RailPill RailTweaks KineticPanel EffectBody StackCards EffectChips EffectSourceCard RailModules RailRack HomeRail SearchPopover
     FolderCard TooltipMobile RailSwitcher SwitcherTools MediaPicker`,
   'a part of the design tools or of kol-fxr\'s screens taken into KOL; it comes with the tools, after Core (plan 2.53)'),
@@ -140,21 +141,27 @@ export const OFF_SHOWCASE = {
   ...off(`MediaLibrary MediaInspector MediaLibraryExplorer SettingsMulti SettingsChipRow Kanban SortableGrid CollectionTable CalendarDay
     CalendarWeek CalendarMonth CalendarTimeline ShortcutsOverlay NavRail`,
   'an app\'s own panel or rail (media library, settings, boards, collections, the nav rail, the older calendar views); the apps draw it'),
+  ...off('SettingsAccount MediaTileGallery',
+    'a layout\'s own part: Blocks drew it in its settings window and media grid until Blocks kept the two sidebars only (plan-2026-12-20-menu-parts 4.4); the apps draw it'),
+  ...off(`MobileScreen MobileNavBar MobileSettingsRow MobileLargeTitle MobileThumbnail MobileSectionHeader MobileEmptyState MobileTitlePill
+    MobileFileRow MobileFileCard MobileNotification MobileAnnouncementCard`,
+    'a phone app\'s own screen part; the phone apps draw it, PhoneRail shows the phone\'s rail'),
   ...off('MenuHead MenuFilter RailHint RailActions RailNav',
     'a member of a part on the showcase (Menu, Rail) that none of its examples uses yet'),
   ...off('RailSlotProvider ErrorBoundary Slot ConstructionScale MediaLibraryProvider AppItemMenuProvider ChessControlsProvider TagModeProvider WorkViewProvider CursorProvider RouteLoader',
     'a context, provider, loader or slot: draws nothing of its own'),
-  ...off('BezierPathEditor IconToggle ViewToggle',
+  ...off('EmblaNav', 'the arrows and dots of the carousels; drawn by Carousel and SectionHero'),
+  ...off('IconToggle ViewToggle',
     'an old name kept for the repos that still import it (published kol-styleguide 0.33.0 for the toggles); Bezier and Toggle are shown'),
   ...off(`ChessAnalysisLayout ChessBoard ChessBoardWithControls ChessBoardWithSidebar ChessBoardFullscreen ChessSidebar GameArchiveTable
     NotationPanel PlaybackControls VariationTree AlternativeControlsMock SetupPanel PiecePalette GamePicker GamePaste MaterialSummary
     ChessEval ChessOpeningStrip ChessReviewSummary ChessClock ChessAutopsyRow ChessPiece ChessHero`,
   'kol-chess: the chess app\'s board, panels and analysis; apps/chess draws them'),
-  ...off('StackHero ArticleHeader PortableTextRenderer AuthorLine ShareButtons SourcesReferences WorkViewToggle ParallaxShelf',
+  ...off('StackHero ArticleHeader PortableTextRenderer AuthorLine ShareButtons SourcesReferences ParallaxShelf',
     'kol-content: blog and portfolio parts; kol-website draws them'),
   ...off(`DashMetricCard DashStackedBarCard DashChartCard DashListCard DashFeaturedCard DashAlertCard DashSlotCard DashTableCard RankedList
     DetailsOverlay ChangeBadge DeltaBadge Behaviours GoalsTable ColorKey RecordsTable SectionHead TaskCard SourceCard CaptureCard
-    KanbanColumn ProjectCard ContinueCard LiveCard Candlestick SegmentBar DashboardGrid GridCard CalendarIcon MetricsDashboard`,
+    KanbanColumn ProjectCard ContinueCard LiveCard Candlestick DashboardGrid GridCard CalendarIcon MetricsDashboard`,
   'kol-dashboards: a dashboard\'s cards and frame; apps/metric draws them, the Chart page shows the charts'),
   ...off('DashboardWall', 'kol-dashboards: a whole screen for a big monitor; the Folio demo draws it at /dashboard (plan 6.4)'),
   ...off('Folio Rich ToolRow CommandPalette', 'kol-folio: the texts app and its writer; apps/folio runs it'),
@@ -162,7 +169,7 @@ export const OFF_SHOWCASE = {
     DocumentHeader WebsiteLayout WebsiteNavbar TakeoverMenu WebsiteFooter CursorOverlay CursorTrail`,
   'kol-framework: a website\'s frame and pages; kol-website and apps/layouts draw them'),
   ...off('Growth', 'kol-growth: the growing line engine; it comes with the tools, after Core (plan 2.53)'),
-  ...off(`Modulatable IconButtonSelect ModuleHeader ModuleFrame Scrubber RackCase RackRow RackSlot RackSlotArrows ModuleLayout ModuleControls
+  ...off(`Modulatable ModuleHeader ModuleFrame Scrubber RackCase RackRow RackSlot RackSlotArrows ModuleLayout ModuleControls
     ModuleRow ModuleJacks ModulePatch ModulePerf ModulePower ModuleAttenuator ModuleClock ModuleClockDivider ModuleColorizer
     ModuleComparator ModuleConsole ModuleConstant ModuleDelay ModuleDither ModuleEnvelope ModuleExpression ModuleFilter ModuleGenHifi
     ModuleGenLofi ModuleJoystick ModuleKaleidoscope ModuleLFO ModuleLife ModuleLineGen ModuleLogic ModuleMagneto ModuleMaths ModuleMixer
@@ -173,6 +180,7 @@ export const OFF_SHOWCASE = {
     EnvelopeModeToggle`,
   'kol-hardware: the instrument rack, its frames and modules; the Analog page shows its panel controls, the rest comes with the tools'),
   ...off('Notes NotesCatalog NoteEditor NoteThumb', 'kol-notes: the notes tool; it reads its own client, so the app draws it'),
+  ...off('TerminalRail TerminalEditor', 'kol-terminal: the terminal; it runs the host\'s own programs, so the app draws it'),
   ...off(`EditorRightRail RailTop RightRailTop RailPillRight DocumentCapsule ZoomReadout SceneBreadcrumb TopControlsBar PanelsRestore
     ReaderPage DocsRail DocsCards DocsTopRail DocsSearchField DocsHome DocsCopyPage AppCarousel ScreenLanding AppLanding DemoBar HomePhone
     ScreenActivity ScreenMirror ScreenSearch ScreenSettings ScreenLogIn ScreenFile DeckScreenChrome FloatActionMenu RailFlyout FooterStrip
@@ -181,7 +189,7 @@ export const OFF_SHOWCASE = {
     StudioCreateAction StudioDetail`,
   'kol-shell: an app\'s own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them'),
   ...off(`DocumentationReader DocsArticle DocsHeader DocsFrontmatter DocTable DocFigure TagModeGate ExhibitSidebar ExhibitCard
-    ExhibitLinkCard SearchPage ResultRow`,
+    ExhibitLinkCard SearchPage ResultRow TagGraph TagModeContext TagModeOverlay TagPath`,
   'kol-workshop: the docs viewer, its shell and tag system; a docs site draws them'),
 }
 
@@ -189,10 +197,6 @@ export const OFF_SHOWCASE = {
 export const SHARED_NAMES = {
   FlipCard: 're-export:kol-component',
   Card: 'namesake: kol-dashboards\' Card is the dashboard tile with its tabs and menu; kol-component\'s is the card after shadcn\'s',
-  Knob: 'alias: kol-hardware\'s Knob is the old name of kol-component\'s Knob variant="panel" (on the retirement ledger)',
-  RailRow: 'namesake: kol-component\'s is the old name of SettingsRow (on the retirement ledger); kol-workshop\'s is its own nav row',
-  RailSection: 'namesake: kol-component\'s is the old name of LabeledControlSection (on the retirement ledger); kol-workshop\'s is its own nav section',
   ShellTocContext: 'namesake: each shell keeps its own context on its own global key (kol-framework\'s site shell, kol-workshop\'s docs shell)',
   ShellTocCollapsedContext: 'namesake: each shell keeps its own context on its own global key (kol-framework\'s site shell, kol-workshop\'s docs shell)',
-  Toggle: 'namesake: kol-hardware\'s Toggle is the panel switch; kol-component\'s is the pressed button',
 }

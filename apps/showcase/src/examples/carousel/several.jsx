@@ -6,7 +6,7 @@ export const title = 'Several at a time'
 export const text = 'Narrow slides show several at once, and you drag them freely. The arrows stand under the row.'
 export const height = 384
 
-export default function CarouselSeveral() {
+export default function Example() {
   return (
     <Carousel className="w-full max-w-md" slideClassName="w-40">
       {PHOTOS.map((p) => (

@@ -7,7 +7,7 @@
  * `_tmp/2026-11-29-one-set-fold/StatusBar.pre-w4a.jsx`.
  *
  *   <StatusBar left="212 words      1,204 characters      18 lines">
- *     <Dropdown ... /><span>UTF-8      LF</span>
+ *     <MenuDropdown ... /><span>UTF-8      LF</span>
  *   </StatusBar>
  *
  * @param {'page'} [variant] - `page`: the bar under a page (40 high, 24 in, no rule); unset, the 32 bar

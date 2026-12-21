@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import ThemeToggle from '@kolkrabbi/kol-framework/src/ThemeToggle.jsx'
 import { useTheme } from '@kolkrabbi/kol-framework/src/theme.js'
-import {Button, LabeledControlSection, ModalDialog, RailFoot, SettingsFooter, SettingsPanel, SettingsSections, TabsRow, Tooltip } from '@kolkrabbi/kol-component'
+import { Button, LabeledControlSection, ModalDialog, RailFoot, SettingsFooter, SettingsPanel, SettingsSections, TabsRow, Tooltip } from '@kolkrabbi/kol-component'
 import { STYLE_OPTIONS, resetStyle, useStyle } from './style.js'
 import SettingsLinks, { SettingsColophon } from './SettingsLinks.jsx'
 import About from './About.jsx'

@@ -22,14 +22,14 @@ Tailwind skips `node_modules` when scanning, so point it at this package's sourc
 ## Use
 
 ```jsx
-import { Button, Tag, Badge, Slider, Dropdown, Table } from '@kolkrabbi/kol-component'
+import { Button, Tag, Badge, ControlSlider, MenuDropdown, Table } from '@kolkrabbi/kol-component'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 
-<Button variant="primary" iconLeft="plus">New</Button>
+<Button variant="inverse" iconLeft="plus">New</Button>
 <Badge variant="success">Active</Badge>
 ```
 
-Atoms (Button, Input, Slider, Toggle\*, …), molecules (Dropdown, Tag, Badge, Modal, Popover, …), primitives (Accordion, Carousel, CodeBlock, Image, …), an organism (Table), graphics, and hooks (`useReveal`, `useScrollSpy`). See the [usage reference](https://github.com/Tor-Grimsson/kol-ds/tree/main/docs/usage) for real examples of each.
+Atoms (Button, Input, ControlSlider, Toggle\*, …), molecules (MenuDropdown, Tag, Badge, Modal, Popover, …), primitives (Accordion, Carousel, CodeBlock, Image, …), an organism (Table), graphics, and hooks (`useReveal`, `useScrollSpy`). See the [usage reference](https://github.com/Tor-Grimsson/kol-ds/tree/main/docs/usage) for real examples of each.
 
 ### Deep imports — skip the barrel, skip the peers
 

@@ -4,7 +4,7 @@ import { Button, TabsRow, useDragResize } from '@kolkrabbi/kol-component'
 import { VOLUMES } from './shelf.js'
 import { Jacket } from './parts.jsx'
 
-const SHELF_IMAGES = ['/samples/shelves/shelf-1.webp', '/samples/shelves/shelf-2.webp', '/samples/shelves/shelf-3.webp']
+export const SHELF_IMAGES = ['/samples/shelves/shelf-1.webp', '/samples/shelves/shelf-2.webp', '/samples/shelves/shelf-3.webp']
 export const FRAUNCES = { fontFamily: "'Fraunces', serif", fontVariationSettings: '"SOFT" 0, "WONK" 1' }
 
 export const FEATURED = [...VOLUMES].sort((a, b) => Number(Boolean(b.chapters[0]?.own?.featured)) - Number(Boolean(a.chapters[0]?.own?.featured)) || (b.date || '').localeCompare(a.date || '')).slice(0, 12)
@@ -59,8 +59,8 @@ export default function LibraryFront({ sort, onSort }) {
         <div className="mr-[var(--kol-shell-page-pad)] flex shrink-0 items-end justify-between border-b border-folio-rule pb-2" style={{ height: RAIL_BAR }}>
           <h2 className="kol-sans-heading-05">Featured stories</h2>
           <div className="flex gap-2">
-            <Button variant="nav" size="xs" iconOnly="arrow-left" aria-label="Previous" disabled={page === 0} onClick={() => setPage(page - 1)} />
-            <Button variant="nav" size="xs" iconOnly="arrow-right" aria-label="Next" disabled={page >= pages - 1} onClick={() => setPage(page + 1)} />
+            <Button variant="ghost" size="xs" iconOnly="arrow-left" aria-label="Previous" disabled={page === 0} onClick={() => setPage(page - 1)} />
+            <Button variant="ghost" size="xs" iconOnly="arrow-right" aria-label="Next" disabled={page >= pages - 1} onClick={() => setPage(page + 1)} />
           </div>
         </div>
         <div className="flex gap-4 transition-transform duration-300" style={{ transform: `translateX(-${page * PAGE * (jacket + 16)}px)` }}>
@@ -85,7 +85,7 @@ export default function LibraryFront({ sort, onSort }) {
   )
 }
 
-function LandingHero({ headline, media, body, className = '' }) {
+export function LandingHero({ headline, media, body, className = '' }) {
   return (
     <section data-theme="light" className={`flex flex-col items-center bg-surface-primary text-center text-(--kol-surface-on-primary) ${className}`}>
       {headline}

@@ -1,6 +1,5 @@
 import { useState } from 'react'
-import { ContentCard, ContentRow, Tag } from '@kolkrabbi/kol-component'
-import { WorkViewToggle } from '@kolkrabbi/kol-content'
+import { ContentCard, ContentRow, Input, Tag, ToggleGroup } from '@kolkrabbi/kol-component'
 
 export const meta = {
   title: 'Work grid',
@@ -101,13 +100,10 @@ export default function WorkGrid() {
     <div className="flex flex-col gap-8 px-6 py-12 md:px-10">
       <div className="flex items-center justify-between gap-4">
         <div className="kol-helper-12 text-fg-64">SELECTED WORK</div>
-        <WorkViewToggle
-          view={view}
-          onView={setView}
-          query={query}
-          onQuery={setQuery}
-          placeholder="Search projects"
-        />
+        <div className="flex items-center gap-3">
+          <ToggleGroup size="md" ariaLabel="View" value={view} onChange={setView} options={[{ value: 'shelf', label: 'Shelf', icon: 'book-open' }, { value: 'list', label: 'List', icon: 'view-list' }]} />
+          <Input type="search" expanding onClear={() => setQuery('')} size="md" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search projects" aria-label="Search projects" />
+        </div>
       </div>
 
       {visible.length === 0 ? (

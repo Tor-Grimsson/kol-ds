@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useRef, useState } from 'react'
-import { Button, ButtonDisclosure, ButtonSplit, CodeBlock, CopyButton, Menu, Table } from '@kolkrabbi/kol-component'
+import { Button, ButtonSplit, CodeBlock, Menu, Table, copyText } from '@kolkrabbi/kol-component'
 import { MarkdownBody } from '@kolkrabbi/kol-framework'
 import { Link as RouterLink, useLocation, useNavigate } from 'react-router-dom'
 import { HeadingLink } from '@kolkrabbi/kol-workshop'
@@ -46,7 +46,7 @@ function TieRow({ label, names }) {
           const href = hrefOfName(n)
           return href ? <RouterLink key={n} to={href} className="text-emphasis underline-offset-4 hover:underline">{n}</RouterLink> : <span key={n}>{n}</span>
         })}
-        {names.length > FOLD && <ButtonDisclosure open={open} onClick={() => setOpen(!open)}>{open ? 'Show less' : `${names.length - FOLD} more`}</ButtonDisclosure>}
+        {names.length > FOLD && <Button variant="text" iconLeft="chevron-down" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? 'Show less' : `${names.length - FOLD} more`}</Button>}
       </dd>
     </>
   )
@@ -78,7 +78,7 @@ function PageActions({ page }) {
   return (
     <div className="flex items-center gap-2">
       <span ref={split} className="inline-flex">
-        <ButtonSplit tone="primary" size="md" icon={copied ? 'check' : 'copy'} onClick={() => copy(markdownOf(page))}
+        <ButtonSplit variant="primary" size="md" iconLeft={copied ? 'check' : 'copy'} onClick={() => copy(markdownOf(page))}
           onMenu={() => setMenu((o) => !o)} menuOpen={menu} menuLabel="More to copy" menuTooltip={false}>Copy Page</ButtonSplit>
         <Menu aria-label="More to copy" anchor={split} placement="bottom-start" open={menu} onOpenChange={setMenu}
           onSelect={(row) => { row.run ? row.run() : copy(row.text()); setMenu(false) }}
@@ -88,8 +88,8 @@ function PageActions({ page }) {
             { label: 'Copy install command', text: () => installOf(page) },
           ]]} />
       </span>
-      <Button variant="secondary" size="md" iconOnly="arrow-left" aria-label={prev ? `Previous: ${prev.name}` : 'Previous'} disabled={!prev} onClick={() => go(prev.href)} />
-      <Button variant="secondary" size="md" iconOnly="arrow-right" aria-label={next ? `Next: ${next.name}` : 'Next'} disabled={!next} onClick={() => go(next.href)} />
+      <Button variant="primary" size="md" iconOnly="arrow-left" aria-label={prev ? `Previous: ${prev.name}` : 'Previous'} disabled={!prev} onClick={() => go(prev.href)} />
+      <Button variant="primary" size="md" iconOnly="arrow-right" aria-label={next ? `Next: ${next.name}` : 'Next'} disabled={!next} onClick={() => go(next.href)} />
     </div>
   )
 }
@@ -115,9 +115,9 @@ function Example({ Demo, code, fill, height: preview = 288 }) {
           <CodeBlock bare numbers fold={false} copy={false} actions={false} language="jsx" code={code} />
         </div>
         <div className={`absolute inset-0 flex items-end justify-center pb-4 transition-[opacity,visibility] ${move} ${open ? 'invisible opacity-0' : ''}`}>
-          <ButtonDisclosure className="[--kol-btn-tone-fg:var(--kol-surface-on-primary)]" onClick={() => setHeight(Math.min(box.current.scrollHeight, CODE_MAX))}>View Code</ButtonDisclosure>
+          <Button variant="text" iconLeft="chevron-down" aria-expanded={open} className="[--kol-btn-tone-fg:var(--kol-surface-on-primary)]" onClick={() => setHeight(Math.min(box.current.scrollHeight, CODE_MAX))}>View Code</Button>
         </div>
-        <div className={`transition-[opacity,visibility] ${move} ${open ? '' : 'invisible opacity-0'}`}><CopyButton text={code} className="kol-frame-control" /></div>
+        <div className={`transition-[opacity,visibility] ${move} ${open ? '' : 'invisible opacity-0'}`}><Button variant="ghost" iconOnly="copy" confirmIcon="check" aria-label="Copy to clipboard" onClick={() => copyText(code)} className="kol-frame-control" /></div>
       </div>
     </div>
   )

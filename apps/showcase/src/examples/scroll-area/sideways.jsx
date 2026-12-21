@@ -3,7 +3,7 @@ import { ScrollArea } from '@kolkrabbi/kol-component'
 export const title = 'Sideways'
 export const text = 'Pass `horizontal` for a row that scrolls to the side.'
 
-export default function ScrollAreaSideways() {
+export default function Example() {
   return (
     <ScrollArea horizontal className="w-full max-w-md">
       <div className="flex w-max gap-3 pb-2">

@@ -19,7 +19,7 @@ const COLUMNS = [
   { header: 'Amount', accessor: 'amount', style: { textAlign: 'right' }, render: (r) => kr(r.amount) },
 ]
 
-export default function TableBasic() {
+export default function Example() {
   return (
     <div className="flex w-full flex-col gap-4">
       <Table variant="simple" size="md" width="column" className="w-full" caption="Recent invoices" columns={COLUMNS} rows={ROWS}

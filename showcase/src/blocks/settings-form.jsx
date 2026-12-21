@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Input, Textarea, ToggleSwitch, Button, LabeledControl, Divider } from '@kolkrabbi/kol-component'
+import { Input, Textarea, Switch, Button, LabeledControl, Divider } from '@kolkrabbi/kol-component'
 
 export const meta = {
   title: 'Settings form',
@@ -24,11 +24,11 @@ export default function SettingsForm() {
         <Input value={name} onChange={(e) => setName(e?.target?.value ?? e)} />
       </LabeledControl>
       <LabeledControl label="Bio" hint="shown on the public page">
-        <Textarea variant="filled" rows={3} placeholder="A short introduction…" value={bio} onChange={(e) => setBio(e?.target?.value ?? e)} />
+        <Textarea variant="primary" rows={3} placeholder="A short introduction…" value={bio} onChange={(e) => setBio(e?.target?.value ?? e)} />
       </LabeledControl>
       <Divider />
-      <LabeledControl horizontal label="Public profile" labelWidth="auto"><ToggleSwitch checked={publicProfile} onChange={setPublicProfile} aria-label="Public profile" /></LabeledControl>
-      <LabeledControl horizontal label="Newsletter" labelWidth="auto"><ToggleSwitch checked={newsletter} onChange={setNewsletter} aria-label="Newsletter" /></LabeledControl>
+      <LabeledControl horizontal label="Public profile" labelWidth="auto"><Switch checked={publicProfile} onChange={setPublicProfile} aria-label="Public profile" /></LabeledControl>
+      <LabeledControl horizontal label="Newsletter" labelWidth="auto"><Switch checked={newsletter} onChange={setNewsletter} aria-label="Newsletter" /></LabeledControl>
       <Divider />
       <div className="flex items-center justify-end gap-2">
         <Button variant="ghost">Cancel</Button>

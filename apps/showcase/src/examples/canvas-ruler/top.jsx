@@ -5,7 +5,7 @@ export const title = 'Top only'
 export const text = 'A page of text needs the top ruler alone. Set `axes="h"`.'
 export const height = 480
 
-export default function CanvasRulerTop() {
+export default function Example() {
   const box = useRef(null)
   return (
     <div ref={box} className="relative w-full max-w-md overflow-hidden rounded-(--kol-radius-8) bg-ui-field pt-[18px]">

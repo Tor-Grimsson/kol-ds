@@ -11,7 +11,7 @@ const ORDER = ['min', 'half', 'full']
  * PhoneRail — A phone screen's one rail. It lies over the stage and never beside it, so the picture never moves when the
  * rail does. Three rests: `min` (the handle and the head row, over the app's bottom bar), `half` (45% of the screen) and
  * `full` (up to `top`). A drag on the handle or the head row goes to the nearest rest, a fling to the end; a tap on the
- * handle steps min, half, full, min; a swipe down on the body at its top lowers it. While a Slider in the body is dragged
+ * handle steps min, half, full, min; a swipe down on the body at its top lowers it. While a ControlSlider in the body is dragged
  * by a finger, only that slider's row is drawn. Its body takes `data-density="phone"`.
  *
  * @param {'min'|'half'|'full'} [rest='half']      the height

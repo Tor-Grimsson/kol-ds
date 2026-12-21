@@ -12,6 +12,6 @@ const ROWS = [
   { key: 'JP', label: 'Japan', value: 90 },
 ]
 
-export default function ChartWorldMap() {
+export default function Example() {
   return <div className="flex w-full"><WorldMap rows={ROWS} /></div>
 }

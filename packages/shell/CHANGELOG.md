@@ -1,5 +1,33 @@
 # @kolkrabbi/kol-shell
 
+## 0.177.0 — 2026-12-21
+
+- Comments and More on the phone's file screen are two round Buttons, 8 apart, and no longer one joined bar.
+- BREAKING: the old names are gone: `TabStrip`. Each one's replacement is in `docs/operations/01-release/04-retirements.md` under Dropped 2026-12-20.
+- The icon buttons in CatalogPage and StudioCreate use Button's `primary` and `ghost`.
+- The docs site's shell lives here: ShellLayout, ShellRail, RightRail and their contexts, from kol-workshop. Needs `react-router-dom`, and brings kol-markdown and kol-search.
+- Its settings rows are LabeledControls.
+- Its search fields are `<Input type="search">`, and its copy, close and row menu buttons are Buttons.
+- ToolRail's `variant` is `tools` (the default) or `labels`, and both take `orientation`; labels down the side are icons in a bar of 40. `labels` and `variant="dock"` still draw and warn. `size` is gone and warns.
+- Transport's play and pause are the larger `preview` and `preview-pause` icons.
+- Transport takes `onStep`, `atStart` and `atEnd`: a button on each side of its field.
+- Every button in the dock and the transport, and ScreenLanding's own, is kol-component's `ToolSplit` (5.4), with a chevron only when it has a group. The chevron has a fill on hover and is grey while open.
+- `ToolRailSlot` is still exported for one release and warns; use `ToolSplit` from kol-component.
+- BREAKING: ToolRail is the dock, and the round floating column is gone with `surface`, `more` and `search` (plan-2026-12-19-button-seven-looks 7.6). `orientation` is `horizontal` (the default, it was `vertical`) or `vertical`, and `size` is `md` or `xs`, 48 or 32 thick. `variant="dock"` is accepted and does nothing.
+- ToolRail opens a group's menu itself when `onVariants` is not given, and then the bar keeps showing the tool last picked. Down the side a tool with others has a small triangle: hold it for 0.4 seconds, or press the right arrow key.
+- ToolRail `labels`: tools as words with their icon, 24 high in a bar of 40, with `onClose` for an X at the end (7.7). Give the first bar no `value` while this one is open, so only one tool is lit.
+- New `Transport`: play that turns into pause, auto-keyframe, and the time as a field with its unit, length and loop behind a sliders button (7.8). `before`, `after` and `end` take an app's own tools.
+- `AppFloatNav variant="toolbar"` draws `Transport` for one release and warns. Rewind and Stop still show while `onRewind` and `onStop` are given. Pause is no button of its own any more.
+- DeckScreenChrome's Select has the `pointer-node` icon.
+- The Preview button in `RightRail` and ScreenLanding's Open have the `preview` icon.
+- Needs the kol-component and kol-theme released with it.
+
+## 0.176.0 — 2026-12-19
+
+- Its buttons ask for Button's new names: nav is ghost, so a button with words is a little fainter at rest. Export in `RightRail` takes the size's space at the sides, 4 more each.
+- CatalogLibrary's groups, DeckScreenChrome's grid view, AppFloatNav's tabs and ToolRail's tools are Toggles; its buttons that open something use `aria-expanded`. WindowSignIn's line at the foot ends in a text Button, grey and not teal.
+- Needs kol-component >=0.459.0 and kol-theme >=0.300.0.
+
 ## 0.175.0 — 2026-12-19
 
 - BrowseControls' grid or list switch draws as joined icons (ToggleGroup `icons`) in place of the filled two-cell group (BrowseViewSwitchLook, kol-fxr). Peer `@kolkrabbi/kol-component` >=0.458.0.

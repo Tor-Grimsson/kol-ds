@@ -11,7 +11,7 @@ const GROUPS = [
 ]
 const labelOf = (key) => GROUPS.flat().find((r) => r.key === key)?.label
 
-export default function DatePickerPresets() {
+export default function Example() {
   const [key, setKey] = useState('7d')
   const [dates, setDates] = useState(null)
   const pickDates = (next) => { setDates(next); setKey(null) }

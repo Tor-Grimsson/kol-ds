@@ -9,7 +9,7 @@ const QUESTIONS = [
   { q: 'Do you frame?', a: 'Not yet. Every print fits a standard frame.' },
 ]
 
-export default function ItemOpen() {
+export default function Example() {
   return (
     <div className="flex w-full max-w-md flex-col gap-1">
       {QUESTIONS.map(({ q, a }, i) => <Item key={q} title={q} defaultOpen={i === 0}>{a}</Item>)}

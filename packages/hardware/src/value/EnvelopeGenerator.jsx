@@ -1,7 +1,8 @@
 import { useMemo, useRef, useState } from 'react'
-import { Button, Divider, Input, Knob, ToggleGroup, Slider } from '@kolkrabbi/kol-component'
+import ControlKnob from './ControlKnob.jsx'
+import { Button, Divider, Input, ToggleGroup, ControlGroup, ControlSlider, LabeledControl } from '@kolkrabbi/kol-component'
 import ParamSheet from './ParamSheet.jsx'
-import Toggle from '../switches/Toggle.jsx'
+import LedToggle from '../switches/LedToggle.jsx'
 import SignalScope from '../indicators/SignalScope.jsx'
 import SignalReference from '../panel/SignalReference.jsx'
 import { compileExpression, fitRange } from '../signal/expression.js'
@@ -78,7 +79,7 @@ export function useEnvelopeGenerator({
 
 /** The Equation | ADSR toggle, for a host that puts it in its own masthead. */
 export function EnvelopeModeToggle({ generator, size = 'sm', className = '' }) {
-  return <ToggleGroup track value={generator.mode} onChange={generator.setMode} options={MODES} size={size} ariaLabel="Mode" className={className} />
+  return <ToggleGroup value={generator.mode} onChange={generator.setMode} options={MODES} size={size} ariaLabel="Mode" className={className} />
 }
 
 function Box({ title, className = '', bodyClass = '', bare = false, children }) {
@@ -107,7 +108,9 @@ function Field({ label, value, onCommit, chars = 4 }) {
 
 function ZoomRow({ label, value, onChange }) {
   return (
-    <Slider label={label} min={0.1} max={10} step={0.1} value={value} onChange={onChange} defaultValue={1} displayWidth={4} />
+    <LabeledControl horizontal label={label}>
+      <ControlGroup aria-label={label} min={0.1} max={10} step={0.1} value={value} onChange={onChange} defaultValue={1} chars={4}><ControlSlider /></ControlGroup>
+    </LabeledControl>
   )
 }
 
@@ -224,7 +227,7 @@ export default function EnvelopeGenerator({ generator, reference = 'panel', clas
       {ownClock && <Field label="BPM" value={g.bpm} chars={3} onCommit={(v) => g.setBpm(Math.max(1, Math.min(999, num(v, g.bpm))))} />}
       {mode === 'adsr' && (
         <>
-          <Toggle value={g.cycle} onChange={g.setCycle} label="cycle" />
+          <LedToggle value={g.cycle} onChange={g.setCycle} label="cycle" />
           {ownClock && <Button variant="ghost" size="sm" onClick={g.fire}>Trigger</Button>}
         </>
       )}
@@ -297,7 +300,7 @@ export default function EnvelopeGenerator({ generator, reference = 'panel', clas
         ) : (
           <div className="flex shrink-0 flex-wrap items-end justify-between gap-4">
             {[['attack', 'A'], ['decay', 'D'], ['sustain', 'S'], ['release', 'R']].map(([key, label]) => (
-              <Knob variant="panel" key={key} value={adsr[key]} onChange={(v) => g.setAdsr({ [key]: v })} label={label} size="md" defaultValue={ADSR_DEFAULTS[key]} onHold={() => setSheet({ key, label })} />
+              <ControlKnob variant="panel" key={key} value={adsr[key]} onChange={(v) => g.setAdsr({ [key]: v })} label={label} size="sm" defaultValue={ADSR_DEFAULTS[key]} onHold={() => setSheet({ key, label })} />
             ))}
             {sheet && (
               <ParamSheet label={sheet.label} value={adsr[sheet.key]} min={0} max={100} defaultValue={ADSR_DEFAULTS[sheet.key]} onChange={(v) => g.setAdsr({ [sheet.key]: v })} onClose={() => setSheet(null)} />

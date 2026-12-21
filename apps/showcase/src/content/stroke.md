@@ -2,7 +2,7 @@
 title: Stroke
 description: An outline's colour, weight, position and settings, as a section of a rail.
 was: [PopoverStroke, StrokePanel]
-related: [ColorPicker, Swatch]
+related: [PickerFill, Swatch]
 source: packages/component/src/organisms/Stroke.jsx
 parts:
   - Stroke

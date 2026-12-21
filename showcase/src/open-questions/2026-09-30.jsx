@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
-import { DocHeader, DocSection, usePageMeta } from '@kolkrabbi/kol-workshop'
+import { DocHeader, DocSection } from '@kolkrabbi/kol-workshop'
+import { usePageMeta } from '@kolkrabbi/kol-shell'
 import { SelectionOverlay, Tooltip, IconFrame } from '@kolkrabbi/kol-component'
 
 export const meta = {

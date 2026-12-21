@@ -4,7 +4,7 @@ export const height = 384
 
 const VERSIONS = Array.from({ length: 40 }, (_, i) => `Version ${40 - i}`)
 
-export default function ScrollAreaBasic() {
+export default function Example() {
   return (
     <ScrollArea className="h-72 w-48 rounded-[var(--kol-radius-12)] bg-ui-field kol-ui-body">
       <div className="p-4">

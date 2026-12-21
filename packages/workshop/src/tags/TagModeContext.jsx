@@ -1,7 +1,7 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useLocation } from 'react-router-dom'
-
-const TagModeContext = (globalThis.__KOL_TAGMODE_CONTEXT__ ||= createContext(null))
+import { TagModeContext, useTagMode } from '@kolkrabbi/kol-shell'
+import TagModeOverlay from './TagModeOverlay.jsx'
 
 /**
  * Default route helpers. These are the ONLY place the old hardcoded workshop
@@ -91,6 +91,7 @@ export const TagModeProvider = ({
 
   const value = useMemo(() => ({
     isProvided: true,
+    Results: TagModeOverlay,
     isOpen: state.isOpen,
     activeTags: state.activeTags,
     activeTag,
@@ -118,33 +119,6 @@ export const TagModeProvider = ({
   )
 }
 
-/**
- * No-provider fallback: tag mode degrades to inert (tags render, clicks no-op)
- * instead of crashing the reader. Wrap with TagModeProvider to enable it.
- */
-const noop = () => {}
-const DEFAULT_TAG_MODE = {
-  isProvided: false,
-  isOpen: false,
-  activeTags: [],
-  activeTag: null,
-  view: 'list',
-  setView: noop,
-  text: '',
-  setText: noop,
-  expanded: false,
-  setExpanded: noop,
-  openTagMode: noop,
-  closeTagMode: noop,
-  toggleTag: noop,
-  removeTag: noop,
-  clearTags: noop,
-  setActiveTag: noop,
-  inventory: [],
-  docHref: defaultDocHref,
-  tagHref: defaultTagHref
-}
-
-export const useTagMode = () => useContext(TagModeContext) ?? DEFAULT_TAG_MODE
+export { useTagMode }
 
 export default TagModeContext

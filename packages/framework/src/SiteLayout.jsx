@@ -127,7 +127,7 @@ export default function SiteLayout({ navTree = [], header, footer, defaultTocCon
             {narrow && (
               <Tooltip label={drawerOpen ? 'Close navigation' : 'Open navigation'} asChild>
                 <Button
-                  variant="nav"
+                  variant="ghost"
                   iconOnly={drawerOpen ? 'x' : 'hamburger'}
                   aria-label={drawerOpen ? 'Close navigation' : 'Open navigation'}
                   aria-expanded={drawerOpen}

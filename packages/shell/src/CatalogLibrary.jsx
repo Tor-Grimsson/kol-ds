@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react'
-import { Button, ContentCard, SearchInput, SectionText, TabsRow } from '@kolkrabbi/kol-component'
+import { Button, ContentCard, Input, SectionText, TabsRow, Toggle } from '@kolkrabbi/kol-component'
 import CatalogGrid from './CatalogGrid.jsx'
 import { BrowseControls } from './BrowseControls.jsx'
 
@@ -47,9 +47,9 @@ export default function CatalogLibrary({
       <div className="flex h-12 shrink-0 items-center gap-2 px-8 max-md:px-4" data-library-filters>
         <span className="text-[length:var(--kol-kolbox-text)] leading-[var(--kol-kolbox-text-lh)] tracking-[var(--kol-kolbox-text-ls)] font-[var(--kol-kolbox-label-weight,500)] text-surface-on-primary">{label}</span>
         <span aria-hidden className="mx-2 h-4 w-px bg-ui-line" />
-        <Button iconOnly="filter" aria-label="Toggle filters" pressed={filters} onClick={() => onFilters?.(!filters)}/>
+        <Button iconOnly="filter" aria-label="Toggle filters" aria-expanded={!!filters} onClick={() => onFilters?.(!filters)}/>
         {searching || query
-          ? <SearchInput aria-label="Search" autoFocus={!query} value={query} onChange={(e) => onQuery?.(e.target.value)} onBlur={() => !query && setSearching(false)} onKeyDown={(e) => { if (e.key === 'Escape') { onQuery?.(''); setSearching(false) } }} className="w-56 max-md:w-auto max-md:min-w-0 max-md:flex-1 [&_.kol-input-value]:font-sans"/>
+          ? <Input type="search" aria-label="Search" autoFocus={!query} value={query} onChange={(e) => onQuery?.(e.target.value)} onBlur={() => !query && setSearching(false)} onKeyDown={(e) => { if (e.key === 'Escape') { onQuery?.(''); setSearching(false) } }} className="w-56 max-md:w-auto max-md:min-w-0 max-md:flex-1 [&_.kol-input-value]:font-sans" />
           : <Button iconOnly="search" aria-label="Search" onClick={() => setSearching(true)}/>}
         <span className="ml-auto font-[family-name:var(--kol-type-text-font,var(--kol-font-family-mono))] text-[10px] leading-[14px] text-oq-64" data-file-count>{count}</span>
         <BrowseControls view={view} onView={(v) => onView?.(v)} />
@@ -60,7 +60,7 @@ export default function CatalogLibrary({
           <div className="flex flex-wrap gap-1">
             {groups.options.map((g) => {
               const on = groups.selected.includes(g)
-              return <Button key={g} pressed={on} aria-pressed={on} onClick={() => groups.onToggle(g)}>{g}</Button>
+              return <Toggle variant="primary" key={g} pressed={on} onChange={() => groups.onToggle(g)}>{g}</Toggle>
             })}
           </div>
         </div>

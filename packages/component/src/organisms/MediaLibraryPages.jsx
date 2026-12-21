@@ -1,3 +1,5 @@
+import MenuDropdown from '../molecules/MenuDropdown.jsx'
+import Switch from '../atoms/Switch.jsx'
 import { Fragment, createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { registerCredentialedOrigin } from '../utilities/credentials.js'
@@ -11,8 +13,6 @@ import Input from '../atoms/Input.jsx'
 import Tag from '../atoms/Tag.jsx'
 import Toggle from '../atoms/Toggle.jsx'
 import IconFrame from '../atoms/IconFrame.jsx'
-import CloseButton from '../molecules/CloseButton.jsx'
-import ActionButton from '../molecules/ActionButton.jsx'
 import SizeOrDownload from '../atoms/SizeOrDownload.jsx'
 import Checkbox from '../atoms/Checkbox.jsx'
 import ToggleGroup from '../molecules/ToggleGroup.jsx'
@@ -23,8 +23,7 @@ import FolderCount from '../molecules/FolderCount.jsx'
 import ContentRow from '../molecules/ContentRow.jsx'
 import Breadcrumb from '../molecules/Breadcrumb.jsx'
 import SortControls from '../molecules/SortControls.jsx'
-import SearchInput from '../molecules/SearchInput.jsx'
-import Combobox from '../molecules/Combobox.jsx'
+import InputSuggest from '../molecules/InputSuggest.jsx'
 import TabsRow, { TABBAR_H } from '../molecules/TabsRow.jsx'
 import { filterMedia, rankMedia } from '../utilities/mediaSearch.js'
 import { useMasthead, mastheadTitleClass } from '../utilities/masthead.js'
@@ -38,7 +37,7 @@ import useLongPress from '../hooks/useLongPress.js'
 import useMediaQuery from '../hooks/useMediaQuery.js'
 import KindPreview from '../molecules/KindPreview.jsx'
 import MediaPlayer from '../molecules/MediaPlayer.jsx'
-import Slider from '../molecules/Slider.jsx'
+import ControlSlider from '../molecules/ControlSlider.jsx'
 import MediaViewer, { ViewerWindowStage } from './MediaViewer.jsx'
 import QuickLookFrame from '../molecules/QuickLookFrame.jsx'
 import Slot from '../atoms/Slot.jsx'
@@ -51,7 +50,7 @@ import { listDrafts, moveDrafts, DRAFTS_EVENT } from '../utilities/localDrafts.j
 import { parseFrontmatter } from '@kolkrabbi/kol-markdown'
 import CommandOverlay from './CommandOverlay.jsx'
 import ColumnBrowser, { isFileDrag, Preview as ColumnPreview, SelectionPreview, COL_ICON } from './ColumnBrowser.jsx'
-import SettingsPanel, { SettingsSwitch, SettingsChoice, SettingsMulti, SettingsFooter } from './SettingsPanel.jsx'
+import SettingsPanel, { SettingsMulti, SettingsFooter } from './SettingsPanel.jsx'
 import SettingsSections from './SettingsSections.jsx'
 import { kindOf, extOf, KIND_LABEL, KINDS, DEFAULT_KINDS, isSystemFile, isSegment, groupSegments, groupVariants, posterFor, partition } from '../utilities/mediaKinds.js'
 import { nearestRatio } from '../utilities/ratios.js'
@@ -293,7 +292,7 @@ function TagEditor({ tags = [], onChange, suggestions = [] }) {
         </div>
       )}
       {onChange && (
-        <Combobox size="xs" value={draft} onChange={setDraft} onCommit={(t) => { add(t); setDraft('') }}
+        <InputSuggest size="xs" value={draft} onChange={setDraft} onCommit={(t) => { add(t); setDraft('') }}
           options={suggestions.filter((t) => !tags.includes(t)).map((t) => ({ value: t, label: t }))}
           placeholder="Add a tag" ariaLabel="Add a tag" />
       )}
@@ -476,7 +475,7 @@ function GetInfoModal({ path, objects, where, onClose, formatDate, tags, mediaUr
         <span className="flex items-center gap-1">
           <CopyAction label="Copy URL" text={url} />
           <Tooltip label="Download">
-            <Button variant="nav" size="xs" iconOnly="download" href={downloadUrl(o.key)} download={o.key.split('/').pop()} aria-label="Download" />
+            <Button variant="ghost" size="xs" iconOnly="download" href={downloadUrl(o.key)} download={o.key.split('/').pop()} aria-label="Download" />
           </Tooltip>
         </span>
       ),
@@ -640,14 +639,14 @@ export function MediaInspector({ files, index, onClose, onPrev, onNext, mediaUrl
       <span className="flex items-center gap-1">
         {onEdit && editKindOf(o) && (o.size ?? 0) <= EDIT_CAP && (
           <Tooltip label="Edit">
-            <Button variant="nav" size="xs" iconOnly="edit" onClick={() => onEdit(o)} aria-label="Edit" />
+            <Button variant="ghost" size="xs" iconOnly="edit" onClick={() => onEdit(o)} aria-label="Edit" />
           </Tooltip>
         )}
         {hasUrl && (
           <>
             <CopyAction label="Copy URL" text={mediaUrl(o.key)} />
             <Tooltip label="Download">
-              <Button variant="nav" size="xs" iconOnly="download" href={downloadUrl(o.key)} download={o.key.split('/').pop()} aria-label="Download" />
+              <Button variant="ghost" size="xs" iconOnly="download" href={downloadUrl(o.key)} download={o.key.split('/').pop()} aria-label="Download" />
             </Tooltip>
           </>
         )}
@@ -669,35 +668,35 @@ export function mediaSettingsSections({ settings, onChange, profile }) {
   return [
     { label: 'Structure', rowGap: 1, rows: [
       { label: 'Columns', hint: 'Finder-style columns instead of folder rows',
-        render: () => <SettingsSwitch label="Columns" on={(settings.folderView ?? 'rows') === 'columns'} onChange={(v) => set({ folderView: v ? 'columns' : 'rows' })} /> },
+        render: () => <Switch size="sm" aria-label="Columns" checked={(settings.folderView ?? 'rows') === 'columns'} onChange={(v) => set({ folderView: v ? 'columns' : 'rows' })} /> },
       { label: 'Preview', hint: 'the picked file beside the rows',
-        render: () => <SettingsSwitch label="Preview" on={settings.rowPreview ?? true} onChange={(v) => set({ rowPreview: v })} /> },
+        render: () => <Switch size="sm" aria-label="Preview" checked={settings.rowPreview ?? true} onChange={(v) => set({ rowPreview: v })} /> },
       { label: 'Fields', hint: 'date and size beside each row, with a sort header',
-        render: () => <SettingsSwitch label="Fields" on={!!settings.rowColumns} onChange={(v) => set({ rowColumns: v })} /> },
+        render: () => <Switch size="sm" aria-label="Fields" checked={!!settings.rowColumns} onChange={(v) => set({ rowColumns: v })} /> },
       { label: 'Flat', hint: 'ignore folders, show the whole subtree',
-        render: () => <SettingsSwitch label="Flat" on={settings.flat} onChange={(v) => set({ flat: v })} /> },
+        render: () => <Switch size="sm" aria-label="Flat" checked={settings.flat} onChange={(v) => set({ flat: v })} /> },
       { label: 'Group resolutions', hint: noVariants ? 'no resolution sets in this bucket' : profile ? `${profile.variantSets} sets — previews the smallest file` : 'previews the smallest file of a set',
-        render: () => <SettingsSwitch label="Group resolutions" on={settings.groupVariants} onChange={(v) => set({ groupVariants: v })} disabled={noVariants} disabledHint="nothing to group here" /> },
+        render: () => <Tooltip label={noVariants ? "nothing to group here" : undefined} disabled={!(noVariants)}><Switch size="sm" aria-label="Group resolutions" checked={settings.groupVariants} onChange={(v) => set({ groupVariants: v })} disabled={noVariants} /></Tooltip> },
       { label: 'Fold HLS segments', hint: noSegments ? 'no segments in this bucket' : profile ? `${profile.segments} segments into stream rows` : 'segments into stream rows',
-        render: () => <SettingsSwitch label="Fold HLS segments" on={settings.foldSegments} onChange={(v) => set({ foldSegments: v })} disabled={noSegments} disabledHint="nothing to fold here" /> },
+        render: () => <Tooltip label={noSegments ? "nothing to fold here" : undefined} disabled={!(noSegments)}><Switch size="sm" aria-label="Fold HLS segments" checked={settings.foldSegments} onChange={(v) => set({ foldSegments: v })} disabled={noSegments} /></Tooltip> },
     ] },
     { label: 'Loading', rows: [
       { label: 'Kinds', align: 'fill',
         render: () => <SettingsMulti options={ALL_KINDS.map((k) => ({ value: k, label: KIND_LABEL[k] || k }))} selected={kinds} onToggle={toggleKind} noun="kinds" /> },
       { label: 'Page size', hint: 'entries mounted at once', align: 'fill',
-        render: () => <SettingsChoice options={[{ value: 100, label: '100' }, { value: 200, label: '200' }, { value: 500, label: '500' }, { value: 0, label: 'All' }]} value={settings.pageSize} onChange={(v) => set({ pageSize: v })} /> },
+        render: () => <MenuDropdown options={[{ value: 100, label: '100' }, { value: 200, label: '200' }, { value: 500, label: '500' }, { value: 0, label: 'All' }]} value={settings.pageSize} onChange={(v) => set({ pageSize: v })} className="w-full" /> },
       { label: 'Video preview', hint: 'poster uses the sibling image; autoload fetches the file', align: 'fill',
-        render: () => <SettingsChoice options={[{ value: 'poster', label: 'Poster' }, { value: 'none', label: 'None' }, { value: 'autoload', label: 'Autoload' }]} value={settings.videoPreview} onChange={(v) => set({ videoPreview: v })} /> },
+        render: () => <MenuDropdown options={[{ value: 'poster', label: 'Poster' }, { value: 'none', label: 'None' }, { value: 'autoload', label: 'Autoload' }]} value={settings.videoPreview} onChange={(v) => set({ videoPreview: v })} className="w-full" /> },
     ] },
     { label: 'Layout', rows: [
       { label: 'View', align: 'fill',
-        render: () => <SettingsChoice options={[{ value: 'off', label: 'Off' }, { value: 'grid', label: 'Grid' }, { value: 'list', label: 'List' }]} value={settings.layout} onChange={(v) => set({ layout: v })} /> },
+        render: () => <MenuDropdown options={[{ value: 'off', label: 'Off' }, { value: 'grid', label: 'Grid' }, { value: 'list', label: 'List' }]} value={settings.layout} onChange={(v) => set({ layout: v })} className="w-full" /> },
       { label: 'Sort', align: 'fill',
-        render: () => <SettingsChoice options={SORT_OPTIONS} value={settings.sortBy} onChange={(v) => set({ sortBy: v })} /> },
+        render: () => <MenuDropdown options={SORT_OPTIONS} value={settings.sortBy} onChange={(v) => set({ sortBy: v })} className="w-full" /> },
       { label: 'Direction', align: 'fill',
-        render: () => <SettingsChoice options={[{ value: 'asc', label: '↓ Asc' }, { value: 'desc', label: '↑ Desc' }]} value={settings.sortDir} onChange={(v) => set({ sortDir: v })} /> },
+        render: () => <MenuDropdown options={[{ value: 'asc', label: '↓ Asc' }, { value: 'desc', label: '↑ Desc' }]} value={settings.sortDir} onChange={(v) => set({ sortDir: v })} className="w-full" /> },
       { label: 'Count line', align: 'fill',
-        render: () => <SettingsChoice options={[{ value: 'auto', label: 'Auto' }, { value: 'on', label: 'On' }, { value: 'off', label: 'Off' }]} value={settings.countLine ?? 'auto'} onChange={(v) => set({ countLine: v })} /> },
+        render: () => <MenuDropdown options={[{ value: 'auto', label: 'Auto' }, { value: 'on', label: 'On' }, { value: 'off', label: 'Off' }]} value={settings.countLine ?? 'auto'} onChange={(v) => set({ countLine: v })} className="w-full" /> },
     ] },
   ]
 }
@@ -719,7 +718,7 @@ function CopyAction({ label, text }) {
   }, [copied])
   return (
     <Tooltip label={copied ? 'Copied' : label}>
-      <Button variant="nav" size="xs" iconOnly={copied ? 'check' : 'copy'} aria-label={label}
+      <Button variant="ghost" size="xs" iconOnly={copied ? 'check' : 'copy'} aria-label={label}
         onClick={() => { navigator.clipboard?.writeText(text); setCopied(true) }} />
     </Tooltip>
   )
@@ -825,17 +824,17 @@ function LibraryHeader({ title, mark, buckets, bucketId, appRoot, onBucket, buck
         )}
         {onTrash && (
           <Tooltip label="Trash">
-            <Button variant="nav" size="xs" iconOnly="trash" iconSize={INSET.sm} className="bg-[var(--kol-ui-field)]" onClick={onTrash} aria-label="Trash" />
+            <Button variant="ghost" size="xs" iconOnly="trash" iconSize={INSET.sm} className="bg-[var(--kol-ui-field)]" onClick={onTrash} aria-label="Trash" />
           </Tooltip>
         )}
         {onSettings && (
           <Tooltip label="Display settings">
-            <Button variant="nav" size="xs" iconOnly="settings-01" iconSize={INSET.sm} className="bg-[var(--kol-ui-field)]" onClick={onSettings} aria-label="Display settings" />
+            <Button variant="ghost" size="xs" iconOnly="settings-01" iconSize={INSET.sm} className="bg-[var(--kol-ui-field)]" onClick={onSettings} aria-label="Display settings" />
           </Tooltip>
         )}
         {headerTrailing}
       </div>
-      {onClose && <CloseButton onClick={onClose} className="shrink-0" />}
+      {onClose && <Button variant="ghost" iconOnly="x" aria-label="Close" onClick={onClose} className="shrink-0" />}
     </header>
   )
 }
@@ -1762,12 +1761,10 @@ export function MediaLibraryBrowse({
   const rowSize = settings.rowSize ?? 'md'
   const RAMP = ['xs', 'sm', 'md', 'lg']
   const rowSlider = (
-    <Slider readout="none" size={128} min={0} max={RAMP.length - 1} step={1} value={Math.max(0, RAMP.indexOf(rowSize))}
-      onChange={(v) => setSettings({ ...settings, rowSize: RAMP[v] })} aria-label="Row size" />
+    <ControlSlider length={128} min={0} max={RAMP.length - 1} step={1} value={Math.max(0, RAMP.indexOf(rowSize))} onChange={(v) => setSettings({ ...settings, rowSize: RAMP[v] })} aria-label="Row size" />
   )
   const sizeSlider = (
-    <Slider readout="none" size={128} min={100} max={360} step={20} value={tileSize}
-      onChange={(v) => setSettings({ ...settings, tileSize: v })} aria-label="Tile size" />
+    <ControlSlider length={128} min={100} max={360} step={20} value={tileSize} onChange={(v) => setSettings({ ...settings, tileSize: v })} aria-label="Tile size" />
   )
   const wallPane = (files, hits = false) => (
     <div ref={viewRef} className="flex flex-col gap-2" style={{ height: colH }}>
@@ -1858,7 +1855,7 @@ export function MediaLibraryBrowse({
 
   const tools = (
     <div className="hidden md:flex items-center gap-4">
-      <ButtonGroup layout="joined" variant="icons" className="kol-media-tools" options={[
+      <ButtonGroup variant="icons" className="kol-media-tools" options={[
         { icon: 'filter', ariaLabel: 'Filter', pressed: filtersOn, onPress: () => setSettings({ ...settings, filters: !filtersOn }) },
         { icon: 'search', ariaLabel: 'Search', dividerBefore: true, onPress: () => setSearchOpen(true) },
         ...(onMedia ? [{ icon: 'image', ariaLabel: 'Media', dividerBefore: true, onPress: onMedia }] : []),
@@ -1921,14 +1918,7 @@ export function MediaLibraryBrowse({
 
         {chrome && (
         <div className="flex md:hidden items-center gap-2">
-          <SearchInput
-            value={query}
-            onChange={(e) => setQuery(e.target.value ?? '')}
-            onClear={() => setQuery('')}
-            placeholder={searchPlaceholder}
-            size="xs"
-            className="flex-1 min-w-0"
-          />
+          <Input type="search" value={query} onChange={(e) => setQuery(e.target.value ?? '')} onClear={() => setQuery('')} placeholder={searchPlaceholder} className="flex-1 min-w-0" />
           <MenuItem
             label={<IconLoader name="more" size={16} />}
             caret={false}
@@ -2015,10 +2005,10 @@ export function MediaLibraryBrowse({
             {smartFolders.map((sf) => (
               <span key={sf.id} className="inline-flex items-center">
                 <Toggle size="xs" pressed={activeSmart === sf.id} onChange={() => setActiveSmart((a) => (a === sf.id ? null : sf.id))}>{sf.name}</Toggle>
-                {canWrite && <CloseButton size="xs" label={`Remove ${sf.name}`} onClick={() => deleteSmart(sf)} />}
+                {canWrite && <Button variant="ghost" iconOnly="x" aria-label={`Remove ${sf.name}`} onClick={() => deleteSmart(sf)} />}
               </span>
             ))}
-            {canWrite && <Button variant="nav" size="xs" iconLeft="plus" onClick={saveSmart}>New smart folder</Button>}
+            {canWrite && <Button variant="ghost" size="xs" iconLeft="plus" onClick={saveSmart}>New smart folder</Button>}
           </div>
         )}
         {filtersOn ? (
@@ -2247,7 +2237,7 @@ export function WallBody({
         <div className="grid gap-3" style={{ gridTemplateColumns: `repeat(auto-fill, minmax(${cardMin}px, 1fr))` }}>
           {shown.map((o, idx) => (
             <ContentCard key={o.key} variant="default" media={renderThumb(o, null)}
-              control={<ActionButton chrome="media" icon="download" confirmIcon="check" label="Download" confirmLabel="Downloaded" href={downloadUrl(o.key)} />}
+              control={<Button variant="primary" size="md" iconOnly="download" confirmIcon="check" aria-label="Download" href={downloadUrl(o.key)} />}
               controlStart={selectMode ? <Checkbox variant="media" checked={isSelected(o.key)} onChange={() => onToggleSelect?.(idx, o.key, false)} onClick={(e) => e.stopPropagation()} aria-label={`Select ${o.key}`} /> : undefined}
               title={renderName(o)} date={formatDate(o.uploaded)} size={<SizeOrDownload href={downloadUrl(o.key)}>{formatSize(o.size)}</SizeOrDownload>}
               actions={renderActions?.(o)} selected={isSelected(o.key)}
@@ -2395,14 +2385,14 @@ export function MediaLibraryLibrary({
       <div className={row ? 'flex translate-y-[2px] items-center gap-2' : 'flex h-full flex-col items-center justify-between'}>
         {!selectMode && (
           <>
-            <ActionButton chrome="inline" size="xs" icon="copy" confirmIcon="check" label="Copy URL" confirmLabel="Copied" onAction={() => handleCopy(o.key)} />
-            {writable && !row && <span className="invisible" aria-hidden><ActionButton chrome="inline" size="xs" icon="trash" label="" /></span>}
+            <Button variant="ghost" iconOnly="copy" confirmIcon="check" aria-label="Copy URL" onClick={() => handleCopy(o.key)} />
+            {writable && !row && <span className="invisible" aria-hidden><Button variant="ghost" iconOnly="trash" aria-label="" /></span>}
           </>
         )}
         {writable && selectMode && (
           <>
-            <ActionButton chrome="inline" size="xs" icon="edit" label="Rename" onAction={() => startRename(o.key)} />
-            <ActionButton chrome="inline" size="xs" icon="trash" confirmIcon="check" label="Delete" confirmLabel="Deleted" onAction={() => handleDelete(o.key)} />
+            <Button variant="ghost" iconOnly="edit" aria-label="Rename" onClick={() => startRename(o.key)} />
+            <Button variant="ghost" iconOnly="trash" confirmIcon="check" aria-label="Delete" onClick={() => handleDelete(o.key)} />
           </>
         )}
       </div>

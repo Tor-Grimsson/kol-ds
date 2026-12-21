@@ -1,7 +1,5 @@
 import { useEffect, useState } from 'react'
-import {
-  Menu, MenuTrigger, MenuHead, Avatar, Dropdown, ButtonSplit, Button, ContextMenu, useContextMenu, MenuList,
-} from '@kolkrabbi/kol-component'
+import { Menu, MenuTrigger, MenuHead, Avatar, Dropdown, ButtonSplit, Button, ContextMenu, useContextMenu, MenuList } from '@kolkrabbi/kol-component'
 import Specimen from '../Specimen.jsx'
 
 function useSiteStyle() {
@@ -56,7 +54,7 @@ function Live({ n }) {
       groups={[[{ label: 'Present', value: 'present', icon: 'play', check: play === 'present', shortcut: '⌥⌘⏎' }, { label: 'Preview', value: 'preview', icon: 'eye-on', check: play === 'preview', shortcut: '⇧Space' }]]} />
     case 7: return <Menu trigger={trig('63%')}
       items={[{ ...at('Zoom in'), kbd: '⌘+' }, { ...at('Zoom out'), kbd: '⌘−' }, at('Zoom to fit'), { divider: true }, at('Zoom to 50%'), { ...at('Zoom to 100%'), kbd: '⌘1' }]} />
-    case 8: return <Menu trigger={({ open, props }) => <Button variant="ghost" size="xs" iconOnly="plus" aria-label="Add effect" pressed={open} {...props} />}
+    case 8: return <Menu trigger={({ open, props }) => <Button variant="ghost" size="xs" iconOnly="plus" aria-label="Add effect" aria-expanded={open} {...props} />}
       items={['Layer effects', 'Shader effects', 'Vector effects', 'Generate'].map((l) => ({ key: l, label: l, icon: 'layers', items: [at(`${l}, first`)] }))
         .concat([{ ...at('Tune'), icon: 'gear', disabled: true }, { ...at('Morph'), icon: 'refresh', disabled: true }, { ...at('Line Swell'), icon: 'edit' }])} />
     case 9: return <Menu size="lg" trigger={trig('More')}

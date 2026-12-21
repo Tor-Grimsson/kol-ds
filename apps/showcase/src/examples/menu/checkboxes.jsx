@@ -6,7 +6,7 @@ export const text = 'Rows with `checked` turn on and off. `closeOnSelect={false}
 
 const SHOWN = ['Rulers', 'Guides', 'Grid']
 
-export default function MenuCheckboxes() {
+export default function Example() {
   const [on, setOn] = useState(['Rulers'])
   const items = SHOWN.map((name) => ({ label: name, checked: on.includes(name), onClick: () => setOn(on.includes(name) ? on.filter((x) => x !== name) : [...on, name]) }))
   return <Menu size="md" closeOnSelect={false} items={items} trigger={({ open, props }) => <MenuTrigger size="md" chevron open={open} {...props}>View</MenuTrigger>} />

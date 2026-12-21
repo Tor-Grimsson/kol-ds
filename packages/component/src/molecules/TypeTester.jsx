@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import ControlsCard from './ControlsCard.jsx'
-import Slider from './Slider.jsx'
+import ControlGroup from './ControlGroup.jsx'
+import ControlSlider from './ControlSlider.jsx'
+import LabeledControl from './LabeledControl.jsx'
 
 /**
  * TypeTester — A line of type to write in, with its style, size, leading and spacing over it.
@@ -69,9 +71,9 @@ export default function TypeTester({
 
   return (
     <ControlsCard stacked className={`w-full ${className}`.trim()} options={styles.length ? styles : undefined} value={weight} onChange={setWeight} preview={sample}>
-      <Slider label="Size" min={12} max={200} value={size} onChange={setSize} displayWidth={4} className="w-56" />
-      <Slider label="Leading" min={0} max={50} value={leading} onChange={setLeading} displayWidth={4} formatValue={(val) => 90 + val} className="hidden w-56 md:flex" />
-      <Slider label="Spacing" min={-50} max={50} value={spacing} onChange={setSpacing} displayWidth={4} className="hidden w-56 md:flex" />
+      <LabeledControl horizontal labelWidth="fit-content" label="Size" className="w-56"><ControlGroup aria-label="Size" min={12} max={200} value={size} onChange={setSize} chars={4}><ControlSlider /></ControlGroup></LabeledControl>
+      <LabeledControl horizontal labelWidth="fit-content" label="Leading" className="hidden w-56 md:flex"><ControlGroup aria-label="Leading" min={0} max={50} value={leading} onChange={setLeading} chars={4} formatValue={(val) => 90 + val}><ControlSlider /></ControlGroup></LabeledControl>
+      <LabeledControl horizontal labelWidth="fit-content" label="Spacing" className="hidden w-56 md:flex"><ControlGroup aria-label="Spacing" min={-50} max={50} value={spacing} onChange={setSpacing} chars={4}><ControlSlider /></ControlGroup></LabeledControl>
     </ControlsCard>
   )
 }

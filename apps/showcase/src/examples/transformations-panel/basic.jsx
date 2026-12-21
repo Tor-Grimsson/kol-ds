@@ -3,7 +3,7 @@ import { TransformationsPanel } from '@kolkrabbi/kol-component'
 
 export const height = 384
 
-export default function TransformationsPanelBasic() {
+export default function Example() {
   const [view, setView] = useState({ origin: { pick: [0.5, 0.5], at: null, line: null }, placing: false })
   const [turn, setTurn] = useState({ r: 0, sx: 1, sy: 1, k: 0 })
   const transform = (kind, a, b) => setTurn((t) => ({

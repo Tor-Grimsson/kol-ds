@@ -16,7 +16,7 @@ export default function SearchPopoverPreview() {
   const over = { getBoundingClientRect: () => { const r = field.current.getBoundingClientRect(); return new DOMRect(r.left - 8, r.top - 8, r.width, r.height) }, contains: (n) => !!field.current?.contains(n) }
   return (
     <div ref={field} className="w-[224px]" onFocus={() => setOpen(true)}>
-      <Input size="md" preset="rail" iconLeft="search" placeholder="Search" aria-label="Search" type="search" value={q} onChange={(e) => setQ(e.target.value)} className="kol-search-field" />
+      <Input type="search" size="md" placeholder="Search" aria-label="Search" value={q} onChange={(e) => setQ(e.target.value)} />
       <SearchPopover anchor={over} open={open} onClose={() => setOpen(false)} query={q} onQueryChange={setQ} filters={FILTERS} searches={['poster']} files={FILES} />
     </div>
   )

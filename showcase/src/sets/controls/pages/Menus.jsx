@@ -1,9 +1,6 @@
 import { useState } from 'react'
 import { IconIdentity } from '@kolkrabbi/kol-identity'
-import {
-  Dropdown, SettingsMulti, MultiSelect, MenuFilter, MenuDatePicker, MenuMore, MenuItem, MenuList,
-  ContextMenu, useContextMenu, IconLoader,
-} from '@kolkrabbi/kol-component'
+import { Dropdown, SettingsMulti, Menu, MenuTrigger, MenuFilter, DatePicker, MenuMore, MenuItem, MenuList, ContextMenu, useContextMenu, IconLoader } from '@kolkrabbi/kol-component'
 import Specimen from '../Specimen.jsx'
 
 const SORT = [{ value: 'newest', label: 'Newest first' }, { value: 'oldest', label: 'Oldest first' }, { value: 'az', label: 'A → Z' }]
@@ -45,7 +42,7 @@ export default function Menus() {
     <div className="flex flex-col">
       <div className="flex items-center justify-end gap-3 py-4">
         <span className="kol-doc-caption">Every control below</span>
-        <MultiSelect align="end" groups={PICKERS} value={look} onChange={(id, v) => setLook((s) => ({ ...s, [id]: v }))} />
+        <Menu align="end" closeOnSelect={false} items={PICKERS.flatMap((g, i) => [...(i ? [{ divider: true, key: `d${g.id}` }] : []), { heading: g.label, key: `h${g.id}` }, ...g.options.map((o) => ({ key: `${g.id}:${o.value}`, label: o.label ?? o.value, checked: o.value === look[g.id], onClick: () => ((id, v) => setLook((s) => ({ ...s, [id]: v })))(g.id, o.value) }))])} trigger={({ open, props }) => <MenuTrigger {...props} open={open} chevron filled>{PICKERS.map((g) => g.options.find((o) => o.value === look[g.id])?.label ?? look[g.id]).join(', ')}</MenuTrigger>} />
       </div>
       <div className={tone === 'default' ? '' : `kol-tone-${tone}`}>
       <Specimen bare title="Select" ships="kol-component · Dropdown"
@@ -65,7 +62,7 @@ export default function Menus() {
 
       <Specimen bare title="Date picker" ships="kol-component · MenuDatePicker"
         does={['One pick, with its key: the cap is the shortcut, the dot is the current range.']}>
-        <MenuDatePicker groups={RANGES} value={range} onChange={setRange} label={rangeLabel} align={align} key={align} />
+        <DatePicker groups={RANGES} value={range} onChange={setRange} label={rangeLabel} align={align} key={align} />
       </Specimen>
 
       <Specimen bare title="More" ships="kol-component · MenuMore"
@@ -80,9 +77,9 @@ export default function Menus() {
         </div>
       </Specimen>
 
-      <Specimen bare title="Picker" ships="kol-component · MultiSelect"
-        does={['Several pick-one settings, a column each. It stays open while you pick across columns.']}>
-        <MultiSelect key={align} align={align} size={size} groups={COLS} value={cols} onChange={(id, v) => setCols((s) => ({ ...s, [id]: v }))} />
+      <Specimen bare title="Picker" ships="kol-component · Menu"
+        does={['Several pick-one settings in one menu, a heading over each. It stays open while you pick.']}>
+        <Menu key={align} align={align} size={size} closeOnSelect={false} items={COLS.flatMap((g, i) => [...(i ? [{ divider: true, key: `d${g.id}` }] : []), { heading: g.label, key: `h${g.id}` }, ...g.options.map((o) => ({ key: `${g.id}:${o.value}`, label: o.label ?? o.value, checked: o.value === cols[g.id], onClick: () => ((id, v) => setCols((s) => ({ ...s, [id]: v })))(g.id, o.value) }))])} trigger={({ open, props }) => <MenuTrigger {...props} open={open} chevron filled size={size}>{COLS.map((g) => g.options.find((o) => o.value === cols[g.id])?.label ?? cols[g.id]).join(', ')}</MenuTrigger>} />
       </Specimen>
 
       <Specimen bare title="Menubar" ships="kol-component · MenuItem"

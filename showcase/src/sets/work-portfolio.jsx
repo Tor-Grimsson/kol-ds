@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import { GalleryCarousel } from '@kolkrabbi/kol-component'
-import { ContentCard, ContentRow, Tag } from '@kolkrabbi/kol-component'
-import { WorkViewToggle, ParallaxShelf } from '@kolkrabbi/kol-content'
+import { GalleryCarousel, Input } from '@kolkrabbi/kol-component'
+import { ContentCard, ContentRow, Tag, ToggleGroup } from '@kolkrabbi/kol-component'
+import { ParallaxShelf } from '@kolkrabbi/kol-content'
 
 const Img = ({ src }) => <img src={src} alt="" className="h-full w-full object-cover" />
 const Tags = ({ list = [] }) =>
@@ -82,7 +82,10 @@ export default function WorkPortfolioSet() {
           <p className="kol-mono-12 text-fg-48 tracking-widest mb-2">Use cases</p>
           <h1 className="kol-sans-display-01 text-auto">Featured client work, collections, tools and UI systems</h1>
         </div>
-        <WorkViewToggle view={view} onView={setView} query={query} onQuery={setQuery} placeholder="Search projects" />
+        <div className="flex items-center gap-3">
+          <ToggleGroup size="md" ariaLabel="View" value={view} onChange={setView} options={[{ value: 'shelf', label: 'Shelf', icon: 'book-open' }, { value: 'list', label: 'List', icon: 'view-list' }]} />
+          <Input type="search" expanding onClear={() => setQuery('')} size="md" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search projects" aria-label="Search projects" />
+        </div>
       </header>
 
       {view === 'shelf' ? (

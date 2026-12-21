@@ -1,10 +1,9 @@
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
-import { Button, Tooltip } from '@kolkrabbi/kol-component'
+import { Button, NavRow, Tooltip } from '@kolkrabbi/kol-component'
 import TagPath from './TagPath.jsx'
-import { useTagMode } from './TagModeContext.jsx'
+import { useTagMode } from '@kolkrabbi/kol-shell'
 import TagGraph from './TagGraph.jsx'
-import RailRow from '../shell/RailRow.jsx'
 import { extractDocNumber, cleanTitle } from '@kolkrabbi/kol-markdown'
 import { matchSearchItems } from '@kolkrabbi/kol-search'
 import { buildTagCounts } from '@kolkrabbi/kol-markdown'
@@ -80,7 +79,7 @@ const TagModeOverlay = () => {
             {hasFilters && (
               <>
                 <div className="flex items-center justify-between pl-5 min-[1600px]:pl-6">
-                  <Button variant="secondary" size="xs" onClick={clearTags}>
+                  <Button variant="primary" size="xs" onClick={clearTags}>
                     Clear filters
                   </Button>
                 </div>
@@ -102,14 +101,13 @@ const TagModeOverlay = () => {
               <>
                 <div className="flex flex-col">
                   {visibleTags.map(({ tag, count }) => (
-                    <RailRow
+                    <NavRow
                       key={tag}
                       onClick={() => toggleTag(tag)}
-                      active={activeTags.includes(tag)}
-                      trailing={count}
-                    >
-                      <TagPath tag={tag} />
-                    </RailRow>
+                      selected={activeTags.includes(tag)}
+                      count={count}
+                      label={<TagPath tag={tag} />}
+                    />
                   ))}
                   {visibleTags.length === 0 && (
                     <p className="text-fg-48 kol-mono-12 py-4">No tags</p>
@@ -124,14 +122,14 @@ const TagModeOverlay = () => {
                 {hasFilters && filteredDocs.length > 0 && (
                   <div className="shell-nav-items pt-4 border-t border-fg-08">
                     {filteredDocs.map((d) => (
-                      <RailRow
+                      <NavRow
                         key={d.id}
-                        to={d.href ?? docHref(d.id)}
-                        trailing={extractDocNumber(d.id)}
-                        onNavigate={closeTagMode}
-                      >
-                        {cleanTitle(d.title, d.id)}
-                      </RailRow>
+                        href={d.href ?? docHref(d.id)}
+                        linkComponent={Link}
+                        count={extractDocNumber(d.id)}
+                        onClick={closeTagMode}
+                        label={cleanTitle(d.title, d.id)}
+                      />
                     ))}
                   </div>
                 )}

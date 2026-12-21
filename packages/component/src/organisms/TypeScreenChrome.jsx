@@ -2,7 +2,7 @@ import { useRef } from 'react'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import Button from '../atoms/Button.jsx'
 import ButtonSplit from '../molecules/ButtonSplit.jsx'
-import Dropdown from '../molecules/Dropdown.jsx'
+import MenuDropdown from '../molecules/MenuDropdown.jsx'
 import RailHeader from '../molecules/RailHeader.jsx'
 import TabsDocument from '../molecules/TabsDocument.jsx'
 import TabsRow from '../molecules/TabsRow.jsx'
@@ -29,8 +29,8 @@ function TypeRuler({ font }) {
   )
 }
 
-export default function TypeScreenChrome({
-  projectName = '', projectMenuOpen = false, onProjectMenu, projectMenuRef, savedAgo = null, saveFailed = false,
+export default function TypeScreenChrome({ rulers = true,
+  projectName = '', projectMenuOpen = false, onProjectMenu, projectMenuRef, place, savedAgo = null, saveFailed = false,
   left = true, onLeft, right = true, leftBar, rightRail, rightTop = (row) => row, tuning = false, tuneRail, code, railTokens = RAIL_TOKENS,
   tabs = [], tab, onTab, onCloseTab, onNewTab, onMoveTab,
   inFont = false, inMotion = false, propTab = 'design', onPropTab,
@@ -43,20 +43,20 @@ export default function TypeScreenChrome({
     <RailHeader docked size="sm"
       title={(
         <span ref={projectMenuRef} className="-my-px -ml-1.5 flex min-w-0 max-w-[calc(100%+0.375rem)]">
-          <ButtonSplit tone="ghost" menuLabel="Project menu" aria-expanded={projectMenuOpen}
+          <ButtonSplit variant="ghost" menuLabel="Project menu" aria-expanded={projectMenuOpen}
             onClick={onProjectMenu} onMenu={onProjectMenu}
             className={`min-w-0 [&>button]:px-[5px]! [&>button:first-child]:min-w-0 ${projectMenuOpen ? 'is-open' : ''}`}>
             <span className="truncate">{projectName}</span>
           </ButtonSplit>
         </span>
       )}
-      subtitle={<span role="status" className="flex items-center gap-1">{saveFailed ? 'Not saved' : savedAgo ? <><IconLoader name="check" size={14} />Saved {savedAgo}</> : 'Not saved yet'}</span>}
+      subtitle={place != null ? <span data-file-place>{place}</span> : <span role="status" className="flex items-center gap-1">{saveFailed ? 'Not saved' : savedAgo ? <><IconLoader name="check" size={14} />Saved {savedAgo}</> : 'Not saved yet'}</span>}
       actions={<Tooltip label="Hide the left rail" shortcut="[" triggerClassName="mt-1 mr-2 inline-flex"><Button iconOnly="panel-left" aria-label="Hide the left rail" onClick={() => onLeft?.(false)} iconSize={16} /></Tooltip>} />
   )
   const railRow = <>
     <TabsRow variant="track" size="md" tabs={[{ value: 'design', label: 'Design' }, { value: 'animate', label: 'Animate' }]} value={propTab} onChange={onPropTab} className="bg-transparent!" />
     <span className="flex-1" />
-    <Dropdown fused={false} tone="primary" ariaLabel="Zoom" value={`${Math.round(zoom * 100)}%`} menu={zoomMenu}
+    <MenuDropdown fused={false} variant="primary" ariaLabel="Zoom" value={`${Math.round(zoom * 100)}%`} menu={zoomMenu}
       className={`${RAIL_ZOOM_LIT} shrink-0 pl-1!`} />
   </>
   const tabDrag = useRef(null)
@@ -68,22 +68,10 @@ export default function TypeScreenChrome({
         tabs={tabs}
         onClose={(v) => v !== tabs[0]?.value && onCloseTab?.(v)} closeLabel="Close tab" onNew={onNewTab} newLabel="New tab"
         onTabDragStart={(e, t) => { tabDrag.current = t.value; e.dataTransfer.effectAllowed = 'move' }}
-        className="h-7! [--kol-doctabs-size:10px] [&_.kol-tabs-document-glyph]:hidden [&>.kol-tabs-document-tab]:flex-1 [&>.kol-tabs-document-tab]:justify-center [&>.kol-tabs-document-tab:first-child_.kol-tabs-document-slot]:invisible" />
+        shrink className="[&>.kol-tabs-document-tab:first-child_.kol-tabs-document-slot]:invisible" />
     </div>
   )
-  const editBar = !inFont && !inMotion && (
-    <>
-      <span className="absolute bottom-2 left-[30px] z-20 @max-xl:bottom-17" data-edit-bar="preview">
-        <Tooltip label="Preview" shortcut="Space"><Button iconOnly="eye-on" aria-label="Preview" aria-pressed={previewOn} onClick={() => onPreview?.(!previewOn)}
-          className={previewOn ? 'bg-(--kol-ui-selected)! text-(--kol-ui-selected-ink)!' : ''} /></Tooltip>
-      </span>
-      <span className="absolute right-3 bottom-2 z-20 flex h-6 @max-xl:bottom-17 items-center rounded-(--kol-radius-6) bg-surface-secondary" data-edit-bar="size">
-        <Button iconOnly="minus" aria-label="Zoom out" onClick={onZoomOut} />
-        <span className="min-w-10 text-center font-sans text-[11px] leading-4 text-surface-on-primary" data-zoom-value>{Math.round(zoom * 100)}%</span>
-        <Button iconOnly="plus" aria-label="Zoom in" onClick={onZoomIn} />
-      </span>
-    </>
-  )
+  const editBar = null
   const motionDock = inMotion && (
     <div className="relative" data-type-timeline>
       <div className="absolute bottom-full left-2 mb-2" data-transport>{transport}</div>
@@ -126,7 +114,7 @@ export default function TypeScreenChrome({
               <div className={`relative isolate h-full [&_[data-mark]:not([data-mark=form])]:opacity-(--kol-type-construction) ${showOnly ? '[&_svg]:invisible [&_[data-type-ruler]_svg]:visible [&_[data-mark=form]]:visible [&_[data-mark=form]]:fill-(--color-construction-form) [&_[data-mark=form]]:[fill-opacity:1] [&_[data-mark=form]]:stroke-none [&_[data-frame]]:border-transparent' : ''}`}
                 style={{ '--kol-type-construction': construction / 100 }} data-space-held={showOnly || undefined}>
                 {children}
-                <TypeRuler font={font} />
+                {rulers && <TypeRuler font={font} />}
               </div>
             )}
             {editBar}

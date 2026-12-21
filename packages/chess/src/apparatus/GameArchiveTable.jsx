@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { Dropdown, SearchInput, Button, Table, Badge } from '@kolkrabbi/kol-component'
+import { Badge, Button, MenuDropdown, Input, Table } from '@kolkrabbi/kol-component'
 
 import { TIME_CLASS_LABELS, RESULT_LABELS } from './labels.js'
 
@@ -360,7 +360,7 @@ const GameArchiveTable = ({ chessData, onGameLoad }) => {
 
       <div className="flex flex-col gap-4">
         <div className="flex flex-col sm:flex-row gap-3 flex-wrap">
-          <Dropdown
+          <MenuDropdown
             size="xs"
             options={monthOptions}
             value={selectedMonth}
@@ -371,7 +371,7 @@ const GameArchiveTable = ({ chessData, onGameLoad }) => {
 
           {selectedMonth && !loadedMonths.has(selectedMonth) && (
             <Button
-              variant="secondary"
+              variant="primary"
               size="xs"
               className="analysis-control"
               onClick={() => handleLoadMonth(selectedMonth)}
@@ -390,14 +390,14 @@ const GameArchiveTable = ({ chessData, onGameLoad }) => {
       {loadedMonths.has(selectedMonth) && (
         <div className="flex flex-col gap-4 md:gap-0 md:flex-row md:items-center md:justify-between">
           <div className="flex flex-col sm:flex-row gap-3 flex-wrap">
-            <Dropdown
+            <MenuDropdown
               size="xs"
               options={timeClassOptions}
               value={selectedTimeClass}
               onChange={setSelectedTimeClass}
               className="analysis-control w-full sm:w-auto"
             />
-            <Dropdown
+            <MenuDropdown
               size="xs"
               options={resultOptions}
               value={selectedResult}
@@ -406,13 +406,7 @@ const GameArchiveTable = ({ chessData, onGameLoad }) => {
             />
           </div>
           <div className="w-full md:w-auto md:min-w-[280px]">
-            <SearchInput
-             
-              width="100%"
-              placeholder="Search opponent, ECO, or control…"
-              value={searchTerm}
-              onChange={(event) => setSearchTerm(event.target.value)}
-            />
+            <Input type="search" width="100%" placeholder="Search opponent, ECO, or control…" value={searchTerm} onChange={(event) => setSearchTerm(event.target.value)} />
           </div>
         </div>
       )}

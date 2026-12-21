@@ -1,4 +1,4 @@
-import Dropdown from './Dropdown.jsx'
+import MenuDropdown from './MenuDropdown.jsx'
 import LabeledControl from './LabeledControl.jsx'
 
 /**
@@ -15,7 +15,7 @@ import LabeledControl from './LabeledControl.jsx'
  * @param {string} [className]  on the card; it takes the width it is given
  */
 export default function ControlsCard({ preview, options, value, onChange, label, children, size = 'sm', stacked = false, className = '' }) {
-  const menu = options && <Dropdown size="xs" className="w-full [--kol-btn-tone-bg:var(--kol-input-bg)]" options={options} value={value} onChange={onChange} ariaLabel={label} />
+  const menu = options && <MenuDropdown size="xs" className="w-full [--kol-btn-tone-bg:var(--kol-input-bg)]" options={options} value={value} onChange={onChange} ariaLabel={label} />
   return (
     <div className={`flex min-w-0 gap-4 rounded-[var(--kol-radius-12)] bg-ui-field p-4 [--kol-input-bg:var(--kol-page-ground,var(--kol-surface-primary))] ${size === 'md' ? '[--kol-label-size:var(--kol-ramp-size-u6)] [--kol-label-lh:var(--kol-ramp-line-height-u6)] [--kol-ui-value-text:var(--kol-ramp-size-t6)] [--kol-ui-value-text-lh:var(--kol-ramp-line-height-t6)] [--kol-ui-text:var(--kol-ramp-size-t6)] [--kol-ui-text-lh:var(--kol-ramp-line-height-t6)] ' : ''}${stacked ? 'flex-col' : 'flex-col md:flex-row'} ${className}`.trim()}>
       <div className={stacked ? 'flex min-w-0 flex-wrap items-end gap-4' : 'flex min-w-0 shrink-0 flex-col gap-3 md:w-64'}>

@@ -3,9 +3,10 @@ import Button from '../atoms/Button.jsx'
 import Input from '../atoms/Input.jsx'
 import Switch from '../atoms/Switch.jsx'
 import ColorInputRow from '../molecules/ColorInputRow.jsx'
-import Dropdown from '../molecules/Dropdown.jsx'
+import MenuDropdown from '../molecules/MenuDropdown.jsx'
 import LabeledControl from '../molecules/LabeledControl.jsx'
-import Slider from '../molecules/Slider.jsx'
+import ControlGroup from '../molecules/ControlGroup.jsx'
+import ControlSlider from '../molecules/ControlSlider.jsx'
 import SwatchGrid from '../molecules/SwatchGrid.jsx'
 import TabsRow from '../molecules/TabsRow.jsx'
 import {LabeledControlSection } from './SettingsPanel.jsx'
@@ -67,8 +68,7 @@ function ColorRow({ name, s, value, onChange, picker }) {
 function Control({ name, s, value, onChange, describedBy, picker }) {
   if (s.editor === 'range') {
     const dec = s.step && s.step < 1 ? (String(s.step).split('.')[1]?.length ?? 2) : 0
-    return <Slider readout="input" className="min-w-0 flex-1" aria-label={name} value={Number(value)} min={s.min} max={s.max} step={s.step ?? 1}
-      formatValue={(v) => `${dec ? Number(v).toFixed(dec) : v}${s.unit ?? ''}`} onChange={(v) => onChange(v)} />
+    return <ControlGroup className="min-w-0 flex-1" aria-label={name} value={Number(value)} min={s.min} max={s.max} step={s.step ?? 1} formatValue={(v) => `${dec ? Number(v).toFixed(dec) : v}${s.unit ?? ''}`} onChange={(v) => onChange(v)}><ControlSlider /></ControlGroup>
   }
   if (s.editor === 'int') {
     return <Field numeric name={name} value={value} unit={s.unit} describedBy={describedBy}
@@ -80,7 +80,7 @@ function Control({ name, s, value, onChange, describedBy, picker }) {
     return <span className="flex flex-1 justify-end"><Switch aria-label={name} checked={on} onChange={(v) => onChange(v)} /></span>
   }
   if (s.editor === 'enum' && s.options?.length === 2) return <TabsRow variant="track" choice className="w-full" tabs={two(s.options)} value={String(value)} onChange={(v) => onChange(v)} />
-  if (s.editor === 'enum') return <Dropdown fused={false} ariaLabel={name} className="min-w-0 flex-1" value={String(value)} options={two(s.options ?? [])} onChange={(v) => onChange(v)} />
+  if (s.editor === 'enum') return <MenuDropdown fused={false} ariaLabel={name} className="min-w-0 flex-1" value={String(value)} options={two(s.options ?? [])} onChange={(v) => onChange(v)} />
   if (s.editor === 'color') return <ColorRow name={name} s={s} value={value} onChange={onChange} picker={picker} />
   if (s.editor === 'button') return <span className="flex flex-1 justify-end"><Button onClick={() => onChange(true)}>{s.text ?? name}</Button></span>
   return null

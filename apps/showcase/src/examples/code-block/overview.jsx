@@ -1,20 +1,19 @@
-import { CodeBlock } from '@kolkrabbi/kol-component'
+import { CodeBlock, LabeledControl } from '@kolkrabbi/kol-component'
 
 export const text = 'The whole header on real code: the file and its name, then wrap, download and copy.'
 export const height = 480
 
 const CODE = `import { useState } from 'react'
-import { Button, Field, FieldLabel, Input } from '@kolkrabbi/kol-component'
+import { Button, Input } from '@kolkrabbi/kol-component'
 
-export default function Rename({ file, onSave }) {
+export default function Example({ file, onSave }) {
   const [name, setName] = useState(file.name)
   return (
     <form onSubmit={(e) => { e.preventDefault(); onSave(name) }}>
-      <Field>
-        <FieldLabel>Name</FieldLabel>
+      <LabeledControl size="md" label="Name">
         <Input size="md" value={name} onChange={(e) => setName(e.target.value)} />
-      </Field>
-      <Button type="submit" size="md" tone="inverted">Save</Button>
+      </LabeledControl>
+      <Button type="submit" size="md" variant="inverse">Save</Button>
     </form>
   )
 }`

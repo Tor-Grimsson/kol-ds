@@ -38,7 +38,7 @@ Every KOL component is classified on **three independent axes**. They answer dif
 | **Function** | *What does it do for a user?* | Finding a component ("I need an input"). |
 | **Family** | *What does it belong to?* | Keeping a tool's parts together ("everything the Workbox draws"). |
 
-A component has exactly one Tier, one Function **and** one Family. `Slider` is a *molecule* (Tier) and an *input* (Function) at the same time. When you're browsing to find something, Function is what you want; when you're placing a new file or reasoning about composition, Tier is what you want.
+A component has exactly one Tier, one Function **and** one Family. `ControlSlider` is a *molecule* (Tier) and an *input* (Function) at the same time. When you're browsing to find something, Function is what you want; when you're placing a new file or reasoning about composition, Tier is what you want.
 
 ---
 
@@ -51,7 +51,7 @@ One ladder, one word per layer. Each layer is made of the ones below it.
 ```text
 Components
 ├─ Atoms       one element            Button, Input, Tag
-├─ Molecules   a small unit           Slider, MenuRow, ButtonGroup
+├─ Molecules   a small unit           ControlSlider, MenuRow, ButtonGroup
 ├─ Organisms   a region               Rail, Table, ContentFilters
 ├─ Modules     a page frame or        AppShell, AppStudio, AppHub, SiteLayout,
 │              a page arrangement     hero, footer, CTA band
@@ -108,7 +108,7 @@ From 2026-07-04 to 2026-08-09 the tiers were derived from a **mechanical import 
 Deliberate boundary calls, so they aren't relitigated:
 
 1. **Single-value selection controls are atoms** — `ViewToggle`, `ToggleBracket`. Their cells are options of ONE control (role=radiogroup), not Buttons. The segmented control left this rule 2026-11-06: it is `ButtonGroup layout="joined"` (a molecule — a group of buttons; `SegmentedToggle` is its alias).
-2. **A real input beside real buttons is a molecule** — `Stepper`, `QuantityInput`, `SearchInput`: an Input visibly composed with adjuncts.
+2. **A real input beside real buttons is a molecule** — `Stepper`, `SearchInput`: an Input visibly composed with adjuncts.
 3. **One element with elaborate behavior is still an atom** — `RotaryDial`: a single control, however much it does. *(CurveOverlay left for utilities 2026-09-30 — it paints only over a target.)* *(Reworded 2026-08-09 night — the original examples all left atoms the same day: `TiltCard` and `AsciiCursor` to utilities on the paints-and-stands law — fixed-position whole-viewport chrome fails "stands alone", the ExitPreview precedent — and `InteractiveImage` retired to `_tmp/` on zero consumers. The call itself stands: elaborateness never promotes.)*
 4. **`IconLoader`/`Graphic` never affect tier** — loader infrastructure, invisible to the judgment.
 5. **Imports still go downward only** — atoms never import molecules/organisms; molecules never import organisms; sideways is legal at every step. This is the part that stays lint-enforced (`scripts/validate-taxonomy.mjs`); placement itself is authored, and the authored map lives in [[02-placement|component placement]].
@@ -145,7 +145,7 @@ A **closed, Material-style set**. Every current and future component maps to exa
 | Function | For |
 |---|---|
 | **Action** | Triggers an operation — Button, ThemeToggle, ShapeDropdown. |
-| **Input** | Captures a value — Input, Slider, Stepper, Toggle*, Dropdown, RotaryDial. |
+| **Input** | Captures a value — Input, ControlSlider, Stepper, Toggle*, MenuDropdown, RotaryDial. |
 | **Display** | Presents read-only content — Badge, Tag, Avatar, Table, ColorSwatch. |
 | **Feedback** | Communicates state — EmptyState, ErrorBoundary. |
 | **Navigation** | Moves between views — SideNav, TabsRow. |

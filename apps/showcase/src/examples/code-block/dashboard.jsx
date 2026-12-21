@@ -12,6 +12,6 @@ PID    NAME          CPU   MEM
 977    kitty          6.0  310M
 2210   nvim           1.1  96M`
 
-export default function CodeBlockDashboard() {
+export default function Example() {
   return <div className="min-w-0 flex-1 self-stretch bg-(--kol-codeblock-bg)"><CodeBlock bare fold={false} filename="status" language="text" code={CODE} /></div>
 }

@@ -3,7 +3,7 @@ import { Swatch, SwatchCaption } from '@kolkrabbi/kol-component'
 export const title = 'SwatchCaption'
 export const text = 'Only the words under a swatch, for a swatch you lay out yourself.'
 
-export default function SwatchSwatchCaption() {
+export default function Example() {
   return (
     <div className="flex items-start gap-6">
       <div className="flex w-24 flex-col gap-2">

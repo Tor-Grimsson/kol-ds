@@ -3,18 +3,19 @@ import Button from '../atoms/Button.jsx'
 import Input from '../atoms/Input.jsx'
 import Switch from '../atoms/Switch.jsx'
 import ColorInputRow from '../molecules/ColorInputRow.jsx'
-import Dropdown from '../molecules/Dropdown.jsx'
+import MenuDropdown from '../molecules/MenuDropdown.jsx'
 import LabeledControl from '../molecules/LabeledControl.jsx'
 import { Menu, MenuTrigger } from '../molecules/Menu.jsx'
-import Slider from '../molecules/Slider.jsx'
+import ControlGroup from '../molecules/ControlGroup.jsx'
+import ControlSlider from '../molecules/ControlSlider.jsx'
 import TabsRow from '../molecules/TabsRow.jsx'
 import { PopoverPanel } from '../utilities/Popover.jsx'
 import IconGlyph from '../utilities/IconGlyph.jsx'
 
 /**
  * PopoverEffect — An effect's settings beside the rail. an effect's settings beside the rail (from kol-fxr's `ui/PopoverEffect.jsx`, plan-2026-12-08-ds-owns-the-ui
- * 3.2): icon, name and chevron, more and close; then one labelled row per parameter, drawn from its type: range a Slider
- * field, select or segmented a Dropdown, toggle a switch, color the colour row, text an Input; a range pair named "… X" and
+ * 3.2): icon, name and chevron, more and close; then one labelled row per parameter, drawn from its type: range a ControlSlider
+ * field, select or segmented a MenuDropdown, toggle a switch, color the colour row, text an Input; a range pair named "… X" and
  * "… Y" shares one row as two Inputs. Generic: it knows no effect.
  *
  *   params    `[{ key, label, type, min, max, step, options, default }]`; values `{ key: value }`; onChange(key, value)
@@ -40,10 +41,10 @@ function rowsOf(params) {
 function Control({ p, value, onChange, mixed, picker }) {
   const v = value ?? p.default
   const set = (next) => onChange?.(p.key, next)
-  if (p.type === 'range') return <Slider variant="minimal" readout="input" aria-label={p.label} value={v} min={p.min} max={p.max} step={p.step} onChange={set} formatValue={mixed ? () => 'Mixed' : undefined} className="flex-1" />
+  if (p.type === 'range') return <ControlGroup aria-label={p.label} value={v} min={p.min} max={p.max} step={p.step} onChange={set} formatValue={mixed ? () => 'Mixed' : undefined} className="flex-1"><ControlSlider /></ControlGroup>
   if (p.type === 'select' || p.type === 'segmented') {
     const o = opts(p)
-    return <Dropdown fused={false} ariaLabel={p.label} value={v} options={o} onChange={(s) => set(o.find((x) => String(x.value) === s)?.value ?? s)} className="flex-1" />
+    return <MenuDropdown fused={false} ariaLabel={p.label} value={v} options={o} onChange={(s) => set(o.find((x) => String(x.value) === s)?.value ?? s)} className="flex-1" />
   }
   if (p.type === 'toggle') return <Switch variant="bare" aria-label={p.label} checked={!!v} onChange={set} />
   if (p.type === 'color') return <ColorInputRow variant="joined" picker={picker} label={p.label} value={mixed ? 'Mixed' : v} onChange={set} />
@@ -65,7 +66,7 @@ export default function PopoverEffect({ anchor, open, onClose, name = 'Effect', 
       <MenuTrigger open={menu === 'type'} icon={icon} chevron onClick={() => setMenu(menu === 'type' ? null : 'type')} disabled={!canType} aria-haspopup="menu" aria-expanded={menu === 'type'} aria-label={`${name}, change effect`}>{name}</MenuTrigger>
     </span>
   )
-  const more = <span ref={moreRef} className="inline-flex"><Button iconOnly="more" aria-label="More" pressed={menu === 'more'} onClick={() => setMenu(menu === 'more' ? null : 'more')} disabled={!canMore} /></span>
+  const more = <span ref={moreRef} className="inline-flex"><Button iconOnly="more" aria-label="More" aria-expanded={menu === 'more'} onClick={() => setMenu(menu === 'more' ? null : 'more')} disabled={!canMore} /></span>
   return (
     <PopoverPanel
       anchor={anchor}

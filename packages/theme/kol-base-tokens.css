@@ -103,7 +103,7 @@
   --kol-rung-lg: var(--kol-size-lg);
   --kol-glyph-solo-xs: 16px; --kol-glyph-solo-sm: 16px; --kol-glyph-solo-md: 20px; --kol-glyph-solo-lg: 24px;
   --kol-glyph-adj-xs: 16px;  --kol-glyph-adj-sm: 16px;  --kol-glyph-adj-md: 16px;  --kol-glyph-adj-lg: 18px;
-  --kol-ctl-px-xs: 12px;     --kol-ctl-px-sm: 12px;     --kol-ctl-px-md: 12px;     --kol-ctl-px-lg: 16px;
+  --kol-ctl-px-xs: 10px;     --kol-ctl-px-sm: 12px;     --kol-ctl-px-md: 14px;     --kol-ctl-px-lg: 16px;
   --kol-size-28: var(--kol-ctl-28); --kol-glyph-solo-28: 16px; --kol-glyph-adj-28: 16px; --kol-ctl-px-28: 12px; --kol-ctl-text-28: 13px; --kol-ctl-text-lh-28: 18px;
   --kol-ctl-font: var(--kol-font-family-mono); --kol-ctl-weight: 400; --kol-ctl-ls: normal;
   --kol-ui-row-font: var(--kol-font-family-mono);

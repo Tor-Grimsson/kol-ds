@@ -14,6 +14,7 @@ examples:
   - modal
   - modal-header
   - fullscreen-overlay
+  - login
 tags:
   - domain/components
 ---

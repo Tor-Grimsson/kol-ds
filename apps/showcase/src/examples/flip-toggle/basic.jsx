@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { FlipToggle } from '@kolkrabbi/kol-hardware'
 
-export default function FlipToggleBasic() {
+export default function Example() {
   const [sync, setSync] = useState(true)
   const [range, setRange] = useState(1)
   const [mode, setMode] = useState(false)

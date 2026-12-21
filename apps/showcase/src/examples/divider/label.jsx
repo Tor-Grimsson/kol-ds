@@ -3,7 +3,7 @@ import { DividerLabel } from '@kolkrabbi/kol-component'
 export const title = 'DividerLabel'
 export const text = 'Names the group under it.'
 
-export default function DividerDividerLabel() {
+export default function Example() {
   return (
     <div className="flex w-full max-w-xs flex-col gap-3">
       <DividerLabel>Effects</DividerLabel>

@@ -3,7 +3,7 @@ import { Divider } from '@kolkrabbi/kol-component'
 export const title = 'Vertical'
 export const text = 'A vertical line is 16 high. Change it with `height`.'
 
-export default function DividerVertical() {
+export default function Example() {
   return (
     <div className="kol-ui-body flex items-center gap-4">
       <span>Blog</span>

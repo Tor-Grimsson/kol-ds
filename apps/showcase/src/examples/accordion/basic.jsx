@@ -1,9 +1,6 @@
-import {
-  Accordion,
-  AccordionPanel,
-} from '@kolkrabbi/kol-component'
+import { Accordion, AccordionPanel } from '@kolkrabbi/kol-component'
 
-export default function AccordionBasic() {
+export default function Example() {
   return (
     <Accordion className="w-full max-w-md">
       <AccordionPanel title="What paper are the prints made on?" defaultOpen>

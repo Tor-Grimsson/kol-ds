@@ -4,7 +4,7 @@ import { ColorInputRow, ColorPickerPopover } from '@kolkrabbi/kol-component'
 export const title = 'ColorInputRow'
 export const text = 'A swatch and its hex in one row. Hand it `picker` and the swatch opens the colour picker.'
 
-export default function SwatchColorInputRow() {
+export default function Example() {
   const [fill, setFill] = useState('#49A0A2')
   const [stroke, setStroke] = useState('#1F3A5F')
   return (

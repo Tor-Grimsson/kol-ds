@@ -3,7 +3,7 @@ title: One system
 type: reference
 status: active
 created: 2026-12-13
-updated: 2026-12-13
+updated: 2026-12-19
 description: The unification, its rules and its state
 aliases:
   - unification
@@ -62,10 +62,10 @@ controls that did not match each other.
 | 8 | Corners sit on the 4 and 8 grid; a control's corner is 4 | "I think 4 px is better then 5px - we have been using div 4 or div 8 forever?" | 2026-12-13 |
 | 9 | A chip's corner is 6 in both Styles, not fully round | his ruling, plan-2026-12-06-media-kolbox 7.5 | 2026-12-06 |
 | 10 | Kolbox's colours are its own, value for value; they are not corrected toward Default (the status colours are the one set every Style shares) | his word on the beige inverse | 2026-12-12 |
-| 11 | A colour is a tone, never a variant; Button's six variants that were tones are aliases on their way out (`variant="secondary"` draws the `inverted` tone) | his ruling, `packages/component/src/utilities/tone.js` | 2026-10-01 |
+| 11 | Button's look is `variant`, one of seven: primary, accent, secondary, outline, ghost, danger, text. On the other controls a colour is a `tone` | "the button is FUCKING BLOATED"; plan-2026-12-19-button-seven-looks | 2026-12-19 |
 | 16 | A group of controls, with a label or without, is `LabeledControlSection` (renamed from `LabeledControlSection`, which stays an alias); a group that folds open and shut is `Accordion`. No new section or group component under another name (FoldedHead and LinkCard retire, InspectorSection folds into LabeledControlSection). Decided 2026-12-13: `LabeledControlSection` keeps the fold `LabeledControlSection` had (`collapsible`); the rename changes no behaviour | "at least it would solve for uneccesary components that do basic stuff with arbitrary names", then "yes"; "would we not want something to group control without labels?", then "ok" | 2026-12-13 |
 | 15 | Tones are named by emphasis (`primary`, `secondary`), not by the surface they draw; the tone table says what each fills with | [[../06-research/06-button-props\|button props research]]: Spectrum, Ant, Atlassian, Carbon and Primer name them so | 2026-12-13 |
-| 14 | The colour is asked for with `tone="accent"`, danger with `tone="danger"`, on Button and ButtonSplit; `variant` is a job only | [[../06-research/06-button-props\|button props research]]: every system keeps colour and danger in one prop | 2026-12-13 |
+| 14 | The colour is asked for with `variant="accent"` and red with `variant="danger"`, on Button and ButtonSplit | "lets call it danger like before"; plan-2026-12-19-button-seven-looks | 2026-12-19 |
 | 13 | The colour is `accent`; `primary` is the grey fill, the default's look, on every control | "why wouldnt color be 'accent' with primary as it always has been?" | 2026-12-13 |
 | 12 | Kolbox is switched on by `data-theme-variant="kolbox"`; a block inside it that sets its own `data-theme` gets Kolbox's light or dark (it does, since 2026-12-03) | `packages/theme/kol-color.css` 229, 307 | 2026-12-03 |
 
@@ -95,9 +95,9 @@ What it may not: filled against outlined, a different markup, a different compon
 | Input `lg` on the ladder (32) | shipped, kol-theme 0.276.0 | 2026-12-12 |
 | Nine theme-era aliases dropped | shipped, kol-component 0.436.0 | 2026-12-12 |
 | Every type class and component rule takes the Style's face (87 CSS rules, 44 JSX uses) | shipped, kol-theme 0.277.0 | 2026-12-12 |
-| The plain Dropdown filled in both Styles, `variant="outline"` the line | shipped, kol-theme 0.277.0 | 2026-12-13 |
+| The plain MenuDropdown filled in both Styles, `variant="outline"` the line | shipped, kol-theme 0.277.0 | 2026-12-13 |
 | Every control corner 4 (15 uses of the 5px corner) | shipped, kol-theme 0.277.0 | 2026-12-13 |
-| Dropdown's second build, still drawn by `variant="kolbox"` | KOL's own uses say `fused={false}`, kol-component 0.440.0; kol-fxr's 40 by ticket NoVariantKolbox | 2026-12-13 |
+| MenuDropdown's second build, still drawn by `variant="kolbox"` | KOL's own uses say `fused={false}`, kol-component 0.440.0; kol-fxr's 40 by ticket NoVariantKolbox | 2026-12-13 |
 | Pill draws through Tag: no own classes, the Style's face, fill, corner 6 and height | shipped, kol-component 0.437.0 | 2026-12-13 |
 | Tag uppercases its own label on Default, where the type roles do that by class | open, not ruled | |
 | Components that still read a Style's name (36 files by grep, 2026-12-13) | open, family by family | |
@@ -125,7 +125,7 @@ The work is planned in `.kol/llm-context/`, one file per piece.
 | `plan-2026-12-08-size-tokens.md` | The size ladder |
 | `plan-2026-12-09-type-classes-follow-the-skin.md` | Type classes take the Style's face |
 | `plan-2026-12-12-two-simple-tickets.md` | Input `lg`, the type doc |
-| `plan-2026-12-12-dropdown-filled-in-both-styles.md` | The Dropdown's fill, then corners to 4 |
+| `plan-2026-12-12-dropdown-filled-in-both-styles.md` | The MenuDropdown's fill, then corners to 4 |
 | `plan-2026-12-13-pill-on-the-system.md` | Pill draws through Tag |
 | `plan-2026-12-13-one-size-one-height.md` | One size name, one height and text, on every control |
 | `plan-2026-12-13-tones-mean-one-thing.md` | A tone means one thing in both Styles |
@@ -139,7 +139,7 @@ The work is planned in `.kol/llm-context/`, one file per piece.
 ## History
 
 - 2026-12-13 (late): no variant names a Style; the Workbox off float; Kolbox light neutral; the hand table replaced by the generated tracker. Everything above shipped.
-- 2026-12-13: tones mean one thing in both Styles. Every control on the size ladder. Pill draws through Tag. Page written, on his word that the rules were being repeated. Corners to 4. Dropdown filled in both Styles.
+- 2026-12-13: tones mean one thing in both Styles. Every control on the size ladder. Pill draws through Tag. Page written, on his word that the rules were being repeated. Corners to 4. MenuDropdown filled in both Styles.
 - 2026-12-12: no class is mono by name. Input `lg` 32. Nine aliases dropped.
 - 2026-12-09: one size ladder for both Styles.
 - 2026-12-08: one build per control.

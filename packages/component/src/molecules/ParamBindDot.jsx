@@ -12,7 +12,7 @@ import { Tooltip } from '../utilities/Popover.jsx'
  * `heading`, `icon`, `disabled`…), not just `{ label, onClick }`.
  *
  * ON THE CONTROL RAMP. The hit box is a field's height at the same `size` (xs 22 · sm 24 · md 32) and narrow,
- * so it sits in a `SettingsRow`'s trailing slot level with the control. The dot itself: xs 6 · sm 7 · md 8.
+ * so it sits in a `LabeledControl`'s trailing slot level with the control. The dot itself: xs 6 · sm 7 · md 8.
  *
  * STATES (the icon ink law — oq, never fg): at rest a hollow ring in oq-48, hover lifts it to oq-80, bound
  * fills it and its ring in the accent. Open, the ring holds its hover ink. The `mode` names what it is bound

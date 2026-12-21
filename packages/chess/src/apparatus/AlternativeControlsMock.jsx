@@ -46,7 +46,7 @@ const AlternativeControlsMock = () => {
               size="xs"
               iconOnly="settings-01"
               className="lg:hidden"
-              selected={mobileSettingsOpen}
+              aria-expanded={mobileSettingsOpen}
               onClick={() => setMobileSettingsOpen((v) => !v)}
               title="Board settings"
               aria-label="Board settings"

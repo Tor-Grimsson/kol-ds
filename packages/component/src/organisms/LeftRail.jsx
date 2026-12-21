@@ -40,6 +40,7 @@ export default function LeftRail({ variant = 'editor', ...props }) {
 }
 
 const action = (icon, label, onClick) => <Button iconOnly={icon} aria-label={label} onClick={onClick} className="size-4!" />
+const pageActions = (onFind, onAddPage) => <span className="flex items-center gap-1">{onFind && action('search', 'Find', onFind)}{onAddPage && action('plus', 'Add page', onAddPage)}</span>
 
 function Document({
   file, place, onCollapse, collapsed = false, float, pages = [], onAddPage, onMovePage, layers = [], list, onCollapseAll,
@@ -50,7 +51,7 @@ function Document({
   const tools = [{ value: 'inserts', icon: 'plus-square', label: 'Inserts', shortcut: shortcuts.inserts }]
   const findSection = finding && find
   const pagesSection = pages.length > 1 ? <Pages label={pagesLabel} pages={pages} onAddPage={onAddPage} onMovePage={onMovePage} onFind={onFind} /> : onAddPage && (
-    <LabeledControlSection variant="editor" label={pagesLabel} collapsible end={action('plus', 'Add page', onAddPage)} />
+    <LabeledControlSection variant="editor" label={pagesLabel} collapsible end={pageActions(onFind, onAddPage)} />
   )
   const layersSection = (
     <LabeledControlSection variant="editor" label={listLabel} collapsible end={onCollapseAll && anyOpen && <Tooltip label="Collapse layers" shortcut={shortcuts.collapseLayers} triggerClassName="inline-flex">{action('collapse-layers', 'Collapse layers', onCollapseAll)}</Tooltip>}>
@@ -132,7 +133,7 @@ function Pages({ label = 'Pages', pages, onAddPage, onMovePage, onFind }) {
     document.addEventListener('keydown', esc, true)
   }
   return (
-    <LabeledControlSection variant="editor" label={label} collapsible className="in-data-float-piece:min-h-[165px]" end={<span className="flex items-center gap-1">{onFind && action('search', 'Find', onFind)}{onAddPage && action('plus', 'Add page', onAddPage)}</span>}>
+    <LabeledControlSection variant="editor" label={label} collapsible className="in-data-float-piece:min-h-[165px]" end={pageActions(onFind, onAddPage)}>
       <div ref={listRef} className="flex flex-col gap-2">
         {pages.map((p) => {
           const pos = drag?.over?.id === p.id ? drag.over.pos : null

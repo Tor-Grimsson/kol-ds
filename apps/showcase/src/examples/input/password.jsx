@@ -1,15 +1,13 @@
 import { useState } from 'react'
-import { Field, FieldDescription, FieldLabel, PasswordInput } from '@kolkrabbi/kol-component'
+import { Input, LabeledControl } from '@kolkrabbi/kol-component'
 
-export const title = 'PasswordInput'
+export const title = 'Password'
 
-export default function PasswordInputBasic() {
+export default function Example() {
   const [pw, setPw] = useState('')
   return (
-    <Field className="w-full max-w-xs">
-      <FieldLabel>Password</FieldLabel>
-      <PasswordInput size="md" width="100%" value={pw} onChange={(e) => setPw(e.target.value)} />
-      <FieldDescription>At least 12 letters.</FieldDescription>
-    </Field>
+    <LabeledControl size="md" className="w-full max-w-xs" label="Password" description="At least 12 letters.">
+      <Input type="password" size="md" width="100%" value={pw} onChange={(e) => setPw(e.target.value)} />
+    </LabeledControl>
   )
 }

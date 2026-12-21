@@ -15,7 +15,7 @@ export default function PopoverEffectPreview() {
   const [values, setValues] = useState({})
   return (
     <>
-      <span ref={setAnchor}><Button pressed={open} onClick={() => setOpen(!open)}>Effect settings</Button></span>
+      <span ref={setAnchor}><Button aria-expanded={open} onClick={() => setOpen(!open)}>Effect settings</Button></span>
       <PopoverEffect anchor={anchor} open={open} onClose={() => setOpen(false)} name="Blur" icon="sparkles" params={PARAMS} values={values}
         onChange={(k, v) => setValues((s) => ({ ...s, [k]: v }))} />
     </>

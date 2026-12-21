@@ -1,12 +1,13 @@
-import { Knob as KolKnob } from '@kolkrabbi/kol-component'
+import ControlKnob from './ControlKnob.jsx'
+
+let warned = false
 
 /**
- * @deprecated 2026-10-01 — use `<Knob variant="panel">` from kol-component. Drops when nobody imports it (04-retirements.md).
- * Knob — A rotary knob. there is one Knob and it is kol-component's (user rulings 2026-10-01 · 02);
- * this is its panel variant under the import path the racks already use. One prop is renamed on the
- * replacement: this `variant` (the label placement — `column · row · row-left · row-right`) is
- * `labelPlacement` there.
+ * Knob — The old name of ControlKnob, with the same props.
+ *
+ * @deprecated 2026-12-20 → ControlKnob
  */
-export default function Knob({ variant, size = 'sm', ...props }) {
-  return <KolKnob variant="panel" labelPlacement={variant} size={size} {...props} />
+export default function Knob(props) {
+  if (import.meta.env?.DEV && !warned) { warned = true; console.warn('Knob is now ControlKnob, with the same props') }
+  return <ControlKnob {...props} />
 }

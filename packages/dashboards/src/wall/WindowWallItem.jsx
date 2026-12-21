@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Button, Field, FieldLabel, Input, ModalDialog } from '@kolkrabbi/kol-component'
+import { Button, Input, LabeledControl, ModalDialog } from '@kolkrabbi/kol-component'
 
 const FIELDS = {
   task: [['title', 'Title', 'text'], ['source', 'Source', 'text']],
@@ -38,7 +38,7 @@ export default function WindowWallItem({ kind, item, isNew, onSave, onDelete, on
     <ModalDialog open container={container} onClose={onClose} title={TITLES[kind][isNew ? 0 : 1]}
       footer={(
         <>
-          {!isNew && <Button variant="destructive" onClick={onDelete}>Delete</Button>}
+          {!isNew && <Button variant="danger" onClick={onDelete}>Delete</Button>}
           <span className="flex-1" />
           <Button onClick={onClose}>Cancel</Button>
           <Button variant="accent" type="submit" form="kol-dash-wall-item">Save</Button>
@@ -46,10 +46,9 @@ export default function WindowWallItem({ kind, item, isNew, onSave, onDelete, on
       )}>
       <form ref={form} id="kol-dash-wall-item" onSubmit={submit} className="flex flex-col gap-3 px-4 pb-4" data-window="wall-item" data-kind={kind}>
         {fields.map(([key, label, type]) => (
-          <Field key={key}>
-            <FieldLabel>{label}</FieldLabel>
+          <LabeledControl size="md" key={key} label={label}>
             <Input type={type} name={key} value={vals[key] ?? ''} onChange={(e) => setVals((o) => ({ ...o, [key]: e.target.value }))} />
-          </Field>
+          </LabeledControl>
         ))}
       </form>
     </ModalDialog>

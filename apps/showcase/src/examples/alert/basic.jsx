@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Alert } from '@kolkrabbi/kol-component'
 
-export default function AlertBasic() {
+export default function Example() {
   const [shown, setShown] = useState(true)
   const [font, setFont] = useState(true)
   return (

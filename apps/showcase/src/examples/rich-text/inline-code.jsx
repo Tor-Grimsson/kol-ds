@@ -5,6 +5,6 @@ export const text = 'A name, a command or a value inside a sentence, between bac
 
 const SOURCE = 'Set the look with `tone` and the height with `size`, then run `pnpm dev` to see it.'
 
-export default function RichTextInlineCode() {
+export default function Example() {
   return <MarkdownBody variant="article" source={SOURCE} className="w-full max-w-md" />
 }

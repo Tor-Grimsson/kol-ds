@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import {Divider, LabeledControlSection, SettingsFooter, SettingsPanel, SettingsSections, ToggleGroup } from '@kolkrabbi/kol-component'
+import { Divider, LabeledControlSection, SettingsFooter, SettingsPanel, SettingsSections, ToggleGroup } from '@kolkrabbi/kol-component'
 import SettingsScaffold from './SettingsScaffold.jsx'
 import SettingsShortcuts from './SettingsShortcuts.jsx'
 import SettingsLinks, { SettingsColophon } from './SettingsLinks.jsx'

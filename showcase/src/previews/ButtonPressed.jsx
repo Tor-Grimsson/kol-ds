@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Button } from '@kolkrabbi/kol-component'
+import { Button, Toggle } from '@kolkrabbi/kol-component'
 
 const GLYPHS = {
   dot: <circle cx="8" cy="8" r="4" fill="currentColor" />,
@@ -13,10 +13,10 @@ export default function ButtonPressedPreview() {
   const [pressed, setPressed] = useState(true)
   return (
     <>
-      <Button quiet iconOnly="rectangle" pressed={pressed} onClick={() => setPressed((v) => !v)} aria-label="Rectangle tool" />
-      <Button variant="ghost" pressed={pressed} onClick={() => setPressed((v) => !v)}>Toggle</Button>
+      <Toggle icon="rectangle" pressed={pressed} onChange={setPressed} label="Rectangle tool" />
+      <Toggle pressed={pressed} onChange={setPressed}>Toggle</Toggle>
       <Button iconLeft="ring" iconComponent={RegistryIcon}>Custom registry</Button>
-      <Button quiet iconOnly="dot" iconComponent={RegistryIcon} aria-label="Dot tool" />
+      <Button variant="ghost" iconOnly="dot" iconComponent={RegistryIcon} aria-label="Dot tool" />
     </>
   )
 }

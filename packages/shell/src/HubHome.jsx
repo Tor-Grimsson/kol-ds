@@ -241,7 +241,7 @@ export default function HubHome({
     <div className="flex flex-col gap-6 mb-8" data-hub-doors>
       {touch.label && <span className="kol-eyebrow text-body">{touch.label}</span>}
       <div className="flex flex-col gap-2">
-        {touch.doors.map((d) => <Button key={d.label} variant="secondary" size="md" iconLeft={d.icon} iconRight={d.icon} className="w-full [&>span]:w-full [&>span]:justify-between" onClick={d.onPress}>{d.label}</Button>)}
+        {touch.doors.map((d) => <Button key={d.label} variant="primary" size="md" iconLeft={d.icon} iconRight={d.icon} className="w-full [&>span]:w-full [&>span]:justify-between" onClick={d.onPress}>{d.label}</Button>)}
       </div>
     </div>
   ) : undefined

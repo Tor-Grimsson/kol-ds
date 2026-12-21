@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Input, OriginPicker } from '@kolkrabbi/kol-component'
 
-export default function OriginPickerBasic() {
+export default function Example() {
   const [point, setPoint] = useState([0.5, 0.5])
   return (
     <div className="flex items-center gap-2">

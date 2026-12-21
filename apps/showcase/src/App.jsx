@@ -1,3 +1,4 @@
+import { Suspense, lazy } from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { SECTIONS, hrefOf, laterIn, pagesIn } from './catalog.js'
 import ComponentPage from './ComponentPage.jsx'
@@ -15,12 +16,14 @@ import Skills from './pages/Skills.jsx'
 import ThemePage from './pages/ThemePage.jsx'
 import TypePage from './pages/TypePage.jsx'
 
+const DEMOS = import.meta.env.DEV ? Object.entries(import.meta.glob('../../../_local/reference/*.jsx')).map(([file, load]) => ({ path: `/demo/${file.split('/').pop().replace('.jsx', '')}`, Page: lazy(load) })) : []
 const OWN = { States: StatesPage, Installation, 'Dark mode': DarkMode, Skills, Figma }
 const LANDING = { theme: ThemePage, type: TypePage }
 
 export default function App() {
   return (
     <Routes>
+      {DEMOS.map(({ path, Page }) => <Route key={path} path={path} element={<Suspense><Page /></Suspense>} />)}
       <Route path="/view/:slug" element={<BlockView />} />
       <Route element={<Shell />}>
         <Route path="/" element={<Home />} />

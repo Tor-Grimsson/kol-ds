@@ -4,7 +4,7 @@ import { OriginPicker } from '@kolkrabbi/kol-component'
 export const title = 'Size'
 export const text = 'The square is a field’s height at each size, so it lines up beside one. `2xs` fits a 16 icon.'
 
-export default function OriginPickerSize() {
+export default function Example() {
   const [point, setPoint] = useState([0, 0])
   return (
     <div className="flex items-center gap-4">

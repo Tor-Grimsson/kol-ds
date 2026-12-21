@@ -1,5 +1,6 @@
 import { useParams, Navigate } from 'react-router-dom'
-import { DocHeader, DocsFrontmatter, usePageMeta } from '@kolkrabbi/kol-workshop'
+import { DocHeader, DocsFrontmatter } from '@kolkrabbi/kol-workshop'
+import { usePageMeta } from '@kolkrabbi/kol-shell'
 import PreviewSwitch from '../lib/PreviewSwitch.jsx'
 import { PREVIEWS } from '../lib/previews-registry.js'
 import { getComponentBySlug, CATEGORY_LABELS, slugify } from '../nav/registry.js'

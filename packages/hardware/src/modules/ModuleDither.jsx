@@ -1,8 +1,7 @@
-import { Divider } from '@kolkrabbi/kol-component'
-import Toggle from '../switches/Toggle.jsx'
-import IconButton from '../switches/IconButton.jsx'
+import { Divider, LabeledControl } from '@kolkrabbi/kol-component'
+import LedToggle from '../switches/LedToggle.jsx'
+import LedKey from '../switches/LedKey.jsx'
 import LabeledJack from '../indicators/LabeledJack.jsx'
-import PanelLabel from '../panel/PanelLabel.jsx'
 import { ModuleCvKnob, ModuleIconSelect } from './ModuleGeneratorsParts.jsx'
 
 /**
@@ -42,9 +41,9 @@ export default function ModuleDither({ jack: Jack, words = {}, engineModes, filt
         </div>
         <div style={{ display: 'flex', justifyContent: 'center', gap: 6 }}>
           {modes.map(item => (
-            <PanelLabel key={item.value} label={item.text}>
-              <IconButton icon={item.icon} title={item.value} active={mode === item.value} onClick={() => onModeChange(item.value)} />
-            </PanelLabel>
+            <LabeledControl variant="panel" key={item.value} label={item.text}>
+              <LedKey icon={item.icon} title={item.value} active={mode === item.value} onClick={() => onModeChange(item.value)} />
+            </LabeledControl>
           ))}
         </div>
       </div>
@@ -69,7 +68,7 @@ export default function ModuleDither({ jack: Jack, words = {}, engineModes, filt
         ) : (
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: 6 }}>
             {asciiItems.map(item => (
-              <IconButton
+              <LedKey
                 key={item.value}
                 icon={item.icon}
                 title={item.value}
@@ -98,9 +97,9 @@ export default function ModuleDither({ jack: Jack, words = {}, engineModes, filt
       </div>
 
       <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'flex-end', gap: 8 }}>
-        <Toggle value={invert} onChange={onInvertChange} label={words.inv} size="sm" horizontal />
-        {(isEngine || mode === 'halftone' || mode === 'crt' || mode === 'melt') && <Toggle value={animate} onChange={onAnimateChange} label={words.ani} size="sm" horizontal />}
-        <Toggle value={fill} onChange={onFillChange} label={words.fil} size="sm" horizontal />
+        <LedToggle value={invert} onChange={onInvertChange} label={words.inv} size="sm" horizontal />
+        {(isEngine || mode === 'halftone' || mode === 'crt' || mode === 'melt') && <LedToggle value={animate} onChange={onAnimateChange} label={words.ani} size="sm" horizontal />}
+        <LedToggle value={fill} onChange={onFillChange} label={words.fil} size="sm" horizontal />
       </div>
 
       <Divider className="px-1" />

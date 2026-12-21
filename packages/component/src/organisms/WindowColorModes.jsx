@@ -1,9 +1,10 @@
 import { useMemo, useRef, useState } from 'react'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import Button from '../atoms/Button.jsx'
+import Toggle from '../atoms/Toggle.jsx'
 import Input from '../atoms/Input.jsx'
 import ColorInputRow from '../molecules/ColorInputRow.jsx'
-import Dropdown from '../molecules/Dropdown.jsx'
+import MenuDropdown from '../molecules/MenuDropdown.jsx'
 import LabeledControl from '../molecules/LabeledControl.jsx'
 import ColorPickerPopover from './ColorPickerPopover.jsx'
 import WindowFrame from './WindowFrame.jsx'
@@ -162,7 +163,7 @@ export default function WindowColorModes({ onClose, engine, picker: Picker = Col
               <Input size="xs" aria-label="Colors" type="number" min={2} max={8} value={items.length} onChange={(e) => changeCount(e.target.value)} className="w-full" />
             </LabeledControl>
             <LabeledControl label="Relationship">
-              <Dropdown ariaLabel="Relationship" value={relation} options={RELATIONS.map((r) => ({ value: r.id, label: r.label }))} onChange={changeRelation} className="w-full" />
+              <MenuDropdown ariaLabel="Relationship" value={relation} options={RELATIONS.map((r) => ({ value: r.id, label: r.label }))} onChange={changeRelation} className="w-full" />
             </LabeledControl>
           </div>
         </Section>
@@ -176,7 +177,7 @@ export default function WindowColorModes({ onClose, engine, picker: Picker = Col
                   <ColorInputRow joined picker={Picker} label={`Color ${i + 1}`} value={x.hex} onChange={(h) => edit(i, h)} lit={picking?.at === i} onSwatch={(e) => setPicking({ at: i, el: e.currentTarget })} />
                 </div>
                 <span className="kol-ui-meta w-28 shrink-0 truncate text-oq-64">{rolesOf(x.hex)}</span>
-                <Button iconOnly={x.locked ? 'lock' : 'unlock'} aria-label={`${x.locked ? 'Unlock' : 'Lock'} color ${i + 1}`} pressed={x.locked} onClick={() => toggleLock(i)}/>
+                <Toggle icon="unlock" iconOn="lock" label={`${x.locked ? 'Unlock' : 'Lock'} color ${i + 1}`} pressed={!!x.locked} onChange={() => toggleLock(i)} />
                 <span className={items.length <= 2 ? 'invisible pointer-events-none' : 'contents'} aria-hidden={items.length <= 2 || undefined}>
                   <Button iconOnly="trash" aria-label={`Delete color ${i + 1}`} tabIndex={items.length <= 2 ? -1 : undefined} onClick={() => remove(i)} />
                 </span>
@@ -189,7 +190,7 @@ export default function WindowColorModes({ onClose, engine, picker: Picker = Col
         <Section title="Palettes" note="Saved in your library">
           <div className="grid grid-cols-2 gap-x-3 gap-y-2">
             <LabeledControl label="Load">
-              <Dropdown ariaLabel="Load palette" value="" options={[{ value: '', label: 'Load palette…' }, ...saved.map((p) => ({ value: p.id, label: p.name }))]} onChange={(v) => v && load(v)} className="w-full" />
+              <MenuDropdown ariaLabel="Load palette" value="" options={[{ value: '', label: 'Load palette…' }, ...saved.map((p) => ({ value: p.id, label: p.name }))]} onChange={(v) => v && load(v)} className="w-full" />
             </LabeledControl>
             <Button className="self-end" onClick={() => addItem('palette', { name: palette.name, colors })}>Save</Button>
           </div>

@@ -151,7 +151,7 @@ export default function Bezier({
   return (
     <div className={`kol-bezier flex w-full min-w-0 flex-col gap-2 ${aspect ? '' : 'h-full'}`.trim()}>
       <div className="flex items-center justify-between gap-2">
-        <ToggleGroup track ariaLabel="Mirroring" disabled={picked == null} value={picked == null ? null : pts[picked].mode ?? 'none'} onChange={setMode} options={MODES} />
+        <ToggleGroup ariaLabel="Mirroring" disabled={picked == null} value={picked == null ? null : pts[picked].mode ?? 'none'} onChange={setMode} options={MODES} />
         <Button variant="ghost" iconOnly="refresh" aria-label="Reset" onClick={() => { setSel(null); onChange?.(first.current) }} />
       </div>
       <div

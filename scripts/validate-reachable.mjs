@@ -80,12 +80,12 @@ if (/\{hasFilters && viewMode === 'graph' \?/.test(overlaySrc)) {
   )
 }
 
-const shellSrc = read('packages/workshop/src/shell/ShellLayout.jsx')
+const shellSrc = read('packages/shell/src/ShellLayout.jsx')
 const rowAt = shellSrc.indexOf('const toRow')
 const projection = rowAt < 0 ? '' : shellSrc.slice(rowAt, shellSrc.indexOf('\nconst ', rowAt + 1))
 if (!/action:\s*item\.action/.test(projection)) {
   errors.push(
-    'packages/workshop/src/shell/ShellLayout.jsx  searchResults drops `action` — ' +
+    'packages/shell/src/ShellLayout.jsx  searchResults drops `action` — ' +
     'a row with an action closure will render and click and do nothing'
   )
 }

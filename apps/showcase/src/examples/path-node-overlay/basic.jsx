@@ -16,7 +16,7 @@ const LEAF = {
   ],
 }
 
-export default function PathNodeOverlayBasic() {
+export default function Example() {
   const stage = useRef(null)
   const [layer, setLayer] = useState(LEAF)
   const toVirtual = useCallback((cx, cy) => {

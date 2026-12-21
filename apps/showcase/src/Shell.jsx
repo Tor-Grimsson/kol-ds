@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
-import { useLocation, useNavigate } from 'react-router-dom'
-import { Button, useScrollSpy } from '@kolkrabbi/kol-component'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { Button, NavRow, useScrollSpy } from '@kolkrabbi/kol-component'
 import { IconLoader } from '@kolkrabbi/kol-icons'
-import { RailRow, RailSection, RightRail, ShellLayout, SHELL_SCROLL_ROOT } from '@kolkrabbi/kol-workshop'
+import { RightRail, ShellLayout, SHELL_SCROLL_ROOT } from '@kolkrabbi/kol-shell'
 import { SECTIONS, hrefOf } from './catalog.js'
 import { SEARCH, pageOf } from './content.js'
 
@@ -10,13 +10,16 @@ const REPO = 'https://github.com/Tor-Grimsson/kol-ds'
 const DISPLAY = { style: false, styleDefault: 'kolbox' }
 const HOME = { id: 'home', label: 'Home', path: '/', icon: 'home' }
 const ROUTES = [HOME, ...SECTIONS.map(({ id, label, path, icon }) => ({ id, label, path, icon }))]
-const RailList = ({ label, pages, onNavigate }) => (
-  <RailSection level={1} collapsible={false} label={label}>
+const RailList = ({ label, pages, onNavigate }) => {
+  const { pathname } = useLocation()
+  return (
+  <NavRow heading fold={false} label={label}>
     <nav aria-label={label} className="shell-nav-items">
-      {pages.map(({ name, href, cleared }) => <RailRow key={href} to={href} onNavigate={onNavigate} trailing={cleared && <span role="img" aria-label="Cleared" className="size-1.5 rounded-full bg-(--ui-success)" />}>{name}</RailRow>)}
+      {pages.map(({ name, href, cleared }) => <NavRow key={href} href={href} linkComponent={Link} selected={pathname === href} onClick={onNavigate} label={name} trailing={cleared && <span role="img" aria-label="Cleared" className="size-1.5 rounded-full bg-(--ui-success)" />} />)}
     </nav>
-  </RailSection>
-)
+  </NavRow>
+  )
+}
 
 /** The left column lists the section you are in, a label over each group that holds a page. The phone's menu (it passes
  *  `onNavigate`) lists the header's tabs, then every section. */
@@ -69,7 +72,7 @@ function SkillCard() {
     <div className="flex flex-col items-start gap-2 rounded-[var(--kol-radius-12)] bg-[var(--kol-ui-field)] p-6">
       <p className="kol-ui-body text-balance text-(--kol-fg-body)! text-[length:var(--kol-ramp-size-t4)]! leading-(--kol-ramp-line-height-t4)! font-bold!">Build with KOL in Claude Code</p>
       <p className="kol-ui-body text-pretty text-(--kol-fg-body)!">The KOL skill teaches Claude the components, the tokens and how to install them.</p>
-      <Button size="sm" variant="outline" className="mt-2 [--kol-btn-outline-fg:var(--kol-fg-body)] [--kol-btn-outline-bg:var(--kol-surface-primary)] [--kol-btn-outline-hover-bg:color-mix(in_srgb,var(--kol-surface-on-primary)_6%,var(--kol-surface-primary))]" onClick={() => navigate('/docs/skills')}>Get the skill</Button>
+      <Button size="sm" variant="outline" className="mt-2 [--kol-btn-outline-fg:var(--kol-fg-body)] [--kol-btn-outline-bg:var(--kol-surface-primary)]" onClick={() => navigate('/docs/skills')}>Get the skill</Button>
     </div>
   )
 }

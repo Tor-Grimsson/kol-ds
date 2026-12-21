@@ -3,7 +3,7 @@ import { MenuBar } from '@kolkrabbi/kol-shell'
 
 export const height = 384
 
-export default function MenuBarBasic() {
+export default function Example() {
   const [rulers, setRulers] = useState(true)
   const menus = [
     { label: 'File', items: [

@@ -1,6 +1,6 @@
+import Button from '../atoms/Button.jsx'
 import { useEffect, useRef } from 'react'
 import { pushLayer, popLayer, isTopLayer } from '../utilities/layerStack.js'
-import CloseButton from './CloseButton.jsx'
 
 /**
  * FullscreenOverlay — A sheet over the whole page, closed by Escape, a press outside or its close button.
@@ -73,7 +73,7 @@ export default function FullscreenOverlay({
     <div className={`kol-overlay${scrim ? ' kol-overlay-scrim' : ''}`} role="dialog" aria-modal="true" onMouseDown={onBackdropClick}>
       <div ref={sheetRef} tabIndex={-1} className="kol-overlay-sheet outline-none">
         {closeButton && (
-          <CloseButton className="kol-overlay-close" onClick={onClose} />
+          <Button variant="ghost" iconOnly="x" aria-label="Close" onClick={onClose} className="kol-overlay-close" />
         )}
         {children}
       </div>

@@ -1,8 +1,7 @@
-import { Divider } from '@kolkrabbi/kol-component'
-import Toggle from '../switches/Toggle.jsx'
-import IconButton from '../switches/IconButton.jsx'
+import { Divider, LabeledControl } from '@kolkrabbi/kol-component'
+import LedToggle from '../switches/LedToggle.jsx'
+import LedKey from '../switches/LedKey.jsx'
 import LabeledJack from '../indicators/LabeledJack.jsx'
-import PanelLabel from '../panel/PanelLabel.jsx'
 import { ModuleCvKnob } from './ModuleGeneratorsParts.jsx'
 
 /**
@@ -32,9 +31,9 @@ export default function ModuleGenLofi({ jack: Jack, words = {}, modes, subItems,
 
       <div style={{ display: 'flex', justifyContent: 'center', gap: 6 }}>
         {modes.map(item => (
-          <PanelLabel key={item.value} label={item.text}>
-            <IconButton icon={item.icon} title={item.value} active={tab === item.value} onClick={() => onTabChange(item.value)} />
-          </PanelLabel>
+          <LabeledControl variant="panel" key={item.value} label={item.text}>
+            <LedKey icon={item.icon} title={item.value} active={tab === item.value} onClick={() => onTabChange(item.value)} />
+          </LabeledControl>
         ))}
       </div>
 
@@ -43,9 +42,9 @@ export default function ModuleGenLofi({ jack: Jack, words = {}, modes, subItems,
       {subs.length > 0 && (
         <div style={{ display: 'flex', justifyContent: 'center', gap: 6 }}>
           {subs.map(item => (
-            <PanelLabel key={item.value} label={item.text}>
-              <IconButton icon={item.icon} title={item.value} active={activeSub === item.value} onClick={() => onSubChange(item.value)} />
-            </PanelLabel>
+            <LabeledControl variant="panel" key={item.value} label={item.text}>
+              <LedKey icon={item.icon} title={item.value} active={activeSub === item.value} onClick={() => onSubChange(item.value)} />
+            </LabeledControl>
           ))}
         </div>
       )}
@@ -72,7 +71,7 @@ export default function ModuleGenLofi({ jack: Jack, words = {}, modes, subItems,
 
       <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 8 }}>
         <ModuleCvKnob jack={Jack} port="hue" moduleId={id} active={hueConn} signalRef={hueCvRef} value={hue} onChange={onHueChange} label={words.hue} />
-        <Toggle value={animate} onChange={onAnimateChange} label={words.ani} size="sm" horizontal />
+        <LedToggle value={animate} onChange={onAnimateChange} label={words.ani} size="sm" horizontal />
       </div>
 
       <Divider className="px-1" />

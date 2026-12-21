@@ -1,9 +1,10 @@
+import useCoarsePointer from '../hooks/useCoarsePointer.js'
+import Button from '../atoms/Button.jsx'
 import { Fragment, useEffect, useRef, useState } from 'react'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import { KIND_GLYPH } from '../molecules/KindPreview.jsx'
 import MediaViewer from './MediaViewer.jsx'
 import FileIcon from '../atoms/FileIcon.jsx'
-import RowMenuButton from '../molecules/RowMenuButton.jsx'
 import OptionRow from '../molecules/OptionRow.jsx'
 import ContentText from '../molecules/ContentText.jsx'
 import { formatLength } from '../molecules/PlayTile.jsx'
@@ -69,6 +70,7 @@ function Row({
   icon, label, active, trail = false, cursor = false, trailing, onClick, muted = false, size = 'md',
   indent = 0, meta, zones = false, thumb, onDisclose, disclosed, onContextMenu, drop, dropFiles, markKey,
 }) {
+  const touch = useCoarsePointer()
   const [over, setOver] = useState(false)
   const takesFiles = (e) => dropFiles && isFileDrag(e)
   const dropProps = drop || dropFiles ? {
@@ -96,7 +98,7 @@ function Row({
       icon={icon}
       label={label}
       hint={meta}
-      trailing={<>{trailing}<RowMenuButton onOpen={onContextMenu} className="-my-2 -mr-2" /></>}
+      trailing={<>{trailing}{touch && onContextMenu && <Button variant="ghost" iconOnly="more" aria-label="More actions" onClick={onContextMenu} className="shrink-0 -my-2 -mr-2" />}</>}
       onContextMenu={onContextMenu}
       {...dropProps}
       data-marquee-key={markKey}
@@ -160,7 +162,7 @@ function Row({
       />
 
       {zones ? <span className="shrink-0 inline-flex justify-end" style={{ width: 20 }}>{trailing}</span> : trailing}
-      <RowMenuButton onOpen={onContextMenu} className="-my-2 -mr-2" />
+      {touch && onContextMenu && <Button variant="ghost" iconOnly="more" aria-label="More actions" onClick={onContextMenu} className="shrink-0 -my-2 -mr-2" />}
     </li>
   )
 }
@@ -381,6 +383,7 @@ export default function ColumnBrowser({
   autoFocus = false,
   className = '',
 }) {
+  const touch = useCoarsePointer()
   const [ownH, setOwnH] = useState(defaultHeight)
   const h = height ?? ownH
   const [widths, setWidths] = useState({})
@@ -625,7 +628,7 @@ export default function ColumnBrowser({
                     {isFolder ? folderMeta?.(r.level + r.name, 'grid') : (o.size != null ? formatSize(o.size) : '')}
                   </span>
                 </button>
-                <RowMenuButton variant="grey" onOpen={menu} className="absolute top-1 right-1" />
+                {touch && menu && <Button variant="primary" iconOnly="more" aria-label="More actions" onClick={menu} className="shrink-0 absolute top-1 right-1" />}
                 </div>
               )
             })}

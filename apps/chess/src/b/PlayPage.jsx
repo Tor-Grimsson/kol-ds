@@ -1,4 +1,4 @@
-import { Badge, Button, Dropdown, LabeledControl, SectionText, Slider, Switch } from '@kolkrabbi/kol-component'
+import { Badge, Button, ControlSlider, MenuDropdown, LabeledControl, SectionText, Switch } from '@kolkrabbi/kol-component'
 import { ChessBoard, NotationPanel } from '@kolkrabbi/kol-chess'
 import { ANY, BANDS, ENGINE_ELOS, OPP_BANDS, TIME_CLASSES, YEARS, usePlay } from '../play/PlayPage.jsx'
 import NewGameDialog from '../play/NewGameDialog.jsx'
@@ -20,7 +20,7 @@ export const PlayStatus = ({ p }) => {
       </div>
 
       <div className="flex flex-wrap gap-2">
-        <Button variant="secondary" size="xs" onClick={() => setDialogOpen(true)}>
+        <Button variant="primary" size="xs" onClick={() => setDialogOpen(true)}>
           New game
         </Button>
         <Button variant="ghost" size="xs" disabled={over || !started} onClick={resign}>
@@ -69,7 +69,7 @@ export const PlayExtras = ({ p }) => {
           {opponent.key === 'me' ? (
             <>
               <LabeledControl label="ERA" labelClass="kol-helper-12 text-fg-64">
-                <Dropdown
+                <MenuDropdown
                   value={year}
                   options={[ANY, ...YEARS].map((v) => ({
                     value: v,
@@ -79,7 +79,7 @@ export const PlayExtras = ({ p }) => {
                 />
               </LabeledControl>
               <LabeledControl label="RATING BAND" labelClass="kol-helper-12 text-fg-64">
-                <Dropdown
+                <MenuDropdown
                   value={String(band)}
                   options={[ANY, ...BANDS].map((v) => ({
                     value: String(v),
@@ -91,7 +91,7 @@ export const PlayExtras = ({ p }) => {
             </>
           ) : (
             <LabeledControl label="ENGINE STRENGTH, OUT OF BOOK" labelClass="kol-helper-12 text-fg-64">
-              <Dropdown
+              <MenuDropdown
                 value={String(engineElo)}
                 options={ENGINE_ELOS.map((e) => ({ value: String(e), label: `${e} Elo` }))}
                 onChange={(v) => setEngineElo(Number(v))}
@@ -102,7 +102,7 @@ export const PlayExtras = ({ p }) => {
           {opponent.key === 'me' && (
             <>
               <LabeledControl label="AGAINST OPPONENTS RATED" labelClass="kol-helper-12 text-fg-64">
-                <Dropdown
+                <MenuDropdown
                   value={String(oppBand)}
                   options={[ANY, ...OPP_BANDS].map((v) => ({
                     value: String(v),
@@ -112,7 +112,7 @@ export const PlayExtras = ({ p }) => {
                 />
               </LabeledControl>
               <LabeledControl label="TIME CLASS" labelClass="kol-helper-12 text-fg-64">
-                <Dropdown
+                <MenuDropdown
                   value={timeClass}
                   options={[ANY, ...TIME_CLASSES].map((v) => ({
                     value: v,
@@ -125,7 +125,7 @@ export const PlayExtras = ({ p }) => {
           )}
 
           <LabeledControl label={`SHARPNESS, ${sharpness}`} labelClass="kol-helper-12 text-fg-64">
-            <Slider min={0} max={4} step={1} value={sharpness} onChange={setSharpness} readout="none" />
+            <ControlSlider min={0} max={4} step={1} value={sharpness} onChange={setSharpness} />
           </LabeledControl>
 
           {bookHere.length > 0 ? (

@@ -13,6 +13,6 @@ const CODE = `{
   }
 }`
 
-export default function CodeBlockLineNumbers() {
+export default function Example() {
   return <div className="w-full max-w-lg [&>*]:m-0"><CodeBlock numbers filename="package.json" language="json" code={CODE} /></div>
 }

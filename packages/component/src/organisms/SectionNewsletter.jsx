@@ -8,7 +8,7 @@ import useSectionTheme from '../hooks/useSectionTheme.js'
 import { minHeightClass } from './sectionHeights.js'
 
 
-const SUBMIT_LOOK = { primary: 'secondary', secondary: 'primary', outline: 'outline', ghost: 'ghost', grey: 'secondary', control: 'ghost' }
+const SUBMIT_LOOK = { secondary: 'inverse', grey: 'primary', control: 'ghost' }
 /**
  * SectionNewsletter — A newsletter signup card. the newsletter card of the section family
  * (SectionNewsletter, kol-website 2026-08-27 — user: the newsletter as a card

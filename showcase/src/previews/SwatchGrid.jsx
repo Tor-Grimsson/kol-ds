@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ColorSwatch, SwatchGrid } from '@kolkrabbi/kol-component'
+import { Swatch, SwatchGrid } from '@kolkrabbi/kol-component'
 
 export const stage = 'sm'
 
@@ -12,7 +12,7 @@ export default function SwatchGridPreview({ variant = 'default' }) {
   const [value, setValue] = useState('#d65d0e')
   if (variant === 'row') return (
     <SwatchGrid aria-label="Swatches">
-      {COLORS.slice(4, 10).map((c) => <ColorSwatch key={c} hex={c} aria-label={c} selected={c === value} onClick={() => setValue(c)} />)}
+      {COLORS.slice(4, 10).map((c) => <Swatch key={c} hex={c} aria-label={c} selected={c === value} onClick={() => setValue(c)} />)}
     </SwatchGrid>
   )
   return <SwatchGrid colors={COLORS} value={value} onChange={setValue} className="w-52" />

@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useMemo, useState } from 'react'
 import { MemoryRouter } from 'react-router-dom'
-import { Button, Dropdown, SearchInput, PageHeader, Badge, ToggleGroup, ShellSearchOverlay, Toggle, Checkbox, Tooltip } from '@kolkrabbi/kol-component'
+import { Badge, Button, Checkbox, MenuDropdown, Input, SectionText, CommandOverlay, Toggle, ToggleGroup, Tooltip } from '@kolkrabbi/kol-component'
 import { PageShell, ShortcutsOverlay } from '@kolkrabbi/kol-shell'
 import { createIndex, search } from '@kolkrabbi/kol-search'
 import { TagGraph } from '@kolkrabbi/kol-workshop'
@@ -199,9 +199,9 @@ export default function App() {
 
   const actions = (
     <span className="flex items-center gap-2">
-      <ToggleGroup track size="xs" value={view} onChange={setView} options={VIEWS} ariaLabel="View" />
+      <ToggleGroup size="xs" value={view} onChange={setView} options={VIEWS} ariaLabel="View" />
       <Tooltip label="Scope">
-        <Dropdown value={scope} onChange={setScope} options={SCOPES} />
+        <MenuDropdown value={scope} onChange={setScope} options={SCOPES} />
       </Tooltip>
     </span>
   )
@@ -209,17 +209,10 @@ export default function App() {
 
   return (
     <PageShell mode="fixed" className="gap-10 [--kol-page-header-mb:0]">
-      <PageHeader title="SEARCH" actions={actions} />
+      <SectionText level="page" headline="SEARCH" actions={actions} />
       <div className="flex min-h-0 flex-1 flex-col gap-6">
         <div className="flex flex-col gap-4">
-          <SearchInput
-            id="search-query"
-            value={q}
-            onChange={(e) => setQ(e.target.value)}
-            placeholder="Search the fixture — / to focus, S for the syntax"
-            size="md"
-            aria-label="Query"
-          />
+          <Input type="search" id="search-query" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search the fixture — / to focus, S for the syntax" size="md" aria-label="Query" />
           <div className="flex flex-wrap items-center gap-2">
             <span className="kol-doc-eyebrow">Try</span>
             {EXAMPLES.map((ex) => (
@@ -252,7 +245,7 @@ export default function App() {
         </div>
         )}
       </div>
-      <ShellSearchOverlay
+      <CommandOverlay
         open={modal}
         onClose={() => { setModal(false); setPq('') }}
         query={pq}

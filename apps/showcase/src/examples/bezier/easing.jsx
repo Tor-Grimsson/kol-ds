@@ -11,7 +11,7 @@ const EASE = [
 ]
 const n = (v) => Math.round(v * 100) / 100
 
-export default function BezierEasing() {
+export default function Example() {
   const [points, setPoints] = useState(EASE)
   const [a, b] = points
   return (

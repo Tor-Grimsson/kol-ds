@@ -1,6 +1,7 @@
 import { useState } from 'react'
-import { DocHeader, DocSection, usePageMeta } from '@kolkrabbi/kol-workshop'
-import {ActionButton, Button, Divider, Rail, RailActions, RailHeader, RailHint, RailRow, LabeledControlSection } from '@kolkrabbi/kol-component'
+import { DocHeader, DocSection } from '@kolkrabbi/kol-workshop'
+import { usePageMeta } from '@kolkrabbi/kol-shell'
+import { Button, Divider, LabeledControl, LabeledControlSection, Rail, RailActions, RailHeader, RailHint } from '@kolkrabbi/kol-component'
 
 export const meta = {
   round: 19,
@@ -29,14 +30,14 @@ function PatchRail({ open, onClose, props }) {
               <span className="truncate text-fg-80">{from}</span>
               <span className="text-fg-32">→</span>
               <span className="flex-1 truncate text-fg-80">{to}</span>
-              <ActionButton chrome="inline" size="xs" icon="x" confirmIcon="x" label={`Remove ${from} to ${to}`} onAction={() => setCables((cs) => cs.filter((_, j) => j !== i))} />
+              <Button variant="ghost" iconOnly="x" aria-label={`Remove ${from} to ${to}`} onClick={() => setCables((cs) => cs.filter((_, j) => j !== i))} />
             </div>
           ))}
         </div>
         <Divider />
         <LabeledControlSection label="Add a cable">
-          <RailRow label="From" labelWidth="auto"><span className="kol-mono-12 text-fg-80">Clock · out</span></RailRow>
-          <RailRow label="To" labelWidth="auto"><span className="kol-mono-12 text-fg-80">LFO · cv</span></RailRow>
+          <LabeledControl label="From" labelWidth="auto" align="end"><span className="kol-mono-12 text-fg-80">Clock · out</span></LabeledControl>
+          <LabeledControl label="To" labelWidth="auto" align="end"><span className="kol-mono-12 text-fg-80">LFO · cv</span></LabeledControl>
           <RailActions><Button size="xs" onClick={() => setCables((cs) => [...cs, ['Clock · out', 'LFO · cv']])}>Add cable</Button></RailActions>
         </LabeledControlSection>
       </div>

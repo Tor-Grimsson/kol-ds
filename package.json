@@ -58,6 +58,7 @@
     "validate:metadata": "node scripts/validate-metadata.mjs",
     "validate:fences": "node scripts/validate-fences.mjs",
     "validate:chapters": "node scripts/validate-chapters.mjs",
+    "validate:folio-parts": "node packages/folio/src/parts.check.mjs",
     "validate:tags": "node scripts/validate-tags.mjs",
     "validate:motion": "node scripts/validate-motion.mjs",
     "validate:props": "node scripts/validate-props.mjs --check",

@@ -22,7 +22,7 @@ Data is **consumer-injected** (portable text / project docs). The shared primiti
 
 | Export | What |
 | --- | --- |
-| `WorkViewToggle` | Shelf ⇄ List view switch |
+| `WorkViewToggle` | Shelf ⇄ List view switch. Deprecated 2026-12-20: `ToggleGroup` |
 | `WorkCard` | project card (3D-tilt hover), 3 sizes |
 | `WorkListItem` | conservative list row |
 | `ParallaxShelf` | embla-driven horizontal shelf |

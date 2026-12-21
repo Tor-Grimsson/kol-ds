@@ -1,10 +1,10 @@
+import { copyText } from '../utilities/clipboard.js'
 import { useRef, useState } from 'react'
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter'
 import { oneDark } from 'react-syntax-highlighter/dist/esm/styles/prism'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import ButtonBase from '../atoms/ButtonBase.jsx'
-import { ButtonDisclosure } from '../atoms/Button.jsx'
-import CopyButton from './CopyButton.jsx'
+import Button from '../atoms/Button.jsx'
 import useScrollFade from '../hooks/useScrollFade.js'
 
 /**
@@ -106,7 +106,7 @@ function CodeBlockDefault({ children, code: codeProp, language: languageProp, fi
     <div className="kol-codeblock-actions flex items-center gap-1">
       {actions && <Btn label="Wrap long lines" icon="corner-down-left" pressed={wrap} onClick={() => setWrap(!wrap)} />}
       {actions && <Btn label="Download" icon="download" onClick={download} />}
-      {copy && <CopyButton text={code} className="kol-codeblock-btn" />}
+      {copy && <Button variant="ghost" iconOnly="copy" confirmIcon="check" aria-label="Copy to clipboard" onClick={() => copyText(code)} className="kol-codeblock-btn" />}
     </div>
   )
 
@@ -155,7 +155,7 @@ function CodeBlockDefault({ children, code: codeProp, language: languageProp, fi
         </div>
         {long && (
           <div className="kol-codeblock-footer">
-            <ButtonDisclosure open={open} onClick={() => setOpen(!open)}>{open ? 'Show less' : 'Show more'}</ButtonDisclosure>
+            <Button variant="text" iconLeft="chevron-down" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? 'Show less' : 'Show more'}</Button>
           </div>
         )}
         {!filename && buttons && <div className="kol-codeblock-float">{buttons}</div>}

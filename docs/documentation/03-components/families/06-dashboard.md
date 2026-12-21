@@ -29,7 +29,7 @@ Metrics only: charts, live cards, legends (kol-dashboards). Alias: `metrics`.
 
 How the family works together: [[../../04-compositions/09-dashboards-system|Dashboards system]].
 
-52 components, 52 pictured. Default on the left, Kolbox on the right.
+52 components, 51 pictured. Default on the left, Kolbox on the right.
 
 | Component | Drawn |
 |---|---|
@@ -77,7 +77,7 @@ How the family works together: [[../../04-compositions/09-dashboards-system|Dash
 | RecordsTable | its own preview |
 | ScatterPlot | its own preview |
 | SectionHead | its own preview |
-| SegmentBar | its own preview |
+| SegmentBar | no preview: none yet |
 | SourceCard | its own preview |
 | Sparkline | its own preview |
 | StatTiles | its own preview |
@@ -358,7 +358,7 @@ A float card's head with title and controls.
 
 
 
-![[../_assets/families/dashboard/segment-bar--default.png|320]] ![[../_assets/families/dashboard/segment-bar--kolbox.png|320]]
+No preview: none yet.
 
 ## SourceCard
 

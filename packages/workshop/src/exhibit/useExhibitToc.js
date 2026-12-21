@@ -1,5 +1,5 @@
 import { createElement, useContext, useLayoutEffect } from 'react'
-import { ShellTocContext } from '../shell/ShellLayout.jsx'
+import { ShellTocContext } from '@kolkrabbi/kol-shell'
 import ExhibitSidebar from './ExhibitSidebar.jsx'
 
 /**

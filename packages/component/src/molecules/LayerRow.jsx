@@ -54,7 +54,7 @@ export default function LayerRow({ variant = 'row', icon = 'layers', glyph, name
 }
 
 function RowToggle({ icon, label, pinned, on, onClick }) {
-  return <Toggle plain size="2xs" tone="accent" icon={icon} label={label} pressed={!!on} onClick={onClick} className={pinned ? 'focus-visible:opacity-100' : 'opacity-0 group-hover/row:opacity-100 focus-visible:opacity-100'} />
+  return <Toggle variant="plain" size="2xs" color="accent" icon={icon} label={label} pressed={!!on} onClick={onClick} className={pinned ? 'focus-visible:opacity-100' : 'opacity-0 group-hover/row:opacity-100 focus-visible:opacity-100'} />
 }
 
 function LayerRowList({ icon, glyph, name, placeholder, selected, visible, onToggleVisible, locked, onToggleLock, depth, expanded, onToggle, tinted, onRename, hovered, onHover, drop, dragging, onPointerDown, onContextMenu, onClick, className, rest }) {

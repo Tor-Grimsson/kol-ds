@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { CodeBlock, Dropdown } from '@kolkrabbi/kol-component'
+import { CodeBlock, MenuDropdown } from '@kolkrabbi/kol-component'
 
 export const title = 'Languages'
 export const text = 'Ten languages are colored. Pick one to see it.'
@@ -19,9 +19,9 @@ Seven photographs from the **small room**, printed on cotton paper.
 \`pnpm dev\` starts the shop.` },
   jsx: { label: 'JSX', filename: 'Save.jsx', language: 'jsx', code: `import { Button } from '@kolkrabbi/kol-component'
 
-export default function Save({ onSave, saving }) {
+export default function Example({ onSave, saving }) {
   return (
-    <Button tone="inverted" disabled={saving} onClick={onSave}>
+    <Button variant="inverse" disabled={saving} onClick={onSave}>
       {saving ? 'Saving' : 'Save'}
     </Button>
   )
@@ -126,7 +126,7 @@ export default function CodeBlockLanguages() {
   return (
     <div className="flex min-w-0 flex-1 flex-col self-stretch bg-(--kol-codeblock-bg)">
       <div className="p-4">
-        <Dropdown size="md" className="w-40" ariaLabel="Language" value={id} onChange={setId}
+        <MenuDropdown size="md" className="w-40" ariaLabel="Language" value={id} onChange={setId}
           options={Object.entries(LANGUAGES).map(([value, { label }]) => ({ value, label }))} />
       </div>
       <CodeBlock bare fold={false} filename={lang.filename} language={lang.language} code={lang.code} />

@@ -36,12 +36,12 @@ export const meta = {
 ## Usage
 
 ```jsx
-import { SettingsPanel, SettingsRow, SettingsSwitch, SettingsChoice, SettingsChipRow, SettingsFooter, Section } from '@kolkrabbi/kol-component'
+import { SettingsPanel, LabeledControl, LabeledControlSection, Switch, SettingsChipRow, SettingsFooter } from '@kolkrabbi/kol-component'
 
 <SettingsPanel open variant="drawer" title="Display settings" subtitle="website" intro="…" onClose={close} footer={<SettingsFooter customised onReset={reset} />}>
-  <Section label="Structure" divided>
-    <SettingsRow label="Flat" hint="Ignore folders"><SettingsSwitch label="Flat" on={flat} onChange={setFlat} /></SettingsRow>
-  </Section>
+  <LabeledControlSection label="Structure" divided>
+    <LabeledControl align="end" label="Flat" hint="Ignore folders"><Switch size="sm" aria-label="Flat" checked={flat} onChange={setFlat} /></LabeledControl>
+  </LabeledControlSection>
 </SettingsPanel>
 ```
 

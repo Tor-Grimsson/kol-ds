@@ -24,7 +24,7 @@ const HTML = `<html lang="en" data-theme-variant="kolbox">`
 const USE = `import { Button } from '@kolkrabbi/kol-component'
 
 export default function App() {
-  return <Button size="md" tone="accent">Save</Button>
+  return <Button size="md" variant="accent">Save</Button>
 }`
 
 /** How to add KOL to an app. */

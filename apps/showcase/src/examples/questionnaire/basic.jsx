@@ -36,12 +36,12 @@ const ITEMS = [
   },
 ]
 
-export default function QuestionnaireBasic() {
+export default function Example() {
   const [done, setDone] = useState(false)
   const [round, setRound] = useState(0)
   if (done) {
     return <Alert icon="check" className="max-w-md" title="Your order is noted" description="We write when the print is on its way."
-      action={<Button size="md" variant="secondary" onClick={() => { setDone(false); setRound(round + 1) }}>Start again</Button>} />
+      action={<Button size="md" variant="primary" onClick={() => { setDone(false); setRound(round + 1) }}>Start again</Button>} />
   }
   return <Questionnaire key={round} className="max-w-md" items={ITEMS} submitLabel="Place order" onSubmit={() => setDone(true)} />
 }

@@ -59,7 +59,7 @@ import NavRailSite from './NavRailSite.jsx'
  * step is 20 — there is nothing below sm, and adding one is a change to that
  * ladder's law, which is the user's call and not this ticket's. The row is
  * written directly and keys `aria-current`, so kol-theme's
- * `.kol-shell-rail .kol-btn-nav` active rules still reach it. A sub row with no
+ * `.kol-shell-rail .kol-tone-ghost` active rules still reach it. A sub row with no
  * `icon` renders label-only, as it did before this level existed.
  *
  * NOTHING AUTO-EXPANDS. An L2 row is behind BOTH the rail's clipped width and its
@@ -182,7 +182,7 @@ function RailItem({ icon, path, to, label, sub, currentPath, onNavigate, iconCom
           iconOnly={icon}
           iconSize={RAIL_ROW.glyph}
           iconComponent={iconComponent}
-          variant="nav"
+          variant="ghost"
           size="xs"
           className="shrink-0"
           aria-current={active ? 'page' : undefined}
@@ -203,7 +203,7 @@ function RailItem({ icon, path, to, label, sub, currentPath, onNavigate, iconCom
             iconOnly={onEnter ? 'chevron-right' : open ? 'chevron-down' : 'chevron-right'}
             iconSize={16}
             iconComponent={iconComponent}
-            variant="nav"
+            variant="ghost"
             size="xs"
             className="shrink-0"
             style={{ color: 'var(--kol-oq-96)' }}
@@ -256,7 +256,7 @@ function TopRail({ items = [], logomark, currentPath = '', onNavigate, iconCompo
           const active = path === '/' ? currentPath === '/' : currentPath.startsWith(path)
           return (
             <div key={path} className="flex items-center gap-2 shrink-0 cursor-pointer" onClick={() => onNavigate?.(path)}>
-              {icon && <Button iconOnly={icon} iconSize={RAIL_ROW.glyph} iconComponent={iconComponent} variant="nav" size="xs" aria-current={active ? 'page' : undefined} aria-label={label} />}
+              {icon && <Button iconOnly={icon} iconSize={RAIL_ROW.glyph} iconComponent={iconComponent} variant="ghost" size="xs" aria-current={active ? 'page' : undefined} aria-label={label} />}
               <span className={`${RAIL_ROW.label} text-oq-96`}>{label}</span>
             </div>
           )

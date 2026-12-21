@@ -1,4 +1,4 @@
-import Toggle from '../switches/Toggle.jsx'
+import LedToggle from '../switches/LedToggle.jsx'
 import LabeledJack from '../indicators/LabeledJack.jsx'
 import { ModuleCvKnob } from './ModuleGeneratorsParts.jsx'
 
@@ -44,10 +44,10 @@ export default function ModuleLife({ jack: Jack, words = {}, canvasRef, wrap, sh
       </div>
 
       <div style={{ display: 'flex', justifyContent: 'center', gap: 8 }}>
-        <Toggle value={wrap} onChange={onWrapChange} label={words.wrap} size="sm" horizontal />
-        <Toggle momentary onChange={onSeedA} label={words.seda} size="sm" horizontal />
-        <Toggle momentary onChange={onSeedB} label={words.sedb} size="sm" horizontal />
-        <Toggle value={show} onChange={onShowChange} label={words.show} size="sm" horizontal />
+        <LedToggle value={wrap} onChange={onWrapChange} label={words.wrap} size="sm" horizontal />
+        <LedToggle momentary onChange={onSeedA} label={words.seda} size="sm" horizontal />
+        <LedToggle momentary onChange={onSeedB} label={words.sedb} size="sm" horizontal />
+        <LedToggle value={show} onChange={onShowChange} label={words.show} size="sm" horizontal />
       </div>
 
       <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 6 }}>

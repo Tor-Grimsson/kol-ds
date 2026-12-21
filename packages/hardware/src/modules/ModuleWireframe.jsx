@@ -1,4 +1,4 @@
-import Toggle from '../switches/Toggle.jsx'
+import LedToggle from '../switches/LedToggle.jsx'
 import LabeledJack from '../indicators/LabeledJack.jsx'
 import { ModuleCvKnob, ModuleIconSelect } from './ModuleGeneratorsParts.jsx'
 
@@ -26,9 +26,9 @@ export default function ModuleWireframe({ jack: Jack, words = {}, shapes, shape,
         <ModuleCvKnob jack={Jack} port="fov" moduleId={id} active={fovConn} signalRef={fovRef} value={fov} onChange={onFovChange} label={words.fov} direction="vertical" />
       </div>
       <div style={{ display: 'flex', justifyContent: 'center', gap: 8 }}>
-        <Toggle value={animate} onChange={onAnimateChange} label={words.ani} size="sm" horizontal />
-        <Toggle value={grid} onChange={onGridChange} label={words.xyz} size="sm" horizontal />
-        <Toggle momentary onChange={onReset} label={words.rst} size="sm" horizontal />
+        <LedToggle value={animate} onChange={onAnimateChange} label={words.ani} size="sm" horizontal />
+        <LedToggle value={grid} onChange={onGridChange} label={words.xyz} size="sm" horizontal />
+        <LedToggle momentary onChange={onReset} label={words.rst} size="sm" horizontal />
       </div>
       <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 6 }}>
         <LabeledJack jackComponent={Jack} type="in" port="clr" moduleId={id} active={clrConn} signalRef={clrRef} label={words.clr} />

@@ -9,7 +9,7 @@ const ROWS = [
   { label: 'Sessions', data: [50, 54, 48, 52, 49, 55, 51, 47, 53, 50, 56, 49, 52, 51], color: 'var(--kol-palette-blue)' },
 ]
 
-export default function ChartSparkline() {
+export default function Example() {
   return (
     <div className="flex w-full max-w-md flex-col gap-4">
       {ROWS.map((r) => (

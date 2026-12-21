@@ -1,6 +1,6 @@
 import { SettingsScaffold, SettingsLinks, SettingsColophon } from '@kolkrabbi/kol-shell'
 import { ThemeToggle } from '@kolkrabbi/kol-framework'
-import { LabeledControlSection, SettingsRow } from '@kolkrabbi/kol-component'
+import { LabeledControl, LabeledControlSection } from '@kolkrabbi/kol-component'
 
 const TABS = [
   {
@@ -47,9 +47,9 @@ export default function SettingsPage() {
         ) : (
           <LabeledControlSection label="KEYBOARD">
             {SHORTCUTS.map(([keys, what]) => (
-              <SettingsRow key={keys} label={keys} align="fill">
+              <LabeledControl key={keys} label={keys} align="fill">
                 <span className="kol-mono-12 text-fg-64">{what}</span>
-              </SettingsRow>
+              </LabeledControl>
             ))}
           </LabeledControlSection>
         )

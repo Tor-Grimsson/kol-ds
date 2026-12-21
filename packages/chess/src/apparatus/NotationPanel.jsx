@@ -15,10 +15,10 @@ const SidelineRow = ({ line, activeSideline, onSelectSidelineMove }) => (
     {line.moves.map((move, index) => (
       <Button
         key={`${line.id}-${index}`}
-        variant="ghost"
+        variant={(activeSideline?.id === line.id && activeSideline?.index === index) ? 'primary' : 'ghost'}
         size="xs"
         className="chess-notation-sideline"
-        selected={activeSideline?.id === line.id && activeSideline?.index === index}
+        aria-current={(activeSideline?.id === line.id && activeSideline?.index === index) ? 'true' : undefined}
         onClick={() => onSelectSidelineMove(line.id, index)}
       >
         {sidelineMoveLabel(line, index)}
@@ -71,22 +71,22 @@ const NotationPanel = ({
               {pair.moveNumber}.
             </span>
             <Button
-              variant="ghost"
+              variant={isWhiteActive ? 'primary' : 'ghost'}
               size="xs"
               className="w-full min-w-0 justify-start gap-1.5"
               disabled={!pair.white}
-              selected={isWhiteActive}
+              aria-current={isWhiteActive ? 'true' : undefined}
               onClick={() => pair.white && onSelectPly(pair.white.ply)}
             >
               {pair.white?.san ?? '—'}
               {pair.white && decorate?.(pair.white)}
             </Button>
             <Button
-              variant="ghost"
+              variant={isBlackActive ? 'primary' : 'ghost'}
               size="xs"
               className="w-full min-w-0 justify-start gap-1.5"
               disabled={!pair.black}
-              selected={isBlackActive}
+              aria-current={isBlackActive ? 'true' : undefined}
               onClick={() => pair.black && onSelectPly(pair.black.ply)}
             >
               {pair.black?.san ?? '—'}

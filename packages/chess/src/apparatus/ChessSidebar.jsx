@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import { ChessPiece } from '../index.js'
-import { Button, Divider, Dropdown } from '@kolkrabbi/kol-component'
+import { Button, Divider, MenuDropdown } from '@kolkrabbi/kol-component'
 import SetupPanel from './SetupPanel.jsx'
 import PiecePalette from './PiecePalette.jsx'
 import GamePicker from './GamePicker.jsx'
@@ -40,7 +40,7 @@ const ChessSidebarTabs = ({ tabs, tab, className = '' }) => {
               size="xs"
               iconOnly="settings-01"
               className="lg:hidden"
-              selected={mobileSettingsOpen}
+              aria-expanded={mobileSettingsOpen}
               onClick={() => setMobileSettingsOpen((v) => !v)}
               title="Board settings"
               aria-label="Board settings"
@@ -109,7 +109,7 @@ const ChessSidebarPlayback = ({
   const showFullscreenToggle = typeof onToggleFullscreen === 'function'
   const fullscreenLabel = isFullscreen ? 'Exit Fullscreen' : 'Fullscreen'
   const toolbarButton = (iconName, onClick, ariaLabel) => (
-    <Button variant="secondary" size="xs" iconOnly={iconName} onClick={onClick} aria-label={ariaLabel} />
+    <Button variant="primary" size="xs" iconOnly={iconName} onClick={onClick} aria-label={ariaLabel} />
   )
 
   return (
@@ -135,7 +135,7 @@ const ChessSidebarPlayback = ({
           </p>
         </div>
 
-        <Dropdown
+        <MenuDropdown
           value={selectedGameId ?? ''}
           onChange={(value) => onSelectGame(value || null)}
           options={(sampleGames || []).map((game) => ({

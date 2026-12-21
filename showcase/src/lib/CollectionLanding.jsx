@@ -59,7 +59,7 @@ function GalleryCard({ item, labels, basePath, previewBase }) {
         <Link
           to={`${previewBase}/${item.key}`}
           target="_blank"
-          className="kol-btn kol-btn-nav kol-btn-sm kol-btn-icon"
+          className="kol-btn kol-tone-ghost kol-btn-sm kol-btn-icon"
           title="Open standalone view"
           aria-label="Open standalone view"
         >
@@ -130,7 +130,7 @@ export default function CollectionLanding({
             {tab === 'all' && (
               <ToggleGroup ariaLabel="View" value={view} onChange={setView} options={[{ value: 'grid', icon: 'grid', ariaLabel: 'Grid view' }, { value: 'list', icon: 'view-list', ariaLabel: 'List view' }]} />
             )}
-            <Button variant="accent" size="xs" selected={tab === 'all'} onClick={() => setTab('all')}>
+            <Button variant={tab === 'all' ? 'primary' : 'accent'} size="xs" onClick={() => setTab('all')}>
               {hero.browseLabel}
             </Button>
           </div>

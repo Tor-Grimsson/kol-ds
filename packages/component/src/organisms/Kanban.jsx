@@ -90,8 +90,8 @@ export default function Kanban({ columns = [], cards = [], onMove, renderCard, c
                     {renderCard?.(card)}
                     <div className="flex items-center justify-between gap-2">
                       <span className="flex items-center gap-0.5">
-                        <Button variant="nav" size="xs" iconOnly="chevron-left" disabled={ci === 0} onClick={() => step(card, -1)} aria-label={`Move to ${columns[ci - 1]?.label ?? ''}`.trim()} />
-                        <Button variant="nav" size="xs" iconOnly="chevron-right" disabled={ci === columns.length - 1} onClick={() => step(card, 1)} aria-label={`Move to ${columns[ci + 1]?.label ?? ''}`.trim()} />
+                        <Button variant="ghost" size="xs" iconOnly="chevron-left" disabled={ci === 0} onClick={() => step(card, -1)} aria-label={`Move to ${columns[ci - 1]?.label ?? ''}`.trim()} />
+                        <Button variant="ghost" size="xs" iconOnly="chevron-right" disabled={ci === columns.length - 1} onClick={() => step(card, 1)} aria-label={`Move to ${columns[ci + 1]?.label ?? ''}`.trim()} />
                       </span>
                       {cardActions && <span className="flex items-center gap-1 opacity-0 transition-opacity group-hover:opacity-100 focus-within:opacity-100">{cardActions(card)}</span>}
                     </div>

@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { Button, ContentCard, Dropdown, Menu, Table, TabsRow, Tooltip } from '@kolkrabbi/kol-component'
+import { Button, ContentCard, MenuDropdown, Menu, Table, TabsRow, Tooltip } from '@kolkrabbi/kol-component'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import CatalogGrid from './CatalogGrid.jsx'
 import { BrowseControls } from './BrowseControls.jsx'
@@ -45,12 +45,12 @@ function Filters({ filters, room }) {
   return (
     <>
       {shown.map((f) => (
-        <Dropdown key={f.id} fused={false} tone="primary" size="xs" className="max-w-56" ariaLabel={`${f.label}: ${f.value}`} value={f.on ? `${f.label}: ${f.value}` : f.value} options={[]}
+        <MenuDropdown key={f.id} fused={false} variant="primary" size="xs" className="max-w-56" ariaLabel={`${f.label}: ${f.value}`} value={f.on ? `${f.label}: ${f.value}` : f.value} options={[]}
           menu={({ anchor, open: now, onClose }) => now && <FilterMenu filter={f} anchor={anchor} onClose={onClose} />} data-search-result-filter={f.id} />
       ))}
       {folded.length > 0 && (
         <span ref={fold} className="inline-flex" data-search-filters-fold>
-          <Dropdown fused={false} tone="primary" size="xs" ariaLabel="Filters" value={on ? `Filters (${on})` : 'Filters'} options={[]}
+          <MenuDropdown fused={false} variant="primary" size="xs" ariaLabel="Filters" value={on ? `Filters (${on})` : 'Filters'} options={[]}
             menu={({ anchor, open: now, onClose }) => (
               <Menu anchor={anchor} open={now} onClose={onClose} aria-label="Filters" minWidth={200} onSelect={(r) => setOpen(r.value)}
                 groups={[folded.map((f) => ({ label: f.label, value: f.id, shortcut: f.on ? f.value : undefined }))]} />

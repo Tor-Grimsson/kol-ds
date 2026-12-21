@@ -36,7 +36,7 @@ const PlaybackControls = () => {
         {playbackButtons.map(({ icon, label, action }) => (
           <Button
             key={icon}
-            variant="secondary"
+            variant="primary"
             size="xs"
             iconOnly={icon}
             aria-label={label}

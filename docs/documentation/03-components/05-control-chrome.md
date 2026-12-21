@@ -3,7 +3,7 @@ title: Control chrome
 type: reference
 status: active
 created: 2026-08-01
-updated: 2026-12-05
+updated: 2026-12-19
 verified: 2026-07-08
 description: The button law every interactive control references
 aliases:
@@ -26,7 +26,7 @@ related:
 
 # Control chrome — the button law
 
-Every KOL control that a user clicks, toggles, or types into wears the **same chrome as the Button**. One vocabulary, one size scale, one state model — so a Dropdown trigger, an Input, a Switch, and a SegmentedToggle cell all read as members of one family instead of five bespoke looks. Established 2026-07-08 while root-causing the button-vanish bug (see [[04-diamond-tier|Button, diamond tier]]).
+Every KOL control that a user clicks, toggles, or types into wears the **same chrome as the Button**. One vocabulary, one size scale, one state model — so a MenuDropdown trigger, an Input, a Switch, and a SegmentedToggle cell all read as members of one family instead of five bespoke looks. Established 2026-07-08 while root-causing the button-vanish bug (see [[04-diamond-tier|Button, diamond tier]]).
 
 ## Variant set
 
@@ -36,18 +36,18 @@ Two **structural** variants carry the hierarchy; the rest are **role** variants 
 |---|---|---|
 | **primary** | filled `surface-secondary` | The default. Daily chrome. |
 | **outline** | transparent + `border-oq-08` | Always secondary to primary. Bordered, no fill. **One outline border across every control** — Button, Input/ViewToggle (`kol-control--outline`), Switch outline, IconFrame outline, the segmented toggle's shell and dividers — opaque 8%, the system's hairline (user ruling 2026-08-26; was oq-16, and the segmented strip ran fg-04). Opaque, never fg: a translucent border doubles where two controls touch. |
-| **ghost** | transparent, text `oq-48` | Quiet chrome — icon toolbars, clickable plies, text actions. Pairs with `quiet`/`pressed`. |
+| **ghost** | transparent, text `oq-48` | Quiet chrome — icon toolbars, clickable plies, text actions. |
 | **nav** | transparent, text `oq-64` | The chrome step, one step brighter than ghost. Added to Button's map 2026-08-01 — `.kol-btn-nav` had existed in the theme with **no component able to emit it**, so every call site wanting this weight hand-wrote `text-fg-64` instead. That orphan is the direct cause of the four-container header. |
 | **secondary** | inverted ink | High-emphasis inversion (rare). |
 | **accent** | `accent-primary` fill | Brand-accented CTA. |
 | **danger** | `--ui-error` fill | Destructive actions — never fake it with a red `className`. |
-| **grey** | `oq-12` fill | Quiet filled chrome — dense tool rails, playback transports; also the Dropdown `grey` chrome (rest-only there per the dropdown ruling). |
+| **grey** | `oq-12` fill | Quiet filled chrome — dense tool rails, playback transports; also the MenuDropdown `grey` chrome (rest-only there per the dropdown ruling). |
 
 `default`, `subtle`, `minimal`, `plain`, `control` are **legacy aliases**, not variants (see *Legacy aliases* below).
 
-**`tab` is a role variant (component 0.239.0 · theme 0.165.0, 2026-10-02).** The tab chip as a Button state: quiet text at rest, ink on hover with no wash, a soft `08` chip in full ink while `pressed`. A variant with its own bundle, like `nav` — not a tone, because a tone is a ground ordered by depth and this is a state idiom. `TabChips` is this variant on the control size ramp (`size`, default `sm`).
+**Button's looks are `variant`, and there are eight** (plan-2026-12-19-button-seven-looks): `primary` (the grey fill, also when unset), `secondary` (a stronger grey), `inverse` (the text color as the fill), `accent`, `outline`, `ghost`, `danger` and `text`. Until 2026-12-19 `primary` was the ink fill and `secondary` the grey. `tone`, `kind` and the looks `nav`, `tab`, `tab-filled`, `field`, `bare`, `plain` and `control` are old names that warn. The tab chip is the look of Toggle, ToggleGroup, TabsRow and MenuTrigger, in their own class. A wrapper's `kol-tone-*` still reaches a Button with nothing set, until the old names drop.
 
-**The five ground variants are tones** (tone-is-the-ground-axis, kol-client-olina 2026-09-03 — theme ≥0.134.0, component ≥0.176.0): `primary` · `secondary` · `outline` · `ghost` · `grey` on Button are aliases of `tone="…"`, and so are the control shell's `filled` / `outline`, the icon-frame variants and the dropdown panel's `--primary` / `--grey` / `--outline`. `danger` and `accent` are semantic intent, not a ground — they stay variants. `nav` stays too: the ticket read it as ghost, but it is `oq-80` ink against ghost's `oq-48` (and the `aria-current` rule); it is ghost's chrome step. See *Tone* below.
+**Other controls keep `tone`** (MenuDropdown, Input, IconFrame, Toggle and more); see *Tone* below.
 
 ## Size scale
 
@@ -65,14 +65,14 @@ Padding-driven, not fixed-height — the control hugs its content and the paddin
 **A size is a HEIGHT, and every control family must hit it (user ruling
 2026-09-02: *"xs sm md and lg all have height in pixels that has to match"* ·
 *"so button and dropdown can align and input and whatever else"*).** That is the
-whole point of the scale — a Button, a Dropdown and an Input on one row are one
+whole point of the scale — a Button, a MenuDropdown and an Input on one row are one
 box.
 
 Until 2026-09-02 only `md` lined up. Text controls take their height from
 padding + the size's mono line-height + the 1px ring (22/24/32/40), and three
 families already agreed there — `.kol-control`, the text `Button`, and
 `SegmentedToggle`'s pinned strip. The **icon squares** (`Button iconOnly`,
-`IconFrame`) read 20/28/32/36 and the **Dropdown trigger** 28/32/36, so an icon
+`IconFrame`) read 20/28/32/36 and the **MenuDropdown trigger** 28/32/36, so an icon
 button stood **2px taller** than the Input beside it at `sm`, **4px shorter** at
 `lg`, and 2px shorter at `xs`.
 
@@ -124,20 +124,21 @@ Interactive fills mix ink into the surface via the **opaque (`oq-*`) tier**, nev
 | ghost | text `oq-48` | `oq-04` | `oq-08` |
 | danger *(2026-07-15)* | `--ui-error` fill · absolute-white label | error 80% into surface (opaque) | error 70% mix |
 | grey *(2026-07-15)* | `oq-12` fill | `oq-16` | `oq-24` |
-| **pressed** (toggle-on) | solid inverted ink (`surface-on-primary` / `surface-primary`) | — | — |
+| **open** (`aria-expanded`) | the look's own hover fill and ink, held while it is open; the text look only turns its chevron | — | — |
+| **on** | not a Button: `Toggle`, `--kol-state-on` with full ink | — | — |
 
-Plus: a `:focus-visible` ring everywhere (2px `--kol-focus-ring`, offset 2), kolbox included: no ring after a mouse press, the part's own ring when the keyboard reaches it (kolbox's is 1px in the accent; ruled 2026-12-05, plan-2026-12-05-closing W4.2, replacing the 2026-12-04 rule that drew none at all; a field's own focus line stays, after a click too, as you type into it). Under kolbox a ring is drawn on Tab only (his ruling 2026-12-05): with kol-framework's `installPointerFocus()` called once at boot, `data-pointer-focus` sits on <html> from a pointer press until Tab, and no control rings while it is there, whatever key follows (a shortcut, an arrow, Escape returning a menu's focus); text fields keep their caret and focus line; `:disabled` stays `opacity: .5`; the `@media (hover: hover)` touch guards keep hover off touch. The Button `selected` prop is an alias of `pressed`. Under kolbox a labelled `MenuTrigger` draws no pressed border (`--kol-btn-pressed-border-w: 0px`), so its mark, name and chevron hold still when its menu opens (2026-12-05).
+Plus: a `:focus-visible` ring everywhere (2px `--kol-focus-ring`, offset 2), kolbox included: no ring after a mouse press, the part's own ring when the keyboard reaches it (kolbox's is 1px in the accent; ruled 2026-12-05, plan-2026-12-05-closing W4.2, replacing the 2026-12-04 rule that drew none at all; a field's own focus line stays, after a click too, as you type into it). Under kolbox a ring is drawn on Tab only (his ruling 2026-12-05): with kol-framework's `installPointerFocus()` called once at boot, `data-pointer-focus` sits on <html> from a pointer press until Tab, and no control rings while it is there, whatever key follows (a shortcut, an arrow, Escape returning a menu's focus); text fields keep their caret and focus line; `:disabled` stays `opacity: .5`; the `@media (hover: hover)` touch guards keep hover off touch. Button's `selected` and `pressed` are aliases since 2026-12-19: one that stays on is a Toggle, one that opens something takes `aria-expanded`. Under kolbox a labelled `MenuTrigger` draws no pressed border (`--kol-btn-pressed-border-w: 0px`), so its mark, name and chevron hold still when its menu opens (2026-12-05).
 
 ## Conformance
 
 | Control | How it wears the chrome |
 |---|---|
 | **Button** | The origin. Emits `kol-btn kol-btn-{variant} kol-btn-{size}` (+ `kol-btn-icon` when iconOnly — was an inline style, which beat every consumer display utility; chrome is layered CSS now, so `lg:hidden` et al. stay sovereign, brief-2.0 defect 1). |
-| **Dropdown** | Trigger emits the `kol-btn` classes (inline-style chrome gone); open state fuses with the panel. Aliases: default/subtle→primary, minimal→outline. |
+| **MenuDropdown** | Trigger emits the `kol-btn` classes (inline-style chrome gone); open state fuses with the panel. Aliases: default/subtle→primary, minimal→outline. |
 | **Input / Textarea** | `.kol-control` chrome; `ghost`→`outline` alias. |
 | **Switch** | Bare by default; optional primary/outline shells at button geometry; track scales; on = inverted ink. |
 | **SegmentedToggle** | Cells padding-matched to the button size scale — heights pixel-identical (22/24/32/40). |
-| **Slider** | Exempt — a bare range row, not a pressable surface. One look, no variants (see [[01-inventory\|inventory]]). |
+| **ControlSlider** | Exempt: a bare track, not a pressable surface. One look (see [[01-inventory\|inventory]]). |
 
 ## Touch floor
 
@@ -297,7 +298,7 @@ The old variant names still resolve for back-compat but are slated for removal:
 
 `default` · `subtle` · `minimal` · `plain` · `control`
 
-Mappings: Button `control`→`ghost` · Dropdown `default`/`subtle`→`primary`, `minimal`→`outline` · Input/Textarea **shells** `ghost`→`outline` (control shells have no quiet-chrome concept — the shell alias does not contradict the Button variant). The plan is to **sweep consumers, then drop all of them in one major bump** — not piecemeal. Slider's `variant` prop is a documented no-op (0.6.0 collapse); the in-repo dead props were swept 2026-07-15.
+Mappings: Button `control`→`ghost` · MenuDropdown `default`/`subtle`→`primary`, `minimal`→`outline` · Input/Textarea **shells** `ghost`→`outline` (control shells have no quiet-chrome concept — the shell alias does not contradict the Button variant). The plan is to **sweep consumers, then drop all of them in one major bump** — not piecemeal. Slider's `variant` prop is a documented no-op (0.6.0 collapse); the in-repo dead props were swept 2026-07-15.
 
 **Ghost un-retired (2026-07-15 ruling).** The retirement rationale was "near-zero real usage"; that is no longer true — the chess conformance sweep put icon toolbars and clickable plies on `ghost`(+`selected`), and `SplitToolButton`'s trigger contract is literally `kol-btn-ghost` + `quiet`/`pressed`. Ghost is a real variant (the quiet-chrome slot); the AA-contrast question on its `oq-48` resting label is therefore live again — tracked in the parked threads.
 
@@ -307,7 +308,7 @@ Three deliberately distinct dropdown-ish triggers — do not merge, pick by cont
 
 | Component | Contract |
 |---|---|
-| **Dropdown** | Text trigger, single-value list selection. Emits `kol-btn` chrome, fused open panel. |
+| **MenuDropdown** | Text trigger, single-value list selection. Emits `kol-btn` chrome, fused open panel. |
 | **ShapeDropdown** | Two-button split: action half fires, chevron half opens the variant menu. |
 | **SplitToolButton** | Single 28×28 trigger: ONE click arms the variant and opens the menu (tool-palette idiom). |
 
@@ -335,9 +336,9 @@ A tone is a bundle of **`--kol-tone-*` custom properties** — rest, hover, pres
 
 **A tone reaches controls, not card plates** (user ruling 2026-09-03: *"no just controls"*): a wrapper tone repaints Buttons, Dropdowns, Inputs, SearchInput, IconFrames, ThemeToggle and the ViewToggle well inside it; a `ContentCard` / `ContentRow` plate stays the content-card system's box per variant.
 
-**The floating surface paints the ground.** `--kol-tone-panel-bg` is what a dropdown panel of that tone paints: primary, grey and sunken continue their fill; **outline and ghost paint `--kol-tone-ground`** — the page's own background, `surface-primary` unless the page sets the variable at its root — so opening a dropdown over another ground changes nothing under it (it used to hardcode `surface-primary`). The panel is portalled to `body`, outside any wrapper's cascade, so `Dropdown` copies the trigger's resolved properties onto it on open.
+**The floating surface paints the ground.** `--kol-tone-panel-bg` is what a dropdown panel of that tone paints: primary, grey and sunken continue their fill; **outline and ghost paint `--kol-tone-ground`** — the page's own background, `surface-primary` unless the page sets the variable at its root — so opening a dropdown over another ground changes nothing under it (it used to hardcode `surface-primary`). The panel is portalled to `body`, outside any wrapper's cascade, so `MenuDropdown` copies the trigger's resolved properties onto it on open.
 
-`tone="sunken"` on `ViewToggle` (icon) · `Dropdown` · `Input` · `SearchInput` · `Button` · `IconFrame` · `ThemeToggle` · `SegmentedToggle` (the one the set skipped until theme 0.139.0 — segmented-toggle-sunken-tone: kol-fxr and olina carried the same three CSS lines to fake it) — the control set's ONE sunken tone (ControlToneSunken, kol-website 2026-08-28; shipped 2026-08-27 as `tone="inverse"`, ControlToneInverse, which stays an alias — no consumer moves a pixel). User, on brand's `/icons` over a `pageWash`: *"a flipped version of this color scheme, where the darker is background and grey is the active … it would fit better on the light grey"* — and on the name: the control does not invert anything, it sits **below** the plane it is on. (`inverse` already meant four things — `tone`, Tag/Pill's `variant`, Section's `theme`, Divider's boolean.) On a washed plane the default grey well reads as a second plate, so the set takes the dark well: **`fg-inverse-96`** (user ruling 2026-08-28, swapped from `fg-absolute-24` — measured on the dark theme, where the inverse tier is the one that darkens: on the `#121215` page it lands ~14.2 against absolute-24's 13.7. It follows the theme, so the light-theme well takes the near-white inverse anchor), the active chip the **`fg-08`** ink wash (user ruling 2026-08-28, down from the 0.78.1 `fg-16`), the inactive hover an absolute-white wash, the ink `fg-96`; a `Dropdown`'s panel is **opaque** — `surface-tertiary`, the flat twin of the trigger's fill (user 2026-08-28: *"transparent doesn't work for dropdown"*; the `oq-inverse-*` tier bakes onto the near-white `surface-inverse` and lands on the wrong side of a dark page), and the dropdown carries **no hover state at all** (user 2026-08-28, *"delete any hover state on dropdowns"*, component ≥0.123.0): the trigger is pinned back to rest in every variant — primary and outline in kol-theme, grey with no hover rule — and the option rows drop the ink brighten (`MenuDropdownItem hover={false}`), the check mark carrying the current value. A `MenuItem`'s own menu keeps its hover. **The trigger is on the icon ladder** (theme ≥0.90.0, DropdownHeightAndHover): 28 / 32 / 36, the steps `.kol-btn-icon` pins — a text button sizes from padding (~24 at `sm`) and sat 4px short of the `IconFrame` and `ThemeToggle` beside it, and the trigger is the one text control that always sits in an icon row. **A dropdown fits its chrome** (component ≥0.124.0, DropdownGhostWidthAndListHeight): the ghost stack still reserves the widest option's width, but the trigger caps at its container and the label ellipsises rather than growing past it — the panel matches the real width; `maxRows` (default 10) is the rows-visible ceiling the viewport clamp cannot give, and `rowHeight` the row pitch for a shorter chrome. **`onOptionHover(value | null)`** (≥0.125.0, DropdownOptionHoverPreview) reports the hovered row and `null` on leave or close, so a picker over a *visual* setting — blend modes, easing curves, palettes, fonts — previews live and reverts; the DS owns the panel, the consumer owns the preview; a sunken `Button` layers its hover and pressed over the well. `ContentFilters` forwards `tone` to its search field so a page sets its header row in one place. Default `tone` is unchanged everywhere; the rules are the theme's (`.kol-tone-sunken`, ≥0.82.0) — a consumer never restates them (brand hand-wrote the fill and guessed the ink for two icon buttons; widening the set to Button · IconFrame · ThemeToggle ends that fork). The showcase's `ViewToggle` demo shows the set in both tones on an `fg-02` wash.
+`tone="sunken"` on `ViewToggle` (icon) · `MenuDropdown` · `Input` · `SearchInput` · `Button` · `IconFrame` · `ThemeToggle` · `SegmentedToggle` (the one the set skipped until theme 0.139.0 — segmented-toggle-sunken-tone: kol-fxr and olina carried the same three CSS lines to fake it) — the control set's ONE sunken tone (ControlToneSunken, kol-website 2026-08-28; shipped 2026-08-27 as `tone="inverse"`, ControlToneInverse, which stays an alias — no consumer moves a pixel). User, on brand's `/icons` over a `pageWash`: *"a flipped version of this color scheme, where the darker is background and grey is the active … it would fit better on the light grey"* — and on the name: the control does not invert anything, it sits **below** the plane it is on. (`inverse` already meant four things — `tone`, Tag/Pill's `variant`, Section's `theme`, Divider's boolean.) On a washed plane the default grey well reads as a second plate, so the set takes the dark well: **`fg-inverse-96`** (user ruling 2026-08-28, swapped from `fg-absolute-24` — measured on the dark theme, where the inverse tier is the one that darkens: on the `#121215` page it lands ~14.2 against absolute-24's 13.7. It follows the theme, so the light-theme well takes the near-white inverse anchor), the active chip the **`fg-08`** ink wash (user ruling 2026-08-28, down from the 0.78.1 `fg-16`), the inactive hover an absolute-white wash, the ink `fg-96`; a `MenuDropdown`'s panel is **opaque** — `surface-tertiary`, the flat twin of the trigger's fill (user 2026-08-28: *"transparent doesn't work for dropdown"*; the `oq-inverse-*` tier bakes onto the near-white `surface-inverse` and lands on the wrong side of a dark page), and the dropdown carries **no hover state at all** (user 2026-08-28, *"delete any hover state on dropdowns"*, component ≥0.123.0): the trigger is pinned back to rest in every variant — primary and outline in kol-theme, grey with no hover rule — and the option rows drop the ink brighten (`MenuDropdownItem hover={false}`), the check mark carrying the current value. A `MenuItem`'s own menu keeps its hover. **The trigger is on the icon ladder** (theme ≥0.90.0, DropdownHeightAndHover): 28 / 32 / 36, the steps `.kol-btn-icon` pins — a text button sizes from padding (~24 at `sm`) and sat 4px short of the `IconFrame` and `ThemeToggle` beside it, and the trigger is the one text control that always sits in an icon row. **A dropdown fits its chrome** (component ≥0.124.0, DropdownGhostWidthAndListHeight): the ghost stack still reserves the widest option's width, but the trigger caps at its container and the label ellipsises rather than growing past it — the panel matches the real width; `maxRows` (default 10) is the rows-visible ceiling the viewport clamp cannot give, and `rowHeight` the row pitch for a shorter chrome. **`onOptionHover(value | null)`** (≥0.125.0, DropdownOptionHoverPreview) reports the hovered row and `null` on leave or close, so a picker over a *visual* setting — blend modes, easing curves, palettes, fonts — previews live and reverts; the DS owns the panel, the consumer owns the preview; a sunken `Button` layers its hover and pressed over the well. `ContentFilters` forwards `tone` to its search field so a page sets its header row in one place. Default `tone` is unchanged everywhere; the rules are the theme's (`.kol-tone-sunken`, ≥0.82.0) — a consumer never restates them (brand hand-wrote the fill and guessed the ink for two icon buttons; widening the set to Button · IconFrame · ThemeToggle ends that fork). The showcase's `ViewToggle` demo shows the set in both tones on an `fg-02` wash.
 
 ## Sunken tone
 
@@ -346,7 +347,7 @@ A tone is a bundle of **`--kol-tone-*` custom properties** — rest, hover, pres
 `oq-ab-96` in dark, so it is darker than the page on **both** themes. In kolbox
 it is `#161616` in dark and `#eeeeee` in light.
 
-Carried by `Dropdown` (trigger and panel), `ViewToggle`, `IconFrame`,
+Carried by `MenuDropdown` (trigger and panel), `ViewToggle`, `IconFrame`,
 `ThemeToggle`, `Button`, `.kol-control` and `.kol-expand` — one value across the
 whole row, which is the point of the tone.
 

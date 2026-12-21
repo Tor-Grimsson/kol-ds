@@ -1,5 +1,5 @@
 import { Divider } from '@kolkrabbi/kol-component'
-import Toggle from '../switches/Toggle.jsx'
+import LedToggle from '../switches/LedToggle.jsx'
 import LabeledJack from '../indicators/LabeledJack.jsx'
 import { ModuleCvSlider } from './ModuleGeneratorsParts.jsx'
 
@@ -25,8 +25,8 @@ export default function ModuleModulatorGen({ jack: Jack, words = {}, intensity, 
         <ModuleCvSlider jack={Jack} port="cir" moduleId={id} active={cirConn} signalRef={cirRef} value={circles} onChange={onCirclesChange} label={words.Cir} />
         <ModuleCvSlider jack={Jack} port="res" moduleId={id} active={resConn} signalRef={resRef} value={resolution} onChange={onResolutionChange} label={words.Res} />
         <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-          <Toggle value={absolute} onChange={onAbsoluteChange} label={words.IntAB} size="sm" horizontal />
-          <Toggle value={quantize} onChange={onQuantizeChange} label={words.Quantize} size="sm" horizontal />
+          <LedToggle value={absolute} onChange={onAbsoluteChange} label={words.IntAB} size="sm" horizontal />
+          <LedToggle value={quantize} onChange={onQuantizeChange} label={words.Quantize} size="sm" horizontal />
         </div>
       </div>
 
@@ -37,7 +37,7 @@ export default function ModuleModulatorGen({ jack: Jack, words = {}, intensity, 
         <ModuleCvSlider jack={Jack} port="brt" moduleId={id} active={brtConn} signalRef={brtRef} value={breathTime} onChange={onBreathTimeChange} label={words.Brt} />
         <ModuleCvSlider jack={Jack} port="bam" moduleId={id} active={bamConn} signalRef={bamRef} value={breathAmp} onChange={onBreathAmpChange} label={words.Bam} />
         <ModuleCvSlider jack={Jack} port="spd" moduleId={id} active={spdConn} signalRef={spdRef} value={speed} onChange={onSpeedChange} label={words.Spd} />
-        <Toggle value={freeze} onChange={onFreezeChange} label={words.Freeze} size="sm" horizontal />
+        <LedToggle value={freeze} onChange={onFreezeChange} label={words.Freeze} size="sm" horizontal />
       </div>
 
       <Divider className="px-3" />

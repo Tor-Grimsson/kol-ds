@@ -12,7 +12,7 @@ const GROUPS = [
 ]
 const labelOf = (key) => GROUPS.flat().find((r) => r.key === key)?.label
 
-export default function DatePickerChoices() {
+export default function Example() {
   const [range, setRange] = useState('7d')
   return (
     <div className="flex h-[300px] w-full items-start justify-center">

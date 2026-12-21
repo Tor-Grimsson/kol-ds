@@ -9,7 +9,7 @@ const START = [
   { value: 'list', label: 'prints.csv', icon: 'file' },
 ]
 
-export default function TabsDocumentBasic() {
+export default function Example() {
   const [tabs, setTabs] = useState(START)
   const [at, setAt] = useState('notes')
   const close = (v) => { const rest = tabs.filter((t) => t.value !== v); setTabs(rest); if (v === at) setAt(rest[0]?.value) }

@@ -1,4 +1,4 @@
-import { Link } from '@kolkrabbi/kol-component'
+import { Button } from '@kolkrabbi/kol-component'
 import { DocHeader, DocSection } from '@kolkrabbi/kol-workshop'
 
 const FILE = 'https://www.figma.com/design/n48kE2bJtrFjl7wxst30xH'
@@ -9,7 +9,7 @@ export default function Figma() {
     <div className="mx-auto flex w-full max-w-[640px] flex-col gap-10">
       <DocHeader title="Figma" lede="The same colours, type and parts as the code, in one Figma library." />
       <DocSection id="file" title="The file">
-        <p className="kol-doc-body">The library is <Link href={FILE} target="_blank" rel="noopener noreferrer">library--kol-ds-ui</Link>. Open it and duplicate it to your drafts, or publish it to your team.</p>
+        <p className="kol-doc-body">The library is <Button variant="text" href={FILE} target="_blank" rel="noopener noreferrer" className="h-auto! border-0! p-0! [font:inherit]! tracking-[inherit]!">library--kol-ds-ui</Button>. Open it and duplicate it to your drafts, or publish it to your team.</p>
       </DocSection>
       <DocSection id="use" title="Use it in a file">
         <ol className="kol-doc-body m-0 flex list-decimal flex-col gap-2 pl-5">

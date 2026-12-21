@@ -3,6 +3,7 @@
     "controls": "his hybrid: one filled box among strokes (\"controls we need this with strokes, or as hybrid strokes and fill\", 2026-11-20)",
     "more-circle": "three filled dots from the dots base inside a circle (iconset file, 2026-11-21)",
     "dots-grid": "nine filled dots from the dots base (iconset file, 2026-11-21)",
+    "dots-hexagonal": "ten filled dots, the hexagonal twin of dots-grid (2026-12-20)",
     "flip-horizontal-dashed": "same triangles as flip-horizontal/vertical: one outline, one filled (his ruling \"its the same fucking shape\", 2026-11-23)",
     "flip-vertical-dashed": "same triangles as flip-horizontal/vertical: one outline, one filled (his ruling \"its the same fucking shape\", 2026-11-23)",
     "cap-round": "a 5 stroke with one round end, as the joins are drawn; Figma writes the one-sided cap as an outlined fill (his Signal review, W4, 2026-11-27)",
@@ -42,6 +43,7 @@
     "layer-blur": "Kolbox glyph lifted as drawn, 2026-11-28",
     "layer-rectangle": "Kolbox glyph lifted as drawn, 2026-11-28",
     "paint-gradient": "Kolbox glyph lifted as drawn, 2026-11-28",
+    "paint-solid": "the filled square inside the paint frame is the color (2026-12-20)",
     "tool-crop": "Kolbox glyph lifted as drawn, 2026-11-28",
     "tool-pattern": "Kolbox glyph lifted as drawn, 2026-11-28"
   },

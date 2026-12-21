@@ -1,4 +1,4 @@
-import { Button } from '@kolkrabbi/kol-component'
+import { ButtonBase } from '@kolkrabbi/kol-component'
 import { formatCount } from '../shared/formatSeries.js'
 
 export default function GoalsTable({ goals = [], visitors, loading, onPick }) {
@@ -12,10 +12,10 @@ export default function GoalsTable({ goals = [], visitors, loading, onPick }) {
       <div className="flex flex-col" style={{ gap: 'var(--kol-gap-wall-list)' }}>
         {goals.map((g) => (
           <div key={g.key} className="group grid grid-cols-[minmax(0,1fr)_8ch_6ch_6ch] sm:grid-cols-[minmax(0,1fr)_repeat(3,8ch)] gap-2 sm:gap-4 items-center kol-dash-text">
-            <Button variant="bare" onClick={() => onPick?.(g)} className="relative min-h-8 sm:h-8 text-left">
+            <ButtonBase hover={false} onClick={() => onPick?.(g)} className="relative min-h-8 sm:h-8 text-left">
               <span className="absolute inset-y-0 left-0 rounded bg-[var(--kol-kolbox-field,var(--kol-fg-08))] group-hover:bg-fg-12" style={{ width: `${Math.max(1.5, (g.uniques / max) * 100)}%` }} />
               <span className="relative block px-2 py-1.5 sm:py-0 text-[var(--kol-ui-row-ink,var(--kol-fg-88))] sm:truncate">{g.label}</span>
-            </Button>
+            </ButtonBase>
             <span className="text-right text-fg-96 tabular-nums">{formatCount(g.uniques)}</span>
             <span className="text-right text-fg-96 tabular-nums">{formatCount(g.total)}</span>
             <span className="text-right text-fg-96 tabular-nums">{visitors ? `${Math.round((g.uniques / visitors) * 1000) / 10}%` : '0%'}</span>

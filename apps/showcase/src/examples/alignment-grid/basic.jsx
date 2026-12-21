@@ -4,7 +4,7 @@ import { AlignmentGrid } from '@kolkrabbi/kol-component'
 const X = { start: 'left-0', center: 'left-1/2 -translate-x-1/2', end: 'right-0' }
 const Y = { start: 'top-0', center: 'top-1/2 -translate-y-1/2', end: 'bottom-0' }
 
-export default function AlignmentGridBasic() {
+export default function Example() {
   const [at, setAt] = useState({ h: 'start', v: 'start' })
   return (
     <div className="flex items-center gap-8">

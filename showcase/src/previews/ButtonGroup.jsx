@@ -34,14 +34,14 @@ export function examples() {
       </div>
       <div className="flex w-[208px] flex-col gap-4">
         <ButtonGroup layout="wrap">
-          <Button size="xs" variant="secondary">Type</Button>
-          <Button size="xs" variant="secondary">Category</Button>
-          <Button size="xs" variant="secondary">Preset</Button>
-          <Button size="xs" variant="secondary">Settings</Button>
+          <Button size="xs" variant="primary">Type</Button>
+          <Button size="xs" variant="primary">Category</Button>
+          <Button size="xs" variant="primary">Preset</Button>
+          <Button size="xs" variant="primary">Settings</Button>
         </ButtonGroup>
         <ButtonGroup layout="grid">
-          <Button size="xs" variant="secondary">Color</Button>
-          <Button size="xs" variant="secondary">Motion Frame</Button>
+          <Button size="xs" variant="primary">Color</Button>
+          <Button size="xs" variant="primary">Motion Frame</Button>
         </ButtonGroup>
       </div>
     </div>

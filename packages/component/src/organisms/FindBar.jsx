@@ -1,6 +1,6 @@
 import Input from '../atoms/Input.jsx'
-import SearchInput from '../molecules/SearchInput.jsx'
 import Button from '../atoms/Button.jsx'
+import Toggle from '../atoms/Toggle.jsx'
 
 /**
  * FindBar — A find and replace bar over a document. find and replace over a document, one bar across its top (Folio's FindBar, 2026-11-22). It holds no
@@ -39,11 +39,11 @@ export default function FindBar({ query,
 
   return (
     <div className={`kol-find-bar flex h-12 shrink-0 items-center gap-2 border-b pr-2 pl-3 ${className}`.trim()} onKeyDown={onKeyDown}>
-      <SearchInput autoFocus aria-label="Find" placeholder="Find" value={query} onChange={(e) => onQueryChange(e.target.value)} className="w-60" />
+      <Input type="search" autoFocus aria-label="Find" placeholder="Find" value={query} onChange={(e) => onQueryChange(e.target.value)} className="w-60" />
       <span className="kol-find-bar-count kol-ui-row w-16 shrink-0 tabular-nums">{count}</span>
       <Button iconOnly="chevron-up" aria-label="Previous match" onClick={onPrev} />
       <Button iconOnly="chevron-down" aria-label="Next match" onClick={onNext} />
-      <Button variant="ghost" pressed={Boolean(matchCase)} aria-label="Match case" onClick={() => onMatchCase(!matchCase)}>Aa</Button>
+      <Toggle pressed={Boolean(matchCase)} label="Match case" onChange={onMatchCase}>Aa</Toggle>
       <span className="kol-find-bar-rule mx-2 h-5 w-px shrink-0" />
       <Input size="xs" iconLeft="arrow-right" aria-label="Replace with" placeholder="Replace with" value={replacement} onChange={(e) => onReplacementChange(e.target.value)} className="w-60" />
       <Button onClick={onReplace}>Replace</Button>

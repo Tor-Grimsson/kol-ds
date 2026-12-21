@@ -29,7 +29,7 @@ const patch = (tree, id, fn) => tree.map((l) => (l.id === id ? fn(l) : l.childre
 const TYPES = [{ id: 'photo', label: 'Photo' }, { id: 'shape', label: 'Shape' }, { id: 'text', label: 'Text' }]
 const SHAPES = { typeId: 'shape', kinds: [{ id: 'rect', label: 'Rectangle', icon: 'square', extras: { name: 'Rectangle' } }, { id: 'ellipse', label: 'Ellipse', icon: 'circle', extras: { name: 'Ellipse' } }] }
 
-export default function TreeLayers() {
+export default function Example() {
   const [layers, setLayers] = useState(SEED)
   const [picked, setPicked] = useState(['t1'])
   return (

@@ -1,4 +1,4 @@
-import {LabeledControlSection, SettingsRow } from '@kolkrabbi/kol-component'
+import { LabeledControl, LabeledControlSection } from '@kolkrabbi/kol-component'
 import { HubSettings } from '@kolkrabbi/kol-shell'
 
 export const frame = 720
@@ -20,7 +20,7 @@ export default function HubSettingsPreview({ tone = 'sunken' }) {
       shortcuts={SHORTCUTS}
       content={(
         <LabeledControlSection label="General">
-          <SettingsRow label="Placeholder" align="fill"><span className="text-fg-32 kol-helper-12">The app's own sections</span></SettingsRow>
+          <LabeledControl label="Placeholder" align="fill"><span className="text-fg-32 kol-helper-12">The app's own sections</span></LabeledControl>
         </LabeledControlSection>
       )}
     />

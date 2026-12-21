@@ -17,6 +17,6 @@ const CODE = `kol-ds-ui
 │   └── theme
 └── public`
 
-export default function CodeBlockFileTree() {
+export default function Example() {
   return <div className="min-w-0 flex-1 self-stretch bg-(--kol-codeblock-bg)"><CodeBlock bare fold={false} filename="tree" language="text" code={CODE} /></div>
 }

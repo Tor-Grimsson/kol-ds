@@ -1,15 +1,13 @@
-import { ActionButton, CloseButton, CopyButton } from '@kolkrabbi/kol-component'
+import { Button, copyText } from '@kolkrabbi/kol-component'
 
 export const title = 'With a tick'
-export const text = 'An icon button that shows it worked: its icon turns into a tick for a moment. With `toggle` it stays on until it is pressed again. CopyButton copies `text` to the clipboard, and CloseButton is the x that closes a window, a Rail or a tab.'
+export const text = 'With `confirmIcon` the icon turns into a tick for a moment once the press has worked. A press that fails shows no tick.'
 
-export default function ButtonWithATick() {
+export default function Example() {
   return (
     <div className="flex flex-wrap items-center justify-center gap-2">
-      <ActionButton size="md" icon="download" confirmIcon="check" label="Download" confirmLabel="Downloaded" />
-      <ActionButton size="md" toggle icon="star" confirmIcon="star-solid" label="Star" confirmLabel="Starred" />
-      <CopyButton size="md" text="pnpm add @kolkrabbi/kol-component" />
-      <CloseButton size="md" onClick={() => {}} />
+      <Button variant="ghost" size="md" iconOnly="download" confirmIcon="check" aria-label="Download" onClick={() => {}} />
+      <Button variant="ghost" size="md" iconOnly="copy" confirmIcon="check" aria-label="Copy to clipboard" onClick={() => copyText('pnpm add @kolkrabbi/kol-component')} />
     </div>
   )
 }

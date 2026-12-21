@@ -1,15 +1,15 @@
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import JackSocket from '../indicators/JackSocket.jsx'
 import LabeledJack from '../indicators/LabeledJack.jsx'
-import PanelKnob from '../value/Knob.jsx'
-import Toggle from '../switches/Toggle.jsx'
-import IconButton from '../switches/IconButton.jsx'
+import PanelKnob from '../value/KnobPanel.jsx'
+import LedToggle from '../switches/LedToggle.jsx'
+import LedKey from '../switches/LedKey.jsx'
 
 function IconSelect({ value, onChange, items, columns = 2, iconComponent }) {
   return (
     <div style={{ display: 'grid', gridTemplateColumns: `repeat(${columns}, 1fr)`, gap: 6 }}>
       {items.map(item => (
-        <IconButton
+        <LedKey
           key={item.value}
           iconComponent={iconComponent}
           icon={item.icon}
@@ -74,7 +74,7 @@ export default function ModuleWaveshaper({ mode, amount, symmetry, smooth, smoot
       <div style={{ display: 'flex', alignItems: 'center', gap: 3 }}>
         <Jack type="in" port="smCV" moduleId={id} active={smCvConn} signalRef={smCvRef} size="sm" />
         <Knob value={smooth} onChange={onSmoothChange} label="smo" />
-        <Toggle horizontal value={smoothFold} onChange={onSmoothFoldChange} label="hm" size="sm" />
+        <LedToggle horizontal value={smoothFold} onChange={onSmoothFoldChange} label="hm" size="sm" />
       </div>
       <div style={{ display: 'flex', gap: 8 }}>
         <LabeledJack {...kit} type="in" port="in" moduleId={id} active={inConnected} signalRef={inRef} label="in" />

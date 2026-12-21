@@ -8,7 +8,6 @@ parts:
 examples:
   - basic
   - keys
-  - button
 tags:
   - domain/components
 ---

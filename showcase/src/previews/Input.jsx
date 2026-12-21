@@ -1,13 +1,13 @@
 import { useState } from 'react'
-import { Input, ColorSwatch } from '@kolkrabbi/kol-component'
+import { Input, Swatch } from '@kolkrabbi/kol-component'
 
 export const stage = 'md'
 
-export const variants = ['filled', 'outline']
+export const variants = ['primary', 'outline', 'ghost']
 export const tones = ['default', 'primary', 'secondary', 'inverted', 'outline', 'ghost', 'sunken']
 export const sizes = ['sm', 'md', 'lg', 'xs']
 
-export default function InputPreview({ variant = 'filled', tone = 'default', size = 'md' }) {
+export default function InputPreview({ variant = 'primary', tone = 'default', size = 'md' }) {
   const [v, setV] = useState('')
   const onChange = (e) => setV(e?.target?.value ?? e)
   return <Input variant={variant} tone={tone} size={size} placeholder={variant} value={v} onChange={onChange} />
@@ -27,9 +27,9 @@ export function examples({ size = 'md' }) {
         <span className="kol-helper-8 text-meta" data-committed={name}>{name}</span>
       </div>
       <Input
-        variant="filled"
+        variant="primary"
         size="xs"
-        slotLeft={<ColorSwatch hex={`#${hex}`} size={18} />}
+        slotLeft={<Swatch hex={`#${hex}`} size={18} />}
         chars={6}
         value={hex}
         onChange={(e) => setHex(e.target.value.replace(/^#/, '').toUpperCase())}
@@ -51,7 +51,7 @@ export function Card() {
   const [v, setV] = useState('')
   return (
     <div className="w-full max-w-xs">
-      <Input variant="filled" placeholder="Input" value={v} onChange={(e) => setV(e?.target?.value ?? e)} />
+      <Input variant="primary" placeholder="Input" value={v} onChange={(e) => setV(e?.target?.value ?? e)} />
     </div>
   )
 }

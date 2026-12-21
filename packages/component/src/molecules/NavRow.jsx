@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import ButtonBase from '../atoms/ButtonBase.jsx'
 
@@ -17,11 +18,48 @@ import ButtonBase from '../atoms/ButtonBase.jsx'
  * @param {Function}         [onClick]         the row is pressed
  * @param {boolean}          [disabled=false]  cannot be pressed
  * @param {string}           [as]              the element, when the row holds its own link
+ * @param {ReactNode}        [children]        rows under this one; a press opens and folds them, and with `href` the name is the link
+ * @param {boolean}          [heading=false]   a quiet label over a part of the rail, in place of a row
+ * @param {boolean}          [fold=true]       with rows under it: a press folds them; `false` keeps them open
+ * @param {boolean}          [open]            the rows under it are shown; without it the row keeps count itself
+ * @param {boolean}          [defaultOpen=true]  shown at the start
+ * @param {Function}         [onOpenChange]    `(open) => void`
  * @param {string}           [className]       extra classes
  */
 const SIZE = { md: { row: 'kol-nav-row--md h-8 gap-2 pl-2', icon: 16 }, sm: { row: 'h-[var(--kol-rail-row-h)] gap-[11px] pl-[7px]', icon: 18 }, xs: { row: 'h-6 gap-2 pl-2', icon: 16 } }
 
-export default function NavRow({ as, size = 'sm', icon, iconColor, label, selected = false, lit = false, count, trailing, href, linkComponent: Link = 'a', onClick, disabled = false, className = '', ...rest }) {
+function NavRowGroup({ size, icon, label, count, href, linkComponent: Link = 'a', onClick, heading, fold = true, open, defaultOpen = true, onOpenChange, children }) {
+  const [own, setOwn] = useState(defaultOpen)
+  const shown = !fold || (open ?? own)
+  const toggle = () => { if (open === undefined) setOwn(!shown); onOpenChange?.(!shown) }
+  const press = fold ? { role: 'button', tabIndex: 0, 'aria-expanded': shown, onClick: toggle,
+    onKeyDown: (e) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggle() } } } : {}
+  const name = href
+    ? <Link {...(Link === 'a' ? { href } : { to: href })} className="truncate" onClick={(e) => { e.stopPropagation(); onClick?.(e) }}>{label}</Link>
+    : <span className="truncate">{label}</span>
+  return (
+    <div>
+      {heading ? (
+        <div className="shell-rail-label kol-ui-label" {...press}>
+          <span className="flex min-w-0 items-center gap-2">{icon}{name}</span>
+          <span className="flex shrink-0 items-center gap-2">{!shown && count != null && <span className="text-subtle">({count})</span>}</span>
+        </div>
+      ) : (
+        <div className="shell-rail-group">
+          <Row as="div" size={size} icon={icon} label={name} count={count} {...press} className={fold ? 'cursor-pointer' : ''}
+            trailing={fold && <IconLoader name="chevron-right" size="var(--kol-app-chev-sm)" className={`kol-motion-turn shrink-0 ${shown ? 'rotate-90' : ''}`} />} />
+        </div>
+      )}
+      {shown && children}
+    </div>
+  )
+}
+
+export default function NavRow(props) {
+  return props.heading || props.children != null ? <NavRowGroup {...props} /> : <Row {...props} />
+}
+
+function Row({ as, size = 'sm', icon, iconColor, label, selected = false, lit = false, count, trailing, href, linkComponent: Link = 'a', onClick, disabled = false, className = '', ...rest }) {
   const v = SIZE[size] ?? SIZE.sm
   return (
     <ButtonBase as={as} href={href} linkComponent={Link} disabled={disabled} {...rest} hover={!selected && (!as || rest.role === 'button')} aria-current={selected ? 'page' : undefined} onClick={onClick}

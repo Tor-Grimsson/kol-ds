@@ -1,5 +1,11 @@
 # @kolkrabbi/kol-content
 
+## 0.20.0 — 2026-12-21
+
+- BREAKING: the old names are gone: `WorkViewToggle`. Each one's replacement is in `docs/operations/01-release/04-retirements.md` under Dropped 2026-12-20.
+- `WorkViewToggle` is deprecated: ToggleGroup, with `<Input type="search" expanding>` beside it.
+- Needs the kol-component and kol-theme released with it.
+
 ## 0.19.2 — 2026-12-16
 
 - Its controls pass the new size names, 24 high as before. Needs kol-component 0.456.0 and kol-theme 0.297.0.

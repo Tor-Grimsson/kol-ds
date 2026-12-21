@@ -64,8 +64,7 @@ Shadows a part writes itself instead of reading the set (`pnpm validate:shadows`
 
 | Where | What | Allowed |
 | --- | --- | --- |
-| `packages/component/src/organisms/ColorPicker.jsx:86` | `<span className="absolute top-1/2 size-4 -translate-x-1/2 -translate-y-1/2 rounded-full" s` | a handle over a colour field, ringed white then black so it reads on any colour |
 | `packages/component/src/utilities/OverlayGradientHandles.jsx:22` | `<line key={i + 1} x1={points[0].x} y1={points[0].y} x2={p.x} y2={p.y} stroke="#fff" stroke` | a gradient line drawn over the canvas, haloed black so it reads on any picture |
 | `packages/print/src/PrintStudio.jsx:59` | `const preview = printable.replace('html{zoom:0.6665}body{margin:0}', `html{zoom:${ZOOM}}bo` | CSS written into the print preview frame, which loads no theme |
-| `packages/theme/kol-components-atoms.css:997` | `box-shadow: 0 0 4px 3.5px rgba(0, 0, 0, 0.4);` | the play disc sits on media, so its halo is black on any page |
-| `packages/theme/kol-components-organisms.css:1138` | `box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);` | a sheet of paper on the desk, white with a black shadow in either mode, as kol-styleguide drew it |
+| `packages/theme/kol-components-atoms.css:1007` | `box-shadow: 0 0 4px 3.5px rgba(0, 0, 0, 0.4);` | the play disc sits on media, so its halo is black on any page |
+| `packages/theme/kol-components-organisms.css:1167` | `box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);` | a sheet of paper on the desk, white with a black shadow in either mode, as kol-styleguide drew it |

@@ -4,7 +4,7 @@ import { Toggle } from '@kolkrabbi/kol-component'
 export const title = 'Icon'
 export const text = 'With only an icon, pass `label`. It is the tooltip.'
 
-export default function ToggleIcon() {
+export default function Example() {
   const [bold, setBold] = useState(true)
   const [italic, setItalic] = useState(false)
   return (

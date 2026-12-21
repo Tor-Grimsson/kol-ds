@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { IconLoader } from '@kolkrabbi/kol-icons'
-import { Button, SearchInput, Dropdown } from '@kolkrabbi/kol-component'
+import { ButtonBase, MenuDropdown, Input } from '@kolkrabbi/kol-component'
 import { formatCount } from '../shared/formatSeries.js'
 
 export default function JourneyExplorer({ journeys: raw = [], loading }) {
@@ -33,14 +33,14 @@ export default function JourneyExplorer({ journeys: raw = [], loading }) {
               <div className="flex items-center gap-2 pb-3">
                 {n === 0 ? (
                   <>
-                    <Dropdown
+                    <MenuDropdown
                       tone="ghost"
                       ariaLabel="Explore from"
                       value={mode}
                       onChange={(v) => { setMode(v); setPath([]) }}
                       options={[{ value: 'start', label: 'Starting point' }, { value: 'end', label: 'End point' }]}
                     />
-                    <div className="flex-1 min-w-0"><SearchInput size="xs" value={q} onChange={(e) => setQ(e.target?.value ?? e)} onClear={() => setQ('')} placeholder="Search" /></div>
+                    <div className="flex-1 min-w-0"><Input type="search" value={q} onChange={(e) => setQ(e.target?.value ?? e)} onClear={() => setQ('')} placeholder="Search" /></div>
                   </>
                 ) : <span className="kol-helper-12 text-fg-88">{titles[n]}</span>}
               </div>
@@ -50,12 +50,12 @@ export default function JourneyExplorer({ journeys: raw = [], loading }) {
                   {rows.map((r) => {
                     const on = path[n] === r.label
                     return (
-                      <Button variant="bare" key={r.label} onClick={() => setPath(on ? path.slice(0, n) : [...path.slice(0, n), r.label])}
+                      <ButtonBase hover={false} key={r.label} onClick={() => setPath(on ? path.slice(0, n) : [...path.slice(0, n), r.label])}
                         className="group relative h-8 shrink-0 grid items-center gap-3 text-left kol-helper-12" style={{ gridTemplateColumns: 'minmax(0,1fr) auto' }}>
                         <span className={`absolute inset-y-0 left-0 rounded transition-colors ${on ? 'bg-fg-24' : 'bg-fg-08 group-hover:bg-fg-12'}`} style={{ width: `${Math.max(2, (r.value / max) * 100)}%` }} />
                         <span className={`relative px-2 truncate ${on ? 'text-fg-96' : 'text-fg-88'}`}>{r.label}</span>
                         <span className="relative text-fg-96 tabular-nums pr-1">{formatCount(r.value)}</span>
-                      </Button>
+                      </ButtonBase>
                     )
                   })}
                   {!rows.length && <div className="py-10 text-center kol-helper-12 text-fg-48">No journeys go further</div>}

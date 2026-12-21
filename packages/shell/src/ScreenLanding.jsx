@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { ButtonSplit, ToolRailSlot } from '@kolkrabbi/kol-component'
+import { ToolSplit } from '@kolkrabbi/kol-component'
+import { IconLoader } from '@kolkrabbi/kol-icons'
 import MobileScreen from './MobileScreen.jsx'
 import AppCarousel from './AppCarousel.jsx'
 
@@ -17,7 +18,7 @@ const GROUND = 'bg-[color-mix(in_srgb,var(--kol-color-ab-black)_45%,var(--kol-su
  *
  * @param {Array}    items       the cards (AppCarousel's `items`); every one is drawn
  * @param {Function} [onOpen]    a card with no `run` (AppCarousel's)
- * @param {Array}    [groups]    the split button's menu (ButtonSplit `groups`), the pick `run`
+ * @param {Array}    [groups]    the split button's menu (ToolSplit `groups`), the pick `run`
  * @param {Array}    [crumb]     where the row is, before the centre card's label: `['Apps']`, `['Labs', 'Group']`
  * @param {Function} [menu]      `({ anchor, open, onClose }) => node`, the app's main menu under the mark
  * @param {Function} [onLeave]   Escape
@@ -43,12 +44,12 @@ export default function ScreenLanding({ items = [], onOpen, groups = [], crumb =
   const around = (
     <>
       <div className="absolute top-5 left-5 z-20" data-landing-mark>
-        <ToolRailSlot ref={mark} variant="action" filled iconSize={18} icon="wave" label="Main menu" active={menuOpen} aria-haspopup="menu" aria-expanded={menuOpen} onClick={() => setMenuOpen((o) => !o)} />
+        <ToolSplit ref={mark} variant="action" filled iconSize={18} icon="wave" label="Main menu" pressed={menuOpen} aria-haspopup="menu" aria-expanded={menuOpen} onClick={() => setMenuOpen((o) => !o)} />
         {menu?.({ anchor: mark, open: menuOpen, onClose: () => setMenuOpen(false) })}
       </div>
       <div className="absolute bottom-5 left-5 z-20 flex gap-px" data-landing-arrows>
-        <ToolRailSlot variant="action" filled icon="chevron-left" iconSize={12} label="Previous" join="right" onClick={() => api.current?.step(-1)} />
-        <ToolRailSlot variant="action" filled icon="chevron-right" iconSize={12} label="Next" join="left" onClick={() => api.current?.step(1)} />
+        <ToolSplit variant="action" filled icon="chevron-left" iconSize={12} label="Previous" join="right" onClick={() => api.current?.step(-1)} />
+        <ToolSplit variant="action" filled icon="chevron-right" iconSize={12} label="Next" join="left" onClick={() => api.current?.step(1)} />
       </div>
       <div className="absolute right-5 bottom-5 z-20 flex h-8 max-w-[60vw] items-center gap-2 font-[family-name:var(--kol-type-text-font,var(--kol-font-family-mono))] text-[11px] leading-4 whitespace-nowrap text-oq-64 antialiased" data-landing-crumb>
         {[...crumb, centre].filter(Boolean).map((part, i, all) => (
@@ -59,7 +60,7 @@ export default function ScreenLanding({ items = [], onOpen, groups = [], crumb =
         ))}
       </div>
       <div className="absolute top-5 right-5 z-20" data-landing-pick>
-        <ButtonSplit variant="action" filled iconOnly="play" aria-label="Open" tooltip="Open" onClick={() => api.current?.open()} menuLabel="Show" onSelect={(r) => r.run?.()} groups={groups} />
+        <ToolSplit variant="action" filled icon={<IconLoader name="play" scale="large" />} label="Open" onClick={() => api.current?.open()} menuLabel="Show" onSelect={(r) => r.run?.()} groups={groups} />
       </div>
     </>
   )

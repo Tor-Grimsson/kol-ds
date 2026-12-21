@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import {Button, CanvasRuler, ColorPickerPopover, Dropdown, SearchInput, LabeledControl, LabeledControlSection, ModalShell, QuantityInput, TreeRow } from '@kolkrabbi/kol-component'
+import { Button, CanvasRuler, ColorPickerPopover, MenuDropdown, Input, LabeledControl, LabeledControlSection, ModalShell, Stepper as KolStepper, Toggle, TreeRow } from '@kolkrabbi/kol-component'
 import { useSettings } from './settings.js'
 import GOOGLE from './google-fonts.json'
 
@@ -92,18 +92,18 @@ function listLevel(page, deeper) {
 }
 
 const Nav = ({ children, className = '', ...rest }) => (
-  <Button size="xs" variant="ghost" pressed={rest['aria-pressed']} onMouseDown={(e) => e.preventDefault()} {...rest} className={className}>{children}</Button>
+  <Button size="xs" variant="ghost" onMouseDown={(e) => e.preventDefault()} {...rest} className={className}>{children}</Button>
 )
 const Drop = ({ w, label, options, ...rest }) => (
-  <Dropdown size="xs" tone="primary" ariaLabel={label} options={options.map(([value, text]) => ({ value, label: text }))} {...rest} className={`shrink-0 justify-between ${w}`} />
+  <MenuDropdown size="xs" tone="primary" ariaLabel={label} options={options.map(([value, text]) => ({ value, label: text }))} {...rest} className={`shrink-0 justify-between ${w}`} />
 )
 const Rule = () => <span className="mx-2.5 h-6 w-px shrink-0 bg-(--kol-ui-line)" />
 const ALIGN_ICON = { left: 'text-align-left', center: 'text-align-center', right: 'text-align-right', justify: 'text-justify-left' }
 const Align = ({ kind, on, onClick }) => (
-  <Button size="xs" iconOnly={ALIGN_ICON[kind]} aria-label={`Align ${kind}`} pressed={on} onMouseDown={(e) => e.preventDefault()} onClick={onClick} />
+  <Toggle icon={ALIGN_ICON[kind]} label={`Align ${kind}`} pressed={on} onMouseDown={(e) => e.preventDefault()} onChange={() => onClick()} />
 )
-const Mark = ({ icon, label, on, ...rest }) => (
-  <Button size="xs" iconOnly={icon} aria-label={label} pressed={on} onMouseDown={(e) => e.preventDefault()} {...rest} />
+const Mark = ({ icon, label, on, onClick }) => (
+  <Toggle icon={icon} label={label} pressed={on} onMouseDown={(e) => e.preventDefault()} onChange={() => onClick()} />
 )
 const Dialog = ({ title, onClose, children, footer }) => (
   <div className="fixed inset-0 z-50 flex items-start justify-center bg-black/32 px-4 pt-[12vh]" onMouseDown={onClose}>
@@ -117,8 +117,8 @@ const Stepper = ({ label, sub, unit, value, onChange, step = 1 }) => (
   <div className="flex h-13 items-center px-4">
     <span className="kol-ui-row w-42.5">{label}</span>
     <span className="kol-ui-row w-26.5 text-oq-64">{sub}</span>
-    <QuantityInput controls="field" ariaLabel={`${label || ''} ${sub || ''}`.trim()} downLabel={`Less ${label || sub}`} upLabel={`More ${label || sub}`}
-      value={+value || 0} min={0} max={999} step={step} unit={unit} onChange={(n) => onChange(String(+n.toFixed(2)))} className="ml-auto w-40" />
+    <KolStepper icons={['minus', 'plus']} aria-label={`${label || ''} ${sub || ''}`.trim()} labels={[`Less ${label || sub}`, `More ${label || sub}`]}
+      value={+value || 0} min={0} max={999} step={step} unit={unit} onChange={(e) => onChange(String(+Number(e.target.value).toFixed(2)))} className="ml-auto w-40" />
   </div>
 )
 
@@ -133,7 +133,7 @@ function FontChooser({ family, variant, size, onDone, onClose }) {
   return (
     <Dialog title="Fonts" onClose={onClose}>
       <div className="px-4 pt-4">
-        <SearchInput autoFocus aria-label="Search fonts" placeholder="Search fonts" value={q} onChange={(e) => setQ(e.target.value)} className="w-full" />
+        <Input type="search" autoFocus aria-label="Search fonts" placeholder="Search fonts" value={q} onChange={(e) => setQ(e.target.value)} className="w-full" />
       </div>
       <div className="mt-4 grid h-49 grid-cols-[16.5rem_1fr]">
         <div className="flex min-h-0 flex-col border-r border-ui-line">
@@ -475,7 +475,7 @@ export default function Rich({ source, sheet, onSheet, onInput, find, repl, matc
       <Mark icon="strikethrough" label="Strikethrough" on={!!st.strike} onClick={cmd('strikeThrough')} />
     </div>
     <span ref={inkAt} className="flex shrink-0">
-      <Mark icon="text-color" label="Text colour" on={inkOpen} onClick={() => setInkOpen((o) => !o)} data-write-ink style={{ '--kol-folio-write-ink': color }} />
+      <Button iconOnly="text-color" aria-label="Text colour" aria-expanded={inkOpen} onMouseDown={(e) => e.preventDefault()} onClick={() => setInkOpen((o) => !o)} data-write-ink style={{ '--kol-folio-write-ink': color }} />
     </span>
     <ColorPickerPopover variant="panel" anchor={inkAnchor} open={inkOpen} onClose={() => setInkOpen(false)} placement="bottom-start" color={color} onChange={({ value }) => {
       setColor(value)
@@ -546,16 +546,16 @@ export default function Rich({ source, sheet, onSheet, onInput, find, repl, matc
   const rail = shown && (
     <LabeledControlSection variant="editor" label="Image">
       <LabeledControl horizontal label="Placement">
-        <Dropdown size="xs" ariaLabel="Placement" className="min-w-0 flex-1" value={placeOf(shown)} onChange={(k) => onImage((el) => setPlace(el, k))} options={PLACES.map(([value, label]) => ({ value, label }))} />
+        <MenuDropdown size="xs" ariaLabel="Placement" className="min-w-0 flex-1" value={placeOf(shown)} onChange={(k) => onImage((el) => setPlace(el, k))} options={PLACES.map(([value, label]) => ({ value, label }))} />
       </LabeledControl>
       <LabeledControl horizontal label="Width">
-        <QuantityInput controls="field" ariaLabel="Image width" downLabel="Narrower" upLabel="Wider" value={Math.round(shown.getBoundingClientRect().width / scale)} min={40} max={2000} step={10} unit="px" onChange={(n) => onImage((el) => setWide(el, n))} className="min-w-0 flex-1" />
+        <KolStepper icons={['minus', 'plus']} aria-label="Image width" labels={['Narrower', 'Wider']} value={Math.round(shown.getBoundingClientRect().width / scale)} min={40} max={2000} step={10} unit="px" onChange={(e) => onImage((el) => setWide(el, Number(e.target.value)))} className="min-w-0 flex-1" />
       </LabeledControl>
     </LabeledControlSection>
   )
 
   const status = <>
-    <Dropdown tone="primary" size="xs" ariaLabel="Page view" value={view} onChange={pickView} options={VIEWS.map(([value, label]) => ({ value, label }))} />
+    <MenuDropdown tone="primary" size="xs" ariaLabel="Page view" value={view} onChange={pickView} options={VIEWS.map(([value, label]) => ({ value, label }))} />
   </>
 
   return <>

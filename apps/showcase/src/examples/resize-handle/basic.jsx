@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { ResizeHandle } from '@kolkrabbi/kol-component'
 
-export default function ResizeHandleBasic() {
+export default function Example() {
   const [width, setWidth] = useState(200)
   const from = useRef(200)
   return (

@@ -16,7 +16,7 @@ export default function WindowSignInPreview() {
   const s = SIDES[side]
   return (
     <>
-      <Button size="xs" pressed={open} onClick={() => setOpen(!open)}>Sign in</Button>
+      <Button size="xs" aria-expanded={open} onClick={() => setOpen(!open)}>Sign in</Button>
       {open && (
         <WindowSignIn side={side} title={s.title} fields={s.fields} okLabel={s.ok} done={done}
           onSubmit={async () => { if (side === 'request') setDone('Request sent.'); else throw new Error('Wrong email or password.') }}

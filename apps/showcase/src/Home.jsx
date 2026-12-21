@@ -1,7 +1,7 @@
 import { useContext, useLayoutEffect } from 'react'
 import { Link as RouterLink, useNavigate } from 'react-router-dom'
 import { Button, SectionHero } from '@kolkrabbi/kol-component'
-import { ShellContentWidthContext, ShellNavCollapsedContext, ShellTocCollapsedContext } from '@kolkrabbi/kol-workshop'
+import { ShellContentWidthContext, ShellNavCollapsedContext, ShellTocCollapsedContext } from '@kolkrabbi/kol-shell'
 import { SECTIONS, hrefOf, pagesIn } from './catalog.js'
 import { pageOf } from './content.js'
 

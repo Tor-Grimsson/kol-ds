@@ -38,7 +38,7 @@ export default function RailFlyout({ icon, title, items = [], active, onPick, an
       {items.map((i) => {
         const current = i.path != null && i.path === active
         return (
-          <Button key={i.path ?? i.label} variant="nav" size="md" iconLeft={i.icon} iconSize={16} iconComponent={iconComponent} aria-current={current ? 'page' : undefined} className="w-full justify-start [&>span]:flex-1" onClick={() => onPick?.(i)}>
+          <Button key={i.path ?? i.label} variant="ghost" size="md" iconLeft={i.icon} iconSize={16} iconComponent={iconComponent} aria-current={current ? 'page' : undefined} className="w-full justify-start [&>span]:flex-1" onClick={() => onPick?.(i)}>
             <span className="flex-1 text-left">{i.label}</span>
             {i.count != null && <span className="kol-mono-10 text-oq-64">{i.count}</span>}
             {current && <IconLoader name="ascii-dot" size={24} style={{ margin: -5 }} className="text-oq-88" />}

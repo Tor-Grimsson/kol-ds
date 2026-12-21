@@ -189,7 +189,9 @@ ruling too.
 The last one has a cost and it is not paid: those widths were what aligned meta
 into columns down a list. `dateWidth` / `sizeWidth` remain unexposed.
 
-**Inline icon controls — one rest, two hovers (ruled 2026-08-15).**
+**Inline icon controls.** Since 2026-12-20 an icon button in a row is `<Button variant="ghost">` and one over a photo is `<Button variant="primary" size="md">`; the star is a plain Toggle. `.kol-inline-control` is an old name.
+
+**One rest, two hovers (ruled 2026-08-15).**
 `.kol-inline-control` rests at **`oq-64`** for every control. They part on
 hover: a neutral control lifts to `oq-96`, and **yellow is the accent's alone**
 — the star's hover and its on-state, nothing else. Spending the accent on every

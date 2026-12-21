@@ -1,4 +1,4 @@
-import { Button, useMediaQuery } from '@kolkrabbi/kol-component'
+import { ButtonBase, useMediaQuery } from '@kolkrabbi/kol-component'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 
 const fmtNum = (n) => {
@@ -41,8 +41,8 @@ function Row({ r, max, total, type, format, onPick }) {
   const pct = total ? Math.round((r.value / total) * 1000) / 10 : null
   return (
     <div className="group grid items-center gap-4" style={{ gridTemplateColumns: 'minmax(0, 1fr) auto' }}>
-      <Button
-        variant="bare"
+      <ButtonBase
+        hover={false}
         disabled={!onPick}
         onClick={onPick || undefined}
         className={`relative min-h-8 min-w-0 text-left ${onPick ? 'cursor-pointer' : 'cursor-default'}`}
@@ -55,7 +55,7 @@ function Row({ r, max, total, type, format, onPick }) {
           {r.icon}
           <span className="min-w-0 [overflow-wrap:anywhere] line-clamp-2">{r.label}</span>
         </span>
-      </Button>
+      </ButtonBase>
       <span className={`flex items-center gap-1.5 kol-dash-text text-[var(--kol-ui-row-ink,var(--kol-fg-96))] tabular-nums justify-end`} style={{ minWidth: '7ch' }}>
         {pct != null && <span className="text-fg-56 pr-2 opacity-0 group-hover:opacity-100 transition-opacity">{pct}%</span>}
         {r.display ?? format(r.value)}

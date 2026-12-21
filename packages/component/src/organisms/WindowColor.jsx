@@ -1,15 +1,16 @@
 import { useState } from 'react'
 import Button from '../atoms/Button.jsx'
 import Input from '../atoms/Input.jsx'
-import Dropdown from '../molecules/Dropdown.jsx'
+import MenuDropdown from '../molecules/MenuDropdown.jsx'
 import LabeledControl from '../molecules/LabeledControl.jsx'
-import Slider from '../molecules/Slider.jsx'
+import ControlGroup from '../molecules/ControlGroup.jsx'
+import ControlSlider from '../molecules/ControlSlider.jsx'
 import { SwatchStack } from '../molecules/SwatchControls.jsx'
 import { HueStrip, SBSquare, WheelTriangle } from './SpectrumControls.jsx'
 import WindowPane from './WindowPane.jsx'
 import { hexToHsva, hsvaToHex } from '../hooks/colorMath.js'
 
-/* taxonomy-ok: organism — composes WindowPane, SwatchStack, the SpectrumControls family, Dropdown, Slider rows and Input */
+/* taxonomy-ok: organism — composes WindowPane, SwatchStack, the SpectrumControls family, MenuDropdown, ControlSlider rows and Input */
 /**
  * WindowColor — The editor's Color window. the editor's Color window beside its left rail, from kol-fxr's `editor/shell/windows/WindowColor.jsx`
  * (kol-ds-ui plan-2026-12-09-fxr-forks-home 3.16). In its order: the top row (the fill and stroke swatches with the
@@ -60,7 +61,7 @@ function OpacityField({ value, onChange }) {
 }
 
 const Row = ({ label, value, max, unit = '', onChange }) => (
-  <LabeledControl horizontal label={label}><Slider variant="minimal" readout="value" className="min-w-0 flex-1" aria-label={label} min={0} max={max} value={Math.round(value)} formatValue={(v) => `${v}${unit}`} onChange={onChange} /></LabeledControl>
+  <LabeledControl horizontal label={label}><ControlGroup className="min-w-0 flex-1" aria-label={label} min={0} max={max} value={Math.round(value)} formatValue={(v) => `${v}${unit}`} onChange={onChange} readout="text"><ControlSlider /></ControlGroup></LabeledControl>
 )
 
 export default function WindowColor({ hex, fillHex, strokeHex, activePaint, onActivePaint, onSwap, onChange, onEyedrop, opacity = 100, onOpacity, onAddStyle, onClose }) {
@@ -75,7 +76,7 @@ export default function WindowColor({ hex, fillHex, strokeHex, activePaint, onAc
         <Button iconOnly="eyedropper" aria-label="Eyedropper" onClick={onEyedrop}/>
         <OpacityField value={opacity} onChange={onOpacity} />
       </div>
-      <Dropdown fused={false} ariaLabel="Color view" options={MODES} value={mode} onChange={setMode} className="w-full" />
+      <MenuDropdown fused={false} ariaLabel="Color view" options={MODES} value={mode} onChange={setMode} className="w-full" />
       {mode === 'hue' && (
         <div className="flex flex-col gap-3" data-color-view="hue">
           <HueStrip hue={hsv.h} onChange={(h) => set(hsvToHex({ ...hsv, h }))} />

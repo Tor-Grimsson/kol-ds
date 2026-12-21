@@ -3,24 +3,11 @@ import ButtonBase from '../atoms/ButtonBase.jsx'
 import Eyedropper from './Eyedropper.jsx'
 import Swatch from './Swatch.jsx'
 
-const FILL_SLOT   = 'left-[5px] top-[6px]'
-const STROKE_SLOT = 'left-[15px] top-[16px]'
-
-function PaintChip({ id, label, color, slot, onSwap, onPick, active }) {
-  return (
-    <span className={`absolute ${slot}`}>
-      <Swatch
-        hex={color}
-        size={22}
-        radius="full"
-        variant="halo"
-        onClick={onPick ? () => onPick(id) : onSwap}
-        selected={Boolean(onPick && active)}
-        data-id={id}
-        aria-label={label}
-      />
-    </span>
-  )
+const isNone = (c) => c == null || c === 'none' || c === 'transparent'
+const STACK = {
+  default: { box: 'size-11', size: 22, fill: 'top-[6px] left-[5px]', stroke: 'top-[16px] left-[15px]', none: 'top-8 left-px', noneSize: 10, swap: 'top-0 left-7', swapSize: 16 },
+  compact: { box: 'size-8', size: 16, fill: 'top-1 left-1', stroke: 'top-3 left-[11px]', none: 'bottom-0 left-0', noneSize: 8, swap: '-top-0.5 -right-0.5', swapSize: 12 },
+  square: { box: 'size-8', size: 20, fill: 'top-0 left-0', stroke: 'top-3 left-3', none: 'bottom-0 left-0', noneSize: 8, swap: '-top-0.5 -right-0.5', swapSize: 12 },
 }
 
 /**
@@ -37,7 +24,7 @@ function PaintChip({ id, label, color, slot, onSwap, onPick, active }) {
  * @param {string}   [strokeLabel='Stroke color'] the stroke chip's name
  * @param {string}   [swapLabel='Swap colors']   the swap arrow's name
  * @param {string}   [clearLabel='Clear color']  the none marker's name
- * @param {string}   [className]             compact and square: extra classes
+ * @param {string}   [className]             extra classes
  */
 export function SwatchStack({
   fillColor = '#FFFFFF',
@@ -53,72 +40,33 @@ export function SwatchStack({
   swapLabel = 'Swap colors',
   clearLabel = 'Clear color',
 }) {
-  if (variant === 'square') {
-    const none = (c) => c == null || c === 'none' || c === 'transparent'
-    const chip = (key, label, pos) => {
-      const c = key === 'fill' ? fillColor : strokeColor
-      return (
-        <ButtonBase key={key} hover={false} aria-label={label} onClick={onPick ? () => onPick(key) : onSwap} aria-pressed={onPick ? activePaint === key : undefined} data-paint={label}
-          className={`kol-swatch-stack-chip kol-swatch-stack-chip--${key}${none(c) ? ' is-none' : ''} absolute size-5 ${pos}`}
-          style={none(c) ? undefined : { '--kol-swatch-paint': c }} />
-      )
-    }
-    const fill = chip('fill', fillLabel, 'top-0 left-0')
-    const stroke = chip('stroke', strokeLabel, 'top-3 left-3')
+  const look = STACK[variant] ?? STACK.default
+  const square = variant === 'square'
+  const round = square ? { radius: 'none' } : { radius: 'full', variant: 'halo' }
+  const chip = (key, label, color) => {
+    const none = isNone(color)
+    const ring = square && key === 'stroke' && !none
     return (
-      <div className={`kol-swatch-stack--square relative size-8 shrink-0 ${className}`.trim()} data-swatch-stack={activePaint}>
-        {activePaint === 'fill' ? [stroke, fill] : [fill, stroke]}
-        <ButtonBase aria-label={swapLabel} onClick={onSwap} className="kol-swatch-stack-swap absolute top-0 right-0 inline-flex">
-          <IconLoader name="swap" size={12} className="kol-icon-hairline shrink-0" />
-        </ButtonBase>
-        <ButtonBase hover={false} aria-label={clearLabel} onClick={onClear} className="kol-swatch-stack-none absolute bottom-0 left-0 size-2 overflow-hidden rounded-full" />
-      </div>
+      <span key={key} className={`absolute flex ${look[key]}`}>
+        <Swatch {...round} size={look.size} hex={ring ? 'var(--kol-surface-primary)' : color} showTransparent={none} data-id={key} data-paint={label} aria-label={label}
+          aria-pressed={onPick ? activePaint === key : undefined} onClick={onPick ? () => onPick(key) : onSwap}
+          className="kol-swatch-stack-chip" />
+        {ring && <span aria-hidden="true" className="pointer-events-none absolute inset-0 border-4" style={{ borderColor: color }} />}
+      </span>
     )
   }
-  if (variant === 'compact') {
-    const chip = (key, label, pos) => (
-      <ButtonBase key={key} hover={false} aria-label={label} onClick={onPick ? () => onPick(key) : onSwap} aria-pressed={onPick ? activePaint === key : undefined} data-paint={label}
-        className={`kol-swatch-stack-chip absolute size-4 rounded-full ${pos}`}
-        style={{ background: key === 'fill' ? fillColor : strokeColor }} />
-    )
-    const fill = chip('fill', fillLabel, 'top-1 left-1')
-    const stroke = chip('stroke', strokeLabel, 'top-3 left-[11px]')
-    return (
-      <div className={`kol-swatch-stack--compact relative size-8 shrink-0 ${className}`.trim()} data-swatch-stack={activePaint}>
-        {activePaint === 'fill' ? [stroke, fill] : [fill, stroke]}
-        <ButtonBase aria-label={swapLabel} onClick={onSwap} className="kol-swatch-stack-swap absolute top-0 right-0 inline-flex">
-          <IconLoader name="swap" size={12} className="kol-icon-hairline shrink-0" />
-        </ButtonBase>
-        <ButtonBase hover={false} aria-label={clearLabel} onClick={onClear} className="kol-swatch-stack-none absolute bottom-0 left-0 size-2 overflow-hidden rounded-full" />
-      </div>
-    )
-  }
-
-  const fill   = <PaintChip key="fill"   id="fill"   label={fillLabel}   color={fillColor}   slot={FILL_SLOT}   onSwap={onSwap} onPick={onPick} active={activePaint === 'fill'} />
-  const stroke = <PaintChip key="stroke" id="stroke" label={strokeLabel} color={strokeColor} slot={STROKE_SLOT} onSwap={onSwap} onPick={onPick} active={activePaint === 'stroke'} />
-
-  const chips = activePaint === 'fill' ? [stroke, fill] : [fill, stroke]
-
+  const fill = chip('fill', fillLabel, fillColor)
+  const stroke = chip('stroke', strokeLabel, strokeColor)
   return (
-    <div className="relative shrink-0 w-11 h-11">
-      {chips}
-      <SwapButton onSwap={onSwap} label={swapLabel} />
-      <NoneMarker onClear={onClear} label={clearLabel} />
+    <div className={`kol-swatch-stack--${variant} relative shrink-0 ${look.box} ${className}`.trim()} data-swatch-stack={activePaint}>
+      {activePaint === 'fill' ? [stroke, fill] : [fill, stroke]}
+      <ButtonBase onClick={onSwap} aria-label={swapLabel} className={`kol-swatch-stack-swap absolute inline-flex text-fg ${look.swap}`}>
+        <IconLoader name="swap" size={look.swapSize} className={look.swapSize === 12 ? 'kol-icon-hairline shrink-0' : undefined} />
+      </ButtonBase>
+      <span className={`absolute flex ${look.none}`}>
+        <Swatch showTransparent radius="full" variant="halo" size={look.noneSize} aria-label={clearLabel} aria-pressed={undefined} onClick={onClear} />
+      </span>
     </div>
-  )
-}
-
-function SwapButton({ onSwap, label = 'Swap colors' }) {
-  return (
-    <ButtonBase onClick={onSwap} aria-label={label} className="kol-swatch-stack-swap absolute left-[28px] top-0 inline-flex text-fg">
-      <IconLoader name="swap" size={16} />
-    </ButtonBase>
-  )
-}
-
-function NoneMarker({ onClear, label = 'Clear color' }) {
-  return (
-    <ButtonBase hover={false} onClick={onClear} aria-label={label} className="kol-swatch-none-marker absolute left-[1px] top-[32px] w-2.5 h-2.5 rounded-full overflow-hidden" />
   )
 }
 

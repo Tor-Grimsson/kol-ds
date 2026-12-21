@@ -10,7 +10,7 @@ const FILES = [
   { key: 'casino.mp3', size: 3120442, contentType: 'audio/mpeg', url: '/samples/media/casino.mp3' },
 ]
 
-export default function MediaQuickLookFiles() {
+export default function Example() {
   const [index, setIndex] = useState(null)
   return (
     <>

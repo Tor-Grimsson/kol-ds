@@ -43,7 +43,7 @@ export const meta = {
 ```jsx
 import { Button } from '@kolkrabbi/kol-component'
 
-<Button variant="primary" iconRight="arrow-right" onClick={next}>
+<Button variant="inverse" iconRight="arrow-right" onClick={next}>
   Continue
 </Button>
 ```
@@ -51,7 +51,7 @@ import { Button } from '@kolkrabbi/kol-component'
 ## Variants
 
 Four variants share one padding scale with `.kol-control` — sm 4/12 · md 6/16 ·
-lg 8/20. `primary` is the default; **nothing defaults to `outline`** (standing
+lg 8/20. `primary`, the grey fill, is the default; **nothing defaults to `outline`** (standing
 law — outline needs a stated reason at the call site).
 
 Icon-only is a geometry condition, not a variant: `.kol-btn-icon` pads equally
@@ -80,7 +80,7 @@ right.
 
 <Api name="Button" rows={[
   {"prop":"variant","type":"primary | secondary | accent | outline | ghost | danger | grey | control | field","def":"primary","desc":"Visual style. `danger` is the destructive treatment (--ui-error fill); `field` a field-looking button that opens a popover."},
-  {"prop":"size","type":"xs | sm | md | lg","def":"md","desc":"Button size. kolbox: lg is 32, the rest 24."},
+  {"prop":"size","type":"xs | sm | md | lg","desc":"Button size. kolbox: lg is 32, the rest 24."},
   {"prop":"muted","type":"boolean","def":"false","desc":"`variant=\"field\"`'s off look: the label in oq-64."},
   {"prop":"iconLeft / iconRight","type":"string","def":"—","desc":"Icon name on a given side."},
   {"prop":"iconOnly","type":"string","def":"—","desc":"Renders an icon-only button. Under kolbox an unset or ghost one is the bare icon; an explicit ground (variant accent, tone primary, secondary, inverted) keeps its ground, and tone outline keeps its 1px line."},

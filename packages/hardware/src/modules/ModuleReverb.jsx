@@ -2,8 +2,8 @@ import { Divider } from '@kolkrabbi/kol-component'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import JackSocket from '../indicators/JackSocket.jsx'
 import LabeledJack from '../indicators/LabeledJack.jsx'
-import PanelKnob from '../value/Knob.jsx'
-import Toggle from '../switches/Toggle.jsx'
+import PanelKnob from '../value/KnobPanel.jsx'
+import LedToggle from '../switches/LedToggle.jsx'
 import { ModuleRow, ModuleJacks } from '../frames/ModuleLayout.jsx'
 
 /**
@@ -52,8 +52,8 @@ export default function ModuleReverb({ size, decay, mix, freeze, srcOff, onSizeC
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 4, alignItems: 'center' }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-            <Toggle horizontal value={freeze} onChange={onFreezeChange} label="frz" size="sm" />
-            <Toggle horizontal value={srcOff} onChange={onSrcOffChange} label="src" size="sm" />
+            <LedToggle horizontal value={freeze} onChange={onFreezeChange} label="frz" size="sm" />
+            <LedToggle horizontal value={srcOff} onChange={onSrcOffChange} label="src" size="sm" />
           </div>
           <Divider className="pt-1" />
           <ModuleJacks>

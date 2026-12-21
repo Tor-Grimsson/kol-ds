@@ -12,7 +12,7 @@ const LOOP = [
   { x: 0.5, y: 0.8, hl: { x: 0.17, y: 0 }, hr: { x: -0.17, y: 0 } },
 ]
 
-export default function BezierClosed() {
+export default function Example() {
   const [points, setPoints] = useState(LOOP)
   return (
     <div className="w-64">

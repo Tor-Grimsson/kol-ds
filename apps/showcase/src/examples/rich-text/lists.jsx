@@ -15,6 +15,6 @@ const SOURCE = `- 40 by 50, in a white frame
 - [x] Printed
 - [ ] Shipped`
 
-export default function RichTextLists() {
+export default function Example() {
   return <MarkdownBody variant="article" source={SOURCE} className="w-full max-w-md" />
 }

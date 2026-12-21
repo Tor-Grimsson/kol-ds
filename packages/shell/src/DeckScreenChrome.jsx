@@ -1,16 +1,16 @@
 import { useState } from 'react'
-import { Button, ButtonSplit, Dropdown, EditorShell, MediaTile, Menu, NavRow, Rail, RailHeader, SwitcherTools, TabsRow, Textarea, ToolRailSlot, Tooltip } from '@kolkrabbi/kol-component'
+import { Button, ButtonSplit, MenuDropdown, EditorShell, MediaTile, Menu, NavRow, Rail, RailHeader, SwitcherTools, TabsRow, Textarea, ToolSplit, Tooltip, Toggle } from '@kolkrabbi/kol-component'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import ToolRail from './ToolRail.jsx'
 
 export const DECK_TOOLS = [
-  { id: 'select', icon: 'pointer', label: 'Select', kbd: 'V' },
+  { id: 'select', icon: 'pointer-node', label: 'Select', kbd: 'V' },
   { id: 'rule', icon: 'square', label: 'Shape', kbd: 'R' },
-  { id: 'text', icon: 'tool-text', label: 'Text', kbd: 'T' },
+  { id: 'text', icon: 'font', label: 'Text', kbd: 'T' },
   { id: 'image', icon: 'image', label: 'Image' },
 ]
 export const DECK_SWITCHER_TOOLS = [
-  { value: 'text', icon: 'tool-text', label: 'Text', shortcut: '⇧T' },
+  { value: 'text', icon: 'font', label: 'Text', shortcut: '⇧T' },
   { value: 'shapes', icon: 'square', label: 'Shapes', shortcut: '⇧R' },
   { value: 'inserts', icon: 'plus-square', label: 'Inserts', shortcut: '⇧I' },
 ]
@@ -47,7 +47,7 @@ export default function DeckScreenChrome({
     <RailHeader docked size="sm"
       title={(
         <span ref={projectMenuRef} className="-my-px -ml-1.5 flex min-w-0 max-w-[calc(100%+0.375rem)]">
-          <ButtonSplit tone="ghost" menuLabel="Project menu" aria-expanded={projectMenuOpen}
+          <ButtonSplit variant="ghost" menuLabel="Project menu" aria-expanded={projectMenuOpen}
             onClick={onProjectMenu} onMenu={onProjectMenu}
             className={`min-w-0 [&>button]:px-[5px]! [&>button:first-child]:min-w-0 ${projectMenuOpen ? 'is-open' : ''}`}>
             <span className="truncate">{name}</span>
@@ -55,7 +55,7 @@ export default function DeckScreenChrome({
         </span>
       )}
       subtitle={<span role="status" className="flex items-center gap-1">{failed ? 'Not saved' : savedAgo != null ? <><IconLoader name="check" size={14} />Saved {savedAgo}</> : 'Not saved yet'}</span>}
-      actions={<Tooltip label="Grid view" triggerClassName="mt-1 mr-2 inline-flex"><Button iconOnly="grid-two-by-two" aria-label="Grid view" pressed={view === 'grid'} onClick={() => onView(view === 'grid' ? 'slide' : 'grid')} iconSize={16} data-head-grid /></Tooltip>} />
+      actions={<Tooltip label="Grid view" triggerClassName="mt-1 mr-2 inline-flex"><Toggle icon="grid-two-by-two" label="Grid view" pressed={view === 'grid'} onChange={() => onView(view === 'grid' ? 'slide' : 'grid')} iconSize={16} data-head-grid /></Tooltip>} />
   )
 
   const slidesList = (
@@ -84,17 +84,17 @@ export default function DeckScreenChrome({
   const ctxAnchor = ctx && { getBoundingClientRect: () => ({ left: ctx.x, right: ctx.x, top: ctx.y, bottom: ctx.y, width: 0, height: 0 }), contains: () => false }
 
   const dock = (
-    <ToolRail variant="dock" tools={DECK_TOOLS} value={tool} onChange={(id) => { onTool(id); onView('slide') }}
+    <ToolRail tools={DECK_TOOLS} value={tool} onChange={(id) => { onTool(id); onView('slide') }}
       end={<>
-        <ToolRailSlot icon="rectangle" label="Slide view" lit={view === 'slide'} onClick={() => onView('slide')} data-view="slide" />
-        <ToolRailSlot icon="grid-two-by-two" label="Grid view" lit={view === 'grid'} onClick={() => onView('grid')} data-view="grid" />
+        <ToolSplit icon="rectangle" label="Slide view" lit={view === 'slide'} onClick={() => onView('slide')} data-view="slide" />
+        <ToolSplit icon="grid-two-by-two" label="Grid view" lit={view === 'grid'} onClick={() => onView('grid')} data-view="grid" />
       </>} />
   )
 
   const railRow = <>
     <TabsRow variant="track" size="md" tabs={[{ value: 'design', label: 'Design' }, { value: 'animate', label: 'Animate', disabled: true }]} value="design" className="bg-transparent!" />
     <span className="flex-1" />
-    <Dropdown fused={false} tone="primary" ariaLabel="Zoom" value={`${Math.round(zoom * 100)}%`} menu={zoomMenu} className={`${RAIL_ZOOM_LIT} shrink-0 pl-1!`} />
+    <MenuDropdown fused={false} variant="primary" ariaLabel="Zoom" value={`${Math.round(zoom * 100)}%`} menu={zoomMenu} className={`${RAIL_ZOOM_LIT} shrink-0 pl-1!`} />
   </>
 
   return (

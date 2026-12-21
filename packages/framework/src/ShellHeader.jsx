@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from 'react'
 import { IconLoader } from '@kolkrabbi/kol-icons'
-import { IconFrame, SearchInput, Tooltip, glyphSize } from '@kolkrabbi/kol-component'
+import { IconFrame, Input, Tooltip, glyphSize } from '@kolkrabbi/kol-component'
 import ThemeToggle from './ThemeToggle.jsx'
 
 /**
@@ -161,11 +161,7 @@ export default function ShellHeader({
                 })}
               </nav>
               {search && (
-                <SearchInput
-                  className="shrink-0 self-center"
-                  aria-label="Search"
-                  {...(search === true ? {} : search)}
-                />
+                <Input type="search" className="shrink-0 self-center" aria-label="Search" {...(search === true ? {} : search)} />
               )}
               {(onNavToggle || onTocToggle) && (
                 <div className="hidden lg:flex items-center gap-1 pb-2">

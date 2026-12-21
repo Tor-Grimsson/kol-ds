@@ -19,6 +19,6 @@ const ITEMS = [
   },
 ]
 
-export default function QuestionnaireFreeform() {
+export default function Example() {
   return <Questionnaire className="max-w-md" items={ITEMS} submitLabel="Save" onSubmit={() => {}} />
 }

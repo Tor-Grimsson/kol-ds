@@ -4,7 +4,7 @@ import { IconLoader } from '@kolkrabbi/kol-icons'
 export const title = 'Link'
 export const text = 'With `href` the whole row is a link. Pass `linkComponent` for a router.'
 
-export default function ItemLink() {
+export default function Example() {
   return (
     <div className="flex w-full max-w-md flex-col gap-1">
       <Item href="#" title="Read the guide" description="How to set up your first project."

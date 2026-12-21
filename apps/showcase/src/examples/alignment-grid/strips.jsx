@@ -13,7 +13,7 @@ const ITEMS = [
   { axis: 'v', mode: 'end', icon: 'align-vertical-bottom', title: 'Align bottom' },
 ]
 
-export default function AlignmentGridStrips() {
+export default function Example() {
   const [last, setLast] = useState(null)
   return (
     <div className="flex w-60 flex-col gap-3">

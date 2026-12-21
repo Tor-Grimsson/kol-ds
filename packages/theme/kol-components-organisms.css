@@ -777,6 +777,34 @@
 .kol-hue-strip .kol-spectrum-handle { background-color: var(--kol-spectrum-hue-fill, var(--kol-spectrum-handle-fill, var(--kol-surface-on-primary))); }
 .kol-spectrum-strip { height: var(--kol-spectrum-strip-h, 12px); border-radius: var(--kol-spectrum-strip-r, var(--kol-radius-2)); }
 .kol-spectrum-strip > .kol-spectrum-inset { left: var(--kol-spectrum-inset, 7px); right: var(--kol-spectrum-inset, 7px); }
+.kol-picker-value > .kol-dd-root { width: auto; }
+.kol-picker-value .kol-dd-trigger { width: auto; min-width: 0; --kol-btn-px: 8px; }
+.kol-picker-value .kol-dd-label { width: 28px; }
+:is([data-paint-kind], .kol-picker-color) .kol-btn-icon { --kol-ui-icon: var(--kol-surface-on-primary); }
+[data-paint-kind] .kol-btn.kol-btn-icon[aria-haspopup][aria-haspopup]:not(.kol-dd-trigger):is(:hover, [aria-expanded="true"]) { background-color: var(--kol-ui-field-hover) !important; }
+.kol-panel-shell .kol-picker-edges { margin-inline: -8px; }
+.kol-picker-edges .kol-btn.kol-btn-icon.kol-toggle.kol-toggle { --kol-btn-tone-hover-bg: var(--kol-ui-field-hover); --kol-btn-tone-pressed-bg: var(--kol-ui-field); --kol-tone-pressed-bg: var(--kol-ui-field); }
+.kol-panel-shell .kol-picker-edge { margin-right: -8px; }
+.kol-picker-tabs .kol-btn { --kol-btn-px: 7px; --kol-tone-pressed-bg: var(--kol-ui-field); }
+.kol-picker-tabs .kol-btn.kol-btn-pressed:not(.kol-dd-trigger) { font-weight: var(--kol-ui-title-weight, 550); }
+.kol-picker-value .kol-input { --kol-input-px: 8px !important; --kol-input-side: 0px !important; --kol-input-gap: 4px !important; }
+.kol-picker-value .kol-picker-number { --kol-input-px: 2px !important; }
+.kol-picker-value .kol-input:has([aria-label="CSS"]) { --kol-input-px: 2px !important; }
+.kol-picker-value .kol-input:has([aria-label="Opacity"]) { --kol-input-px: 6px !important; }
+.kol-gradient-stop[data-selected] { background-color: var(--kol-ui-selected); }
+.kol-gradient-stop .kol-input { --kol-input-px: 6px !important; --kol-input-side: 0px !important; --kol-input-gap: 2px !important; }
+.kol-gradient-stop .kol-input-group--joined { gap: 0; }
+.kol-gradient-stop .kol-input-group--joined > :not(:first-child) { box-shadow: none; }
+.kol-gradient-stop .kol-input.kol-gradient-stop-pos { --kol-input-px: 8px !important; }
+.kol-gradient-stop .kol-input:has(> .kol-input-slot > .kol-color-row-swatch) { --kol-input-gap: 6px !important; padding-right: 0; }
+.kol-mesh-point { width: 14px; height: 14px; translate: -50% -50%; padding: 0; border: 0; border-radius: 50%; cursor: grab; outline: none; background-color: var(--kol-mesh-point); box-shadow: 0 0 0 2px var(--kol-color-ab-white), 0 0 0 3px rgb(0 0 0 / 0.32); }
+.kol-mesh-point::before { content: ''; position: absolute; inset: -8px; }
+.kol-mesh-point[data-selected] { z-index: 1; box-shadow: 0 0 0 2px var(--kol-color-ab-white), 0 0 0 4px var(--kol-accent-primary); }
+.kol-mesh-point:active { cursor: grabbing; }
+.kol-pattern-well > .kol-btn { position: relative; }
+@media (hover: hover) { .kol-pattern-well[data-filled]:not(:hover, :focus-within) > .kol-btn { opacity: 0; } }
+.kol-pattern-align { align-items: flex-start !important; }
+.kol-pattern-align > span:first-child { padding-top: 4px; }
 .kol-spectrum-sb { aspect-ratio: var(--kol-spectrum-sb-aspect, auto); }
 .kol-spectrum-sb > .kol-spectrum-inset { inset: var(--kol-spectrum-inset, 7px); }
 .kol-wheel-triangle { border-radius: var(--kol-wheel-r, 0px); }
@@ -878,7 +906,7 @@
 .kol-command-panel:not(.kol-command-panel--md) .kol-input.kol-control-md { --kol-input-focus-w: 0px; }
 .kol-command-panel.kol-command-panel--md { --kol-command-r-md: var(--kol-radius-12); --kol-command-in-r: var(--kol-radius-4); width: var(--kol-command-w-md, 586px); border-radius: var(--kol-command-r-md, var(--kol-radius-12)); }
 .kol-command-panel.kol-command-panel--md .kol-input.kol-control-md {
-  --kol-input-h: 32px; --kol-input-px: 8px; --kol-input-gap: 12px; --kol-input-icon: 16px; --kol-input-r: var(--kol-command-in-r, var(--kol-radius-4)); --kol-input-slot-scale: 0;
+  --kol-input-h: 32px; --kol-input-px: 8px; --kol-input-side: 0px; --kol-input-gap: 12px; --kol-input-icon: 16px; --kol-input-r: var(--kol-command-in-r, var(--kol-radius-4)); --kol-input-slot-scale: 0;
   --kol-input-font: var(--kol-command-font, var(--kol-ctl-font)); --kol-input-size: var(--kol-command-field-text, var(--kol-ctl-text-sm)); --kol-input-lh: var(--kol-command-field-lh, var(--kol-ctl-text-lh-sm));
   --kol-input-ls: normal; --kol-input-weight: var(--kol-command-row-weight, var(--kol-ctl-weight));
 }
@@ -1072,6 +1100,7 @@
 
 
 .kol-input.kol-search-field.kol-control-md { --kol-input-h: 32px; --kol-input-size: var(--kol-ctl-text-md); --kol-input-lh: var(--kol-ctl-text-lh-md); --kol-input-r: var(--kol-radius-8); --kol-input-icon: 16px; --kol-input-gap: 8px; padding-inline: 12px; }
+.kol-input.kol-search-field.kol-control-lg { --kol-input-size: var(--kol-ctl-text-lg); --kol-input-lh: var(--kol-ctl-text-lh-lg); }
 .kol-search-popover-value { color: var(--kol-ui-meta-ink, var(--kol-oq-64)); }
 .kol-search-popover-label { color: var(--kol-ui-meta-ink, var(--kol-oq-64)); }
 .kol-home-rail-trigger { --kol-btn-r: var(--kol-radius-4); }

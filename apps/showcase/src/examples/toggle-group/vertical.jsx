@@ -5,7 +5,7 @@ export const title = 'Vertical'
 
 const RANGES = ['Day', 'Week', 'Month'].map((label) => ({ value: label, label }))
 
-export default function ToggleGroupVertical() {
+export default function Example() {
   const [range, setRange] = useState('Day')
   return <ToggleGroup size="md" vertical ariaLabel="Range" options={RANGES} value={range} onChange={setRange} />
 }

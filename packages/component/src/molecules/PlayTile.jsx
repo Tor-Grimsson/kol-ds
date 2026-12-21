@@ -17,7 +17,7 @@ export function useCover(src) {
 
 function PlayDisc({ playing, onClick }) {
   return (
-    <Button variant="secondary" size="md" radius="full" iconOnly={playing ? 'pause-solid' : 'play-solid'} onClick={onClick} aria-label={playing ? 'Pause' : 'Play'} iconSize={24} className="relative kol-play-disc" />
+    <Button variant="primary" size="md" radius="full" iconOnly={playing ? 'pause-solid' : 'play-solid'} onClick={onClick} aria-label={playing ? 'Pause' : 'Play'} iconSize={24} className="relative kol-play-disc" />
   );
 }
 

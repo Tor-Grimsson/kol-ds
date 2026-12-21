@@ -10,6 +10,6 @@ const STEPS = [
   { label: 'Paid', visitors: 310 },
 ]
 
-export default function ChartFunnel() {
+export default function Example() {
   return <div className="w-full"><FunnelChart title="Prints sold" steps={STEPS} /></div>
 }

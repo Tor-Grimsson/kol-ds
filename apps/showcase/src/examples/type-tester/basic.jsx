@@ -9,7 +9,7 @@ const STYLES = [
   { label: 'Bold', value: 700 },
 ]
 
-export default function TypeTesterBasic() {
+export default function Example() {
   return (
     <TypeTester fontFamily="TG Rot" styles={STYLES} initialStyle="Medium" initialSize={48}
       text="Quiet harbours keep the old boats." lineClamp={2} />

@@ -4,7 +4,7 @@
  * actions, then the channel's sliders, then a footer. Slots only — which controls, which
  * actions, what they do, all stay in the consumer.
  *
- * @param {ReactNode} power     the power control, top-left (e.g. a hardware Toggle)
+ * @param {ReactNode} power     the power control, top-left (e.g. a LedToggle)
  * @param {ReactNode} controls  the control grid beside it (e.g. six dials, `grid-cols-3`)
  * @param {ReactNode} actions   the right-hand column (e.g. IconButtons)
  * @param {ReactNode} faders    the slider stack under the top row

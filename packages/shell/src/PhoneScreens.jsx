@@ -1,10 +1,6 @@
 import { Fragment, useEffect, useRef, useState } from 'react'
 import { IconLoader } from '@kolkrabbi/kol-icons'
-import {
-  Avatar, Button, Divider, LabeledControl, OptionRow, MenuFloat, MenuFloatRows, floatSurfaceClass, Rail, SearchInput, TabsRow,
-  MobileLargeTitle, MobileFileRow, MobileFileCard, MobileSectionHeader, MobileEmptyState, MobileAnnouncementCard, MobileNotification,
-  MobileTitlePill, MobileActionsPill,
-} from '@kolkrabbi/kol-component'
+import { Avatar, Button, ButtonBase, ButtonGroup, Divider, Input, LabeledControl, MenuFloat, MenuFloatRows, MobileAnnouncementCard, MobileEmptyState, MobileFileCard, MobileFileRow, MobileLargeTitle, MobileNotification, MobileSectionHeader, MobileTitlePill, OptionRow, Rail, TabsRow, floatSurfaceClass } from '@kolkrabbi/kol-component'
 import MobileScreen, { MobileNavBar } from './MobileScreen.jsx'
 
 /* taxonomy-ok: organism — whole phone screens, each a layout over the kit */
@@ -165,7 +161,7 @@ export function ScreenSearch({ files = [], folders = [], starredIds = [], onOpen
     <MobileScreen data-screen="search">
       <div className="absolute inset-0 overflow-y-auto pt-[58px] pb-[104px]" data-mobile-scroll>
         <MobileLargeTitle className="ml-[22px]">Search</MobileLargeTitle>
-        <div className="mx-5 mt-[7px]"><SearchInput value={q} onChange={(e) => setQ(e.target.value)} placeholder="Find files or folders" aria-label="Find files or folders" /></div>
+        <div className="mx-5 mt-[7px]"><Input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Find files or folders" aria-label="Find files or folders" /></div>
         {hits
           ? <div className="mt-[21px] flex flex-col gap-[17px] px-4" data-search-hits>{hits.map(row)}</div>
           : (
@@ -196,7 +192,7 @@ export function MobileSettingsRow({ label, tone = 'text', children }) {
  * ScreenSettings — Settings on a phone. kol-fxr's ScreenSettings (plan 63 6.1, frame 3150): a full screen over the tab bar:
  * MobileNavBar (Settings, Done), the account (OptionRow, or Not signed in), then the app's sections in its order, each a
  * large MobileSectionHeader over its rows (MobileSettingsRow, the control at the right), then the account's rows, signed
- * in only. Controls on a phone are KOL's at the finger's size: `Switch size="touch"`, `Dropdown`.
+ * in only. Controls on a phone are KOL's at the finger's size: `Switch size="touch"`, `MenuDropdown`.
  *
  * @param {Object}   [account]       `{ name, email, avatar }`
  * @param {Array}    sections        `[[title, [[label, control], …]], …]`
@@ -262,8 +258,8 @@ export function ScreenLogIn({ onClose, picture, lines = [], onSignIn, onSignUp, 
       </div>
       <p className="absolute top-[446px] left-1/2 m-0 -translate-x-1/2 text-center text-[20px] leading-[24px] whitespace-nowrap text-surface-on-primary" data-mobile-caption>{lines.map((l, i) => <span key={i} className="block">{l}</span>)}</p>
       <Button size="md" className={`absolute top-[584px] bg-surface-on-primary text-surface-primary left-1/2 h-11 w-[350px] -translate-x-1/2 rounded-[var(--kol-radius-6)] ${words}`} onClick={onSignIn}>{signIn}</Button>
-      <Button variant="bare" size="md" className={`absolute top-[644.5px] left-1/2 h-11 w-[350px] -translate-x-1/2 text-surface-on-primary ${words}`} onClick={onSignUp}>{signUp}</Button>
-      <Button variant="bare" size="md" className={`absolute top-[696.5px] left-1/2 h-11 -translate-x-1/2 text-(--kol-palette-teal) ${words}`} onClick={onRequest} data-log-in-help>{request}</Button>
+      <ButtonBase hover={false} className={`absolute top-[644.5px] left-1/2 h-11 w-[350px] -translate-x-1/2 text-surface-on-primary ${words}`} onClick={onSignUp}>{signUp}</ButtonBase>
+      <ButtonBase hover={false} className={`absolute top-[696.5px] left-1/2 h-11 -translate-x-1/2 text-(--kol-palette-teal) ${words}`} onClick={onRequest} data-log-in-help>{request}</ButtonBase>
     </MobileScreen>
   )
 }
@@ -271,7 +267,7 @@ export function ScreenLogIn({ onClose, picture, lines = [], onSignIn, onSignUp, 
 /**
  * ScreenFile — A design opened on a phone. kol-fxr's ScreenFile (plan 63 W7, frames 3154 to 3157): the open page (`canvas`,
  * the app's renderer) under the drawn controls: Back, the title pill (the file's name over the page's; it opens the page
- * picker), the actions pill (comments: the bottom Rail of comments; more: the menu), the round Device button bottom right.
+ * picker), the Comments button (the bottom Rail of comments) and the More button (its menu), the round Device button bottom right.
  *
  * @param {ReactNode} canvas     the page, drawn by the app
  * @param {ReactNode} name
@@ -294,7 +290,12 @@ export function ScreenFile({ canvas, name, page, pages = [], pageId, onPage, onB
       {canvas}
       <Button iconOnly="chevron-left" iconSize={24} radius="full" aria-label="Back" className={`absolute top-[3px] left-5 ${pill}`} onClick={onBack} />
       <div className="absolute top-[3px] left-[77px]"><MobileTitlePill name={name} page={page} onClick={() => setPicker(true)} /></div>
-      <div className="absolute top-[3px] right-5"><MobileActionsPill onComments={() => setTalk(true)} onMore={() => setMenu(true)} /></div>
+      <div className="absolute top-[3px] right-5">
+        <ButtonGroup wrap>
+          <Button iconOnly="message" iconSize={24} radius="full" aria-label="Comments" className={pill} onClick={() => setTalk(true)} />
+          <Button iconOnly="more" iconSize={24} radius="full" aria-label="More" aria-haspopup="menu" className={pill} onClick={() => setMenu(true)} />
+        </ButtonGroup>
+      </div>
       <Button iconOnly="mobile" iconSize={32} radius="full" aria-label="Device" className={`absolute top-[787px] left-[356px] ${pill}`} onClick={onDevice} />
       <PhoneMenu open={menu} onClose={() => setMenu(false)} label="More" className="top-[50px] right-[15px]"
         groups={more.map((g) => g.map((r) => ({ label: r.label, icon: r.icon, onPress: r.run })))} />

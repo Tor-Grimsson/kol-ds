@@ -2,12 +2,12 @@ import { useEffect, useState } from 'react'
 import Button from '../atoms/Button.jsx'
 import Input from '../atoms/Input.jsx'
 import ColorInputRow from '../molecules/ColorInputRow.jsx'
-import Dropdown from '../molecules/Dropdown.jsx'
+import MenuDropdown from '../molecules/MenuDropdown.jsx'
 import FieldPair from '../molecules/FieldPair.jsx'
 import OptionRow from '../molecules/OptionRow.jsx'
 import { PopoverPanel } from '../utilities/Popover.jsx'
 
-/* taxonomy-ok: organism — composes PopoverPanel, OptionRow, Input, Dropdown, FieldPair and ColorInputRow */
+/* taxonomy-ok: organism — composes PopoverPanel, OptionRow, Input, MenuDropdown, FieldPair and ColorInputRow */
 /**
  * PopoverStyles — The style picker beside a rail. the style picker beside a rail, from kol-fxr's `editor/shell/properties/Styles.jsx` (kol-ds-ui
  * plan-2026-12-09-fxr-forks-home 3.12): the style picker. The file's color styles (a swatch and the name) or text
@@ -24,7 +24,7 @@ import { PopoverPanel } from '../utilities/Popover.jsx'
  * @param {string}   [editId]  opens on that style's settings
  * @param {Function} onChange  (id, patch) a style's edit: { name }, { color }, { opacity } (0 to 1) or { value }
  * @param {Function} onDelete  (id)
- * @param {Object[]} [families]  the text style's font list, Dropdown options
+ * @param {Object[]} [families]  the text style's font list, MenuDropdown options
  * @param {Function} [picker]  the colour picker the style's ColorInputRow opens
  */
 const swatch = (s) => <span aria-hidden className="size-4 shrink-0 rounded-xs ring-1 ring-ui-line" style={{ background: s.shown ?? s.color, opacity: s.opacity ?? 1 }} />
@@ -64,7 +64,7 @@ function StyleEdit({ kind, style, families, picker, onChange, onDelete, onBack }
       )}
       {kind === 'text' && (
         <>
-          <Dropdown fused={false} ariaLabel="Style font" className="w-full" value={v.family} options={families} onChange={(id) => setText({ family: id })} />
+          <MenuDropdown fused={false} ariaLabel="Style font" className="w-full" value={v.family} options={families} onChange={(id) => setText({ family: id })} />
           <FieldPair size="xs"
             first={<Field aria-label="Style size" lead="S" value={Math.round(v.size ?? 0)} onCommit={(n) => setText({ size: Math.max(1, Math.round(n)) })} />}
             second={<Field aria-label="Style weight" lead="W" value={Math.round(v.weight ?? 400)} onCommit={(n) => setText({ weight: Math.round(n) })} />} />

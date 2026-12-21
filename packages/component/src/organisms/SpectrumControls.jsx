@@ -81,7 +81,7 @@ export function HueStrip({ hue, onChange, className = '' }) {
 
 const CHECKER = 'repeating-conic-gradient(#ccc 0% 25%, #fff 0% 50%) 0 0 / 8px 8px'
 
-export function AlphaStrip({ alpha = 1, color = 'currentColor', onChange, className = '' }) {
+function UnitStrip({ value: alpha, label, background, onChange, className = '' }) {
   const ref = useRef(null)
   const dragging = useRef(false)
 
@@ -122,14 +122,14 @@ export function AlphaStrip({ alpha = 1, color = 'currentColor', onChange, classN
       ref={ref}
       role="slider"
       tabIndex={0}
-      aria-label="Opacity"
+      aria-label={label}
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={Math.round(alpha * 100)}
       onPointerDown={(e) => { dragging.current = true; update(e.clientX); e.preventDefault() }}
       onKeyDown={onKeyDown}
       className={`kol-spectrum-strip relative cursor-pointer touch-none ${className}`.trim()}
-      style={{ background: `linear-gradient(to right, transparent, ${color}), var(--kol-spectrum-checker, ${CHECKER})` }}
+      style={{ background }}
     >
       <div className="kol-spectrum-inset absolute inset-y-0">
         <Handle left={`${alpha * 100}%`} top="50%" />
@@ -138,7 +138,17 @@ export function AlphaStrip({ alpha = 1, color = 'currentColor', onChange, classN
   )
 }
 
-export function SBSquare({ hue = 0, sat = 100, val = 100, onChange, className = '' }) {
+export function AlphaStrip({ alpha = 1, color = 'currentColor', onChange, className }) {
+  return <UnitStrip value={alpha} label="Opacity" onChange={onChange} className={className} background={`linear-gradient(to right, transparent, ${color}), var(--kol-spectrum-checker, ${CHECKER})`} />
+}
+
+/** GreyStrip — Black to white, `value` 0 to 1: the grey at the right of a grey SBSquare. */
+export function GreyStrip({ value = 1, onChange, className }) {
+  return <UnitStrip value={value} label="Darkest grey" onChange={onChange} className={className} background="linear-gradient(to right, #000, #fff)" />
+}
+
+/** SBSquare — Saturation across and brightness up; with `lightness`, `val` is the lightness of HSL, white along the top; with `grey`, 0 to 100, white across to that grey and down to black. */
+export function SBSquare({ hue = 0, sat = 100, val = 100, lightness = false, grey, onChange, className = '' }) {
   const ref = useRef(null)
   const dragging = useRef(false)
 
@@ -185,17 +195,21 @@ export function SBSquare({ hue = 0, sat = 100, val = 100, onChange, className = 
     e.preventDefault()
   }
 
-  const sb = `linear-gradient(to bottom, transparent 0%, #000 100%), linear-gradient(to right, #fff 0%, hsl(${hue},100%,50%) 100%)`
+  const up = lightness ? 'lightness' : 'brightness'
+  const isGrey = grey != null
+  const sb = isGrey ? `linear-gradient(to bottom, transparent 0%, #000 100%), linear-gradient(to right, #fff 0%, hsl(0,0%,${grey}%) 100%)` : lightness
+    ? `linear-gradient(to bottom, #fff 0%, rgb(255 255 255 / 0) 50%, rgb(0 0 0 / 0) 50%, #000 100%), linear-gradient(to right, hsl(0,0%,50%) 0%, hsl(${hue},100%,50%) 100%)`
+    : `linear-gradient(to bottom, transparent 0%, #000 100%), linear-gradient(to right, #fff 0%, hsl(${hue},100%,50%) 100%)`
   return (
     <div
       ref={ref}
       role="slider"
       tabIndex={0}
-      aria-label="Saturation and brightness"
+      aria-label={isGrey ? 'Grey' : `Saturation and ${up}`}
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={Math.round(sat)}
-      aria-valuetext={`Saturation ${Math.round(sat)}%, brightness ${Math.round(val)}%`}
+      aria-valuetext={isGrey ? `Across ${Math.round(sat)}%, up ${Math.round(val)}%` : `Saturation ${Math.round(sat)}%, ${up} ${Math.round(val)}%`}
       onPointerDown={onDown}
       onKeyDown={onKeyDown}
       className={`kol-spectrum-sb relative cursor-crosshair touch-none w-full h-full ${className}`.trim()}

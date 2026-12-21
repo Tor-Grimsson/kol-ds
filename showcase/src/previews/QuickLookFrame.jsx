@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { QuickLookFrame, ActionButton, FileIcon } from '@kolkrabbi/kol-component'
+import { Button, FileIcon, QuickLookFrame } from '@kolkrabbi/kol-component'
 
 export const stage = 'full'
 
@@ -18,7 +18,7 @@ function FileWindow() {
   return (
     <QuickLookFrame title={name} meta={meta} onClose={() => {}}
       nav={{ index: i, total: FILES.length, onPrev: () => step(-1), onNext: () => step(1) }}
-      actions={<ActionButton chrome="inline" size="xs" icon="download" label="Download" href="#" />}>
+      actions={<Button variant="ghost" iconOnly="download" aria-label="Download" href="#" />}>
       <FileIcon ext={ext} glyph={glyph} className="w-[160px] m-16" />
     </QuickLookFrame>
   )

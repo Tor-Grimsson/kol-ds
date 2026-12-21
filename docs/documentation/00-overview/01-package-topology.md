@@ -3,7 +3,7 @@ title: Package topology
 type: reference
 status: canonical
 created: 2026-07-31
-updated: 2026-12-05
+updated: 2026-12-21
 verified: 2026-07-09
 description: UI, engine and clients tiers
 aliases:
@@ -40,6 +40,7 @@ UI packages, an engine tier and a clients tier. Every content/domain system that
 | | `@kolkrabbi/kol-hardware` | hardware panel controls in five groups — value · switches · indicators · panel · frames — and the signal engine (`./signal`); renamed from `kol-controls` 2026-09-27 |
 | | `@kolkrabbi/kol-chess` | chess apparatus + pieces + `./data` adapter |
 | | `@kolkrabbi/kol-content` | CMS — `/stack` (blog) + `/work` (portfolio) |
+| | `@kolkrabbi/kol-terminal` | the terminal: a line reader core (`./core`, plain JS: parse, shell, filters, fs, history, keymap) and `TerminalRail`, the shell on an edge Rail any app hosts with its own programs and mounts; kol-website's Option+L terminal is its first consumer |
 | **Engines** (plain JS) | `@kolkrabbi/kol-markdown` | markdown parser, frontmatter read + round-trip, inventory, tag counts — proved in `apps/tools` (`/markdown`) |
 | | `@kolkrabbi/kol-search` | query language, ranking with reasons, disjunctive facets — proved in `apps/tools` (`/search`) |
 | | `@kolkrabbi/kol-growth` | the growing line (differential growth into any shape), its seeded rng and shape sources; kol-component's `GrowthLineStage` draws it — proved in `apps/tools` (`/growth`) |
@@ -51,7 +52,7 @@ UI packages, an engine tier and a clients tier. Every content/domain system that
 
 The domain packages import these — they are **not** duplicated:
 
-- **Form/atoms:** `Button`, `Input`, `Dropdown`, `Slider`, `Tag`, `Pill`, `Divider`, `Avatar`, `QuantityInput`, `SegmentedToggle`, `Switch`, `CopyButton` _(`PriceDisplay` moved to store)_
+- **Form/atoms:** `Button`, `Input`, `MenuDropdown`, `Slider`, `Tag`, `Pill`, `Divider`, `Avatar`, `SegmentedToggle`, `Switch`, `CopyButton` _(`PriceDisplay` moved to store)_
 - **Molecules/organisms:** `Table`, `Image`, `CodeBlock`, `ImageBlock`, `VideoBlock`, `SpecList`, `TabsRow`, `ContentFilters`, `DropdownTagFilter`, `ShellSearchOverlay`, `GalleryCarousel`, `DocsToc`
 - **Hooks:** `usePrefersReducedMotion`, `useAxisAnimation`, `useScrollSpy`
 

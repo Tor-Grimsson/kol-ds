@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import {Button, ButtonGroup, ModalDialog, LabeledControl, Slider, TabsRow, LabeledControlSection } from '@kolkrabbi/kol-component'
+import { Button, ButtonGroup, ModalDialog, LabeledControl, Slider, TabsRow, LabeledControlSection } from '@kolkrabbi/kol-component'
 
 export const stage = 'md'
 

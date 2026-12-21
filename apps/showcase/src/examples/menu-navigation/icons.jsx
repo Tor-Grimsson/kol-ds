@@ -17,6 +17,6 @@ const ITEMS = [
   { label: 'Pricing', href: '#', onClick: go },
 ]
 
-export default function MenuNavigationIcons() {
+export default function Example() {
   return <MenuNavigation items={ITEMS} />
 }

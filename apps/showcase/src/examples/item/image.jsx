@@ -8,7 +8,7 @@ const PRINTS = [
   { title: 'Night ferry', size: '50 by 70', img: 'tt-07' },
 ]
 
-export default function ItemImage() {
+export default function Example() {
   return (
     <div className="flex w-full max-w-md flex-col gap-1">
       {PRINTS.map((p) => (

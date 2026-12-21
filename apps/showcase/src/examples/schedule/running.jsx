@@ -4,7 +4,7 @@ export const title = 'Running this week'
 export const text = 'What lasts longer than a day runs under the week, with its dates. Add more with `running`; `empty` is the line for a week with nothing in it.'
 export const height = 480
 
-export default function ScheduleRunning() {
+export default function Example() {
   return (
     <Schedule className="w-full" views={['week']} date="2026-12-21" today="2026-12-16" empty="Nothing this week"
       events={[{ label: 'Studio closed', start: '2026-12-24', end: '2027-01-01', meta: 'Back on the 2nd' }]}

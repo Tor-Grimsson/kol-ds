@@ -10,6 +10,6 @@ const ITEMS = [
   { label: 'Sign out', icon: 'log-out', tone: 'danger' },
 ]
 
-export default function AvatarWithMenu() {
+export default function Example() {
   return <AccountMenu compact initial="N" name="Nora" items={ITEMS} align="start" />
 }

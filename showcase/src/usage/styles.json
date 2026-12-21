@@ -385,7 +385,7 @@
     "accent": "#0c8ce9",
     "on-accent": "#ffffff",
     "tool-canvas": "#393939",
-    "tool-field": "#ffffff0f",
+    "tool-field": "#353535",
     "tool-line": "#444444",
     "tool-selected": "#000010d",
     "danger": "#fb5f4c"
@@ -1131,7 +1131,7 @@
     "accent": "#0c8ce9",
     "on-accent": "#ffffff",
     "tool-canvas": "#393939",
-    "tool-field": "#ffffff0f",
+    "tool-field": "#353535",
     "tool-line": "#444444",
     "tool-selected": "#000010d",
     "danger": "#fb5f4c"
@@ -1494,11 +1494,6 @@
  },
  "typedShadows": [
   {
-   "at": "packages/component/src/organisms/ColorPicker.jsx:86",
-   "text": "<span className=\"absolute top-1/2 size-4 -translate-x-1/2 -translate-y-1/2 rounded-full\" style={{ left: `${pct}%`, boxShadow: '0 0 0 2px #fff, 0 0 0 3px rgba(0,",
-   "allowed": "a handle over a colour field, ringed white then black so it reads on any colour"
-  },
-  {
    "at": "packages/component/src/utilities/OverlayGradientHandles.jsx:22",
    "text": "<line key={i + 1} x1={points[0].x} y1={points[0].y} x2={p.x} y2={p.y} stroke=\"#fff\" strokeWidth={px} style={{ filter: 'drop-shadow(0 0 1px rgba(0,0,0,0.6))' }} ",
    "allowed": "a gradient line drawn over the canvas, haloed black so it reads on any picture"
@@ -1509,12 +1504,12 @@
    "allowed": "CSS written into the print preview frame, which loads no theme"
   },
   {
-   "at": "packages/theme/kol-components-atoms.css:997",
+   "at": "packages/theme/kol-components-atoms.css:1007",
    "text": "box-shadow: 0 0 4px 3.5px rgba(0, 0, 0, 0.4);",
    "allowed": "the play disc sits on media, so its halo is black on any page"
   },
   {
-   "at": "packages/theme/kol-components-organisms.css:1138",
+   "at": "packages/theme/kol-components-organisms.css:1167",
    "text": "box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);",
    "allowed": "a sheet of paper on the desk, white with a black shadow in either mode, as kol-styleguide drew it"
   }

@@ -4,7 +4,7 @@ import { Tag } from '@kolkrabbi/kol-component'
 export const title = 'Removable'
 export const text = 'Pass `onRemove` and the tag gets an x.'
 
-export default function TagRemove() {
+export default function Example() {
   const [tags, setTags] = useState(['print', 'screen', 'type'])
 
   return (

@@ -62,3 +62,5 @@
 .kol-folio-write :is(ul, ol) :is(ul, ol) ul { list-style-type: square; }
 .kol-folio-write :is(ul, ol) :is(ul, ol) ol { list-style-type: lower-roman; }
 [data-write-ink] svg path:last-child { stroke: var(--kol-folio-write-ink); }
+
+::highlight(kol-folio-highlight) { background-color: var(--kol-accent-tint); color: inherit; }

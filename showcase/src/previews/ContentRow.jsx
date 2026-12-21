@@ -1,4 +1,4 @@
-import { ActionButton, ContentRow } from '@kolkrabbi/kol-component'
+import { Button, ContentRow } from '@kolkrabbi/kol-component'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 
 export const stage = 'lg'
@@ -25,7 +25,7 @@ export default function ContentRowPreview({ variant = 'default', state = 'specim
   if (state === 'long title') return (
     <div className="flex w-full max-w-[40rem] flex-col">
       <ContentRow variant="default" title="Morph W 1791484577796 - a name far longer than the row it sits in, and then some" date={S.date} size={S.size}
-        actions={<div className="flex h-full flex-col justify-between"><ActionButton chrome="inline" size="xs" icon="settings" label="Settings" onAction={() => {}} /><ActionButton chrome="inline" size="xs" icon="trash" label="Delete" onAction={() => {}} /></div>} />
+        actions={<div className="flex h-full flex-col justify-between"><Button variant="ghost" iconOnly="settings" aria-label="Settings" onClick={() => {}} /><Button variant="ghost" iconOnly="trash" aria-label="Delete" onClick={() => {}} /></div>} />
     </div>
   )
   const col = 'flex w-full max-w-[40rem] flex-col'

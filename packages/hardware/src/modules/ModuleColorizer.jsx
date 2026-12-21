@@ -1,8 +1,8 @@
-import { Dropdown } from '@kolkrabbi/kol-component'
+import { MenuDropdown } from '@kolkrabbi/kol-component'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import JackSocket from '../indicators/JackSocket.jsx'
 import LabeledJack from '../indicators/LabeledJack.jsx'
-import PanelKnob from '../value/Knob.jsx'
+import PanelKnob from '../value/KnobPanel.jsx'
 
 /**
  * ModuleColorizer — The body of the Colorizer module. Sandin-IP-style colorizer: grayscale scalar in, palette gradient color out. The luma-keyer half of the Sandin pair is deliberately NOT a module — Comparator + Switch already compose it (see 08-slit-echo-dev). 8HP 1U.
@@ -30,7 +30,7 @@ export default function ModuleColorizer({ palette, paletteNames, spread, ofs, on
       display: 'flex', flexDirection: 'column', alignItems: 'center',
       justifyContent: 'space-between', height: '100%', paddingBlock: 4, paddingInline: 0, gap: 4,
     }}>
-      <Dropdown size="xs" variant="grey" value={palette} options={paletteNames.map((o) => ({ value: o, label: o }))} onChange={onPalette} />
+      <MenuDropdown size="xs" variant="grey" value={palette} options={paletteNames.map((o) => ({ value: o, label: o }))} onChange={onPalette} />
       <div style={{ display: 'flex', gap: 8, alignItems: 'flex-end' }}>
         <Knob value={spread} onChange={onSpread} label="sprd" />
         <Knob value={ofs} onChange={onOfs} label="ofs" />

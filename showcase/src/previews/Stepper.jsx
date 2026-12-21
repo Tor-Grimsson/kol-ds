@@ -12,8 +12,7 @@ export function examples({ size = 'xs' }) {
   const [wave, setWave] = useState('tri')
   return (
     <div className="flex items-center gap-4">
-      <Stepper value={wave} onChange={(e) => setWave(e.target.value)} options={['sine', 'tri', 'saw', 'sqr']} size={size} />
-      <Stepper value={wave} onChange={(e) => setWave(e.target.value)} options={['sine', 'tri', 'saw', 'sqr']} size={size} layout="inline" className="uppercase" />
+      <Stepper value={wave} onChange={(e) => setWave(e.target.value)} options={['sine', 'tri', 'saw', 'sqr']} size={size} className="uppercase" />
     </div>
   )
 }

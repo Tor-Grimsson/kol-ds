@@ -735,6 +735,12 @@
       "desc": ""
     },
     {
+      "prop": "dot",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
       "prop": "ring",
       "type": "—",
       "def": "false",
@@ -766,6 +772,32 @@
     },
     {
       "prop": "onRemove",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "AvatarGroup": [
+    {
+      "prop": "size",
+      "type": "—",
+      "def": "'sm'",
+      "desc": ""
+    },
+    {
+      "prop": "className",
+      "type": "—",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "children",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "max",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -885,7 +917,157 @@
       "desc": ""
     },
     {
+      "prop": "color",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
       "prop": "icon",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "href",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "style",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "Pill": [
+    {
+      "prop": "variant",
+      "type": "—",
+      "def": "'primary'",
+      "desc": ""
+    },
+    {
+      "prop": "size",
+      "type": "—",
+      "def": "'sm'",
+      "desc": ""
+    }
+  ],
+  "IconToggle": [
+    {
+      "prop": "pressed",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "tone",
+      "type": "—",
+      "def": "'default'",
+      "desc": ""
+    },
+    {
+      "prop": "size",
+      "type": "—",
+      "def": "'sm'",
+      "desc": ""
+    },
+    {
+      "prop": "disabled",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "iconComponent",
+      "type": "—",
+      "def": "({\n  name: baseName,\n  variant = 'outline',\n  size = 16,\n  className = '',\n  style = {},\n  children\n}) => {\n  const name = withVariant(baseName, variant)\n  const ready = useIconsReady(nameOf(name))\n\n  if (children) {\n    return (\n      <svg\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"currentColor\"\n        xmlns=\"http://www.w3.org/2000/svg\"\n        className={`inline-block ${className}`}\n        style={{\n          verticalAlign: 'middle',\n          ...style\n        }}\n      >\n        {children}\n      </svg>\n    )\n  }\n\n  const dimension = normalizeSize(size)\n\n  const svgMarkup = resolveIcon(name)\n\n  if (!svgMarkup) {\n    if (!ready) {\n      return (\n        <span\n          aria-hidden=\"true\"\n          className={`inline-flex items-center justify-center ${className}`}\n          style={{ width: dimension, height: dimension, lineHeight: 0, ...style }}\n        />\n      )\n    }\n    console.warn(`IconLoader \"${name}\" not found in icon set`)\n    return null\n  }\n\n  const sizedMarkup = applySizeToMarkup(svgMarkup, /^\\d+(\\.\\d+)?(px)?$/.test(dimension) ? dimension : '100%')\n\n  return (\n    <span\n      className={`inline-flex items-center justify-center ${className}`}\n      style={{\n        width: dimension,\n        height: dimension,\n        lineHeight: 0,\n        pointerEvents: 'none',\n        ...style\n      }}\n      dangerouslySetInnerHTML={{ __html: sizedMarkup }}\n    />\n  )\n}",
+      "desc": ""
+    },
+    {
+      "prop": "className",
+      "type": "—",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "onChange",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "icon",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "iconOn",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "label",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "title",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "ViewToggle": [
+    {
+      "prop": "size",
+      "type": "—",
+      "def": "'sm'",
+      "desc": ""
+    },
+    {
+      "prop": "variant",
+      "type": "—",
+      "def": "'text'",
+      "desc": ""
+    },
+    {
+      "prop": "iconVariant",
+      "type": "—",
+      "def": "'stroke'",
+      "desc": ""
+    },
+    {
+      "prop": "tone",
+      "type": "—",
+      "def": "'default'",
+      "desc": ""
+    },
+    {
+      "prop": "options",
+      "type": "—",
+      "def": "[\n  { value: 'grid', label: 'Grid view', icon: 'grid' },\n  { value: 'list', label: 'List view', icon: 'list-bullet' }\n]",
+      "desc": ""
+    },
+    {
+      "prop": "className",
+      "type": "—",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "viewMode",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onViewChange",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -895,7 +1077,13 @@
     {
       "prop": "size",
       "type": "—",
-      "def": "'md'",
+      "def": "'xs'",
+      "desc": ""
+    },
+    {
+      "prop": "disabled",
+      "type": "—",
+      "def": "false",
       "desc": ""
     },
     {
@@ -905,21 +1093,21 @@
       "desc": ""
     },
     {
-      "prop": "narrow",
+      "prop": "loading",
       "type": "—",
       "def": "false",
       "desc": ""
     },
     {
-      "prop": "animateIcon",
+      "prop": "focusableWhenDisabled",
       "type": "—",
       "def": "false",
       "desc": ""
     },
     {
-      "prop": "quiet",
+      "prop": "type",
       "type": "—",
-      "def": "false",
+      "def": "'button'",
       "desc": ""
     },
     {
@@ -932,42 +1120,6 @@
       "prop": "style",
       "type": "—",
       "def": "{}",
-      "desc": ""
-    },
-    {
-      "prop": "type",
-      "type": "—",
-      "def": "'button'",
-      "desc": ""
-    },
-    {
-      "prop": "disabled",
-      "type": "—",
-      "def": "false",
-      "desc": ""
-    },
-    {
-      "prop": "selected",
-      "type": "—",
-      "def": "false",
-      "desc": ""
-    },
-    {
-      "prop": "tone",
-      "type": "—",
-      "def": "'default'",
-      "desc": ""
-    },
-    {
-      "prop": "keepFocus",
-      "type": "—",
-      "def": "false",
-      "desc": ""
-    },
-    {
-      "prop": "muted",
-      "type": "—",
-      "def": "false",
       "desc": ""
     },
     {
@@ -995,25 +1147,7 @@
       "desc": ""
     },
     {
-      "prop": "iconLeftHover",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "iconRightHover",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
       "prop": "iconOnly",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "iconOnlyHover",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -1025,7 +1159,7 @@
       "desc": ""
     },
     {
-      "prop": "iconGap",
+      "prop": "iconComponent",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -1043,7 +1177,127 @@
       "desc": ""
     },
     {
-      "prop": "iconComponent",
+      "prop": "confirmIcon",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "confirmed",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "ButtonDisclosure": [
+    {
+      "prop": "open",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "children",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "ButtonBase": [
+    {
+      "prop": "linkComponent",
+      "type": "—",
+      "def": "'a'",
+      "desc": ""
+    },
+    {
+      "prop": "type",
+      "type": "—",
+      "def": "'button'",
+      "desc": ""
+    },
+    {
+      "prop": "hover",
+      "type": "—",
+      "def": "true",
+      "desc": ""
+    },
+    {
+      "prop": "disabled",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "iconSize",
+      "type": "—",
+      "def": "16",
+      "desc": ""
+    },
+    {
+      "prop": "className",
+      "type": "—",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "as",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "href",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "icon",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "children",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "RailFieldButton": [
+    {
+      "prop": "muted",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "disabled",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "size",
+      "type": "—",
+      "def": "'xs'",
+      "desc": ""
+    },
+    {
+      "prop": "className",
+      "type": "—",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "children",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "icon",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -1053,25 +1307,13 @@
       "type": "—",
       "def": "—",
       "desc": ""
-    },
-    {
-      "prop": "kbd",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "glyph",
-      "type": "—",
-      "def": "—",
-      "desc": ""
     }
   ],
   "CloseButton": [
     {
       "prop": "size",
       "type": "—",
-      "def": "'sm'",
+      "def": "'xs'",
       "desc": ""
     },
     {
@@ -1169,32 +1411,6 @@
       "desc": ""
     }
   ],
-  "SectionFooter": [
-    {
-      "prop": "className",
-      "type": "—",
-      "def": "''",
-      "desc": ""
-    },
-    {
-      "prop": "leading",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "label",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "trailing",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    }
-  ],
   "ActionButton": [
     {
       "prop": "hold",
@@ -1205,7 +1421,7 @@
     {
       "prop": "size",
       "type": "—",
-      "def": "'md'",
+      "def": "'xs'",
       "desc": ""
     },
     {
@@ -1779,44 +1995,6 @@
       "desc": ""
     }
   ],
-  "DropdownTagFilter": [
-    {
-      "prop": "options",
-      "type": "—",
-      "def": "[]",
-      "desc": ""
-    },
-    {
-      "prop": "selectedValues",
-      "type": "—",
-      "def": "new Set()",
-      "desc": ""
-    },
-    {
-      "prop": "className",
-      "type": "—",
-      "def": "''",
-      "desc": ""
-    },
-    {
-      "prop": "defaultOpen",
-      "type": "—",
-      "def": "false",
-      "desc": ""
-    },
-    {
-      "prop": "onChange",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "size",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    }
-  ],
   "EmptyState": [
     {
       "prop": "gated",
@@ -1828,6 +2006,12 @@
       "prop": "className",
       "type": "—",
       "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "icon",
+      "type": "—",
+      "def": "—",
       "desc": ""
     },
     {
@@ -1843,7 +2027,19 @@
       "desc": ""
     },
     {
+      "prop": "description",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
       "prop": "body",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "children",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -1855,11 +2051,197 @@
       "desc": ""
     }
   ],
+  "Alert": [
+    {
+      "prop": "icon",
+      "type": "—",
+      "def": "'info'",
+      "desc": ""
+    },
+    {
+      "prop": "danger",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "className",
+      "type": "—",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "title",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "description",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "action",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onClose",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "Questionnaire": [
+    {
+      "prop": "items",
+      "type": "—",
+      "def": "[]",
+      "desc": ""
+    },
+    {
+      "prop": "defaultValue",
+      "type": "—",
+      "def": "{}",
+      "desc": ""
+    },
+    {
+      "prop": "submitLabel",
+      "type": "—",
+      "def": "'Submit'",
+      "desc": ""
+    },
+    {
+      "prop": "className",
+      "type": "—",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "onSubmit",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "Collapsible": [
+    {
+      "prop": "defaultOpen",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "className",
+      "type": "—",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "label",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "note",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "summary",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "open",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onToggle",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "children",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "ScrollArea": [
+    {
+      "prop": "horizontal",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "fade",
+      "type": "—",
+      "def": "true",
+      "desc": ""
+    },
+    {
+      "prop": "className",
+      "type": "—",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "children",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "Skeleton": [
+    {
+      "prop": "className",
+      "type": "—",
+      "def": "''",
+      "desc": ""
+    }
+  ],
+  "Spinner": [
+    {
+      "prop": "size",
+      "type": "—",
+      "def": "16",
+      "desc": ""
+    },
+    {
+      "prop": "label",
+      "type": "—",
+      "def": "'Loading'",
+      "desc": ""
+    },
+    {
+      "prop": "className",
+      "type": "—",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "children",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
   "IconFrame": [
     {
       "prop": "size",
       "type": "—",
-      "def": "'md'",
+      "def": "'sm'",
       "desc": ""
     },
     {
@@ -1969,11 +2351,17 @@
       "desc": ""
     }
   ],
-  "IconToggle": [
+  "Toggle": [
     {
       "prop": "pressed",
       "type": "—",
       "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "variant",
+      "type": "—",
+      "def": "'ghost'",
       "desc": ""
     },
     {
@@ -1985,19 +2373,13 @@
     {
       "prop": "size",
       "type": "—",
-      "def": "'sm'",
+      "def": "'xs'",
       "desc": ""
     },
     {
       "prop": "disabled",
       "type": "—",
       "def": "false",
-      "desc": ""
-    },
-    {
-      "prop": "iconComponent",
-      "type": "—",
-      "def": "({\n  name: baseName,\n  variant = 'outline',\n  size = 16,\n  className = '',\n  style = {},\n  children\n}) => {\n  const name = withVariant(baseName, variant)\n  const ready = useIconsReady(nameOf(name))\n\n  if (children) {\n    return (\n      <svg\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"currentColor\"\n        xmlns=\"http://www.w3.org/2000/svg\"\n        className={`inline-block ${className}`}\n        style={{\n          verticalAlign: 'middle',\n          ...style\n        }}\n      >\n        {children}\n      </svg>\n    )\n  }\n\n  const dimension = normalizeSize(size)\n\n  const svgMarkup = resolveIcon(name)\n\n  if (!svgMarkup) {\n    if (!ready) {\n      return (\n        <span\n          aria-hidden=\"true\"\n          className={`inline-flex items-center justify-center ${className}`}\n          style={{ width: dimension, height: dimension, lineHeight: 0, ...style }}\n        />\n      )\n    }\n    console.warn(`IconLoader \"${name}\" not found in icon set`)\n    return null\n  }\n\n  const sizedMarkup = applySizeToMarkup(svgMarkup, /^\\d+(\\.\\d+)?(px)?$/.test(dimension) ? dimension : '100%')\n\n  return (\n    <span\n      className={`inline-flex items-center justify-center ${className}`}\n      style={{\n        width: dimension,\n        height: dimension,\n        lineHeight: 0,\n        pointerEvents: 'none',\n        ...style\n      }}\n      dangerouslySetInnerHTML={{ __html: sizedMarkup }}\n    />\n  )\n}",
       "desc": ""
     },
     {
@@ -2008,6 +2390,12 @@
     },
     {
       "prop": "onChange",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "children",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -2032,6 +2420,98 @@
     },
     {
       "prop": "title",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "filled",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "plain",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "iconComponent",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "ToggleGroup": [
+    {
+      "prop": "options",
+      "type": "—",
+      "def": "[]",
+      "desc": ""
+    },
+    {
+      "prop": "variant",
+      "type": "—",
+      "def": "'primary'",
+      "desc": ""
+    },
+    {
+      "prop": "size",
+      "type": "—",
+      "def": "'xs'",
+      "desc": ""
+    },
+    {
+      "prop": "vertical",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "disabled",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "className",
+      "type": "—",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "value",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onChange",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "ariaLabel",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "multiple",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "track",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "icons",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -2233,6 +2713,12 @@
       "desc": ""
     },
     {
+      "prop": "scrub",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
       "prop": "value",
       "type": "—",
       "def": "—",
@@ -2339,6 +2825,18 @@
       "type": "—",
       "def": "—",
       "desc": ""
+    },
+    {
+      "prop": "onScrubStart",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onScrubEnd",
+      "type": "—",
+      "def": "—",
+      "desc": ""
     }
   ],
   "Label": [
@@ -2362,6 +2860,142 @@
     },
     {
       "prop": "icon",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "Field": [
+    {
+      "prop": "orientation",
+      "type": "—",
+      "def": "'vertical'",
+      "desc": ""
+    },
+    {
+      "prop": "invalid",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "disabled",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "className",
+      "type": "—",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "children",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "FieldLabel": [
+    {
+      "prop": "className",
+      "type": "—",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "children",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "htmlFor",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "FieldDescription": [
+    {
+      "prop": "className",
+      "type": "—",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "children",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "FieldContent": [
+    {
+      "prop": "className",
+      "type": "—",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "children",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "FieldGroup": [
+    {
+      "prop": "className",
+      "type": "—",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "children",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "FieldSet": [
+    {
+      "prop": "className",
+      "type": "—",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "children",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "FieldLegend": [
+    {
+      "prop": "className",
+      "type": "—",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "children",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "FieldSeparator": [
+    {
+      "prop": "className",
+      "type": "—",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "children",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -2396,6 +3030,12 @@
       "prop": "controlFirst",
       "type": "—",
       "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "size",
+      "type": "—",
+      "def": "'sm'",
       "desc": ""
     },
     {
@@ -2442,6 +3082,18 @@
     },
     {
       "prop": "labelClass",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "description",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "htmlFor",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -2497,32 +3149,6 @@
       "desc": ""
     }
   ],
-  "Pill": [
-    {
-      "prop": "variant",
-      "type": "—",
-      "def": "'primary'",
-      "desc": ""
-    },
-    {
-      "prop": "size",
-      "type": "—",
-      "def": "'sm'",
-      "desc": ""
-    },
-    {
-      "prop": "className",
-      "type": "—",
-      "def": "''",
-      "desc": ""
-    },
-    {
-      "prop": "children",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    }
-  ],
   "Tooltip": [
     {
       "prop": "variant",
@@ -2546,6 +3172,12 @@
     },
     {
       "prop": "disabled",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "defaultOpen",
       "type": "—",
       "def": "false",
       "desc": ""
@@ -2588,6 +3220,12 @@
     }
   ],
   "PanelShell": [
+    {
+      "prop": "header",
+      "type": "—",
+      "def": "true",
+      "desc": ""
+    },
     {
       "prop": "className",
       "type": "—",
@@ -2651,6 +3289,12 @@
       "desc": ""
     },
     {
+      "prop": "kind",
+      "type": "—",
+      "def": "'popover'",
+      "desc": ""
+    },
+    {
       "prop": "anchor",
       "type": "—",
       "def": "—",
@@ -2696,6 +3340,44 @@
     },
     {
       "prop": "variant",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "size",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "MenuNavigation": [
+    {
+      "prop": "items",
+      "type": "—",
+      "def": "[]",
+      "desc": ""
+    },
+    {
+      "prop": "size",
+      "type": "—",
+      "def": "'md'",
+      "desc": ""
+    },
+    {
+      "prop": "aria-label",
+      "type": "—",
+      "def": "'Main'",
+      "desc": ""
+    },
+    {
+      "prop": "className",
+      "type": "—",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "linkComponent",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -2947,19 +3629,19 @@
     {
       "prop": "size",
       "type": "—",
-      "def": "'md'",
+      "def": "'xs'",
+      "desc": ""
+    },
+    {
+      "prop": "text",
+      "type": "—",
+      "def": "true",
       "desc": ""
     },
     {
       "prop": "tone",
       "type": "—",
       "def": "'default'",
-      "desc": ""
-    },
-    {
-      "prop": "bare",
-      "type": "—",
-      "def": "false",
       "desc": ""
     },
     {
@@ -3006,18 +3688,6 @@
     },
     {
       "prop": "shortcutHint",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onFocus",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "variant",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -3251,7 +3921,7 @@
     {
       "prop": "size",
       "type": "—",
-      "def": "'sm'",
+      "def": "'xs'",
       "desc": ""
     },
     {
@@ -3313,7 +3983,7 @@
     {
       "prop": "size",
       "type": "—",
-      "def": "'sm'",
+      "def": "'xs'",
       "desc": ""
     },
     {
@@ -3465,21 +4135,15 @@
       "desc": ""
     }
   ],
-  "SectionLabel": [
+  "SegmentedToggle": [
     {
-      "prop": "size",
+      "prop": "variant",
       "type": "—",
-      "def": "'md'",
+      "def": "—",
       "desc": ""
     },
     {
-      "prop": "className",
-      "type": "—",
-      "def": "''",
-      "desc": ""
-    },
-    {
-      "prop": "text",
+      "prop": "tone",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -3539,7 +4203,7 @@
     {
       "prop": "size",
       "type": "—",
-      "def": "'sm'",
+      "def": "'xs'",
       "desc": ""
     },
     {
@@ -3580,6 +4244,124 @@
     },
     {
       "prop": "options",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "unit",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "SegmentedField": [
+    {
+      "prop": "length",
+      "type": "—",
+      "def": "6",
+      "desc": ""
+    },
+    {
+      "prop": "defaultValue",
+      "type": "—",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "digits",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "invalid",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "disabled",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "size",
+      "type": "—",
+      "def": "'xs'",
+      "desc": ""
+    },
+    {
+      "prop": "className",
+      "type": "—",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "groups",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "value",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onChange",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onComplete",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "RadioGroup": [
+    {
+      "prop": "options",
+      "type": "—",
+      "def": "[]",
+      "desc": ""
+    },
+    {
+      "prop": "disabled",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "invalid",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "className",
+      "type": "—",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "value",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onChange",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "name",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -3647,12 +4429,6 @@
       "type": "—",
       "def": "—",
       "desc": ""
-    },
-    {
-      "prop": "variant",
-      "type": "—",
-      "def": "—",
-      "desc": ""
     }
   ],
   "Slot": [
@@ -3701,38 +4477,6 @@
       "desc": ""
     }
   ],
-  "Delta": [
-    {
-      "prop": "direction",
-      "type": "—",
-      "def": "'up'",
-      "desc": ""
-    },
-    {
-      "prop": "fromLabel",
-      "type": "—",
-      "def": "'from'",
-      "desc": ""
-    },
-    {
-      "prop": "className",
-      "type": "—",
-      "def": "''",
-      "desc": ""
-    },
-    {
-      "prop": "value",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "from",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    }
-  ],
   "LiveDot": [
     {
       "prop": "live",
@@ -3759,67 +4503,9 @@
       "desc": ""
     }
   ],
-  "SizeChip": [
-    {
-      "prop": "active",
-      "type": "—",
-      "def": "false",
-      "desc": ""
-    },
-    {
-      "prop": "className",
-      "type": "—",
-      "def": "''",
-      "desc": ""
-    },
-    {
-      "prop": "children",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onClick",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    }
-  ],
   "FpsChip": [
     {
       "prop": "show",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    }
-  ],
-  "ValueField": [
-    {
-      "prop": "size",
-      "type": "—",
-      "def": "'md'",
-      "desc": ""
-    },
-    {
-      "prop": "className",
-      "type": "—",
-      "def": "''",
-      "desc": ""
-    },
-    {
-      "prop": "children",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "icon",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "prefix",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -3933,131 +4619,11 @@
       "desc": ""
     }
   ],
-  "InlineAddRow": [
+  "TreeRow": [
     {
-      "prop": "label",
+      "prop": "active",
       "type": "—",
-      "def": "'Add'",
-      "desc": ""
-    },
-    {
-      "prop": "kbd",
-      "type": "—",
-      "def": "true",
-      "desc": ""
-    },
-    {
-      "prop": "className",
-      "type": "—",
-      "def": "''",
-      "desc": ""
-    },
-    {
-      "prop": "onAdd",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "variant",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "size",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    }
-  ],
-  "LinkAddRow": [
-    {
-      "prop": "namePlaceholder",
-      "type": "—",
-      "def": "'Link name'",
-      "desc": ""
-    },
-    {
-      "prop": "urlPlaceholder",
-      "type": "—",
-      "def": "'https://…'",
-      "desc": ""
-    },
-    {
-      "prop": "addLabel",
-      "type": "—",
-      "def": "'Add link'",
-      "desc": ""
-    },
-    {
-      "prop": "className",
-      "type": "—",
-      "def": "''",
-      "desc": ""
-    },
-    {
-      "prop": "onAdd",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "title",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "href",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "variant",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    }
-  ],
-  "ColorField": [
-    {
-      "prop": "swatchFrame",
-      "type": "—",
-      "def": "true",
-      "desc": ""
-    },
-    {
-      "prop": "className",
-      "type": "—",
-      "def": "''",
-      "desc": ""
-    },
-    {
-      "prop": "label",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "value",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onClick",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    }
-  ],
-  "TREE_ROW": [
-    {
-      "prop": "size",
-      "type": "—",
-      "def": "'xs'",
+      "def": "false",
       "desc": ""
     },
     {
@@ -4068,12 +4634,6 @@
     },
     {
       "prop": "tree",
-      "type": "—",
-      "def": "false",
-      "desc": ""
-    },
-    {
-      "prop": "active",
       "type": "—",
       "def": "false",
       "desc": ""
@@ -4091,15 +4651,15 @@
       "desc": ""
     },
     {
-      "prop": "linkComponent",
-      "type": "—",
-      "def": "'a'",
-      "desc": ""
-    },
-    {
       "prop": "className",
       "type": "—",
       "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "size",
+      "type": "—",
+      "def": "—",
       "desc": ""
     },
     {
@@ -4110,6 +4670,12 @@
     },
     {
       "prop": "label",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "count",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -4127,13 +4693,19 @@
       "desc": ""
     },
     {
-      "prop": "onClick",
+      "prop": "href",
       "type": "—",
       "def": "—",
       "desc": ""
     },
     {
-      "prop": "trailing",
+      "prop": "linkComponent",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onClick",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -4145,23 +4717,21 @@
       "desc": ""
     },
     {
-      "prop": "count",
+      "prop": "trailing",
       "type": "—",
       "def": "—",
       "desc": ""
     },
     {
-      "prop": "href",
+      "prop": "style",
       "type": "—",
       "def": "—",
       "desc": ""
-    }
-  ],
-  "TreeRow": [
+    },
     {
       "prop": "list",
       "type": "—",
-      "def": "false",
+      "def": "—",
       "desc": ""
     },
     {
@@ -4169,59 +4739,9 @@
       "type": "—",
       "def": "—",
       "desc": ""
-    }
-  ],
-  "TableColumnSummary": [
-    {
-      "prop": "sort",
-      "type": "—",
-      "def": "null",
-      "desc": ""
     },
     {
-      "prop": "format",
-      "type": "—",
-      "def": "String",
-      "desc": ""
-    },
-    {
-      "prop": "className",
-      "type": "—",
-      "def": "''",
-      "desc": ""
-    },
-    {
-      "prop": "name",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "type",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "summary",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onSort",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onGroup",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onValue",
+      "prop": "open",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -4453,138 +4973,6 @@
       "desc": ""
     }
   ],
-  "IndexRow": [
-    {
-      "prop": "cells",
-      "type": "—",
-      "def": "[]",
-      "desc": ""
-    },
-    {
-      "prop": "checked",
-      "type": "—",
-      "def": "false",
-      "desc": ""
-    },
-    {
-      "prop": "selected",
-      "type": "—",
-      "def": "false",
-      "desc": ""
-    },
-    {
-      "prop": "className",
-      "type": "—",
-      "def": "''",
-      "desc": ""
-    },
-    {
-      "prop": "title",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onCheck",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onClick",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    }
-  ],
-  "TaskRow": [
-    {
-      "prop": "done",
-      "type": "—",
-      "def": "false",
-      "desc": ""
-    },
-    {
-      "prop": "className",
-      "type": "—",
-      "def": "''",
-      "desc": ""
-    },
-    {
-      "prop": "title",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "date",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onDone",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onDate",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onClick",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    }
-  ],
-  "TocRow": [
-    {
-      "prop": "current",
-      "type": "—",
-      "def": "false",
-      "desc": ""
-    },
-    {
-      "prop": "className",
-      "type": "—",
-      "def": "''",
-      "desc": ""
-    },
-    {
-      "prop": "number",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "label",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "href",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "linkComponent",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onClick",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    }
-  ],
   "CalendarTimeline": [
     {
       "prop": "rows",
@@ -4596,12 +4984,6 @@
       "prop": "label",
       "type": "—",
       "def": "'Phase'",
-      "desc": ""
-    },
-    {
-      "prop": "months",
-      "type": "—",
-      "def": "['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']",
       "desc": ""
     },
     {
@@ -4621,6 +5003,12 @@
       "type": "—",
       "def": "—",
       "desc": ""
+    },
+    {
+      "prop": "months",
+      "type": "—",
+      "def": "—",
+      "desc": ""
     }
   ],
   "CalendarMonth": [
@@ -4628,12 +5016,6 @@
       "prop": "events",
       "type": "—",
       "def": "[]",
-      "desc": ""
-    },
-    {
-      "prop": "weekdays",
-      "type": "—",
-      "def": "['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']",
       "desc": ""
     },
     {
@@ -4650,6 +5032,12 @@
     },
     {
       "prop": "today",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "weekdays",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -4681,12 +5069,6 @@
       "desc": ""
     },
     {
-      "prop": "weekdays",
-      "type": "—",
-      "def": "['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']",
-      "desc": ""
-    },
-    {
       "prop": "className",
       "type": "—",
       "def": "''",
@@ -4706,6 +5088,12 @@
     },
     {
       "prop": "empty",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "weekdays",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -4767,290 +5155,6 @@
       "desc": ""
     }
   ],
-  "ReadingHighlight": [
-    {
-      "prop": "font",
-      "type": "—",
-      "def": "\"'Literata', Georgia, serif\"",
-      "desc": ""
-    },
-    {
-      "prop": "size",
-      "type": "—",
-      "def": "22",
-      "desc": ""
-    },
-    {
-      "prop": "leading",
-      "type": "—",
-      "def": "1.6",
-      "desc": ""
-    },
-    {
-      "prop": "className",
-      "type": "—",
-      "def": "''",
-      "desc": ""
-    },
-    {
-      "prop": "children",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "meta",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "note",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onClick",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    }
-  ],
-  "ReadingChapterNav": [
-    {
-      "prop": "className",
-      "type": "—",
-      "def": "''",
-      "desc": ""
-    },
-    {
-      "prop": "prev",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "next",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    }
-  ],
-  "ReadingNotes": [
-    {
-      "prop": "note",
-      "type": "—",
-      "def": "''",
-      "desc": ""
-    },
-    {
-      "prop": "viewLabel",
-      "type": "—",
-      "def": "'View highlights'",
-      "desc": ""
-    },
-    {
-      "prop": "removeLabel",
-      "type": "—",
-      "def": "'Remove highlight'",
-      "desc": ""
-    },
-    {
-      "prop": "quoteLabel",
-      "type": "—",
-      "def": "'Selected highlight'",
-      "desc": ""
-    },
-    {
-      "prop": "noteLabel",
-      "type": "—",
-      "def": "'Reading note'",
-      "desc": ""
-    },
-    {
-      "prop": "font",
-      "type": "—",
-      "def": "\"'Literata', Georgia, serif\"",
-      "desc": ""
-    },
-    {
-      "prop": "className",
-      "type": "—",
-      "def": "''",
-      "desc": ""
-    },
-    {
-      "prop": "quote",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "location",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onNoteChange",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "status",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onView",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onRemove",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "footer",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    }
-  ],
-  "ReadingSettings": [
-    {
-      "prop": "fonts",
-      "type": "—",
-      "def": "[]",
-      "desc": ""
-    },
-    {
-      "prop": "size",
-      "type": "—",
-      "def": "22",
-      "desc": ""
-    },
-    {
-      "prop": "minSize",
-      "type": "—",
-      "def": "12",
-      "desc": ""
-    },
-    {
-      "prop": "maxSize",
-      "type": "—",
-      "def": "40",
-      "desc": ""
-    },
-    {
-      "prop": "leadings",
-      "type": "—",
-      "def": "[]",
-      "desc": ""
-    },
-    {
-      "prop": "widths",
-      "type": "—",
-      "def": "[]",
-      "desc": ""
-    },
-    {
-      "prop": "flow",
-      "type": "—",
-      "def": "'scroll'",
-      "desc": ""
-    },
-    {
-      "prop": "flows",
-      "type": "—",
-      "def": "[{ value: 'scroll', label: 'Scroll' }, { value: 'pages', label: 'Pages' }]",
-      "desc": ""
-    },
-    {
-      "prop": "resetLabel",
-      "type": "—",
-      "def": "'Reset defaults'",
-      "desc": ""
-    },
-    {
-      "prop": "labels",
-      "type": "—",
-      "def": "{}",
-      "desc": ""
-    },
-    {
-      "prop": "className",
-      "type": "—",
-      "def": "''",
-      "desc": ""
-    },
-    {
-      "prop": "themes",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "font",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onFont",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onSize",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "leading",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onLeading",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "width",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onWidth",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onFlow",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onReset",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    }
-  ],
   "AccountMenu": [
     {
       "prop": "name",
@@ -5073,7 +5177,7 @@
     {
       "prop": "size",
       "type": "—",
-      "def": "'md'",
+      "def": "'xs'",
       "desc": ""
     },
     {
@@ -5237,6 +5341,12 @@
       "desc": ""
     },
     {
+      "prop": "chevron",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
       "prop": "className",
       "type": "—",
       "def": "''",
@@ -5247,51 +5357,15 @@
       "type": "—",
       "def": "'Breadcrumb'",
       "desc": ""
+    },
+    {
+      "prop": "max",
+      "type": "—",
+      "def": "—",
+      "desc": ""
     }
   ],
   "ToolRailSlot": [
-    {
-      "prop": "active",
-      "type": "—",
-      "def": "false",
-      "desc": ""
-    },
-    {
-      "prop": "lit",
-      "type": "—",
-      "def": "false",
-      "desc": ""
-    },
-    {
-      "prop": "filled",
-      "type": "—",
-      "def": "false",
-      "desc": ""
-    },
-    {
-      "prop": "iconSize",
-      "type": "—",
-      "def": "22",
-      "desc": ""
-    },
-    {
-      "prop": "className",
-      "type": "—",
-      "def": "''",
-      "desc": ""
-    },
-    {
-      "prop": "icon",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "label",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
     {
       "prop": "kbd",
       "type": "—",
@@ -5299,13 +5373,7 @@
       "desc": ""
     },
     {
-      "prop": "variant",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "join",
+      "prop": "active",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -5453,6 +5521,12 @@
       "desc": ""
     },
     {
+      "prop": "href",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
       "prop": "color",
       "type": "—",
       "def": "—",
@@ -5475,7 +5549,7 @@
     {
       "prop": "size",
       "type": "—",
-      "def": "'md'",
+      "def": "'xs'",
       "desc": ""
     },
     {
@@ -5521,9 +5595,21 @@
       "desc": ""
     }
   ],
-  "ToggleCheckbox": [
+  "Checkbox": [
     {
       "prop": "checked",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "disabled",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "invalid",
       "type": "—",
       "def": "false",
       "desc": ""
@@ -5547,7 +5633,7 @@
       "desc": ""
     },
     {
-      "prop": "onChange",
+      "prop": "description",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -5559,13 +5645,37 @@
       "desc": ""
     },
     {
+      "prop": "onChange",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
       "prop": "aria-label",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "id",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "aria-describedby",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "aria-invalid",
       "type": "—",
       "def": "—",
       "desc": ""
     }
   ],
-  "ToggleSwitch": [
+  "Switch": [
     {
       "prop": "checked",
       "type": "—",
@@ -5597,6 +5707,18 @@
       "desc": ""
     },
     {
+      "prop": "description",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "hint",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
       "prop": "onChange",
       "type": "—",
       "def": "—",
@@ -5604,12 +5726,6 @@
     },
     {
       "prop": "onToggle",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "hint",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -5670,56 +5786,6 @@
       "prop": "className",
       "type": "—",
       "def": "''",
-      "desc": ""
-    }
-  ],
-  "ViewToggle": [
-    {
-      "prop": "size",
-      "type": "—",
-      "def": "'sm'",
-      "desc": ""
-    },
-    {
-      "prop": "variant",
-      "type": "—",
-      "def": "'text'",
-      "desc": ""
-    },
-    {
-      "prop": "iconVariant",
-      "type": "—",
-      "def": "'stroke'",
-      "desc": ""
-    },
-    {
-      "prop": "tone",
-      "type": "—",
-      "def": "'default'",
-      "desc": ""
-    },
-    {
-      "prop": "options",
-      "type": "—",
-      "def": "[\n  { value: 'grid', label: 'Grid view', icon: 'grid' },\n  { value: 'list', label: 'List view', icon: 'list-bullet' }\n]",
-      "desc": ""
-    },
-    {
-      "prop": "className",
-      "type": "—",
-      "def": "''",
-      "desc": ""
-    },
-    {
-      "prop": "viewMode",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onViewChange",
-      "type": "—",
-      "def": "—",
       "desc": ""
     }
   ],
@@ -5795,7 +5861,7 @@
     {
       "prop": "size",
       "type": "—",
-      "def": "'sm'",
+      "def": "'xs'",
       "desc": ""
     },
     {
@@ -5831,51 +5897,9 @@
   ],
   "BezierPathEditor": [
     {
-      "prop": "value",
-      "type": "—",
-      "def": "[]",
-      "desc": ""
-    },
-    {
-      "prop": "closed",
-      "type": "—",
-      "def": "false",
-      "desc": ""
-    },
-    {
       "prop": "aspect",
       "type": "—",
       "def": "1",
-      "desc": ""
-    },
-    {
-      "prop": "size",
-      "type": "—",
-      "def": "'sm'",
-      "desc": ""
-    },
-    {
-      "prop": "minPoints",
-      "type": "—",
-      "def": "2",
-      "desc": ""
-    },
-    {
-      "prop": "ariaLabel",
-      "type": "—",
-      "def": "'Path editor'",
-      "desc": ""
-    },
-    {
-      "prop": "className",
-      "type": "—",
-      "def": "''",
-      "desc": ""
-    },
-    {
-      "prop": "onChange",
-      "type": "—",
-      "def": "—",
       "desc": ""
     }
   ],
@@ -5940,32 +5964,6 @@
       "prop": "align",
       "type": "—",
       "def": "'end'",
-      "desc": ""
-    }
-  ],
-  "InspectorRail": [
-    {
-      "prop": "selectedIds",
-      "type": "—",
-      "def": "[]",
-      "desc": ""
-    },
-    {
-      "prop": "canvasId",
-      "type": "—",
-      "def": "'canvas'",
-      "desc": ""
-    },
-    {
-      "prop": "renderers",
-      "type": "—",
-      "def": "{}",
-      "desc": ""
-    },
-    {
-      "prop": "className",
-      "type": "—",
-      "def": "''",
       "desc": ""
     }
   ],
@@ -6211,38 +6209,6 @@
       "desc": ""
     }
   ],
-  "BLEND_MODES": [
-    {
-      "prop": "IconC",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "active",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "collapsed",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onToggleCollapse",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onSelect",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    }
-  ],
   "LayerStack": [
     {
       "prop": "layers",
@@ -6339,9 +6305,27 @@
       "type": "—",
       "def": "—",
       "desc": ""
+    },
+    {
+      "prop": "types",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "nested",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onAdd",
+      "type": "—",
+      "def": "—",
+      "desc": ""
     }
   ],
-  "AddLayerButton": [
+  "BLEND_MODES": [
     {
       "prop": "types",
       "type": "—",
@@ -6407,7 +6391,7 @@
     {
       "prop": "size",
       "type": "—",
-      "def": "'sm'",
+      "def": "'xs'",
       "desc": ""
     },
     {
@@ -6639,6 +6623,12 @@
       "desc": ""
     },
     {
+      "prop": "size",
+      "type": "—",
+      "def": "'sm'",
+      "desc": ""
+    },
+    {
       "prop": "className",
       "type": "—",
       "def": "''",
@@ -6658,6 +6648,12 @@
     },
     {
       "prop": "validate",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "preview",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -6719,13 +6715,15 @@
     {
       "prop": "layout",
       "type": "—",
-      "def": "'row'",
+      "def": "—",
       "desc": ""
-    },
+    }
+  ],
+  "Card": [
     {
-      "prop": "align",
+      "prop": "size",
       "type": "—",
-      "def": "'center'",
+      "def": "'md'",
       "desc": ""
     },
     {
@@ -6741,7 +6739,167 @@
       "desc": ""
     },
     {
+      "prop": "description",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "action",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "footer",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "media",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
       "prop": "children",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "Item": [
+    {
+      "prop": "defaultOpen",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "filled",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "size",
+      "type": "—",
+      "def": "'md'",
+      "desc": ""
+    },
+    {
+      "prop": "className",
+      "type": "—",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "title",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "description",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "icon",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "media",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "actions",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "children",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "href",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onClick",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "linkComponent",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "Pagination": [
+    {
+      "prop": "page",
+      "type": "—",
+      "def": "1",
+      "desc": ""
+    },
+    {
+      "prop": "count",
+      "type": "—",
+      "def": "1",
+      "desc": ""
+    },
+    {
+      "prop": "siblings",
+      "type": "—",
+      "def": "1",
+      "desc": ""
+    },
+    {
+      "prop": "labels",
+      "type": "—",
+      "def": "true",
+      "desc": ""
+    },
+    {
+      "prop": "numbers",
+      "type": "—",
+      "def": "true",
+      "desc": ""
+    },
+    {
+      "prop": "size",
+      "type": "—",
+      "def": "'xs'",
+      "desc": ""
+    },
+    {
+      "prop": "ariaLabel",
+      "type": "—",
+      "def": "'Pages'",
+      "desc": ""
+    },
+    {
+      "prop": "className",
+      "type": "—",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "onChange",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -6755,9 +6913,9 @@
       "desc": ""
     },
     {
-      "prop": "size",
+      "prop": "disabled",
       "type": "—",
-      "def": "'sm'",
+      "def": "false",
       "desc": ""
     },
     {
@@ -6774,12 +6932,6 @@
     },
     {
       "prop": "layout",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "variant",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -7045,12 +7197,6 @@
       "type": "—",
       "def": "—",
       "desc": ""
-    },
-    {
-      "prop": "variant",
-      "type": "—",
-      "def": "—",
-      "desc": ""
     }
   ],
   "ColorInputRow": [
@@ -7155,7 +7301,7 @@
       "desc": ""
     }
   ],
-  "ColorSwatch": [
+  "Swatch": [
     {
       "prop": "selected",
       "type": "—",
@@ -7178,12 +7324,6 @@
       "prop": "variant",
       "type": "—",
       "def": "'default'",
-      "desc": ""
-    },
-    {
-      "prop": "hoverable",
-      "type": "—",
-      "def": "true",
       "desc": ""
     },
     {
@@ -7417,6 +7557,12 @@
       "desc": ""
     },
     {
+      "prop": "size",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
       "prop": "fused",
       "type": "—",
       "def": "—",
@@ -7427,13 +7573,13 @@
     {
       "prop": "message",
       "type": "—",
-      "def": "'File moved'",
+      "def": "—",
       "desc": ""
     },
     {
       "prop": "action",
       "type": "—",
-      "def": "'Show in kol-ds-ui [library files]'",
+      "def": "—",
       "desc": ""
     },
     {
@@ -7491,7 +7637,7 @@
     {
       "prop": "size",
       "type": "—",
-      "def": "'sm'",
+      "def": "'xs'",
       "desc": ""
     },
     {
@@ -7541,7 +7687,7 @@
     {
       "prop": "size",
       "type": "—",
-      "def": "'sm'",
+      "def": "'xs'",
       "desc": ""
     },
     {
@@ -8043,14 +8189,6 @@
       "desc": ""
     }
   ],
-  "ContentItem": [
-    {
-      "prop": "form",
-      "type": "—",
-      "def": "'card'",
-      "desc": ""
-    }
-  ],
   "ContentCollection": [
     {
       "prop": "form",
@@ -8141,7 +8279,7 @@
     {
       "prop": "size",
       "type": "—",
-      "def": "'md'",
+      "def": "'xs'",
       "desc": ""
     },
     {
@@ -8179,7 +8317,7 @@
     {
       "prop": "size",
       "type": "—",
-      "def": "'sm'",
+      "def": "'xs'",
       "desc": ""
     },
     {
@@ -8451,9 +8589,15 @@
       "desc": ""
     },
     {
+      "prop": "filled",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
       "prop": "size",
       "type": "—",
-      "def": "'sm'",
+      "def": "'xs'",
       "desc": ""
     },
     {
@@ -8476,12 +8620,6 @@
     },
     {
       "prop": "leading",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "variant",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -8753,74 +8891,6 @@
       "type": "—",
       "def": "—",
       "desc": ""
-    },
-    {
-      "prop": "variant",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    }
-  ],
-  "MenuDatePicker": [
-    {
-      "prop": "groups",
-      "type": "—",
-      "def": "[]",
-      "desc": ""
-    },
-    {
-      "prop": "icon",
-      "type": "—",
-      "def": "'calendar'",
-      "desc": ""
-    },
-    {
-      "prop": "align",
-      "type": "—",
-      "def": "'end'",
-      "desc": ""
-    },
-    {
-      "prop": "minWidth",
-      "type": "—",
-      "def": "224",
-      "desc": ""
-    },
-    {
-      "prop": "value",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onChange",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "label",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "iconComponent",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "compare",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "variant",
-      "type": "—",
-      "def": "—",
-      "desc": ""
     }
   ],
   "MenuMore": [
@@ -8856,12 +8926,6 @@
     },
     {
       "prop": "stayOpen",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "variant",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -9169,7 +9233,7 @@
     {
       "prop": "size",
       "type": "—",
-      "def": "'sm'",
+      "def": "'xs'",
       "desc": ""
     },
     {
@@ -9254,88 +9318,6 @@
     },
     {
       "prop": "onHueChange",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    }
-  ],
-  "PropertyInput": [
-    {
-      "prop": "type",
-      "type": "—",
-      "def": "'text'",
-      "desc": ""
-    },
-    {
-      "prop": "className",
-      "type": "—",
-      "def": "''",
-      "desc": ""
-    },
-    {
-      "prop": "label",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "value",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onChange",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "min",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "max",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "step",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    }
-  ],
-  "ShapeDropdown": [
-    {
-      "prop": "options",
-      "type": "—",
-      "def": "[]",
-      "desc": ""
-    },
-    {
-      "prop": "className",
-      "type": "—",
-      "def": "''",
-      "desc": ""
-    },
-    {
-      "prop": "value",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onChange",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onAction",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -9633,7 +9615,93 @@
       "desc": ""
     },
     {
+      "prop": "id",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
       "prop": "aria-label",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onDragState",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "Calendar": [
+    {
+      "prop": "range",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "disabled",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "weekdays",
+      "type": "—",
+      "def": "WEEKDAYS.map((d) => d.slice(0, 2))",
+      "desc": ""
+    },
+    {
+      "prop": "months",
+      "type": "—",
+      "def": "['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']",
+      "desc": ""
+    },
+    {
+      "prop": "autoFocus",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "className",
+      "type": "—",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "value",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onChange",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "defaultMonth",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "today",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "min",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "max",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -9680,6 +9748,12 @@
       "prop": "lineClamp",
       "type": "—",
       "def": "null",
+      "desc": ""
+    },
+    {
+      "prop": "className",
+      "type": "—",
+      "def": "''",
       "desc": ""
     },
     {
@@ -9841,25 +9915,25 @@
   ],
   "ColorPickerPopover": [
     {
-      "prop": "ch",
+      "prop": "variant",
       "type": "—",
       "def": "—",
       "desc": ""
     },
     {
-      "prop": "hex",
+      "prop": "color",
       "type": "—",
       "def": "—",
       "desc": ""
     },
     {
-      "prop": "hsva",
+      "prop": "onChange",
       "type": "—",
       "def": "—",
       "desc": ""
     },
     {
-      "prop": "onHsva",
+      "prop": "swatches",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -9906,86 +9980,6 @@
       "prop": "className",
       "type": "—",
       "def": "''",
-      "desc": ""
-    }
-  ],
-  "SplitToolButton": [
-    {
-      "prop": "variants",
-      "type": "—",
-      "def": "[]",
-      "desc": ""
-    },
-    {
-      "prop": "active",
-      "type": "—",
-      "def": "false",
-      "desc": ""
-    },
-    {
-      "prop": "size",
-      "type": "—",
-      "def": "'md'",
-      "desc": ""
-    },
-    {
-      "prop": "blurOnClick",
-      "type": "—",
-      "def": "false",
-      "desc": ""
-    },
-    {
-      "prop": "disabled",
-      "type": "—",
-      "def": "false",
-      "desc": ""
-    },
-    {
-      "prop": "iconComponent",
-      "type": "—",
-      "def": "({\n  name: baseName,\n  variant = 'outline',\n  size = 16,\n  className = '',\n  style = {},\n  children\n}) => {\n  const name = withVariant(baseName, variant)\n  const ready = useIconsReady(nameOf(name))\n\n  if (children) {\n    return (\n      <svg\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"currentColor\"\n        xmlns=\"http://www.w3.org/2000/svg\"\n        className={`inline-block ${className}`}\n        style={{\n          verticalAlign: 'middle',\n          ...style\n        }}\n      >\n        {children}\n      </svg>\n    )\n  }\n\n  const dimension = normalizeSize(size)\n\n  const svgMarkup = resolveIcon(name)\n\n  if (!svgMarkup) {\n    if (!ready) {\n      return (\n        <span\n          aria-hidden=\"true\"\n          className={`inline-flex items-center justify-center ${className}`}\n          style={{ width: dimension, height: dimension, lineHeight: 0, ...style }}\n        />\n      )\n    }\n    console.warn(`IconLoader \"${name}\" not found in icon set`)\n    return null\n  }\n\n  const sizedMarkup = applySizeToMarkup(svgMarkup, /^\\d+(\\.\\d+)?(px)?$/.test(dimension) ? dimension : '100%')\n\n  return (\n    <span\n      className={`inline-flex items-center justify-center ${className}`}\n      style={{\n        width: dimension,\n        height: dimension,\n        lineHeight: 0,\n        pointerEvents: 'none',\n        ...style\n      }}\n      dangerouslySetInnerHTML={{ __html: sizedMarkup }}\n    />\n  )\n}",
-      "desc": ""
-    },
-    {
-      "prop": "placement",
-      "type": "—",
-      "def": "'bottom-start'",
-      "desc": ""
-    },
-    {
-      "prop": "className",
-      "type": "—",
-      "def": "''",
-      "desc": ""
-    },
-    {
-      "prop": "value",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onChange",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "lastPicked",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onTrigger",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "aria-label",
-      "type": "—",
-      "def": "—",
       "desc": ""
     }
   ],
@@ -10143,26 +10137,6 @@
       "desc": ""
     }
   ],
-  "EyedropPick": [
-    {
-      "prop": "disabled",
-      "type": "—",
-      "def": "false",
-      "desc": ""
-    },
-    {
-      "prop": "sampleColor",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onPick",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    }
-  ],
   "SwatchControls": [
     {
       "prop": "activePaint",
@@ -10204,6 +10178,26 @@
       "prop": "onClear",
       "type": "—",
       "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "sampleColor",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onPick",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "Eyedropper": [
+    {
+      "prop": "disabled",
+      "type": "—",
+      "def": "false",
       "desc": ""
     },
     {
@@ -10370,12 +10364,6 @@
       "prop": "overflow",
       "type": "—",
       "def": "'scroll'",
-      "desc": ""
-    },
-    {
-      "prop": "orientation",
-      "type": "—",
-      "def": "'horizontal'",
       "desc": ""
     },
     {
@@ -10563,38 +10551,6 @@
   ],
   "TABBAR_PILL_INSET": [
     {
-      "prop": "className",
-      "type": "—",
-      "def": "''",
-      "desc": ""
-    },
-    {
-      "prop": "tabs",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "value",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onChange",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "ariaLabel",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    }
-  ],
-  "TABBAR_PILL_TAB": [
-    {
       "prop": "tabs",
       "type": "—",
       "def": "—",
@@ -10637,7 +10593,7 @@
       "desc": ""
     }
   ],
-  "TABBAR_PILL_GAP": [
+  "TABBAR_PILL_TAB": [
     {
       "prop": "tabs",
       "type": "—",
@@ -10681,7 +10637,7 @@
       "desc": ""
     }
   ],
-  "TABBAR_PILL_LABEL_TAB": [
+  "TABBAR_PILL_GAP": [
     {
       "prop": "shape",
       "type": "—",
@@ -10827,7 +10783,7 @@
       "desc": ""
     }
   ],
-  "TABBAR_PILL_SPLIT_GAP": [
+  "TABBAR_PILL_LABEL_TAB": [
     {
       "prop": "iconComponent",
       "type": "—",
@@ -10860,6 +10816,12 @@
     },
     {
       "prop": "type",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "size",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -11515,121 +11477,29 @@
       "desc": ""
     }
   ],
-  "TiltBento": [
-    {
-      "prop": "bodyContent",
-      "type": "—",
-      "def": "null",
-      "desc": ""
-    },
-    {
-      "prop": "overlayOpacity",
-      "type": "—",
-      "def": "60",
-      "desc": ""
-    },
-    {
-      "prop": "alignRight",
-      "type": "—",
-      "def": "false",
-      "desc": ""
-    },
-    {
-      "prop": "enableTilt",
-      "type": "—",
-      "def": "true",
-      "desc": ""
-    },
-    {
-      "prop": "coarseReveal",
-      "type": "—",
-      "def": "'in-view'",
-      "desc": ""
-    },
-    {
-      "prop": "titleClassName",
-      "type": "—",
-      "def": "'kol-sans-heading-01 text-ab-white'",
-      "desc": ""
-    },
-    {
-      "prop": "contentClassName",
-      "type": "—",
-      "def": "'max-w-[384px]'",
-      "desc": ""
-    },
-    {
-      "prop": "imageClassName",
-      "type": "—",
-      "def": "'object-cover object-center'",
-      "desc": ""
-    },
-    {
-      "prop": "contentStackClassName",
-      "type": "—",
-      "def": "'relative z-20 h-full flex flex-col justify-start items-start gap-4 p-6 md:p-8'",
-      "desc": ""
-    },
-    {
-      "prop": "className",
-      "type": "—",
-      "def": "''",
-      "desc": ""
-    },
-    {
-      "prop": "src",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "poster",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "title",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "subtitle",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "description",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "href",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onNavigate",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "buttonLabel",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    }
-  ],
   "Carousel": [
     {
       "prop": "options",
       "type": "—",
       "def": "{ align: 'start', loop: false, dragFree: true, containScroll: 'trimSnaps' }",
+      "desc": ""
+    },
+    {
+      "prop": "slideClassName",
+      "type": "—",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "size",
+      "type": "—",
+      "def": "'md'",
+      "desc": ""
+    },
+    {
+      "prop": "sides",
+      "type": "—",
+      "def": "false",
       "desc": ""
     },
     {
@@ -13013,12 +12883,6 @@
       "desc": ""
     },
     {
-      "prop": "singleOpen",
-      "type": "—",
-      "def": "false",
-      "desc": ""
-    },
-    {
       "prop": "height",
       "type": "—",
       "def": "'60'",
@@ -13086,20 +12950,6 @@
     },
     {
       "prop": "slotStyle",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    }
-  ],
-  "LoaderOverlay": [
-    {
-      "prop": "children",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "loader",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -13511,9 +13361,41 @@
   ],
   "ButtonSplit": [
     {
-      "prop": "items",
+      "prop": "iconOnly",
       "type": "—",
-      "def": "[]",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "ToolSplit": [
+    {
+      "prop": "variant",
+      "type": "—",
+      "def": "'tool'",
+      "desc": ""
+    },
+    {
+      "prop": "filled",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "pressed",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "lit",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "accent",
+      "type": "—",
+      "def": "false",
       "desc": ""
     },
     {
@@ -13541,21 +13423,15 @@
       "desc": ""
     },
     {
+      "prop": "tooltip",
+      "type": "—",
+      "def": "label",
+      "desc": ""
+    },
+    {
       "prop": "className",
       "type": "—",
       "def": "''",
-      "desc": ""
-    },
-    {
-      "prop": "filled",
-      "type": "—",
-      "def": "false",
-      "desc": ""
-    },
-    {
-      "prop": "children",
-      "type": "—",
-      "def": "—",
       "desc": ""
     },
     {
@@ -13565,7 +13441,25 @@
       "desc": ""
     },
     {
+      "prop": "label",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
       "prop": "onClick",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "join",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "items",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -13589,18 +13483,6 @@
       "desc": ""
     },
     {
-      "prop": "variant",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "tone",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
       "prop": "onMenu",
       "type": "—",
       "def": "—",
@@ -13613,49 +13495,19 @@
       "desc": ""
     },
     {
-      "prop": "onRename",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "renameValue",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "iconOnly",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
       "prop": "iconSize",
       "type": "—",
       "def": "—",
       "desc": ""
     },
     {
-      "prop": "pressed",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "tooltip",
+      "prop": "shortcut",
       "type": "—",
       "def": "—",
       "desc": ""
     },
     {
       "prop": "tooltipPlacement",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "aria-label",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -13895,7 +13747,7 @@
     {
       "prop": "controlSize",
       "type": "—",
-      "def": "'md'",
+      "def": "'xs'",
       "desc": ""
     },
     {
@@ -14559,6 +14411,26 @@
       "desc": ""
     }
   ],
+  "A4Pages": [
+    {
+      "prop": "paged",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "children",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "label",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
   "FlipCard": [
     {
       "prop": "defaultFlipped",
@@ -14721,7 +14593,7 @@
       "desc": ""
     }
   ],
-  "ProgressBar": [
+  "Progress": [
     {
       "prop": "value",
       "type": "—",
@@ -15177,6 +15049,12 @@
       "desc": ""
     },
     {
+      "prop": "size",
+      "type": "—",
+      "def": "'sm'",
+      "desc": ""
+    },
+    {
       "prop": "compact",
       "type": "—",
       "def": "false",
@@ -15186,6 +15064,12 @@
       "prop": "lastRule",
       "type": "—",
       "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "dir",
+      "type": "—",
+      "def": "'desc'",
       "desc": ""
     },
     {
@@ -15207,6 +15091,12 @@
       "desc": ""
     },
     {
+      "prop": "footer",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
       "prop": "rowClassName",
       "type": "—",
       "def": "—",
@@ -15214,6 +15104,18 @@
     },
     {
       "prop": "onOpen",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "sort",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onSort",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -15703,7 +15605,7 @@
     {
       "prop": "picker",
       "type": "—",
-      "def": "function ColorPickerPopover(props) {\n  const Build = BUILDS[props.variant] ?? ColorPickerPopoverDefault\n  return <Build {...props} />\n}",
+      "def": "function ColorPickerPopover({ variant, color, onChange, swatches, ...props }) {\n  if (variant === 'swatches') return <ColorPickerPopoverSwatches color={color} swatches={swatches} onChange={onChange} label={props.label} />\n  if (variant === 'panel') return <PopoverSolid color={color} onChange={onChange} {...props} />\n  const s = split(color)\n  return <ColorPicker {...props} color={s.color} opacity={s.opacity} onChange={({ value, opacity }) => onChange?.(join(value, opacity))} />\n}",
       "desc": ""
     },
     {
@@ -15723,7 +15625,7 @@
     {
       "prop": "picker",
       "type": "—",
-      "def": "function ColorPickerPopover(props) {\n  const Build = BUILDS[props.variant] ?? ColorPickerPopoverDefault\n  return <Build {...props} />\n}",
+      "def": "function ColorPickerPopover({ variant, color, onChange, swatches, ...props }) {\n  if (variant === 'swatches') return <ColorPickerPopoverSwatches color={color} swatches={swatches} onChange={onChange} label={props.label} />\n  if (variant === 'panel') return <PopoverSolid color={color} onChange={onChange} {...props} />\n  const s = split(color)\n  return <ColorPicker {...props} color={s.color} opacity={s.opacity} onChange={({ value, opacity }) => onChange?.(join(value, opacity))} />\n}",
       "desc": ""
     },
     {
@@ -15755,7 +15657,7 @@
     {
       "prop": "picker",
       "type": "—",
-      "def": "function ColorPickerPopover(props) {\n  const Build = BUILDS[props.variant] ?? ColorPickerPopoverDefault\n  return <Build {...props} />\n}",
+      "def": "function ColorPickerPopover({ variant, color, onChange, swatches, ...props }) {\n  if (variant === 'swatches') return <ColorPickerPopoverSwatches color={color} swatches={swatches} onChange={onChange} label={props.label} />\n  if (variant === 'panel') return <PopoverSolid color={color} onChange={onChange} {...props} />\n  const s = split(color)\n  return <ColorPicker {...props} color={s.color} opacity={s.opacity} onChange={({ value, opacity }) => onChange?.(join(value, opacity))} />\n}",
       "desc": ""
     },
     {
@@ -15791,7 +15693,7 @@
       "desc": ""
     }
   ],
-  "PaletteBody": [
+  "PaletteGenerator": [
     {
       "prop": "engine",
       "type": "—",
@@ -16544,62 +16446,6 @@
     },
     {
       "prop": "onLabel",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    }
-  ],
-  "StrokePanel": [
-    {
-      "prop": "size",
-      "type": "—",
-      "def": "{}",
-      "desc": ""
-    },
-    {
-      "prop": "onSize",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "side",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onSide",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "end",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onEnd",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "join",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onJoin",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "corners",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -17723,70 +17569,6 @@
       "desc": ""
     }
   ],
-  "EndPointSelect": [
-    {
-      "prop": "start",
-      "type": "—",
-      "def": "false",
-      "desc": ""
-    },
-    {
-      "prop": "className",
-      "type": "—",
-      "def": "''",
-      "desc": ""
-    },
-    {
-      "prop": "end",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onChange",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    }
-  ],
-  "PopoverStroke": [
-    {
-      "prop": "value",
-      "type": "—",
-      "def": "{ style: 'Solid', join: 'miter', miter: 28.96 }",
-      "desc": ""
-    },
-    {
-      "prop": "brushes",
-      "type": "—",
-      "def": "[]",
-      "desc": ""
-    },
-    {
-      "prop": "anchor",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "open",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onClose",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onChange",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    }
-  ],
   "PopoverEffect": [
     {
       "prop": "name",
@@ -17910,130 +17692,6 @@
     },
     {
       "prop": "picker",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    }
-  ],
-  "PopoverPaint": [
-    {
-      "prop": "kind",
-      "type": "—",
-      "def": "'Solid'",
-      "desc": ""
-    },
-    {
-      "prop": "opacity",
-      "type": "—",
-      "def": "100",
-      "desc": ""
-    },
-    {
-      "prop": "anchor",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "open",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onClose",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "placement",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "kinds",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onKind",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "color",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onChange",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "gradient",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "media",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "pattern",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "library",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "swatches",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "slot",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    }
-  ],
-  "PopoverSolid": [
-    {
-      "prop": "opacity",
-      "type": "—",
-      "def": "100",
-      "desc": ""
-    },
-    {
-      "prop": "color",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onChange",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "library",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -18437,24 +18095,6 @@
       "desc": ""
     },
     {
-      "prop": "icon",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "label",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "lit",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
       "prop": "reason",
       "type": "—",
       "def": "—",
@@ -18462,24 +18102,6 @@
     }
   ],
   "RailHeadAct": [
-    {
-      "prop": "icon",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "label",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "lit",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
     {
       "prop": "reason",
       "type": "—",
@@ -20099,6 +19721,656 @@
       "desc": ""
     }
   ],
+  "DatePicker": [
+    {
+      "prop": "groups",
+      "type": "—",
+      "def": "[]",
+      "desc": ""
+    },
+    {
+      "prop": "range",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "placeholder",
+      "type": "—",
+      "def": "'Pick a date'",
+      "desc": ""
+    },
+    {
+      "prop": "icon",
+      "type": "—",
+      "def": "'calendar'",
+      "desc": ""
+    },
+    {
+      "prop": "align",
+      "type": "—",
+      "def": "'end'",
+      "desc": ""
+    },
+    {
+      "prop": "minWidth",
+      "type": "—",
+      "def": "224",
+      "desc": ""
+    },
+    {
+      "prop": "value",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onChange",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "date",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onDate",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "min",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "max",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "label",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "iconComponent",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "compare",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "size",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "ColorPicker": [
+    {
+      "prop": "ch",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "hex",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "hsva",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onHsva",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "Stroke": [
+    {
+      "prop": "variant",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "Bezier": [
+    {
+      "prop": "value",
+      "type": "—",
+      "def": "[]",
+      "desc": ""
+    },
+    {
+      "prop": "closed",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "size",
+      "type": "—",
+      "def": "'sm'",
+      "desc": ""
+    },
+    {
+      "prop": "minPoints",
+      "type": "—",
+      "def": "2",
+      "desc": ""
+    },
+    {
+      "prop": "ariaLabel",
+      "type": "—",
+      "def": "'Path editor'",
+      "desc": ""
+    },
+    {
+      "prop": "className",
+      "type": "—",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "onChange",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "aspect",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "Schedule": [
+    {
+      "prop": "events",
+      "type": "—",
+      "def": "[]",
+      "desc": ""
+    },
+    {
+      "prop": "views",
+      "type": "—",
+      "def": "['day', 'week', 'month', 'timeline']",
+      "desc": ""
+    },
+    {
+      "prop": "className",
+      "type": "—",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "view",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onView",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "date",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onDate",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "today",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "ControlsCard": [
+    {
+      "prop": "size",
+      "type": "—",
+      "def": "'sm'",
+      "desc": ""
+    },
+    {
+      "prop": "stacked",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "className",
+      "type": "—",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "preview",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "options",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "value",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onChange",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "label",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "children",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "Tree": [
+    {
+      "prop": "items",
+      "type": "—",
+      "def": "[]",
+      "desc": ""
+    },
+    {
+      "prop": "defaultOpen",
+      "type": "—",
+      "def": "[]",
+      "desc": ""
+    },
+    {
+      "prop": "size",
+      "type": "—",
+      "def": "'xs'",
+      "desc": ""
+    },
+    {
+      "prop": "as",
+      "type": "—",
+      "def": "'div'",
+      "desc": ""
+    },
+    {
+      "prop": "className",
+      "type": "—",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "selected",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onSelect",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "open",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onOpenChange",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "renderRow",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "Files": [
+    {
+      "prop": "objects",
+      "type": "—",
+      "def": "[]",
+      "desc": ""
+    },
+    {
+      "prop": "view",
+      "type": "—",
+      "def": "'rows'",
+      "desc": ""
+    },
+    {
+      "prop": "urlOf",
+      "type": "—",
+      "def": "(o) => o.url",
+      "desc": ""
+    },
+    {
+      "prop": "size",
+      "type": "—",
+      "def": "'sm'",
+      "desc": ""
+    },
+    {
+      "prop": "height",
+      "type": "—",
+      "def": "360",
+      "desc": ""
+    },
+    {
+      "prop": "className",
+      "type": "—",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "onOpen",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "FolderCount": [
+    {
+      "prop": "className",
+      "type": "—",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "folders",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "files",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "bytes",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "scope",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "note",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "FileRow": [
+    {
+      "prop": "folder",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "size",
+      "type": "—",
+      "def": "'xs'",
+      "desc": ""
+    },
+    {
+      "prop": "depth",
+      "type": "—",
+      "def": "0",
+      "desc": ""
+    },
+    {
+      "prop": "selected",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "current",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "className",
+      "type": "—",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "name",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "thumb",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "icon",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "expanded",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onToggle",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "columns",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onClick",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onDoubleClick",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onContextMenu",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "markKey",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "hit",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "VariablePlayer": [
+    {
+      "prop": "text",
+      "type": "—",
+      "def": "'Variable'",
+      "desc": ""
+    },
+    {
+      "prop": "min",
+      "type": "—",
+      "def": "300",
+      "desc": ""
+    },
+    {
+      "prop": "max",
+      "type": "—",
+      "def": "900",
+      "desc": ""
+    },
+    {
+      "prop": "italic",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "className",
+      "type": "—",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "fontFamily",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "VariableLoader": [
+    {
+      "prop": "axes",
+      "type": "—",
+      "def": "[{ tag: 'wght', label: 'Weight', min: 100, max: 900, value: 400 }]",
+      "desc": ""
+    },
+    {
+      "prop": "text",
+      "type": "—",
+      "def": "'Quiet harbours keep the old boats.'",
+      "desc": ""
+    },
+    {
+      "prop": "emptyText",
+      "type": "—",
+      "def": "'Drop a font here'",
+      "desc": ""
+    },
+    {
+      "prop": "className",
+      "type": "—",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "src",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "name",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "GlyphMetrics": [
+    {
+      "prop": "fontStyle",
+      "type": "—",
+      "def": "'normal'",
+      "desc": ""
+    },
+    {
+      "prop": "fontWeight",
+      "type": "—",
+      "def": "400",
+      "desc": ""
+    },
+    {
+      "prop": "glyphs",
+      "type": "—",
+      "def": "'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789&?!'",
+      "desc": ""
+    },
+    {
+      "prop": "initialGlyph",
+      "type": "—",
+      "def": "'a'",
+      "desc": ""
+    },
+    {
+      "prop": "className",
+      "type": "—",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "fontFamily",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
   "StackHero": [
     {
       "prop": "sizes",
@@ -20974,74 +21246,6 @@
     },
     {
       "prop": "footer",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    }
-  ],
-  "Card": [
-    {
-      "prop": "footPad",
-      "type": "—",
-      "def": "'pt-4'",
-      "desc": ""
-    },
-    {
-      "prop": "className",
-      "type": "—",
-      "def": "''",
-      "desc": ""
-    },
-    {
-      "prop": "title",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "tabs",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "tab",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onTab",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "controls",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onExpand",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "footLeft",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "footRight",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "children",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -22225,17 +22429,23 @@
       "desc": ""
     }
   ],
-  "SegmentBar": [
+  "ProportionBar": [
     {
       "prop": "segments",
       "type": "—",
-      "def": "—",
+      "def": "[]",
       "desc": ""
     },
     {
-      "prop": "total",
+      "prop": "height",
       "type": "—",
-      "def": "—",
+      "def": "8",
+      "desc": ""
+    },
+    {
+      "prop": "className",
+      "type": "—",
+      "def": "''",
       "desc": ""
     }
   ],
@@ -22304,26 +22514,6 @@
       "prop": "height",
       "type": "—",
       "def": "72",
-      "desc": ""
-    },
-    {
-      "prop": "className",
-      "type": "—",
-      "def": "''",
-      "desc": ""
-    }
-  ],
-  "ProportionBar": [
-    {
-      "prop": "segments",
-      "type": "—",
-      "def": "[]",
-      "desc": ""
-    },
-    {
-      "prop": "height",
-      "type": "—",
-      "def": "8",
       "desc": ""
     },
     {
@@ -22422,6 +22612,134 @@
     },
     {
       "prop": "mainHost",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "DashboardWall": [
+    {
+      "prop": "lanes",
+      "type": "—",
+      "def": "[]",
+      "desc": ""
+    },
+    {
+      "prop": "working",
+      "type": "—",
+      "def": "'doing'",
+      "desc": ""
+    },
+    {
+      "prop": "done",
+      "type": "—",
+      "def": "'done'",
+      "desc": ""
+    },
+    {
+      "prop": "events",
+      "type": "—",
+      "def": "[]",
+      "desc": ""
+    },
+    {
+      "prop": "projects",
+      "type": "—",
+      "def": "[]",
+      "desc": ""
+    },
+    {
+      "prop": "late",
+      "type": "—",
+      "def": "{}",
+      "desc": ""
+    },
+    {
+      "prop": "signedOut",
+      "type": "—",
+      "def": "[]",
+      "desc": ""
+    },
+    {
+      "prop": "pages",
+      "type": "—",
+      "def": "[]",
+      "desc": ""
+    },
+    {
+      "prop": "className",
+      "type": "—",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "pulse",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onSignIn",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onAdd",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onEdit",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onMove",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onRemove",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onToggle",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onPage",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "status",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "wallMode",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onWallMode",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "now",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -22532,6 +22850,12 @@
     },
     {
       "prop": "on",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onClick",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -22847,7 +23171,7 @@
     {
       "prop": "size",
       "type": "—",
-      "def": "'md'",
+      "def": "'xs'",
       "desc": ""
     },
     {
@@ -23263,6 +23587,12 @@
   ],
   "LinkPreview": [
     {
+      "prop": "links",
+      "type": "—",
+      "def": "'.kol-sheet a[href]'",
+      "desc": ""
+    },
+    {
       "prop": "root",
       "type": "—",
       "def": "—",
@@ -23270,6 +23600,12 @@
     },
     {
       "prop": "cardFor",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "bounds",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -23768,80 +24104,6 @@
     },
     {
       "prop": "onChange",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    }
-  ],
-  "Toggle": [
-    {
-      "prop": "horizontal",
-      "type": "—",
-      "def": "false",
-      "desc": ""
-    },
-    {
-      "prop": "size",
-      "type": "—",
-      "def": "'md'",
-      "desc": ""
-    },
-    {
-      "prop": "padding",
-      "type": "—",
-      "def": "4",
-      "desc": ""
-    },
-    {
-      "prop": "momentary",
-      "type": "—",
-      "def": "false",
-      "desc": ""
-    },
-    {
-      "prop": "color",
-      "type": "—",
-      "def": "'var(--kol-ctl-led-red)'",
-      "desc": ""
-    },
-    {
-      "prop": "blink",
-      "type": "—",
-      "def": "false",
-      "desc": ""
-    },
-    {
-      "prop": "blinkPeriodMs",
-      "type": "—",
-      "def": "500",
-      "desc": ""
-    },
-    {
-      "prop": "forceLit",
-      "type": "—",
-      "def": "false",
-      "desc": ""
-    },
-    {
-      "prop": "value",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onChange",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "label",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onLongPress",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -34785,6 +35047,232 @@
       "desc": ""
     }
   ],
+  "PhoneButton": [
+    {
+      "prop": "pressed",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "ground",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "disabled",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "className",
+      "type": "—",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "icon",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "label",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onClick",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "PhoneTopBar": [
+    {
+      "prop": "prevLabel",
+      "type": "—",
+      "def": "'Previous'",
+      "desc": ""
+    },
+    {
+      "prop": "nextLabel",
+      "type": "—",
+      "def": "'Next'",
+      "desc": ""
+    },
+    {
+      "prop": "more",
+      "type": "—",
+      "def": "[]",
+      "desc": ""
+    },
+    {
+      "prop": "title",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "sub",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onName",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "nameLabel",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onStep",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "primary",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "PhoneRail": [
+    {
+      "prop": "rest",
+      "type": "—",
+      "def": "'half'",
+      "desc": ""
+    },
+    {
+      "prop": "catalog",
+      "type": "—",
+      "def": "null",
+      "desc": ""
+    },
+    {
+      "prop": "bottomClear",
+      "type": "—",
+      "def": "91",
+      "desc": ""
+    },
+    {
+      "prop": "label",
+      "type": "—",
+      "def": "'Settings'",
+      "desc": ""
+    },
+    {
+      "prop": "onRest",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "head",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "tabs",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onCloseCatalog",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "top",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "children",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "PhoneCatalog": [
+    {
+      "prop": "backLabel",
+      "type": "—",
+      "def": "'All'",
+      "desc": ""
+    },
+    {
+      "prop": "closeLabel",
+      "type": "—",
+      "def": "'Done'",
+      "desc": ""
+    },
+    {
+      "prop": "rows",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "title",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onPicked",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onClose",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "PhoneHoldButton": [
+    {
+      "prop": "rows",
+      "type": "—",
+      "def": "[]",
+      "desc": ""
+    },
+    {
+      "prop": "hold",
+      "type": "—",
+      "def": "450",
+      "desc": ""
+    },
+    {
+      "prop": "label",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "icon",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
   "AppCarousel": [
     {
       "prop": "large",
@@ -37203,6 +37691,12 @@
       "desc": ""
     },
     {
+      "prop": "invites",
+      "type": "—",
+      "def": "true",
+      "desc": ""
+    },
+    {
       "prop": "account",
       "type": "—",
       "def": "—",
@@ -37746,188 +38240,6 @@
     },
     {
       "prop": "notFound",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    }
-  ],
-  "DiagonalMarqueeRiver": [
-    {
-      "prop": "items",
-      "type": "—",
-      "def": "[]",
-      "desc": ""
-    },
-    {
-      "prop": "colCount",
-      "type": "—",
-      "def": "4",
-      "desc": ""
-    },
-    {
-      "prop": "columnSpeeds",
-      "type": "—",
-      "def": "[28, 38, 22, 34]",
-      "desc": ""
-    },
-    {
-      "prop": "gap",
-      "type": "—",
-      "def": "24",
-      "desc": ""
-    },
-    {
-      "prop": "height",
-      "type": "—",
-      "def": "'300vh'",
-      "desc": ""
-    },
-    {
-      "prop": "rotate",
-      "type": "—",
-      "def": "-15",
-      "desc": ""
-    },
-    {
-      "prop": "scale",
-      "type": "—",
-      "def": "1.3",
-      "desc": ""
-    },
-    {
-      "prop": "shuffle",
-      "type": "—",
-      "def": "false",
-      "desc": ""
-    },
-    {
-      "prop": "renderItem",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    }
-  ],
-  "PriceDisplay": [
-    {
-      "prop": "currency",
-      "type": "—",
-      "def": "'EUR'",
-      "desc": ""
-    },
-    {
-      "prop": "locale",
-      "type": "—",
-      "def": "'de-DE'",
-      "desc": ""
-    },
-    {
-      "prop": "amount",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "secondary",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    }
-  ],
-  "PrintsGrid": [
-    {
-      "prop": "prints",
-      "type": "—",
-      "def": "[]",
-      "desc": ""
-    },
-    {
-      "prop": "title",
-      "type": "—",
-      "def": "'All Prints'",
-      "desc": ""
-    },
-    {
-      "prop": "shuffle",
-      "type": "—",
-      "def": "true",
-      "desc": ""
-    },
-    {
-      "prop": "className",
-      "type": "—",
-      "def": "''",
-      "desc": ""
-    },
-    {
-      "prop": "filterGroups",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onCardClick",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "activeSlug",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "ctaSlot",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    }
-  ],
-  "PrintBuyButton": [
-    {
-      "prop": "layout",
-      "type": "—",
-      "def": "'row'",
-      "desc": ""
-    },
-    {
-      "prop": "size",
-      "type": "—",
-      "def": "'md'",
-      "desc": ""
-    },
-    {
-      "prop": "showPrice",
-      "type": "—",
-      "def": "true",
-      "desc": ""
-    },
-    {
-      "prop": "buyLabel",
-      "type": "—",
-      "def": "'Buy'",
-      "desc": ""
-    },
-    {
-      "prop": "podLabel",
-      "type": "—",
-      "def": "'Order Print'",
-      "desc": ""
-    },
-    {
-      "prop": "comingSoonLabel",
-      "type": "—",
-      "def": "'Coming Soon'",
-      "desc": ""
-    },
-    {
-      "prop": "className",
-      "type": "—",
-      "def": "''",
-      "desc": ""
-    },
-    {
-      "prop": "print",
       "type": "—",
       "def": "—",
       "desc": ""

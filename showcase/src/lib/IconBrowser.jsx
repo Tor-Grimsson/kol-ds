@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { ContentFilters, ContentCollection, ContentRow, ToggleGroup, Dropdown, Divider, IconPlate, Toggle, TabsRow, Tooltip, Slider, ToggleCheckbox, Menu, MenuRow, MenuDivider } from '@kolkrabbi/kol-component'
+import { ContentFilters, ContentCollection, ContentRow, ToggleGroup, Dropdown, Divider, IconPlate, Toggle, TabsRow, Tooltip, Slider, Checkbox, Menu, MenuRow, MenuDivider } from '@kolkrabbi/kol-component'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 
 /* taxonomy-ok: organism — an icon set's browser: the filter row with its size · ground · guide · LIST / GRID controls over the collection */
@@ -68,7 +68,7 @@ function Glyph({ item, size }) {
 function Check({ item, selected, onPick }) {
   return (
     <div className="kol-frame-control kol-frame-control--top-left">
-      <ToggleCheckbox variant="media" checked={selected} onChange={() => {}} onClick={(e) => { e.preventDefault(); e.stopPropagation(); onPick(item.name, e) }} aria-label={`Select ${item.name}`} />
+      <Checkbox variant="media" checked={selected} onChange={() => {}} onClick={(e) => { e.preventDefault(); e.stopPropagation(); onPick(item.name, e) }} aria-label={`Select ${item.name}`} />
     </div>
   )
 }
@@ -256,7 +256,7 @@ export default function IconBrowser({ items = [], filterGroups, title = 'Icons',
           {labelToggle && <Toggle icon="font-01" label="Labels" title="Names under the plates" pressed={labels} onChange={setLabels} size="md" />}
           {selectable && <Toggle icon="pointer" label="Select" title="Select plates — click, shift-click a range, Escape clears" pressed={selecting} onChange={setSelecting} size="md" />}
           {selectable && (selecting || selected.length > 0) && <span className="kol-mono-12 text-meta tabular-nums">{selected.length} selected</span>}
-          {selectable && selecting && <ToggleCheckbox label="All shown" checked={allShown} onChange={(on) => setSelected(on ? [...new Set([...selected, ...visible])] : selected.filter((n) => !visibleSet.has(n)))} />}
+          {selectable && selecting && <Checkbox label="All shown" checked={allShown} onChange={(on) => setSelected(on ? [...new Set([...selected, ...visible])] : selected.filter((n) => !visibleSet.has(n)))} />}
           <Divider variant="vertical" />
           <TabsRow variant="text" tabs={LAYOUTS} value={layout} onChange={setLayout} tracked className="gap-6" />
           {actions && <><Divider variant="vertical" />{actions}</>}

@@ -15,7 +15,7 @@ export default function PopoverTypeSettingsPreview() {
   const patch = (p) => setLayer((l) => ({ ...l, ...p }))
   return (
     <>
-      <span ref={setAnchor}><Button pressed={open} onClick={() => setOpen(!open)}>Type settings</Button></span>
+      <span ref={setAnchor}><Button aria-expanded={open} onClick={() => setOpen(!open)}>Type settings</Button></span>
       <PopoverTypeSettings anchor={anchor} open={open} onClose={() => setOpen(false)} layer={layer} set={(k, v) => patch({ [k]: v })} patch={patch}
         features={{ ...FEATURES, on: (tag) => !!layer.features?.[tag] }} cases={CASES} picker={PopoverSolid}
         preview={{ text: layer.text, style: { fontWeight: layer.weight ?? 600, textAlign: layer.textAlign } }}

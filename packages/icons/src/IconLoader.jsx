@@ -4,10 +4,11 @@
  * @param {string}            name                 the icon
  * @param {number|string}     [size=16]            its width and height
  * @param {'outline'|'solid'} [variant='outline']  lined, or filled when the icon has a filled one
+ * @param {'large'}           [scale]              a larger drawing in the same size, when the icon has one: play and pause
  * @param {ReactNode}         [children]           your own SVG paths in place of a KOL icon
  * @param {string}            [className]          extra classes
  */
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { setOf } from './iconNames.js'
 import ALIASES from './aliases.json'
 
@@ -74,7 +75,7 @@ export const registerIcons = (globMap) => {
   }
 }
 
-export const RENAMED_ICONS = { overlap: 'transparency', customize: 'settings-sliders', rack: 'columns', 'flask-round': 'lab-flask', 'flask-conical': 'lab-conical', beaker: 'lab-beaker', 'cube-dashed-02': 'cube-dashed', 'select-frame-02': 'select-frame', 'kanban-02': 'kanban', 'calendar-02': 'calendar', 'direction-opposite': 'swap', 'nav-rack': 'columns', 'lines-three': 'hamburger', 'tr-right': 'play', 'tr-pause': 'pause', 'tr-inf': 'loop', 'tr-carets': 'reverse', 'tr-skip': 'skip-start', 'tr-rew': 'rewind', 'tr-fwd': 'fast-forward', 'skip-back-bold': 'step-back', 'skip-forward-bold': 'step-forward' }
+export const RENAMED_ICONS = { preview: 'play-large', 'preview-solid': 'play-large-solid', 'preview-pause': 'pause-large', 'preview-pause-solid': 'pause-large-solid', overlap: 'transparency', customize: 'settings-sliders', rack: 'columns', 'flask-round': 'lab-flask', 'flask-conical': 'lab-conical', beaker: 'lab-beaker', 'cube-dashed-02': 'cube-dashed', 'select-frame-02': 'select-frame', 'kanban-02': 'kanban', 'calendar-02': 'calendar', 'direction-opposite': 'swap', 'nav-rack': 'columns', 'lines-three': 'hamburger', 'tr-right': 'play', 'tr-pause': 'pause', 'tr-inf': 'loop', 'tr-carets': 'reverse', 'tr-skip': 'skip-start', 'tr-rew': 'rewind', 'tr-fwd': 'fast-forward', 'skip-back-bold': 'step-back', 'skip-forward-bold': 'step-forward' }
 
 export { ALIASES }
 const nameOf = (name) => RENAMED_ICONS[name] ?? ALIASES[name] ?? name
@@ -116,6 +117,13 @@ const applySizeToMarkup = (markup, sizeValue) => {
   })
 }
 
+const withScale = (name, scale) => {
+  if (scale !== 'large' || !name) return name
+  const base = nameOf(name)
+  const large = base.endsWith('-solid') ? `${base.slice(0, -6)}-large-solid` : `${base}-large`
+  return setOf(large) ? large : name
+}
+
 const withVariant = (name, variant) => {
   if (variant !== 'solid' || !name || name.endsWith('-solid')) return name
   const solid = `${nameOf(name)}-solid`
@@ -125,13 +133,17 @@ const withVariant = (name, variant) => {
 const IconLoader = ({
   name: baseName,
   variant = 'outline',
+  scale,
   size = 16,
   className = '',
   style = {},
   children
 }) => {
-  const name = withVariant(baseName, variant)
+  const name = withVariant(withScale(baseName, scale), variant)
   const ready = useIconsReady(nameOf(name))
+  const dimension = normalizeSize(size)
+  const svgMarkup = children ? null : resolveIcon(name)
+  const html = useMemo(() => svgMarkup && { __html: applySizeToMarkup(svgMarkup, /^\d+(\.\d+)?(px)?$/.test(dimension) ? dimension : '100%') }, [svgMarkup, dimension])
 
   if (children) {
     return (
@@ -152,10 +164,6 @@ const IconLoader = ({
     )
   }
 
-  const dimension = normalizeSize(size)
-
-  const svgMarkup = resolveIcon(name)
-
   if (!svgMarkup) {
     if (!ready) {
       return (
@@ -170,8 +178,6 @@ const IconLoader = ({
     return null
   }
 
-  const sizedMarkup = applySizeToMarkup(svgMarkup, /^\d+(\.\d+)?(px)?$/.test(dimension) ? dimension : '100%')
-
   return (
     <span
       className={`inline-flex items-center justify-center ${className}`}
@@ -182,7 +188,7 @@ const IconLoader = ({
         pointerEvents: 'none',
         ...style
       }}
-      dangerouslySetInnerHTML={{ __html: sizedMarkup }}
+      dangerouslySetInnerHTML={html}
     />
   )
 }

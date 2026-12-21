@@ -58,7 +58,7 @@ Default and Kolbox are the two Styles; Settings (⌘ + ,) puts a site in one, `d
 | accent | `--kol-accent-primary` | `#0d99ff` | `#0c8ce9` | `#0d99ff` | `#0c8ce9` |
 | on-accent | `--kol-accent-on-primary` | `#ffffff` | `#ffffff` | `#ffffff` | `#ffffff` |
 | tool-canvas | `--kol-ui-canvas` | `#f2f2f2` | `#393939` | `#f2f2f2` | `#393939` |
-| tool-field | `--kol-ui-field` | `#f2f2f2` | `#ffffff0f` | `#f2f2f2` | `#ffffff0f` |
+| tool-field | `--kol-ui-field` | `#f2f2f2` | `#353535` | `#f2f2f2` | `#353535` |
 | tool-line | `--kol-ui-line` | `#e6e6e6` | `#444444` | `#e6e6e6` | `#444444` |
 | tool-selected | `--kol-ui-selected` | `#0100ef` | `#000010d` | `#0100ef` | `#000010d` |
 | danger | `--kol-status-danger` | `#9d0006` | `#fb5f4c` | `#9d0006` | `#fb5f4c` |

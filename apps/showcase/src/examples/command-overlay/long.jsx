@@ -10,13 +10,13 @@ const ROWS = [
   ...['Black', 'White', 'Ink', 'Paper', 'Accent', 'Error', 'Success', 'Warning'].map((c) => ({ id: `color-${c}`, label: c, group: 'Colors', icon: 'palette' })),
 ]
 
-export default function CommandOverlayLong() {
+export default function Example() {
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState('')
   const q = query.toLowerCase()
   return (
     <>
-      <Button size="md" variant="secondary" iconLeft="search" onClick={() => setOpen(true)}>Find a style</Button>
+      <Button size="md" variant="primary" iconLeft="search" onClick={() => setOpen(true)}>Find a style</Button>
       <CommandOverlay open={open} onClose={() => { setOpen(false); setQuery('') }} query={query} onQueryChange={setQuery}
         suggestions={ROWS} results={ROWS.filter((r) => r.label.toLowerCase().includes(q))} onSelect={() => {}} placeholder="Search fonts and colors" />
     </>

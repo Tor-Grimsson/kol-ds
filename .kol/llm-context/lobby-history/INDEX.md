@@ -26,6 +26,9 @@ Newest first, as they stood in the ledger. 39 tickets in `done/` never had a row
 
 | | Entry | About | Staged | Closed | State |
 |---|---|---|---|---|---|
+| 🟢 | [PagesSearchAndFindBar](done/PagesSearchAndFindBar.md) | **kol-fxr** — LeftRail's Pages has no search icon with one page; RailFind lacks the line under it, Figma's spacing and the `settings-sliders-vertical` icon | 2026-12-19 | 2026-12-19 | `closed` 2026-12-19 — kol-component 0.459.0 |
+| 🟢 | [SplitArrowGreyWhenOpen](done/SplitArrowGreyWhenOpen.md) | **kol-fxr** — a joined ButtonSplit's open arrow is the accent tint; the user wants the grey its `primary` tone opens with | 2026-12-19 | 2026-12-19 | `closed` 2026-12-19 — kol-theme 0.300.0 |
+| 🟢 | [MenuButtonKeepsItsFill](done/MenuButtonKeepsItsFill.md) | **kol-fxr** — a Button that opens a menu and has no `variant` loses its fill on hover: the hover rule falls back to transparent, the rest rule to `--kol-ui-field` | 2026-12-19 | 2026-12-19 | `closed` 2026-12-19 — kol-theme 0.300.0 |
 | 🟢 | [FxrTextAndHoverAfterRelease](done/FxrTextAndHoverAfterRelease.md) | **kol-fxr** — six looks 0.298.0 changed in fxr | 2026-12-19 | 2026-12-19 | `closed` 2026-12-19 — kol-theme 0.299.0 |
 | 🟢 | [FolioResumeApplications](done/FolioResumeApplications.md) | **kol-website** — Folio's Resume gets the PDF button and the applications | 2026-12-17 | 2026-12-19 | `closed` 2026-12-19 — kol-folio 0.16.0 |
 | 🟢 | [BrowseViewSwitchLook](done/BrowseViewSwitchLook.md) | **kol-fxr** — BrowseControls' grid or list switch drawn as joined icons | 2026-12-19 | 2026-12-19 | `closed` 2026-12-19 — kol-component 0.458.0 ToggleGroup `icons`, kol-shell 0.175.0 |

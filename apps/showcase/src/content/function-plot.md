@@ -1,7 +1,7 @@
 ---
 title: FunctionPlot
 description: A function drawn over one loop, with a cursor where the loop is now.
-related: [Knob, XYPad]
+related: [ControlKnob, XYPad]
 source: packages/component/src/atoms/FunctionPlot.jsx
 parts:
   - FunctionPlot

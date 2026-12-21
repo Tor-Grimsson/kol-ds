@@ -3,7 +3,7 @@ import { Button } from '@kolkrabbi/kol-component'
 export const title = 'Size'
 export const text = 'The default is `xs`. 28 is for the actions at the top of a page.'
 
-export default function ButtonSize() {
+export default function Example() {
   return (
     <div className="flex flex-wrap items-center justify-center gap-3">
       <Button variant="outline" size="xs">24</Button>

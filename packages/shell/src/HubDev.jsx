@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { PageHeader, TabsRow } from '@kolkrabbi/kol-component'
+import { SectionText, TabsRow } from '@kolkrabbi/kol-component'
 import PageShell from './PageShell.jsx'
 
 /* taxonomy-ok: organism — nests PageShell (relative) + kol-component's PageHeader / TabsRow */
@@ -32,7 +32,7 @@ export default function HubDev({ tabs = [], title = 'Dev', subtitle = 'Experimen
 
   return (
     <PageShell className="gap-6">
-      <PageHeader level="app" title={title} subtitle={subtitle} />
+      <SectionText level="app" headline={title} body={subtitle} />
       {tabs.length > 1 && (
         <TabsRow variant="chip" tabs={tabs.map(({ value, label }) => ({ value, label }))} value={active?.value} onChange={pick} ariaLabel={title} />
       )}

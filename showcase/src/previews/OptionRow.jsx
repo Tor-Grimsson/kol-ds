@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { OptionRow, Tag, ToggleCheckbox } from '@kolkrabbi/kol-component'
+import { OptionRow, Tag, Checkbox } from '@kolkrabbi/kol-component'
 
 export const stage = 'sm'
 
@@ -22,8 +22,8 @@ export function examples({ size = 'md' }) {
       <OptionRow size={size} icon="file" label="olina-productions-og.png" />
       <OptionRow size={size} icon="file" label="Poster" description="Drafts, Edited 2h ago" />
       <OptionRow size={size} data-preview="filter" label={<Tag variant="tertiary" hash={false}>Type:</Tag>} hint="Filter by resource type" />
-      <OptionRow height={24} leadingLabelled leading={<ToggleCheckbox checked={on} onChange={setOn} aria-label="Blur on" />} label="Blur" />
-      <OptionRow height={28} leadingLabelled leading={<ToggleCheckbox checked={on} onChange={setOn} aria-label="Drop shadow on" />} label="Drop shadow" />
+      <OptionRow height={24} leadingLabelled leading={<Checkbox checked={on} onChange={setOn} aria-label="Blur on" />} label="Blur" />
+      <OptionRow height={28} leadingLabelled leading={<Checkbox checked={on} onChange={setOn} aria-label="Drop shadow on" />} label="Drop shadow" />
       <OptionRow height={56} leading={<span className="block size-10 rounded-[var(--kol-radius-4)] bg-oq-16" />} label="Phone, portrait" description="1080 by 1920" />
     </div>
   )

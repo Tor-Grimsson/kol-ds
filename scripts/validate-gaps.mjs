@@ -196,7 +196,7 @@ const queue = [...SEEDS]
 let failed = null
 try {
   if (!(await waitFor(`${BASE}/`))) throw new Error('showcase dev server did not start')
-  const browser = await chromium.launch()
+  const browser = await chromium.launch().catch(() => chromium.launch({ channel: 'chrome' }))
   const ctx = await browser.newContext(PHONE ? { viewport: SIZE.phone, isMobile: true, hasTouch: true, deviceScaleFactor: 2 } : { viewport: SIZE.desktop })
   let busy = 0
   let done = 0

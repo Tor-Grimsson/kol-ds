@@ -117,6 +117,7 @@ A component's ground or line names a role. The skin sets the value in `packages/
 
 | Role | Utility | What it is |
 |---|---|---|
+| `--kol-ui-base` | none | the solid color every dark fill below is mixed over, so nothing shows through a fill |
 | `--kol-ui-field` | `bg-ui-field` | a filled part at rest: a button, an input, a cell, a well |
 | `--kol-ui-field-hover` | `bg-ui-field-hover` | its hover |
 | `--kol-ui-field-strong` | `bg-ui-field-strong` | a stronger fill, or the picked cell in a track |
@@ -144,7 +145,7 @@ One set for every Style and mode, set once on `:root` in `packages/theme/kol-col
 
 `--kol-status-danger` reads `--ui-error`.
 
-`--kol-status-starred` is a starred item's star (`Toggle tone="starred"`, the stars of `FileTable`, `FolderCard`, `ContentCard` and `MobileFileRow`): `#B57614` (`--kol-base-kolbox-yellow-618`) in light, `#FABD2F` (`--kol-base-kolbox-yellow-832`) in dark, in every theme. It is a meaning, not an accent (ticket StarredColourRole).
+`--kol-status-starred` is a starred item's star (`Toggle color="starred"`, the stars of `FileTable`, `FolderCard`, `ContentCard` and `MobileFileRow`): `#B57614` (`--kol-base-kolbox-yellow-618`) in light, `#FABD2F` (`--kol-base-kolbox-yellow-832`) in dark, in every theme. It is a meaning, not an accent (ticket StarredColourRole).
 
 ## Known gap
 

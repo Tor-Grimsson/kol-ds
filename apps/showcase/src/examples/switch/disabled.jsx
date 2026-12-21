@@ -2,7 +2,7 @@ import { Switch } from '@kolkrabbi/kol-component'
 
 export const title = 'Disabled'
 
-export default function SwitchDisabled() {
+export default function Example() {
   return (
     <div className="flex flex-col gap-3">
       <Switch disabled label="Share with the team" />

@@ -4,7 +4,7 @@ import { Button, ButtonGroup } from '@kolkrabbi/kol-component'
 export const title = 'ButtonGroup'
 export const text = 'Buttons that belong together stand in a ButtonGroup. It has a page of its own, with the split button.'
 
-export default function ButtonGroupOfButtons() {
+export default function Example() {
   return (
     <div className="flex flex-col items-center gap-4">
       <ButtonGroup>

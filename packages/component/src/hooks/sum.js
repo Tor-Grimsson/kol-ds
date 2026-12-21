@@ -45,3 +45,10 @@ export function readSum(text) {
   const v = expr()
   return i === tokens.length && Number.isFinite(v) ? v : null
 }
+
+/**
+ * onSum — an Input's `onCommit` that hands over a number: what was typed is read as a sum, text that is none is dropped.
+ *
+ * @param {Function} [fn] `(number)`
+ */
+export const onSum = (fn) => (text) => { const n = readSum(text); if (n != null) fn?.(n) }

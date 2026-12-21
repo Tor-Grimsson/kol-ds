@@ -1,5 +1,5 @@
 import { Divider } from '@kolkrabbi/kol-component'
-import Toggle from '../switches/Toggle.jsx'
+import LedToggle from '../switches/LedToggle.jsx'
 import LabeledJack from '../indicators/LabeledJack.jsx'
 import { ModuleCvKnob, ModuleIconSelect } from './ModuleGeneratorsParts.jsx'
 
@@ -29,9 +29,9 @@ export default function ModuleRadialGen({ jack: Jack, words = {}, shapes, waves,
           <ModuleCvKnob jack={Jack} port="res" moduleId={id} active={resConn} signalRef={resInRef} value={resolution} onChange={onResolutionChange} label={words.res} />
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8, paddingTop: 4 }}>
-          <Toggle value={fill} onChange={onFillChange} label={words.fil} size="sm" horizontal />
-          <Toggle value={grid} onChange={onGridChange} label={words.grd} size="sm" horizontal />
-          <Toggle value={aspectLock} onChange={onAspectLockChange} label={words._11} size="sm" horizontal />
+          <LedToggle value={fill} onChange={onFillChange} label={words.fil} size="sm" horizontal />
+          <LedToggle value={grid} onChange={onGridChange} label={words.grd} size="sm" horizontal />
+          <LedToggle value={aspectLock} onChange={onAspectLockChange} label={words._11} size="sm" horizontal />
         </div>
       </div>
 
@@ -44,9 +44,9 @@ export default function ModuleRadialGen({ jack: Jack, words = {}, shapes, waves,
           <ModuleCvKnob jack={Jack} port="lfoFrq" moduleId={id} active={lfoFrqConn} signalRef={lfoFrqInRef} value={lfoFrequency} onChange={onLfoFrequencyChange} label={words.frq} />
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8, paddingTop: 4 }}>
-          <Toggle value={lfoSync} onChange={onLfoSyncChange} label={words.syn} size="sm" horizontal />
-          <Toggle value={mirrorX} onChange={onMirrorXChange} label={words.symX} size="sm" horizontal />
-          <Toggle value={mirrorY} onChange={onMirrorYChange} label={words.symY} size="sm" horizontal />
+          <LedToggle value={lfoSync} onChange={onLfoSyncChange} label={words.syn} size="sm" horizontal />
+          <LedToggle value={mirrorX} onChange={onMirrorXChange} label={words.symX} size="sm" horizontal />
+          <LedToggle value={mirrorY} onChange={onMirrorYChange} label={words.symY} size="sm" horizontal />
         </div>
       </div>
 

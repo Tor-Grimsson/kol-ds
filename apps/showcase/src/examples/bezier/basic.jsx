@@ -9,7 +9,7 @@ const WAVE = [
   { x: 1, y: 0.5, hl: { x: -0.12, y: 0.3 } },
 ]
 
-export default function BezierBasic() {
+export default function Example() {
   const [points, setPoints] = useState(WAVE)
   return (
     <div className="h-72 w-full">

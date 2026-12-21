@@ -410,7 +410,7 @@ function VectorStrip({ tool, bending, onTool, onExit }) {
         <span key={g} className="flex items-center gap-1">
           {g > 0 && <Divider variant="vertical" height={20} color="var(--kol-ui-line)" className="mx-1" />}
           {group.map((t) => (
-            <Button key={t.id} variant={lit(t.id) ? 'secondary' : 'ghost'} aria-pressed={lit(t.id)} data-vector-tool-button={t.id} onClick={() => onTool(t.id)}>
+            <Button key={t.id} variant={lit(t.id) ? 'primary' : 'ghost'} aria-pressed={lit(t.id)} data-vector-tool-button={t.id} onClick={() => onTool(t.id)}>
               <IconLoader name={t.icon} size={16} />{t.label}
             </Button>
           ))}
@@ -418,7 +418,7 @@ function VectorStrip({ tool, bending, onTool, onExit }) {
       ))}
       <Divider variant="vertical" height={20} color="var(--kol-ui-line)" className="mx-1" />
       <span ref={moreRef} className="flex">
-        <Button variant={tool === 'width' ? 'secondary' : 'ghost'} aria-haspopup="menu" aria-expanded={more} data-vector-tool-button="more" onClick={() => setMore((o) => !o)}>
+        <Button variant={tool === 'width' ? 'primary' : 'ghost'} aria-haspopup="menu" aria-expanded={more} data-vector-tool-button="more" onClick={() => setMore((o) => !o)}>
           More<IconLoader name="chevron-down" size={12} />
         </Button>
       </span>

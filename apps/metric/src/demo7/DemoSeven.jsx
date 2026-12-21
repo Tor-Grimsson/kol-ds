@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Button, Dropdown, Tooltip, Input, SettingsPanel, SettingsRow, SettingsChoice, Checkbox, SettingsMulti, ShortcutsOverlay, CommandOverlay, IconFrame, SettingsSections, MenuFilter, MenuDatePicker, MenuMore } from '@kolkrabbi/kol-component'
+import { Button, ButtonBase, Checkbox, CommandOverlay, MenuDropdown, IconFrame, Input, LabeledControl, DatePicker, MenuFilter, MenuMore, SettingsMulti, SettingsPanel, SettingsSections, ShortcutsOverlay, Tooltip } from '@kolkrabbi/kol-component'
 import { ModalDialog } from '@kolkrabbi/kol-component'
 import { IconIdentity } from '@kolkrabbi/kol-identity'
 import MetricStats, { seriesFor, METRICS } from './TopStats.jsx'
@@ -153,10 +153,10 @@ export default function DemoSeven({ eight = false, nine = false, ten = false, el
             <span className="text-[var(--kol-ui-meta-ink,var(--kol-oq-48))]">{(sites.length === 1 ? sites[0] : sites.length > 1 ? `${sites.length} sites` : 'kolkrabbi.io').toUpperCase()}</span>
             <span className="text-[var(--kol-oq-32)]">/</span>
             <Tooltip label="Click to view realtime dashboard" placement="top">
-              <Button variant="bare" onClick={() => pickRange('realtime')} className="inline-flex items-center gap-2 cursor-pointer select-none text-[var(--kol-ui-row-ink,var(--kol-oq-96))] hover:text-[var(--kol-oq-64)] transition-colors">
+              <ButtonBase hover={false} onClick={() => pickRange('realtime')} className="inline-flex items-center gap-2 cursor-pointer select-none text-[var(--kol-ui-row-ink,var(--kol-oq-96))] hover:text-[var(--kol-oq-64)] transition-colors">
                 <span className="w-2 h-2 rounded-full animate-pulse" style={{ background: 'var(--ui-success)' }} />
                 {`${fmtNum(live.data?.visitors ?? live.data?.x ?? 0)} CURRENT VISITOR${(live.data?.visitors ?? live.data?.x) === 1 ? '' : 'S'}`}
-              </Button>
+              </ButtonBase>
             </Tooltip>
           </div>
         ) : (<>
@@ -186,14 +186,14 @@ export default function DemoSeven({ eight = false, nine = false, ten = false, el
             <Button variant="ghost" size="xs" iconOnly="chevron-right" aria-label="Next period" onClick={() => movePeriod(1)} disabled={!canForward} />
           </span>
         )}
-        <MenuDatePicker value={range} onChange={pickRange} iconComponent={<CalendarIcon />}
+        <DatePicker value={range} onChange={pickRange} iconComponent={<CalendarIcon />}
           label={RANGES.find((r) => r.key === range)?.key === 'custom' && custom ? fmtRange(custom) : RANGES.find((r) => r.key === range)?.label}
           groups={RANGE_GROUPS.map((g) => g.map((r) => ({ key: r.key, label: r.key === 'custom' && custom ? fmtRange(custom) : r.label, kbd: r.k })))}
           compare={{ label: compare === 'off' ? 'Compare' : 'Disable comparison', kbd: 'X', onClick: toggleCompare }} />
         {comparison && (
           <span className="inline-flex items-center gap-2">
             <span className="kol-helper-12 text-fg-64 px-1">vs</span>
-            <MenuDatePicker value={compare} iconComponent={<CalendarIcon />}
+            <DatePicker value={compare} iconComponent={<CalendarIcon />}
               label={compare === 'custom' && customCompare ? fmtRange(customCompare) : COMPARE.find((c) => c.key === compare)?.label}
               groups={[COMPARE.map((c) => ({ key: c.key, label: c.key === 'custom' && customCompare ? fmtRange(customCompare) : c.label }))]}
               onChange={(key) => (key === 'custom' ? setDates('compare') : setCompare(key))} />
@@ -315,9 +315,9 @@ function FilterDialog({ open, period, filters, onClose, onApply }) {
             <div key={r.key} className="flex flex-col gap-2">
               <span className="kol-helper-12 text-fg-64">{FILTER_LABEL[r.key]}</span>
               <div className="flex gap-2">
-                <Dropdown size="xs" variant="outline" ariaLabel="Operator" options={OPS} value={r.op} onChange={(op) => set(i, { op })} />
+                <MenuDropdown size="xs" variant="outline" ariaLabel="Operator" options={OPS} value={r.op} onChange={(op) => set(i, { op })} />
                 {pickable(r, i) ? (
-                  <Dropdown size="xs" variant="outline" className="flex-1 min-w-0" ariaLabel={FILTER_LABEL[r.key]} value={valueOf(r, i)} onChange={(value) => set(i, { value })}
+                  <MenuDropdown size="xs" variant="outline" className="flex-1 min-w-0" ariaLabel={FILTER_LABEL[r.key]} value={valueOf(r, i)} onChange={(value) => set(i, { value })}
                     options={listOf(i).map((x) => ({ value: x, label: r.key === 'country' ? `${countryName(x)} (${x})` : x }))} />
                 ) : (
                   <Input variant="outline" size="xs" className="flex-1 min-w-0" aria-label={FILTER_LABEL[r.key]} value={r.value}
@@ -360,7 +360,7 @@ function DatesDialog({ open, title, initial, onClose, onApply }) {
           <Input type="date" variant="outline" size="xs" value={to} min={from} onChange={(e) => setTo(e.target.value)} className="flex-1" />
         </div>
         <div className="flex gap-2">
-          <Button variant="secondary" size="xs" type="submit">Apply</Button>
+          <Button variant="primary" size="xs" type="submit">Apply</Button>
           <Button variant="ghost" size="xs" onClick={onClose}>Cancel</Button>
         </div>
       </form>
@@ -373,13 +373,13 @@ function SettingsDialog({ open, onClose, weekStart, setWeekStart, eight, nine, p
   return (
     <SettingsPanel variant="rail" title="Settings" onClose={onClose}>
       {nine ? <SiteToggles period={period} sites={sites} setSites={setSites} /> : eight && <SiteSettings period={period} site={site} setSite={setSite} />}
-      <SettingsRow label="Week starts" align="fill">
-        <SettingsChoice ariaLabel="Week starts" value={weekStart} onChange={setWeekStart} options={[{ value: 1, label: 'Monday' }, { value: 0, label: 'Sunday' }]} />
-      </SettingsRow>
+      <LabeledControl label="Week starts" align="fill">
+        <MenuDropdown ariaLabel="Week starts" value={weekStart} onChange={setWeekStart} options={[{ value: 1, label: 'Monday' }, { value: 0, label: 'Sunday' }]} className="w-full" />
+      </LabeledControl>
       {eight && (
-        <SettingsRow label="Stat tiles" align="fill">
-          <SettingsChoice ariaLabel="Stat tiles" value={tiles} onChange={setTiles} options={[{ value: 'plausible', label: 'Plausible' }, { value: 'colour', label: 'Colour' }]} />
-        </SettingsRow>
+        <LabeledControl label="Stat tiles" align="fill">
+          <MenuDropdown ariaLabel="Stat tiles" value={tiles} onChange={setTiles} options={[{ value: 'plausible', label: 'Plausible' }, { value: 'colour', label: 'Colour' }]} className="w-full" />
+        </LabeledControl>
       )}
     </SettingsPanel>
   )
@@ -391,15 +391,15 @@ function SiteToggles({ period, sites, setSites }) {
   const flip = (h, on) => setSites((s) => (on ? [...s, h] : s.filter((x) => x !== h)))
   return (
     <>
-      <SettingsRow label="Sites" align="fill" labelWidth={72}>
+      <LabeledControl label="Sites" align="fill" labelWidth={72}>
         <div className="flex flex-col gap-2">
           <Checkbox label="All sites" checked={!sites.length} onChange={() => setSites([])} />
           {list.map((h) => <Checkbox key={h} label={h} checked={sites.includes(h)} onChange={(on) => flip(h, on)} />)}
         </div>
-      </SettingsRow>
-      <SettingsRow label="Umami" align="fill">
+      </LabeledControl>
+      <LabeledControl label="Umami" align="fill">
         <Button variant="ghost" size="xs" iconOnly="external-link" aria-label="Umami site settings" onClick={() => window.open(UMAMI_SETTINGS, '_blank', 'noopener')} />
-      </SettingsRow>
+      </LabeledControl>
     </>
   )
 }
@@ -409,13 +409,12 @@ function SiteSettings({ period, site, setSite }) {
   const list = (Array.isArray(hosts.data) ? hosts.data : []).map((h) => h.x).filter((h) => !isDevHost(h))
   return (
     <>
-      <SettingsRow label="Site" align="fill">
-        <SettingsChoice ariaLabel="Site" value={site || '__all__'} onChange={(v) => setSite(v === '__all__' ? null : v)}
-          options={[{ value: '__all__', label: 'All sites' }, ...list.map((h) => ({ value: h, label: h }))]} />
-      </SettingsRow>
-      <SettingsRow label="Site settings" align="fill">
+      <LabeledControl label="Site" align="fill">
+        <MenuDropdown ariaLabel="Site" value={site || '__all__'} onChange={(v) => setSite(v === '__all__' ? null : v)} options={[{ value: '__all__', label: 'All sites' }, ...list.map((h) => ({ value: h, label: h }))]} className="w-full" />
+      </LabeledControl>
+      <LabeledControl label="Site settings" align="fill">
         <Button variant="ghost" size="xs" iconOnly="external-link" aria-label="Site settings" onClick={() => window.open(UMAMI_SETTINGS, '_blank', 'noopener')} />
-      </SettingsRow>
+      </LabeledControl>
     </>
   )
 }

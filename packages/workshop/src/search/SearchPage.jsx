@@ -1,9 +1,9 @@
 import { Fragment, useContext, useMemo } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
-import { SearchInput, Tag, useSearch } from '@kolkrabbi/kol-component'
+import { Input, Tag, useSearch } from '@kolkrabbi/kol-component'
 import { CatalogSearch } from '@kolkrabbi/kol-shell'
 import ResultRow from './ResultRow.jsx'
-import { ShellSearchScopeContext } from '../shell/ShellLayout.jsx'
+import { ShellSearchScopeContext } from '@kolkrabbi/kol-shell'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import { createSearch, parseQuery } from '@kolkrabbi/kol-search'
 
@@ -80,7 +80,7 @@ export default function SearchPage({ items = [], spaces: allSpaces = [], facets 
     <div className="flex flex-col gap-6">
       {q && <h1 className="kol-doc-section-title">{`${total} result${total === 1 ? '' : 's'} for “${q}”.`}</h1>}
       <div className="flex flex-col gap-3">
-        <SearchInput value={s.text} onChange={(e) => type(e.target.value)} onClear={() => type('')} placeholder="Search — try atom, tag:pattern/input, in:docs, -legacy" aria-label="Search query" autoFocus />
+        <Input type="search" value={s.text} onChange={(e) => type(e.target.value)} onClear={() => type('')} placeholder="Search — try atom, tag:pattern/input, in:docs, -legacy" aria-label="Search query" autoFocus />
         {read.length > 0 && (
           <div className="flex flex-wrap items-center gap-2">
             <span className="kol-doc-eyebrow">Read as</span>

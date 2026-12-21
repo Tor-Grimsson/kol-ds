@@ -9,6 +9,6 @@ const SOURCE = `> Each one is printed when it is ordered, so no two boxes leave 
 > [!NOTE]
 > Prints ordered after the 18th leave in January.`
 
-export default function RichTextQuote() {
+export default function Example() {
   return <MarkdownBody variant="article" source={SOURCE} className="w-full max-w-md" />
 }

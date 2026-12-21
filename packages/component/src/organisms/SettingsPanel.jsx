@@ -1,11 +1,9 @@
 import { Children, useState } from 'react'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import Button from '../atoms/Button.jsx'
-import Dropdown from '../molecules/Dropdown.jsx'
-import CloseButton from '../molecules/CloseButton.jsx'
+import MenuDropdown from '../molecules/MenuDropdown.jsx'
 import Divider from '../atoms/Divider.jsx'
 import LabeledControl from '../molecules/LabeledControl.jsx'
-import Switch from '../atoms/Switch.jsx'
 import Rail from './Rail.jsx'
 import FullscreenOverlay from '../molecules/FullscreenOverlay.jsx'
 import ModalShell from '../molecules/ModalShell.jsx'
@@ -30,7 +28,7 @@ import { RailHeader } from './RailKit.jsx'
  * where the DS already owned one.
  *
  * The CONTROLS are the DS controls, not the source's word-buttons: a switch
- * row is `Switch`, a choice row is a `Dropdown` (2026-08-27) — the source's
+ * row is `Switch`, a choice row is a `MenuDropdown` (2026-08-27) — the source's
  * segmented variant was flagged by the user as the thing to fix here, not to
  * copy. Sections are the DS `Section` (pass `divided` on every one and the
  * hairline lands between siblings on its own).
@@ -100,7 +98,7 @@ export default function SettingsPanel({
           header={(
             <div className="mb-6 flex items-center gap-4">
               <div className="min-w-0 flex-1">{header}</div>
-              <CloseButton onClick={onClose} hover={false} className="shrink-0" />
+              <Button variant="text" iconOnly="x" aria-label="Close" onClick={onClose} className="shrink-0" />
             </div>
           )}
         >
@@ -117,48 +115,6 @@ export default function SettingsPanel({
       <div className="flex flex-col gap-4">{body}</div>
     </Rail>
   )
-}
-
-/**
- * SettingsRow — One labelled setting. a `LabeledControl horizontal` (SettingsPanelApproved, 2026-08-27):
- * uppercase label (`kol-helper-10` tracked, meta ink) in a 160px column, the
- * control fills the rest. A switch sits at the far right (`align="end"`, the
- * default); a dropdown fills the row (`align="fill"`). No hint sentences on the
- * page — `hint` rides the control's DS `Tooltip` (a native `title` until
- * 2026-09-22, kol-client-olina). `labelWidth="auto"` passes through
- * to LabeledControl: the label flexes and truncates, the control hugs — for a
- * row living in a column narrower than the 160px label default
- * (SettingsShortcutsComboOverflow, kol-monitor 2026-09-01). `text` is a row whose value is text — the same label,
- * on the baseline, as tall as its text (LabeledControl's `text`; SettingsRowMonoBaseline, kol-monitor 2026-10-18).
- * `stack` puts the label ABOVE the value, both at the row's start — a dated entry read as a bulletin (metric's
- * Deploys tab, Round 3 2026-10-31: *"date above the text"*); `labelWidth` and `align` do nothing there.
- */
-export function SettingsRow({ label, hint, align = 'end', labelWidth = 160, text = false, stack = false, children }) {
-  if (stack) align = 'fill'
-  return (
-    <LabeledControl className="kol-settings-row" horizontal={!stack} text={text} label={label} labelWidth={labelWidth}>
-      {hint
-        ? <Tooltip label={hint} triggerClassName={`flex min-h-6 items-center w-full ${align === 'fill' ? '' : 'justify-end'}`.trim()}>{children}</Tooltip>
-        : <span className={`flex min-h-6 items-center w-full ${align === 'fill' ? '' : 'justify-end'}`.trim()}>{children}</span>}
-    </LabeledControl>
-  )
-}
-
-/** SettingsSwitch — An on/off setting. the row's on/off control: the DS Switch, bare, sm.
- *  `disabledHint` rides a DS `Tooltip` so a switch that cannot act says why;
- *  inside a row's `hint` it wins while hovered, as the native `title` did. */
-export function SettingsSwitch({ on = false, onChange, disabled = false, disabledHint, label, title }) {
-  const tip = title ?? (disabled ? disabledHint : undefined)
-  const toggle = (
-    <Switch
-      size="sm"
-      checked={on}
-      onChange={onChange}
-      disabled={disabled}
-      aria-label={label}
-    />
-  )
-  return tip ? <Tooltip label={tip}>{toggle}</Tooltip> : toggle
 }
 
 /** LabeledControlSection — A section of controls, titled or not. a section of LabeledControls: the EYEBROW
@@ -274,40 +230,25 @@ function ControlSectionBody({ label, end, variant, divided = false, gap, rowGap,
   )
 }
 
-/** SettingsChoice — A one-of-many setting. the row's one-of-N control: the DS Dropdown, sm · primary
- *  (SettingsPanelEyebrowAndDropdowns — user: "put the toggles inside a dropdown,
- *  because it's super messy like it is"). Options are values or `{ value, label }`;
- *  width is the call site's (`className="w-40"`).
- *
- *  `tone` · `size` · `variant` pass through (kol-fxr 2026-08-28): they were
- *  hardcoded, so a settings page ruled sunken could not be told — and kol-fxr
- *  rebuilt this same Dropdown in a local `ChoiceRow`, which is the exact
- *  duplication this component exists to prevent. A component that wraps another
- *  has to forward the wrapped one's seams or it becomes a wall. */
-export function SettingsChoice({ options = [], value, onChange, ariaLabel, tone = 'default', size = 'xs', variant, className = '' }) {
-  const opts = options.map((o) => (o != null && typeof o === 'object' ? o : { value: o, label: String(o) }))
-  return <Dropdown size={size} variant={variant} tone={tone} value={value} onChange={onChange} options={opts} className={`w-full ${className}`.trim()} ariaLabel={ariaLabel} />
-}
-
 export const CHIP_CLS = 'kol-control kol-control-xs kol-mono-12'
 export const chipCls = (on) => `${CHIP_CLS} ${on ? 'kol-control--filled' : 'text-meta hover:text-emphasis'}`
 
 /**
- * SettingsMulti — A many-of-many setting in one dropdown. a many-of-N control as ONE Dropdown (SettingsPanelApproved,
+ * SettingsMulti — A many-of-many setting in one dropdown. a many-of-N control as ONE MenuDropdown (SettingsPanelApproved,
  * 2026-08-27 — the kinds row): the trigger reads `N of M <noun>`, every entry
- * toggles with the list held open, the check icon marks the ones that are on (Dropdown `multiple`). No grouping.
+ * toggles with the list held open, the check icon marks the ones that are on (MenuDropdown `multiple`). No grouping.
  * @param {Array}  options   [{ value, label }]
  * @param {Array|Set} selected
  * @param {Function} onToggle (value) => void
  * @param {string} noun      the trigger's noun (default 'kinds')
- * @param {string} variant   passed to the Dropdown like `SettingsChoice`'s — unset inherits the page's
+ * @param {string} variant   passed to the MenuDropdown — unset inherits the page's
  *                           tone. It was hard-coded `primary` until 2026-09-29, so on a sunken settings
  *                           page it was the one lighter dropdown in the section.
  */
 export function SettingsMulti({ options = [], selected = [], onToggle, noun = 'kinds', tone = 'default', size = 'xs', variant, className = '' }) {
   const on = selected instanceof Set ? selected : new Set(selected)
   const opts = options.map((o) => ({ value: o.value, label: o.label ?? String(o.value) }))
-  return <Dropdown multiple label={`${on.size} of ${options.length} ${noun}`} size={size} variant={variant} tone={tone} value={on} options={opts} onChange={(v) => onToggle?.(v)} className={`w-full ${className}`.trim()} />
+  return <MenuDropdown multiple label={`${on.size} of ${options.length} ${noun}`} size={size} variant={variant} tone={tone} value={on} options={opts} onChange={(v) => onToggle?.(v)} className={`w-full ${className}`.trim()} />
 }
 
 /**
@@ -367,7 +308,7 @@ export function SettingsFooter({ onReset, resetLabel = 'Reset to defaults', rese
         {children}
         {(onReset || resetDisabled) && (
           <Tooltip label={resetDisabled ? 'Nothing to reset' : resetLabel}>
-            <Button variant="nav" size="xs" iconOnly="refresh" onClick={resetDisabled ? undefined : onReset} aria-label={resetLabel} aria-disabled={resetDisabled || undefined} className={resetDisabled ? 'opacity-40 pointer-events-none' : ''} />
+            <Button variant="ghost" size="xs" iconOnly="refresh" onClick={resetDisabled ? undefined : onReset} aria-label={resetLabel} aria-disabled={resetDisabled || undefined} className={resetDisabled ? 'opacity-40 pointer-events-none' : ''} />
           </Tooltip>
         )}
       </div>
@@ -381,7 +322,7 @@ export function SettingsDisclosure({ label, note, open, onToggle, children }) {
       <div className="flex items-baseline justify-between gap-4 pr-3" data-rail-head>
         <button type="button" aria-expanded={!!open} onClick={() => onToggle?.(!open)}
           className="flex flex-1 items-center gap-[11px] h-[19px] text-left rounded kol-press">
-          <IconLoader name="chevron-right" size="var(--kol-app-chev-sm)" className={`shrink-0 text-oq-64 transition-transform duration-300 ease-(--kol-ease-house) motion-reduce:transition-none ${open ? 'rotate-90' : ''}`} />
+          <IconLoader name="chevron-right" size="var(--kol-app-chev-sm)" className={`shrink-0 text-oq-64 kol-motion-turn kol-motion-turn--fold ${open ? 'rotate-90' : ''}`} />
           <span className={`text-[11px] leading-[13px] text-scream font-(family-name:--kol-font-family-sans) font-medium`}>{label}</span>
           {note && <span className={`text-[10px] leading-[12px] text-oq-64 font-(family-name:--kol-font-family-sans) ml-auto`}>{note}</span>}
         </button>
@@ -391,7 +332,3 @@ export function SettingsDisclosure({ label, note, open, onToggle, children }) {
   )
 }
 
-/** @deprecated 2026-12-13 — `LabeledControlSection variant="inspector"` (plan-2026-12-13-component-families 5.1). */
-export function InspectorSection(props) {
-  return <LabeledControlSection variant="inspector" {...props} />
-}

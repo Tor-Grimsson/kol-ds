@@ -5,7 +5,7 @@ import { useFixtureMedia, useMediaTool, TOOL_SHORTCUTS } from 'media-fixture/wir
 
 const fixtureClient = createFixtureClient();
 import { PageShell, ShortcutsOverlay } from '@kolkrabbi/kol-shell';
-import { Button, PageHeader, MediaTileGallery } from '@kolkrabbi/kol-component';
+import { Button, SectionText, MediaTileGallery } from '@kolkrabbi/kol-component';
 
 const TITLE = 'MEDIA';
 
@@ -16,16 +16,16 @@ function PickerPage({ variant }) {
   const { title, folderMeta, thumbnailFor, formatDate, folderTree } = media.props;
   return (
     <PageShell className="gap-10">
-      <PageHeader
-        title={`variant="${variant}"`}
-        subtitle={variant === 'picker'
+      <SectionText level="page"
+        headline={`variant="${variant}"`}
+        body={variant === 'picker'
           ? 'The browse surface in the modal card: columns · rows · grid, select a file, Use'
           : 'The modal library: its own grid | list listing'}
-        size="sm"
-        voice="mono"
+       
+       
       />
       <div className="flex flex-col items-start gap-6">
-        <Button variant="secondary" size="xs" onClick={() => setOpen(true)}>Pick media</Button>
+        <Button variant="primary" size="xs" onClick={() => setOpen(true)}>Pick media</Button>
         {picked && (
           <div className="flex items-start gap-4">
             {picked.kind === 'video'
@@ -66,11 +66,11 @@ function ViewerPage() {
   }, []);
   return (
     <PageShell className="gap-10">
-      <PageHeader
-        title="Viewer"
-        subtitle="Framed tiles that open the fullscreen viewer at the tile, paged across the set"
-        size="sm"
-        voice="mono"
+      <SectionText level="page"
+        headline="Viewer"
+        body="Framed tiles that open the fullscreen viewer at the tile, paged across the set"
+       
+       
       />
       <MediaTileGallery items={items} layout="grid" cols={4} />
     </PageShell>

@@ -1,9 +1,8 @@
 import React from 'react'
-import { Divider } from '@kolkrabbi/kol-component'
-import Toggle from '../switches/Toggle.jsx'
-import IconButton from '../switches/IconButton.jsx'
+import { Divider, LabeledControl } from '@kolkrabbi/kol-component'
+import LedToggle from '../switches/LedToggle.jsx'
+import LedKey from '../switches/LedKey.jsx'
 import LabeledJack from '../indicators/LabeledJack.jsx'
-import PanelLabel from '../panel/PanelLabel.jsx'
 import { ModuleKnob, ModuleCvKnob } from './ModuleGeneratorsParts.jsx'
 
 /**
@@ -44,9 +43,9 @@ export default function ModuleGenHifi({ jack: Jack, words = {}, modes, subItems,
         {modes.map((item, i) => (
           <React.Fragment key={item.value}>
             {i === 3 && <Divider variant="vertical" height="fill" className="py-1" />}
-            <PanelLabel label={item.text}>
-              <IconButton icon={item.icon} title={item.value} active={mode === item.value} onClick={() => onModeChange(item.value)} />
-            </PanelLabel>
+            <LabeledControl variant="panel" label={item.text}>
+              <LedKey icon={item.icon} title={item.value} active={mode === item.value} onClick={() => onModeChange(item.value)} />
+            </LabeledControl>
           </React.Fragment>
         ))}
       </div>
@@ -56,9 +55,9 @@ export default function ModuleGenHifi({ jack: Jack, words = {}, modes, subItems,
       {subs.length > 0 && (
         <div style={{ display: 'flex', justifyContent: 'center', gap: 6 }}>
           {subs.map(item => (
-            <PanelLabel key={item.value} label={item.text}>
-              <IconButton icon={item.icon} title={item.value} active={isColor ? colorSub === item.value : subType === item.value} onClick={() => isColor ? onColorSubChange(item.value) : onSubTypeChange(item.value)} />
-            </PanelLabel>
+            <LabeledControl variant="panel" key={item.value} label={item.text}>
+              <LedKey icon={item.icon} title={item.value} active={isColor ? colorSub === item.value : subType === item.value} onClick={() => isColor ? onColorSubChange(item.value) : onSubTypeChange(item.value)} />
+            </LabeledControl>
           ))}
         </div>
       )}
@@ -91,11 +90,11 @@ export default function ModuleGenHifi({ jack: Jack, words = {}, modes, subItems,
       </div>
       <div style={{ display: 'flex', justifyContent: 'center', gap: 8 }}>
         {isColor
-          ? <Toggle value={colorAni} onChange={onColorAniChange} label={words.ani} size="sm" horizontal />
+          ? <LedToggle value={colorAni} onChange={onColorAniChange} label={words.ani} size="sm" horizontal />
           : <>
-              <Toggle value={animate} onChange={onAnimateChange} label={words.ani} size="sm" horizontal />
-              <Toggle value={lfoOn} onChange={onLfoOnChange} label={words.lfo} size="sm" horizontal />
-              {mode === 'gradient' && <Toggle value={oscillate} onChange={onOscillateChange} label={words.dir} size="sm" horizontal />}
+              <LedToggle value={animate} onChange={onAnimateChange} label={words.ani} size="sm" horizontal />
+              <LedToggle value={lfoOn} onChange={onLfoOnChange} label={words.lfo} size="sm" horizontal />
+              {mode === 'gradient' && <LedToggle value={oscillate} onChange={onOscillateChange} label={words.dir} size="sm" horizontal />}
             </>
         }
       </div>

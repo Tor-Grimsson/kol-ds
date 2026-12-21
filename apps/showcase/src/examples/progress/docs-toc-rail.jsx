@@ -6,7 +6,7 @@ export const height = 384
 
 const TOC = ['Light', 'Paper', 'Ink', 'Frame', 'Wall'].map((label) => ({ id: `toc-rail-${label.toLowerCase()}`, label }))
 
-export default function DocsTocRail() {
+export default function Example() {
   return (
     <div className="relative h-64 w-full max-w-lg [transform:translateZ(0)]">
       <div data-toc-rail className="kol-field-description scrollbar-none h-full overflow-y-auto pr-32">

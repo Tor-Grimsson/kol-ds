@@ -1,10 +1,8 @@
 import { useRef, useState } from 'react'
 import Button from '../atoms/Button.jsx'
 import Input from '../atoms/Input.jsx'
-import SearchInput from '../molecules/SearchInput.jsx'
-import Link from '../atoms/Link.jsx'
 import ButtonGroup from '../molecules/ButtonGroup.jsx'
-import Dropdown from '../molecules/Dropdown.jsx'
+import MenuDropdown from '../molecules/MenuDropdown.jsx'
 import {LabeledControlSection } from './SettingsPanel.jsx'
 import { Menu } from '../molecules/Menu.jsx'
 import NavRow from '../molecules/NavRow.jsx'
@@ -64,11 +62,10 @@ export default function RailFind({
 
   return (
     <>
-      <LabeledControlSection variant="editor">
-        <div className="flex items-center gap-2">
-          <SearchInput autoFocus aria-label="Find" placeholder="Find" className="min-w-0 flex-1"
-            value={query} onChange={(e) => onChange?.({ query: e.target.value })} onKeyDown={onKeyDown} />
-          <span ref={optsRef} className="flex"><Button iconOnly="sliders-rows" aria-label="Find options" aria-expanded={menu} onClick={() => setMenu((o) => !o)} className="size-4!"/></span>
+      <LabeledControlSection variant="editor" className={`pt-3! ${replacing ? '' : 'pb-3!'}`}>
+        <div className="flex items-center gap-2 pr-2">
+          <Input type="search" autoFocus aria-label="Find" placeholder="Find" className="min-w-0 flex-1" value={query} onChange={(e) => onChange?.({ query: e.target.value })} onKeyDown={onKeyDown} />
+          <span ref={optsRef} className="ml-1 flex"><Button iconOnly="settings-sliders-vertical" aria-label="Find options" aria-expanded={menu} onClick={() => setMenu((o) => !o)} className="size-4!"/></span>
           <Button iconOnly="x" aria-label="Close find" onClick={onClose} className="size-4!"/>
         </div>
         {replacing && (
@@ -83,11 +80,12 @@ export default function RailFind({
         )}
         <Menu aria-label="Find options" anchor={optsRef} open={menu} onClose={() => setMenu(false)} onSelect={pick} groups={menuGroups} />
       </LabeledControlSection>
+      {!query.trim() && <LabeledControlSection variant="editor" />}
       {query.trim() && (
         <LabeledControlSection variant="editor">
           <div className={`flex items-center gap-1 ${ROW} text-oq-64`} data-find-count>
             <span className="shrink-0">{hits.length} result{hits.length === 1 ? '' : 's'},</span>
-            <Dropdown fused={false} tone="primary" size="xs" ariaLabel="Find in" options={['This page', 'All pages']} value={all ? 'All pages' : 'This page'} onChange={(v) => { onChange?.({ all: v === 'All pages' }); setShut(new Set()) }} />
+            <MenuDropdown fused={false} variant="primary" size="xs" ariaLabel="Find in" options={['This page', 'All pages']} value={all ? 'All pages' : 'This page'} onChange={(v) => { onChange?.({ all: v === 'All pages' }); setShut(new Set()) }} />
             <span className="ml-auto flex items-center gap-2">
               <Button iconOnly="chevron-up" aria-label="Previous result" disabled={!hits.length} onClick={onPrevious} className="size-4!"/>
               <Button iconOnly="chevron-down" aria-label="Next result" disabled={!hits.length} onClick={onNext} className="size-4!"/>
@@ -99,7 +97,7 @@ export default function RailFind({
               ...(open(p.id) ? rows.map(row) : []),
             ])
             : hits.map(row)}
-          {!all && <Link className="self-start px-1.5" onClick={() => onChange?.({ all: true })}>See results on other pages</Link>}
+          {!all && <Button variant="text" className="h-auto! self-start border-0! px-1.5! py-0!" onClick={() => onChange?.({ all: true })}>See results on other pages</Button>}
         </LabeledControlSection>
       )}
     </>

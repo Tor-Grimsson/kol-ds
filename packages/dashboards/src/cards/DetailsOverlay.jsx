@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Button, SearchInput, FullscreenOverlay, CloseButton, Divider, ModalShell } from '@kolkrabbi/kol-component'
+import { Button, ButtonBase, Divider, FullscreenOverlay, Input, ModalShell } from '@kolkrabbi/kol-component'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 
 export default function DetailsOverlay({ open, onClose, title, columns, rows, loading }) {
@@ -17,9 +17,9 @@ export default function DetailsOverlay({ open, onClose, title, columns, rows, lo
         <div className="flex flex-col max-h-[85vh] min-h-0">
           <div className="flex items-center gap-4 pb-4">
             <h2 className="kol-helper-14 uppercase tracking-wide text-fg-96">{title}</h2>
-            <SearchInput size="xs" value={q} onChange={(e) => setQ(e.target?.value ?? e)} onClear={() => setQ('')} placeholder="Search" />
+            <Input type="search" value={q} onChange={(e) => setQ(e.target?.value ?? e)} onClear={() => setQ('')} placeholder="Search" />
             <span className="flex-1" />
-            <CloseButton onClick={onClose} hover={false} className="shrink-0" />
+            <Button variant="text" iconOnly="x" aria-label="Close" onClick={onClose} className="shrink-0" />
           </div>
           <div className="pb-2"><Divider /></div>
           <div className="overflow-auto min-h-0">
@@ -29,10 +29,10 @@ export default function DetailsOverlay({ open, onClose, title, columns, rows, lo
                   {columns.map((c, i) => (
                     <th key={c.key} className={`py-2 font-normal text-fg-48 ${i ? 'text-right pl-4' : 'text-left'}`}>
                       {i ? (
-                        <Button variant="bare" className="hover:text-fg-88 inline-flex items-center gap-1" onClick={() => setSort({ key: c.key, dir: sort.key === c.key ? -sort.dir : -1 })}>
+                        <ButtonBase hover={false} className="hover:text-fg-88 inline-flex items-center gap-1" onClick={() => setSort({ key: c.key, dir: sort.key === c.key ? -sort.dir : -1 })}>
                           {c.label}
                           {sort.key === c.key && <IconLoader name={sort.dir < 0 ? 'chevron-down' : 'chevron-up'} size={10} />}
-                        </Button>
+                        </ButtonBase>
                       ) : c.label}
                     </th>
                   ))}

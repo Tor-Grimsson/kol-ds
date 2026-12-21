@@ -72,14 +72,14 @@ export default function VariantsControl({ axes = [], value = {}, onChange, child
     <div className={`fixed z-10 ${className}`.trim()} style={pos ? { ...style, top: undefined, right: undefined, ...where } : where}>
       <span ref={popover.refs.setReference} {...popover.getReferenceProps()} onPointerDown={onPointerDown} onClickCapture={onClickCapture} onDoubleClick={reset} className="inline-flex touch-none">
         <Tooltip label="Drag to move · double-click to put back" disabled={open}>
-          <Button iconOnly="slider-01" size="md" variant="primary" radius="full" aria-label="Variants" style={{ boxShadow: 'var(--kol-shadow-float)' }} pressed={open} />
+          <Button iconOnly="slider-01" size="md" variant="inverse" radius="full" aria-label="Variants" style={{ boxShadow: 'var(--kol-shadow-float)' }} aria-expanded={open} />
         </Tooltip>
       </span>
       <PopoverPanel popover={popover} className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-2 p-3 max-w-[calc(100vw-16px)]">
         {axes.map((a) => [
           <span key={`${a.key}-l`} className="kol-mono-12 text-body">{a.label}</span>,
           <div key={a.key} className="min-w-0 overflow-x-auto">
-            <ToggleGroup track size="xs" className="w-max min-w-full" ariaLabel={a.label} value={value[a.key]} onChange={(v) => onChange?.(a.key, v)}
+            <ToggleGroup size="xs" className="w-max min-w-full" ariaLabel={a.label} value={value[a.key]} onChange={(v) => onChange?.(a.key, v)}
               options={a.options ?? (a.values ?? []).map((v) => ({ value: v, label: cap(v) }))} />
           </div>,
         ])}

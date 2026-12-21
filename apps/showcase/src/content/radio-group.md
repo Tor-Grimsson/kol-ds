@@ -23,4 +23,4 @@ import { RadioGroup } from '@kolkrabbi/kol-component'
 <RadioGroup options={['Small', 'Medium', 'Large']} value={size} onChange={setSize} aria-label="Size" />
 ```
 
-Tab goes into the group and the arrow keys move the pick. For a long list, use a Dropdown.
+Tab goes into the group and the arrow keys move the pick. For a long list, use a MenuDropdown.

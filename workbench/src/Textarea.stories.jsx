@@ -20,7 +20,7 @@ export const Variants = () => {
   const [c, setC] = useState('')
   return (
     <Column>
-      <Textarea variant="filled" placeholder="filled" value={a} onChange={(e) => setA(e.target.value)} />
+      <Textarea variant="primary" placeholder="primary" value={a} onChange={(e) => setA(e.target.value)} />
       <Textarea variant="ghost" placeholder="ghost" value={b} onChange={(e) => setB(e.target.value)} />
       <Textarea variant="outline" placeholder="outline" value={c} onChange={(e) => setC(e.target.value)} />
     </Column>

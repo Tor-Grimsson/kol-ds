@@ -26,14 +26,14 @@ related:
 
 The basics every family uses: buttons, fields, menus, rails, windows, layout. A part two families share is Core.
 
-227 components, 210 pictured. Default on the left, Kolbox on the right.
+225 components, 193 pictured. Default on the left, Kolbox on the right.
 
 | Component | Drawn |
 |---|---|
 | Accordion | its own preview |
 | AccordionPanel | its own preview |
 | AccountForm | its own preview |
-| ActionButton | its own preview |
+| ActionButton | no preview: none yet |
 | AlphaStrip | drawn in ColorPickerPopover's preview |
 | AnimatedTitle | its own preview |
 | AppFloatNav | its own preview |
@@ -53,7 +53,6 @@ The basics every family uses: buttons, fields, menus, rails, windows, layout. A 
 | CollectionTable | its own preview |
 | ColorInputRow | its own preview |
 | ColorRamp | its own preview |
-| Combobox | its own preview |
 | CompareGrid | its own preview |
 | ConstructionAnchor | drawn in ConstructionForm's preview |
 | ConstructionDimension | drawn in ConstructionForm's preview |
@@ -68,12 +67,12 @@ The basics every family uses: buttons, fields, menus, rails, windows, layout. A 
 | ContentRow | its own preview |
 | ContentText | its own preview |
 | ContextMenu | its own preview |
-| CopyButton | its own preview |
+| CopyButton | no preview: none yet |
 | CropOverlay | no preview: editing chrome over a consumer photo layer — packages/design-editor runs it on real layers (2026-09-03 ruling) |
 | Divider | its own preview |
 | DividerLabel | its own preview |
 | Dropdown | its own preview |
-| DropdownStepper | its own preview |
+| DropdownStepper | no preview: none yet |
 | EmblaNav | its own preview |
 | EmptyState | its own preview |
 | ErrorBoundary | its own preview |
@@ -94,20 +93,20 @@ The basics every family uses: buttons, fields, menus, rails, windows, layout. A 
 | IconLoader | its own preview |
 | IconPlate | its own preview |
 | InTooltip | its own preview |
-| InputMode | its own preview |
+| InputMode | no preview: none yet |
+| InputSuggest | its own preview |
 | Kbd | its own preview |
 | KbdKeys | drawn in Kbd's preview |
 | KeylineGuide | drawn in IconPlate's preview |
-| Knob | its own preview |
 | Label | its own preview |
 | LabeledControl | its own preview |
 | LabeledControlSection | its own preview |
 | LayerRow | its own preview |
 | LeftRail | no preview: the editor's Pages and Layers rail over the app's pages, layer tree, find and inserts; seen in kol-fxr's editor (2026-12-09) |
-| Link | its own preview |
+| Link | no preview: none yet |
 | LinkPreview | its own preview |
 | Menu | its own preview |
-| MenuDatePicker | its own preview |
+| MenuDatePicker | no preview: none yet |
 | MenuDivider | drawn in Menu's preview |
 | MenuFilter | its own preview |
 | MenuFloat | its own preview |
@@ -121,7 +120,7 @@ The basics every family uses: buttons, fields, menus, rails, windows, layout. A 
 | MenuPanel | drawn in ToolRail's preview |
 | MenuRow | drawn in ContextMenu's preview |
 | MenuScroll | drawn in Menu's preview |
-| MobileActionsPill | its own preview |
+| MobileActionsPill | no preview: none yet |
 | MobileAnnouncementCard | its own preview |
 | MobileEmptyState | its own preview |
 | MobileFileCard | its own preview |
@@ -135,7 +134,7 @@ The basics every family uses: buttons, fields, menus, rails, windows, layout. A 
 | ModalHeader | its own preview |
 | ModalProvider | drawn in ModalDialog's preview |
 | ModalShell | its own preview |
-| MultiSelect | its own preview |
+| MultiSelect | no preview: none yet |
 | NavRail | its own preview |
 | NavRow | its own preview |
 | OriginPicker | its own preview |
@@ -148,19 +147,18 @@ The basics every family uses: buttons, fields, menus, rails, windows, layout. A 
 | OverlaySoftforms | its own preview |
 | PageBleed | no preview: a full-bleed escape out of PageShell's measure: a layout wrapper with nothing of its own to draw (2026-12-13) |
 | PageControls | its own preview |
-| PageHeader | its own preview |
+| PageHeader | no preview: none yet |
 | PageHero | its own preview |
 | PageSection | its own preview |
 | PaletteHarmonyWheel | its own preview |
 | PanelShell | its own preview |
 | ParamBindDot | its own preview |
-| PasswordInput | its own preview |
+| PasswordInput | no preview: none yet |
 | PlaybackBar | its own preview |
 | PopoverLayer | drawn in PopoverPanel's preview |
 | PopoverPanel | its own preview |
 | ProfileCard | its own preview |
-| ProgressBar | its own preview |
-| QuantityInput | its own preview |
+| ProgressBar | no preview: none yet |
 | QuickLookFrame | its own preview |
 | Rail | its own preview |
 | RailAct | drawn in RailSections's preview |
@@ -189,7 +187,7 @@ The basics every family uses: buttons, fields, menus, rails, windows, layout. A 
 | ResizeHandle | its own preview |
 | RowMenuButton | no preview: renders only on a coarse-pointer device, inside a row or tile that has a context menu (MediaTile, ColumnBrowser, the media pages); nothing to show on a desktop preview (2026-09-23) |
 | SBSquare | drawn in ColorPickerPopover's preview |
-| SearchInput | its own preview |
+| SearchInput | no preview: none yet |
 | SectionCardItem | its own preview |
 | SectionHeader | its own preview |
 | SectionSplit | its own preview |
@@ -232,8 +230,8 @@ The basics every family uses: buttons, fields, menus, rails, windows, layout. A 
 | TiltCard | its own preview |
 | Toast | its own preview |
 | ToastHost | drawn in Toast's preview |
-| ToggleCheckbox | its own preview |
-| ToggleSwitch | its own preview |
+| ToggleCheckbox | no preview: none yet |
+| ToggleSwitch | no preview: none yet |
 | ToolRail | its own preview |
 | Tooltip | its own preview |
 | TooltipMobile | its own preview |
@@ -282,7 +280,7 @@ A sign-in form drawn from data.
 
 An icon button that confirms what it did.
 
-![[../_assets/families/core/action-button--default.png|320]] ![[../_assets/families/core/action-button--kolbox.png|320]]
+No preview: none yet.
 
 ## AlphaStrip
 
@@ -402,12 +400,6 @@ One row of color chips.
 
 ![[../_assets/families/core/color-ramp--default.png|320]] ![[../_assets/families/core/color-ramp--kolbox.png|320]]
 
-## Combobox
-
-A searchable field that filters a list.
-
-![[../_assets/families/core/combobox--default.png|320]] ![[../_assets/families/core/combobox--kolbox.png|320]]
-
 ## CompareGrid
 
 Two versions of many things, side by side.
@@ -508,7 +500,7 @@ A right-click menu, anchored at the pointer.
 
 Copy text to the clipboard.
 
-![[../_assets/families/core/copy-button--default.png|320]] ![[../_assets/families/core/copy-button--kolbox.png|320]]
+No preview: none yet.
 
 ## CropOverlay
 
@@ -538,7 +530,7 @@ Pick one value from a list.
 
 A dropdown flanked by previous and next buttons.
 
-![[../_assets/families/core/dropdown-stepper--default.png|320]] ![[../_assets/families/core/dropdown-stepper--kolbox.png|320]]
+No preview: none yet.
 
 ## EmblaNav
 
@@ -666,7 +658,12 @@ A glyph's specimen plate.
 
 An Input with its mode menu.
 
-![[../_assets/families/core/input-mode--default.png|320]] ![[../_assets/families/core/input-mode--kolbox.png|320]]
+No preview: none yet.
+
+## InputSuggest
+
+
+
 
 ## Kbd
 
@@ -689,12 +686,6 @@ The 24-unit keyline grid.
 Drawn in IconPlate's preview.
 
 ![[../_assets/families/core/icon-plate--default.png|320]] ![[../_assets/families/core/icon-plate--kolbox.png|320]]
-
-## Knob
-
-Drag-to-set rotary knob numeric input.
-
-![[../_assets/families/core/knob--default.png|320]] ![[../_assets/families/core/knob--kolbox.png|320]]
 
 ## Label
 
@@ -730,7 +721,7 @@ No preview: the editor's Pages and Layers rail over the app's pages, layer tree,
 
 A text action in the link color.
 
-![[../_assets/families/core/link--default.png|320]] ![[../_assets/families/core/link--kolbox.png|320]]
+No preview: none yet.
 
 ## LinkPreview
 
@@ -748,7 +739,7 @@ The list that floats over a trigger.
 
 A menu for picking a date range.
 
-![[../_assets/families/core/menu-date-picker--default.png|320]] ![[../_assets/families/core/menu-date-picker--kolbox.png|320]]
+No preview: none yet.
 
 ## MenuDivider
 
@@ -846,7 +837,7 @@ Drawn in Menu's preview.
 
 An open file's two actions on a phone.
 
-![[../_assets/families/core/mobile-actions-pill--default.png|320]] ![[../_assets/families/core/mobile-actions-pill--kolbox.png|320]]
+No preview: none yet.
 
 ## MobileAnnouncementCard
 
@@ -932,7 +923,7 @@ The one modal panel with header and footer.
 
 Several settings in one dropdown.
 
-![[../_assets/families/core/multi-select--default.png|320]] ![[../_assets/families/core/multi-select--kolbox.png|320]]
+No preview: none yet.
 
 ## NavRail
 
@@ -1010,7 +1001,7 @@ The page's own controls, one strip.
 
 
 
-![[../_assets/families/core/page-header--default.png|320]] ![[../_assets/families/core/page-header--kolbox.png|320]]
+No preview: none yet.
 
 ## PageHero
 
@@ -1046,7 +1037,7 @@ A dot showing a param is bound.
 
 A password field with its reveal.
 
-![[../_assets/families/core/password-input--default.png|320]] ![[../_assets/families/core/password-input--kolbox.png|320]]
+No preview: none yet.
 
 ## PlaybackBar
 
@@ -1078,13 +1069,7 @@ A digital name card.
 
 How far along something is.
 
-![[../_assets/families/core/progress-bar--default.png|320]] ![[../_assets/families/core/progress-bar--kolbox.png|320]]
-
-## QuantityInput
-
-Pick a whole-number quantity.
-
-![[../_assets/families/core/quantity-input--default.png|320]] ![[../_assets/families/core/quantity-input--kolbox.png|320]]
+No preview: none yet.
 
 ## QuickLookFrame
 
@@ -1292,7 +1277,7 @@ Drawn in ColorPickerPopover's preview.
 
 Controlled search field on the .kol-control shell.
 
-![[../_assets/families/core/search-input--default.png|320]] ![[../_assets/families/core/search-input--kolbox.png|320]]
+No preview: none yet.
 
 ## SectionCardItem
 
@@ -1564,13 +1549,13 @@ Drawn in Toast's preview.
 
 
 
-![[../_assets/families/core/toggle-checkbox--default.png|320]] ![[../_assets/families/core/toggle-checkbox--kolbox.png|320]]
+No preview: none yet.
 
 ## ToggleSwitch
 
 An on/off switch.
 
-![[../_assets/families/core/toggle-switch--default.png|320]] ![[../_assets/families/core/toggle-switch--kolbox.png|320]]
+No preview: none yet.
 
 ## ToolRail
 

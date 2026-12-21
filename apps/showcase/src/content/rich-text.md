@@ -5,7 +5,7 @@ was:
   - Figure
 related:
   - CodeBlock
-  - Link
+  - LinkPreview
   - Media
 parts:
   - Figure

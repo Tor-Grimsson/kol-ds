@@ -5,6 +5,6 @@ export const text = 'A `filename` puts the header on: the name at the left, the 
 
 const CODE = `export const sizes = { sm: 24, md: 32, lg: 40 }`
 
-export default function CodeBlockHeader() {
+export default function Example() {
   return <div className="w-full max-w-lg [&>*]:m-0"><CodeBlock filename="sizes.js" language="js" code={CODE} /></div>
 }

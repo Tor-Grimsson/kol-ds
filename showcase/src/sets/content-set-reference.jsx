@@ -1,4 +1,4 @@
-import { ActionButton, ContentCard, ContentRow, SizeOrDownload } from '@kolkrabbi/kol-component'
+import { Button, ContentCard, ContentRow, SizeOrDownload } from '@kolkrabbi/kol-component'
 
 export const meta = {
   title: 'Content Set — variant reference',
@@ -52,12 +52,12 @@ const TEXT = {
 const cardText = (key) => TEXT[key]
 
 const inline = (icon, label, confirmLabel) => (
-  <ActionButton chrome="inline" size="xs" icon={icon} confirmIcon="check" label={label} confirmLabel={confirmLabel} onAction={() => {}} />
+  <Button variant="ghost" iconOnly={icon} confirmIcon="check" aria-label={label} onClick={() => {}} />
 )
 const EXTRAS = {
   file: {
     card: {
-      control: <ActionButton chrome="media" icon="download" confirmIcon="check" label="Download" confirmLabel="Downloaded" onAction={() => {}} />,
+      control: <Button variant="primary" size="md" iconOnly="download" confirmIcon="check" aria-label="Download" onClick={() => {}} />,
       actions: <div className="flex h-full flex-col items-center justify-between">{inline('copy', 'Copy URL', 'Copied')}</div>,
       size: <SizeOrDownload href="#">2.4 MB</SizeOrDownload>,
     },

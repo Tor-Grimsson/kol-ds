@@ -1,17 +1,17 @@
 import { useState } from 'react'
-import { Checkbox, FieldDescription, FieldLegend, FieldSet } from '@kolkrabbi/kol-component'
+import { Checkbox, FieldLegend, FieldSet } from '@kolkrabbi/kol-component'
 
 export const title = 'Group'
 export const text = 'Put related boxes under one name with FieldSet.'
 
 const LAYERS = ['Rulers', 'Guides', 'Grid']
 
-export default function CheckboxGroup() {
+export default function Example() {
   const [shown, setShown] = useState(['Rulers', 'Guides'])
   return (
     <FieldSet>
       <FieldLegend>Show on the canvas</FieldLegend>
-      <FieldDescription>Hidden things stay in the file.</FieldDescription>
+      <p className="kol-field-note m-0">Hidden things stay in the file.</p>
       <div className="flex flex-col gap-3">
         {LAYERS.map((name) => (
           <Checkbox

@@ -34,7 +34,7 @@ export default function Pagination({ page = 1, count = 1, onChange, siblings = 1
     const off = prev ? page <= 1 : page >= count
     const icon = prev ? 'chevron-left' : 'chevron-right'
     return labels
-      ? <Button variant="ghost" size={size} narrow {...(prev ? { iconLeft: icon } : { iconRight: icon })} disabled={off} onClick={go(prev ? page - 1 : page + 1)}>{name}</Button>
+      ? <Button variant="ghost" size={size} {...(prev ? { iconLeft: icon } : { iconRight: icon })} disabled={off} onClick={go(prev ? page - 1 : page + 1)}>{name}</Button>
       : <Button variant="ghost" size={size} iconOnly={icon} aria-label={name} disabled={off} onClick={go(prev ? page - 1 : page + 1)} />
   }
   return (
@@ -44,7 +44,7 @@ export default function Pagination({ page = 1, count = 1, onChange, siblings = 1
         {numbers && pagesOf(page, count, siblings).map((n) => (
           <li key={n}>
             {typeof n === 'number'
-              ? <Button variant="ghost" size={size} selected={n === page} aria-current={n === page ? 'page' : undefined} className={`${CELL[size] ?? CELL.xs} justify-center tabular-nums`} onClick={go(n)}>{n}</Button>
+              ? <Button variant={n === page ? 'primary' : 'ghost'} size={size} aria-current={n === page ? 'page' : undefined} className={`${CELL[size] ?? CELL.xs} justify-center tabular-nums`} onClick={go(n)}>{n}</Button>
               : <span aria-hidden="true" className={`flex ${CELL[size] ?? CELL.xs} items-center justify-center text-(--kol-ui-icon)`}>…</span>}
           </li>
         ))}

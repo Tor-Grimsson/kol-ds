@@ -6,9 +6,9 @@
  * app-local. CSS lives in kol-framework.css.
  */
 
-export { default as SiteLayout, default as PageLayout } from './SiteLayout.jsx'
+export { default as SiteLayout } from './SiteLayout.jsx'
 export { ShellTocContext, ShellTocCollapsedContext } from './SiteLayout.jsx'
-export { default as SideNav } from './SideNav.jsx'
+
 export { useDragResize } from '@kolkrabbi/kol-component'
 export { default as ShellHeader, HEADER_ICON } from './ShellHeader.jsx'
 export { default as ThemeToggle } from './ThemeToggle.jsx'
@@ -18,7 +18,7 @@ export { default as Layout } from './Layout.jsx'
 export { default as PageSection } from './PageSection.jsx'
 export { default as PortalFooter } from './PortalFooter.jsx'
 export { default as ScrollToTop } from './ScrollToTop.jsx'
-export { default as PageHero, default as SubPageHero } from './PageHero.jsx'
+export { default as PageHero } from './PageHero.jsx'
 export { default as SiteHero } from './SiteHero.jsx'
 export { default as CategoryPage } from './CategoryPage.jsx'
 export { default as MarkdownPage } from './MarkdownPage.jsx'

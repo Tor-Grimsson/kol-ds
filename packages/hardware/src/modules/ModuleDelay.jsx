@@ -1,7 +1,7 @@
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import JackSocket from '../indicators/JackSocket.jsx'
 import LabeledJack from '../indicators/LabeledJack.jsx'
-import PanelKnob from '../value/Knob.jsx'
+import PanelKnob from '../value/KnobPanel.jsx'
 
 /**
  * ModuleDelay — The body of the Delay module. Time-based delay with dry/wet, copies, feedback 6HP — works with any signal type For points: copies layer past frames as trailing echoes For scalars: feedback creates decaying repeats  Ring buffer is time-keyed (each slot stores its write timestamp). Reads search backward for the most recent slot whose timestamp ≤ targetT. This makes behaviour FPS-independent — musical timing survives frame drops. Pattern mirrors Magneto.

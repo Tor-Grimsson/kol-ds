@@ -11,7 +11,7 @@ const EVENTS = [
   { label: 'Print proof', start: '2026-12-17', end: '2026-12-19' },
 ]
 
-export default function ScheduleViews() {
+export default function Example() {
   return (
     <div className="flex w-full flex-col gap-6">
       <Schedule views={['week', 'month']} today="2026-12-16" events={EVENTS} />

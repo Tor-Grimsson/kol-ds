@@ -139,7 +139,7 @@ function ChipTabs({ tabs, value, onChange, size, filled, ariaLabel, className })
       {tabs.map((t) => {
         const active = t.id === value
         return (
-          <Button key={t.id} variant={filled ? 'tab-filled' : 'tab'} size={size} pressed={active} role="tab" aria-selected={active} aria-pressed={undefined} data-active={active || undefined} onClick={() => onChange?.(t.id)}>
+          <Button key={t.id} className={`${filled ? 'kol-btn-tab-filled' : 'kol-btn-tab'}${active ? ' kol-btn-pressed' : ''}`} size={size} role="tab" aria-selected={active} data-active={active || undefined} onClick={() => onChange?.(t.id)}>
             {t.label}
           </Button>
         )

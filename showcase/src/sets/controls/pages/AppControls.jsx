@@ -1,5 +1,6 @@
+import { Knob } from '@kolkrabbi/kol-hardware'
 import { useState } from 'react'
-import {Button, ButtonGroup, ToggleSwitch, ToggleCheckbox, Slider, Stepper, Dropdown, Input, Knob, XYPad, LabeledControl, LabeledControlSection, SettingsRow, SettingsSwitch, TabsRow } from '@kolkrabbi/kol-component'
+import { Button, ButtonGroup, Dropdown, Input, LabeledControl, LabeledControlSection, Slider, Stepper, Switch, TabsRow, Checkbox, XYPad } from '@kolkrabbi/kol-component'
 import Specimen from '../Specimen.jsx'
 
 const SORT = [
@@ -29,13 +30,10 @@ export default function AppControls() {
   return (
     <div className="mt-8">
       <Specimen title="Button" ships="kol-component · Button">
-        {['primary', 'outline', 'ghost'].map((tone) => (
-          <Button key={tone} tone={tone} size="xs">{tone}</Button>
-        ))}
-        {['nav', 'danger'].map((variant) => (
+        {['primary', 'secondary', 'inverse', 'accent', 'outline', 'ghost', 'danger', 'text'].map((variant) => (
           <Button key={variant} variant={variant} size="xs">{variant}</Button>
         ))}
-        <Button variant="secondary" size="xs" iconLeft="play-solid">With icon</Button>
+        <Button variant="primary" size="xs" iconLeft="play-solid">With icon</Button>
       </Specimen>
 
       <Specimen title="SegmentedToggle" ships="kol-component · SegmentedToggle">
@@ -45,10 +43,10 @@ export default function AppControls() {
       </Specimen>
 
       <Specimen title="Switch · Checkbox" ships="kol-component · ToggleSwitch · ToggleCheckbox">
-        <LabeledControl horizontal label="Bare" labelWidth="fit-content"><ToggleSwitch checked={on} onChange={setOn} aria-label="Bare" /></LabeledControl>
-        <LabeledControl horizontal label="Primary" labelWidth="fit-content"><ToggleSwitch checked={on} onChange={setOn} variant="primary" aria-label="Primary" /></LabeledControl>
-        <LabeledControl horizontal label="Outline" labelWidth="fit-content"><ToggleSwitch checked={on} onChange={setOn} variant="outline" aria-label="Outline" /></LabeledControl>
-        <ToggleCheckbox label="ACCEPT" checked={on} onChange={setOn} />
+        <LabeledControl horizontal label="Bare" labelWidth="fit-content"><Switch checked={on} onChange={setOn} aria-label="Bare" /></LabeledControl>
+        <LabeledControl horizontal label="Primary" labelWidth="fit-content"><Switch checked={on} onChange={setOn} variant="primary" aria-label="Primary" /></LabeledControl>
+        <LabeledControl horizontal label="Outline" labelWidth="fit-content"><Switch checked={on} onChange={setOn} variant="outline" aria-label="Outline" /></LabeledControl>
+        <Checkbox label="ACCEPT" checked={on} onChange={setOn} />
       </Specimen>
 
       <Specimen title="Slider" ships="kol-component · Slider">
@@ -62,7 +60,6 @@ export default function AppControls() {
       <Specimen title="Stepper · Dropdown · Input" ships="kol-component · Stepper · Dropdown · Input">
         <Stepper value={n} onChange={(e) => setN(e.target.value)} min={0} max={10} size="xs" />
         <Stepper value={wave} onChange={(e) => setWave(e.target.value)} options={['sine', 'tri', 'saw', 'sqr']} size="xs" />
-        <Stepper value={wave} onChange={(e) => setWave(e.target.value)} options={['sine', 'tri', 'saw', 'sqr']} size="xs" layout="inline" />
         {['primary', 'grey', 'outline'].map((variant) => (
           <Dropdown key={variant} value={sort} onChange={setSort} variant={variant} size="xs" options={SORT} />
         ))}
@@ -89,7 +86,7 @@ export default function AppControls() {
         </div>
       </Specimen>
 
-      <Specimen title="Panel formats" ships="kol-component · LabeledControlSection · SettingsRow">
+      <Specimen title="Panel formats" ships="kol-component · LabeledControlSection">
         <div className="flex w-64 flex-col gap-4 rounded-[var(--kol-radius-sm)] bg-surface-primary p-4">
           <LabeledControlSection variant="inspector" label="ASPECT" divided>
             <ButtonGroup layout="joined" value={view} onChange={setView} options={VIEWS} size="xs" />
@@ -101,11 +98,11 @@ export default function AppControls() {
         <div className="flex w-80 flex-col gap-6 rounded-[var(--kol-radius-sm)] bg-surface-primary p-4">
           <LabeledControlSection label="Motion">
             <LabeledControl label={`SPEED · ${v}`}><Slider min={0} max={100} value={v} onChange={setV} /></LabeledControl>
-            <LabeledControl label="WAVE"><Stepper value={wave} onChange={(e) => setWave(e.target.value)} options={['sine', 'tri', 'saw', 'sqr']} size="xs" layout="inline" /></LabeledControl>
+            <LabeledControl label="WAVE"><Stepper value={wave} onChange={(e) => setWave(e.target.value)} options={['sine', 'tri', 'saw', 'sqr']} size="xs" /></LabeledControl>
           </LabeledControlSection>
           <LabeledControlSection label="Display" divided rowGap={1}>
-            <SettingsRow label="Autoplay"><SettingsSwitch on={on} onChange={setOn} /></SettingsRow>
-            <SettingsRow label="Sort" align="fill"><Dropdown value={sort} onChange={setSort} variant="grey" size="xs" options={SORT} /></SettingsRow>
+            <LabeledControl label="Autoplay" align="end"><Switch size="sm" checked={on} onChange={setOn} /></LabeledControl>
+            <LabeledControl label="Sort" align="fill"><Dropdown value={sort} onChange={setSort} variant="grey" size="xs" options={SORT} /></LabeledControl>
           </LabeledControlSection>
         </div>
       </Specimen>

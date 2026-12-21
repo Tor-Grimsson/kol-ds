@@ -3,7 +3,7 @@ import { Input } from '@kolkrabbi/kol-component'
 export const title = 'Text'
 export const text = 'A letter at the start with `prefix`, a word at the end with `suffix`. Longer text at the start goes in `slotLeft`.'
 
-export default function InputText() {
+export default function Example() {
   return (
     <div className="flex w-full max-w-xs flex-col gap-4">
       <Input size="md" prefix="#" placeholder="FF5A1F" aria-label="Colour" />

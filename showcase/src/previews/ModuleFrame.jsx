@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { ModuleFrame, LabeledJack } from '@kolkrabbi/kol-hardware'
-import { Knob } from '@kolkrabbi/kol-component'
+import { Knob, LabeledJack, ModuleFrame } from '@kolkrabbi/kol-hardware'
+
 
 export const stage = 'md'
 

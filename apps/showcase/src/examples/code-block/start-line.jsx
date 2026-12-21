@@ -8,6 +8,6 @@ const CODE = `  const save = () => {
     close()
   }`
 
-export default function CodeBlockStartLine() {
+export default function Example() {
   return <div className="w-full max-w-lg [&>*]:m-0"><CodeBlock numbers startLine={42} filename="Rename.jsx" language="jsx" code={CODE} /></div>
 }

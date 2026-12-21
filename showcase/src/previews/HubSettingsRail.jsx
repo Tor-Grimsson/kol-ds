@@ -21,7 +21,7 @@ export default function HubSettingsRailPreview({ variant = 'rail' }) {
   const [grid, setGrid] = useState(true)
   return (
     <>
-      <Button variant="secondary" size="xs" onClick={() => setOpen(true)}>Open settings</Button>
+      <Button variant="primary" size="xs" onClick={() => setOpen(true)}>Open settings</Button>
       <HubSettingsRail
         frame={variant}
         open={open}

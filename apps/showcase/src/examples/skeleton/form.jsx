@@ -3,7 +3,7 @@ import { Skeleton } from '@kolkrabbi/kol-component'
 export const title = 'Form'
 export const text = 'Fields while they load: a label, the field and its button, as a Field draws them.'
 
-export default function SkeletonForm() {
+export default function Example() {
   return (
     <div className="flex w-72 flex-col gap-4">
       {[0, 1].map((i) => (

@@ -1,10 +1,14 @@
 ---
 title: LED
+aka: [LedKey, LedKeyGrid, LedToggle, IconButton, Icon Button, IconButtonSelect, Icon Button Select]
 description: A small lamp that lights to show a state, in one of five colors or your own.
-related: [JackSocket, FlipToggle, Knob]
+related: [JackSocket, FlipToggle, ControlKnob]
 source: packages/hardware/src/indicators/LED.jsx
 parts:
   - LED
+  - LedKey
+  - LedKeyGrid
+  - LedToggle
 examples:
   - basic
   - keys

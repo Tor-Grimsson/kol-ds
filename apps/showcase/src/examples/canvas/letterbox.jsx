@@ -7,11 +7,11 @@ export const height = 384
 
 const ASPECTS = ['1:1', '4:5', '9:16', '16:9'].map((a) => ({ value: a, label: a }))
 
-export default function CanvasLetterbox() {
+export default function Example() {
   const [aspect, setAspect] = useState('4:5')
   return (
     <div className="flex w-full flex-col gap-3">
-      <ToggleGroup track ariaLabel="Aspect" value={aspect} onChange={(v) => v && setAspect(v)} options={ASPECTS} className="self-start" />
+      <ToggleGroup ariaLabel="Aspect" value={aspect} onChange={(v) => v && setAspect(v)} options={ASPECTS} className="self-start" />
       <div className="h-64 w-full overflow-hidden rounded-(--kol-radius-8) bg-ui-field">
         <CanvasEditor aspect={aspect} bgColor="var(--kol-surface-primary)" />
       </div>

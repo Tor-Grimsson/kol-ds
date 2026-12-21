@@ -1,4 +1,4 @@
-import { FullBleedHero } from '@kolkrabbi/kol-component'
+import { SectionHero } from '@kolkrabbi/kol-component'
 import { Image } from '@kolkrabbi/kol-component'
 
 /** Per-variant spacing presets — the only delta between StackHero and the
@@ -10,7 +10,7 @@ const VARIANTS = {
 
 /**
  * StackHero — A full-bleed hero with its title low. full-bleed image hero with a bottom-anchored, centered title +
- * description under a bottom-up scrim. Built ON the DS FullBleedHero: the
+ * description under a bottom-up scrim. Built ON the DS SectionHero: the
  * background Image plus a tokenized gradient scrim are handed in as the hero's
  * media node, and the copy rides in the content slot pinned to the bottom.
  * `StackHeroTall` is folded in as `variant="tall"` — a spacing preset, not a
@@ -67,7 +67,7 @@ export default function StackHero({
   )
 
   return (
-    <FullBleedHero
+    <SectionHero
       media={media}
       height={height}
       align="center"

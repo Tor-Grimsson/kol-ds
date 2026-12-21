@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import { Button, ContentCard, SearchInput, Table } from '@kolkrabbi/kol-component'
+import { Button, ContentCard, Input, Table } from '@kolkrabbi/kol-component'
 import { BrowseBar, CatalogGrid, CatalogSearch } from '@kolkrabbi/kol-shell'
 import { JACKET_RATIO, Jacket } from './parts.jsx'
 import { VOLUMES, SHELVES, SUBSHELVES } from './shelf.js'
@@ -112,7 +112,7 @@ export default function FolioShelf() {
   const title = place === 'reading' ? 'Continue reading' : place === 'starred' ? 'Starred' : shelf?.label ?? 'All books'
   const actions = (
     <>
-      {scopeLabel && <SearchInput size="md" placeholder={`Search ${scopeLabel}`} aria-label={`Search ${scopeLabel}`} className="w-72 max-md:w-40" {...here.bar} />}
+      {scopeLabel && <Input type="search" size="md" placeholder={`Search ${scopeLabel}`} aria-label={`Search ${scopeLabel}`} className="w-72 max-md:w-40" {...here.bar} />}
       {import.meta.env.DEV && <Button variant="accent" size="xs" iconLeft="plus" onClick={() => navigate('/new')} className="max-md:hidden">New document</Button>}
     </>
   )

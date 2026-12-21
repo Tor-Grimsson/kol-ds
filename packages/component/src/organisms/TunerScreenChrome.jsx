@@ -21,7 +21,7 @@ export default function TunerScreenChrome({
     <RailHeader docked size="sm"
       title={(
         <span ref={formMenuRef} className="-my-px -ml-1.5 flex min-w-0 max-w-[calc(100%+0.375rem)]">
-          <ButtonSplit tone="ghost" menuLabel="Form menu" aria-expanded={formMenuOpen}
+          <ButtonSplit variant="ghost" menuLabel="Form menu" aria-expanded={formMenuOpen}
             onClick={onFormMenu} onMenu={onFormMenu}
             className={`min-w-0 [&>button]:px-[5px]! [&>button:first-child]:min-w-0 ${formMenuOpen ? 'is-open' : ''}`}>
             <span className="truncate">{name}</span>

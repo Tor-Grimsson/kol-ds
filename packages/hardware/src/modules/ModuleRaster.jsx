@@ -24,8 +24,10 @@ export default function ModuleRaster({ jack, id, canvasRef, modes, mode, amt, re
         height={140}
         style={{ flex: 1, width: '100%', borderRadius: 2, border: 'var(--kol-hw-line) solid var(--kol-fg-08)' }}
       />
+      <div style={{ display: 'flex', justifyContent: 'center' }}>
+        <Stepper size="xs" className="uppercase" options={modes} value={mode} onChange={(e) => onModeChange(e.target.value)} />
+      </div>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
-        <Stepper size="xs" layout="inline" className="uppercase" options={modes} value={mode} onChange={(e) => onModeChange(e.target.value)} />
         <ModuleCvKnob jack={jack} port="amt" moduleId={id} active={amtConn} signalRef={amtInRef} value={amt} onChange={onAmtChange} label="amt" />
         <ModuleKnob value={res} onChange={onResChange} label="res" />
         <ModuleKnob value={fade} onChange={onFadeChange} label="fade" />

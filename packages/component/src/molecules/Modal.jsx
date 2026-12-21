@@ -202,8 +202,8 @@ function ModalView({ state, closeWith, contained }) {
         style={{ width: 'var(--kol-modal-prompt-w)', minWidth: 320, maxWidth: contained ? '90%' : '90vw' }}
         footer={(
           <>
-            {state.kind !== 'alert' && <Button variant="secondary" size="xs" onClick={cancel}>{state.cancelLabel ?? 'Cancel'}</Button>}
-            <Button variant="primary" size="xs" onClick={submit} data-modal-ok>{state.okLabel ?? 'OK'}</Button>
+            {state.kind !== 'alert' && <Button variant="primary" size="xs" onClick={cancel}>{state.cancelLabel ?? 'Cancel'}</Button>}
+            <Button variant="inverse" size="xs" onClick={submit} data-modal-ok>{state.okLabel ?? 'OK'}</Button>
           </>
         )}
       >
@@ -290,7 +290,7 @@ export function useModal() {
  * segment dialogs). ONE WINDOW (plan-2026-11-29-one-set-fold 1.3): kolbox's Modal for everyone — `PanelShell` centred
  * in `PopoverLayer` on the theme's dim: its header holds the `title` and the close, then `children`, then `footer` (a
  * row of buttons). `width` any CSS length or a number of px (unset: the theme's `--kol-modal-w`). The stacking is the
- * theme's (`--kol-modal-z`, 150 by default so KOL's portalled floats, z 300+, open ABOVE it — a Dropdown or Combobox
+ * theme's (`--kol-modal-z`, 150 by default so KOL's portalled floats, z 300+, open ABOVE it — a MenuDropdown or InputSuggest
  * inside a dialog has to show its list; a native `<dialog>` cannot). Escape (the last layer's, left to an open float
  * first) and a click on the dim close it. Focus moves into the dialog on open and back to whatever held it on close. The
  * shell's `title`, `leading`, `actions`, `footer` and `aria-label` pass through; `className` reaches the dialog.
@@ -364,8 +364,11 @@ function useMovable(key, ref, place) {
 
 const EDGES = { n: 'top-0 inset-x-2 h-1.5 cursor-ns-resize', s: 'bottom-0 inset-x-2 h-1.5 cursor-ns-resize', e: 'right-0 inset-y-2 w-1.5 cursor-ew-resize', w: 'left-0 inset-y-2 w-1.5 cursor-ew-resize',
   nw: 'top-0 left-0 size-4 cursor-nwse-resize', se: 'bottom-0 right-0 size-4 cursor-nwse-resize', ne: 'top-0 right-0 size-4 cursor-nesw-resize', sw: 'bottom-0 left-0 size-4 cursor-nesw-resize' }
+const SIZES = new Map()
 function useResizable(on, ref, moveTo, held) {
-  const [size, setSize] = useState(null)
+  const key = typeof on === 'string' ? on : null
+  const [size, setSize] = useState(() => (key ? SIZES.get(key) ?? null : null))
+  useEffect(() => { if (!key) return; if (size) SIZES.set(key, size); else SIZES.delete(key) }, [key, size])
   if (!on) return { size: null, edges: null }
   const grab = (dir) => (e) => {
     if (e.button !== 0) return
@@ -385,13 +388,14 @@ function useResizable(on, ref, moveTo, held) {
     const up = () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up); setTimeout(() => { held.current = false }) }
     window.addEventListener('pointermove', move); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up)
   }
-  return { size, edges: Object.entries(EDGES).map(([dir, cls]) => <div key={dir} aria-hidden className={`absolute z-10 ${cls}`} onPointerDown={grab(dir)} />) }
+  const fitted = size && { width: Math.min(size.width, window.innerWidth - 16), height: Math.min(size.height, window.innerHeight - 16) }
+  return { size: fitted, edges: Object.entries(EDGES).map(([dir, cls]) => <div key={dir} aria-hidden data-resize-edge={dir} className={`absolute z-10 ${cls}`} onPointerDown={grab(dir)} onDoubleClick={dir === 'se' ? () => setSize(null) : undefined} />) }
 }
 
 function ModalWindow({ open, onClose, width = 'var(--kol-modal-w)', className = '', variant, movable, resizable, blocking = true, place, container, ...shell }) { // eslint-disable-line no-unused-vars
   const ref = useRef(null)
   const mv = useMovable(container ? undefined : movable, ref, place)
-  const rs = useResizable(resizable && !container, ref, mv.moveTo, mv.held)
+  const rs = useResizable(!container && resizable, ref, mv.moveTo, mv.held)
   useEffect(() => {
     if (!open) return
     const back = document.activeElement

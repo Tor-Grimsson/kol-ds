@@ -13,6 +13,6 @@ const CODE = [
   `${E}[1mTests${E}[0m  ${E}[32m2 passed${E}[0m, ${E}[31m1 failed${E}[0m`,
 ].join('\n')
 
-export default function CodeBlockTerminal() {
+export default function Example() {
   return <div className="w-full max-w-lg [&>*]:m-0"><CodeBlock variant="terminal" filename="zsh" language="bash" code={CODE} /></div>
 }

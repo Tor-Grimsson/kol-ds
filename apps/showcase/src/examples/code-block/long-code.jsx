@@ -6,6 +6,6 @@ export const height = 480
 
 const CODE = Array.from({ length: 20 }, (_, i) => `--kol-step-${i + 1}: ${(i + 1) * 4}px;`).join('\n')
 
-export default function CodeBlockLongCode() {
+export default function Example() {
   return <div className="w-full max-w-lg [&>*]:m-0"><CodeBlock filename="steps.css" language="css" code={CODE} /></div>
 }

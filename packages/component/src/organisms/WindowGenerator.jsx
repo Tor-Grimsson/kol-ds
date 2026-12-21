@@ -3,9 +3,11 @@ import Button from '../atoms/Button.jsx'
 import Input from '../atoms/Input.jsx'
 import Switch from '../atoms/Switch.jsx'
 import ColorInputRow from '../molecules/ColorInputRow.jsx'
-import Dropdown from '../molecules/Dropdown.jsx'
+import MenuDropdown from '../molecules/MenuDropdown.jsx'
+import { Menu } from '../molecules/Menu.jsx'
 import LabeledControl from '../molecules/LabeledControl.jsx'
-import Slider from '../molecules/Slider.jsx'
+import ControlGroup from '../molecules/ControlGroup.jsx'
+import ControlSlider from '../molecules/ControlSlider.jsx'
 import TabsRow from '../molecules/TabsRow.jsx'
 import { Tooltip } from '../utilities/Popover.jsx'
 import { SettingsDisclosure } from './SettingsPanel.jsx'
@@ -35,6 +37,15 @@ import WindowFrame from './WindowFrame.jsx'
  * @param {Function} [picker]  a colour control's popover (ColorInputRow's `picker`)
  * @param {string}   [mediaControl]  the picker control that takes From Media, `onFromMedia(x)`
  * @param {Function} [noParam]  (x) the tooltip of a control the engine has no setting for (its `bind` absent)
+ * @param {boolean}  [wide=false]  the preview is the window's big part and fills it, the settings a column beside it, the
+ *                   window as tall as what it holds (WindowFrame's `wide`); `resizable` (a key) lets its edges size it
+ * @param {ReactNode} [below]  under the preview's caption, such as a strip of kept results or a proof line
+ * @param {string|null} [size='512 × 512 px']  the preview's size line; null leaves it out
+ * @param {ReactNode} [fill]  wide only: under the step's groups, a part that grows to the settings column's foot, so the
+ *                   column ends where the preview does (fxr plan 109 5.2)
+ * Locks: a tool with `locked(x)` and `lock(x)` gives each slider's label a lock, which Randomise leaves alone (the host's)
+ * @param {Object[]} [randomiseScopes]  [{ value, label }]: Randomise opens a menu of what it rolls, `onRandomise(value)`
+ * Binding: a tool with `bindDot(x)` puts what it returns before each slider's name (the host's bind dot and its menu)
  */
 const num = (s, fallback) => { const n = parseFloat(String(s).replace(',', '.')); return Number.isFinite(n) ? n : fallback }
 const fmt = (x) => x.format ?? ((v) => Number(v).toFixed(String(x.step ?? 1).split('.')[1]?.length ?? 0))
@@ -52,7 +63,7 @@ function Control({ x, t, w }) {
   const set = x.bind ? t.set(x) : () => {}
   const aria = x.name
   switch (x.type) {
-    case 'slider': return <Slider variant="minimal" readout="input" aria-label={aria} value={Number(value)} min={x.min} max={x.max} step={x.step} formatValue={fmt(x)} onChange={set} className="w-full" />
+    case 'slider': return <ControlGroup aria-label={aria} value={Number(value)} min={x.min} max={x.max} step={x.step} formatValue={fmt(x)} onChange={set} className="w-full"><ControlSlider /></ControlGroup>
     case 'range': return (
       <div className="grid w-full grid-cols-2 gap-2">
         <CommitInput aria-label={`${aria} from`} value={(x.format ?? String)(value[0])} onCommit={(s) => set([Math.min(num(s, value[0]), value[1]), value[1]])} />
@@ -60,7 +71,7 @@ function Control({ x, t, w }) {
       </div>
     )
     case 'segmented': return <TabsRow variant="track" tabs={x.options} value={value} onChange={set} className="w-full" />
-    case 'select': return <Dropdown fused={false} ariaLabel={aria} value={value} options={x.options} onChange={set} className="w-full" />
+    case 'select': return <MenuDropdown fused={false} ariaLabel={aria} value={value} options={x.options} onChange={set} className="w-full" />
     case 'toggle': return <Switch variant="bare" aria-label={aria} checked={!!value} onChange={set} />
     case 'point': {
       const clamp = (n) => Math.min(x.max ?? Infinity, Math.max(x.min ?? -Infinity, n))
@@ -75,7 +86,7 @@ function Control({ x, t, w }) {
     case 'color': return <ColorInputRow variant="joined" picker={w.picker} label={aria} value={value ?? ''} opacity={null} clearable={!x.def} onChange={set} />
     case 'lights': return <Lights value={value} onChange={set} />
     case 'picker': {
-      const list = <Dropdown fused={false} ariaLabel={aria} value={value ?? ''} options={[{ value: '', label: 'None' }, ...t.layersFor(x)]} onChange={set} className="w-full" />
+      const list = <MenuDropdown fused={false} ariaLabel={aria} value={value ?? ''} options={[{ value: '', label: 'None' }, ...t.layersFor(x)]} onChange={set} className="w-full" />
       if (x.id !== w.mediaControl) return list
       return (
         <div className="flex w-full min-w-0 items-center gap-1">
@@ -121,7 +132,21 @@ function Cell({ x, w, className = '', children }) {
   )
 }
 
-const labelOf = (x, t) => (t.mixed?.(x) ? <>{x.name}<span className="ml-2 text-oq-64">Mixed</span></> : x.name)
+const LockBtn = ({ x, t }) => {
+  const on = !!t.locked?.(x)
+  return (
+    <Tooltip label={on ? `Randomise leaves ${x.name} alone` : `Lock ${x.name} from Randomise`}>
+      <Button variant="ghost" size="xs" iconOnly={on ? 'lock' : 'unlock'} iconSize={12} aria-label={`Lock ${x.name}`} aria-pressed={on} data-lock={x.bind}
+        className={`size-4! ${on ? '' : 'opacity-40 hover:opacity-100'}`} onClick={() => t.lock(x)} />
+    </Tooltip>
+  )
+}
+const labelOf = (x, t) => {
+  const name = t.mixed?.(x) ? <>{x.name}<span className="ml-2 text-oq-64">Mixed</span></> : x.name
+  const slider = x.bind && x.type === 'slider'
+  const dot = slider && t.bindDot?.(x)
+  return slider && (t.lock || dot) ? <span className="flex items-center gap-1">{dot}{name}{t.lock && <LockBtn x={x} t={t} />}</span> : name
+}
 
 function Row({ x, t, w }) {
   const control = <Control x={x} t={t} w={w} />
@@ -129,7 +154,7 @@ function Row({ x, t, w }) {
     <Cell x={x} w={w} className={x.type === 'lights' ? 'col-span-2' : ''}>
       <div data-control={x.name}>
         {x.type === 'lights' ? control
-          : x.type === 'toggle' ? <LabeledControl horizontal labelWidth={160} label={labelOf(x, t)}>{control}</LabeledControl>
+          : x.type === 'toggle' ? <LabeledControl horizontal labelWidth={w.wide ? 'auto' : 160} className={w.wide ? 'justify-between' : ''} label={labelOf(x, t)}>{control}</LabeledControl>
             : <LabeledControl label={labelOf(x, t)}>{control}</LabeledControl>}
       </div>
     </Cell>
@@ -155,7 +180,7 @@ function Ramps({ ramps, t, w }) {
               <LabeledControl horizontal label={labelOf(x, t)}>
                 <div className={RAMP_COLS}>
                   <CommitInput aria-label={`${x.name} value A`} value={String(v.a)} onCommit={(s) => part('a')(num(s, v.a))} />
-                  <Dropdown fused={false} ariaLabel={`${x.name} curve`} value={v.curve} options={x.curves ?? w.curves} onChange={part('curve')} className="w-full" />
+                  <MenuDropdown fused={false} ariaLabel={`${x.name} curve`} value={v.curve} options={x.curves ?? w.curves} onChange={part('curve')} className="w-full" />
                   <CommitInput aria-label={`${x.name} value B`} value={String(v.b)} onCommit={(s) => part('b')(num(s, v.b))} />
                 </div>
               </LabeledControl>
@@ -185,7 +210,7 @@ function Group({ g, t, w }) {
   )
 }
 
-function PreviewPad({ preview, ratio = 1, centre, onCentre, lights: lightList, onLights }) {
+function PreviewPad({ preview, ratio = 1, centre, onCentre, lights: lightList, onLights, wide }) {
   const box = useRef(null)
   const hasLights = Array.isArray(lightList)
   const lights = lightList ?? []
@@ -233,8 +258,8 @@ function PreviewPad({ preview, ratio = 1, centre, onCentre, lights: lightList, o
   }
   return (
     <div ref={box} onPointerDown={down} data-preview-pad
-      className={`relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-[var(--kol-radius-4)] bg-surface-primary ${centre || hasLights ? 'cursor-crosshair' : ''}`}>
-      {preview}
+      className={`relative flex ${wide ? 'min-h-70 flex-1' : 'aspect-square'} w-full items-center justify-center overflow-hidden rounded-[var(--kol-radius-4)] bg-surface-primary ${centre || hasLights ? 'cursor-crosshair' : ''}`}>
+      {wide ? <div className="absolute inset-0 flex items-center justify-center p-4">{preview}</div> : preview}
       {(centre || lights.length > 0) && img.w > 0 && (
         <svg aria-hidden className="pointer-events-none absolute inset-0 size-full overflow-visible">
           {hasLights ? lights.map((l, i) => (
@@ -253,23 +278,26 @@ function PreviewPad({ preview, ratio = 1, centre, onCentre, lights: lightList, o
   )
 }
 
-function Aside({ live, caption, fieldMap, onFieldMap, description, ...pad }) {
+function Aside({ live, caption, fieldMap, onFieldMap, description, below, size = '512 × 512 px', ...pad }) {
   const mapDown = (e) => {
     if (!onFieldMap) return
     const r = e.currentTarget.getBoundingClientRect()
     onFieldMap(r2((e.clientX - r.left) / r.width))
   }
   return (
-    <div className="flex flex-col [--kol-fg-64:var(--kol-oq-64)] [--kol-fg-96:var(--kol-surface-on-primary)] [--kol-oq-16:var(--kol-ui-field)]" data-preview-column>
+    <div className={`flex flex-col ${pad.wide ? 'min-h-0 flex-1' : ''} [--kol-fg-64:var(--kol-oq-64)] [--kol-fg-96:var(--kol-surface-on-primary)] [--kol-oq-16:var(--kol-ui-field)]`} data-preview-column>
       <header className="flex items-baseline justify-between pb-4">
         <h3 className={`${SECTION} text-surface-on-primary`}>Preview</h3>
         <span className={`${HELP} text-oq-64`}>{live ? '●  Live' : '○  Paused'}</span>
       </header>
       <PreviewPad {...pad} />
-      <div className="flex justify-between border-b border-ui-line pt-3 pb-5">
-        <span className={`${HELP} text-oq-64`}>{caption}</span>
-        <span className="font-[family-name:var(--kol-type-text-font,var(--kol-font-family-mono))] text-[10px] leading-[14px] text-oq-64">512 × 512 px</span>
-      </div>
+      {(caption || size) && (
+        <div className="flex justify-between border-b border-ui-line pt-3 pb-5">
+          <span className={`${HELP} text-oq-64`}>{caption}</span>
+          {size && <span className="font-[family-name:var(--kol-type-text-font,var(--kol-font-family-mono))] text-[10px] leading-[14px] text-oq-64">{size}</span>}
+        </div>
+      )}
+      {below}
       {fieldMap && (
         <div className="flex flex-col pt-4" data-field-map>
           <span className={`pb-2 ${HELP} text-oq-64 uppercase`}>Field map</span>
@@ -291,9 +319,9 @@ const ADVANCED = new Map()
 export default function WindowGenerator({ tool, title, kind, dock, steps, step, onStep, params, groups = [], advanced = [], advancedKey,
   onExpand, canApply, applyHint, style, preset, live, onLive, onReset, onRandomise, onCancel, onApply,
   preview, ratio, centre, onCentre, lights, onLights, caption, fieldMap, onFieldMap, description,
-  picker, mediaControl, onFromMedia, noParam, curves, ...rest }) {
+  picker, mediaControl, onFromMedia, noParam, curves, wide = false, below, size, fill, randomiseScopes, ...rest }) {
   const [, redraw] = useState(0)
-  const w = { picker, mediaControl, onFromMedia, noParam, curves }
+  const w = { picker, mediaControl, onFromMedia, noParam, curves, wide }
   const advOpen = !!ADVANCED.get(advancedKey)
   const advCount = advanced.reduce((n, g) => n + g.controls.length, 0)
   return (
@@ -311,8 +339,9 @@ export default function WindowGenerator({ tool, title, kind, dock, steps, step, 
       onStep={onStep}
       params={params}
       bodyKey={step}
-      aside={<Aside live={live} caption={caption} fieldMap={fieldMap} onFieldMap={onFieldMap} description={description}
-        preview={preview} ratio={ratio} centre={centre} onCentre={onCentre} lights={lights} onLights={onLights} />}
+      wide={wide}
+      aside={<Aside live={live} caption={caption} fieldMap={fieldMap} onFieldMap={onFieldMap} description={description} below={below} size={size}
+        preview={preview} ratio={ratio} centre={centre} onCentre={onCentre} lights={lights} onLights={onLights} wide={wide} />}
       actions={(
         <div className="mr-1 flex items-center gap-3">
           {onExpand && (
@@ -320,12 +349,12 @@ export default function WindowGenerator({ tool, title, kind, dock, steps, step, 
           )}
           {style && (
             <LabeledControl horizontal labelWidth="auto" label="Style">
-              <Dropdown fused={false} ariaLabel="Style" data-control="Style" value={style.value} options={style.options} onChange={style.onChange} className="w-35" />
+              <MenuDropdown fused={false} ariaLabel="Style" data-control="Style" value={style.value} options={style.options} onChange={style.onChange} className="w-35" />
             </LabeledControl>
           )}
           {preset && (
             <LabeledControl horizontal labelWidth="auto" label="Preset">
-              <Dropdown fused={false} ariaLabel="Preset" data-control="Preset" value={preset.value} options={preset.options} onChange={preset.onChange} className="w-35" />
+              <MenuDropdown fused={false} ariaLabel="Preset" data-control="Preset" value={preset.value} options={preset.options} onChange={preset.onChange} className="w-35" />
             </LabeledControl>
           )}
         </div>
@@ -334,7 +363,10 @@ export default function WindowGenerator({ tool, title, kind, dock, steps, step, 
         <>
           <LabeledControl horizontal label="Live preview"><Switch variant="bare" aria-label="Live preview" checked={live} onChange={onLive} /></LabeledControl>
           <Button onClick={onReset}>Reset</Button>
-          <Button onClick={onRandomise} data-control="Randomise">Randomise</Button>
+          {randomiseScopes?.length
+            ? <Menu align="start" aria-label="Randomise" items={randomiseScopes.map((o) => ({ label: o.label, onClick: () => onRandomise(o.value) }))}
+                trigger={({ open, props }) => <Button aria-expanded={open} data-control="Randomise" iconRight="chevron-down" {...props}>Randomise</Button>} />
+            : <Button onClick={onRandomise} data-control="Randomise">Randomise</Button>}
           <span className="flex-1" />
           <Button onClick={onCancel}>Cancel</Button>
           <Tooltip label={canApply ? null : applyHint}>
@@ -344,6 +376,7 @@ export default function WindowGenerator({ tool, title, kind, dock, steps, step, 
       )}
     >
       <div>{groups.map((g, i) => <Group key={`${step}-${i}`} g={g} t={tool} w={w} />)}</div>
+      {wide && fill && <div className="mt-5 flex min-h-0 flex-1 flex-col border-t border-ui-line pt-5" data-fill>{fill}</div>}
       {advCount > 0 && (
         <section className={`flex flex-col gap-4 ${groups.length ? 'mt-5 border-t border-ui-line pt-5' : ''}`} data-group="Advanced">
           <SettingsDisclosure label="Advanced" note={`${advCount} more`} open={advOpen} onToggle={(v) => { ADVANCED.set(advancedKey, v); redraw((n) => n + 1) }}>

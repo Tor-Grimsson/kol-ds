@@ -40,7 +40,7 @@ const VariationTree = () => {
                   From move {Math.ceil((line.parentPly + 1) / 2)}
                 </span>
                 <Button
-                  variant="destructive"
+                  variant="danger"
                   size="xs"
                   onClick={() => removeSideline(line.id)}
                 >
@@ -50,10 +50,10 @@ const VariationTree = () => {
               <div className="flex flex-wrap gap-2 text-fg-70">
                 {line.moves.map((move, idx) => (
                   <Button
-                    variant="ghost"
+                    variant={(activeSideline?.id === line.id && activeSideline?.index === idx) ? 'primary' : 'ghost'}
                     size="xs"
                     key={`${line.id}-${idx}`}
-                    selected={activeSideline?.id === line.id && activeSideline?.index === idx}
+                    aria-current={(activeSideline?.id === line.id && activeSideline?.index === idx) ? 'true' : undefined}
                     onClick={() => goToSidelineMove(line.id, idx)}
                   >
                     {move.san}
@@ -96,10 +96,10 @@ const VariationNode = ({ node, depth, moveIndex, onSelectPly }) => {
   return (
     <div className="flex flex-col gap-1">
       <Button
-        variant="ghost"
+        variant={isActive ? 'primary' : 'ghost'}
         size="xs"
         onClick={() => onSelectPly(node.ply)}
-        selected={isActive}
+        aria-current={isActive ? 'true' : undefined}
         className="flex items-center justify-between text-left"
         style={{ paddingLeft: `${depth * 12 + 8}px` }}
       >

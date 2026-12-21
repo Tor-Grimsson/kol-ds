@@ -1,7 +1,7 @@
 import { useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Tile } from '../lib/LandingWall.jsx'
 import { useNavigate, Link } from 'react-router-dom'
-import { ShellContentWidthContext, ShellNavCollapsedContext, ShellTocCollapsedContext } from '@kolkrabbi/kol-workshop'
+import { ShellContentWidthContext, ShellNavCollapsedContext, ShellTocCollapsedContext } from '@kolkrabbi/kol-shell'
 import { Button, SectionHero, Tag } from '@kolkrabbi/kol-component'
 import { slugify, COMPONENTS } from '../nav/registry.js'
 import { labelFromSlug } from '../nav/labels.js'

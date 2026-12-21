@@ -1,5 +1,5 @@
 import { SettingsScaffold } from '@kolkrabbi/kol-shell'
-import {LabeledControlSection, SettingsRow, ToggleSwitch } from '@kolkrabbi/kol-component'
+import { LabeledControl, LabeledControlSection, Switch } from '@kolkrabbi/kol-component'
 
 export const frame = 620
 
@@ -14,8 +14,8 @@ export default function SettingsScaffoldPreview() {
       tabs={TABS}
       renderContent={(tab) => (tab === 'general' ? (
         <LabeledControlSection title="Playback">
-          <SettingsRow label="Loop"><ToggleSwitch checked onChange={() => {}} /></SettingsRow>
-          <SettingsRow label="Autoplay"><ToggleSwitch checked={false} onChange={() => {}} /></SettingsRow>
+          <LabeledControl label="Loop" align="end"><Switch checked onChange={() => {}} /></LabeledControl>
+          <LabeledControl label="Autoplay" align="end"><Switch checked={false} onChange={() => {}} /></LabeledControl>
         </LabeledControlSection>
       ) : <p className="kol-doc-body">Version 1.0</p>)}
     />

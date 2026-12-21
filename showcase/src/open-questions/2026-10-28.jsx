@@ -1,4 +1,5 @@
-import { DocHeader, DocSection, usePageMeta } from '@kolkrabbi/kol-workshop'
+import { DocHeader, DocSection } from '@kolkrabbi/kol-workshop'
+import { usePageMeta } from '@kolkrabbi/kol-shell'
 import { TABS, docSource, assetUrl } from 'layouts-fixture/atlas'
 import { MarkdownPage } from '@kolkrabbi/kol-framework'
 

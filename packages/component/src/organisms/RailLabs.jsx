@@ -1,8 +1,9 @@
 import Button from '../atoms/Button.jsx'
 import ButtonGroup from '../molecules/ButtonGroup.jsx'
-import Dropdown from '../molecules/Dropdown.jsx'
+import MenuDropdown from '../molecules/MenuDropdown.jsx'
 import LabeledControl from '../molecules/LabeledControl.jsx'
-import Slider from '../molecules/Slider.jsx'
+import ControlGroup from '../molecules/ControlGroup.jsx'
+import ControlSlider from '../molecules/ControlSlider.jsx'
 import StepList from '../molecules/StepList.jsx'
 import { Tooltip } from '../utilities/Popover.jsx'
 import {LabeledControlSection } from './SettingsPanel.jsx'
@@ -40,29 +41,29 @@ export function RailForms({ rows = [], active = -1, onSelect, onMove, onDuplicat
   return (
     <LabeledControlSection variant="editor" label="Forms">
       <StepList variant="labs" items={items} activeIndex={active} onSelect={onSelect} onMove={onMove} />
-      {onAdd && <Button variant="secondary" iconLeft="plus" className="w-full" onClick={onAdd}>Add form</Button>}
-      {onEdit && <Button variant="secondary" className="w-full" aria-label={EDIT_FORMS_TIP} onClick={onEdit}>Edit forms on canvas</Button>}
+      {onAdd && <Button variant="primary" iconLeft="plus" className="w-full" onClick={onAdd}>Add form</Button>}
+      {onEdit && <Button variant="primary" className="w-full" aria-label={EDIT_FORMS_TIP} onClick={onEdit}>Edit forms on canvas</Button>}
       {selected && (
         <div className="flex flex-col gap-2 pt-1">
           <span className={`${SECTION} text-surface-on-primary`}>Selected form</span>
           <LabeledControl horizontal label="Type">
-            <Dropdown fused={false} className="min-w-0 flex-1" options={selected.types} value={selected.type} onChange={selected.onType} />
+            <MenuDropdown fused={false} className="min-w-0 flex-1" options={selected.types} value={selected.type} onChange={selected.onType} />
           </LabeledControl>
           {selected.controls.map((c) => (
             <LabeledControl horizontal key={c.key} label={c.label}>
-              <Slider variant="minimal" readout="input" className="min-w-0 flex-1" min={c.min} max={c.max} step={c.step} value={c.value} aria-label={c.label} onChange={(v) => selected.onControl(c.key, v)} />
+              <ControlGroup className="min-w-0 flex-1" min={c.min} max={c.max} step={c.step} value={c.value} aria-label={c.label} onChange={(v) => selected.onControl(c.key, v)}><ControlSlider /></ControlGroup>
             </LabeledControl>
           ))}
         </div>
       )}
       <span className={`pt-1 ${LABEL} text-oq-64`}>Randomize forms</span>
-      <ButtonGroup layout="grid">
-        <Button variant="secondary" onClick={rolls.color}>Color</Button>
-        <Button variant="secondary" onClick={rolls.transform}>Transform</Button>
-        <Button variant="secondary" onClick={rolls.scale}>Scale</Button>
-        <Button variant="secondary" onClick={rolls.animation}>Animation</Button>
+      <ButtonGroup columns={2}>
+        <Button variant="primary" onClick={rolls.color}>Color</Button>
+        <Button variant="primary" onClick={rolls.transform}>Transform</Button>
+        <Button variant="primary" onClick={rolls.scale}>Scale</Button>
+        <Button variant="primary" onClick={rolls.animation}>Animation</Button>
       </ButtonGroup>
-      <Button variant="secondary" className="w-full" onClick={rolls.rearrange}>Rearrange</Button>
+      <Button variant="primary" className="w-full" onClick={rolls.rearrange}>Rearrange</Button>
     </LabeledControlSection>
   )
 }
@@ -74,11 +75,11 @@ export function RailCameraPoses({ slots = [null, null, null], poses = true, onSa
         const tip = s ? 'Recall pose (shift-click = overwrite)' : 'Save pose'
         return (
           <Tooltip key={i} label={tip}>
-            <Button variant="ghost" pressed={!!s} aria-label={tip} onClick={(e) => ((e.shiftKey || !s) ? onSave?.(i) : onRecall?.(i))}>{i + 1}</Button>
+            <Button variant={s ? 'primary' : 'ghost'} aria-label={tip} onClick={(e) => ((e.shiftKey || !s) ? onSave?.(i) : onRecall?.(i))}>{i + 1}</Button>
           </Tooltip>
         )
       })}
-      <Button variant="secondary" className="ml-auto" onClick={onReset}>Reset</Button>
+      <Button variant="primary" className="ml-auto" onClick={onReset}>Reset</Button>
     </div>
   )
   return header ? <LabeledControlSection variant="editor" label="Camera">{row}</LabeledControlSection> : <LabeledControlSection variant="editor">{row}</LabeledControlSection>

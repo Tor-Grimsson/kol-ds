@@ -434,7 +434,7 @@ export function PanZoomViewport({
         <div className="absolute bottom-3 right-3 z-[3] flex items-center gap-2">
           <Tooltip label="Reset zoom (⌘0)" asChild>
           <Button
-            variant="secondary"
+            variant="primary"
             size="xs"
             onClick={() => setView({ zoom: 1, x: 0, y: 0 })}
             style={{ opacity: atRest && !showFps ? 0.55 : 1 }}

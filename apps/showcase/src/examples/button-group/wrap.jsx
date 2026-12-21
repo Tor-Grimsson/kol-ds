@@ -5,10 +5,10 @@ export const text = 'A row that breaks onto the next line when it runs out of ro
 
 const TAGS = ['Landscape', 'Portrait', 'Black and white', 'Night', 'Harbour', 'Winter', 'Film']
 
-export default function ButtonGroupWrap() {
+export default function Example() {
   return (
-    <ButtonGroup layout="wrap" className="max-w-sm">
-      {TAGS.map((t) => <Button key={t} size="md" variant="secondary">{t}</Button>)}
+    <ButtonGroup wrap className="max-w-sm">
+      {TAGS.map((t) => <Button key={t} size="md" variant="primary">{t}</Button>)}
     </ButtonGroup>
   )
 }

@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { ActionButton, AppItemMenuProvider, ContentCard, ContentFilters, ContentRow, Rail, SizeOrDownload, formatSize, useMediaQuery } from '@kolkrabbi/kol-component'
+import { AppItemMenuProvider, Button, ContentCard, ContentFilters, ContentRow, Rail, SizeOrDownload, Toggle, formatSize, useMediaQuery } from '@kolkrabbi/kol-component'
 import PageShell from './PageShell.jsx'
-import { PageHeader } from '@kolkrabbi/kol-component'
+import { SectionText } from '@kolkrabbi/kol-component'
 import WalkthroughPanel from './WalkthroughPanel.jsx'
 import CatalogGrid from './CatalogGrid.jsx'
 import { BrowserMenuContext } from './browserMenu.js'
+import { headerText } from './headerText.js'
 
 /* taxonomy-ok: organism — nests PageShell / PageHeader / WalkthroughPanel / CatalogGrid (relative) + kol-component's ContentFilters + ContentCard / ContentRow */
 
@@ -198,12 +199,12 @@ function toSlideCard(c, { layout }) {
     media: rest.media ?? (cover ? <img src={cover} alt="" loading="lazy" /> : null),
     size: rest.size ?? (bytes != null ? <SizeOrDownload href={downloadHref ?? '#'}>{formatSize(bytes)}</SizeOrDownload> : undefined),
     meta: rest.meta ?? (count ? `${count} slides` : undefined),
-    control: rest.control ?? (!list && onDownload ? <ActionButton chrome="media" icon="download" confirmIcon="check" label="Download" confirmLabel="Downloaded" onAction={onDownload} /> : undefined),
+    control: rest.control ?? (!list && onDownload ? <Button variant="primary" size="md" iconOnly="download" confirmIcon="check" aria-label="Download" onClick={onDownload} /> : undefined),
     actions: rest.actions ?? ((onFavourite || onDelete || (list && onDownload)) ? (
       <div className={list ? 'flex items-center gap-2' : 'flex h-full flex-col items-center justify-between'} onClick={stop}>
-        {list && onDownload && <ActionButton chrome="inline" size="xs" icon="download" label="Download" onAction={onDownload} />}
-        {onFavourite && <ActionButton chrome="inline" size="xs" icon={favourited ? 'star-solid' : 'star'} label="Favourite" toggle onAction={onFavourite} />}
-        {onDelete && <ActionButton chrome="inline" size="xs" icon="trash" confirmIcon="check" label="Delete" confirmLabel="Deleted" onAction={onDelete} />}
+        {list && onDownload && <Button variant="ghost" iconOnly="download" aria-label="Download" onClick={onDownload} />}
+        {onFavourite && <Toggle variant="plain" color="starred" icon="star" label="Favourite" pressed={!!favourited} onChange={(on, e) => onFavourite(e)} />}
+        {onDelete && <Button variant="ghost" iconOnly="trash" confirmIcon="check" aria-label="Delete" onClick={onDelete} />}
       </div>
     ) : undefined),
   }
@@ -259,7 +260,7 @@ function CatalogPageDefault({
   return (
     <AppItemMenuProvider>
     <PageShell mode={mode} width={width} className={`${PRESETS[preset]?.className ?? ''} ${className}`.trim()} style={{ overflow: 'hidden', '--kol-catalog-n': cols ?? undefined, ...style }}>
-      {header && <PageHeader level="app" {...header} />}
+      {header && <SectionText level="app" {...headerText(header)} />}
       {lead}
       <div style={mode === 'fixed' ? { flex: 1, minHeight: 0, position: 'relative', display: 'flex', flexDirection: 'column' } : { flex: 1, position: 'relative' }}>
         {open && <WalkthroughPanel steps={walkthrough.steps} iconComponent={walkthrough.iconComponent} onClose={walkthrough.onClose} />}

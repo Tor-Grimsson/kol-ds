@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Table } from '@kolkrabbi/kol-component'
-import { DocHeader, DocSection, usePageMeta } from '@kolkrabbi/kol-workshop'
+import { DocHeader, DocSection } from '@kolkrabbi/kol-workshop'
+import { usePageMeta } from '@kolkrabbi/kol-shell'
 import { relatedDocs } from '../nav/vault.js'
 import { resolveCssVar, resolveTokenThemed } from '../lib/resolve-css-var.jsx'
 import { THEME_COLORS_SECTIONS, UI_COLORS_SECTIONS } from '../data/color.js'

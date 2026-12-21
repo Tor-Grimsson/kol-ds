@@ -1,4 +1,5 @@
 ---
+aka: [CopyButton, Copy Button, CloseButton, Close Button, ActionButton, Action Button, RowMenuButton, Row Menu Button, ButtonDisclosure, Button Disclosure, Link]
 title: Button
 kind: control
 description: Starts an action, or goes to a page when it has an address.
@@ -9,11 +10,13 @@ parts:
 examples:
   - basic
   - primary
-  - outline
   - secondary
+  - inverse
+  - accent
+  - outline
   - ghost
-  - destructive
-  - link
+  - danger
+  - text
   - icon
   - with-icon
   - rounded
@@ -29,7 +32,7 @@ tags:
 ```jsx
 import { Button } from '@kolkrabbi/kol-component'
 
-<Button variant="primary" onClick={save}>Save</Button>
+<Button variant="inverse" onClick={save}>Save</Button>
 ```
 
 Set the look with `variant` and the height with `size`. With an `href` the button is a link.

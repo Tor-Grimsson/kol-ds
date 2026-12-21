@@ -70,7 +70,7 @@ function FileTableRow({ file, onOpen, size = false, actions = false, onStar, onS
       data-file-row={file.id}
     >
       <span role="cell" className="flex items-center justify-center">
-        {onStar && <Toggle plain icon="star" iconOn="star-solid" label="Star" title={file.starred ? 'Unstar' : 'Star'} tone="starred" pressed={!!file.starred} onChange={() => onStar(file)} onDoubleClick={(e) => e.stopPropagation()} className={file.starred ? '' : 'invisible group-hover:visible group-focus-within:visible [@media(hover:none)]:visible'} />}
+        {onStar && <Toggle variant="plain" icon="star" iconOn="star-solid" label="Star" title={file.starred ? 'Unstar' : 'Star'} color="starred" pressed={!!file.starred} onChange={() => onStar(file)} onDoubleClick={(e) => e.stopPropagation()} className={file.starred ? '' : 'invisible group-hover:visible group-focus-within:visible [@media(hover:none)]:visible'} />}
       </span>
       <span role="cell" className="flex min-w-0 items-center gap-3 pl-2">
         {file.icon != null && typeof file.icon !== 'string' ? file.icon

@@ -32,7 +32,7 @@ function GroupsMenu() {
   const [open, setOpen] = useState(false)
   return (
     <div className="flex min-h-[380px] w-full items-start justify-center">
-      <span ref={setAnchor}><Button pressed={open} onClick={() => setOpen(!open)}>Menu</Button></span>
+      <span ref={setAnchor}><Button aria-expanded={open} onClick={() => setOpen(!open)}>Menu</Button></span>
       {anchor && <Menu anchor={anchor} open={open} onClose={() => setOpen(false)} groups={GROUPS} aria-label="File" placement="right-start" />}
     </div>
   )

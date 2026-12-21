@@ -1,7 +1,5 @@
 import { Link, useNavigate } from 'react-router-dom'
-import { DocsToc, IconLoader } from '@kolkrabbi/kol-component'
-import RailSection from '../shell/RailSection.jsx'
-import RailRow from '../shell/RailRow.jsx'
+import { DocsToc, IconLoader, NavRow } from '@kolkrabbi/kol-component'
 
 /**
  * ExhibitSidebar — An exhibit page's rail block. the rail block an exhibit page registers into the shell's
@@ -15,7 +13,7 @@ import RailRow from '../shell/RailRow.jsx'
  * — the eyebrow-box law in kol-components-workshop.css says an eyebrow wears
  * ONE box class and sets no y-spacing inline, and the 2026-08-01 ruling says L1
  * draws no chevron (it still collapses; the glyph is simply not there). The
- * steps come from RailSection now, so this block cannot drift from either rail.
+ * steps come from NavRow now, so this block cannot drift from either rail.
  * `pnpm validate:rails` R3 + R4 assert both halves.
  *
  * Router-agnostic in the same way as WorkshopRail: hrefs are built from
@@ -39,25 +37,23 @@ export default function ExhibitSidebar({
   return (
     <div className="shell-rail-stack-inner">
       {sections.length > 0 && (
-        <RailSection level={1} label="On this page" icon={IconLoader}>
+        <NavRow heading label="On this page">
           <DocsToc toc={sections} />
-        </RailSection>
+        </NavRow>
       )}
 
       {links.length > 0 && (
-        <RailSection level={1} label="Documentation" icon={IconLoader}>
+        <NavRow heading label="Documentation">
           <nav className="shell-nav-items">
             {links.map(({ id, label }) => (
-              <RailRow key={id} to={docHref(id)}>
-                {label}
-              </RailRow>
+              <NavRow key={id} href={docHref(id)} linkComponent={Link} label={label} />
             ))}
           </nav>
-        </RailSection>
+        </NavRow>
       )}
 
       {actions && (
-        <RailSection level={1} label="Quick actions" icon={IconLoader}>
+        <NavRow heading label="Quick actions">
           <div className="space-y-1">
             <button
               type="button"
@@ -84,7 +80,7 @@ export default function ExhibitSidebar({
               Copy path
             </button>
           </div>
-        </RailSection>
+        </NavRow>
       )}
     </div>
   )

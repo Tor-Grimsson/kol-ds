@@ -1,19 +1,18 @@
 ---
-aka: [Toggle Group]
+aka: [Toggle Group, WorkViewToggle, Work View Toggle, ViewToggle, View Toggle, SegmentedToggle, Segmented Toggle]
 title: ToggleGroup
 kind: control
-description: Joined buttons where one stays on, or several.
+description: A choice that stays on, one or several.
 was: [SegmentedToggle, ViewToggle]
 source: packages/component/src/molecules/ToggleGroup.jsx
 parts:
   - ToggleGroup
 examples:
   - basic
-  - single
+  - outline
+  - multiple
   - text
   - vertical
-  - track
-  - icons
   - disabled
 tags:
   - domain/components
@@ -33,4 +32,4 @@ import { ToggleGroup } from '@kolkrabbi/kol-component'
 />
 ```
 
-Use it to pick between a few choices that all fit on screen. For longer lists, use a Dropdown.
+Use it to pick between a few choices that all fit on screen. For longer lists, use a MenuDropdown.

@@ -1,5 +1,6 @@
-import { DocHeader, usePageMeta } from '@kolkrabbi/kol-workshop'
-import { PageHeader } from '@kolkrabbi/kol-component'
+import { DocHeader } from '@kolkrabbi/kol-workshop'
+import { usePageMeta } from '@kolkrabbi/kol-shell'
+import { SectionText } from '@kolkrabbi/kol-component'
 
 export const meta = {
   round: 11,
@@ -32,7 +33,7 @@ export default function OpenQuestionsRound11() {
       {LEVELS.map((l) => (
         <section key={l.level} className="flex flex-col gap-3">
           <div className="rounded border border-fg-08 p-10 bg-surface-primary">
-            <PageHeader register="site" level={l.level === 'Page' ? 'page' : 'section'} size={l.level === 'Page' ? 'xl' : 'md'} eyebrow={l.eyebrow} title={l.title} description={l.body} />
+            <SectionText level={l.level === 'Page' ? 'page' : 'section'} eyebrow={l.eyebrow} headline={l.title} body={l.body} />
           </div>
           <ul className="kol-mono-12 text-meta flex flex-col gap-1">
             <li className="text-emphasis">{l.level}</li>

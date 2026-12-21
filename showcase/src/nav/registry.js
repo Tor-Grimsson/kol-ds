@@ -46,7 +46,6 @@ const DESCRIPTIONS = {
   SegmentedToggle: 'A joined N-way segmented control.',
   PropertyInput: 'A stacked label + number/text input for inspector panels.',
   MenuItem: 'A composable menu trigger with a dropdown panel.',
-  QuantityInput: 'A compact integer quantity picker — chevron pair or a − value + split pill.',
   DropdownTagFilter: 'A multi-select tag filter (all selected by default).',
   MenuDropdownDivider: 'A separator row inside a dropdown menu.',
   MenuDropdownNest: 'A nested submenu inside a dropdown menu.',
@@ -134,7 +133,7 @@ const DESCRIPTIONS = {
   EditorShell: 'A two-rail editor frame — left/right panel slots around a canvas region.',
   AlignmentGrid: 'An align-to-artboard control — DS Button cells firing an onAlign seam.',
   OriginPicker: 'A 3×3 origin / anchor picker — nine radio points holding `[x, y]`, a field\'s height at the same size.',
-  BezierPathEditor: 'A 2D bezier node editor — anchors with in / out handles in a box of any aspect, a value of normalised points.',
+  Bezier: 'A 2D bezier node editor — anchors with in / out handles in a box of any aspect, a value of normalised points.',
   FunctionPlot: 'A plot of y = f(u) over one loop — the curve, the zero line and a cursor at the current u.',
   ParamBindDot: 'The dot beside a param row — hollow at rest, the accent when bound, a click opens its menu.',
 

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { SwatchStack } from '@kolkrabbi/kol-component'
 
-export default function SwatchStackBasic() {
+export default function Example() {
   const [fill, setFill] = useState('#F2C14E')
   const [stroke, setStroke] = useState('#1F3A5F')
   const [active, setActive] = useState('fill')

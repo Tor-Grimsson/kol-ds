@@ -1,5 +1,6 @@
 import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import Rich, { withFonts, withoutFonts, lorem, LOREM_SENTENCE, LOREM_PARAGRAPH, LOREM_WRAP, CANVASES, groundOf, paperTheme } from './Rich.jsx'
+import { IconLoader } from '@kolkrabbi/kol-icons'
 import { Icon } from './parts.jsx'
 import { writerHost } from './host.js'
 import { MarkdownBody } from '@kolkrabbi/kol-framework'
@@ -7,7 +8,7 @@ import { useTheme } from '@kolkrabbi/kol-framework/src/theme.js'
 
 import { ago, useSettings, setSettings, useSKey, CanvasTheme } from './settings.js'
 import { CodeLine, CODE_LANGS, prismOf, useCodeTheme } from './Fence.jsx'
-import {Button, ButtonSplit, ColorInputRow, ColorPickerPopover, Dropdown, EditorShell, FindBar, Input, LabeledControl, LabeledControlSection, Menu, Rail, RailHeader, ShortcutsOverlay, StatusBar, TabsRow, Textarea, Tooltip, useDragResize } from '@kolkrabbi/kol-component'
+import { Button, ButtonSplit, ColorInputRow, ColorPickerPopover, MenuDropdown, EditorShell, FindBar, Input, LabeledControl, LabeledControlSection, Menu, Rail, RailHeader, ShortcutsOverlay, StatusBar, TabsRow, Textarea, ToolSplit, Tooltip, useDragResize, Toggle } from '@kolkrabbi/kol-component'
 import { RailLibrary, CommandPalette, ToolRow, menuItems, barMenus } from './EditorChrome.jsx'
 import CodeEditor, { formatDocument } from './CodeEditor.jsx'
 import { undo as cmUndo, redo as cmRedo, toggleComment, selectAll as cmSelectAll } from '@codemirror/commands'
@@ -63,7 +64,7 @@ function Preview({ body }) {
 
 const Field = (props) => <Input size="xs" {...props} />
 const Tool = ({ icon, children, ...rest }) => (
-  <Button size="xs" variant="ghost" iconLeft={icon} pressed={rest['aria-pressed']} {...rest} className="shrink-0 whitespace-nowrap">{children}</Button>
+  <Button size="xs" variant="ghost" iconLeft={icon} {...rest} className="shrink-0 whitespace-nowrap">{children}</Button>
 )
 
 const KEYS = [
@@ -126,7 +127,7 @@ function DocumentSections({ source, onApply, isMd, shelf, onShelf, format, fileN
     <>
       <LabeledControlSection variant="editor" label="Document">
         <LabeledControl horizontal label={label}>
-          <Dropdown size="xs" ariaLabel={label} className="min-w-0 flex-1" value={shelf}
+          <MenuDropdown size="xs" ariaLabel={label} className="min-w-0 flex-1" value={shelf}
             options={[...library.shelves().map((x) => ({ value: x.id, label: x.label })), ...(place.create ? [{ value: NEW_PLACE, label: place.create.label }] : [])]}
             onChange={async (v) => {
               if (v !== NEW_PLACE) return onShelf(v)
@@ -146,7 +147,7 @@ function DocumentSections({ source, onApply, isMd, shelf, onShelf, format, fileN
           <LabeledControl label="Language">
             {LANGS.map((l) => {
               const on = langs.includes(l)
-              return <Button size="xs" key={l} pressed={on} aria-pressed={on} onClick={() => set({ lang: (on ? langs.filter((x) => x !== l) : [...langs, l]).join(', ') })} className="flex-1 uppercase">{l}</Button>
+              return <Toggle variant="primary" key={l} pressed={on} onChange={() => set({ lang: (on ? langs.filter((x) => x !== l) : [...langs, l]).join(', ') })} className="flex-1 uppercase">{l}</Toggle>
             })}
           </LabeledControl>
           <LabeledControl label="Description">
@@ -686,7 +687,7 @@ function WriterDocument({ routeKey }) {
       <RailHeader docked size="sm"
         title={(
           <span ref={fileAt} className="-my-px -ml-1.5 flex min-w-0 max-w-[calc(100%+0.375rem)]">
-            <ButtonSplit size="xs" tone="ghost" menuLabel="File menu" aria-expanded={fileOpen}
+            <ButtonSplit size="xs" variant="ghost" menuLabel="File menu" aria-expanded={fileOpen}
               onClick={() => setFileOpen((o) => !o)} onMenu={() => setFileOpen((o) => !o)}
               className={`min-w-0 [&>button]:px-[5px]! [&>button:first-child]:min-w-0 ${fileOpen ? 'is-open' : ''}`}>
               <span className="truncate">{file ? file.split('/').pop() : fileName}</span>
@@ -710,22 +711,22 @@ function WriterDocument({ routeKey }) {
     const railRow = <>
       <TabsRow variant="track" size="xs" tabs={FORMATS.map(([value, label]) => ({ value, label }))} value={kind} onChange={(v) => v !== kind && canConvert && convertTo(v)} className="bg-transparent!" />
       <span className="flex-1" />
-      {zoomRows ? <Dropdown fused={false} size="xs" tone="primary" ariaLabel="Zoom" value={`${m.zoom.value}%`}
+      {zoomRows ? <MenuDropdown fused={false} size="xs" variant="primary" ariaLabel="Zoom" value={`${m.zoom.value}%`}
         menu={(z) => <ZoomMenu {...z} zoom={m.zoom.value / 100} onZoom={(s) => m.zoom.set(s * 100)} rows={zoomRows} groups={[bandRows]} />}
         className={`${RAIL_ZOOM_LIT} shrink-0 pl-1!`} />
-        : m.zoom && <Dropdown fused={false} size="xs" tone="primary" ariaLabel="Zoom" value={m.zoom.value} onChange={m.zoom.set} options={steps.map((n) => ({ value: n, label: `${n}%` }))}
+        : m.zoom && <MenuDropdown fused={false} size="xs" variant="primary" ariaLabel="Zoom" value={m.zoom.value} onChange={m.zoom.set} options={steps.map((n) => ({ value: n, label: `${n}%` }))}
         className={`${RAIL_ZOOM} shrink-0 pl-1!`} />}
     </>
     const railTop = (
-      <div className="pb-2 [&_.kol-tabs-track]:gap-1.5 [&_.kol-tabs-track]:bg-transparent! [&_.kol-tabs-tab]:flex-none [&_.kol-tabs-tab]:px-2" data-rail-top data-rail-head>
+      <div className="pb-2 [&_:is(.kol-tabs-track,.kol-toggle-group)]:gap-1.5! [&_:is(.kol-tabs-track,.kol-toggle-group)]:bg-transparent! [&_:is(.kol-tabs-tab,.kol-toggle-group-cell)]:flex-none! [&_:is(.kol-tabs-tab,.kol-toggle-group-cell)]:px-2!" data-rail-top data-rail-head>
         <div className="flex h-12 items-center gap-1 pr-2 pl-3">
           {RailLead && <RailLead />}
           <span className="ml-auto flex items-center gap-1">
             <span className="contents" data-rail-preview>
-              <ButtonSplit size="xs" variant="action" iconOnly="play" iconSize={28} aria-label="Preview" tooltip="Preview" onClick={preview} menuLabel="Preview options"
-                onSelect={(r) => r.run?.()} groups={[[{ label: 'Preview', icon: 'play', check: true, run: preview }]]} />
+              <ToolSplit size="xs" variant="action" icon={<IconLoader name="play" scale="large" />} iconSize={22} label="Preview" onClick={preview} menuLabel="Preview options"
+                onSelect={(r) => r.run?.()} groups={[[{ label: 'Preview', icon: <IconLoader name="play" scale="large" />, check: true, run: preview }]]} />
             </span>
-            <Button variant="accent" size="xs" narrow onClick={exportMd}>Export</Button>
+            <Button variant="accent" size="xs" onClick={exportMd}>Export</Button>
           </span>
         </div>
         <div className="flex h-8 items-center pr-2 pl-1">{railRow}</div>
@@ -769,7 +770,7 @@ function WriterDocument({ routeKey }) {
             <div className="flex min-h-0 flex-1 flex-col">{m.surface}</div>
           </CanvasTheme.Provider>
           {!hidden.foot && <StatusBar variant="page" left={`${m.stats.words} words      ${m.stats.chars} characters      ${m.stats.lines} ${isRich ? 'paragraphs' : 'lines'}`}>
-            {kindOf(format) === 'code' && <Dropdown tone="primary" size="xs" ariaLabel="Language" value={isMd ? 'md' : ext} disabled={!canConvert} onChange={(e) => convertTo('code', e)} options={LANGUAGES.map(([value, label]) => ({ value, label }))} />}
+            {kindOf(format) === 'code' && <MenuDropdown tone="primary" size="xs" ariaLabel="Language" value={isMd ? 'md' : ext} disabled={!canConvert} onChange={(e) => convertTo('code', e)} options={LANGUAGES.map(([value, label]) => ({ value, label }))} />}
             {m.status}
           </StatusBar>}
         </div>
@@ -801,7 +802,7 @@ function WriterDocument({ routeKey }) {
     help: isMd ? [['Bold, italic, link', null, '⌘B ⌘I ⌘K']] : format === 'code' ? [['Indent, outdent', null, 'Tab ⇧Tab'], ['Comment line', null, '⌘/'], ['Fold, unfold here', null, '⌥⌘[ ⌥⌘]']] : [['Make Rich Text', null, '⇧⌘T']],
     toolbar: isMd ? <>
       <TabsRow variant="track" tabs={[{ value: 'write', label: 'Write' }, { value: 'split', label: 'Split' }, { value: 'preview', label: 'Preview' }]} value={mode} onChange={setMode} className="mr-8 shrink-0" />
-      <Dropdown fused={false} size="xs" tone="primary" ariaLabel="Heading" value={<span className="flex items-center gap-2"><Icon name="heading-6" />Heading</span>} onChange={heading} options={[...[1, 2, 3, 4, 5, 6].map((n) => ({ value: n, label: `Heading ${n}` })), { value: 0, label: 'Body text' }]}
+      <MenuDropdown fused={false} size="xs" variant="primary" ariaLabel="Heading" value={<span className="flex items-center gap-2"><Icon name="heading-6" />Heading</span>} onChange={heading} options={[...[1, 2, 3, 4, 5, 6].map((n) => ({ value: n, label: `Heading ${n}` })), { value: 0, label: 'Body text' }]}
         className="shrink-0" />
       {SHORTCUTS.slice(1).map((sc) => <Tool key={sc.label} icon={sc.icon} onMouseDown={(e) => e.preventDefault()} onClick={() => shortcut(sc)}>{sc.label}</Tool>)}
       <Tool icon="image" onClick={() => setPicking(true)}>Image</Tool>

@@ -28,7 +28,7 @@ export function defaultCurveFor(kind) {
 const num = (v, fb) => { const n = Number(v); return Number.isFinite(n) ? n : fb }
 
 function NumberField({ value, onCommit, ...rest }) {
-  return <Input type="number" variant="filled" size="xs" {...rest} value={String(value)} onCommit={onCommit} />
+  return <Input type="number" variant="primary" size="xs" {...rest} value={String(value)} onCommit={onCommit} />
 }
 
 function ExprField({ label, value, args, validate, onCommit }) {
@@ -36,7 +36,7 @@ function ExprField({ label, value, args, validate, onCommit }) {
   return (
     <LabeledControl label={label} hint={bad ? 'doesn’t compile — last good kept' : undefined}>
       <Input
-        variant="filled" size="xs" className="w-full"
+        variant="primary" size="xs" className="w-full"
         style={{ fontFamily: 'var(--kol-type-text-font, var(--kol-font-family-mono))', fontVariantLigatures: 'none' }}
         value={value ?? ''}
         onCommit={(v) => { if (v !== value) onCommit(v) }}

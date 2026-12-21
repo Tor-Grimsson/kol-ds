@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { RackCase, RackRow, RackSlot, ModuleFrame, LabeledJack, LED } from '@kolkrabbi/kol-hardware'
-import { Knob } from '@kolkrabbi/kol-component'
+import { Knob, LED, LabeledJack, ModuleFrame, RackCase, RackRow, RackSlot } from '@kolkrabbi/kol-hardware'
+
 
 export const stage = 'full'
 

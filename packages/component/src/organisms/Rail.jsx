@@ -1,8 +1,8 @@
+import Button from '../atoms/Button.jsx'
 import { useEffect, useRef, useState } from 'react'
 import { pushLayer, popLayer, isTopLayer } from '../utilities/layerStack.js'
 import { createPortal } from 'react-dom'
 import { IconLoader } from '@kolkrabbi/kol-icons'
-import CloseButton from '../molecules/CloseButton.jsx'
 import Divider from '../atoms/Divider.jsx'
 import usePrefersReducedMotion from '../hooks/usePrefersReducedMotion.js'
 import useMediaQuery from '../hooks/useMediaQuery.js'
@@ -336,11 +336,11 @@ function RailShell({
         <div className={nav != null ? 'flex min-h-0 min-w-0 flex-1 flex-col p-[var(--kol-pad-rail)]' : 'contents'} style={nav != null ? safe : undefined}>
         <div className={`mb-3 flex items-center gap-4${closeSide === 'start' ? ' pt-3 pl-2' : ''}`}>
           {closeSide === 'start' && (
-            <CloseButton onClick={onClose} size={closeSize} hover={closeHover} className="shrink-0" />
+            <Button variant={closeHover ? 'ghost' : 'text'} size={closeSize} iconOnly="x" aria-label="Close" onClick={onClose} className="shrink-0" />
           )}
           {header != null && <div className="min-w-0 flex-1">{header}</div>}
           {closeSide !== 'start' && (
-            <CloseButton onClick={onClose} size={closeSize} hover={closeHover} className="ml-auto shrink-0" />
+            <Button variant={closeHover ? 'ghost' : 'text'} size={closeSize} iconOnly="x" aria-label="Close" onClick={onClose} className="ml-auto shrink-0" />
           )}
         </div>
         {header != null && <Divider className="mb-6" color="var(--kol-rail-rule, var(--kol-fg-08))" />}

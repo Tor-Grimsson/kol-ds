@@ -1,6 +1,6 @@
 import { createPortal } from 'react-dom'
 import { useEffect } from 'react'
-import { Slider } from '@kolkrabbi/kol-component'
+import { ControlGroup, ControlSlider, LabeledControl } from '@kolkrabbi/kol-component'
 
 /**
  * ParamSheet — A big control at the screen's foot. a knob or fader, big, at the bottom of the screen. Opened by a
@@ -9,7 +9,7 @@ import { Slider } from '@kolkrabbi/kol-component'
  * (user, 2026-09-01: "if sometimes things are hard to reach"). Long-press, not
  * double-tap — Safari owns double-tap, and ⌥-click is already reset.
  *
- * The DS Slider is the track and the readout; this file only owns the plate
+ * A ControlSlider in a ControlGroup is the track and the value; this file only owns the plate
  * and the scrim. The long-press arming is `armLongPress`.
  *
  * @param {string}   label
@@ -30,7 +30,9 @@ export default function ParamSheet({ label, value, min, max, step = 1, defaultVa
         className="absolute inset-x-0 bottom-0 bg-surface-primary border-t border-fg-08 p-4 pb-8 text-auto"
         onClick={(e) => e.stopPropagation()}
       >
-        <Slider label={label || 'value'} value={value} min={min} max={max} step={step} defaultValue={defaultValue} onChange={onChange} />
+        <LabeledControl horizontal label={label || 'value'}>
+          <ControlGroup aria-label={label || 'value'} value={value} min={min} max={max} step={step} defaultValue={defaultValue} onChange={onChange}><ControlSlider /></ControlGroup>
+        </LabeledControl>
       </div>
     </div>,
     document.body,

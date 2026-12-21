@@ -1,5 +1,5 @@
+import Button from '../atoms/Button.jsx'
 import { IconLoader } from '@kolkrabbi/kol-icons'
-import CloseButton from './CloseButton.jsx'
 
 /**
  * Alert — A note on the page that asks for attention.
@@ -21,7 +21,7 @@ export default function Alert({ title, description, icon = 'info', danger = fals
         {description && <div className={`text-pretty ${danger ? 'text-(--ui-error) opacity-80' : 'text-body'}`}>{description}</div>}
       </div>
       {action && <div className="shrink-0 self-center">{action}</div>}
-      {onClose && <CloseButton size="xs" onClick={onClose} className="-my-0.5 shrink-0" />}
+      {onClose && <Button variant="ghost" iconOnly="x" aria-label="Close" onClick={onClose} className="-my-0.5 shrink-0" />}
     </div>
   )
 }

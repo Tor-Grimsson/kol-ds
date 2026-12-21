@@ -1,16 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import {
-  EditorShell,
-  Canvas,
-  CANVAS_VIRTUAL_W,
-  SelectionOverlay,
-  AlignmentGrid,
-  TabsRow,
-  ColorInputRow,
-  Button,
-  LayerStack,
-  XYPad,
-} from '@kolkrabbi/kol-component'
+import { EditorShell, CanvasEditor, CANVAS_VIRTUAL_W, SelectionOverlay, AlignmentGrid, TabsRow, ColorInputRow, Button, LayerStack, XYPad, Toggle } from '@kolkrabbi/kol-component'
 
 export const meta = {
   title: 'Design editor',
@@ -210,11 +199,11 @@ export default function DesignEditorSet() {
 
   const toolRail = (
     <div className="flex flex-col items-center gap-1 p-2">
-      <Button quiet iconOnly="pointer" iconSize={18} selected aria-label="Select" title="Select" style={{ width: 40, height: 40 }} />
+      <Toggle icon="pointer" iconSize={18} pressed label="Select" style={{ width: 40, height: 40 }} />
       <div className="my-1 h-px w-6 bg-fg-08" />
-      <Button quiet iconOnly="plus"  iconSize={18} onClick={addBox}            aria-label="Add box"    title="Add box"          style={{ width: 40, height: 40 }} />
-      <Button quiet iconOnly="copy"  iconSize={18} onClick={duplicateSelected} aria-label="Duplicate"  title="Duplicate"        style={{ width: 40, height: 40 }} disabled={!selectedBox} />
-      <Button quiet iconOnly="trash" iconSize={18} onClick={removeSelected}    aria-label="Delete"     title="Delete"           style={{ width: 40, height: 40 }} disabled={!selectedBox} />
+      <Button variant="ghost" iconOnly="plus"  iconSize={18} onClick={addBox}            aria-label="Add box"    title="Add box"          style={{ width: 40, height: 40 }} />
+      <Button variant="ghost" iconOnly="copy"  iconSize={18} onClick={duplicateSelected} aria-label="Duplicate"  title="Duplicate"        style={{ width: 40, height: 40 }} disabled={!selectedBox} />
+      <Button variant="ghost" iconOnly="trash" iconSize={18} onClick={removeSelected}    aria-label="Delete"     title="Delete"           style={{ width: 40, height: 40 }} disabled={!selectedBox} />
     </div>
   )
 
@@ -286,7 +275,7 @@ export default function DesignEditorSet() {
       rightHeader={rightHeader}
       right={inspector}
     >
-      <Canvas aspect="1:1" bgColor="#17171C" panEnabled backdrop={GRID_BACKDROP}>
+      <CanvasEditor aspect="1:1" bgColor="#17171C" panEnabled backdrop={GRID_BACKDROP}>
         <div
           ref={stageRef}
           className="relative w-full h-full"
@@ -319,7 +308,7 @@ export default function DesignEditorSet() {
           ))}
           {selectedBox && <SelectionOverlay box={selectedBox} />}
         </div>
-      </Canvas>
+      </CanvasEditor>
     </EditorShell>
   )
 }

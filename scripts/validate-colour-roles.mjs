@@ -41,6 +41,7 @@ const EXCEPT = [
   ['C3', /--kol-(check-on-bg|check-on-line|slider-value-bg|menu-row-hover-bg|menu-shadow|playback-float-fill|avatar-ring|account-chip-avatar-ring|wheel-ring)$/, "a mark the skin draws its own way"],
   ['C3', /--kol-(swatch-sel-(border|ring)|spectrum-(handle-fill|handle-ring|hue-fill))$/, "the colour picker's selection marks"],
   ['C3', /--kol-tag-/, 'Tag, two builds by ruling'],
+  ['C3', /--kol-btn-strong-(hover-)?bg$/, 'Button, hands-off by his ruling 2026-12-21'],
   ['C3', /--kol-(tooltip-fg|switch-knob-color|media-tile-pill-ink)$/, "the ink of a mark the skin draws its own way"],
   ['C6', /--kol-(slider-field-r|menu-r|menu-row-r|btn-group-r|swatch-r|bind-r|spectrum-strip-r|wheel-r)$/, "the corner's step, the skin's"],
   ['C3', /--kol-(check-focus-color|input-focus-color|wheel-focus-color|account-chip-cut-color|menu-rule-ink|bind-ring(-hover)?)$/, 'a mark the skin draws its own way'],

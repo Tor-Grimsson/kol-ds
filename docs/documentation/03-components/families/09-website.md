@@ -29,7 +29,7 @@ A public site: navbar, footers, Section parts, content cards. Alias: `site`.
 
 How the family works together: [[../../04-compositions/07-content-system|Content system]].
 
-27 components, 27 pictured. Default on the left, Kolbox on the right.
+27 components, 26 pictured. Default on the left, Kolbox on the right.
 
 | Component | Drawn |
 |---|---|
@@ -59,7 +59,7 @@ How the family works together: [[../../04-compositions/07-content-system|Content
 | TimeSet | its own preview |
 | WebsiteFooter | its own preview |
 | WebsiteNavbar | its own preview |
-| WorkViewToggle | its own preview |
+| WorkViewToggle | no preview: none yet |
 
 ---
 
@@ -223,4 +223,4 @@ A project in time across four views.
 
 Switch the work index between views.
 
-![[../_assets/families/website/work-view-toggle--default.png|320]] ![[../_assets/families/website/work-view-toggle--kolbox.png|320]]
+No preview: none yet.

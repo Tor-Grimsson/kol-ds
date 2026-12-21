@@ -100,7 +100,7 @@ function ScreenCard({ title, onBack, onClose, onLeave, onSheet, cap, children })
       <ModalShell title={title} aria-label={title ?? 'Randomiser'} width={WIDTH} aria-modal="true" className="my-auto max-h-none! shrink-0" data-randomiser-card="">
         <div className="flex flex-col gap-4 px-4 pb-4">
           {children}
-          {onBack && <ScreenRow icon="arrow-left" label="Back" tone="ghost" onClick={onBack} />}
+          {onBack && <ScreenRow icon="arrow-left" label="Back" variant="ghost" onClick={onBack} />}
         </div>
       </ModalShell>
     </div>,
@@ -108,8 +108,8 @@ function ScreenCard({ title, onBack, onClose, onLeave, onSheet, cap, children })
   )
 }
 
-export const ScreenRow = ({ icon, label, tone = 'secondary', leads = false, onClick }) => (
-  <Button tone={tone} className="w-full justify-start!" iconLeft={icon} onClick={onClick}>
+export const ScreenRow = ({ icon, label, variant = 'primary', leads = false, onClick }) => (
+  <Button variant={variant} className="w-full justify-start!" iconLeft={icon} onClick={onClick}>
     <span className="min-w-0 truncate">{label}</span>
     {leads && <IconGlyph name="chevron-right" className="ml-auto" />}
   </Button>
@@ -141,7 +141,7 @@ export function CategoryScreen({ generators = [], iconOf, onPick, onInsert, onBa
         {generators.map((entry) => <ScreenRow key={entry.label} icon={iconOf?.(entry) ?? 'square'} label={entry.label} onClick={() => onPick?.(entry)} />)}
         <ScreenRow icon="gen-wave" label="Generate" onClick={() => onPick?.({ label: 'Generate', generate: true })} />
       </Rows>
-      {onInsert && <ScreenRow icon="image" label="Insert image or video" tone="ghost" onClick={onInsert} />}
+      {onInsert && <ScreenRow icon="image" label="Insert image or video" variant="ghost" onClick={onInsert} />}
     </ScreenCard>
   )
 }

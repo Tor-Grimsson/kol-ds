@@ -2,7 +2,7 @@ import { Tag } from '@kolkrabbi/kol-component'
 
 export const title = 'Tags'
 
-export default function TagBasic() {
+export default function Example() {
   return (
     <div className="flex flex-wrap items-center justify-center gap-2">
       {['print', 'screen', 'type'].map((name) => (

@@ -1,4 +1,6 @@
 import Input from '../atoms/Input.jsx'
+import { InputBridge } from './InputGroup.jsx'
+import { warnOnce } from '../atoms/buttonOldNames.jsx'
 
 /**
  * FieldPair — Two fields on one line. `X 1471 · Y 516` (float-everything W3 row 38, 2026-11-04 — the exploration's
@@ -16,23 +18,25 @@ import Input from '../atoms/Input.jsx'
  * cell. It draws nothing of its own; the wrapper carries `data-property-row`.
  * Their old theme branches are in `_tmp/2026-11-29-one-set-fold/`.
  *
- * @param {Array}  fields   two Input prop sets — `[{ prefix: 'X', value, onChange, ... }, { prefix: 'Y', ... }]`
+ * @param {Array}  fields   deprecated: two fields alone are an `InputGroup variant="linked" link={false}`
  * @param {'filled'|'outline'} [variant]  passed to both `fields` Inputs
  * @param {'xs'|'sm'|'md'|'lg'} [size]  passed to both
  * @param {ReactNode} [first]  the left cell (in place of `fields[0]`)
  * @param {ReactNode} [second]  the right cell (in place of `fields[1]`)
  * @param {ReactNode} [trailing]  the icon columns
  * @param {boolean} [span]  `first` spans both field columns
+ * @param {boolean} [link]  a bridge between the two fields, as width and height while the ratio is kept
  * @param {string} [className]
  */
-export default function FieldPair({ fields = [], variant, size, first, second, trailing, span = false, className = '', ...rest }) {
+export default function FieldPair({ fields = [], variant, size, first, second, trailing, span = false, link = false, className = '', ...rest }) {
+  if (fields.length) warnOnce('FieldPair:fields', 'FieldPair: two `fields` are now <InputGroup variant="linked" link={false}> with two Inputs')
   const field = (f, i) => f && <Input key={f.key ?? f.prefix ?? i} variant={variant} size={size} width="100%" className="flex-1 min-w-0" {...f} />
   const one = first ?? field(fields[0], 0)
   const two = second ?? field(fields[1], 1)
   const cols = trailing ? 'minmax(0,1fr) minmax(0,1fr) auto' : 'minmax(0,1fr) minmax(0,1fr)'
   return (
     <div {...rest} className={`grid min-w-0 items-center gap-2 ${className}`.trim()} style={{ gridTemplateColumns: `var(--kol-kolbox-row-cols, var(--kol-field-pair-cols, ${cols}))`, ...rest.style }} data-property-row>
-      <div className={`flex min-w-0 ${span ? 'col-span-2' : ''}`}>{one}</div>
+      <div className={`relative flex min-w-0 ${span ? 'col-span-2' : ''}`}>{one}{link && !span && <InputBridge className="absolute top-1/2 left-full -translate-y-1/2" />}</div>
       {!span && <div className="flex min-w-0">{two}</div>}
       {trailing && <div className="col-start-3 -col-end-1 flex items-center justify-end gap-2">{trailing}</div>}
     </div>

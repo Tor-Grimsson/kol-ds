@@ -1,7 +1,8 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { IconLoader } from '@kolkrabbi/kol-icons'
+import Button from '../atoms/Button.jsx'
 import Input from '../atoms/Input.jsx'
-import SearchInput from '../molecules/SearchInput.jsx'
+import { LabeledControlSection } from './SettingsPanel.jsx'
 import ToggleGroup from '../molecules/ToggleGroup.jsx'
 import NavRow from '../molecules/NavRow.jsx'
 import GlyphCell, { GlyphArt, LABELS, labelFill } from '../atoms/GlyphCell.jsx'
@@ -32,26 +33,28 @@ const ICONS = {
 const iconOf = (p) => ICONS[`${p.kind}:${p.value ?? ''}`] ?? (p.kind === 'script' ? 'globe' : undefined)
 
 const searchField = (value, onChange, rest = {}) => (
-  <SearchInput placeholder="Search" aria-label="Search glyphs" value={value}
-    onChange={(e) => onChange(e.target.value)} className="w-full" {...rest} />
+  <Input type="search" placeholder="Search" aria-label="Search glyphs" value={value} onChange={(e) => onChange(e.target.value)} className="w-full" {...rest} />
 )
 
-export function EditBar({ list, tiles, params, pick, search, onSearch, view, onView, live, onPress }) {
+export function EditBar({ list, tiles, params, pick, search, onSearch, view, onView, live, onPress, layers, splitToken = 'kol-type-glyphs' }) {
   const shown = narrow(list, pick, search)
   const box = useRef(null)
+  const [finding, setFinding] = useState(!!search)
   useEffect(() => { box.current?.querySelector('[data-glyph-cell][data-selected], [data-glyph-cell][aria-current]')?.scrollIntoView({ block: 'nearest' }) }, [live, view])
-  return (
-    <div className="flex h-full min-h-0 flex-col" data-left-bar="edit">
-      <div className="flex shrink-0 justify-center pt-2" data-bar-part="choice">
-        <ToggleGroup track className="w-full" ariaLabel="What the bar shows" value={view} onChange={onView}
-          options={[{ value: 'grid', label: <IconLoader name="grid" size={16} />, ariaLabel: 'Grid' }, { value: 'list', label: <IconLoader name="rows" size={16} />, ariaLabel: 'List' }]} />
-      </div>
-      <div className="shrink-0 px-2 pt-2 pb-1 font-sans text-[12px] leading-4 font-[450] text-surface-on-primary" data-bar-part="title">{pickTitle(pick)}</div>
-      <div ref={box} className="min-h-0 flex-1 overflow-y-auto px-2 pb-2" data-bar-part="glyphs">
+  const close = () => { setFinding(false); onSearch('') }
+  const glyphs = (
+    <LabeledControlSection variant="editor" label={pick?.kind && pick.kind !== 'all' ? pickTitle(pick) : 'Glyphs'} collapsible
+      className="before:z-20 [&>[data-rail-head]]:sticky [&>[data-rail-head]]:top-0 [&>[data-rail-head]]:z-10 [&>[data-rail-head]]:bg-surface-secondary"
+      end={<span className="flex items-center gap-1">
+        <Button iconOnly="search" aria-label="Find a glyph" aria-expanded={finding} onClick={() => (finding ? close() : setFinding(true))} className="size-4!" />
+        <Button iconOnly={view === 'list' ? 'grid' : 'rows'} aria-label={view === 'list' ? 'Show as a grid' : 'Show as a list'} onClick={() => onView(view === 'list' ? 'grid' : 'list')} className="size-4!" />
+      </span>}>
+      {finding && searchField(search, onSearch, { autoFocus: true, 'data-glyph-search': true, onKeyDown: (e) => { if (e.key === 'Escape') { e.stopPropagation(); close() } } })}
+      <div ref={box} className="-mx-2" data-bar-part="glyphs">
         {view === 'list'
           ? shown.map((g) => (
             <NavRow key={g.char} size="xs" label={g.name} selected={g.char === live} onClick={() => onPress(g.char)} data-glyph-cell={g.char}
-              data-selected={g.char === live || undefined} className={g.char === live ? 'bg-(--kol-fg-24)! text-surface-on-primary!' : ''}
+              data-selected={g.char === live || undefined}
               trailing={<span className="mr-2 flex h-4 w-4 items-center justify-center">{tiles[g.char]?.d ? <GlyphArt d={tiles[g.char].d} advance={tiles[g.char].advance} params={params} cap={9} /> : null}</span>} />
           ))
           : (
@@ -60,9 +63,9 @@ export function EditBar({ list, tiles, params, pick, search, onSearch, view, onV
             </div>
           )}
       </div>
-      <div className="shrink-0 px-2 pt-1 pb-2" data-bar-part="search">{searchField(search, onSearch, { 'data-glyph-search': true })}</div>
-    </div>
+    </LabeledControlSection>
   )
+  return <div className="flex h-full min-h-0 flex-col" data-left-bar="edit">{layers ? <RailResizeSplit token={splitToken}>{glyphs}{layers}</RailResizeSplit> : glyphs}</div>
 }
 
 const Title = ({ children }) => <div className="px-4 pt-4 pb-1 font-sans text-[11px] leading-4 font-[450] text-(--kol-oq-48)" data-bar-group-title>{children}</div>
@@ -80,7 +83,7 @@ function GlyphFoot({ glyph, nums, label, onLabel }) {
       {nums && <div className="flex justify-center px-6">{num('Width', nums.width, nums.setWidth, { 'data-foot': 'width' })}</div>}
       <div className="flex h-6 items-center gap-2 px-2 text-surface-on-primary" data-foot="unicode"><span className="text-(--kol-oq-48)">Unicode</span>{glyph.unicode.toString(16).toUpperCase().padStart(4, '0')}</div>
       <div className="flex" data-foot="labels">
-        <ToggleGroup track ariaLabel="Colour label" className="w-full [&_.kol-tabs-tab]:px-0" value={label ?? 'none'} onChange={(v) => onLabel(v === 'none' ? null : v)}
+        <ToggleGroup ariaLabel="Colour label" className="w-full [&_.kol-toggle-group-cell]:px-0!" value={label ?? 'none'} onChange={(v) => onLabel(v === 'none' ? null : v)}
           options={[{ value: 'none', label: <IconLoader name="x" size={12} />, ariaLabel: 'No label' },
             ...LABELS.map((k) => ({ value: k, ariaLabel: k.replace('-', ' '), label: <span data-label-pick={k} className="block size-[11px] rounded-full" style={{ backgroundColor: labelFill(k) }} /> }))]} />
       </div>

@@ -32,7 +32,7 @@ const RULED = {
 }
 const BY_HAND = {
   Core: 'SettingsColophon SettingsLinks SettingsScaffold SettingsSwitch TabStrip NavRail SectionSplit RailTabs CanvasFrame ShellSearchOverlay Layout PageShell ResizeHandle RouteLoader ScrollToTop SettingsChoice ShortcutsOverlay SortableGrid',
-  Editor: 'CanvasEditor CanvasStudio BezierPathEditor LayerStack InspectorRail EditorRightRail SceneBreadcrumb ZoomReadout EffectScreen EyedropPick AlignmentGrid',
+  Editor: 'CanvasEditor CanvasStudio Bezier LayerStack InspectorRail EditorRightRail SceneBreadcrumb ZoomReadout EffectScreen EyedropPick AlignmentGrid',
   Website: 'FeaturesCardSection BentoCard CardFeatureItem CtaGlobal FullBleedHero FeatureSplit',
 }
 const byHand = {}

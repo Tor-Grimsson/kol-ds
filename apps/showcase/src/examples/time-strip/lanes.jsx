@@ -9,7 +9,7 @@ const clock = createTransport({ loopIn: 0, loopOut: 2, looping: true })
 const LANES = [{ name: 'Scale', keys: [0, 0.5, 1] }, { name: 'Rotate', keys: [0.25, 0.75] }]
 const GUTTER = 112
 
-export default function TimeStripLanes() {
+export default function Example() {
   return (
     <div className="flex w-full flex-col gap-4">
       <Button size="md" className="self-start" onClick={() => clock.toggle()}>Play or pause</Button>
