@@ -1,4 +1,4 @@
-// url=https://www.figma.com/design/n48kE2bJtrFjl7wxst30xH/library--kol-ds-ui?node-id=2910-7878
+// url=https://www.figma.com/design/pkH8n7uJB7rIZltD92GtFk/kol-ds-ui--library?node-id=26-2260
 // source=packages/component/src/molecules/AccountMenu.jsx
 // component=AccountMenu
 import figma from 'figma'

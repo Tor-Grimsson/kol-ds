@@ -176,7 +176,7 @@ export function PopoverLayer({ anchor, open, onClose, placement = 'bottom-start'
       let h = box.offsetHeight
       const vw = window.innerWidth, vh = window.innerHeight
       if (panel && r.top + h > vh - 8) {
-        const top = Math.max(8, Math.min(r.top, vh - 8 - 160))
+        const top = Math.max(8, vh - 8 - h)
         h = Math.min(h, vh - 8 - top)
         panel.style.maxHeight = `${h}px`
       }
@@ -203,7 +203,8 @@ export function PopoverLayer({ anchor, open, onClose, placement = 'bottom-start'
       }
       else { x = r.right + 8; y = r.top; if (x + w > vw - 8) x = r.left - w - 8 }
       const m = placement === 'over' ? 4 : 8
-      setPos({ x: Math.max(m, Math.min(x, vw - w - m)), y: Math.max(m, Math.min(y, vh - h - m)) })
+      const left = placement === 'over' ? 0 : m
+      setPos({ x: Math.max(left, Math.min(x, vw - w - m)), y: Math.max(m, Math.min(y, vh - h - m)) })
     }
     place()
     const scrolled = (e) => { if (!ref.current?.contains(e.target)) place() }
@@ -257,7 +258,7 @@ export function PopoverLayer({ anchor, open, onClose, placement = 'bottom-start'
 const FloatDepth = (globalThis[Symbol.for('@kolkrabbi/kol-component/FloatDepth')] ??= createContext(0))
 
 /**
- * Tooltip — A short label that shows when you point at a control.
+ * Tooltip — A short label on hover. A short label that shows when you point at a control.
  *
  * It opens after the pointer or the keyboard focus has rested on the trigger, at once when another tip has just closed,
  * and closes on leave, press or Escape. A touch never opens it. It is drawn over the page, so no parent cuts it off.
@@ -427,15 +428,15 @@ function TooltipOn({ label, shortcut, placement, offset = 6, delay, children, tr
 }
 
 /**
- * PanelShell — The window every popover and dialog draws. THE panel shell (plan-2026-11-29-one-set-fold 1.3; kolbox's PopoverShell, W31.2 batch 4, for everyone):
+ * PopoverShell — The window every popover and dialog draws, under ModalShell and PopoverPanel. THE panel shell (plan-2026-11-29-one-set-fold 1.3; kolbox's PopoverShell, W31.2 batch 4, for everyone):
  * the window every popover window, ModalDialog and useModal prompt draws. Header: a `leading` slot (tabs, or an icon and
  * a name), the `title`, the `actions`, the close (only with `onClose`: a dialog with none cannot be dismissed). The body
  * is the children and scrolls; `footer`, when given, is a row of buttons under it. `width` any CSS length (unset: the
  * theme's `--kol-popover-w`). `header={false}` leaves the header out, for content that draws its own. Its look is the
  * theme's (`--kol-modal-*`, kol-theme `.kol-panel-shell`). Other props (role, aria-*, data-*, style, handlers) and the
- * ref go on the dialog. `KolboxShell` is its old name.
+ * ref go on the dialog.
  */
-export const PanelShell = forwardRef(function PanelShell({ onClose, title, leading, actions, footer, edges, width, header = true, className = '', children, ...rest }, ref) {
+export const PopoverShell = forwardRef(function PopoverShell({ onClose, title, leading, actions, footer, edges, width, header = true, className = '', children, ...rest }, ref) {
   return (
     <section
       ref={ref}
@@ -462,24 +463,31 @@ export const PanelShell = forwardRef(function PanelShell({ onClose, title, leadi
     </section>
   )
 })
-/** @deprecated 2026-11-29 → PanelShell (plan-2026-11-29-one-set-fold 1.3) */
-export const KolboxShell = PanelShell
-
 function PopoverWindow({ anchor, open, onClose, placement = 'left-start', kind = 'popover', variant, ...shell }) { // eslint-disable-line no-unused-vars
   return (
     <PopoverLayer anchor={anchor} open={open} onClose={onClose} placement={placement} kind={kind}>
-      <PanelShell onClose={onClose} {...shell} />
+      <PopoverShell onClose={onClose} {...shell} />
     </PopoverLayer>
   )
 }
 
+function PopoverEditorWindow({ variant, name, children, ...shell }) { // eslint-disable-line no-unused-vars
+  return (
+    <PopoverWindow anchor={document.querySelector('[data-rail="left"]') ?? document.querySelector('[data-canvas]')} open placement="right-start" width="var(--kol-popover-w-lg)" {...shell}>
+      <div className="flex flex-col gap-3 px-4 pb-4" data-window={name}>{children}</div>
+    </PopoverWindow>
+  )
+}
+
 /**
- * PopoverPanel — A card that opens from a button, for content that is not a list.
+ * PopoverPanel — A card that opens from a button. For content that is not a list.
  *
  * With `popover`, the value of `usePopover({ open, onOpenChange, placement })`, it draws your content in the card; put
  * `popover.refs.setReference` and `popover.getReferenceProps()` on the button. Without it, it is a small window with a
  * title and a close button, beside `anchor`.
  *
+ * @param {'window'} [variant] an editor's window: open beside the left rail, wide, its content spaced 12 apart
+ * @param {string} [name] the `window` variant's name, on its `data-window`
  * @param {Object} [popover] what `usePopover` returns
  * @param {boolean} [panel=true] the card; `false` for your own
  * @param {boolean} [focus=true] keeps the focus inside while it is open
@@ -501,6 +509,7 @@ function PopoverWindow({ anchor, open, onClose, placement = 'left-start', kind =
  */
 
 export function PopoverPanel(props) {
+  if (props.variant === 'window') return <PopoverEditorWindow {...props} />
   if (!props.popover) return <PopoverWindow {...props} />
   return <PopoverPanelOn {...props} />
 }

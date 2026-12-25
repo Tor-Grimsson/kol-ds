@@ -2,16 +2,13 @@ import { useState, useMemo, useEffect } from 'react'
 import {
   DashMetricCard,
   DashChartCard,
-  DashListCard,
-  DashFeaturedCard,
-  DashTableCard,
   DashStackedBarCard,
   LineChart,
   DonutChart,
   Sparkline,
   Heatmap,
 } from '@kolkrabbi/kol-dashboards'
-import { MenuDropdown, IconFrame, LabeledControl, SettingsPanel, Tooltip } from '@kolkrabbi/kol-component'
+import { MenuDropdown, IconFrame, LabeledControl, SettingsPanel, Table, Tooltip } from '@kolkrabbi/kol-component'
 import {
   RANGES,
   DEPLOY_STATE_COLORS,
@@ -207,21 +204,22 @@ const SiteTab = ({ data, range, host, setHost, allHosts, hostSummaries, mainHost
         sparkline={dailyVisits.length > 2 ? <Sparkline data={dailyVisits.map(d => d.loss)} height={24} fill color="var(--kol-palette-orange)" /> : null} />
 
       <div data-cols="2" style={{ gridColumn: 'span 2' }} className="min-h-0">
-        <DashFeaturedCard
+        <DashChartCard
           className="h-full"
           badge={`Last ${rangeLabel}`}
           title="Site Traffic"
           icon="trending-up"
-          description="New visitors, returning visitors, and bounces."
+          subtitle="New visitors, returning visitors, and bounces."
           metricLabel="Total visits"
-          metricValue={totalVisitsMonth}
-          chart={dailyVisits.length > 0 ? <LineChart series={dailyToSeries(dailyVisits)} height={200} showArea /> : null}
+          currentValue={totalVisitsMonth}
           legends={[
             { label: 'New', detail: dailyVisits.reduce((s, d) => s + d.win, 0).toLocaleString(), className: 'chart-color-green' },
             { label: 'Returning', detail: dailyVisits.reduce((s, d) => s + d.draw, 0).toLocaleString(), className: 'chart-color-blue' },
             { label: 'Bounced', detail: dailyVisits.reduce((s, d) => s + d.loss, 0).toLocaleString(), className: 'chart-color-red' },
           ]}
-        />
+        >
+          {dailyVisits.length > 0 ? <LineChart series={dailyToSeries(dailyVisits)} height={200} showArea /> : null}
+        </DashChartCard>
       </div>
       <div data-cols="2" style={{ gridColumn: 'span 2' }} className="min-h-0">
         <div className="dash-card h-full flex flex-col">
@@ -254,15 +252,15 @@ const SiteTab = ({ data, range, host, setHost, allHosts, hostSummaries, mainHost
       </div>
 
       <div data-cols="2" style={{ gridColumn: 'span 2' }} className="min-h-0">
-        <DashListCard className="h-full" variant="meter" title="Top pages" subtitle="By pageviews" icon="bookmark" items={topPages.length > 0 ? topPages : [{ label: 'No data yet', value: '—', percent: 0, color: 'var(--kol-palette-blue)' }]} footer={`Last ${rangeLabel}`} />
+        <DashChartCard className="h-full" variant="meter" title="Top pages" subtitle="By pageviews" icon="bookmark" items={topPages.length > 0 ? topPages : [{ label: 'No data yet', value: '—', percent: 0, color: 'var(--kol-palette-blue)' }]} footer={`Last ${rangeLabel}`} />
       </div>
       <div data-cols="2" style={{ gridColumn: 'span 2' }} className="min-h-0">
-        <DashListCard className="h-full" variant="ratings" title="Top countries" subtitle="By visitors" icon="roadmap" items={topCountries.length > 0 ? topCountries : [{ label: 'No data yet', value: '—', detail: '', color: 'var(--kol-palette-blue)' }]} footer="Geo from headers" />
+        <DashChartCard className="h-full" variant="ratings" title="Top countries" subtitle="By visitors" icon="roadmap" items={topCountries.length > 0 ? topCountries : [{ label: 'No data yet', value: '—', detail: '', color: 'var(--kol-palette-blue)' }]} footer="Geo from headers" />
       </div>
 
       {!isFiltered && (
         <div data-cols="2" style={{ gridColumn: 'span 2' }} className="min-h-0">
-          <DashListCard
+          <DashChartCard
             className="h-full"
             variant="meter"
             title="Top hosts"
@@ -277,10 +275,10 @@ const SiteTab = ({ data, range, host, setHost, allHosts, hostSummaries, mainHost
       )}
 
       <div data-cols="2" style={{ gridColumn: 'span 2' }} className="min-h-0">
-        <DashListCard className="h-full" variant="text" title="Stack posts" subtitle="Most read" icon="book-open" items={blogPosts.length > 0 ? blogPosts : [{ label: 'No data yet', value: '—' }]} footer={`/stack/* — last ${rangeLabel}`} />
+        <DashChartCard className="h-full" variant="text" title="Stack posts" subtitle="Most read" icon="book-open" items={blogPosts.length > 0 ? blogPosts : [{ label: 'No data yet', value: '—' }]} footer={`/stack/* — last ${rangeLabel}`} />
       </div>
       <div data-cols="2" style={{ gridColumn: 'span 2' }} className="min-h-0">
-        <DashListCard className="h-full" variant="meter" title="Referrers" subtitle="Traffic sources" icon="stat-chart-a" items={referrers.length > 0 ? referrers : [{ label: 'No data yet', value: '—', percent: 0, color: 'var(--kol-palette-blue)' }]} footer="Excl. direct" />
+        <DashChartCard className="h-full" variant="meter" title="Referrers" subtitle="Traffic sources" icon="stat-chart-a" items={referrers.length > 0 ? referrers : [{ label: 'No data yet', value: '—', percent: 0, color: 'var(--kol-palette-blue)' }]} footer="Excl. direct" />
       </div>
 
       <div data-cols="2" style={{ gridColumn: 'span 2' }} className="min-h-0">
@@ -326,14 +324,14 @@ export const ProjectTab = ({ data, sanity }) => {
       <DashMetricCard label="Categories + Tags" value={String(t.category + t.tag)} delta="taxonomy" borderColor="var(--kol-palette-orange)" />
 
       <div data-cols="2" style={{ gridColumn: 'span 2' }} className="min-h-0">
-        <DashTableCard
+        <DashChartCard
           className="h-full"
           title="Recent CMS edits"
           subtitle="Sanity dataset"
-          columns={EDIT_COLUMNS}
-          rows={editsToRows(sanity.recentEdits)}
           footer="Live from Sanity API"
-        />
+        >
+          <Table columns={EDIT_COLUMNS} rows={editsToRows(sanity.recentEdits)} />
+        </DashChartCard>
       </div>
       <DashMetricCard label="Packages" value={data.packages} delta="workspaces" borderColor="var(--kol-palette-teal)" />
       <DashMetricCard label="Fonts" value={data.fonts} delta="typeface files" borderColor="var(--kol-palette-red)" />
@@ -387,14 +385,14 @@ export const InfraTab = ({ deploys, b2 }) => {
       <DashMetricCard className="h-full" label="Success rate" value={totalDeploys > 0 ? `${Math.round(((totalDeploys - failedDeploys) / totalDeploys) * 100)}%` : '—'} delta="all deploys" borderColor="var(--kol-palette-green)" />
 
       <div data-cols="4" style={{ gridColumn: 'span 4' }} className="min-h-0">
-        <DashTableCard
+        <DashChartCard
           className="h-full"
           title="Recent deploys"
           subtitle="Vercel deployment history"
-          columns={DEPLOY_COLUMNS}
-          rows={deploysToRows(deploys)}
           footer={`${totalDeploys} total deploys`}
-        />
+        >
+          <Table columns={DEPLOY_COLUMNS} rows={deploysToRows(deploys)} />
+        </DashChartCard>
       </div>
 
       <DashMetricCard className="h-full" label="B2 storage" value={b2.totalFormatted} delta={`${b2.totalFiles.toLocaleString()} objects`} borderColor="var(--kol-palette-blue)" />
@@ -405,7 +403,7 @@ export const InfraTab = ({ deploys, b2 }) => {
       </DashChartCard>
 
       <div data-cols="2" style={{ gridColumn: 'span 2' }} className="min-h-0">
-        <DashListCard
+        <DashChartCard
           className="h-full"
           variant="meter"
           title="Bucket breakdown"
@@ -415,14 +413,14 @@ export const InfraTab = ({ deploys, b2 }) => {
         />
       </div>
       <div data-cols="2" style={{ gridColumn: 'span 2' }} className="min-h-0">
-        <DashTableCard
+        <DashChartCard
           className="h-full"
           title="Recent uploads"
           subtitle="Across all buckets"
-          columns={UPLOAD_COLUMNS}
-          rows={recentUploadsToRows(b2.buckets)}
           footer="Sorted by upload date"
-        />
+        >
+          <Table columns={UPLOAD_COLUMNS} rows={recentUploadsToRows(b2.buckets)} />
+        </DashChartCard>
       </div>
     </div></div>
   )

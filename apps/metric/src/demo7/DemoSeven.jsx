@@ -9,7 +9,7 @@ import { Nine, Ten, Eleven } from './nine.js'
 import { CodeSection11, DeploysSection11, StorageSection11, WeekdayGrid11 } from './Sections11.jsx'
 import { HubSettingsRail } from '@kolkrabbi/kol-shell'
 import { createIndex, search as searchIndex } from '@kolkrabbi/kol-search'
-import { DEPLOY_STATE_LABELS, timeAgo, CalendarIcon, TrendChart, TopStats } from '@kolkrabbi/kol-dashboards'
+import { DEPLOY_STATE_LABELS, timeAgo, TrendChart, TopStats } from '@kolkrabbi/kol-dashboards'
 import { MILESTONES } from '../milestones.js'
 import { useLive, Editing, Sized } from './Sections.jsx'
 import {
@@ -186,14 +186,14 @@ export default function DemoSeven({ eight = false, nine = false, ten = false, el
             <Button variant="ghost" size="xs" iconOnly="chevron-right" aria-label="Next period" onClick={() => movePeriod(1)} disabled={!canForward} />
           </span>
         )}
-        <DatePicker value={range} onChange={pickRange} iconComponent={<CalendarIcon />}
+        <DatePicker value={range} onChange={pickRange}
           label={RANGES.find((r) => r.key === range)?.key === 'custom' && custom ? fmtRange(custom) : RANGES.find((r) => r.key === range)?.label}
           groups={RANGE_GROUPS.map((g) => g.map((r) => ({ key: r.key, label: r.key === 'custom' && custom ? fmtRange(custom) : r.label, kbd: r.k })))}
           compare={{ label: compare === 'off' ? 'Compare' : 'Disable comparison', kbd: 'X', onClick: toggleCompare }} />
         {comparison && (
           <span className="inline-flex items-center gap-2">
             <span className="kol-helper-12 text-fg-64 px-1">vs</span>
-            <DatePicker value={compare} iconComponent={<CalendarIcon />}
+            <DatePicker value={compare}
               label={compare === 'custom' && customCompare ? fmtRange(customCompare) : COMPARE.find((c) => c.key === compare)?.label}
               groups={[COMPARE.map((c) => ({ key: c.key, label: c.key === 'custom' && customCompare ? fmtRange(customCompare) : c.label }))]}
               onChange={(key) => (key === 'custom' ? setDates('compare') : setCompare(key))} />

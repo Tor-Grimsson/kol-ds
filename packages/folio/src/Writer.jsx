@@ -8,7 +8,7 @@ import { useTheme } from '@kolkrabbi/kol-framework/src/theme.js'
 
 import { ago, useSettings, setSettings, useSKey, CanvasTheme } from './settings.js'
 import { CodeLine, CODE_LANGS, prismOf, useCodeTheme } from './Fence.jsx'
-import { Button, ButtonSplit, ColorInputRow, ColorPickerPopover, MenuDropdown, EditorShell, FindBar, Input, LabeledControl, LabeledControlSection, Menu, Rail, RailHeader, ShortcutsOverlay, StatusBar, TabsRow, Textarea, ToolSplit, Tooltip, useDragResize, Toggle } from '@kolkrabbi/kol-component'
+import { Button, ButtonSplit, ColorInputRow, MenuDropdown, EditorShell, FindBar, Input, LabeledControl, LabeledControlSection, Menu, PickerFill, Rail, RailHeader, ShortcutsOverlay, StatusBar, TabsRow, Textarea, ToolSplit, Tooltip, useDragResize, Toggle } from '@kolkrabbi/kol-component'
 import { RailLibrary, CommandPalette, ToolRow, menuItems, barMenus } from './EditorChrome.jsx'
 import CodeEditor, { formatDocument } from './CodeEditor.jsx'
 import { undo as cmUndo, redo as cmRedo, toggleComment, selectAll as cmSelectAll } from '@codemirror/commands'
@@ -198,7 +198,7 @@ export function ColorRow({ label, value, onChange }) {
   return (
     <LabeledControl horizontal label={label}>
       <div className="min-w-0 flex-1">
-        <ColorInputRow variant="joined" picker={ColorPickerPopover} clearable label={label} value={hexOf(value)} resolved={hexOf(value)} opacity={null} onChange={(v) => onChange(hexOf(v))} />
+        <ColorInputRow variant="joined" picker={PickerFill} clearable label={label} value={hexOf(value)} resolved={hexOf(value)} opacity={null} onChange={(v) => onChange(hexOf(v))} />
       </div>
     </LabeledControl>
   )

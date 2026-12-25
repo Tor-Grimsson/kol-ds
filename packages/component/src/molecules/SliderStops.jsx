@@ -9,7 +9,7 @@ const TALL = 240
 const between = (h) => Math.min(TALL, Math.max(LOW, h))
 
 /**
- * SliderStops — A gradient bar, with a flag over it for each stop.
+ * SliderStops — A gradient bar with flags for its stops. A gradient bar, with a flag over it for each stop.
  *
  * A press on the bar adds a stop; a stop dragged well off the bar is removed. Left and Right move a focused stop,
  * Delete removes it. It holds no state: the host keeps the stops.

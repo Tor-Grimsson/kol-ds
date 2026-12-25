@@ -1,4 +1,4 @@
-import { Behaviours, GoalsTable, RankedList, FunnelChart, JourneyExplorer } from '@kolkrabbi/kol-dashboards'
+import { Behaviours, RankedList, FunnelChart, JourneyExplorer, formatCount } from '@kolkrabbi/kol-dashboards'
 import { umami, report, useAsync, filterParams } from './data.js'
 
 const GOALS = [
@@ -41,7 +41,13 @@ function Goals({ period, filters, total, onFilter }) {
     const counts = new Map((Array.isArray(events) ? events : []).map((e) => [e.x, e.y]))
     return GOALS.map((g, i) => ({ key: g.event, label: g.label, uniques: uniques[i]?.num || 0, total: counts.get(g.event) || 0 }))
   }, JSON.stringify([period, filters]))
-  return <GoalsTable goals={data || []} visitors={total} loading={loading && !data} onPick={(g) => onFilter({ key: 'event', op: 'eq', value: g.key })} />
+  return <RankedList column="Goal" rows={(data || []).map((g) => ({ ...g, value: g.uniques }))} loading={loading && !data}
+    columns={[
+      { label: 'Uniques', value: (g) => formatCount(g.uniques) },
+      { label: 'Total', value: (g) => formatCount(g.total) },
+      { label: 'CR', value: (g) => (total ? `${Math.round((g.uniques / total) * 1000) / 10}%` : '0%') },
+    ]}
+    onPick={(g) => onFilter({ key: 'event', op: 'eq', value: g.key })} />
 }
 
 function Properties({ period, name, total }) {

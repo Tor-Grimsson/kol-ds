@@ -7,7 +7,6 @@ source: packages/hardware/src/indicators/LED.jsx
 parts:
   - LED
   - LedKey
-  - LedKeyGrid
   - LedToggle
 examples:
   - basic

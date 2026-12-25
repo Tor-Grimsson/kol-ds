@@ -1,12 +1,10 @@
-// url=https://www.figma.com/design/n48kE2bJtrFjl7wxst30xH/library--kol-ds-ui?node-id=1859-633
+// url=https://www.figma.com/design/pkH8n7uJB7rIZltD92GtFk/kol-ds-ui--library?node-id=26-8233
 // source=packages/icons/src
 // component=Icon
 import figma from 'figma'
 
-const suffix = figma.selectedInstance.getEnum('solid', { "true": "-solid", "false": "" })
-
 export default {
-  example: figma.code`<IconLoader name="step-forward${suffix}" />`,
+  example: figma.code`<IconLoader name="step-forward" />`,
   imports: ["import { IconLoader } from \"@kolkrabbi/kol-component\""],
   id: 'step-forward',
 }

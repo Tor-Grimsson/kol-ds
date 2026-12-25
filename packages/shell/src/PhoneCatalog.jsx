@@ -2,7 +2,7 @@ import { useState } from 'react'
 import Icon from '@kolkrabbi/kol-component/utilities/kolboxGlyph'
 
 /**
- * PhoneCatalog — A two-level list for a phone: the sections, then one section's items. It stands in a PhoneRail's
+ * PhoneCatalog — A two-level list for a phone. The sections, then one section's items. It stands in a PhoneRail's
  * `catalog`, and opens on the section that holds the active item. Its head stays while the list scrolls, and a swipe
  * down on it closes the catalog from any scroll.
  *

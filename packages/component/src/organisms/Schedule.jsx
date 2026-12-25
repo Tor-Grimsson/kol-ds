@@ -51,7 +51,7 @@ const drawn = {
 }
 
 /**
- * Schedule — A calendar with four views: day, week, month and timeline, and a switch between them.
+ * Schedule — A calendar with four views. Day, week, month and timeline, and a switch between them.
  *
  * Every view draws the same events. One that runs over several days is a bar in the month and the timeline, and runs
  * through the week under its days.

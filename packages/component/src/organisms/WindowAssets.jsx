@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import ToggleGroup from '../molecules/ToggleGroup.jsx'
 import MediaTile from '../molecules/MediaTile.jsx'
 import NavRow from '../molecules/NavRow.jsx'
-import WindowPane from './WindowPane.jsx'
+import { PopoverPanel } from '../utilities/Popover.jsx'
 
 /**
  * WindowAssets — The editor's Assets window. the editor's Assets window, from kol-fxr's `editor/shell/windows/WindowAssets.jsx` (kol-ds-ui
@@ -52,7 +52,7 @@ export default function WindowAssets({ logos = [], onLogo, loadImages, onImage, 
   const [view, setView] = useState('list')
   const logo = (node, cls) => <span className={`block text-surface-on-primary ${cls}`}>{node}</span>
   return (
-    <WindowPane title="Assets" name="assets" onClose={onClose}>
+    <PopoverPanel variant="window" title="Assets" name="assets" onClose={onClose}>
       <section className="flex flex-col gap-2" data-assets-logos>
         <Title actions={<ToggleGroup ariaLabel="View" value={view} onChange={setView} options={VIEWS.map(([v, icon, label]) => ({ value: v, icon, ariaLabel: label }))}/>}>Logos</Title>
         {view === 'grid' ? (
@@ -72,6 +72,6 @@ export default function WindowAssets({ logos = [], onLogo, loadImages, onImage, 
         )}
       </section>
       {loadImages && <ImageThumbs loadImages={loadImages} onImage={onImage} />}
-    </WindowPane>
+    </PopoverPanel>
   )
 }

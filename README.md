@@ -17,7 +17,7 @@ All published under `@kolkrabbi/*`. The UI tier is a four-layer stack — `theme
 | `kol-component` | UI | Atoms → organisms, emitting canonical `kol-*` classes. |
 | `kol-framework` | UI | App shell — sidenav, layout, theme toggle, heroes, brand color layer. |
 | `kol-workshop` | Domain | Docs system — hand-rolled markdown engine, docs viewer, tag graph, shell. |
-| `kol-dashboards` | Domain | Analytics — card family, hand-rolled SVG charts (no d3), `MetricsDashboard`. |
+| `kol-dashboards` | Domain | Analytics — card family, hand-rolled SVG charts (no d3). |
 | `kol-chess` | Domain | Chess board + apparatus + pieces + a bundled `./data` adapter. |
 | `kol-content` | Domain | CMS — the `/stack` (blog) + `/work` (portfolio) Sanity streams. |
 | `kol-media-client` | Client | Read-only client for the kol-media CDN. Plain ESM, no React. |

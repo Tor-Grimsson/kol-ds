@@ -31,7 +31,7 @@ const OVERLAP_MAP = {
 const CUT = 'ring-2 ring-[color:var(--kol-page-ground,var(--kol-surface-primary))]'
 
 /**
- * Avatar — A person or a team as a photo or initials in a disc.
+ * Avatar — A person or team in a disc. A person or a team as a photo or initials in a disc.
  *
  * @param {string}                        initial                         the letters shown without a photo, or when it does not load
  * @param {string}                        [src]                           the photo
@@ -95,7 +95,7 @@ export default function Avatar({ initial, src, alt = '', size = 'sm', dot = fals
 }
 
 /**
- * AvatarGroup — Avatars that overlap, ending in a count of the rest.
+ * AvatarGroup — Avatars that overlap, ending in a count.
  *
  * @param {ReactNode}                     children     the avatars
  * @param {number}                        [max]        how many to show; the rest become a `+3` disc

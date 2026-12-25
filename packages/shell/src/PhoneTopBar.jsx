@@ -6,7 +6,7 @@ export const PHONE_GROUND = 'bg-[color-mix(in_srgb,var(--kol-surface-primary)_90
 export const PHONE_FILLED = 'flex h-(--kol-ctl) shrink-0 items-center gap-1 rounded-full bg-accent-primary px-3 text-(length:--kol-ui-text) leading-(--kol-ui-text-lh) font-medium text-accent-on-primary outline-none select-none active:opacity-80'
 
 /**
- * PhoneButton — The phone's round icon button, 44 and fully round: the top bar's and a PhoneRail head's.
+ * PhoneButton — The phone's round icon button. 44 and fully round: the top bar's and a PhoneRail head's.
  *
  * @param {string}   icon              the icon's name; a chevron takes the table's chevron size
  * @param {string}   label             its accessible name
@@ -25,7 +25,7 @@ export const PhoneButton = forwardRef(function PhoneButton({ icon, label, onClic
 })
 
 /**
- * PhoneTopBar — The top of a phone's editing screen: what is open, a step either way, a filled button and More. It has
+ * PhoneTopBar — The top of a phone's editing screen. What is open, a step either way, a filled button and More. It has
  * no band: the bar takes no touch, only its controls do, so the picture shows and answers between them. Pass its ref to
  * PhoneRail's `top`, where the rail's full rest ends.
  *

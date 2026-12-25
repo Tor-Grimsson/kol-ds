@@ -323,6 +323,7 @@
 :is([data-density="phone"], :root:has([data-density="phone"]) :is([role="dialog"], .kol-panel-shell)) :is(.control-slider, .slider-black) { --kol-slider-field: transparent; --kol-slider-field-px: 0px; --kol-slider-hit: var(--kol-ctl-44); }
 :is([data-density="phone"], :root:has([data-density="phone"]) :is([role="dialog"], .kol-panel-shell)) .slider-black::-webkit-slider-thumb { width: 20px; height: 20px; margin-top: -8px; }
 :is([data-density="phone"], :root:has([data-density="phone"]) :is([role="dialog"], .kol-panel-shell)) .slider-black::-moz-range-thumb { width: 20px; height: 20px; }
+:is([data-density="phone"], [data-density="phone"] *).kol-menu-panel:not(.kol-menu-panel--fused) { --kol-menu-row-h: var(--kol-ctl-44); --kol-menu-row-px: var(--kol-spacing-3); --kol-menu-row-size: var(--kol-ui-text); --kol-menu-row-lh: var(--kol-ui-text-lh); --kol-menu-icon-w: 20px; --kol-menu-glyph: 20px; }
 
 @media (max-width: 767px), (pointer: coarse) {
   body:not(:has([data-kolbox-screen="/editor"], [data-mobile-screen])),

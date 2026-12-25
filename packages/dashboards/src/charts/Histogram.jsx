@@ -2,8 +2,16 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import useChartTooltip from '../shared/useChartTooltip.js'
 import DashTooltip from '../shared/DashTooltip.jsx'
 
+/**
+ * Histogram — A bar for each range. With its count on hover.
+ *
+ * @param {Array}  data        `[{ range, count }]`
+ * @param {string} [barColor]  the bars
+ * @param {string} [current]   the `range` you are in; its bar takes the ink and the others go quiet
+ */
 const Histogram = ({
   data = [],
+  current,
   barColor = 'var(--kol-accent-primary)'
 }) => {
   const maxCount = Math.max(...data.map(d => d.count), 1)
@@ -43,7 +51,7 @@ const Histogram = ({
               >
                 <div
                   className="w-full rounded-t-sm"
-                  style={{ height: `${pct}%`, backgroundColor: barColor }}
+                  style={{ height: `${pct}%`, backgroundColor: current == null ? barColor : bucket.range === current ? 'var(--kol-fg-96)' : 'var(--kol-fg-16)' }}
                 />
               </div>
             )

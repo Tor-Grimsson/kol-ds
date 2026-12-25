@@ -6,7 +6,7 @@ import Input from '../atoms/Input.jsx'
 import ColorInputRow from '../molecules/ColorInputRow.jsx'
 import MenuDropdown from '../molecules/MenuDropdown.jsx'
 import LabeledControl from '../molecules/LabeledControl.jsx'
-import ColorPickerPopover from './ColorPickerPopover.jsx'
+import PickerFill from './PickerFill.jsx'
 import WindowFrame from './WindowFrame.jsx'
 
 const ROLE_LABELS = { bg: 'Background', fg: 'Ink', accent: 'Accent', dim: 'Dim', warm: 'Warm' }
@@ -67,7 +67,7 @@ function Preview({ colors, roles, rolesOf, contrast }) {
   )
 }
 
-export default function WindowColorModes({ onClose, engine, picker: Picker = ColorPickerPopover }) {
+export default function WindowColorModes({ onClose, engine, picker: Picker = PickerFill }) {
   const {
     layers, selectedId, updateLayer, setColorAt, library, addItem, allPalettes, assignRoles, contrast, findLayerDeep,
     generatePalette, mulberry32, randomSeed, RELATIONS, resolvePalette, ROLES, loopById,

@@ -45,7 +45,7 @@ function breaksOf(el) {
 }
 
 /**
- * A4Pages — flows any content across as many real A4 sheets (794 by 1123, 48 margins) as it needs, at natural size.
+ * A4Pages — Flows content across A4 sheets. Flows any content across as many real A4 sheets (794 by 1123, 48 margins) as it needs, at natural size.
  * The content is measured once off-screen at the page's content width; a page breaks only at a height that no line of
  * text, no picture and no bordered rule crosses, in any column. A job, study or project card
  * (`.print:break-inside-avoid`, `li:has(img)`) stays whole when that leaves the page at least half full, and a heading

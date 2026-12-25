@@ -423,7 +423,7 @@ function TimelineLayers({
 }
 
 /**
- * TimelineDock — The keyframe timeline under a canvas: a ruler to scrub, a lane per layer, and keys to drag.
+ * TimelineDock — The keyframe timeline under a canvas. A ruler to scrub, a lane per layer, and keys to drag.
  *
  * With `layers` it is the editor's timeline in seconds: play, add a key, loop, zoom and a row per layer with its eye and
  * lock. Drag a key to move it and Alt and click it to take it away. Without `layers`, a lane per value with its keys

@@ -1,9 +1,9 @@
 import { useState } from 'react'
-import { Button, Divider, SectionText, useMediaQuery } from '@kolkrabbi/kol-component'
+import { Button, Divider, SectionText, SpecList, useMediaQuery } from '@kolkrabbi/kol-component'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import PageShell from './PageShell.jsx'
 
-/* taxonomy-ok: organism — nests PageShell (relative) + kol-component's SectionText, Divider, Button */
+/* taxonomy-ok: organism — nests PageShell (relative) + kol-component's SectionText, SpecList, Divider, Button */
 
 /**
  * StudioDetail — A module's or a patch's own page. one page for the thing a Library card opens — a module, a
@@ -17,19 +17,19 @@ import PageShell from './PageShell.jsx'
  *   ‹ Back                      the eyebrow of the masthead — a TEXT LINK, never a Button (history back by default)
  *   Title / subtitle            `SectionText level="app"` (the app masthead, the DS's one)
  *   Description                 sentences
- *   Controls · Specifications   sections of rows — `{ kind?, label, value?, hint? }` or a text row
+ *   Controls, Specifications    a SectionText each: a SpecList of `{ kind?, label, value?, hint? }`, or lines of text
  *   Code                        the first lines, "View full source" opening the whole file in an overlay
  *   the preview                 the right column (a desk: 50 %; a phone: a 160 band above) — click to expand
  *   the actions                 `[{ label, onClick }]`, drawn as DS Buttons under a hairline
  *
- * The prose is `kol-mono-12` (line-height-bearing), the section labels `kol-helper-14` — kol-monitor's steps, kept.
+ * The prose is `kol-mono-12` (line-height-bearing), the section headings `kol-helper-14`, kol-monitor's steps, kept.
  *
  * @param {{ label?: string, onClick?: Function }} [back]  the eyebrow link; `onClick` defaults to `history.back()`
  * @param {ReactNode} title · subtitle   the masthead
  * @param {string|string[]} [description]  prose — a string is split into sentences, an array is drawn as given
- * @param {Array}  [sections]  `[{ label, rows: [{ kind?, label, value?, hint? }], text? }]` — `kind` (Knob · Input) in a
- *                             56 column, `label` in 72, `value` flexes, `hint` (a range, a signal) at the right edge;
- *                             a section with `text` (string | string[]) instead of rows draws paragraphs
+ * @param {Array}  [sections]  `[{ label, rows: [{ kind?, label, value?, hint? }], text? }]` — drawn as SpecList: `kind`
+ *                             (Knob, Input) stands before the `label`, `hint` (a range, a signal) after the `value`. Rows
+ *                             that are all a `label` alone, and `text` (string | string[]) in place of rows, are paragraphs
  * @param {{ source: string, filename?: string, lines?: number }} [code]  the source; the page shows `lines` (5) and an
  *                             overlay with the whole file and its download
  * @param {ReactNode|{ src: string, alt?: string, contain?: boolean }} [preview]  the right column — an image (click
@@ -60,7 +60,23 @@ export default function StudioDetail({ back, title, subtitle, description, secti
     URL.revokeObjectURL(url)
   }
   const image = preview && typeof preview === 'object' && 'src' in preview ? preview : null
-  const heading = (label) => <h2 className="kol-helper-14 text-fg-80" style={{ marginBottom: 16 }}>{label}</h2>
+  const block = (label, text, children) => (
+    <SectionText key={label} headline={label} headlineClass="kol-helper-14 text-fg-80"
+      body={text?.length ? text.map((t, i) => <p key={i}>{t}</p>) : undefined}
+      bodyClass="flex flex-col gap-2 kol-mono-12 text-fg-48">
+      {children}
+    </SectionText>
+  )
+  const asLine = (row) => row.value == null && row.hint == null && !row.kind
+  const asItem = (row) => ({
+    label: row.kind ? `${row.kind} ${row.label}` : row.label,
+    value: row.value != null && row.hint != null ? <>{row.value}, {row.hint}</> : row.value ?? row.hint,
+  })
+  const section = ({ label, text, rows = [] }) => {
+    if (text != null) return block(label, Array.isArray(text) ? text : [text])
+    if (rows.every(asLine)) return block(label, rows.map((row) => row.label))
+    return block(label, null, <SpecList items={rows.map(asItem)} className="self-stretch" />)
+  }
 
   return (
     <PageShell mode={narrow ? 'scroll' : 'fixed'} className={className}>
@@ -75,38 +91,14 @@ export default function StudioDetail({ back, title, subtitle, description, secti
       <div className="flex" style={{ flexDirection: narrow ? 'column' : 'row', gap: narrow ? 24 : 48, flex: 1, minHeight: 0 }}>
         <div className="flex flex-col justify-between" style={{ flex: 1, overflow: narrow ? 'visible' : 'auto', paddingTop: 4, paddingBottom: 4 }}>
           <div className="flex flex-col" style={{ gap: 32 }}>
-            {sentences.length > 0 && (
-              <div>
-                {heading('Description')}
-                <div className="flex flex-col" style={{ gap: 8 }}>
-                  {sentences.map((s, i) => <div key={i} className="kol-mono-12 text-fg-48">{s}</div>)}
-                </div>
-              </div>
-            )}
-            {sections.map((sec) => (
-              <div key={sec.label}>
-                {heading(sec.label)}
-                <div className="flex flex-col" style={{ gap: 8 }}>
-                  {sec.text != null
-                    ? (Array.isArray(sec.text) ? sec.text : [sec.text]).map((t, i) => <div key={i} className="kol-mono-12 text-fg-48">{t}</div>)
-                    : (sec.rows ?? []).map((row, i) => (
-                      <div key={i} className="flex" style={{ gap: 12, alignItems: 'baseline', flexWrap: narrow ? 'wrap' : 'nowrap' }}>
-                        {row.kind != null && <span className="kol-mono-12 text-fg-32" style={{ width: 56, flexShrink: 0 }}>{row.kind}</span>}
-                        <span className="kol-mono-12 text-fg-64" style={row.value != null ? { width: 72, flexShrink: 0 } : undefined}>{row.label}</span>
-                        {row.value != null && <span className="kol-mono-12 text-fg-48" style={{ flex: narrow ? '1 1 100%' : 1 }}>{row.value}</span>}
-                        {row.hint != null && <span className="kol-mono-12 text-fg-32" style={{ flexShrink: 0 }}>{row.hint}</span>}
-                      </div>
-                    ))}
-                </div>
-              </div>
-            ))}
-            {lines && (
-              <div>
-                {heading('Code')}
+            {sentences.length > 0 && block('Description', sentences)}
+            {sections.map(section)}
+            {lines && block('Code', null, (
+              <div className="self-stretch">
                 <pre className="kol-mono-12 text-fg-32" style={{ margin: 0, overflow: 'hidden' }}>{lines}</pre>
                 <span className="kol-helper-10 text-fg-48 hover:text-fg-96 cursor-pointer inline-block" style={{ marginTop: 8 }} onClick={() => setCodeView(true)}>View full source</span>
               </div>
-            )}
+            ))}
           </div>
 
           {actions.length > 0 && (

@@ -1,26 +1,20 @@
-import { Fragment, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { IconLoader } from '@kolkrabbi/kol-icons'
-import { Avatar, Button, ButtonBase, ButtonGroup, Divider, Input, LabeledControl, MenuFloat, MenuFloatRows, MobileAnnouncementCard, MobileEmptyState, MobileFileCard, MobileFileRow, MobileLargeTitle, MobileNotification, MobileSectionHeader, MobileTitlePill, OptionRow, Rail, TabsRow, floatSurfaceClass } from '@kolkrabbi/kol-component'
+import { Avatar, Button, ButtonBase, ButtonGroup, Divider, EmptyState, Input, LabeledControl, MenuList, MenuPanel, MobileAnnouncementCard, MobileFileRow, MobileLargeTitle, MobileNotification, MobileSectionHeader, MobileTitlePill, OptionRow, Rail, TabsRow } from '@kolkrabbi/kol-component'
+import { menuRows } from './menuRows.js'
 import MobileScreen, { MobileNavBar } from './MobileScreen.jsx'
 
 /* taxonomy-ok: organism — whole phone screens, each a layout over the kit */
 
 function PhoneMenu({ open, onClose, label, title = false, groups = [], className = '', style }) {
   if (!open) return null
-  const card = `kol-more-sheet kol-more-sheet-float ${floatSurfaceClass('solid', true)}`
+  const rows = groups.flatMap((g, i) => [...(i > 0 ? [{ divider: true }] : []), ...menuRows(g, onClose)])
   return (
     <>
       <button type="button" aria-label="Close" className="kol-phone-nav-scrim" onClick={onClose} />
-      <div role="menu" aria-label={label} className={`fixed z-50 ${card} ${className}`} style={{ width: 'max-content', minWidth: 250, maxWidth: 'calc(100vw - 32px)', ...style }} data-menu-mobile>
-        <MenuFloat cardClass={card} onLeaf={onClose} title={title}>
-          {groups.map((rows, i) => (
-            <Fragment key={i}>
-              {i > 0 && <Divider ink="oq" className="my-[5px]" />}
-              <MenuFloatRows actions={rows} onPick={(r) => { if (!r.sub?.length) onClose?.() }} />
-            </Fragment>
-          ))}
-        </MenuFloat>
-      </div>
+      <MenuPanel role="menu" aria-label={label} className={`fixed z-50 ${className}`} style={{ width: 'max-content', minWidth: 250, maxWidth: 'calc(100vw - 32px)', ...style }} data-density="phone" data-menu-mobile>
+        <MenuList beside={false} items={title ? [{ heading: title }, ...rows] : rows} />
+      </MenuPanel>
     </>
   )
 }
@@ -73,7 +67,7 @@ export function HomePhone({ files = [], user, onOpen, onAvatar, createRows = [],
               ))}
             </div>
           )
-          : <MobileEmptyState compact icon="folder" title="No files found" lines={['Could not find any files associated', 'with this project.']} className="mx-auto mt-[218px] w-fit" />)}
+          : <EmptyState size="phone-sm" icon="folder" title="No files found" description={['Could not find any files associated', 'with this project.']} className="mx-auto mt-[218px] w-fit" />)}
       </div>
       {card && (
         <MobileAnnouncementCard className="absolute top-[166px] left-[42px]" title={card.title} line={card.line} action={card.action} onAction={onGotIt} />
@@ -115,7 +109,7 @@ export function ScreenMirror() {
   return (
     <MobileScreen data-screen="mirror">
       <MobileLargeTitle className="absolute top-[58px] left-[22px]">Mirror</MobileLargeTitle>
-      <MobileEmptyState icon="cursor-click" iconSize={61} title="Select a frame or component" lines={['Click a top-level frame or component on', 'computer to get started.']}
+      <EmptyState size="phone" icon="cursor-click" iconSize={61} title="Select a frame or component" description={['Click a top-level frame or component on', 'computer to get started.']}
         className="absolute top-[382px] left-1/2 -translate-x-1/2" />
     </MobileScreen>
   )
@@ -143,7 +137,7 @@ export function ScreenSearch({ files = [], folders = [], starredIds = [], onOpen
   const folderRow = (d) => <MobileFileRow key={d.id} data-folder-id={d.id} folder name={`↳  ${d.name}`} starred={d.starred} onClick={() => { setQ(''); setPlace({ id: d.id, name: d.name }) }} />
   const isFolder = (x) => folders.some((d) => d.id === x.id)
   const row = (x) => (isFolder(x) ? folderRow(x) : fileRow(x))
-  const card = (x, sub) => <MobileFileCard key={x.id} folder={isFolder(x)} src={x.cover} glyph={x.glyph} name={x.name} sub={sub && !isFolder(x) ? x.sub : undefined} onClick={() => (isFolder(x) ? setPlace({ id: x.id, name: x.name }) : onOpen?.(x))} />
+  const card = (x, sub) => <MobileFileRow variant="card" key={x.id} folder={isFolder(x)} src={x.cover} glyph={x.glyph} name={x.name} sub={sub && !isFolder(x) ? x.sub : undefined} onClick={() => (isFolder(x) ? setPlace({ id: x.id, name: x.name }) : onOpen?.(x))} />
 
   if (place) {
     const list = listFor?.(place) ?? (place.id === 'drafts' ? drafts : place.id === 'starred' ? starred : place.id === 'folders' ? folders : files.filter((f) => f.place === place.id))
@@ -303,7 +297,7 @@ export function ScreenFile({ canvas, name, page, pages = [], pageId, onPage, onB
         title={name}
         groups={[pages.map((p) => ({ label: p.name, checked: p.id === pageId, onPress: () => onPage?.(p.id) }))]} />
       <Rail side="bottom" grabber open={talk} onClose={() => setTalk(false)} header="Comments" height="calc(100% - 118px)" edge={false} shadow={false}>
-        {comments ?? <MobileEmptyState title="No comments in this page" lines={['Give feedback, ask a question, or just', 'leave a note of appreciation. Tap and', 'hold anywhere in the file to leave a', 'comment.']} className="mt-[270px]" />}
+        {comments ?? <EmptyState size="phone" title="No comments in this page" description={['Give feedback, ask a question, or just', 'leave a note of appreciation. Tap and', 'hold anywhere in the file to leave a', 'comment.']} className="mt-[270px]" />}
       </Rail>
     </MobileScreen>
   )

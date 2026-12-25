@@ -9,7 +9,7 @@ parts:
   - MediaPlayer
   - PlaybackBar
   - QuickLookFrame
-  - FileQuickLook
+  - MediaViewer
 examples:
   - basic
   - quick-look
@@ -30,4 +30,4 @@ import { MediaPlayer } from '@kolkrabbi/kol-component'
 
 It opens paused and never plays on its own. Press the video to play or pause it. The bar is drawn after QuickTime's: the buttons close together, the timeline taking the rest.
 
-Give it a `frame` and it plays in a Quick Look window. FileQuickLook opens that window over a list of files, a picture, a video, a sound or a page, and steps through them.
+Give it a `frame` and it plays in a Quick Look window. MediaViewer with `variant="window"` opens that window over a list of files, a picture, a video, a sound or a page, and steps through them.

@@ -23,7 +23,7 @@ function MenuBarRail({ menus = [], children }) {
 }
 
 /**
- * MenuBar — The row of menus at the top of an app.
+ * MenuBar — The menus at the top of an app.
  *
  * The app's name first, its menus beside it, the `end` menus at the far right. Once one menu is open, pointing at another
  * opens it; ArrowLeft and ArrowRight walk along the bar; Escape closes.

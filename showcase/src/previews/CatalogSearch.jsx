@@ -1,6 +1,6 @@
 import { HomeRail, useSearch } from '@kolkrabbi/kol-component'
 import { createSearch } from '@kolkrabbi/kol-search'
-import { CatalogPage, CatalogSearch } from '@kolkrabbi/kol-shell'
+import { CatalogFrame, CatalogSearch } from '@kolkrabbi/kol-shell'
 
 export const frame = 720
 
@@ -18,9 +18,9 @@ export default function CatalogSearchPreview() {
   const s = useSearch(model, { recent: FILES })
   return (
     <div className="flex h-dvh flex-col overflow-hidden">
-      <CatalogPage browser sidebar={<HomeRail {...s.field} />}>
+      <CatalogFrame sidebar={<HomeRail {...s.field} />}>
         <CatalogSearch {...s.results} onOpen={() => {}} />
-      </CatalogPage>
+      </CatalogFrame>
     </div>
   )
 }

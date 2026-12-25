@@ -1,9 +1,8 @@
-// url=https://www.figma.com/design/n48kE2bJtrFjl7wxst30xH/library--kol-ds-ui?node-id=563-19316
+// url=https://www.figma.com/design/pkH8n7uJB7rIZltD92GtFk/kol-ds-ui--library?node-id=51-66646
 // source=packages/dashboards/src/charts/LineChart.jsx
 // component=LineChart
 import figma from 'figma'
 
-const instance = figma.selectedInstance
 // float is a theme (a kol-color mode) since 2026-12-02, no longer a property
 const variant = "default"
 

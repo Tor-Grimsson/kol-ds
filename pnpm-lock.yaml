@@ -213,7 +213,7 @@ importers:
         version: link:../../packages/shell
       '@kolkrabbi/kol-styleguide':
         specifier: 0.33.0
-        version: 0.33.0(@kolkrabbi/kol-component@packages+component)(@kolkrabbi/kol-framework@packages+framework)(@kolkrabbi/kol-icons@packages+icons)(@kolkrabbi/kol-print@0.2.2(@kolkrabbi/kol-component@packages+component)(react@19.2.7))(@kolkrabbi/kol-theme@packages+theme)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+        version: 0.33.0(@kolkrabbi/kol-component@packages+component)(@kolkrabbi/kol-framework@packages+framework)(@kolkrabbi/kol-icons@packages+icons)(@kolkrabbi/kol-print@0.2.3(@kolkrabbi/kol-component@packages+component)(react@19.2.7))(@kolkrabbi/kol-theme@packages+theme)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       '@kolkrabbi/kol-theme':
         specifier: workspace:*
         version: link:../../packages/theme
@@ -414,6 +414,9 @@ importers:
       '@kolkrabbi/kol-shell':
         specifier: workspace:*
         version: link:../../packages/shell
+      '@kolkrabbi/kol-terminal':
+        specifier: workspace:*
+        version: link:../../packages/terminal
       '@kolkrabbi/kol-theme':
         specifier: workspace:*
         version: link:../../packages/theme
@@ -610,9 +613,6 @@ importers:
 
   packages/content:
     dependencies:
-      embla-carousel-react:
-        specifier: ^8.6.0
-        version: 8.6.0(react@19.2.7)
       framer-motion:
         specifier: ^12.0.0
         version: 12.42.2(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
@@ -699,9 +699,6 @@ importers:
       '@codemirror/view':
         specifier: 6.43.15
         version: 6.43.15
-      '@kolkrabbi/kol-resume':
-        specifier: ^0.3.0
-        version: 0.3.0(@kolkrabbi/kol-component@packages+component)(@kolkrabbi/kol-styleguide@0.35.0(@kolkrabbi/kol-component@packages+component)(@kolkrabbi/kol-framework@packages+framework)(@kolkrabbi/kol-icons@packages+icons)(@kolkrabbi/kol-markdown@packages+markdown)(@kolkrabbi/kol-print@packages+print)(@kolkrabbi/kol-theme@packages+theme)(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@kolkrabbi/kol-theme@packages+theme)(react-dom@19.2.7(react@19.2.7))(react-router-dom@7.17.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react@19.2.7)
       '@kolkrabbi/kol-search':
         specifier: workspace:^
         version: link:../search
@@ -711,6 +708,9 @@ importers:
       codemirror:
         specifier: 6.0.2
         version: 6.0.2
+      puppeteer-core:
+        specifier: '>=22.0.0'
+        version: 26.3.0
       react:
         specifier: ^18.3.0 || ^19.0.0
         version: 19.2.7
@@ -877,6 +877,12 @@ importers:
         specifier: workspace:^
         version: link:../component
 
+  packages/pulse:
+    dependencies:
+      '@kolkrabbi/kol-terminal':
+        specifier: workspace:^
+        version: link:../terminal
+
   packages/search: {}
 
   packages/shell:
@@ -918,6 +924,9 @@ importers:
       '@kolkrabbi/kol-theme':
         specifier: '>=0.300.0'
         version: 0.300.0
+      figlet:
+        specifier: ^1.13.0
+        version: 1.13.0
       react:
         specifier: ^19.0.0
         version: 19.2.7
@@ -1764,8 +1773,8 @@ packages:
     peerDependencies:
       react: ^18.3.0 || ^19.0.0
 
-  '@kolkrabbi/kol-print@0.2.2':
-    resolution: {integrity: sha512-FsL0TYeqTibK7Os7C4yZmqx1ZYgU5TtDxo8HzHHt52w9fW5+r0ergTiJHae1bkA1XAdHOE5jXd6jZ8O/eik/Mw==}
+  '@kolkrabbi/kol-print@0.2.3':
+    resolution: {integrity: sha512-yR3WpIroRulXASd7jAeTNM+i+saGFPz9czhNfM1xZkq8tCBMSpl4sevbx8t7tQj41UsLdPMF95ty+2MDhzI1TQ==}
     hasBin: true
     peerDependencies:
       '@kolkrabbi/kol-component': '>=0.379.0'
@@ -1774,21 +1783,6 @@ packages:
       '@kolkrabbi/kol-component':
         optional: true
       react:
-        optional: true
-
-  '@kolkrabbi/kol-resume@0.3.0':
-    resolution: {integrity: sha512-yLghlpvbDxZ9QLRJSKnQMc2V/Fcxh7wqOCs+e+HQuprarmwcO/zNYcJJ/Eo8WoOuI63+0ssnNoGIRcghJgOAAw==}
-    hasBin: true
-    peerDependencies:
-      '@kolkrabbi/kol-component': '>=0.457.0'
-      '@kolkrabbi/kol-styleguide': '>=0.14.0'
-      '@kolkrabbi/kol-theme': '>=0.298.0'
-      puppeteer-core: '>=22.0.0'
-      react: ^18.3.0 || ^19.0.0
-      react-dom: ^18.3.0 || ^19.0.0
-      react-router-dom: '>=6.20.0'
-    peerDependenciesMeta:
-      puppeteer-core:
         optional: true
 
   '@kolkrabbi/kol-styleguide@0.33.0':
@@ -2011,6 +2005,19 @@ packages:
 
   '@protobufjs/utf8@1.1.2':
     resolution: {integrity: sha512-b1UQwcEZ4yCnMCD8DAL1VlbvBJE9/IX4FTIp7BG1xYpf29SLazLSrqUkj4w7Y5y7cCVP6E5tcqqcI0xemPkHug==}
+
+  '@puppeteer/browsers@3.3.3':
+    resolution: {integrity: sha512-Spnk3z9f0kdpv2MDtrYKLBgfiOHZS8VpoSPUMRtvNSByTR6cwZqNoQkHebwKTfFiKhzYrFJs4TvEnegFjGAf2g==}
+    engines: {node: '>=22.12.0'}
+    hasBin: true
+    peerDependencies:
+      proxy-agent: '>=8.0.1'
+      yauzl: ^2.10.0 || ^3.4.0
+    peerDependenciesMeta:
+      proxy-agent:
+        optional: true
+      yauzl:
+        optional: true
 
   '@replit/codemirror-minimap@0.5.2':
     resolution: {integrity: sha512-eNAtpr0hOG09/5zqAQ5PkgZEb3V/MHi30zentCxiR73r+utR2m9yVMCpBmfsWbb8mWxUWhMGPiHxM5hFtnscQA==}
@@ -2820,6 +2827,12 @@ packages:
     resolution: {integrity: sha512-Qgzu8kfBvo+cA4962jnP1KkS6Dop5NS6g7R5LFYJr4b8Ub94PPQXUksCw9PvXoeXPRRddRNC5C1JQUR2SMGtnA==}
     engines: {node: '>= 14.16.0'}
 
+  chromium-bidi@157.0.8090-0:
+    resolution: {integrity: sha512-KJw7IQgqXwxpJgJlEIPg5mr2ZoqA+jkTRtc5EABI7sUJ3bu3cpI7NuEBoj4Gn1AsF78CaT9So5WQWspK3/wYag==}
+    engines: {node: '>=20.19.0 <22.0.0 || >=22.12.0'}
+    peerDependencies:
+      devtools-protocol: '*'
+
   classnames@2.5.1:
     resolution: {integrity: sha512-saHYOzhIQs6wy2sVxTM6bUDsQO4F50V9RQ22qBpEdCW+I+/Wmke2HOl6lS6dTpdxVhb88/I6+Hs+438c3lfUow==}
 
@@ -2834,6 +2847,10 @@ packages:
   cliui@8.0.1:
     resolution: {integrity: sha512-BSeNnyus75C4//NQ9gQt1/csTXyo/8Sb+afLAkzAptFuMsod9HFokGNudZpi/oQV73hnVK+sR+5PVRMd+Dr7YQ==}
     engines: {node: '>=12'}
+
+  cliui@9.0.1:
+    resolution: {integrity: sha512-k7ndgKhwoQveBL+/1tqGJYNz097I7WOvwbmmU2AR5+magtbjPWQTS1C5vzGkBC8Ym8UWRzfKUzUUqFLypY4Q+w==}
+    engines: {node: '>=20'}
 
   clsx@2.1.1:
     resolution: {integrity: sha512-eYm0QWBtUrBWZWG0d386OGAw16Z995PiOVo2B7bjWSbHedGl5e0ZWaq65kOGgUSNesEIDkB9ISbTg/JK9dhCZA==}
@@ -2881,6 +2898,10 @@ packages:
   commander@12.1.0:
     resolution: {integrity: sha512-Vw8qHK3bZM9y/P10u3Vib8o/DdkvA2OtPtZvD871QKjy74Wj1WSKFILMPRPSdUSx5RFK1arlJzEtA4PkFgnbuA==}
     engines: {node: '>=18'}
+
+  commander@14.0.3:
+    resolution: {integrity: sha512-H+y0Jo/T1RZ9qPP4Eh1pkcQcLRglraJaSLoyOtHxu6AapkjWVCy2Sit1QQ4x3Dng8qDlSsZEet7g5Pq06MvTgw==}
+    engines: {node: '>=20'}
 
   commander@7.2.0:
     resolution: {integrity: sha512-QrWXB+ZQSVPmIWIhtEO9H+gwHaMGYiF5ChvoJ+K9ZGHG/sVsa6yiesAD1GC/x46sET00Xlwo1u49RVVVzvcSkw==}
@@ -3143,6 +3164,9 @@ packages:
   devlop@1.1.0:
     resolution: {integrity: sha512-RWmIqhcFf1lRYBvNmr7qTNuyCt/7/ns2jbpp1+PalgE/rDQcBT0fioSMUpJ93irlUhC5hrg4cYqe6U+0ImW0rA==}
 
+  devtools-protocol@0.0.1756183:
+    resolution: {integrity: sha512-ZRO5szxXXxeeNmZUfcbfsOan1hXrnluXbFxyYUDUeXrEGn1uUEgMueLfqzOPgWHHiMj0/j67OufnzNY366ccpQ==}
+
   dir-glob@3.0.1:
     resolution: {integrity: sha512-WkrWp9GR4KXfKGYzOLmTuGVi1UWFfws377n9cc55/tb6DuqyF6pcQ5AbiHEshaDpY9v6oaSr2XCDidGmMwdzIA==}
     engines: {node: '>=8'}
@@ -3347,6 +3371,11 @@ packages:
 
   fflate@0.8.3:
     resolution: {integrity: sha512-tbZNuJrLwGUp3zshBtdy4W+ORxZuIh8a5ilyIEQDC5rY1f3U20JMry0Ll3WBzU58EZKsEuJFXhb5gwv8CsPvgA==}
+
+  figlet@1.13.0:
+    resolution: {integrity: sha512-gtv594/YXiGqBNyxnz7OcJkFwJ8VHv8nKPQpg6lKNvkAj3tBVI5rP+sapaTQ96EsBl063MNZMGwCjB80ymcnXA==}
+    engines: {node: '>= 17.0.0'}
+    hasBin: true
 
   fill-range@7.1.1:
     resolution: {integrity: sha512-YsGpe3WHLK8ZYi4tWDg2Jy3ebRz2rXowDxnld4bkQB00cc/1Zw9AWnC0i9ztDJitivtQvaI9KaLyKrc+hBW0yg==}
@@ -4080,6 +4109,13 @@ packages:
     resolution: {integrity: sha512-tEBHqDnIoM/1rXME1zgka9g6Q2lcoCkxHLuc7ODJ5BxbP5d4c2Z5cGgtXAku59200Cx7diuHTOYfSBD8n6mm8A==}
     engines: {node: '>=16 || 14 >=14.17'}
 
+  mitt@3.0.1:
+    resolution: {integrity: sha512-vKivATfr97l2/QBCYAkXYDbrIWPM2IIKEl7YPhjCvKlG3kE2gm+uBo6nEXK3M5/Ffh/FLpKExzOQ3JJoJGFKBw==}
+
+  modern-tar@0.8.7:
+    resolution: {integrity: sha512-q17gyzLiCw2wf/Rcl5c3EA5ynB2hOHb5+qMpbaILOQBaTiBx9bumfXC5sMk0wQrVoLtlBhW77dJTnLArlczsGg==}
+    engines: {node: '>=18.0.0'}
+
   motion-dom@12.42.2:
     resolution: {integrity: sha512-5gIMWLp/PycBtJRJWRgjxke5n8dlvkSn2DrYW+tr3XcqAZY1xZh6BJyooJXCM8wdfM7wfMjkBJNLge1CKPUIRA==}
 
@@ -4320,6 +4356,10 @@ packages:
   punycode@2.3.1:
     resolution: {integrity: sha512-vYt7UD1U9Wg6138shLtLOvdAu+8DsC/ilFtEVHcH+wydcSpNE20AfSOduf6MkRFahL5FY7X1oU7nKVZFtfq8Fg==}
     engines: {node: '>=6'}
+
+  puppeteer-core@26.3.0:
+    resolution: {integrity: sha512-FUwJEAhsIpKZQ6OMI6TkoxLUqbBaxIb7wHgiZ4hmL5efv6IQY56NiIf7m3YWRvdoVn0KeTWXEGJQEnEreSo/ig==}
+    engines: {node: '>=22.12.0'}
 
   qs@6.17.2:
     resolution: {integrity: sha512-bvpC1/FAyCs9N4zOou5SfKHfyzEnDadNuspMmBKFU7enxU6Mx2DMtDhXavBs2G3SC1SpyDhJkOk5InIIMMEksw==}
@@ -4631,6 +4671,10 @@ packages:
     resolution: {integrity: sha512-tsaTIkKW9b4N+AEj+SVA+WhJzV7/zMhcSu78mLKWSk7cXMOSHsBKFWUs0fWwq8QyK3MgJBQRX6Gbi4kYbdvGkQ==}
     engines: {node: '>=18'}
 
+  string-width@8.3.0:
+    resolution: {integrity: sha512-ZbmZM0JCihQN91dWnxoipT2KOEyHqEyfRXUyjuRhW8b/xnqPDoq4gWEVApTVa9db2wN8mmoikgFBbjh71+cGeQ==}
+    engines: {node: '>=20'}
+
   stringify-entities@4.0.4:
     resolution: {integrity: sha512-IwfBptatlO+QCJUo19AqvrPNqlVMpW9YEL2LIVY+Rpv2qsjCGxaDLNRgeGsQWJhfItebuJhsGSLjaBbNSQ+ieg==}
 
@@ -4764,6 +4808,9 @@ packages:
   type-is@1.6.18:
     resolution: {integrity: sha512-TkRKr9sUTxEH8MdfuCSP7VizJyzRNMjj2J2do2Jr3Kym598JVdEksuzPQCnlFPW4ky9Q+iA+ma9BGm06XQBy8g==}
     engines: {node: '>= 0.6'}
+
+  typed-query-selector@2.12.4:
+    resolution: {integrity: sha512-lF6/OY655DSWZeuNovde8TZhju6QyC0Xtav57b07oZQ1EQvfSowA3+WfLEhvFJOc9sVfAtW5hie1lGIppOqbpQ==}
 
   typescript@6.0.3:
     resolution: {integrity: sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw==}
@@ -4952,6 +4999,9 @@ packages:
   web-namespaces@2.0.1:
     resolution: {integrity: sha512-bKr1DkiNa2krS7qxNtdrtHAmzuYGFQLiQ13TsorsdT6ULTkPLKuu5+GsFpDlg6JFjUTwX2DyhMPG2be8uPrqsQ==}
 
+  webdriver-bidi-protocol@1.0.2:
+    resolution: {integrity: sha512-nghazPI+J5RrLZ+qb6vMjC6l1/tnwqr2muVEax4Ufd6eIdcjeqNnhLsAxTG9s+7Zf4umgf0DrEwDC8CoU91nAA==}
+
   webidl-conversions@7.0.0:
     resolution: {integrity: sha512-VwddBukDzu71offAQR975unBIGqfKZpM+8ZX6ySk8nYhVoo5CYaZyzt3YBvYtRtO+aoGlqxPg/B87NGVZ/fu6g==}
     engines: {node: '>=12'}
@@ -5002,6 +5052,18 @@ packages:
       utf-8-validate:
         optional: true
 
+  ws@8.23.4:
+    resolution: {integrity: sha512-fCvBW950sCPQdxt9hnxMvBNfEuoVX+yoX47AfFV1lrNkH2UVa51ek9M44MbNYqJ8yL6akB3JNdzSYGjeDv3DMw==}
+    engines: {node: '>=10.0.0'}
+    peerDependencies:
+      bufferutil: ^4.0.1
+      utf-8-validate: '>=5.0.2'
+    peerDependenciesMeta:
+      bufferutil:
+        optional: true
+      utf-8-validate:
+        optional: true
+
   wsl-utils@0.1.0:
     resolution: {integrity: sha512-h3Fbisa2nKGPxCpm89Hk33lBLsnaGBvctQopaBSOW/uIs6FTe1ATyAnKFJrzVs9vpGdsTe73WF3V4lIsk4Gacw==}
     engines: {node: '>=18'}
@@ -5029,9 +5091,17 @@ packages:
     resolution: {integrity: sha512-tVpsJW7DdjecAiFpbIB1e3qxIQsE6NoPc5/eTdrbbIC4h0LVsWhnoa3g+m2HclBIujHzsxZ4VJVA+GUuc2/LBw==}
     engines: {node: '>=12'}
 
+  yargs-parser@22.0.1:
+    resolution: {integrity: sha512-gkUDz4TQOR0uDZku22nSnyeaCEpfoKlTKLGH1T5dpNU25rDX185GjC0y2xupfLAX0V+cxwjAoqREmh9XWqv5vQ==}
+    engines: {node: ^20.19.0 || ^22.12.0 || >=23}
+
   yargs@17.7.3:
     resolution: {integrity: sha512-GZtjxm/J/4TSxuL3FNYjCmLktBTnIw/rVmKSIyKeYAZpmJB2ig9VauCC5xsa82GNKVKDAqpOn3KVzNt0zmrU0g==}
     engines: {node: '>=12'}
+
+  yargs@18.2.1:
+    resolution: {integrity: sha512-0jkW1G4tKoGBS83KX29iv8yjnnfWi2mpl/llURSvX+ldzzowcb7yfhGNWtoInymcYjRSqh1n/ZfcuJZoc/fZfQ==}
+    engines: {node: ^20.19.0 || ^22.12.0 || >=23}
 
   ylru@1.4.0:
     resolution: {integrity: sha512-2OQsPNEmBCvXuFlIni/a+Rn+R2pHW9INm0BxXJ4hVDA8TirqMj+J/Rp9ItLatT/5pZqWwefVrTQcHpixsxnVlA==}
@@ -5049,6 +5119,9 @@ packages:
 
   zod@3.25.76:
     resolution: {integrity: sha512-gzUt/qt81nXsFGKIFcC3YnfEAx5NkunCfnDlvuBSSFS02bcXu4Lmea0AFIUwbLWxWPx3d9p8S5QoaujKcNQxcQ==}
+
+  zod@4.6.7:
+    resolution: {integrity: sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==}
 
   zwitch@2.0.4:
     resolution: {integrity: sha512-bXE4cR/kVZhKZX/RjPEflHaKVhUVl85noU3v6b8apfQEc1x4A+zBxjZ4lN8LqGd6WZ3dl98pY4o717VFmoPp+A==}
@@ -5778,7 +5851,7 @@ snapshots:
     dependencies:
       react: 19.2.7
 
-  '@kolkrabbi/kol-print@0.2.2(@kolkrabbi/kol-component@packages+component)(react@19.2.7)':
+  '@kolkrabbi/kol-print@0.2.3(@kolkrabbi/kol-component@packages+component)(react@19.2.7)':
     dependencies:
       docx: 9.15.0
       marked: 16.4.2
@@ -5787,22 +5860,12 @@ snapshots:
       '@kolkrabbi/kol-component': link:packages/component
       react: 19.2.7
 
-  '@kolkrabbi/kol-resume@0.3.0(@kolkrabbi/kol-component@packages+component)(@kolkrabbi/kol-styleguide@0.35.0(@kolkrabbi/kol-component@packages+component)(@kolkrabbi/kol-framework@packages+framework)(@kolkrabbi/kol-icons@packages+icons)(@kolkrabbi/kol-markdown@packages+markdown)(@kolkrabbi/kol-print@packages+print)(@kolkrabbi/kol-theme@packages+theme)(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@kolkrabbi/kol-theme@packages+theme)(react-dom@19.2.7(react@19.2.7))(react-router-dom@7.17.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react@19.2.7)':
-    dependencies:
-      '@kolkrabbi/kol-component': link:packages/component
-      '@kolkrabbi/kol-styleguide': 0.35.0(@kolkrabbi/kol-component@packages+component)(@kolkrabbi/kol-framework@packages+framework)(@kolkrabbi/kol-icons@packages+icons)(@kolkrabbi/kol-markdown@packages+markdown)(@kolkrabbi/kol-print@packages+print)(@kolkrabbi/kol-theme@packages+theme)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
-      '@kolkrabbi/kol-theme': link:packages/theme
-      react: 19.2.7
-      react-dom: 19.2.7(react@19.2.7)
-      react-router-dom: 7.17.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
-      yaml: 2.9.1
-
-  '@kolkrabbi/kol-styleguide@0.33.0(@kolkrabbi/kol-component@packages+component)(@kolkrabbi/kol-framework@packages+framework)(@kolkrabbi/kol-icons@packages+icons)(@kolkrabbi/kol-print@0.2.2(@kolkrabbi/kol-component@packages+component)(react@19.2.7))(@kolkrabbi/kol-theme@packages+theme)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)':
+  '@kolkrabbi/kol-styleguide@0.33.0(@kolkrabbi/kol-component@packages+component)(@kolkrabbi/kol-framework@packages+framework)(@kolkrabbi/kol-icons@packages+icons)(@kolkrabbi/kol-print@0.2.3(@kolkrabbi/kol-component@packages+component)(react@19.2.7))(@kolkrabbi/kol-theme@packages+theme)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)':
     dependencies:
       '@kolkrabbi/kol-component': link:packages/component
       '@kolkrabbi/kol-framework': link:packages/framework
       '@kolkrabbi/kol-icons': link:packages/icons
-      '@kolkrabbi/kol-print': 0.2.2(@kolkrabbi/kol-component@packages+component)(react@19.2.7)
+      '@kolkrabbi/kol-print': 0.2.3(@kolkrabbi/kol-component@packages+component)(react@19.2.7)
       '@kolkrabbi/kol-theme': link:packages/theme
       react: 19.2.7
       react-dom: 19.2.7(react@19.2.7)
@@ -6096,6 +6159,11 @@ snapshots:
   '@protobufjs/pool@1.1.0': {}
 
   '@protobufjs/utf8@1.1.2': {}
+
+  '@puppeteer/browsers@3.3.3':
+    dependencies:
+      modern-tar: 0.8.7
+      yargs: 18.2.1
 
   '@replit/codemirror-minimap@0.5.2(@codemirror/language@6.13.1)(@codemirror/lint@6.9.7)(@codemirror/state@6.7.6)(@codemirror/view@6.43.15)(@lezer/common@1.5.5)(@lezer/highlight@1.2.5)':
     dependencies:
@@ -6761,6 +6829,12 @@ snapshots:
     dependencies:
       readdirp: 4.1.2
 
+  chromium-bidi@157.0.8090-0(devtools-protocol@0.0.1756183):
+    dependencies:
+      devtools-protocol: 0.0.1756183
+      mitt: 3.0.1
+      zod: 4.6.7
+
   classnames@2.5.1: {}
 
   cli-boxes@3.0.0: {}
@@ -6772,6 +6846,12 @@ snapshots:
       string-width: 4.2.3
       strip-ansi: 6.0.1
       wrap-ansi: 7.0.0
+
+  cliui@9.0.1:
+    dependencies:
+      string-width: 7.2.0
+      strip-ansi: 7.2.0
+      wrap-ansi: 9.0.2
 
   clsx@2.1.1: {}
 
@@ -6820,6 +6900,8 @@ snapshots:
   commander@11.1.0: {}
 
   commander@12.1.0: {}
+
+  commander@14.0.3: {}
 
   commander@7.2.0: {}
 
@@ -7080,6 +7162,8 @@ snapshots:
     dependencies:
       dequal: 2.0.3
 
+  devtools-protocol@0.0.1756183: {}
+
   dir-glob@3.0.1:
     dependencies:
       path-type: 4.0.0
@@ -7309,6 +7393,10 @@ snapshots:
       picomatch: 4.0.4
 
   fflate@0.8.3: {}
+
+  figlet@1.13.0:
+    dependencies:
+      commander: 14.0.3
 
   fill-range@7.1.1:
     dependencies:
@@ -8380,6 +8468,10 @@ snapshots:
 
   minipass@7.1.3: {}
 
+  mitt@3.0.1: {}
+
+  modern-tar@0.8.7: {}
+
   motion-dom@12.42.2:
     dependencies:
       motion-utils: 12.39.0
@@ -8612,6 +8704,20 @@ snapshots:
       punycode: 2.3.1
 
   punycode@2.3.1: {}
+
+  puppeteer-core@26.3.0:
+    dependencies:
+      '@puppeteer/browsers': 3.3.3
+      chromium-bidi: 157.0.8090-0(devtools-protocol@0.0.1756183)
+      devtools-protocol: 0.0.1756183
+      typed-query-selector: 2.12.4
+      webdriver-bidi-protocol: 1.0.2
+      ws: 8.23.4
+    transitivePeerDependencies:
+      - bufferutil
+      - proxy-agent
+      - utf-8-validate
+      - yauzl
 
   qs@6.17.2:
     dependencies:
@@ -9038,6 +9144,11 @@ snapshots:
       get-east-asian-width: 1.6.0
       strip-ansi: 7.2.0
 
+  string-width@8.3.0:
+    dependencies:
+      get-east-asian-width: 1.6.0
+      strip-ansi: 7.2.0
+
   stringify-entities@4.0.4:
     dependencies:
       character-entities-html4: 2.1.0
@@ -9147,6 +9258,8 @@ snapshots:
     dependencies:
       media-typer: 0.3.0
       mime-types: 2.1.35
+
+  typed-query-selector@2.12.4: {}
 
   typescript@6.0.3: {}
 
@@ -9292,6 +9405,8 @@ snapshots:
 
   web-namespaces@2.0.1: {}
 
+  webdriver-bidi-protocol@1.0.2: {}
+
   webidl-conversions@7.0.0: {}
 
   whatwg-encoding@3.1.1:
@@ -9329,6 +9444,8 @@ snapshots:
 
   ws@8.22.0: {}
 
+  ws@8.23.4: {}
+
   wsl-utils@0.1.0:
     dependencies:
       is-wsl: 3.1.1
@@ -9345,6 +9462,8 @@ snapshots:
 
   yargs-parser@21.1.1: {}
 
+  yargs-parser@22.0.1: {}
+
   yargs@17.7.3:
     dependencies:
       cliui: 8.0.1
@@ -9355,6 +9474,15 @@ snapshots:
       y18n: 5.0.8
       yargs-parser: 21.1.1
 
+  yargs@18.2.1:
+    dependencies:
+      cliui: 9.0.1
+      escalade: 3.2.0
+      get-caller-file: 2.0.5
+      string-width: 8.3.0
+      y18n: 5.0.8
+      yargs-parser: 22.0.1
+
   ylru@1.4.0: {}
 
   yocto-queue@0.1.0: {}
@@ -9364,5 +9492,7 @@ snapshots:
       zod: 3.25.76
 
   zod@3.25.76: {}
+
+  zod@4.6.7: {}
 
   zwitch@2.0.4: {}

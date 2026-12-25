@@ -1,5 +1,5 @@
 import NavRow from '../molecules/NavRow.jsx'
-import WindowPane from './WindowPane.jsx'
+import { PopoverPanel } from '../utilities/Popover.jsx'
 
 /**
  * WindowHistory — The editor's History window. the editor's History window (from kol-fxr's `shell/windows/WindowHistory.jsx`, plan-2026-12-08-ds-owns-the-ui
@@ -12,7 +12,7 @@ import WindowPane from './WindowPane.jsx'
  */
 export default function WindowHistory({ rows = [], current = 0, onGoTo, onClose }) {
   return (
-    <WindowPane title="History" name="history" onClose={onClose}>
+    <PopoverPanel variant="window" title="History" name="history" onClose={onClose}>
       {rows.length <= 1 ? (
         <p className="kol-ui-help text-oq-64">No history yet.</p>
       ) : (
@@ -24,6 +24,6 @@ export default function WindowHistory({ rows = [], current = 0, onGoTo, onClose 
           ))}
         </div>
       )}
-    </WindowPane>
+    </PopoverPanel>
   )
 }

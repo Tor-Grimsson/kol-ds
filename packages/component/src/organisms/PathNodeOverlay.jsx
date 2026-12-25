@@ -10,7 +10,7 @@ import Divider from '../atoms/Divider.jsx'
 import { Menu } from '../molecules/Menu.jsx'
 
 /**
- * PathNodeOverlay — The points and handles of a path, laid over the canvas to edit it in place.
+ * PathNodeOverlay — The points and handles of a path. Laid over the canvas to edit it in place.
  *
  * Drag a point or a handle; Alt and drag a point to pull handles out of it. Double click the line to add a point,
  * double click a point to make it a corner or smooth, press Delete to take the picked point away, and Escape to leave.

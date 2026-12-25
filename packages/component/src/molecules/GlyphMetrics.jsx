@@ -17,7 +17,7 @@ const measure = (spec) => {
 }
 
 /**
- * GlyphMetrics — One glyph drawn large on the lines of its font: ascender, cap height, x-height, baseline and descender.
+ * GlyphMetrics — One glyph on the lines of its font. One glyph drawn large on the lines of its font: ascender, cap height, x-height, baseline and descender.
  *
  * The lines are measured from the font as the browser draws it, in units of a 1000 em. Hover a glyph in the set to see
  * it, press it to keep it.

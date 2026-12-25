@@ -54,5 +54,13 @@
     "failing": 1,
     "unknown": 23,
     "plan": "plan-2026-12-13-family-pages, plan-2026-12-13-tracker-to-green W3"
+  },
+  {
+    "date": "2026-12-25",
+    "total": 487,
+    "on": 455,
+    "failing": 1,
+    "unknown": 31,
+    "plan": "plan-2026-12-13-family-pages, plan-2026-12-13-tracker-to-green W3"
   }
 ]

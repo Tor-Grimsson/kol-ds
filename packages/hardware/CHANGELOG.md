@@ -1,5 +1,12 @@
 # @kolkrabbi/kol-hardware
 
+## 0.15.0 — 2026-12-25
+
+- BREAKING: `ChannelStrip`, `FlipCard`, `Knob` and `LedKeyGrid` are gone. What to write instead is in `docs/operations/01-release/04-retirements.md`.
+- BREAKING: `SliderCv`, `ModuleLineGen`, `ModuleRamp`, `ModuleScaleOffset` and `ModuleScope` are a prop of another part now; the same page has the prop for each.
+- BREAKING: `ModuleHeader` is no longer exported; ModuleFrame draws it.
+- KnobCv takes `control="slider"`, ModuleWaveform `ports` and `columns`, ModuleLFO `shapes`, `columns`, `knobs`, `clkPort` and `words`, ModuleQuantizer `knobs`, and ModuleMonitor `variant="scope"`.
+
 ## 0.14.0 — 2026-12-21
 
 - ControlKnob has the looks drawn on the demo page: `variant` is `flat` (the default), `cap`, `scalloped`, `bar`, `chickenhead` or `wheel`, with `finish` (`dark`, `light`, `outline`), `pointer`, `color`, `glow` and `endless`. `size` is `xs` 24, `md` 40 or `lg` 64. Drag up to turn it up, sideways on the wheel. `panel` stays as it was.

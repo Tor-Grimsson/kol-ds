@@ -1,5 +1,5 @@
 /**
- * Image — A picture that keeps its space when it does not load.
+ * Image — A picture that keeps its space. A picture that keeps its space when it does not load.
  *
  * @param {string}         src               the picture
  * @param {string}         [alt='']          the picture in words

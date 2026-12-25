@@ -3,16 +3,17 @@ import useEmblaCarousel from 'embla-carousel-react'
 import Button from '../atoms/Button.jsx'
 
 /**
- * Carousel — A row of slides that you drag or step through with two arrows.
+ * Carousel — A row of slides to drag or step. A row of slides that you drag or step through with two arrows.
  *
  * @param {ReactNode}                children          the slides, one per child
  * @param {string}                   [slideClassName]  classes on every slide, such as a width: `w-full` for one at a time, `w-1/3` for three
  * @param {'xs'|'sm'|'md'|'lg'}      [size='md']       the arrows: 24, 28, 32 or 40 high
  * @param {boolean}                  [sides=false]     a round arrow on each side of the slides, in place of the two under them
+ * @param {Function}                 [nav]             your own arrows in place of the two under the slides: `({ prev, next, canPrev, canNext }) => node`
  * @param {Object}                   [options]         Embla's options, such as `{ loop: true }`
  * @param {string}                   [className]       extra classes
  */
-export default function Carousel({ children, options = { align: 'start', loop: false, dragFree: true, containScroll: 'trimSnaps' }, slideClassName = '', size = 'md', sides = false, className = '' }) {
+export default function Carousel({ children, options = { align: 'start', loop: false, dragFree: true, containScroll: 'trimSnaps' }, slideClassName = '', size = 'md', sides = false, nav, className = '' }) {
   const [emblaRef, emblaApi] = useEmblaCarousel(options)
   const [canPrev, setCanPrev] = useState(false)
   const [canNext, setCanNext] = useState(false)
@@ -47,7 +48,7 @@ export default function Carousel({ children, options = { align: 'start', loop: f
   return (
     <div className={`kol-embla ${className}`.trim()}>
       {viewport}
-      <div className="kol-embla-controls">{prev}{next}</div>
+      {nav ? nav({ prev: () => emblaApi?.scrollPrev(), next: () => emblaApi?.scrollNext(), canPrev, canNext }) : <div className="kol-embla-controls">{prev}{next}</div>}
     </div>
   )
 }

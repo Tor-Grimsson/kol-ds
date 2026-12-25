@@ -9,7 +9,7 @@ import ControlGroup from '../molecules/ControlGroup.jsx'
 import ControlSlider from '../molecules/ControlSlider.jsx'
 import TabsRow from '../molecules/TabsRow.jsx'
 import { Tooltip } from '../utilities/Popover.jsx'
-import ColorPickerPopover from './ColorPickerPopover.jsx'
+import PickerFill from './PickerFill.jsx'
 import WindowFrame from './WindowFrame.jsx'
 
 const last = { target: 'frame', format: 'png', scale: 1, fill: true, pages: 'all', length: '', rate: 30, warm: '0', codec: 'png', ratio: '1:1', fit: 0.7, foreground: null, surface: null, transparent: false }
@@ -31,7 +31,7 @@ function Group({ title, children }) {
   )
 }
 
-export default function WindowExport({ onClose, engine, picker = ColorPickerPopover }) {
+export default function WindowExport({ onClose, engine, picker = PickerFill }) {
   const {
     state, FORMATS, LENGTH_MAX, LENGTH_MIN, moves, RATES, regionFile, regionsOf, regionSvg, render, renderFrames, safeName, SCALES,
     targetsOf, webmSink, writeFiles, atFullRes, hasFfmpeg, isMacApp, pickFolder, showInFinder, cancelRender, leftLabel, queueRender,

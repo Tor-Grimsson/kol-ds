@@ -10,7 +10,7 @@ import useAxisAnimation from '../hooks/useAxisAnimation.js'
 const FACES = [{ value: 'normal', label: 'Roman' }, { value: 'italic', label: 'Italic' }]
 
 /**
- * VariablePlayer — A word in a variable font whose weight moves on its own until you take the slider.
+ * VariablePlayer — A variable font word that moves. A word in a variable font whose weight moves on its own until you take the slider.
  *
  * It plays from `min` to `max` and back. Grabbing the slider stops it; the play button starts it again. With reduced
  * motion it starts still.

@@ -23,13 +23,13 @@ export const first = (f) => `/${f.id}/${f.pages[0]}`
 export const groupOf = (f, page) => f.groups.find((g) => g.pages.includes(page))
 
 export const PAGE_ICON = {
-  HubHome: 'home-01', HubSettings: 'settings-01', HubDev: 'code', StudioCreate: 'nav-create', StudioDetail: 'info',
+  HubSettings: 'settings-01', HubDev: 'code', StudioCreate: 'nav-create', StudioDetail: 'info',
   CatalogPage: 'grid', SettingsScaffold: 'slider-01', EditorShell: 'edit', MediaLibrary: 'image', Decks: 'desktop',
-  Notes: 'journal', DeckEditor: 'layers', PrintStudio: 'file', MetricsDashboard: 'stat-chart-a', ChessAnalysisLayout: 'chess-rook',
+  Notes: 'journal', DeckEditor: 'layers', PrintStudio: 'file', ChessAnalysisLayout: 'chess-rook',
   ResumeLibrary: 'library', ResumeSource: 'database', ResumeTreatment: 'columns', KitPreview: 'layout',
   SiteHero: 'home-02', CategoryPage: 'folder', PageHero: 'maximize', SectionText: 'type', PageSection: 'rows', Brand: 'book-open',
   LayoutGuide: 'roadmap', MarkdownPage: 'file', DocumentIndex: 'view-list', A4Pages: 'copy', DocumentationReader: 'book-open',
-  SearchPage: 'search', ExhibitOverview: 'grid-3x3', ExhibitPage: 'target', StackHero: 'journal', ArticleHeader: 'type-02',
+  SearchPage: 'search', ExhibitOverview: 'grid-3x3', ExhibitPage: 'target',
   StickyNavCard: 'pushpin', ContentCollection: 'grid', FeaturedCarousel: 'video', FeatureSplit: 'columns', NewsletterBand: 'email-01',
   CtaGlobal: 'arrow-upright',
   TimeSet: 'stopwatch',

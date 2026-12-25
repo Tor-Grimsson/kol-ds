@@ -36,8 +36,6 @@ const ALLOWED_INVERTED = {
   'apps/media/src/KindOverview.jsx': 'a copy of kol-website apps/media (plan-2026-12-06-folio-in-kolbox 6.0): its back button stays as the website draws it, so the Default skin matches the website box for box',
   'packages/component/src/molecules/Modal.jsx': 'the dialog OK, the one action of the dialog',
   'packages/component/src/organisms/Questionnaire.jsx': 'Next and the submit, the one action of the form (plan 2.54: primary, one per screen)',
-  'apps/tools/src/catalog/App.jsx': 'the floating Variants button — Round 16 drew it inverted over the page',
-  'packages/component/src/molecules/VariantsControl.jsx': 'the floating Variants button, the catalog\'s, shipped as the one component (OneVariantsControl 2026-10-29)',
   'packages/shell/src/HubHome.jsx': 'the masthead\'s round button — the catalog\'s Variants button, inverted over the page (user 2026-10-23: "a component like apps/catalog")',
   'apps/showcase/src/examples/code-block/languages.jsx': 'a code sample shown as text in a CodeBlock, not a drawn Button',
   'apps/showcase/src/examples/code-block/overview.jsx': 'a code sample shown as text in a CodeBlock, not a drawn Button',

@@ -8,7 +8,7 @@ import LabeledControl from './LabeledControl.jsx'
 const WEIGHT = [{ tag: 'wght', label: 'Weight', min: 100, max: 900, value: 400 }]
 
 /**
- * VariableLoader — Loads a variable font, from an address or a file dropped on it, and sets its axes with sliders.
+ * VariableLoader — Loads a variable font. From an address or a file dropped on it, and sets its axes with sliders.
  *
  * The font is loaded once and named for this card alone, so it never touches the page's own fonts.
  *

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { CatalogLibrary, CatalogPage } from '@kolkrabbi/kol-shell'
+import { CatalogLibrary, CatalogFrame } from '@kolkrabbi/kol-shell'
 
 export const frame = 720
 
@@ -17,14 +17,14 @@ export default function CatalogLibraryPreview() {
   const files = FILES.filter((f) => (!picked.length || picked.includes(f.group)) && (!q || f.name.toLowerCase().includes(q)))
   return (
     <div className="flex h-dvh flex-col overflow-hidden">
-      <CatalogPage browser>
+      <CatalogFrame>
         <CatalogLibrary title="Library" subtitle="Everything the app ships with, by chrome."
           tabs={TABS} tab={tab} onTab={setTab} label="All Labs"
           filters={filters} onFilters={setFilters} query={query} onQuery={setQuery}
           count={filters && `${files.length} of ${FILES.length}`} view={view} onView={setView}
           groups={{ label: 'Group', options: ['Simple', 'Pattern'], selected: picked, onToggle: (g) => setPicked((p) => (p.includes(g) ? p.filter((x) => x !== g) : [...p, g])) }}
           cards={files} list={<p className="px-8 text-oq-64">The host's list.</p>} />
-      </CatalogPage>
+      </CatalogFrame>
     </div>
   )
 }

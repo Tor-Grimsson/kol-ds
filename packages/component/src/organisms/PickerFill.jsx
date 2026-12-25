@@ -51,7 +51,7 @@ function cssToHex(css) {
 }
 
 /**
- * PickerFill — Picks a fill: a color, a gradient, a pattern, an image or a video.
+ * PickerFill — Picks a fill of any kind. Picks a fill: a color, a gradient, a pattern, an image or a video.
  *
  * A solid is a PickerColor. A gradient is its ramp and a list of its stops; a press on a stop's color opens a PickerColor.
  * With one fill in `kinds` there is no row of icons.
@@ -59,6 +59,7 @@ function cssToHex(css) {
  * Alone it is a swatch that opens the picker. With `anchor` and `open` it opens beside your own button, and with
  * `inline` it sits in the page. It keeps no paint: every change goes to you.
  *
+ * @param {'hex'|'swatches'} [variant]  `hex` takes and gives the colour as one string, `#RRGGBB`, or `#RRGGBBAA` while the opacity is under 100; `swatches` is a swatch that opens a grid of your own colours
  * @param {string}   [color]          the solid's hex
  * @param {number}   [opacity=100]    the solid's opacity, 0 to 100
  * @param {Function} [onChange]       `({ value, opacity }) => void`, on every drag and every colour typed
@@ -75,7 +76,7 @@ function cssToHex(css) {
  * @param {ReactNode} [title]         a title over the picker
  * @param {boolean}  [modes=false]    a choice of HEX, RGB, HSB and Lab over the picker, each with its own sliders
  * @param {string}   [kind='Solid']   the fill shown: Solid, Gradient, Pattern, Image or Video
- * @param {string[]} [kinds]          the fills offered, in a row of icons on top; unset, Solid alone
+ * @param {string[]|'all'} [kinds]    the fills offered, in a row of icons on top, or `all` of them; unset, Solid alone
  * @param {Function} [onKind]         `(kind) => void`
  * @param {string}   [blend='normal'] the blend mode, as CSS `mix-blend-mode` names it
  * @param {Function} [onBlend]        `(blend) => void`; with it, a drop at the end of the icons opens the blend modes
@@ -83,22 +84,50 @@ function cssToHex(css) {
  * @param {Object}   [media]          `{ src, preview, onFile, onLibrary, mode, modes, onMode, tile, onTile }`
  * @param {Object}   [pattern]        `{ src, onSelect, tile, direction, scale, spacing, align, onChange }`: the image, the `grid` or `hexagonal` tile, the `horizontal` or `vertical` direction of a hexagonal one, the scale and `[x, y]` spacing in percent, and the `[x, y]` point it starts from; or a list of your own, `{ source, sources, onSource, params }`
  * @param {Object}   [library]        `{ styles, colors, onPick, onAdd }`; with it, Custom and Libraries tabs on top
- * @param {string[]} [swatches]       the colours under "On this page"; unset, the theme's own
+ * @param {string[]} [swatches]       the colours under "On this page"; unset, the theme's own. In `swatches`, `[name, hex]` pairs
  * @param {ReactNode} [hexEnd]        a control at the end of the colour field
  * @param {ReactNode|Function} [footer]  more at the bottom, or `({ close }) => node`
  * @param {string}   [className]      extra classes on the swatch, or on the picker when `inline`
  */
-export default function PickerFill(props) {
+export default function PickerFill({ variant, ...props }) {
+  if (variant === 'swatches') return <PickerFillGrid {...props} />
+  if (variant === 'hex') return <PickerFillHex {...props} />
   if (props.inline) return <PickerFillInline {...props} />
   if (props.anchor !== undefined || props.open !== undefined) return <PickerFillWindow {...props} />
   return <PickerFillSwatch {...props} />
 }
 
-function PickerFillWindow({ anchor, open, onClose, placement = 'left-start', ...body }) {
+const two = (n) => Math.round(n).toString(16).padStart(2, '0').toUpperCase()
+const splitHex = (color) => /^#[0-9a-f]{8}$/i.test(color ?? '') ? { color: color.slice(0, 7), opacity: Math.round((parseInt(color.slice(7), 16) / 255) * 100) } : { color, opacity: 100 }
+const joinHex = (value, opacity) => (opacity < 100 ? value + two((opacity / 100) * 255) : value)
+
+function PickerFillHex({ color, onChange, ...props }) {
+  const s = splitHex(color)
+  return <PickerFill {...props} color={s.color} opacity={s.opacity} onChange={({ value, opacity }) => onChange?.(joinHex(value, opacity))} />
+}
+
+function PickerFillGrid({ color, swatches = [], onChange, label }) {
+  const [open, setOpen] = useState(false)
+  const popover = usePopover({ open, onOpenChange: setOpen })
+  return (
+    <span ref={popover.refs.setReference} className="kol-color-picker--swatches relative inline-flex">
+      <Swatch hex={color} aria-label={`${label} ${color}`} aria-pressed={undefined} {...popover.getReferenceProps()} />
+      <PopoverPanel popover={popover} className="flex p-2" floatingProps={{ 'aria-label': label }}>
+        <SwatchGrid aria-label={label}>
+          {swatches.map(([name, hex]) => <Swatch key={name} frame hex={hex} title={`${name} ${hex}`} aria-label={`${name} ${hex}`} selected={color === hex} onClick={() => { setOpen(false); onChange?.(hex) }} />)}
+        </SwatchGrid>
+      </PopoverPanel>
+    </span>
+  )
+}
+
+function PickerFillWindow({ anchor, open = false, onClose, placement = 'left-start', color, opacity = 100, onChange, ...body }) {
+  const [shown, setShown] = useState({ value: color, opacity })
+  useEffect(() => setShown({ value: color, opacity }), [color, opacity])
   return (
     <PopoverPanel anchor={anchor} open={open} onClose={onClose} placement={placement} header={false} aria-label="Color"
       width={body.kind === 'Pattern' && body.pattern?.sources ? 'var(--spacing-pane, 320px)' : undefined}>
-      <Body {...body} onClose={onClose} />
+      <Body {...body} color={shown.value} opacity={shown.opacity} onChange={(v) => { setShown(v); onChange?.(v) }} onClose={onClose} />
     </PopoverPanel>
   )
 }
@@ -143,8 +172,9 @@ function PickerFillInline({ className = '', ...body }) {
   return <div className={`flex w-full flex-col ${className}`.trim()}><Body {...body} flat /></div>
 }
 
-function Body({ kind = 'Solid', kinds = ['Solid'], onKind, blend = 'normal', onBlend, color, opacity = 100, onChange, alpha = true, gradient, media, pattern, library, swatches, slot,
+function Body({ kind = 'Solid', kinds: offered = ['Solid'], onKind, blend = 'normal', onBlend, color, opacity = 100, onChange, alpha = true, gradient, media, pattern, library, swatches, slot,
   title, modes = false, hexEnd, footer, onClose, close, flat = false }) {
+  const kinds = offered === 'all' ? PAINTS.map((p) => p.value) : offered
   const [tab, setTab] = useState('Custom')
   const [mode, setMode] = useState('hex')
   const isMesh = kind === 'Gradient' && gradient?.kind === 'mesh', isFreeform = kind === 'Gradient' && gradient?.kind === 'freeform'

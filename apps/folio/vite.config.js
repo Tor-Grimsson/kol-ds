@@ -15,8 +15,8 @@ export default defineConfig(({ command }) => ({
   resolve: { dedupe: ['react', 'react-dom'] },
   optimizeDeps: {
     include: ['@kolkrabbi/kol-component > embla-carousel-react'],
-    // kol-icons builds its map with import.meta.glob — prebundling it ships an EMPTY icon map; kol-resume and kol-styleguide
+    // kol-icons builds its map with import.meta.glob — prebundling it ships an EMPTY icon map; kol-styleguide
     // (Folio's Resume, plan-2026-12-09-folio-tickets-and-leftovers 1.2) would bundle kol-component's source, PdfPage's `?url` import with it
-    exclude: ['@kolkrabbi/kol-icons', '@kolkrabbi/kol-resume', '@kolkrabbi/kol-styleguide'],
+    exclude: ['@kolkrabbi/kol-icons', '@kolkrabbi/kol-styleguide'],
   },
 }))

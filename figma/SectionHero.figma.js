@@ -1,19 +1,18 @@
-// url=https://www.figma.com/design/n48kE2bJtrFjl7wxst30xH/library--kol-ds-ui?node-id=472-15141
+// url=https://www.figma.com/design/pkH8n7uJB7rIZltD92GtFk/kol-ds-ui--library?node-id=625-67559
 // source=packages/component/src/organisms/SectionHero.jsx
 // component=SectionHero
 import figma from 'figma'
 
-/* drawn as kolkrabbi.io/stack uses it: variant media, overlay 80, veil, justify end, panel = SectionText, foot slot. breakpoint is the viewport, not a prop */
 const instance = figma.selectedInstance
-// the set carries no text property for headline, body (2026-12-06): the example names them
-const foot = instance.getBoolean('showFoot') ? ' foot={foot} overlap={288}' : ''
-const route = instance.getEnum('routePanel', { "true": "panel", "false": "text" })
+const eyebrow = instance.getString('eyebrow')
+const headline = instance.getString('headline')
+const body = instance.getString('body')
+const actions = instance.getSlot('actions')
+// `picture` is not read: the picture is the `media` address
+const media = instance.getEnum('media', { "false": '', "true": ' media={media}' })
 
 export default {
-  /* route=panel: the composed route — a caller `panel` over `media` (StackHero, as FullBleedHero) */
-  example: route === 'panel'
-    ? figma.code`<SectionHero media={media} height={height} align="center" panel={panel} />`
-    : figma.code`<SectionHero fullBleed height="h-[90vh]" justify="end" veil overlayOpacity={80} media={media} panel={<SectionText align="center" headline={headline} headlineSize="display-01" headlineCase="upper" body={body} />}${foot} />`,
-  imports: ["import { SectionHero, SectionText } from \"@kolkrabbi/kol-component\""],
+  example: figma.code`<SectionHero${media} eyebrow="${eyebrow}" headline="${headline}" body="${body}" actions={<>${actions}</>} />`,
+  imports: ["import { SectionHero } from \"@kolkrabbi/kol-component\""],
   id: 'SectionHero',
 }

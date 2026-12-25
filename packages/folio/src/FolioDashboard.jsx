@@ -1,13 +1,16 @@
 import { createElement, isValidElement, useState } from 'react'
-import { Schedule } from '@kolkrabbi/kol-component'
-import { TopControlsBar, FooterStrip } from '@kolkrabbi/kol-shell'
-import { KanbanColumn, TaskCard, ProjectCard, DashboardWall } from '@kolkrabbi/kol-dashboards'
+import { Button, Card, Menu, MenuTrigger, Progress, RailHeader, Schedule, StatusBar, TabsRow, Tag } from '@kolkrabbi/kol-component'
+import { IconLoader } from '@kolkrabbi/kol-icons'
+import { KanbanColumn, TaskCard, DashboardWall } from '@kolkrabbi/kol-dashboards'
 
 const TABS = [
   { value: 'tasks', label: 'Tasks', icon: 'checklist' },
   { value: 'projects', label: 'Projects', icon: 'folder' },
   { value: 'calendar', label: 'Calendar', icon: 'calendar' },
 ]
+
+const menuRows = (items) => items.map(({ onPress, sub, ...row }) => ({ ...row, items: sub?.length ? menuRows(sub) : undefined, onClick: onPress }))
+const words = (x) => (Array.isArray(x) ? x.join('  /  ') : x)
 
 const toDate = (d) => (d instanceof Date ? d : new Date(d ?? Date.now()))
 
@@ -16,16 +19,16 @@ const toDate = (d) => (d instanceof Date ? d : new Date(d ?? Date.now()))
  * The bar, a Kanban lane per `lanes` entry with the project card beside them, the schedule, the footer. Nothing is
  * fetched: the DS fixture passes sample data, record passes its board.
  *
- * @param {string} name  the capsule's name
- * @param {{label: string, icon?: string}} status  the capsule's save state
- * @param {Array} menuItems  the capsule's menu
+ * @param {string} name  the board's name, in a RailHeader
+ * @param {{label: string, icon?: string}} status  its save state, under the name
+ * @param {Array} menuItems  `[{ label, icon?, onPress, sub? }]`, the menu the name opens
  * @param {Array<{id, title, tasks: Array<{id, title, date?, chip?, done?}>}>} lanes
  * @param {(laneId, taskId) => void} onToggle  a row's checkbox
- * @param {object} project  ProjectCard's props; none, no card
+ * @param {{eyebrow, status, title, description, progress: {label, pct, note}, action, onAction}} project  a Card beside the lanes; none, no card
  * @param {Date|string} week, {(Date) => void} onWeek:  a day in the schedule's shown period; uncontrolled when `week` is left out
  * @param {Date|string} today
  * @param {Array} events, {Array} running:  Schedule's
- * @param {{start, end}} footer  FooterStrip's
+ * @param {{start, end}} footer  the StatusBar's left and right; an array joins with ` / `
  * @param {Array<{value, label, icon, element?}>} tabs  a tab with `element` draws the host's body under the bar
  * @param {string} tab, {Function} onTab:  controlled when `tab` is given
  * @param {{label, onPress, icon?}} action  the bar's primary action
@@ -57,13 +60,23 @@ export default function FolioDashboard({
 
   return (
     <div className={`flex flex-col gap-6 p-6 ${className}`.trim()} data-workbox-board>
-      <TopControlsBar
-        document={name != null ? { name, status: status?.label, statusIcon: status?.icon, menuItems } : undefined}
-        tabs={tabs.map(({ element, ...t }) => t)}
-        tab={current}
-        onTab={pickTab}
-        action={action}
-      />
+      <div className="flex h-16 items-center gap-4">
+        {name != null && (
+          <RailHeader
+            title={menuItems?.length > 0 ? (
+              <Menu offset={8} minWidth={220} items={[{ heading: name }, ...menuRows(menuItems)]}
+                trigger={({ open, props }) => <MenuTrigger open={open} iconRight="chevron-down" aria-haspopup="menu" {...props}>{name}</MenuTrigger>} />
+            ) : name}
+            subtitle={status?.label && (
+              <span className="inline-flex items-center gap-1">{status.icon && <IconLoader name={status.icon} size={16} />}{status.label}</span>
+            )}
+          />
+        )}
+        <div className="flex min-w-0 flex-1 justify-center">
+          <TabsRow tabs={tabs.map(({ element, ...t }) => t)} value={current} onChange={pickTab} />
+        </div>
+        {action && <Button size="md" iconLeft={action.icon ?? 'plus'} onClick={action.onPress}>{action.label}</Button>}
+      </div>
       {host != null ? (isValidElement(host) ? host : createElement(host)) : (
         <>
           <div className="grid gap-4 items-start" style={{ gridTemplateColumns: cols }}>
@@ -72,10 +85,20 @@ export default function FolioDashboard({
                 {l.tasks.map((t) => <TaskCard key={t.id} size="sm" title={t.title} date={t.date} chip={t.chip} done={!!t.done} onToggle={() => onToggle?.(l.id, t.id)} />)}
               </KanbanColumn>
             ))}
-            {project && <ProjectCard {...project} />}
+            {project && (
+              <Card
+                title={project.title}
+                description={project.eyebrow}
+                action={project.status && <Tag hash={false}>{project.status}</Tag>}
+                footer={project.action && <Button variant="primary" onClick={project.onAction} iconRight="arrow-right" className="ml-auto">{project.action}</Button>}
+              >
+                {project.description}
+                {project.progress && <Progress className="mt-4" value={project.progress.pct} ariaLabel={project.progress.label} caption={[project.progress.label, project.progress.note].filter(Boolean).join(', ')} />}
+              </Card>
+            )}
           </div>
           <Schedule date={shown} onDate={goWeek} today={today} events={events} running={running} />
-          {footer && <FooterStrip start={footer.start} end={footer.end} />}
+          {footer && <StatusBar variant="page" left={words(footer.start)}><span>{words(footer.end)}</span></StatusBar>}
         </>
       )}
     </div>

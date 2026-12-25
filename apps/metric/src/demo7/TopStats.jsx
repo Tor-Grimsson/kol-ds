@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { TopStats, ChartHead, ChartWithLegend, TrendChart, ChangeBadge, DeltaBadge, formatRange } from '@kolkrabbi/kol-dashboards'
+import { TopStats, ChartHead, Legend, TrendChart, DeltaBadge, formatRange } from '@kolkrabbi/kol-dashboards'
 import { umami, useAsync, filterParams, bucketsOf, fmtNum, fmtDuration, comparisonOf, isDevHost } from './data.js'
 
 const TZ = Intl.DateTimeFormat().resolvedOptions().timeZone
@@ -62,16 +62,20 @@ function Combined({ picked, period, unit, filters, weekStart, onPick }) {
   const data = useAsync(() => Promise.all(keys.map((c) => seriesFor(c.key, period, unit, filters, weekStart))), JSON.stringify([picked, period, unit, filters, weekStart]))
   const multi = data.data?.length === keys.length ? keys.map((c, i) => ({ ...c, buckets: data.data[i].buckets, values: data.data[i].values })) : null
   return (
-    <ChartWithLegend items={keys.map((c, i) => ({ ...c, value: multi ? fmtNum(multi[i].values.reduce((a, b) => a + b, 0)) : '' }))}>
+    <div className="flex flex-col gap-5 flex-1 min-h-0">
       <TrendChart metric={metricOf('visitors')} multi={multi || []} loading={data.loading} unit={unit} period={period} onPick={onPick} height="fill" fit />
-    </ChartWithLegend>
+      <Legend variant="dots" className="kol-helper-12 text-fg-64" items={keys.map((c, i) => ({ ...c, value: multi ? fmtNum(multi[i].values.reduce((a, b) => a + b, 0)) : '' }))} />
+    </div>
   )
 }
 
 function Body({ view, picked, metric, chartKey, series, color, period, unit, filters, weekStart, comparison, onPickBucket }) {
   return view === 'combined'
     ? <Combined picked={picked} period={period} unit={unit} filters={filters} weekStart={weekStart} onPick={onPickBucket} />
-    : <ChartWithLegend><TrendChart metric={metricOf(chartKey)} series={series.data} loading={series.loading} unit={unit} period={period} comparison={comparison} onPick={onPickBucket} color={color} height="fill" fit /></ChartWithLegend>
+    : <div className="flex flex-col gap-5 flex-1 min-h-0">
+        <TrendChart metric={metricOf(chartKey)} series={series.data} loading={series.loading} unit={unit} period={period} comparison={comparison} onPick={onPickBucket} color={color} height="fill" fit />
+        <div className="kol-helper-12 invisible" aria-hidden>&nbsp;</div>
+      </div>
 }
 
 function PlausibleStats({ period, comparison, unit, filters, metric, setMetric, onPickBucket, weekStart }) {
@@ -92,7 +96,7 @@ function PlausibleStats({ period, comparison, unit, filters, metric, setMetric, 
     key: m.key,
     label: m.label,
     value: now ? m.fmt(m.of(now)) : '…',
-    change: now && then && <ChangeBadge now={m.of(now)} then={m.of(then)} lowerIsBetter={m.lowerIsBetter} />,
+    change: now && then && <DeltaBadge now={m.of(now)} then={m.of(then)} lowerIsBetter={m.lowerIsBetter} />,
     range: comparison && formatRange(period),
     compare: comparison && { value: then ? m.fmt(m.of(then)) : '…', range: formatRange(comparison) },
     exact: m.fmt === fmtNum && now

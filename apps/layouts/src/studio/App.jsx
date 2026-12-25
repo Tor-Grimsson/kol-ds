@@ -116,19 +116,6 @@ const CHROMES = [
   { path: '/chrome/morph', icon: 'swap', label: 'Morph' },
 ]
 
-const labsMenu = (go) => [
-  { label: 'Generative', icon: 'refresh', sub: [
-    { label: 'Fields', icon: 'grid', sub: ['Noise', 'Flow', 'Voronoi'].map((l) => ({ label: l, onPress: () => go('/chrome/labs/generate') })) },
-    { label: 'Particles', icon: 'layers', sub: ['Swarm', 'Orbit'].map((l) => ({ label: l, onPress: () => go('/chrome/labs/generate') })) },
-    { label: 'Patterns', icon: 'grid', onPress: () => go('/chrome/labs/composition') },
-  ] },
-  { label: 'Effects', icon: 'filter', sub: [
-    { label: 'Blur', icon: 'drop', onPress: () => go('/chrome/labs/effects/blur') },
-    { label: 'Glow', icon: 'brightness', onPress: () => go('/chrome/labs/effects/glow') },
-  ] },
-  { label: 'Open Labs', icon: 'globe', onPress: () => go('/chrome/labs') },
-]
-
 function Placeholder({ name, text }) {
   return (
     <div className="flex h-full min-h-[60vh] flex-col items-center justify-center gap-4 text-oq-24">
@@ -147,45 +134,8 @@ export default function App() {
   const [signedIn, setSignedIn] = useState(false)
   const [prefs, setPrefs] = useState(DEFAULTS)
   const [tier, setTier] = useState({ page: false, filters: false })
-  const [phoneNav, setPhoneNavState] = useState(() => { try { const v = localStorage.getItem('studio-hub:phone-nav'); return ['bar', 'pill', 'drawer', 'floats'].includes(v) ? v : 'pill' } catch { return 'pill' } })
+  const [phoneNav, setPhoneNavState] = useState(() => { try { const v = localStorage.getItem('studio-hub:phone-nav'); return ['bar', 'pill', 'drawer'].includes(v) ? v : 'pill' } catch { return 'pill' } })
   const setPhoneNav = (v) => { setPhoneNavState(v); try { localStorage.setItem('studio-hub:phone-nav', v) } catch {   } }
-  const [playing, setPlaying] = useState(false)
-  const [loopSeconds, setLoopSeconds] = useState(4)
-  const [labsParams, setLabsParams] = useState(true)
-  const [labsTransport, setLabsTransport] = useState(true)
-  const onLabs = path === '/chrome/labs' || path.startsWith('/chrome/labs/')
-  const floats = {
-    ...(onLabs && {
-      items: [
-        { id: 'home', icon: 'home-01', label: 'Home', onPress: () => navigate('/') },
-        { id: 'catalog', icon: 'grid', label: 'Catalog', sub: labsMenu(navigate) },
-        { id: 'params', icon: 'slider-01', label: 'Params', onPress: () => setLabsParams((v) => !v), selected: labsParams },
-        { id: 'transport', icon: 'play-solid', label: 'Transport', onPress: () => setLabsTransport((v) => !v), selected: labsTransport },
-      ],
-      actions: [
-        { label: 'Output', icon: 'desktop', onPress: () => {} },
-        { label: 'File', icon: 'file', onPress: () => {} },
-      ],
-    }),
-    transport: (onLabs && !labsTransport) ? undefined : {
-      items: [
-        { id: 'play', icon: 'play', label: 'Play', onPress: () => setPlaying(true), selected: playing },
-        { id: 'pause', icon: 'pause', label: 'Pause', onPress: () => setPlaying(false), selected: !playing },
-        { id: 'loop', icon: 'stopwatch-solid', label: 'Loop length' },
-        { id: 'stop', icon: 'stop', label: 'Stop', onPress: () => setPlaying(false) },
-        { id: 'rewind', icon: 'rewind', label: 'Rewind' },
-      ],
-      sheetFor: { loop: [2, 4, 8, 12, 16].map((n) => ({ label: `${n} s`, checked: loopSeconds === n, onPress: () => setLoopSeconds(n) })) },
-    },
-    rail: (onLabs && !labsParams) ? undefined : (
-      <div className="flex flex-col px-4 pt-4">
-        <span className="kol-helper-10 text-meta pb-2">Params</span>
-        {[['Speed', '0.50'], ['Scale', '1.00'], ['Hue', '210'], ['Grain', '0.12']].map(([l, v]) => (
-          <div key={l} className="flex items-center justify-between py-2 kol-mono-12"><span className="text-body">{l}</span><span className="text-meta">{v}</span></div>
-        ))}
-      </div>
-    ),
-  }
   const phone = useMediaQuery('(max-width: 767px)')
   const [railSections, setRailSectionsState] = useState(() => { try { return localStorage.getItem('studio-hub:rail-sections') === 'fold' ? 'fold' : 'enter' } catch { return 'enter' } })
   const setRailSections = (v) => { setRailSectionsState(v); try { localStorage.setItem('studio-hub:rail-sections', v) } catch {   } }
@@ -225,7 +175,7 @@ export default function App() {
     action: { label: 'New', onClick: () => navigate('/create') },
     signedOut: !signedIn,
     stage: <GrowthLineStage intro shape="M50 0L93.3 25V75L50 100L6.7 75V25Z" className="text-fg-48" />,
-    chromes: CHROMES.map((c) => ({ icon: c.icon, label: c.label, onPress: () => navigate(c.path), ...(c.label === 'Labs' && { sub: labsMenu(navigate) }) })),
+    chromes: CHROMES.map((c) => ({ icon: c.icon, label: c.label, onPress: () => navigate(c.path) })),
     ...(quickLinks && { touch: { label: 'Select chrome', doors: CHROMES.map((c) => ({ icon: c.icon, label: c.label, onPress: () => navigate(c.path) })) } }),
   }
 
@@ -402,7 +352,7 @@ export default function App() {
             { label: 'Settings page', type: 'switch', on: tier.page, onChange: (v) => setTier((t) => ({ page: v, filters: v && t.filters })) },
             { label: 'Filters', type: 'switch', on: tier.filters, disabled: !tier.page, disabledHint: 'Needs the settings page', onChange: (v) => setTier((t) => ({ ...t, filters: v })) },
             { label: 'Rail sections', type: 'choice', options: [{ value: 'enter', label: 'Enter' }, { value: 'fold', label: 'Fold' }], value: railSections, onChange: setRailSections },
-            { label: 'Phone nav', type: 'choice', options: [{ value: 'bar', label: 'Bar' }, { value: 'pill', label: 'Pill' }, { value: 'drawer', label: 'Drawer' }, { value: 'floats', label: 'Floats' }], value: phoneNav, onChange: setPhoneNav },
+            { label: 'Phone nav', type: 'choice', options: [{ value: 'bar', label: 'Bar' }, { value: 'pill', label: 'Pill' }, { value: 'drawer', label: 'Drawer' }], value: phoneNav, onChange: setPhoneNav },
             { label: 'Quick links on the phone', labelWidth: 200, type: 'switch', on: quickLinks, onChange: setQuickLinks },
           ] },
         ],
@@ -412,7 +362,7 @@ export default function App() {
         page: tier.page,
         filters: tier.filters,
       }}
-      shell={{ railSections, touch: phoneNav, ...(phoneNav === 'floats' && { floats }) }}
+      shell={{ railSections, touch: phoneNav }}
     />
   )
 }

@@ -13,5 +13,9 @@ export default function AccountFormPreview() {
 }
 
 export function examples() {
-  return <AccountForm {...FORM} variant="box" />
+  return (
+    <div className="kol-overlay-surface w-[340px] max-w-full rounded-[var(--kol-radius-12)] bg-surface-secondary p-5">
+      <AccountForm {...FORM} />
+    </div>
+  )
 }

@@ -1,12 +1,10 @@
-// url=https://www.figma.com/design/n48kE2bJtrFjl7wxst30xH/library--kol-ds-ui?node-id=1859-610
+// url=https://www.figma.com/design/pkH8n7uJB7rIZltD92GtFk/kol-ds-ui--library?node-id=26-8222
 // source=packages/icons/src
 // component=Icon
 import figma from 'figma'
 
-const suffix = figma.selectedInstance.getEnum('solid', { "true": "-solid", "false": "" })
-
 export default {
-  example: figma.code`<IconLoader name="seek-forward-15${suffix}" />`,
+  example: figma.code`<IconLoader name="seek-forward-15" />`,
   imports: ["import { IconLoader } from \"@kolkrabbi/kol-component\""],
   id: 'seek-forward-15',
 }

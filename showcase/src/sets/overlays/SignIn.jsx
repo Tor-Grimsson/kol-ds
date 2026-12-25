@@ -39,12 +39,12 @@ export default function SignIn({ Group }) {
   const pickDevice = (d) => { setDevice(d); setWay(WAYS[d][0].id) }
   const column = <AccountForm key={form} {...data} />
   const box = b
-    ? <AccountForm key={form} {...data} variant="box" />
+    ? <div className="kol-overlay-surface w-[340px] max-w-full rounded-[var(--kol-radius-12)] bg-surface-secondary p-5"><AccountForm key={form} {...data} /></div>
     : <div className="rounded-[var(--kol-radius-sm)] bg-surface-secondary p-4"><AccountForm key={form} {...data} /></div>
   const phone = device === 'phone'
 
   return (
-    <Group title="Sign in" ships="kol-shell · AccountForm · HubHome signInForm">
+    <Group title="Sign in" ships="kol-shell · AccountForm · HubLanding signInForm">
       <div className="flex w-full flex-col gap-4">
         <div className="flex flex-wrap gap-x-8 gap-y-2">
           <TabsRow variant="text" tabs={[{ id: 'A', label: 'Style A' }, { id: 'B', label: 'Style B' }]} value={style} onChange={setStyle} />

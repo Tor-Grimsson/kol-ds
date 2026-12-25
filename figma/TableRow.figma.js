@@ -1,10 +1,9 @@
-// url=https://www.figma.com/design/n48kE2bJtrFjl7wxst30xH/library--kol-ds-ui?node-id=49-277
+// url=https://www.figma.com/design/pkH8n7uJB7rIZltD92GtFk/kol-ds-ui--library?node-id=51-29859
 // source=packages/component/src/organisms/Table.jsx
 // component=Table
 import figma from 'figma'
 
 // TableRow is a part of Table: in code a column is one entry in `columns`, not a component of its own
-const instance = figma.selectedInstance
 // the kolbox member left the set (Table variant="list" since 2026-11-29 has no set of its own)
 
 export default {

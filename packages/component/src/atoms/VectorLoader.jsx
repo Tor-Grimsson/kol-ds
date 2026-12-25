@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 
 /**
- * VectorLoader — Draws any SVG file by its address, in the color of the text around it.
+ * VectorLoader — Draws any SVG file by its address. In the color of the text around it.
  *
  * @param {string}  src          the address of the SVG
  * @param {string}  [svgUrl]     the old name of `src`

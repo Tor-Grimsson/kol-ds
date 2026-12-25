@@ -1,23 +1,23 @@
-// url=https://www.figma.com/design/n48kE2bJtrFjl7wxst30xH/library--kol-ds-ui?node-id=22-34
+// url=https://www.figma.com/design/pkH8n7uJB7rIZltD92GtFk/kol-ds-ui--library?node-id=51-18346
 // source=packages/component/src/molecules/LabeledControl.jsx
 // component=LabeledControl
 import figma from 'figma'
 // kolbox: the `kolbox dark` and `kolbox light` modes of the library's kol-color collection on this set; in code the kolbox theme (`data-theme-variant="kolbox"`) (`variant="kolbox"` left in kol-component 0.442.0). Code Connect cannot read a mode, so one example serves both themes.
 // folded 2026-12-06 from LabeledControlKolbox.figma.js (its retired set 2323:12093): LabeledControl variant="kolbox": label and control slots. (F4, 2026-11-19)
-// two slots, nothing baked (plan-2026-11-12-float-rails-figma W7): `label` (default: the label text, any node fits) and `control`
+
 const instance = figma.selectedInstance
-const variant = instance.getEnum('variant', { "default": "default", "panel": "panel", "settings": "settings" })
-const horizontal = instance.getEnum('horizontal', { "true": true, "false": false })
-const labelWidth = instance.getEnum('labelWidth', { "48": "48", "74": "74", "160": "160", "auto": "auto" })
+// two slots, nothing baked: `label` (default: the label text, any node fits) and `control`
+const horizontal = instance.getEnum('horizontal', { "false": '', "true": ' horizontal' })
+const size = instance.getEnum('md', { "false": '', "true": ' size="md"' })
+const first = instance.getEnum('controlFirst', { "false": '', "true": ' controlFirst' })
+const variant = instance.getEnum('panel', { "false": '', "true": ' variant="panel"' })
+const description = instance.getBoolean('showDescription') ? ` description="${instance.getString('description')}"` : ''
+const error = instance.getBoolean('error') ? ' error={error}' : ''
 const label = instance.getSlot('label')
 const control = instance.getSlot('control')
-const v = variant === 'default' ? '' : ` variant="${variant}"`
-// float's column is --kol-float-label-w (110) by default; default's is 48
-const defaultW = variant === 'float' ? '110' : variant === 'settings' ? 'auto' : '48'
-const w = !horizontal || labelWidth === defaultW ? '' : labelWidth === 'auto' ? ' labelWidth="auto"' : ` labelWidth={${labelWidth}}`
 
 export default {
-  example: figma.code`<LabeledControl${v}${horizontal ? ' horizontal' : ''} label={${label}}${w}>
+  example: figma.code`<LabeledControl${variant}${size}${horizontal}${first} label={<>${label}</>}${description}${error}>
   ${control}
 </LabeledControl>`,
   imports: ["import { LabeledControl } from \"@kolkrabbi/kol-component\""],

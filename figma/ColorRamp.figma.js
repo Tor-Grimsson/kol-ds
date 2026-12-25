@@ -1,4 +1,4 @@
-// url=https://www.figma.com/design/n48kE2bJtrFjl7wxst30xH/library--kol-ds-ui?node-id=25-2
+// url=https://www.figma.com/design/pkH8n7uJB7rIZltD92GtFk/kol-ds-ui--library?node-id=480-2562
 // source=packages/component/src/molecules/ColorRamp.jsx
 // component=ColorRamp
 import figma from 'figma'

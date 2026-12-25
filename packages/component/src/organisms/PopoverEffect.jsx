@@ -81,7 +81,6 @@ export default function PopoverEffect({ anchor, open, onClose, name = 'Effect', 
       )}</span>}
       actions={canMore ? more : null}
       width={width}
-      className="max-h-120"
     >
       <div className="flex flex-col gap-2 px-4 pb-4" data-effect-params={params.length}>
         {head}

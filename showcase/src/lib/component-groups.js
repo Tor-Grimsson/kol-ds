@@ -13,7 +13,7 @@
  *   parent name → [member names]
  */
 export const COMPONENT_GROUPS = {
-  Menu: ['MenuTrigger', 'MenuPanel', 'MenuRow', 'MenuDivider', 'MenuLabel', 'MenuFlyout'],
+  Menu: ['MenuTrigger', 'MenuPanel', 'MenuRow', 'MenuFlyout'],
   Accordion: ['AccordionPanel'],
 }
 

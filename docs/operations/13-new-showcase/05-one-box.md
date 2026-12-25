@@ -3,7 +3,7 @@ title: One box
 type: reference
 status: draft
 created: 2026-12-17
-updated: 2026-12-17
+updated: 2026-12-25
 description: Which names draw their own box
 aliases:
   - one-box
@@ -32,7 +32,6 @@ Phase 2.36 of `.kol/llm-context/plan-2026-12-16-small-kol-code.md`. A popover's 
 | ColorPickerPopover | content only | the swatch grid's own card and click-away moved to PopoverPanel |
 | SearchPopover | content only | its own card moved to PopoverPanel's window, with no header |
 | SettingsPanel | content only | a Rail, or ModalShell in its overlay form; no popover |
-| MenuFloat | content only | the card is the caller's `cardClass`; a beside level is placed by PopoverPanel |
 
 ## Windows
 
@@ -65,6 +64,5 @@ Phase 2.36 of `.kol/llm-context/plan-2026-12-16-small-kol-code.md`. A popover's 
 | Name | Verdict | Note |
 |---|---|---|
 | Menu | kept | the one file that draws a menu's box (`.kol-menu-panel`) |
-| MenuFloat | content only | draws no box, but its rows are its own and not Menu's |
 | AccountMenu | content only | a trigger on Menu |
 | MenuList | content only | the rows Menu draws, no box |

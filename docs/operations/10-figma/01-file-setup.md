@@ -15,6 +15,8 @@ tags:
 related:
   - "[[INDEX|Figma]]"
   - "[[../../documentation/06-research/05-figma-file-setup|Figma file setup (research)]]"
+  - "[[../../documentation/06-research/13-figma-variable-collections|Figma variable collections (research)]]"
+  - "[[08-variables|Variables]]"
   - "[[02-issues|Figma issues to revisit]]"
   - "[[06-page-setup|Page setup]]"
 ---

@@ -4,7 +4,7 @@ import useScrollFade from '../hooks/useScrollFade.js'
 const THIN = '[&::-webkit-scrollbar]:size-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-(--kol-ui-line) [&::-webkit-scrollbar-corner]:bg-transparent'
 
 /**
- * ScrollArea — A box that scrolls with a thin scrollbar and fades what it clips.
+ * ScrollArea — A box that scrolls with a thin scrollbar. A box that scrolls with a thin scrollbar and fades what it clips.
  *
  * @param {boolean}   [horizontal=false]  scrolls sideways instead of down
  * @param {boolean}   [fade=true]         fades the edges where more lies beyond

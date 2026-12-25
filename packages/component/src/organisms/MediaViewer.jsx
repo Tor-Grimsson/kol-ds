@@ -17,7 +17,7 @@ import { kindOf, extOf, KIND_LABEL } from '../utilities/mediaKinds.js'
  *   variant="gallery"  (default) the fullscreen paged gallery, bare, captions — the website's lightbox (below)
  *   variant="window"   Quick Look: the page dims, `QuickLookFrame` holds the file with its header, paging and
  *                      download. Props: files · index · onIndex · onClose · urlOf · download · meta · actions
- *                      (was FileQuickLook, which is now this variant under its old name)
+ *                      (was FileQuickLook)
  *   variant="inline"   the preview in place, no dim: the file over its name and facts. Props: file · url · facts
  *                      ([[label, value]]; absent, the file alone) · poster · frame (an image's frame, `native` |
  *                      `preset`) · kindOf · kindLabel · className (the Media window's preview, the explorer's preview column)

@@ -1,14 +1,12 @@
-// url=https://www.figma.com/design/n48kE2bJtrFjl7wxst30xH/library--kol-ds-ui?node-id=1807-9219
+// url=https://www.figma.com/design/pkH8n7uJB7rIZltD92GtFk/kol-ds-ui--library?node-id=51-63038
 // source=packages/component/src/molecules/TypeTester.jsx
 // component=TypeTester
 import figma from 'figma'
 
-/* breakpoint is the viewport, not a prop; the size ladder and the face are the caller's */
-const instance = figma.selectedInstance
-const text = instance.getString('text')
+// the master has no properties: the text, the size ladder and the face are the caller's
 
 export default {
-  example: figma.code`<TypeTester fontFamily="…" text="${text}" styles={styles} initialSize={64} />`,
+  example: figma.code`<TypeTester fontFamily="…" text={text} styles={styles} initialSize={64} />`,
   imports: ["import { TypeTester } from \"@kolkrabbi/kol-component\""],
   id: 'TypeTester',
 }

@@ -3,7 +3,7 @@ import FieldError from '../atoms/FieldError.jsx'
 import { Tooltip } from '../utilities/Popover.jsx'
 
 /**
- * LabeledControl — A label, a control and a description, as one.
+ * LabeledControl — A label and its control, as one. A label, a control and a description, as one.
  *
  * @param {ReactNode}               [label]                  the label
  * @param {ReactNode}               children                 the control

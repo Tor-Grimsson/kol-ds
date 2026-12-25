@@ -4,7 +4,7 @@ import Calendar from '../molecules/Calendar.jsx'
 import { toDate } from '../utilities/calendarDates.js'
 
 /**
- * DatePicker — A button that opens a month to pick a date from, a list of choices, or both.
+ * DatePicker — A button that opens dates to pick. A button that opens a month to pick a date from, a list of choices, or both.
  *
  * @param {Array}               [groups=[]]        ready-made choices, `[[{ key, label, kbd }]]`, with a line between groups; none, the month opens alone
  * @param {string}              [value]            the key of the picked choice

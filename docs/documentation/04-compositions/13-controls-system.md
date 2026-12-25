@@ -34,7 +34,7 @@ Hardware panel controls for instruments — mixers, synths, racks, decks: everyt
 
 ## Tier
 
-A `kol-component` `Slider` is app chrome. A `Fader` is a 2px track on a 24px-tall eurorack panel. The two coexist; the rack never swaps its controls for app atoms (user ruling 2026-08-30: churn for a checker's benefit). Two exports are renamed only where the name already lives in kol-component: `Fader` (the rack `Slider`) and `PanelLabel` (was `LabeledControl`). The panel's text field, select and ‹ value › stepper are NOT here: they are `Input size="xs" onCommit`, `MenuDropdown size="xs"` and `Stepper size="xs" options` — the `xs` step (ControlsXsStep, 2026-09-01) is what let them collapse onto the app atoms; `LedKey` stays because its lit border and momentary pulse are hardware semantics. The float look (`variant="float"` on the app atoms — capsules 28 · 36 · 44 in Inter, float-everything 2026-11-04) is app chrome too: a rack never takes it, and a float control never sits on a panel.
+A `kol-component` `ControlSlider` is app chrome. A `Fader` is a 2px track on a 24px-tall eurorack panel. The two coexist; the rack never swaps its controls for app atoms (user ruling 2026-08-30: churn for a checker's benefit). Two exports are renamed only where the name already lives in kol-component: `Fader` (the rack slider) and `PanelLabel` (was `LabeledControl`). The panel's text field, select and ‹ value › stepper are NOT here: they are `Input size="xs" onCommit`, `MenuDropdown size="xs"` and `Stepper size="xs" options` — the `xs` step (ControlsXsStep, 2026-09-01) is what let them collapse onto the app atoms; `LedKey` stays because its lit border and momentary pulse are hardware semantics. The float look (`variant="float"` on the app atoms — capsules 28 · 36 · 44 in Inter, float-everything 2026-11-04) is app chrome too: a rack never takes it, and a float control never sits on a panel.
 
 ## Groups
 
@@ -42,21 +42,21 @@ The package is grouped (user ruling 2026-09-27), one folder per group under `src
 
 | Group | Exports |
 |---|---|
-| **value** — things you turn, slide or shape | `Knob` · `Fader` · `ParamSheet` · `armLongPress` · `EnvelopeGenerator` · `Modulatable` · `useExpressionValue` |
+| **value** — things you turn, slide or shape | `ControlKnob` · `Fader` · `ParamSheet` · `armLongPress` · `EnvelopeGenerator` · `Modulatable` · `useExpressionValue` |
 | **switches** — hardware switches and buttons | `LedToggle` · `FlipToggle` · `RockerSwitch` · `LedKey` |
 | **indicators** — lights, patching, traces | `LED` · `JackSocket` · `LabeledJack` · `SignalScope` |
-| **panel** — panel furniture | `PanelLabel` · `ModuleHeader` · `SignalReference` · `TimeStrip` · `Scrubber` · `useTransport` · `useTransportNow` · `useTransportPlaying` |
-| **frames** — the shells a module is built in | `ModuleFrame` · `ChannelStrip` · `FlipCard` · `useFloating` |
+| **panel** — panel furniture | `PanelLabel` · `SignalReference` · `TimeStrip` · `Scrubber` · `useTransport` · `useTransportNow` · `useTransportPlaying` |
+| **frames** — the shells a module is built in | `ModuleFrame` · `useFloating` |
 | **rack** (2026-12-09, from kol-fxr) — the rack around the modules | `RackSlotArrows`, `ModuleLayout` (with `ModuleControls`, `ModuleRow`, `ModuleJacks`) and `PatchCableOverlay` |
 | **modules** (2026-12-09, from kol-fxr) — the module faces' bodies, the signal engine passed in | `ModulePatch`, `ModulePerf`, every module face of fxr's control, display, generators and math groups (`ModuleClock` to `ModuleWindow`) and `ModulePower`; the rest land group by group (plan-2026-12-09-fxr-forks-home 4.4) |
 
 | Export | What |
 |---|---|
-| `Knob` | SVG rotary — sm 24 · md 32 · lg 40 · xl 64, 270° sweep, drag ns, ⌥-click resets, touch long-press → `ParamSheet` |
+| `ControlKnob` | SVG rotary — sm 24 · md 32 · lg 40 · xl 64, 270° sweep, drag ns, ⌥-click resets, touch long-press → `ParamSheet` |
 | `Fader` | 2px track + 8px thumb, horizontal with readout or vertical |
-| `ParamSheet` · `armLongPress` | touch: hold 500ms → a full-width bottom sheet with the DS `Slider` |
+| `ParamSheet` · `armLongPress` | touch: hold 500ms → a full-width bottom sheet with KOL's `ControlSlider` |
 | `EnvelopeGenerator` | a value over time — an equation or an ADSR envelope — filling its parent, mirror's /expressions layout: the scope box (zoom, BPM transport; ADSR with four handles, hold, one-shot + Trigger) and the reference panel. `useEnvelopeGenerator()` + `EnvelopeModeToggle` for a host that arranges the parts (apps/curves) |
-| `Modulatable` | any value control made patchable (0.8.0, kol-mirror's RotaryDial adapter): wraps the panel `Knob` or `Slider` (kol-component); the readout takes a number or an expression (`wave(t)`, `A * 0.5`) that runs on the `clock`, ⌥-click clears; right-click picks a source on the `bus`, a 5px LED dot marks it. A wrapper, because kol-component cannot import the compiler and `Knob` / `Fader` here are ledger aliases |
+| `Modulatable` | any value control made patchable (0.8.0, kol-mirror's RotaryDial adapter): wraps the panel `ControlKnob` or `ControlSlider` (kol-component); the readout takes a number or an expression (`wave(t)`, `A * 0.5`) that runs on the `clock`, ⌥-click clears; right-click picks a source on the `bus`, a 5px LED dot marks it. A wrapper, because kol-component cannot import the compiler |
 | `TimeStrip` · `Scrubber` | the transport's face (0.8.0, kol-mirror's): readout, ruler, head, the loop window with IN marked "1"; drag moves the head and never starts the clock; `children` lie under the bar on its span (fxr's keyframe lanes). Docked in a host panel (0.9.0): `framed={false}` sits in flow, `span="loop"` makes the loop window the full width (or `span={seconds}`), `gutter={px}` gives a label column the ruler, bar and lanes share |
 | `useFloating` | a panel dragged by its body and scaled from a corner grip (`cursor: nwse-resize`), 0.35–2.5 — monitor's and mirror's hook, one copy (0.8.0) |
 | `LedToggle` | LED-dot toggle — momentary, blink, long-press, `forceLit` |
@@ -67,18 +67,14 @@ The package is grouped (user ruling 2026-09-27), one folder per group under `src
 | `JackSocket` · `LabeledJack` | the 3.5mm jack — presentational, glows with `signalRef` |
 | `SignalScope` | the oscilloscope — a trace of any `sample(t)`, the knob range dashed, a live playhead; zoom · pan · clock `rate` · `loop` / one-shot `trigger` · `height="fill"` |
 | `PanelLabel` | label wrapper, four positions |
-| `ModuleHeader` | enable dot + name + remove / bypass dot |
 | `SignalReference` | the reference for an expression or envelope tool — `variant` panel (mirror's box) · tabs · popover (monitor's EX / REF) · sheet (labs' shortcuts) |
-| `ModuleFrame` | a module's front panel — header pinned, body below (kol-monitor's `Module.jsx`) |
-| `ChannelStrip` | a mixer channel's face — power, control grid, action column, faders, footer, as slots (kol-mirror's strip) |
-| `FlipCard` | a face that turns over in place to its back (kol-mirror's channel flip) — kol-component's since 2026-10-29, re-exported here on the racks' path; `height` makes it a fixed tile whose faces scroll |
+| `ModuleFrame` | a module's front panel — header pinned (enable dot, name, remove / bypass dot), body below (kol-monitor's `Module.jsx`) |
 | `RackSlotArrows` | the four move keys on a slot in edit mode (kol-fxr's RackView) |
 | `ModuleLayout` | a module face's rows: `ModuleControls`, `ModuleRow`, `ModuleJacks` (kol-fxr's `utility/ModuleLayout.jsx`) |
 | `PatchCableOverlay` | the cables drawn over the rack; the app keeps routing, jack measuring and the pointer (kol-fxr) |
 | `ModulePatch`, `ModulePerf`, `ModulePower` | the Patch, Perf and Power modules' bodies (kol-fxr's `utility/`) |
-| `ModuleAttenuator`, `ModuleClock`, `ModuleClockDivider`, `ModuleColorizer`, `ModuleComparator`, `ModuleConsole`, `ModuleConstant`, `ModuleDelay`, `ModuleDither`, `ModuleEnvelope`, `ModuleExpression`, `ModuleFilter`, `ModuleGenHifi`, `ModuleGenLofi`, `ModuleJoystick`, `ModuleKaleidoscope`, `ModuleLFO`, `ModuleLife`, `ModuleLineGen`, `ModuleLogic`, `ModuleMagneto`, `ModuleMaths`, `ModuleMixer`, `ModuleModulatorGen`, `ModuleMonitor`, `ModuleMult`, `ModuleNoise`, `ModuleOscilloscope`, `ModuleOutput`, `ModulePen`, `ModuleQuadVCA`, `ModuleQuantizer`, `ModuleRGBOscillator`, `ModuleRadialGen`, `ModuleRamp`, `ModuleRaster`, `ModuleRecorder`, `ModuleReverb`, `ModuleRingMod`, `ModuleRuttEtra`, `ModuleS2V`, `ModuleSMX3`, `ModuleSVG`, `ModuleSampleHold`, `ModuleScaleOffset`, `ModuleScope`, `ModuleSequencer`, `ModuleSlitEcho`, `ModuleSwitch`, `ModuleTransform`, `ModuleV2S`, `ModuleVCA`, `ModuleWaveform`, `ModuleWaveshaper`, `ModuleWindow`, `ModuleWireframe` | every other module's body, fxr's control, display, generators and math groups (4.4); fxr hands in its wired `jack`, the words and option lists, and keeps the engines |
-| `KnobCv`, `SliderCv` | a CV input jack beside its knob or slider, touch hold opens `ParamSheet`; the app's wired jack rides in through `jackComponent` (kol-fxr's `parametric/`) |
-| `LedKeyGrid` | a grid of `LedKey`s picking one value, the picked one lit (kol-fxr's `parametric/IconSelect.jsx`) |
+| `ModuleAttenuator`, `ModuleClock`, `ModuleClockDivider`, `ModuleColorizer`, `ModuleComparator`, `ModuleConsole`, `ModuleConstant`, `ModuleDelay`, `ModuleDither`, `ModuleEnvelope`, `ModuleExpression`, `ModuleFilter`, `ModuleGenHifi`, `ModuleGenLofi`, `ModuleJoystick`, `ModuleKaleidoscope`, `ModuleLFO`, `ModuleLife`, `ModuleLogic`, `ModuleMagneto`, `ModuleMaths`, `ModuleMixer`, `ModuleModulatorGen`, `ModuleMonitor`, `ModuleMult`, `ModuleNoise`, `ModuleOscilloscope`, `ModuleOutput`, `ModulePen`, `ModuleQuadVCA`, `ModuleQuantizer`, `ModuleRGBOscillator`, `ModuleRadialGen`, `ModuleRaster`, `ModuleRecorder`, `ModuleReverb`, `ModuleRingMod`, `ModuleRuttEtra`, `ModuleS2V`, `ModuleSMX3`, `ModuleSVG`, `ModuleSampleHold`, `ModuleSequencer`, `ModuleSlitEcho`, `ModuleSwitch`, `ModuleTransform`, `ModuleV2S`, `ModuleVCA`, `ModuleWaveform`, `ModuleWaveshaper`, `ModuleWindow`, `ModuleWireframe` | every other module's body, fxr's control, display, generators and math groups (4.4); fxr hands in its wired `jack`, the words and option lists, and keeps the engines. LineGen is `ModuleWaveform ports`, Ramp `ModuleLFO knobs`, ScaleOffset `ModuleQuantizer knobs`, Scope `ModuleMonitor variant="scope"` |
+| `KnobCv` | a CV input jack beside its knob, or its slider with `control="slider"`, touch hold opens `ParamSheet`; the app's wired jack rides in through `jackComponent` (kol-fxr's `parametric/`) |
 
 ## Frames
 

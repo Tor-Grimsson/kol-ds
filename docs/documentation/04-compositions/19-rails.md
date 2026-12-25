@@ -70,11 +70,11 @@ The anatomy is fxr's inspector (`kol-fxr/src/editor/labs/LabsView.jsx` LabsRail,
 | Part | What it is | fxr's |
 |---|---|---|
 | `RailHeader` | the title line — helper-14 uppercase title, a subtitle, the actions before the × (`Rail` draws the ×) | the rail's title |
-| `RailTabs` | segmented tabs across the rail | Generate · Style · Animation |
+| `ToggleGroup size="xs" className="w-full"` | segmented tabs across the rail | Generate · Style · Animation |
 | `RailSection` | = `LabeledControlSection` — an eyebrow over its rows, `divided` for the hairline above | `LabeledControlSection divided` |
 | `LabeledControl align` | label · control; the label column is 160 in the settings rail, **112 in an inspector** (fxr's `RAIL_LABEL_W`, its one deviation: a ~300 inspector is not a drawer), `labelWidth="auto"` beside a wide control | TYPE · CATEGORY · PRESET |
 | `RailHint` | one quiet line under a row or a group (mono-10, meta ink) | the hint line |
-| `RailActions` | full-width buttons stacked; `row` for a line of icon buttons | the action buttons and the icon row |
+| `ButtonGroup columns={1}` | full-width buttons stacked; `wrap` for a line of icon buttons | the action buttons and the icon row |
 | `RailFoot` | the pinned foot for `Rail footer` — its own tabs, then the slot (the rule is the Rail's band) | Transport · Output · File and the transport row |
 | `RailNav` | the collapsed nav rail's icon column inside a rail (`Rail nav`) — 48 wide, the rail's 8 gutter, md nav buttons with the 20 glyph, lit on the active view, no labels | — (monitor's Workbench views: Edit · Rack · Library) |
 
@@ -97,4 +97,4 @@ A page-level rail opens over a live page without the scrim; the settings rail ke
 
 fxr's inspector against the kit.
 
-Checked 2026-10-24: every part of LabsRail maps onto the kit — the title (`RailHeader`), the segmented tabs (`RailTabs`), `LabeledControlSection` + `SettingsRow` (the same components), the hint (`RailHint`, fxr's `kol-mono-10 text-meta`), the full-width buttons and the icon row (`RailActions`), the transport dock (`RailFoot` on `Rail footer`). Two deviations are fxr's own, in its stylesheet: its body padding is `20px 16px` where the tier's is the overlay inset (20 · 24), and its width rides the shell rail's 264 · 320 ramp where the tier is 320 flat. Neither needs a kit change; fxr can adopt the kit and drop `kol-compose-rail*` from `kol-editor.css` when it bumps.
+Checked 2026-10-24: every part of LabsRail maps onto the kit — the title (`RailHeader`), the segmented tabs (`ToggleGroup`), `LabeledControlSection` + `SettingsRow` (the same components), the hint (`RailHint`, fxr's `kol-mono-10 text-meta`), the full-width buttons and the icon row (`ButtonGroup`), the transport dock (`RailFoot` on `Rail footer`). Two deviations are fxr's own, in its stylesheet: its body padding is `20px 16px` where the tier's is the overlay inset (20 · 24), and its width rides the shell rail's 264 · 320 ramp where the tier is 320 flat. Neither needs a kit change; fxr can adopt the kit and drop `kol-compose-rail*` from `kol-editor.css` when it bumps.

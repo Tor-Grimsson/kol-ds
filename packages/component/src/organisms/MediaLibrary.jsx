@@ -18,7 +18,7 @@ import { MediaLibraryBrowse, MediaLibraryLibrary, SETTINGS_BASE } from './MediaL
 import MediaLibraryExplorer from './MediaLibraryExplorer.jsx'
 import { MastheadContext } from '../utilities/masthead.js'
 import useMediaQuery from '../hooks/useMediaQuery.js'
-import { SettingsChipRow, chipCls } from './SettingsPanel.jsx'
+import { SettingsMulti, chipCls } from './SettingsPanel.jsx'
 import { filterMedia } from '../utilities/mediaSearch.js'
 
 /**
@@ -583,7 +583,7 @@ function Toolbar({ viewMode, onViewMode }) {
       {filterOpen && (
         <div className="flex items-center gap-2">
           <span className="kol-mono-12 text-subtle">Kind</span>
-          <SettingsChipRow options={kindsPresent} selected={kinds} onToggle={toggleKind} />
+          <SettingsMulti variant="chips" options={kindsPresent} selected={kinds} onToggle={toggleKind} />
         </div>
       )}
     </>

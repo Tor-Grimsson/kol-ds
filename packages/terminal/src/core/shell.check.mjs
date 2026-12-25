@@ -87,4 +87,29 @@ assert.equal(keyFor(key('KeyT', { altKey: true }), 'global'), undefined)
 assert.equal(keyFor(key('KeyT', { altKey: true }), 'global', extra).id, 'theme')
 assert.deepEqual(keyRows(extra).at(-1), ['Alt+T', 'the theme'])
 
+{
+  const st = memory()
+  const f2 = createFs({ home: homeProvider(st) })
+  const sh = createShell({ fs: f2, programs: { fail: (argv, io) => { io.err('bad'); return 3 } } })
+  const got = []
+  const o = () => ({ out: (l) => got.push(l), err: (l) => got.push(`E:${l}`), signal: new AbortController().signal, fs: f2, env: { cwd: '/home/guest' } })
+  await sh.exec('false; echo $?', o()); assert.equal(got.pop(), '1')
+  await sh.exec("echo '$HOME' \"$USER\" ${PWD}", o()); assert.equal(got.pop(), '$HOME guest /home/guest')
+  await sh.exec('echo b > b.md; echo a > a.md; echo x > c.txt', o())
+  got.length = 0; await sh.exec('echo *.md', o()); assert.deepEqual(got, ['a.md b.md'])
+  got.length = 0; await sh.exec('echo "*.md" ?.txt', o()); assert.deepEqual(got, ['*.md c.txt'])
+  got.length = 0; await sh.exec('echo *.zip', o()); assert.deepEqual(got, ['*.zip'])
+  got.length = 0; await sh.exec('sort < b.md', o()); assert.deepEqual(got, ['b'])
+  got.length = 0; await sh.exec('fail 2> err.log', o()); assert.deepEqual(got, [])
+  assert.equal(await f2.read('err.log', { env: { cwd: '/home/guest' } }), 'bad\n')
+  assert.deepEqual(wordAt('cat "my fi', 10), { word: '"my fi', start: 4, first: false })
+}
+import { expandBang } from './history.js'
+assert.equal(expandBang('!!', ['ls', 'pwd']), 'ls')
+assert.equal(expandBang('sudo !!', ['ls']), 'sudo ls')
+assert.equal(expandBang('!2', ['ls', 'pwd']), 'pwd')
+assert.equal(expandBang('!pw', ['ls', 'pwd']), 'pwd')
+assert.equal(expandBang('!nope', ['ls']), null)
+assert.equal(expandBang('echo hi!', ['ls']), 'echo hi!')
+
 console.log('shell core: ok')

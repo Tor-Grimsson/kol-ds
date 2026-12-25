@@ -6,7 +6,8 @@ import { IconLoader } from '@kolkrabbi/kol-icons'
 import Divider from '../atoms/Divider.jsx'
 import usePrefersReducedMotion from '../hooks/usePrefersReducedMotion.js'
 import useMediaQuery from '../hooks/useMediaQuery.js'
-import useGrabEdge from '../hooks/useGrabEdge.js'
+import { ResizableHandle } from '../molecules/Resizable.jsx'
+import { settleRail } from '../utilities/resizable.js'
 
 let locks = 0
 let savedOverflow = ''
@@ -17,7 +18,7 @@ const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
 
 /**
- * Rail — A surface along an edge of the screen: it slides over the page, pushes it aside, or stays docked.
+ * Rail — A surface along an edge of the screen. It slides over the page, pushes it aside, or stays docked.
  *
  * @param {boolean}       open                 shown or not
  * @param {Function}      [onClose]            called by the close button, Escape and a press on the scrim
@@ -34,7 +35,9 @@ const FOCUSABLE =
  * @param {number}        [minSize=120]        the smallest size a drag gives
  * @param {number}        [maxSize=960]        the largest size a drag gives
  * @param {Function}      [onResize]           `(size) => void` while dragging
- * @param {boolean}       [backdrop=true]      the scrim behind it
+ * @param {number}        [snapClose]          let go more than this many pixels under `minSize` and it closes
+ * @param {string}        [storageKey]         keeps the dragged size in this browser under this key
+ * @param {boolean|'blur'|'dim'} [backdrop=true]  the scrim behind it: true or 'blur' blurs the page, 'dim' darkens it, false none
  * @param {boolean}       [edge=true]          a line on its inner edge
  * @param {boolean}       [shadow=true]        its shadow over the scrim
  * @param {'start'|'end'} [closeSide='end']    where the close button sits
@@ -102,6 +105,7 @@ export default function Rail({ role, ...props }) {
   return <RailShell {...merged} data-rail-role={role} />
 }
 
+const NO_TUNING = {}
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v))
 const px = (v) => (v == null ? undefined : typeof v === 'number' ? `${v}px` : v)
 
@@ -119,6 +123,8 @@ function RailShell({
   minSize = 120,
   maxSize = 960,
   onResize,
+  snapClose,
+  storageKey,
   width,
   height,
   header,
@@ -137,36 +143,48 @@ function RailShell({
   const [dy, setDy] = useState(0)
   const panelRef = useRef(null)
   const vertical = side === 'top' || side === 'bottom'
-  const [dragged, setDragged] = useState(null)
+  const [dragged, setDragged] = useState(() => {
+    if (!storageKey || typeof localStorage === 'undefined') return null
+    const v = parseFloat(localStorage.getItem(storageKey))
+    return Number.isFinite(v) ? clamp(v, minSize, maxSize) : null
+  })
   const [resizing, setResizing] = useState(false)
-  const grabRef = useRef(null)
-  useGrabEdge(grabRef, { axis: vertical ? 'x' : 'y' })
-  const startResize = (e) => {
-    if (!resizable) return
-    e.preventDefault()
-    const box = panelRef.current?.getBoundingClientRect()
-    const start = { x: e.clientX, y: e.clientY, size: vertical ? box?.height ?? 0 : box?.width ?? 0 }
-    const sign = side === 'left' || side === 'top' ? 1 : -1
-    const move = (ev) => {
-      const d = vertical ? ev.clientY - start.y : ev.clientX - start.x
-      const next = clamp(start.size + d * sign, minSize, maxSize)
-      setDragged(next)
-      onResize?.(next)
-    }
-    const up = () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); document.body.style.cursor = ''; document.body.style.userSelect = ''; setResizing(false) }
-    document.body.style.cursor = vertical ? 'row-resize' : 'col-resize'
-    document.body.style.userSelect = 'none'
-    setResizing(true)
-    window.addEventListener('pointermove', move)
-    window.addEventListener('pointerup', up)
+  const base = useRef(0)
+  const reach = useRef(0)
+  const sign = side === 'left' || side === 'top' ? 1 : -1
+  const sizeNow = () => { const box = panelRef.current?.getBoundingClientRect(); return (vertical ? box?.height : box?.width) ?? 0 }
+  const keep = (v) => { if (storageKey) try { localStorage.setItem(storageKey, String(Math.round(v))) } catch { return } }
+  const setSize = (v) => { setDragged(v); onResize?.(v) }
+  const grow = vertical ? (side === 'bottom' ? 'ArrowUp' : 'ArrowDown') : (side === 'right' ? 'ArrowLeft' : 'ArrowRight')
+  const shrink = vertical ? (side === 'bottom' ? 'ArrowDown' : 'ArrowUp') : (side === 'right' ? 'ArrowRight' : 'ArrowLeft')
+  const onKey = (e) => {
+    if (e.key === 'Enter') { onClose?.(); return true }
+    if (e.key !== grow && e.key !== shrink) return false
+    const step = (e.shiftKey ? 64 : 16) * (e.key === grow ? 1 : -1)
+    const next = clamp(sizeNow() + step, minSize, maxSize)
+    setSize(next)
+    keep(next)
+    return true
   }
   const grab = resizable && (
-    <span
-      ref={grabRef}
-      role="separator"
-      aria-orientation={vertical ? 'horizontal' : 'vertical'}
-      aria-label="Resize"
-      onPointerDown={startResize}
+    <ResizableHandle
+      axis={vertical ? 'y' : 'x'}
+      grab={NO_TUNING}
+      label="Resize"
+      value={dragged ?? sizeNow()}
+      min={minSize}
+      max={maxSize}
+      onStart={() => { base.current = sizeNow(); reach.current = base.current; document.body.style.cursor = vertical ? 'row-resize' : 'col-resize'; document.body.style.userSelect = 'none'; setResizing(true) }}
+      onDrag={(d) => { reach.current = base.current + d * sign; setSize(clamp(reach.current, minSize, maxSize)) }}
+      onEnd={() => {
+        document.body.style.cursor = ''
+        document.body.style.userSelect = ''
+        setResizing(false)
+        const settled = settleRail(reach.current, minSize, maxSize, snapClose)
+        if (settled == null) { onClose?.(); return }
+        keep(settled)
+      }}
+      onKey={onKey}
       className={`kol-rail-grab z-10 touch-none ${side === 'bottom' ? 'kol-rail-grab--top' : side === 'top' ? 'kol-rail-grab--bottom' : side === 'right' ? 'kol-rail-grab--right' : ''} ${resizing ? 'is-dragging' : ''}`.replace(/\s+/g, ' ').trim()}
     />
   )
@@ -305,7 +323,7 @@ function RailShell({
         <button
           type="button"
           aria-label="Close"
-          className={`fixed inset-0 z-[100] kol-overlay-scrim [--kol-overlay-scrim:var(--kol-rail-scrim)] backdrop-blur-sm ${motionBackdrop}`}
+          className={`fixed inset-0 z-[100] kol-overlay-scrim ${backdrop === 'dim' ? '' : '[--kol-overlay-scrim:var(--kol-rail-scrim)] backdrop-blur-sm'} ${motionBackdrop}`}
           onClick={onClose}
         />
       )}

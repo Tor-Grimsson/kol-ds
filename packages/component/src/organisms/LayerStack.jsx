@@ -42,7 +42,7 @@ const parents = (list, parent = null, out = {}) => {
 }
 
 /**
- * LayerStack — The layers of a canvas as a tree: add, pick, hide, lock, rename, group, and drag to reorder.
+ * LayerStack — The layers of a canvas as a tree. Add, pick, hide, lock, rename, group, and drag to reorder.
  *
  * The top row is the top layer. Drag a row to move it, also into or out of a group; double click a name to rename it.
  * Shift and click adds to the selection, and with two or more picked a Group button shows under the list. Its rows are

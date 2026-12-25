@@ -1,35 +1,27 @@
 import { useState } from 'react'
-import { Button, Input, floatSurfaceClass } from '@kolkrabbi/kol-component'
+import { Button, Input } from '@kolkrabbi/kol-component'
 
 /* taxonomy-ok: molecule — Inputs + a Button */
 
 /**
- * AccountForm — A sign-in form drawn from data. Sign in, sign up, request an invite, drawn from data. (FloatingStyleAndSignInDemos, kol-fxr 2026-10-30,
- * canvas Round 3 — fxr's FrameC form, carried: *"fxr can pass data (its rows, its sign-in page) with no local styling"*.)
- * The order is the frames': the eyebrow, the fields, the line linking the other page, then the button.
+ * AccountForm — A form to sign in or up. A form to sign in, sign up or ask for an invite, drawn from data.
  *
- * Two looks, one form:
- * - `column` (default) — style A, 360 wide: the desk's sign-in column over Home (HubHome) and the phone column.
- * - `box` — the floating style, the user's phone sign-in box (round 3, W16 2026-10-31): 340 wide, 28 round, 20 in, 8 between
- *   rows, on its `surface`.
+ * The title, the fields, the line that links the other page, then the button, 360 wide. It has no ground of its own: put it
+ * on a page, or on a floating box.
  *
- * @param {string}   title     the eyebrow ("Sign in", "Create account", "Request an invite")
- * @param {Array}    fields    `[{ id, placeholder, type?, autoComplete? }]` — the placeholder is the field's name
- * @param {string}   okLabel   the button
- * @param {Object}   footer    `{ text, link, href?, onPress? }` — "Don't have an account? Sign up"
- * @param {Function} onSubmit  `(values) => Promise` — a throw shows its `message` under the fields
- * @param {Function} check     `(values) => string | null` — a message stops the submit
- * @param {string}   done      a line shown after success (Request sent.); the button disables
- * @param {'column'|'box'} variant
- * @param {'solid'|'glass-dark'|'glass-light'} surface  `box` only: what the box is made of (default `solid`, surface-secondary
- *                             with the float shadow); glass-dark puts dark-theme ink on the form in either theme
- * @param {string}   className
+ * @param {string}   title       the form's name ("Sign in", "Create account", "Request an invite")
+ * @param {Array}    fields      `[{ id, placeholder, type?, autoComplete? }]`; the placeholder is the field's name
+ * @param {string}   okLabel     the button
+ * @param {Object}   [footer]    `{ text, link, href?, onPress? }`, "Don't have an account? Sign up"
+ * @param {Function} onSubmit    `(values) => Promise`; a throw shows its `message` under the fields
+ * @param {Function} [check]     `(values) => string | null`; a message stops the submit
+ * @param {string}   [done]      a line shown after success ("Request sent."); the button is disabled
+ * @param {string}   [className] extra classes
  */
-export default function AccountForm({ title, fields = [], okLabel, footer, onSubmit, check, done, variant = 'column', surface = 'solid', className = '' }) {
+export default function AccountForm({ title, fields = [], okLabel, footer, onSubmit, check, done, className = '' }) {
   const [vals, setVals] = useState(() => Object.fromEntries(fields.map((f) => [f.id, ''])))
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
-  const box = variant === 'box'
   const submit = async (e) => {
     e.preventDefault()
     const bad = check?.(vals)
@@ -37,9 +29,9 @@ export default function AccountForm({ title, fields = [], okLabel, footer, onSub
     setBusy(true); setError('')
     try { await onSubmit?.(vals) } catch (err) { setError(err?.message ?? String(err)) } finally { setBusy(false) }
   }
-  const body = (
-    <>
-      <span className={`kol-eyebrow text-body${box ? ' mx-1 mt-0.5 mb-1' : ''}`}>{title}</span>
+  return (
+    <form onSubmit={submit} aria-label={title} className={`flex flex-col gap-2 w-[360px] max-w-full ${className}`.trim()}>
+      <span className="kol-ui-section text-body">{title}</span>
       {fields.map((f, i) => (
         <Input
           key={f.id}
@@ -54,17 +46,14 @@ export default function AccountForm({ title, fields = [], okLabel, footer, onSub
           className="w-full"
         />
       ))}
-      {error && <p className={`kol-mono-12 text-ui-error${box ? ' m-1' : ''}`}>{error}</p>}
-      {done && <p className={`kol-mono-12 text-emphasis${box ? ' m-1' : ''}`}>{done}</p>}
+      {error && <p className="kol-ui-help text-ui-error">{error}</p>}
+      {done && <p className="kol-ui-help text-emphasis">{done}</p>}
       {footer && (
-        <p className={`kol-mono-12 text-meta ${box ? 'm-1' : 'mt-2'}`}>
+        <p className="kol-ui-help text-meta mt-2">
           {footer.text} <a href={footer.href ?? '#'} onClick={(e) => { if (footer.onPress) { e.preventDefault(); footer.onPress() } }} className="text-emphasis underline">{footer.link}</a>
         </p>
       )}
-      <Button type="submit" size="xs" className={`self-start${box ? '' : ' mt-4'}`} disabled={busy || !!done}>{okLabel}</Button>
-    </>
+      <Button type="submit" size="xs" className="self-start mt-4" disabled={busy || !!done}>{okLabel}</Button>
+    </form>
   )
-  return box
-    ? <form onSubmit={submit} aria-label={title} className={`flex flex-col gap-2 p-5 rounded-[28px] w-[340px] max-w-full ${floatSurfaceClass(surface, true)} ${className}`.trim()}>{body}</form>
-    : <form onSubmit={submit} aria-label={title} className={`flex flex-col gap-2 w-[360px] max-w-full ${className}`.trim()}>{body}</form>
 }

@@ -45,22 +45,38 @@ const programs = { hello: (argv, io) => { io.out('hello'); return 0 } }
 | `wide` | `min(64rem, 100vw)` | Yes, from md up | `data-terminal="wide"`. A side rail turns wide by itself while an app is open (`io.openApp`) |
 | `full` | `100vw` | No | `data-terminal="full"` sets the push to 0 |
 | `overlay` | `min(40rem, 100%)`, at most 70vh | No, it goes over | Always open, no edge slide, no close or whole-screen buttons; the host places it (a centred window) |
+| `inline` | its box | No | Always open, no head of its own: the body of a host's window (`ModalDialog`) or settings tab (`HubSettingsRail extra`) |
 
-Below md nothing pushes: the rail goes over the page. Option+F or the `[+]` button flips a side or wide rail to full and back. While a rail is open the page gives up `--kol-terminal-push`; the transition is off under reduced motion.
+Below md nothing pushes: the rail goes over the page. Option+F or the `[+]` button flips a side or wide rail to full and back. While a rail is open the page gives up `--kol-terminal-push`; the transition is off under reduced motion. A dragged width is written to `--kol-terminal-w` on the root, which the rail and the push both read, so the page follows the drag live.
 
 ## Props
 
 | Prop | Default | What |
 |---|---|---|
-| `variant` | `side` | `side`, `wide`, `full`, `overlay` |
+| `variant` | `side` | `side`, `wide`, `full`, `overlay`, `inline` |
 | `programs` | none | `{ [name]: (argv, io) => code }`; a name is matched in lower case |
 | `mounts` | `home` only | `{ [name]: provider }` beside `/home` |
 | `fallback` | none | `(raw, io) => code` for a word that is not a program; without it the shell prints `zsh: command not found: <word>` and returns 127 |
 | `prompt` | `guest@host ~ %` | A string, or `(cwd) => string` |
 | `welcome` | none | The first lines (strings or `{ text, href }`) |
 | `keymap` | the core table | Entries appended to `KEYMAP`; an entry's `run(e)` fires on its key. Alt+[ and Alt+] stay free for the rails |
-| `storageKey` | `kol-cli` | Prefix of the `-history`, `-home` and `-aliases` keys in localStorage |
+| `storageKey` | `kol-cli` | Prefix of the `-history`, `-home`, `-aliases` and `-w-side` / `-w-wide` (dragged width) keys in localStorage |
+| `cwd` | none | The folder, held by the host; `null` is the host's own folder (programs see `~`). Without it the terminal keeps its own |
+| `onCwd` | none | `(path or null) => void`, called by `io.setDir` |
+| `extendIo` | none | `(io) => io` on every command, before it runs: add `navigate`, `data`, a `legacy` runner, `env` keys |
+| `title` | the folder | `(cwd, app) => text` for the header |
+| `candidates` | none | `(word, first) => string[]` (or a promise), added to Tab's choices |
+| `builtins` | `true` | The terminal's own programs (shell, games, art, desk, watch); `false` for none, or the names to keep |
+| `inputId`, `linesClassName` | none | The input's id; extra classes on the printed lines' list |
 | `renderApp` | none | `(id, { close }) => node`, drawn in the body while `io.openApp(id)` is open |
+| `theme` | `kol` | The first theme; a visitor's `theme <name>` is kept under `<storageKey>-theme` and wins |
+| `home` | `true` | Open on the home screen; `home` brings it back, `clear` and Ctrl+L hide it |
+| `homeLayout` | `banner` | `banner` (the word over the octopus), `dashboard` or `split` |
+| `banner` | `Kolkrabbi` | The home screen's block-letter word |
+| `bannerFont`, `bannerStripes` | `TG Gullhamrar 16`, `solid` | A font of `FONTS`; `rows`, `halves` or `solid` (solid is the theme's main colour, white in `kol`) |
+| `bannerShadow` | `hatch` | `hatch` (the letters' shape a cell right and down, in diagonal lines), `drop` (a step right and down, solid), `shade` (░ a cell right and down), or `null` for none; in the dim ink |
+| `homePicture` | the octopus | Text art beside the home panels, and behind the word in the `banner` layout (`OCTOPUS`, braille from a blue print); `null` for none |
+| `sources` | `plasma` only | `watch`'s live sources: `{ name: () => canvasOrVideo }` |
 | `className`, rest | none | Passed to the `<aside>` |
 
 ## Program contract
@@ -81,6 +97,11 @@ A program is `(argv, io) => code`, sync or async. `argv[0]` is the name. Return 
 | `openLink(href)`, `download(href, name)` | Open a tab, start a download |
 | `openApp(id)` | Show the host's own view through `renderApp` |
 | `clear()`, `close()` | Clear the lines, close the rail |
+| `view(render)` | Draw `render({ quit })` in the body; resolves on `quit()` or Ctrl+C. Games and animations use it |
+| `shell`, `setTheme(id)`, `home()` | The shell (its `table` and `names()`), switch theme, show the home screen |
+| `env.theme`, `env.cols` | The theme id; the body's width in characters |
+
+A program carries its help as a field: `Object.assign(fn, { help: { line, usage } })`. `help` lists every program with its line, the host's too.
 
 Exit codes the shell sets: 127 for an unknown word, 130 when aborted (prints `^C`), 2 for a usage error in a built-in.
 
@@ -109,7 +130,22 @@ const docs = {
 
 ## Built-in commands
 
-These ship in the core and run in any host: `echo`, `grep`, `head`, `tail`, `wc`, `sort`, `uniq`, `seq`, `sleep`, `true`, `false`. They read files or the pipe.
+The core's filters run in any host, node too: `echo`, `grep`, `head`, `tail`, `wc`, `sort`, `uniq`, `seq`, `sleep`, `true`, `false`. They read files or the pipe.
+
+`TerminalRail` adds these; a host program of the same name wins:
+
+| Group | Commands |
+|---|---|
+| Help | `help [name]`, `man`, `keys` |
+| Screen | `home`, `clear`, `theme [name]` |
+| Files | `ls`, `cd`, `pwd`, `cat`, `touch`, `rm` (to `~/.trash`), `cp`, `mv`, `edit` (`nano`, `vi`), `open`, `get` |
+| Shell | `alias`, `unalias`, `history` |
+| Games | `tetris`, `life`, `snake`, `drop`, `mines`; best scores in `kol-cli-best`; q or Esc leaves |
+| Art | `figlet [-f font] <text>`, `figlet -l`, `img <file|url>`, `ansi <file>` (samples in `/art`), `matrix`, `asciimation [file]` |
+| Desk | `ref [card] [word …]`, `note [card] [word …]`: his desk cards from a `desk` mount (`deskMount({ 'ref/tmux.md': text })`); words narrow by section title, `--help` lists a card's sections, `--grep` searches them all |
+| Live | `watch [source] [-w cols] [-r ramp]`: a canvas or video from `sources` as ASCII |
+
+Shell rules (checked against POSIX sh, readline and jQuery Terminal): `$NAME`, `${NAME}`, `$?` outside single quotes; `*` and `?` glob one folder; `<` reads a file, `2>` and `2>>` write errors; `!!`, `!n`, `!word` from history.
 
 | Command | Flags | Notes |
 |---|---|---|
@@ -133,15 +169,19 @@ Matched on `e.code`, so a layout change does not move them. `Option` reads `Alt`
 |---|---|
 | Option+L | Closed opens it; open elsewhere focuses it; focused closes it |
 | Option+F | Whole screen, and back (not in overlay) |
+| The grip | The rail's inner edge in side and wide (not on a phone): drag the width, live, with the page's push following. Let go 120 px under 320 and it closes. Focused: Left and Right move 16 px, with Shift 64; Enter closes. The width is kept per view under `<storageKey>-w-<view>` |
 | Option+O | Open the last link the terminal printed |
 | Ctrl+C | Stops what runs, or drops the line and prints `^C`; with text selected it copies |
 | Ctrl+L | Clear the screen |
 | Ctrl+R | Search history; again for older; Enter runs the hit |
 | Ctrl+A, E | Start, end of the line |
 | Ctrl+U, K, W | Cut to the start, to the end, the word before |
+| Ctrl+Y | Put back what was cut |
 | Tab | Complete a command, alias or path; a second Tab lists up to 60 choices |
 | Up, Down | Walk the kept history (500 lines; never a secret or `login <x>`) |
-| Esc | Innermost first: the editor (its own Esc), then a question, then the running program, then an open app, then the terminal |
+| Esc | Innermost first: the editor (its own Esc), then a question, then the running program, then an open app. It never closes the terminal: the shell and its programs need it |
+
+A host with its own rail can take the grip alone: `<RailGrip getWidth onWidth onSettle onClose />` on the rail's inner edge, and `useRailWidth(key, open)` for the kept width, written to `--kol-terminal-w` while open.
 
 The editor: Ctrl+S saves and leaves; Esc leaves, asking once when there are unsaved changes.
 
@@ -164,7 +204,25 @@ Colours are a hook on the rail. Set three variables through a class or attribute
 | `--kol-terminal-accent` | `--kol-terminal-fg` (caret, key highlights, focus outline, search hit) |
 | `--kol-terminal-dim`, `--kol-terminal-line` | Mixed from fg at 55% and 30%, follow it |
 
-Type is `--kol-font-family-mono` at 13px. The package sets no per-version colours.
+`--kol-terminal-accent-2` is the second accent (the banner's stripes, the status values).
+
+Seven themes ship as `data-terminal-theme` (`THEMES`); `kol` is the block above, the six are kolkrabbi.io's versions, colours copied from kol-website `apps/cli/src/versions`:
+
+| id | Name | Ground, ink, accent |
+|---|---|---|
+| `kol` | KOL | the page's surface, light or dark |
+| `terminal` | Terminal | #121215, #fafafa, #497da2 |
+| `patchbay` | Patch bay | #121215, #faf7f0, #ffcf33 |
+| `groovebox` | Groovebox | #f5f0e6, #121215, #7c2900 |
+| `livecode` | Live code | #121215, #fafafa, #ffdf43 |
+| `tui` | TUI dashboard | #121215, #fafafa, #df760b (teal lines) |
+| `bluescreen` | Blue screen | #0f1fb4 into black, white |
+
+Type is `--kol-font-family-mono` at 13px.
+
+## Home screen and TUI parts
+
+`TerminalHome` is the screen the terminal opens on; its parts are exported for a host's own programs: `Box` (a panel, the title in its border), `Tabs`, `KeyBar`, `Facts`, `Actions`, `TuiTable` (one lit row), `Meter`, `Spark` (a braille line, `brailleLines`), `Banner` (figlet letters, full and half blocks drawn as solid cells, sized to its box, `shadow` `drop`, `hatch` or `shade`), `Art` (text art in the accent, sized to its box). `Banner under={text}` puts the word over text art the way a terminal must: one grid, the letters and shadow cutting their shape out of the picture (`composeUnder`); `cellsText` and `cellsAnsi` turn cells into a text or ANSI file. `node scripts/export-home-art.mjs <folder>` writes the banner, the octopus and the home screen as `.txt` and `.ans` files. Fonts: `FONTS`, `figletLines(text, font)`; `TG Gullhamrar` (12 rows), `TG Gullhamrar 8` and `TG Gullhamrar 16` are his typeface in blocks, made with `python3 scripts/figlet-from-font.py <font.otf> <name> <rows> <out.js>` (needs Pillow), which turns any font into a figlet font.
 
 ## Node core
 

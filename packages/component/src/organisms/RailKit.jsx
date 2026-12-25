@@ -19,12 +19,12 @@ import { RAIL_ROW } from '../hooks/railRow.js'
  * thing; the SHELL (width, padding, scrim, the ×) is `Rail`'s, per tier (`variant="app" | "site"`).
  *
  *   RailHeader   title (helper-14 uppercase), a subtitle, the header's actions — the node Rail's `header` slot takes
- *   RailTabs     segmented tabs across the rail's width
+ *   ToggleGroup  segmented tabs across the rail's width, with `className="w-full"`
  *   LabeledControlSection  an eyebrow over its rows, `divided` for the hairline above
  *   LabeledControl align  label and control, the label column fixed (160) or `labelWidth="auto"` in a narrow rail
  *   RailHint     one quiet line under a row or a group (mono-10, meta ink — fxr's); `docked` the editor kit's
  *                help line, 11 on 15 in the row's family, oq-64 ink (kol-fxr's effect popover note, plan-2026-12-09-fxr-forks-home 3.17)
- *   RailActions  full-width buttons stacked, or `row` for a line of icon buttons
+ *   ButtonGroup  full-width buttons stacked with `columns={1}`, or `wrap` for a line of icon buttons
  *   RailFoot     the pinned foot — optional tabs, then the slot; passed to Rail's `footer` (the Rail draws the band's rule)
  *   RailNav      the collapsed nav rail's icon column INSIDE a rail (review 2, 2026-10-25 — the bottom rail over the nav
  *                rail: *"same icon system as collapsed siderail … just icons for Edit Rack and library, like a siderail
@@ -37,29 +37,17 @@ import { RAIL_ROW } from '../hooks/railRow.js'
 
 export { default as RailHeader } from '../molecules/RailHeader.jsx'
 
-/** RailTabs — Segmented tabs across the rail. segmented tabs across the rail: `tabs` `[{ value, label }]`, controlled by `value` / `onChange`. */
-export function RailTabs({ tabs = [], value, onChange, ariaLabel = 'Tabs', className = '' }) {
-  return <ToggleGroup size="xs" className={`w-full ${className}`.trim()} options={tabs} value={value} onChange={onChange} ariaLabel={ariaLabel} />
-}
-
 /** RailHint — One quiet line of guidance. one quiet line of guidance under a row or a group; a sentence, never a label. */
 export function RailHint({ docked = false, children, className = '' }) {
   if (docked) return <p className={`text-[11px] leading-[15px] text-oq-64 ${className}`.trim()}>{children}</p>
   return <p className={`kol-mono-10 text-meta ${className}`.trim()}>{children}</p>
 }
 
-/** RailActions — The rail's buttons, stacked or in a row. the rail's buttons: stacked full width (default), or `row` for a line of icon buttons. */
-export function RailActions({ row = false, children, className = '' }) {
-  return row
-    ? <div className={`flex items-center gap-2 ${className}`.trim()}>{children}</div>
-    : <div className={`flex flex-col gap-2 [&>*]:w-full ${className}`.trim()}>{children}</div>
-}
-
 /** RailFoot — The pinned foot of a rail. the pinned foot for Rail's `footer` slot: its own tabs when it has them, then the slot (the rule is the Rail's band, 2026-10-25). */
 export function RailFoot({ tabs, value, onChange, ariaLabel = 'Foot tabs', children, className = '' }) {
   return (
     <div className={`flex flex-col gap-4 ${className}`.trim()}>
-      {tabs?.length > 0 && <RailTabs tabs={tabs} value={value} onChange={onChange} ariaLabel={ariaLabel} />}
+      {tabs?.length > 0 && <ToggleGroup size="xs" className="w-full" options={tabs} value={value} onChange={onChange} ariaLabel={ariaLabel} />}
       {children}
     </div>
   )

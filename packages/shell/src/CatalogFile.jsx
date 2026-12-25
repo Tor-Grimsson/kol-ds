@@ -4,7 +4,7 @@ import { Button } from '@kolkrabbi/kol-component'
 /**
  * CatalogFile — One file's own page in a catalog. one file's own page in a catalog, the page a `CatalogPage` card opens, from kol-fxr's
  * `editor/library/LibraryFile.jsx` (kol-ds-ui plan-2026-12-09-fxr-forks-home 3.6): Back, the `title`, the `subtitle`;
- * then a rule, the `sections` down the left with the `actions` at their foot, and the `preview` in a well beside them.
+ * the `actions` beside the name; then a rule, the `sections` down the left and the `preview` in a well beside them.
  * Without `sections` the page is the head alone (a file not found). Every word is the host's. Other props (a data
  * attribute) go on the page.
  *
@@ -29,7 +29,10 @@ export default function CatalogFile({ back, title, subtitle, sections, actions =
   return (
     <div className="flex min-h-0 flex-1 flex-col overflow-y-auto px-8 pt-3 pb-8" {...rest}>
       <Button variant="ghost" iconLeft="chevron-left" onClick={back.onClick} className="-ml-3 self-start">{back.label}</Button>
-      <h1 className="mt-2 text-[22px]/[28px] font-normal text-surface-on-primary">{title}</h1>
+      <div className="mt-2 flex items-center gap-4">
+        <h1 className="min-w-0 flex-1 truncate text-[22px]/[28px] font-normal text-surface-on-primary">{title}</h1>
+        {actions.length > 0 && <div className="flex shrink-0 gap-2" data-catalog-actions>{actions.map(({ label, primary, ...a }) => <Button key={label} variant={primary ? 'primary' : undefined} {...a}>{label}</Button>)}</div>}
+      </div>
       <p className="mt-1 text-[12px] leading-4 text-oq-64">{subtitle}</p>
       {sections && (
         <>
@@ -37,12 +40,6 @@ export default function CatalogFile({ back, title, subtitle, sections, actions =
           <div className="mt-6 grid min-h-0 flex-1 grid-cols-2 gap-12">
             <div className="flex flex-col gap-6">
               {sections.map((s) => <Section key={s.title} {...s} />)}
-              <div className="mt-auto flex flex-col gap-4 pt-6">
-                <div className="h-px bg-(--kol-ui-line)" />
-                <div className="flex gap-2">
-                  {actions.map(({ label, primary, ...a }) => <Button key={label} variant={primary ? 'primary' : undefined} {...a}>{label}</Button>)}
-                </div>
-              </div>
             </div>
             <div className="flex items-start">
               <div className="w-full rounded-[var(--kol-radius-4)] bg-(--kol-kolbox-canvas) p-6" data-catalog-preview>{preview}</div>

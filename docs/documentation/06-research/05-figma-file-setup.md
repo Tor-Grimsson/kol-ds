@@ -14,6 +14,7 @@ tags:
 related:
   - "[[INDEX|research]]"
   - "[[../../operations/10-figma/01-file-setup|Figma file setup]]"
+  - "[[13-figma-variable-collections|Figma variable collections]]"
 ---
 
 # Figma file setup

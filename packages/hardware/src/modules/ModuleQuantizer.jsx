@@ -8,6 +8,7 @@ import PanelKnob from '../value/KnobPanel.jsx'
  *
  * @param {*}        steps
  * @param {Function} onStepsChange
+ * @param {Array<object>} knobs  the knobs in place of steps, each a knob's own props; a scale and an offset make it the ScaleOffset module's body
  * @param {string}   id
  * @param {boolean}  inConnected
  * @param {object}   inRef
@@ -16,7 +17,7 @@ import PanelKnob from '../value/KnobPanel.jsx'
  * @param {ElementType} knobComponent  the knob (default the package's panel `Knob`)
  * @param {ElementType} iconComponent  the icon renderer (default kol-icons `IconLoader`)
  */
-export default function ModuleQuantizer({ steps, onStepsChange, id, inConnected, inRef, outputRef, jackComponent: Jack = JackSocket, knobComponent: Knob = PanelKnob, iconComponent: Icon = IconLoader }) {
+export default function ModuleQuantizer({ steps, onStepsChange, knobs, id, inConnected, inRef, outputRef, jackComponent: Jack = JackSocket, knobComponent: Knob = PanelKnob, iconComponent: Icon = IconLoader }) {
   const kit = { jackComponent: Jack, iconComponent: Icon }
 
   return (
@@ -25,7 +26,9 @@ export default function ModuleQuantizer({ steps, onStepsChange, id, inConnected,
       justifyContent: 'space-between', height: '100%', paddingBlock: 4, paddingInline: 0,
     }}>
 
-      <Knob value={steps} onChange={onStepsChange} min={2} max={16} label="steps" />
+      {knobs
+        ? knobs.map((knob, i) => <Knob key={i} {...knob} />)
+        : <Knob value={steps} onChange={onStepsChange} min={2} max={16} label="steps" />}
 
       <div style={{ display: 'flex', gap: 8 }}>
         <LabeledJack {...kit} type="in" port="in" moduleId={id} active={inConnected} signalRef={inRef} label="in" />

@@ -1,5 +1,5 @@
 /**
- * Kbd — A key to press, drawn as a small cap.
+ * Kbd — A key, drawn as a small cap.
  *
  * @param {ReactNode} children          the key
  * @param {string}    [icon]            an icon in place of the key, or before it

@@ -1,5 +1,10 @@
 # @kolkrabbi/kol-content
 
+## 0.21.0 — 2026-12-25
+
+- BREAKING: `ArticleHeader`, `AuthorLine`, `ParallaxShelf`, `PortableTextRenderer` (with `slugify`), `ShareButtons`, `SourcesReferences` and `StackHero` are gone. What to write instead is in `docs/operations/01-release/04-retirements.md`.
+- `embla-carousel-react` is no longer a dependency.
+
 ## 0.20.0 — 2026-12-21
 
 - BREAKING: the old names are gone: `WorkViewToggle`. Each one's replacement is in `docs/operations/01-release/04-retirements.md` under Dropped 2026-12-20.

@@ -4,7 +4,7 @@ import ButtonSplit from '../molecules/ButtonSplit.jsx'
 import MenuDropdown from '../molecules/MenuDropdown.jsx'
 import LabeledControl from '../molecules/LabeledControl.jsx'
 import { Menu } from '../molecules/Menu.jsx'
-import WindowPane from './WindowPane.jsx'
+import { PopoverPanel } from '../utilities/Popover.jsx'
 
 /**
  * WindowOutput — The editor's Output window. the editor's Output window (from kol-fxr's `shell/windows/WindowOutput.jsx`, plan-2026-12-08-ds-owns-the-ui
@@ -37,7 +37,7 @@ export default function WindowOutput({ aspects = [], aspect, onAspect, canvasW =
     { label: 'Batch export', icon: 'layers', run: () => onBatchExport?.() },
   ]
   return (
-    <WindowPane title="Output" name="output" onClose={onClose}>
+    <PopoverPanel variant="window" title="Output" name="output" onClose={onClose}>
       <LabeledControl label="Aspect">
         <MenuDropdown fused={false} ariaLabel="Aspect" options={aspects} value={aspect} onChange={onAspect} className="min-w-0 flex-1" />
       </LabeledControl>
@@ -51,6 +51,6 @@ export default function WindowOutput({ aspects = [], aspect, onAspect, canvasW =
         </div>
       </LabeledControl>
       <Menu anchor={split} open={menu} onClose={() => setMenu(false)} aria-label="Export" groups={[rows]} onSelect={(r) => r.run()} />
-    </WindowPane>
+    </PopoverPanel>
   )
 }

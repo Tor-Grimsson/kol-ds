@@ -8,7 +8,7 @@ import Button from '../atoms/Button.jsx'
 import useScrollFade from '../hooks/useScrollFade.js'
 
 /**
- * CodeBlock — Code in color (One Dark). With a `filename` it has a header: the file's icon and name, and wrap, download
+ * CodeBlock — Code in color. Code in color (One Dark). With a `filename` it has a header: the file's icon and name, and wrap, download
  * and copy at the right. Without one, the same buttons float at the top right on hover and on focus. Long lines scroll
  * until Wrap turns them. Line numbers and the + and − of a diff are never copied.
  *

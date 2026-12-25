@@ -1,6 +1,7 @@
 ---
 title: Chart
 description: The charts a dashboard is built from, in a card with its totals.
+was: [ChartWithLegend, WeeklyBars]
 related: [Table, Card]
 source: packages/dashboards/src/cards/TopStats.jsx
 parts:
@@ -9,9 +10,7 @@ parts:
   - LineChart
   - TrendChart
   - ChartHead
-  - ChartWithLegend
   - Legend
-  - WeeklyBars
   - FunnelChart
   - Heatmap
   - CalendarHeatmap
@@ -25,7 +24,7 @@ examples:
   - card
   - line
   - trend
-  - weekly-bars
+  - current
   - funnel
   - heatmap
   - calendar

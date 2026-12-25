@@ -9,7 +9,7 @@ import OptionRow from '../molecules/OptionRow.jsx'
 import ContentText from '../molecules/ContentText.jsx'
 import { formatLength } from '../molecules/PlayTile.jsx'
 import { kindOf as dsKindOf, KIND_LABEL as DS_KIND_LABEL } from '../utilities/mediaKinds.js'
-import useGrabEdge from '../hooks/useGrabEdge.js'
+import { ResizableHandle } from '../molecules/Resizable.jsx'
 import useMediaQuery from '../hooks/useMediaQuery.js'
 import useMarquee from '../hooks/useMarquee.js'
 import { GRAB_COLUMN } from '../utilities/motion.js'
@@ -218,32 +218,6 @@ function Preview({ o, urlOf, kindOf, kindLabel, formatSize, formatDate, renderPr
       )}
       </div>
     </div>
-  )
-}
-
-/**
- * ResizeHandle — A line to drag that resizes what is beside it. It shows when the pointer comes near.
- *
- * @param {'x'|'y'}  axis      `x` sits on the right edge of what it sizes and drags sideways; `y` sits on the bottom edge and drags up and down
- * @param {Function} onDrag    `(distance) => void` while dragging, in pixels from where the drag began
- * @param {Function} [onEnd]   called when the drag ends
- */
-export function ResizeHandle({ axis, onDrag, onEnd }) {
-  const [dragging, setDragging] = useState(false)
-  const start = useRef(null)
-  const ref = useRef(null)
-  useGrabEdge(ref, { axis: axis === 'x' ? 'y' : 'x', ...GRAB_COLUMN })
-  return (
-    <div
-      ref={ref}
-      className={`kol-column-browser-resize-${axis} ${dragging ? 'is-dragging' : ''}`.trim()}
-      role="separator"
-      aria-orientation={axis === 'x' ? 'vertical' : 'horizontal'}
-      onPointerDown={(e) => { e.preventDefault(); e.currentTarget.setPointerCapture(e.pointerId); start.current = axis === 'x' ? e.clientX : e.clientY; setDragging(true) }}
-      onPointerMove={(e) => { if (start.current == null) return; onDrag((axis === 'x' ? e.clientX : e.clientY) - start.current) }}
-      onPointerUp={(e) => { e.currentTarget.releasePointerCapture(e.pointerId); start.current = null; setDragging(false); onEnd?.() }}
-      onPointerCancel={() => { start.current = null; setDragging(false); onEnd?.() }}
-    />
   )
 }
 
@@ -755,7 +729,7 @@ export default function ColumnBrowser({
                 onContextMenu={(e) => onRowContextMenu?.(e, { type: 'level', path: level })} />
             )}
           </ul>
-          <ResizeHandle axis="x" onDrag={resizeCol(k)} onEnd={endDrag} />
+          <ResizableHandle axis="x" onDrag={resizeCol(k)} onEnd={endDrag} />
           </Fragment>
         )
       })}
@@ -774,7 +748,7 @@ export default function ColumnBrowser({
       {dock ? (
         <div className="flex h-full">
           {strip(' kol-column-browser-strip--dock flex-1 min-w-0 -mr-px')}
-          <ResizeHandle axis="x" onDrag={(dx) => resizeCol('preview')(-dx)} onEnd={endDrag} />
+          <ResizableHandle axis="x" onDrag={(dx) => resizeCol('preview')(-dx)} onEnd={endDrag} />
           <div className="relative flex shrink-0 border-l" style={{ borderColor: 'var(--kol-column-browser-line, var(--kol-oq-08))', borderLeftWidth: 'var(--kol-column-browser-line-w, 1px)' }}>
             {pane || <div className="kol-column-browser-preview shrink-0" style={{ width: widthOf('preview') }} />}
           </div>
@@ -784,7 +758,7 @@ export default function ColumnBrowser({
           {pane}
         </div>
       ))}
-      {typeof h !== 'string' && <ResizeHandle axis="y" onDrag={resizeH} onEnd={endDrag} />}
+      {typeof h !== 'string' && <ResizableHandle axis="y" onDrag={resizeH} onEnd={endDrag} />}
     </div>
   )
 }

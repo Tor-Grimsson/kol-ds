@@ -18,7 +18,7 @@ const ALIGN = ['items-start', 'items-center', 'items-end']
 const BARS = { horizontal: ['h-1.75', 'h-2.5', 'h-1.25'], vertical: ['w-1.75', 'w-2.5', 'w-1.25'] }
 
 /**
- * OriginPicker — Pick one of nine points on a box: a corner, an edge's middle or the centre.
+ * OriginPicker — Pick one of nine points on a box. A corner, an edge's middle or the centre.
  *
  * The square is a field's height at the same size, so it sits beside an Input. The arrow keys move the point.
  *

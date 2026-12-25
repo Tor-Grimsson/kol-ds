@@ -1,6 +1,6 @@
 {
   "name": "@kolkrabbi/kol-component",
-  "version": "0.460.0",
+  "version": "0.465.0",
   "description": "The core component library",
   "license": "MIT",
   "type": "module",
@@ -9,7 +9,6 @@
   "exports": {
     ".": "./src/index.js",
     "./molecules/Rail": "./src/organisms/Rail.jsx",
-    "./molecules/Dropdown": "./src/molecules/MenuDropdown.jsx",
     "./utilities/ButtonGroup": "./src/molecules/ButtonGroup.jsx",
     "./utilities/FullscreenOverlay": "./src/molecules/FullscreenOverlay.jsx",
     "./utilities/LoaderOverlay": "./src/molecules/LoaderOverlay.jsx",

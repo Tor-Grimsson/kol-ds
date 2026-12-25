@@ -575,7 +575,7 @@ export function useFrameGeom(containerRef, virtualWidth = CANVAS_VIRTUAL_W, view
 }
 
 /**
- * CanvasRuler — Rulers along the top and left of a canvas, in the frame's own units.
+ * CanvasRuler — Rulers along the edges of a canvas. Rulers along the top and left of a canvas, in the frame's own units.
  *
  * The box it sits in holds a `[data-canvas-frame]` and leaves an 18 gutter for the bars. Dragging off a ruler starts a
  * guide that CanvasGuides draws; either can be used alone.
@@ -703,7 +703,7 @@ function GuideLine({ axis, screenPos, interactive, onGrab }) {
 }
 
 /**
- * CanvasGuides — Guide lines across the whole canvas, dragged off the rulers.
+ * CanvasGuides — Guide lines across the whole canvas. Dragged off the rulers.
  *
  * Drag off a CanvasRuler to add a guide, grab a line to move it, and drop it back on its ruler to take it away.
  * The positions are yours, in the frame's own units.

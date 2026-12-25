@@ -36,7 +36,7 @@ function SignIn({ onSignIn }) {
 }
 
 /**
- * DashboardWall — Folio's dashboard as one screen for a big monitor (DashboardWall, kol-website 2026-12-17). Today on
+ * DashboardWall — Folio's dashboard for a big monitor. Folio's dashboard as one screen for a big monitor (DashboardWall, kol-website 2026-12-17). Today on
  * the left (clock, date, the day's events on an hour line), Now in the middle (the Working tasks large, the next five,
  * Done as one line), Pulse on the right (visitors and deploys), the week and the projects at the foot. One unit, a
  * 160th of the width or a 90th of the height, sizes everything; under 900 wide it is one column. Nothing is fetched.

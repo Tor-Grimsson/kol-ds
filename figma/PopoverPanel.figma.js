@@ -1,9 +1,8 @@
-// url=https://www.figma.com/design/n48kE2bJtrFjl7wxst30xH/library--kol-ds-ui?node-id=1218-114
+// url=https://www.figma.com/design/pkH8n7uJB7rIZltD92GtFk/kol-ds-ui--library?node-id=233-11503
 // source=packages/component/src/utilities/Popover.jsx
 // component=PopoverPanel
 import figma from 'figma'
 
-const instance = figma.selectedInstance
 // float is a theme (a kol-color mode) since 2026-12-02, no longer a property
 const variant = "default"
 

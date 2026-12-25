@@ -66,11 +66,13 @@ const GATES = [
   ['views', 'validate-views.mjs'],
   ['helper-text', 'validate-helper-text.mjs'],
   ['public', 'validate-public.mjs'],
+  ['figma-sync', 'validate-figma-sync.mjs'],
   ['mirrors', 'validate-mirrors.mjs'],
   ['tone-aliases', 'validate-tone-aliases.mjs'],
   ['comments', 'count-comments.mjs'],
   ['app-pages', 'validate-app-pages.mjs'],
   ['folio-parts', '../packages/folio/src/parts.check.mjs'],
+  ['resizable', '../packages/component/src/utilities/resizable.check.mjs'],
 ]
 
 const ARGS = { 'validate-colour-roles.mjs': ['--check'], 'extract-system.mjs': ['--check'], 'extract-families.mjs': ['--check'], 'extract-styles.mjs': ['--check'], 'sync-mdx-frontmatter.mjs': ['--check'], 'validate-retirements.mjs': ['--check'], 'extract-icon-cuts.mjs': ['--check'], 'validate-props.mjs': ['--check'], 'validate-dd-trigger.mjs': ['--check'], 'validate-skin-geometry.mjs': ['--check'], 'count-comments.mjs': ['--check'], 'scan-theme-unused.mjs': ['--check'], 'validate-shadows.mjs': ['--check'], 'generate-scheme-copies.mjs': ['--check'] }

@@ -1,5 +1,11 @@
 # @kolkrabbi/kol-workshop
 
+## 0.61.0 — 2026-12-25
+
+- BREAKING: `DocFigure`, `DocsArticle`, `DocsFrontmatter`, `DocsHeader`, `DocTable`, `TagModeGate` and the exhibit parts (`ExhibitCard`, `ExhibitLinkCard`, `ExhibitSidebar`, `useExhibitToc`) are gone. What to write instead is in `docs/operations/01-release/04-retirements.md`.
+- BREAKING: `ResultRow` is no longer exported; SearchPage draws it.
+- BREAKING: DocumentationReader draws kol-component's DocFrontmatter, so its `fields` is gone.
+
 ## 0.60.0 — 2026-12-21
 
 - BREAKING: the old names are gone: `RailRow`, `RailSection`, `ShellSidebar`, and the docs shell names, which are in kol-shell. Each one's replacement is in `docs/operations/01-release/04-retirements.md` under Dropped 2026-12-20.

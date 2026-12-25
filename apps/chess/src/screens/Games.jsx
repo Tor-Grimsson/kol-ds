@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { BrowserTopBar, CatalogPage, CatalogSearch } from '@kolkrabbi/kol-shell'
+import { BrowserTopBar, CatalogFrame, CatalogSearch } from '@kolkrabbi/kol-shell'
 import { Button, ContentCard, RailFile } from '@kolkrabbi/kol-component'
 import { queueGame } from '../lib/gameHandoff'
 import { Chess } from '../lib/rules.js'
@@ -79,7 +79,7 @@ export default function Games() {
 
   return (
     <div className="h-dvh">
-      <CatalogPage browser sidebar={<ChessHomeRail at="games" games={games} byId={byId} onLoad={load} />}>
+      <CatalogFrame sidebar={<ChessHomeRail at="games" games={games} byId={byId} onLoad={load} />}>
         <BrowserTopBar
           nav={{ back: window.history.state?.idx > 0 ? () => navigate(-1) : undefined, forward: () => navigate(1) }}
           crumbs={[find.state.q ? 'Search results' : 'Games']}
@@ -121,7 +121,7 @@ export default function Games() {
             ]}
           />
         )}
-      </CatalogPage>
+      </CatalogFrame>
     </div>
   )
 }

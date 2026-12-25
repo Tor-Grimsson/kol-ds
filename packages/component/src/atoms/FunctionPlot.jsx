@@ -4,7 +4,7 @@ const PAD = 6
 const fmt = (v) => (Math.abs(v) >= 100 ? v.toFixed(0) : v.toFixed(2))
 
 /**
- * FunctionPlot — A function drawn over one loop, with a dot where the loop is now.
+ * FunctionPlot — A function drawn over one loop. With a dot where the loop is now.
  *
  * Pass `fn` and it is drawn across 0 to 1, or pass the values as `samples`. The range is the values' own unless set.
  *

@@ -8,7 +8,7 @@ const LOOP = [{ value: 'off', label: 'Off' }, { value: 'on', label: 'On' }]
 const inUnit = (seconds, unit) => (unit === 'ms' ? `${Math.round(seconds * 1000)} ms` : `${seconds.toFixed(2)} s`)
 
 /**
- * Transport — Play, the time and its settings, in one ToolRail.
+ * Transport — Play and the time in one bar. Play, the time and its settings, in one ToolRail.
  *
  * The time is a field: press it and type, and playing stops. The sliders button beside it opens a window with the unit,
  * the length and the loop. Type 0 to go to the start.

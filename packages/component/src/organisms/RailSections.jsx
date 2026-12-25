@@ -23,7 +23,7 @@ import {LabeledControlSection } from './SettingsPanel.jsx'
  * is dimmed with its reason (`RailAct`'s `reason`, `RailDim`), never live and dead.
  *
  *   RailAct          a 16 icon button: a rail header's and a section's actions; `reason` disables it and its tip says why
- *   RailHeadAct      the selection head's icon button at its own size, its label under it
+ *                    `size="xs"` is the selection head's, 24, its label under it
  *   RailHeadSplit    the selection head's boolean: the operation and the ⌄ that opens the menu
  *   RailDim          a group of controls dimmed with its reason, one tip over the group
  *   RailAlignment    the alignment strips (`onAlign(axis, mode)`)
@@ -40,15 +40,17 @@ const HeadButton = ({ icon, label, lit, open, onClick, ...props }) => (lit == nu
   ? <Button iconOnly={icon} aria-label={label} aria-expanded={open} onClick={onClick} {...props} />
   : <Toggle icon={icon} label={label} pressed={!!lit} onChange={() => onClick?.()} {...props} />)
 
-export const RailAct = ({ className = '', reason, ...props }) => {
+export const RailAct = ({ className = '', reason, size, ...props }) => {
+  if (size === 'xs') {
+    return (
+      <Tooltip label={reason ?? props.label} triggerClassName="inline-flex">
+        <HeadButton {...props} className={className} disabled={!!reason || props.disabled} />
+      </Tooltip>
+    )
+  }
   const btn = <HeadButton {...props} disabled={!!reason || props.disabled} className={`size-4! rounded-xs ${className}`}/>
   return reason ? <Tooltip label={reason}>{btn}</Tooltip> : btn
 }
-export const RailHeadAct = ({ reason, ...props }) => (
-  <Tooltip label={reason ?? props.label} triggerClassName="inline-flex">
-    <HeadButton {...props} disabled={!!reason || props.disabled} />
-  </Tooltip>
-)
 export const RailHeadSplit = ({ icon, label, menuLabel, open, reason, onClick, onMenu }) => (
   <ToolSplit variant="action" icon={icon} size="xs" label={label} tooltip={reason ?? label} menuLabel={menuLabel} menuOpen={open} disabled={!!reason} onClick={onClick} onMenu={onMenu} />
 )
@@ -177,11 +179,11 @@ export function RailHeaderActions({ frame = false, mask = false, onMask, maskRea
   if (frame) return null
   return (
     <>
-      <RailHeadAct icon="mask-solid" label={mask ? 'Release mask' : 'Use as mask'} lit={mask} onClick={onMask} reason={onMask ? undefined : maskReason} />
+      <RailAct size="xs" icon="mask-solid" label={mask ? 'Release mask' : 'Use as mask'} lit={mask} onClick={onMask} reason={onMask ? undefined : maskReason} />
       <span ref={boolRef} className="inline-flex">
         <RailHeadSplit icon="boolean-unite-solid" label="Boolean operation" menuLabel="Boolean operations" open={boolLit} onClick={onBool} onMenu={onBoolMenu} reason={onBool ? undefined : boolReason} />
       </span>
-      <RailHeadAct icon="edit-object" label="Edit object" onClick={onNodes} reason={onNodes ? undefined : nodesReason} />
+      <RailAct size="xs" icon="edit-object" label="Edit object" onClick={onNodes} reason={onNodes ? undefined : nodesReason} />
     </>
   )
 }

@@ -18,7 +18,7 @@ export default function Card({ title, tabs, tab, onTab, controls, onExpand, foot
   const current = tabs ? tab : 't'
   const pick = onTab ?? (() => {})
   return (
-    <section className={`bg-[var(--kol-dash-card-bg,var(--kol-surface-secondary))] rounded flex flex-col min-w-0 ${className}`} style={{ padding: 'var(--kol-pad-card-lg)' }}>
+    <section className={`bg-[var(--kol-ui-card,var(--kol-surface-secondary))] rounded flex flex-col min-w-0 ${className}`} style={{ padding: 'var(--kol-pad-card-lg)' }}>
       <header className="flex items-center gap-2 md:gap-4 border-b border-[color:var(--kol-kolbox-line,var(--kol-fg-08))] min-w-0">
         <div className="flex items-end gap-3 md:gap-5 flex-1 min-w-0 overflow-x-auto overflow-y-hidden self-stretch pb-px -mb-px" style={{ scrollbarWidth: 'none' }}>
           {list.map((t) => {

@@ -1,10 +1,12 @@
-// url=https://www.figma.com/design/n48kE2bJtrFjl7wxst30xH/library--kol-ds-ui?node-id=296-3373
+// url=https://www.figma.com/design/pkH8n7uJB7rIZltD92GtFk/kol-ds-ui--library?node-id=26-10702
 // source=packages/icons/src
 // component=Icon
 import figma from 'figma'
 
+const suffix = figma.selectedInstance.getEnum('solid', { "true": "-solid", "false": "" })
+
 export default {
-  example: figma.code`<IconLoader name="select-frame" />`,
+  example: figma.code`<IconLoader name="select-frame${suffix}" />`,
   imports: ["import { IconLoader } from \"@kolkrabbi/kol-component\""],
   id: 'select-frame',
 }

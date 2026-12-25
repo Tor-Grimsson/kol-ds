@@ -1,5 +1,5 @@
 import { createContext, useContext, useRef, useState } from 'react'
-import { ResizeHandle } from '@kolkrabbi/kol-component'
+import { ResizableHandle } from '@kolkrabbi/kol-component'
 import useMetricsData from '../useMetricsData.js'
 
 export function useLive() {
@@ -20,7 +20,7 @@ export function Sized({ id, className = '', children }) {
       style={{ height: h || undefined, overflow: h ? 'hidden' : undefined }}>
       {children}
       {editing && (
-        <ResizeHandle axis="y"
+        <ResizableHandle axis="y"
           onDrag={(d) => { if (base.current == null) base.current = ref.current.offsetHeight; setH(Math.max(120, Math.round(base.current + d))) }}
           onEnd={() => { base.current = null; try { localStorage.setItem(key, String(ref.current.offsetHeight)) } catch {} }} />
       )}

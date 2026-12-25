@@ -22,12 +22,18 @@ function PlayDisc({ playing, onClick }) {
 }
 
 /**
- * AudioTile — A square of a sound's cover art with a play button on hover.
+ * AudioTile — A square that plays a sound or video. A square of a sound's cover art, or of a video, with a play button on hover.
  *
- * @param {string}    src         the sound's address
+ * @param {string}    src         the file's address
+ * @param {'audio'|'video'} [media='audio']  what the file is
+ * @param {string}    [poster]    `video`: the picture shown in the square
  * @param {ReactNode} [fallback]  shown when the file has no cover
  */
-export function AudioTile({ src, fallback = null }) {
+export function AudioTile({ media = 'audio', ...props }) {
+  return media === 'video' ? <Video {...props} /> : <Audio {...props} />;
+}
+
+function Audio({ src, fallback = null }) {
   const ref = useRef(null);
   const [playing, setPlaying] = useState(false);
   const cover = useCover(src);
@@ -40,13 +46,7 @@ export function AudioTile({ src, fallback = null }) {
   );
 }
 
-/**
- * VideoTile — A square of a video's poster with a play button on hover.
- *
- * @param {string} src       the video's address
- * @param {string} [poster]  the picture shown in the square
- */
-export function VideoTile({ src, poster }) {
+function Video({ src, poster }) {
   const ref = useRef(null);
   const [playing, setPlaying] = useState(false);
   return (

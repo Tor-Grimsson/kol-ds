@@ -1494,9 +1494,24 @@
  },
  "typedShadows": [
   {
-   "at": "packages/component/src/utilities/OverlayGradientHandles.jsx:22",
-   "text": "<line key={i + 1} x1={points[0].x} y1={points[0].y} x2={p.x} y2={p.y} stroke=\"#fff\" strokeWidth={px} style={{ filter: 'drop-shadow(0 0 1px rgba(0,0,0,0.6))' }} ",
+   "at": "packages/component/src/utilities/OverlayShapeHandles.jsx:10",
+   "text": "<line key={i + 1} x1={dots[0].x} y1={dots[0].y} x2={p.x} y2={p.y} stroke=\"#fff\" strokeWidth={px} style={{ filter: 'drop-shadow(0 0 1px rgba(0,0,0,0.6))' }} />",
    "allowed": "a gradient line drawn over the canvas, haloed black so it reads on any picture"
+  },
+  {
+   "at": "packages/folio/src/resume/pages/Backside.jsx:23",
+   "text": "<div className=\"w-full max-w-[560px] aspect-[1/1.4142] bg-surface-secondary border border-fg-08 shadow-lg p-10 md:p-12 flex flex-col\">",
+   "allowed": "the resume's back page, a sheet of paper on the desk, as .kol-a4-sheet (moved from kol-resume 2026-12-21)"
+  },
+  {
+   "at": "packages/folio/src/resume/pages/Cover.jsx:16",
+   "text": "<div className=\"w-full max-w-[560px] aspect-[1/1.4142] bg-surface-secondary border border-fg-08 shadow-lg p-10 md:p-12 flex flex-col\">",
+   "allowed": "the resume's cover, a sheet of paper on the desk, as .kol-a4-sheet (moved from kol-resume 2026-12-21)"
+  },
+  {
+   "at": "packages/folio/src/resume/styles/kol-kit-preview.css:17",
+   "text": "box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);",
+   "allowed": "the kit preview's continuous sheet, paper on the desk, as .kol-a4-sheet (moved from kol-resume 2026-12-21)"
   },
   {
    "at": "packages/print/src/PrintStudio.jsx:59",
@@ -1509,7 +1524,7 @@
    "allowed": "the play disc sits on media, so its halo is black on any page"
   },
   {
-   "at": "packages/theme/kol-components-organisms.css:1167",
+   "at": "packages/theme/kol-components-organisms.css:1163",
    "text": "box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);",
    "allowed": "a sheet of paper on the desk, white with a black shadow in either mode, as kol-styleguide drew it"
   }

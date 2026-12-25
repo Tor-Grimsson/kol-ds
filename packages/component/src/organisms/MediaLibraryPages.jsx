@@ -24,7 +24,8 @@ import ContentRow from '../molecules/ContentRow.jsx'
 import Breadcrumb from '../molecules/Breadcrumb.jsx'
 import SortControls from '../molecules/SortControls.jsx'
 import InputSuggest from '../molecules/InputSuggest.jsx'
-import TabsRow, { TABBAR_H } from '../molecules/TabsRow.jsx'
+import ButtonBase from '../atoms/ButtonBase.jsx'
+import { RAIL_ROW } from '../hooks/railRow.js'
 import { filterMedia, rankMedia } from '../utilities/mediaSearch.js'
 import { useMasthead, mastheadTitleClass } from '../utilities/masthead.js'
 import { MenuItem } from '../molecules/MenuItem.jsx'
@@ -99,6 +100,30 @@ import { nearestRatio } from '../utilities/ratios.js'
  *   settings      `loadSettings(bucket)` · `saveSettings(bucket, settings | null)` (null = reset) —
  *                 used when the page is UNCONTROLLED; a `settings` prop still wins
  */
+
+const PHONE_TABS_H = 56
+
+function PhoneTabs({ tabs, value, onChange }) {
+  return (
+    <>
+      <div className="md:hidden" aria-hidden="true" style={{ height: PHONE_TABS_H }} />
+      <nav aria-label="Sections" className="kol-mobile-tabbar md:hidden fixed inset-x-0 bottom-0 z-[var(--kol-z-sticky)] flex items-stretch"
+        style={{ height: PHONE_TABS_H, background: 'var(--kol-surface-primary)', borderTop: '1px solid var(--kol-oq-08)', paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}>
+        {tabs.map((t) => {
+          const id = t.id ?? t.value
+          const active = t.selected ?? id === value
+          return (
+            <ButtonBase key={id} onClick={() => onChange?.(id)} aria-current={active ? 'page' : undefined} aria-label={t.label}
+              className="flex-1 min-w-0 flex flex-col items-center justify-center gap-1 cursor-pointer"
+              style={{ background: 'transparent', border: 'none', color: active ? RAIL_ROW.active : RAIL_ROW.rest }}>
+              {t.icon && <IconLoader name={t.icon} size={24} />}
+            </ButtonBase>
+          )
+        })}
+      </nav>
+    </>
+  )
+}
 
 const ROW_COL_DEFAULTS = { date: 96, size: 80 }
 const ROW_COL_MIN = 56
@@ -2116,10 +2141,7 @@ export function MediaLibraryBrowse({
         {busyAction && <span className="sr-only" role="status">Working…</span>}
 
         {chrome && tabs?.length > 0 && (
-          <>
-            <div className="md:hidden" aria-hidden="true" style={{ height: TABBAR_H }} />
-            <TabsRow variant="stacked" placement="phone" tabs={tabs} value={activeTab} onChange={onTabChange} />
-          </>
+          <PhoneTabs tabs={tabs} value={activeTab} onChange={onTabChange} />
         )}
       </div>
     </RowSize.Provider>
@@ -2478,10 +2500,7 @@ export function MediaLibraryLibrary({
       />
 
       {tabs?.length > 0 && (
-        <>
-          <div className="md:hidden" aria-hidden="true" style={{ height: TABBAR_H }} />
-          <TabsRow variant="stacked" placement="phone" tabs={tabs} value={activeTab} onChange={onTabChange} />
-        </>
+        <PhoneTabs tabs={tabs} value={activeTab} onChange={onTabChange} />
       )}
     </div>
   )

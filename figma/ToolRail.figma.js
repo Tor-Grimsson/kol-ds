@@ -1,4 +1,4 @@
-// url=https://www.figma.com/design/n48kE2bJtrFjl7wxst30xH/library--kol-ds-ui?node-id=569-19820
+// url=https://www.figma.com/design/pkH8n7uJB7rIZltD92GtFk/kol-ds-ui--library?node-id=51-62721
 // source=packages/shell/src/ToolRail.jsx
 // component=ToolRail
 import figma from 'figma'
@@ -6,11 +6,11 @@ import figma from 'figma'
 // folded 2026-12-06 from ToolRailKolbox.figma.js (its retired set 2323:12910): ToolRail variant="kolbox" (kolbox's ToolDock): its ToolRailSlot cells become `tools`. (F4, 2026-11-19)
 
 const instance = figma.selectedInstance
-const orientation = instance.getEnum('vertical', { "true": "vertical", "false": "horizontal" })
-const more = instance.getEnum('more', { "true": "true", "false": "false" })
-const extra = orientation === 'horizontal' ? ` orientation="horizontal" end={dockEnd} search={{ onPress: openSearch, kbd: '⌘K' }}` : more === 'true' ? ' more={moreTools}' : ''
+const vertical = instance.getEnum('vertical', { "false": '', "true": ' orientation="vertical"' })
+const labels = instance.getEnum('labels', { "false": '', "true": ' variant="labels" onClose={close}' })
+
 export default {
-  example: figma.code`<ToolRail tools={tools} value={tool} onChange={setTool}${extra} />`,
+  example: figma.code`<ToolRail tools={tools} value={tool} onChange={setTool}${vertical}${labels} />`,
   imports: ["import { ToolRail } from \"@kolkrabbi/kol-shell\""],
   id: 'ToolRail',
 }

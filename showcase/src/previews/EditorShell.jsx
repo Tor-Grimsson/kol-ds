@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { EditorShell, Button, Rail, RailPill, LeftRail, CanvasRuler, LabeledControlSection, AccountMenu, Dropdown } from '@kolkrabbi/kol-component'
+import { EditorShell, Button, Rail, RailPill, LeftRail, CanvasRuler, LabeledControlSection, AccountMenu, MenuDropdown } from '@kolkrabbi/kol-component'
 import { EditorRightRail, RailPillRight, RailTop, RightRailTop, RAIL_ZOOM, ToolRail } from '@kolkrabbi/kol-shell'
 
 export const frame = 720
@@ -22,7 +22,7 @@ function Minimized({ rulers }) {
   const canvas = useRef(null)
   const top = (
     <RightRailTop account={<AccountMenu compact initial="K" name="Account" />} onPreview={() => {}} onExport={() => {}}
-      zoom={<Dropdown fused={false} tone="primary" ariaLabel="Zoom" value="55%" options={['50%', '55%', '100%']} className={RAIL_ZOOM} />} />
+      zoom={<MenuDropdown fused={false} tone="primary" ariaLabel="Zoom" value="55%" options={['50%', '55%', '100%']} className={RAIL_ZOOM} />} />
   )
   return (
     <div className="h-dvh w-full"><EditorShell docked rulers={rulers} toolbar={<ToolRail variant="dock" value="select" tools={DOCK} />}>

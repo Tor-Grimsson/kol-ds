@@ -55,40 +55,7 @@
       "IconLoader"
     ]
   },
-  "Pill": {
-    "typeClasses": [],
-    "composes": [
-      "ButtonBase",
-      "IconLoader"
-    ]
-  },
-  "IconToggle": {
-    "typeClasses": [],
-    "composes": [
-      "SOLO",
-      "Tooltip"
-    ]
-  },
-  "ViewToggle": {
-    "typeClasses": [
-      "kol-mono-12"
-    ],
-    "composes": [
-      "Tooltip",
-      "IconLoader"
-    ]
-  },
   "Button": {
-    "typeClasses": [],
-    "composes": [
-      "ButtonBase",
-      "InTooltip",
-      "Tooltip",
-      "Spinner",
-      "OldPart"
-    ]
-  },
-  "ButtonDisclosure": {
     "typeClasses": [],
     "composes": [
       "ButtonBase",
@@ -109,32 +76,6 @@
     "composes": [
       "ButtonBase",
       "IconLoader"
-    ]
-  },
-  "CloseButton": {
-    "typeClasses": [],
-    "composes": [
-      "Button",
-      "ButtonBase",
-      "InTooltip",
-      "Tooltip",
-      "IconLoader"
-    ]
-  },
-  "Chip": {
-    "typeClasses": [],
-    "composes": []
-  },
-  "SectionHeader": {
-    "typeClasses": [
-      "kol-helper-16"
-    ],
-    "composes": []
-  },
-  "ActionButton": {
-    "typeClasses": [],
-    "composes": [
-      "Button"
     ]
   },
   "FileIcon": {
@@ -165,12 +106,6 @@
       "SortHeader"
     ]
   },
-  "CopyButton": {
-    "typeClasses": [],
-    "composes": [
-      "ActionButton"
-    ]
-  },
   "ConstructionForm": {
     "typeClasses": [],
     "composes": []
@@ -183,10 +118,6 @@
     "typeClasses": [],
     "composes": []
   },
-  "ConstructionGuide": {
-    "typeClasses": [],
-    "composes": []
-  },
   "ConstructionAnchor": {
     "typeClasses": [],
     "composes": []
@@ -196,10 +127,6 @@
     "composes": []
   },
   "ConstructionUnitBlock": {
-    "typeClasses": [],
-    "composes": []
-  },
-  "CurveOverlay": {
     "typeClasses": [],
     "composes": []
   },
@@ -228,7 +155,7 @@
   "Alert": {
     "typeClasses": [],
     "composes": [
-      "CloseButton",
+      "Button",
       "IconLoader"
     ]
   },
@@ -300,10 +227,6 @@
       "IconLoader"
     ]
   },
-  "ExitPreview": {
-    "typeClasses": [],
-    "composes": []
-  },
   "Figure": {
     "typeClasses": [
       "kol-prose-figure",
@@ -314,7 +237,7 @@
   "FullscreenOverlay": {
     "typeClasses": [],
     "composes": [
-      "CloseButton"
+      "Button"
     ]
   },
   "BackgroundVideo": {
@@ -326,76 +249,34 @@
     "composes": [
       "ButtonBase",
       "FieldError",
+      "Kbd",
       "IconLoader"
-    ]
-  },
-  "Label": {
-    "typeClasses": [
-      "kol-helper-"
-    ],
-    "composes": [
-      "IconLoader"
-    ]
-  },
-  "Field": {
-    "typeClasses": [],
-    "composes": [
-      "FieldErrorBase"
-    ]
-  },
-  "FieldLabel": {
-    "typeClasses": [],
-    "composes": [
-      "FieldErrorBase"
-    ]
-  },
-  "FieldDescription": {
-    "typeClasses": [],
-    "composes": [
-      "FieldErrorBase"
-    ]
-  },
-  "FieldError": {
-    "typeClasses": [],
-    "composes": [
-      "FieldErrorBase"
-    ]
-  },
-  "FieldContent": {
-    "typeClasses": [],
-    "composes": [
-      "FieldErrorBase"
     ]
   },
   "FieldGroup": {
     "typeClasses": [],
-    "composes": [
-      "FieldErrorBase"
-    ]
+    "composes": []
   },
   "FieldSet": {
     "typeClasses": [],
-    "composes": [
-      "FieldErrorBase"
-    ]
+    "composes": []
   },
   "FieldLegend": {
     "typeClasses": [],
-    "composes": [
-      "FieldErrorBase"
-    ]
+    "composes": []
   },
   "FieldSeparator": {
     "typeClasses": [],
-    "composes": [
-      "FieldErrorBase"
-    ]
+    "composes": []
   },
   "LabeledControl": {
     "typeClasses": [
       "kol-helper-8"
     ],
-    "composes": []
+    "composes": [
+      "FieldError",
+      "Tooltip"
+    ]
   },
   "OverlayGlassPanel": {
     "typeClasses": [],
@@ -423,13 +304,6 @@
     ]
   },
   "InTooltip": {
-    "typeClasses": [],
-    "composes": [
-      "TONE_VARS",
-      "Button"
-    ]
-  },
-  "PanelShell": {
     "typeClasses": [],
     "composes": [
       "TONE_VARS",
@@ -466,7 +340,6 @@
     "composes": [
       "MenuCtx",
       "MenuList",
-      "ActionButton",
       "Tag",
       "Input",
       "Textarea",
@@ -487,50 +360,6 @@
       "kol-sans-body-01"
     ],
     "composes": []
-  },
-  "QuantityInput": {
-    "typeClasses": [],
-    "composes": [
-      "Button"
-    ]
-  },
-  "Knob": {
-    "typeClasses": [
-      "kol-helper-12"
-    ],
-    "composes": [
-      "KnobPanel"
-    ]
-  },
-  "SearchInput": {
-    "typeClasses": [],
-    "composes": [
-      "Input",
-      "Kbd",
-      "ButtonBase",
-      "IconLoader"
-    ]
-  },
-  "InspectorSection": {
-    "typeClasses": [
-      "kol-helper-10",
-      "kol-mono-12"
-    ],
-    "composes": [
-      "Button",
-      "Dropdown",
-      "CloseButton",
-      "Divider",
-      "LabeledControl",
-      "Switch",
-      "Rail",
-      "FullscreenOverlay",
-      "ModalShell",
-      "CollapsibleBody",
-      "Tooltip",
-      "RailHeader",
-      "IconLoader"
-    ]
   },
   "SectionText": {
     "typeClasses": [
@@ -570,33 +399,23 @@
       "IconGlyph"
     ]
   },
-  "SegmentedToggle": {
-    "typeClasses": [],
-    "composes": [
-      "ToggleGroup"
-    ]
-  },
-  "VariantsControl": {
-    "typeClasses": [
-      "kol-mono-12"
-    ],
-    "composes": [
-      "Button",
-      "ToggleGroup",
-      "PopoverPanel",
-      "Tooltip"
-    ]
-  },
   "Stepper": {
     "typeClasses": [],
     "composes": [
-      "ButtonBase",
-      "IconLoader"
+      "Button",
+      "Input",
+      "InputGroup"
     ]
+  },
+  "InputGroup": {
+    "typeClasses": [],
+    "composes": []
   },
   "SegmentedField": {
     "typeClasses": [],
-    "composes": []
+    "composes": [
+      "InputBridge"
+    ]
   },
   "RadioGroup": {
     "typeClasses": [],
@@ -618,16 +437,6 @@
     "typeClasses": [],
     "composes": []
   },
-  "Link": {
-    "typeClasses": [],
-    "composes": [
-      "Button"
-    ]
-  },
-  "LiveDot": {
-    "typeClasses": [],
-    "composes": []
-  },
   "FpsChip": {
     "typeClasses": [],
     "composes": []
@@ -635,22 +444,8 @@
   "FieldPair": {
     "typeClasses": [],
     "composes": [
-      "Input"
-    ]
-  },
-  "PasswordInput": {
-    "typeClasses": [],
-    "composes": [
       "Input",
-      "IconLoader"
-    ]
-  },
-  "InputMode": {
-    "typeClasses": [],
-    "composes": [
-      "Input",
-      "IconGlyph",
-      "Menu"
+      "InputBridge"
     ]
   },
   "ModalHeader": {
@@ -660,7 +455,6 @@
     "composes": [
       "Button",
       "Avatar",
-      "CloseButton",
       "IconLoader"
     ]
   },
@@ -696,30 +490,6 @@
       "IconLoader"
     ]
   },
-  "CalendarTimeline": {
-    "typeClasses": [],
-    "composes": [
-      "Schedule"
-    ]
-  },
-  "CalendarMonth": {
-    "typeClasses": [],
-    "composes": [
-      "Schedule"
-    ]
-  },
-  "CalendarWeek": {
-    "typeClasses": [],
-    "composes": [
-      "Schedule"
-    ]
-  },
-  "CalendarDay": {
-    "typeClasses": [],
-    "composes": [
-      "Schedule"
-    ]
-  },
   "AccountMenu": {
     "typeClasses": [],
     "composes": [
@@ -747,12 +517,6 @@
       "IconLoader"
     ]
   },
-  "ToolRailSlot": {
-    "typeClasses": [],
-    "composes": [
-      "ToolSplit"
-    ]
-  },
   "SliderStops": {
     "typeClasses": [],
     "composes": []
@@ -773,15 +537,7 @@
     "typeClasses": [],
     "composes": []
   },
-  "ToggleCheckbox": {
-    "typeClasses": [],
-    "composes": []
-  },
   "Switch": {
-    "typeClasses": [],
-    "composes": []
-  },
-  "ToggleSwitch": {
     "typeClasses": [],
     "composes": []
   },
@@ -800,12 +556,6 @@
   "OriginPicker": {
     "typeClasses": [],
     "composes": []
-  },
-  "BezierPathEditor": {
-    "typeClasses": [],
-    "composes": [
-      "Bezier"
-    ]
   },
   "FunctionPlot": {
     "typeClasses": [
@@ -837,10 +587,6 @@
     ]
   },
   "OverlayShapeHandles": {
-    "typeClasses": [],
-    "composes": []
-  },
-  "OverlayGradientHandles": {
     "typeClasses": [],
     "composes": []
   },
@@ -923,7 +669,7 @@
     ],
     "composes": [
       "Input",
-      "Dropdown",
+      "MenuDropdown",
       "Tooltip",
       "Button",
       "Toggle",
@@ -937,7 +683,7 @@
     ],
     "composes": [
       "Input",
-      "Dropdown",
+      "MenuDropdown",
       "Tooltip",
       "Button",
       "Toggle",
@@ -948,7 +694,6 @@
     "typeClasses": [],
     "composes": [
       "Input",
-      "SearchInput",
       "Button",
       "Toggle"
     ]
@@ -1027,24 +772,11 @@
       "FieldPair"
     ]
   },
-  "ImageBlock": {
-    "typeClasses": [],
-    "composes": [
-      "Figure",
-      "Image"
-    ]
-  },
   "SelectionOverlay": {
     "typeClasses": [],
     "composes": [
       "CanvasZoomContext",
       "Tooltip"
-    ]
-  },
-  "VideoBlock": {
-    "typeClasses": [],
-    "composes": [
-      "Figure"
     ]
   },
   "SectionCardItem": {
@@ -1061,7 +793,6 @@
     "composes": [
       "ButtonBase",
       "Button",
-      "CopyButton",
       "IconLoader"
     ]
   },
@@ -1074,6 +805,7 @@
       "Swatch",
       "Toggle",
       "FieldPair",
+      "InputGroup",
       "PopoverPanel",
       "Tooltip",
       "IconLoader"
@@ -1106,14 +838,6 @@
       "Tooltip"
     ]
   },
-  "ColorSwatch": {
-    "typeClasses": [],
-    "composes": [
-      "ButtonBase",
-      "TransparentX",
-      "Tooltip"
-    ]
-  },
   "SwatchTile": {
     "typeClasses": [],
     "composes": [
@@ -1127,7 +851,7 @@
     ],
     "composes": []
   },
-  "Dropdown": {
+  "MenuDropdown": {
     "typeClasses": [],
     "composes": [
       "MenuList",
@@ -1136,11 +860,11 @@
       "IconLoader"
     ]
   },
-  "DropdownStepper": {
+  "MenuSelect": {
     "typeClasses": [],
     "composes": [
       "Button",
-      "Dropdown"
+      "Menu"
     ]
   },
   "Toast": {
@@ -1157,27 +881,8 @@
   },
   "SwatchGrid": {
     "typeClasses": [],
-    "composes": []
-  },
-  "MultiSelect": {
-    "typeClasses": [],
     "composes": [
-      "MenuList",
-      "Menu",
-      "IconLoader"
-    ]
-  },
-  "FieldRow": {
-    "typeClasses": [
-      "kol-helper-12",
-      "kol-mono-12"
-    ],
-    "composes": [
-      "Input",
-      "PopoverPanel",
-      "Dropdown",
-      "OptionRow",
-      "IconLoader"
+      "Swatch"
     ]
   },
   "StatusChip": {
@@ -1188,7 +893,7 @@
     "composes": [
       "Input",
       "PopoverPanel",
-      "Dropdown",
+      "MenuDropdown",
       "OptionRow",
       "IconLoader"
     ]
@@ -1255,7 +960,6 @@
     ],
     "composes": [
       "Menu",
-      "Divider",
       "ButtonBase",
       "IconLoader"
     ]
@@ -1266,18 +970,6 @@
     ],
     "composes": [
       "Menu",
-      "Divider",
-      "ButtonBase",
-      "IconLoader"
-    ]
-  },
-  "MenuDivider": {
-    "typeClasses": [
-      "kol-helper-12"
-    ],
-    "composes": [
-      "Menu",
-      "Divider",
       "ButtonBase",
       "IconLoader"
     ]
@@ -1288,40 +980,6 @@
     ],
     "composes": [
       "Menu",
-      "Divider",
-      "ButtonBase",
-      "IconLoader"
-    ]
-  },
-  "MenuDropdownItem": {
-    "typeClasses": [
-      "kol-helper-12"
-    ],
-    "composes": [
-      "Menu",
-      "Divider",
-      "ButtonBase",
-      "IconLoader"
-    ]
-  },
-  "MenuDropdownDivider": {
-    "typeClasses": [
-      "kol-helper-12"
-    ],
-    "composes": [
-      "Menu",
-      "Divider",
-      "ButtonBase",
-      "IconLoader"
-    ]
-  },
-  "MenuDropdownNest": {
-    "typeClasses": [
-      "kol-helper-12"
-    ],
-    "composes": [
-      "Menu",
-      "Divider",
       "ButtonBase",
       "IconLoader"
     ]
@@ -1333,7 +991,7 @@
     "composes": [
       "Button",
       "IconGlyph",
-      "MenuDivider",
+      "Divider",
       "MenuList",
       "MenuLabel",
       "PopoverPanel",
@@ -1349,23 +1007,7 @@
     "composes": [
       "Button",
       "IconGlyph",
-      "MenuDivider",
-      "MenuList",
-      "MenuLabel",
-      "PopoverPanel",
-      "OVERLAY",
-      "TONE_VARS",
-      "IconLoader"
-    ]
-  },
-  "MenuHead": {
-    "typeClasses": [
-      "kol-helper-12"
-    ],
-    "composes": [
-      "Button",
-      "IconGlyph",
-      "MenuDivider",
+      "Divider",
       "MenuList",
       "MenuLabel",
       "PopoverPanel",
@@ -1381,23 +1023,7 @@
     "composes": [
       "Button",
       "IconGlyph",
-      "MenuDivider",
-      "MenuList",
-      "MenuLabel",
-      "PopoverPanel",
-      "OVERLAY",
-      "TONE_VARS",
-      "IconLoader"
-    ]
-  },
-  "MenuLabel": {
-    "typeClasses": [
-      "kol-helper-12"
-    ],
-    "composes": [
-      "Button",
-      "IconGlyph",
-      "MenuDivider",
+      "Divider",
       "MenuList",
       "MenuLabel",
       "PopoverPanel",
@@ -1413,7 +1039,7 @@
     "composes": [
       "Button",
       "IconGlyph",
-      "MenuDivider",
+      "Divider",
       "MenuList",
       "MenuLabel",
       "PopoverPanel",
@@ -1429,55 +1055,7 @@
     "composes": [
       "Button",
       "IconGlyph",
-      "MenuDivider",
-      "MenuList",
-      "MenuLabel",
-      "PopoverPanel",
-      "OVERLAY",
-      "TONE_VARS",
-      "IconLoader"
-    ]
-  },
-  "MenuScroll": {
-    "typeClasses": [
-      "kol-helper-12"
-    ],
-    "composes": [
-      "Button",
-      "IconGlyph",
-      "MenuDivider",
-      "MenuList",
-      "MenuLabel",
-      "PopoverPanel",
-      "OVERLAY",
-      "TONE_VARS",
-      "IconLoader"
-    ]
-  },
-  "MenuKolbox": {
-    "typeClasses": [
-      "kol-helper-12"
-    ],
-    "composes": [
-      "Button",
-      "IconGlyph",
-      "MenuDivider",
-      "MenuList",
-      "MenuLabel",
-      "PopoverPanel",
-      "OVERLAY",
-      "TONE_VARS",
-      "IconLoader"
-    ]
-  },
-  "MenuFolio": {
-    "typeClasses": [
-      "kol-helper-12"
-    ],
-    "composes": [
-      "Button",
-      "IconGlyph",
-      "MenuDivider",
+      "Divider",
       "MenuList",
       "MenuLabel",
       "PopoverPanel",
@@ -1491,24 +1069,11 @@
       "kol-helper-12"
     ],
     "composes": [
-      "SearchInput",
+      "Avatar",
+      "Input",
+      "Divider",
       "MenuRow",
-      "MenuDivider",
       "Menu",
-      "Tooltip",
-      "IconLoader"
-    ]
-  },
-  "SearchPopover": {
-    "typeClasses": [],
-    "composes": [
-      "SearchInput",
-      "Button",
-      "Tag",
-      "IconFrame",
-      "OptionRow",
-      "Menu",
-      "PopoverPanel",
       "Tooltip",
       "IconLoader"
     ]
@@ -1516,13 +1081,13 @@
   "HomeRail": {
     "typeClasses": [],
     "composes": [
+      "Input",
       "Rail",
       "RailHeader",
       "NavRow",
       "AccountMenu",
       "Avatar",
       "Button",
-      "SearchInput",
       "Menu",
       "MenuHead",
       "MenuTrigger",
@@ -1537,9 +1102,8 @@
       "Button",
       "Input",
       "Checkbox",
-      "Header",
+      "ModalHeader",
       "ModalShell",
-      "PanelShell",
       "PopoverLayer",
       "Steps"
     ]
@@ -1550,9 +1114,8 @@
       "Button",
       "Input",
       "Checkbox",
-      "Header",
+      "ModalHeader",
       "ModalShell",
-      "PanelShell",
       "PopoverLayer",
       "Steps"
     ]
@@ -1560,34 +1123,11 @@
   "ModalShell": {
     "typeClasses": [],
     "composes": [
-      "PanelShell"
+      "PopoverShell"
     ]
   },
-  "SettingsDisclosure": {
-    "typeClasses": [
-      "kol-helper-10",
-      "kol-mono-12"
-    ],
-    "composes": [
-      "Button",
-      "Dropdown",
-      "CloseButton",
-      "Divider",
-      "LabeledControl",
-      "Switch",
-      "Rail",
-      "FullscreenOverlay",
-      "ModalShell",
-      "CollapsibleBody",
-      "Tooltip",
-      "RailHeader",
-      "IconLoader"
-    ]
-  },
-  "Combobox": {
-    "typeClasses": [
-      "kol-mono-12"
-    ],
+  "InputSuggest": {
+    "typeClasses": [],
     "composes": [
       "Input",
       "MenuList",
@@ -1603,15 +1143,17 @@
   "Rail": {
     "typeClasses": [],
     "composes": [
-      "CloseButton",
-      "Divider"
+      "Button",
+      "Divider",
+      "ResizableHandle"
     ]
   },
   "RAIL_ROLES": {
     "typeClasses": [],
     "composes": [
-      "CloseButton",
-      "Divider"
+      "Button",
+      "Divider",
+      "ResizableHandle"
     ]
   },
   "RailSwitcher": {
@@ -1630,12 +1172,6 @@
       "IconLoader"
     ]
   },
-  "ShellDrawer": {
-    "typeClasses": [],
-    "composes": [
-      "Rail"
-    ]
-  },
   "CommandOverlay": {
     "typeClasses": [
       "kol-helper-10"
@@ -1650,28 +1186,37 @@
       "IconLoader"
     ]
   },
-  "ShellSearchOverlay": {
-    "typeClasses": [],
-    "composes": [
-      "CommandOverlay"
-    ]
-  },
   "ShortcutsOverlay": {
     "typeClasses": [
       "kol-mono-12"
     ],
     "composes": [
+      "LabeledControl",
       "CommandOverlay"
     ]
   },
-  "Slider": {
-    "typeClasses": [
-      "kol-helper-12"
-    ],
+  "ControlSlider": {
+    "typeClasses": [],
     "composes": [
-      "Input",
       "SliderPanel",
-      "LabeledControl"
+      "ControlSliderGroup"
+    ]
+  },
+  "ControlSliderGroup": {
+    "typeClasses": [],
+    "composes": [
+      "BODY",
+      "FAINT",
+      "GROUND",
+      "INK",
+      "Lights",
+      "STROKE"
+    ]
+  },
+  "ControlGroup": {
+    "typeClasses": [],
+    "composes": [
+      "Input"
     ]
   },
   "Calendar": {
@@ -1690,7 +1235,9 @@
     "typeClasses": [],
     "composes": [
       "ControlsCard",
-      "Slider"
+      "ControlGroup",
+      "ControlSlider",
+      "LabeledControl"
     ]
   },
   "SpecList": {
@@ -1701,10 +1248,6 @@
     "composes": [
       "Divider"
     ]
-  },
-  "SpectrumControls": {
-    "typeClasses": [],
-    "composes": []
   },
   "HueStrip": {
     "typeClasses": [],
@@ -1722,26 +1265,6 @@
     "typeClasses": [],
     "composes": []
   },
-  "ColorPickerPopover": {
-    "typeClasses": [],
-    "composes": [
-      "Swatch",
-      "SwatchGrid",
-      "PopoverPanel"
-    ]
-  },
-  "CompareGrid": {
-    "typeClasses": [
-      "kol-mono-10",
-      "kol-mono-12"
-    ],
-    "composes": [
-      "IconPlate",
-      "Toggle",
-      "Badge",
-      "ToggleGroup"
-    ]
-  },
   "DocumentEditor": {
     "typeClasses": [
       "kol-mono-12"
@@ -1756,33 +1279,15 @@
       "FullscreenOverlay"
     ]
   },
-  "SwatchControls": {
-    "typeClasses": [],
-    "composes": [
-      "ButtonBase",
-      "Eyedropper",
-      "Swatch",
-      "IconLoader"
-    ]
-  },
   "SwatchStack": {
     "typeClasses": [],
     "composes": [
       "ButtonBase",
-      "Eyedropper",
       "Swatch",
       "IconLoader"
     ]
   },
   "Eyedropper": {
-    "typeClasses": [],
-    "composes": [
-      "Button",
-      "Tooltip",
-      "Swatch"
-    ]
-  },
-  "EyedropPick": {
     "typeClasses": [],
     "composes": [
       "Button",
@@ -1802,127 +1307,21 @@
   "TabsRow": {
     "typeClasses": [
       "kol-helper",
-      "kol-helper-10",
       "kol-mono-12",
       "kol-sans-body-02"
     ],
     "composes": [
       "Button",
       "ButtonBase",
-      "RAIL_ROW",
-      "Tooltip",
-      "IconLoader"
+      "Tooltip"
     ]
   },
-  "TABBAR_H": {
+  "ZoomBar": {
     "typeClasses": [
-      "kol-helper",
-      "kol-helper-10",
-      "kol-mono-12",
-      "kol-sans-body-02"
+      "kol-helper-12"
     ],
     "composes": [
-      "Button",
-      "ButtonBase",
-      "RAIL_ROW",
-      "Tooltip",
-      "IconLoader"
-    ]
-  },
-  "TABBAR_PILL_H": {
-    "typeClasses": [
-      "kol-helper",
-      "kol-helper-10",
-      "kol-mono-12",
-      "kol-sans-body-02"
-    ],
-    "composes": [
-      "Button",
-      "ButtonBase",
-      "RAIL_ROW",
-      "Tooltip",
-      "IconLoader"
-    ]
-  },
-  "TABBAR_PILL_INSET": {
-    "typeClasses": [
-      "kol-helper",
-      "kol-helper-10",
-      "kol-mono-12",
-      "kol-sans-body-02"
-    ],
-    "composes": [
-      "Button",
-      "ButtonBase",
-      "RAIL_ROW",
-      "Tooltip",
-      "IconLoader"
-    ]
-  },
-  "TABBAR_PILL_TAB": {
-    "typeClasses": [
-      "kol-helper",
-      "kol-helper-10",
-      "kol-mono-12",
-      "kol-sans-body-02"
-    ],
-    "composes": [
-      "Button",
-      "ButtonBase",
-      "RAIL_ROW",
-      "Tooltip",
-      "IconLoader"
-    ]
-  },
-  "TABBAR_PILL_GAP": {
-    "typeClasses": [
-      "kol-helper",
-      "kol-helper-10",
-      "kol-mono-12",
-      "kol-sans-body-02"
-    ],
-    "composes": [
-      "Button",
-      "ButtonBase",
-      "RAIL_ROW",
-      "Tooltip",
-      "IconLoader"
-    ]
-  },
-  "TABBAR_PILL_LABEL_TAB": {
-    "typeClasses": [
-      "kol-helper",
-      "kol-helper-10",
-      "kol-mono-12",
-      "kol-sans-body-02"
-    ],
-    "composes": [
-      "Button",
-      "ButtonBase",
-      "RAIL_ROW",
-      "Tooltip",
-      "IconLoader"
-    ]
-  },
-  "TABBAR_PILL_SPLIT_GAP": {
-    "typeClasses": [
-      "kol-helper",
-      "kol-helper-10",
-      "kol-mono-12",
-      "kol-sans-body-02"
-    ],
-    "composes": [
-      "Button",
-      "ButtonBase",
-      "RAIL_ROW",
-      "Tooltip",
-      "IconLoader"
-    ]
-  },
-  "TabChips": {
-    "typeClasses": [],
-    "composes": [
-      "TabsRow"
+      "ButtonBase"
     ]
   },
   "CanvasEditor": {
@@ -1936,29 +1335,7 @@
       "Button"
     ]
   },
-  "Canvas": {
-    "typeClasses": [
-      "kol-mono-12"
-    ],
-    "composes": [
-      "CanvasZoomContext",
-      "RULER",
-      "Tooltip",
-      "Button"
-    ]
-  },
   "CanvasFrame": {
-    "typeClasses": [
-      "kol-mono-12"
-    ],
-    "composes": [
-      "CanvasZoomContext",
-      "RULER",
-      "Tooltip",
-      "Button"
-    ]
-  },
-  "PanZoomViewport": {
     "typeClasses": [
       "kol-mono-12"
     ],
@@ -2068,13 +1445,6 @@
       "RULER"
     ]
   },
-  "GalleryCarousel": {
-    "typeClasses": [],
-    "composes": [
-      "Carousel",
-      "MediaViewer"
-    ]
-  },
   "AsciiCursor": {
     "typeClasses": [],
     "composes": []
@@ -2085,30 +1455,18 @@
       "Button"
     ]
   },
-  "EmblaNav": {
-    "typeClasses": [],
-    "composes": [
-      "IconLoader"
-    ]
-  },
   "ContentFilters": {
     "typeClasses": [
       "kol-helper-12",
       "kol-helper-14"
     ],
     "composes": [
+      "Input",
       "Tag",
       "Divider",
       "Button",
-      "SearchInput",
       "IconFrame",
       "Tooltip"
-    ]
-  },
-  "PageHeader": {
-    "typeClasses": [],
-    "composes": [
-      "SectionText"
     ]
   },
   "NavRail": {
@@ -2169,60 +1527,11 @@
     ],
     "composes": []
   },
-  "ErrorBoundary": {
-    "typeClasses": [
-      "kol-mono-12",
-      "kol-mono-16",
-      "kol-sans-display-02"
-    ],
-    "composes": [
-      "Button"
-    ]
-  },
-  "FeatureSplit": {
-    "typeClasses": [],
-    "composes": [
-      "SectionSplit"
-    ]
-  },
-  "FeaturedCarousel": {
-    "typeClasses": [
-      "kol-helper-12",
-      "kol-mono-10",
-      "kol-mono-12",
-      "kol-sans-display-01"
-    ],
-    "composes": [
-      "Image",
-      "BackgroundVideo",
-      "EmblaNav",
-      "OverlayGlassPanel"
-    ]
-  },
-  "FeaturesCardSection": {
-    "typeClasses": [],
-    "composes": [
-      "SectionCards"
-    ]
-  },
   "GrowthLineStage": {
     "typeClasses": [],
     "composes": []
   },
   "SectionHero": {
-    "typeClasses": [],
-    "composes": [
-      "FULL_BLEED",
-      "BackgroundVideo",
-      "Image",
-      "OverlayGlassPanel",
-      "AssetPlaceholder",
-      "ContentMedia",
-      "SectionText",
-      "FeaturedCarousel"
-    ]
-  },
-  "FullBleedHero": {
     "typeClasses": [],
     "composes": [
       "FULL_BLEED",
@@ -2243,61 +1552,15 @@
       "FULL_BLEED"
     ]
   },
-  "SectionCards": {
-    "typeClasses": [
-      "kol-helper-12",
-      "kol-mono-14"
-    ],
-    "composes": [
-      "SectionCardItem",
-      "FULL_BLEED"
-    ]
-  },
-  "SectionCta": {
-    "typeClasses": [
-      "kol-mono-14",
-      "kol-sans-display-01",
-      "kol-sans-heading-01",
-      "kol-sans-heading-02"
-    ],
-    "composes": [
-      "Button",
-      "FULL_BLEED",
-      "SectionText"
-    ]
-  },
-  "CtaGlobal": {
-    "typeClasses": [
-      "kol-mono-14",
-      "kol-sans-display-01",
-      "kol-sans-heading-01",
-      "kol-sans-heading-02"
-    ],
-    "composes": [
-      "Button",
-      "FULL_BLEED",
-      "SectionText"
-    ]
-  },
-  "SectionFaq": {
-    "typeClasses": [],
-    "composes": [
-      "FULL_BLEED",
-      "Accordion",
-      "AccordionPanel",
-      "SectionText"
-    ]
-  },
   "MediaLibrary": {
     "typeClasses": [
       "kol-helper-12",
       "kol-mono-12"
     ],
     "composes": [
-      "ActionButton",
       "Button",
       "Divider",
-      "Dropdown",
+      "MenuDropdown",
       "Input",
       "ToggleGroup",
       "FullscreenOverlay",
@@ -2314,7 +1577,7 @@
       "SETTINGS_BASE",
       "MediaLibraryExplorer",
       "MastheadContext",
-      "SettingsChipRow",
+      "SettingsMulti",
       "IconLoader"
     ]
   },
@@ -2324,10 +1587,9 @@
       "kol-mono-12"
     ],
     "composes": [
-      "ActionButton",
       "Button",
       "Divider",
-      "Dropdown",
+      "MenuDropdown",
       "Input",
       "ToggleGroup",
       "FullscreenOverlay",
@@ -2344,7 +1606,7 @@
       "SETTINGS_BASE",
       "MediaLibraryExplorer",
       "MastheadContext",
-      "SettingsChipRow",
+      "SettingsMulti",
       "IconLoader"
     ]
   },
@@ -2370,6 +1632,8 @@
       "kol-sans-display-03"
     ],
     "composes": [
+      "MenuDropdown",
+      "Switch",
       "INSET",
       "Button",
       "ButtonGroup",
@@ -2378,8 +1642,6 @@
       "Tag",
       "Toggle",
       "IconFrame",
-      "CloseButton",
-      "ActionButton",
       "SizeOrDownload",
       "Checkbox",
       "ToggleGroup",
@@ -2390,15 +1652,16 @@
       "ContentRow",
       "Breadcrumb",
       "SortControls",
-      "SearchInput",
-      "Combobox",
+      "InputSuggest",
+      "ButtonBase",
+      "RAIL_ROW",
       "MenuItem",
       "MenuList",
       "Tooltip",
       "BucketSplit",
       "KindPreview",
       "MediaPlayer",
-      "Slider",
+      "ControlSlider",
       "QuickLookFrame",
       "Slot",
       "FullscreenOverlay",
@@ -2411,20 +1674,6 @@
       "KINDS",
       "DEFAULT_KINDS",
       "IconLoader"
-    ]
-  },
-  "MediaLibraryExplorer": {
-    "typeClasses": [],
-    "composes": [
-      "MediaLibraryBrowse"
-    ]
-  },
-  "MediaTileGallery": {
-    "typeClasses": [
-      "kol-helper-12"
-    ],
-    "composes": [
-      "MediaViewer"
     ]
   },
   "MediaViewer": {
@@ -2448,15 +1697,12 @@
     ],
     "composes": [
       "Button",
-      "Dropdown",
-      "CloseButton",
+      "MenuDropdown",
       "Divider",
       "LabeledControl",
-      "Switch",
       "Rail",
       "FullscreenOverlay",
       "ModalShell",
-      "CollapsibleBody",
       "Tooltip",
       "RailHeader",
       "IconLoader"
@@ -2469,78 +1715,12 @@
     ],
     "composes": [
       "Button",
-      "Dropdown",
-      "CloseButton",
+      "MenuDropdown",
       "Divider",
       "LabeledControl",
-      "Switch",
       "Rail",
       "FullscreenOverlay",
       "ModalShell",
-      "CollapsibleBody",
-      "Tooltip",
-      "RailHeader",
-      "IconLoader"
-    ]
-  },
-  "SettingsRow": {
-    "typeClasses": [
-      "kol-helper-10",
-      "kol-mono-12"
-    ],
-    "composes": [
-      "Button",
-      "Dropdown",
-      "CloseButton",
-      "Divider",
-      "LabeledControl",
-      "Switch",
-      "Rail",
-      "FullscreenOverlay",
-      "ModalShell",
-      "CollapsibleBody",
-      "Tooltip",
-      "RailHeader",
-      "IconLoader"
-    ]
-  },
-  "SettingsSwitch": {
-    "typeClasses": [
-      "kol-helper-10",
-      "kol-mono-12"
-    ],
-    "composes": [
-      "Button",
-      "Dropdown",
-      "CloseButton",
-      "Divider",
-      "LabeledControl",
-      "Switch",
-      "Rail",
-      "FullscreenOverlay",
-      "ModalShell",
-      "CollapsibleBody",
-      "Tooltip",
-      "RailHeader",
-      "IconLoader"
-    ]
-  },
-  "SettingsChoice": {
-    "typeClasses": [
-      "kol-helper-10",
-      "kol-mono-12"
-    ],
-    "composes": [
-      "Button",
-      "Dropdown",
-      "CloseButton",
-      "Divider",
-      "LabeledControl",
-      "Switch",
-      "Rail",
-      "FullscreenOverlay",
-      "ModalShell",
-      "CollapsibleBody",
       "Tooltip",
       "RailHeader",
       "IconLoader"
@@ -2553,36 +1733,12 @@
     ],
     "composes": [
       "Button",
-      "Dropdown",
-      "CloseButton",
+      "MenuDropdown",
       "Divider",
       "LabeledControl",
-      "Switch",
       "Rail",
       "FullscreenOverlay",
       "ModalShell",
-      "CollapsibleBody",
-      "Tooltip",
-      "RailHeader",
-      "IconLoader"
-    ]
-  },
-  "SettingsChipRow": {
-    "typeClasses": [
-      "kol-helper-10",
-      "kol-mono-12"
-    ],
-    "composes": [
-      "Button",
-      "Dropdown",
-      "CloseButton",
-      "Divider",
-      "LabeledControl",
-      "Switch",
-      "Rail",
-      "FullscreenOverlay",
-      "ModalShell",
-      "CollapsibleBody",
       "Tooltip",
       "RailHeader",
       "IconLoader"
@@ -2595,15 +1751,12 @@
     ],
     "composes": [
       "Button",
-      "Dropdown",
-      "CloseButton",
+      "MenuDropdown",
       "Divider",
       "LabeledControl",
-      "Switch",
       "Rail",
       "FullscreenOverlay",
       "ModalShell",
-      "CollapsibleBody",
       "Tooltip",
       "RailHeader",
       "IconLoader"
@@ -2615,10 +1768,12 @@
     ],
     "composes": [
       "LabeledControlSection",
-      "SettingsChoice",
-      "SettingsRow",
-      "SettingsSwitch",
-      "Slider"
+      "Switch",
+      "MenuDropdown",
+      "LabeledControl",
+      "Tooltip",
+      "ControlGroup",
+      "ControlSlider"
     ]
   },
   "RailHeader": {
@@ -2628,22 +1783,20 @@
     ],
     "composes": []
   },
-  "Header": {
+  "ButtonSplit": {
     "typeClasses": [],
     "composes": [
       "Button",
-      "IconLoader"
-    ]
-  },
-  "ButtonSplit": {
-    "typeClasses": [
-      "kol-mono-12"
-    ],
-    "composes": [
-      "Button",
+      "Input",
       "InTooltip",
       "Tooltip",
       "ToolSplit"
+    ]
+  },
+  "ButtonExpand": {
+    "typeClasses": [],
+    "composes": [
+      "Button"
     ]
   },
   "ToolSplit": {
@@ -2655,49 +1808,7 @@
       "IconLoader"
     ]
   },
-  "MenuFloatRows": {
-    "typeClasses": [],
-    "composes": [
-      "Button",
-      "Header",
-      "ModalHeader",
-      "PopoverPanel",
-      "IconLoader"
-    ]
-  },
-  "MenuFloat": {
-    "typeClasses": [],
-    "composes": [
-      "Button",
-      "Header",
-      "ModalHeader",
-      "PopoverPanel",
-      "IconLoader"
-    ]
-  },
-  "RailTabs": {
-    "typeClasses": [
-      "kol-mono-10"
-    ],
-    "composes": [
-      "ToggleGroup",
-      "Button",
-      "Tooltip",
-      "RAIL_ROW"
-    ]
-  },
   "RailHint": {
-    "typeClasses": [
-      "kol-mono-10"
-    ],
-    "composes": [
-      "ToggleGroup",
-      "Button",
-      "Tooltip",
-      "RAIL_ROW"
-    ]
-  },
-  "RailActions": {
     "typeClasses": [
       "kol-mono-10"
     ],
@@ -2730,54 +1841,40 @@
       "RAIL_ROW"
     ]
   },
-  "SectionNewsletter": {
-    "typeClasses": [
-      "kol-mono-14"
-    ],
-    "composes": [
-      "Input",
-      "Button",
-      "SectionText"
-    ]
-  },
-  "NewsletterBand": {
-    "typeClasses": [],
-    "composes": [
-      "SectionNewsletter"
-    ]
-  },
   "ColumnBrowser": {
     "typeClasses": [
       "kol-helper-10",
       "kol-mono-12"
     ],
     "composes": [
+      "Button",
       "KIND_GLYPH",
       "MediaViewer",
       "FileIcon",
-      "RowMenuButton",
       "OptionRow",
       "ContentText",
       "KIND_LABEL",
+      "ResizableHandle",
       "GRAB_COLUMN",
       "IconLoader"
     ]
   },
-  "ResizeHandle": {
-    "typeClasses": [
-      "kol-helper-10",
-      "kol-mono-12"
-    ],
+  "ResizableGroup": {
+    "typeClasses": [],
     "composes": [
-      "KIND_GLYPH",
-      "MediaViewer",
-      "FileIcon",
-      "RowMenuButton",
-      "OptionRow",
-      "ContentText",
-      "KIND_LABEL",
-      "GRAB_COLUMN",
-      "IconLoader"
+      "GRAB_COLUMN"
+    ]
+  },
+  "ResizablePanel": {
+    "typeClasses": [],
+    "composes": [
+      "GRAB_COLUMN"
+    ]
+  },
+  "ResizableHandle": {
+    "typeClasses": [],
+    "composes": [
+      "GRAB_COLUMN"
     ]
   },
   "KindPreview": {
@@ -2786,7 +1883,6 @@
     ],
     "composes": [
       "AudioTile",
-      "VideoTile",
       "BackgroundVideo",
       "CodeBlock",
       "AssetPlaceholder",
@@ -2808,16 +1904,10 @@
       "Button"
     ]
   },
-  "VideoTile": {
-    "typeClasses": [],
-    "composes": [
-      "Button"
-    ]
-  },
   "PlaybackBar": {
     "typeClasses": [],
     "composes": [
-      "Slider",
+      "ControlSlider",
       "PopoverPanel",
       "Button"
     ]
@@ -2827,12 +1917,6 @@
     "composes": [
       "ModalHeader",
       "ModalShell"
-    ]
-  },
-  "FileQuickLook": {
-    "typeClasses": [],
-    "composes": [
-      "MediaViewer"
     ]
   },
   "A4Pages": {
@@ -2870,19 +1954,7 @@
     ],
     "composes": []
   },
-  "ProgressBar": {
-    "typeClasses": [
-      "kol-mono-10"
-    ],
-    "composes": []
-  },
   "MediaTile": {
-    "typeClasses": [],
-    "composes": [
-      "RowMenuButton"
-    ]
-  },
-  "RowMenuButton": {
     "typeClasses": [],
     "composes": [
       "Button"
@@ -2942,39 +2014,14 @@
       "kol-helper-10"
     ],
     "composes": [
+      "Input",
       "Button",
-      "SearchInput",
       "Checkbox",
       "Rail",
       "Tooltip",
       "Table",
       "MediaLibrary",
       "IconLoader"
-    ]
-  },
-  "RecordManager": {
-    "typeClasses": [
-      "kol-helper-10"
-    ],
-    "composes": [
-      "Button",
-      "SearchInput",
-      "Checkbox",
-      "Rail",
-      "Tooltip",
-      "Table",
-      "MediaLibrary",
-      "IconLoader"
-    ]
-  },
-  "SpectrumGrid": {
-    "typeClasses": [
-      "kol-helper-10",
-      "kol-helper-12"
-    ],
-    "composes": [
-      "Swatch",
-      "Tooltip"
     ]
   },
   "Table": {
@@ -2992,22 +2039,6 @@
       "Tooltip",
       "IconGlyph"
     ]
-  },
-  "Graphic": {
-    "typeClasses": [],
-    "composes": [
-      "AssetPlaceholder"
-    ]
-  },
-  "GRAPHICS": {
-    "typeClasses": [],
-    "composes": [
-      "AssetPlaceholder"
-    ]
-  },
-  "GRAPHIC_RAW": {
-    "typeClasses": [],
-    "composes": []
   },
   "SOLO": {
     "typeClasses": [],
@@ -3056,19 +2087,15 @@
       "Input",
       "Switch",
       "ColorInputRow",
-      "Dropdown",
+      "MenuDropdown",
+      "Menu",
       "LabeledControl",
-      "Slider",
+      "ControlGroup",
+      "ControlSlider",
       "TabsRow",
       "Tooltip",
-      "SettingsDisclosure",
+      "Collapsible",
       "WindowFrame"
-    ]
-  },
-  "WindowPane": {
-    "typeClasses": [],
-    "composes": [
-      "PopoverPanel"
     ]
   },
   "WindowExport": {
@@ -3078,12 +2105,13 @@
       "Input",
       "Switch",
       "ColorInputRow",
-      "Dropdown",
+      "MenuDropdown",
       "LabeledControl",
-      "Slider",
+      "ControlGroup",
+      "ControlSlider",
       "TabsRow",
       "Tooltip",
-      "ColorPickerPopover",
+      "PickerFill",
       "WindowFrame"
     ]
   },
@@ -3094,10 +2122,11 @@
       "Input",
       "Switch",
       "ColorInputRow",
-      "Dropdown",
+      "MenuDropdown",
       "LabeledControl",
-      "Slider",
-      "ColorPickerPopover",
+      "ControlGroup",
+      "ControlSlider",
+      "PickerFill",
       "WindowFrame"
     ]
   },
@@ -3108,9 +2137,9 @@
       "Toggle",
       "Input",
       "ColorInputRow",
-      "Dropdown",
+      "MenuDropdown",
       "LabeledControl",
-      "ColorPickerPopover",
+      "PickerFill",
       "WindowFrame",
       "IconLoader"
     ]
@@ -3118,8 +2147,8 @@
   "ModalColorModes": {
     "typeClasses": [],
     "composes": [
+      "Button",
       "ModalShell",
-      "CloseButton",
       "FullscreenOverlay",
       "PaletteGenerator"
     ]
@@ -3133,8 +2162,8 @@
       "Button",
       "ButtonGroup",
       "ButtonSplit",
-      "Stepper",
-      "ColorPicker",
+      "Input",
+      "PickerFill",
       "IconLoader"
     ]
   },
@@ -3143,7 +2172,7 @@
     "composes": [
       "Button",
       "TabsRow",
-      "WindowPane"
+      "PopoverPanel"
     ]
   },
   "WindowAssets": {
@@ -3152,7 +2181,7 @@
       "ToggleGroup",
       "MediaTile",
       "NavRow",
-      "WindowPane"
+      "PopoverPanel"
     ]
   },
   "WindowColor": {
@@ -3160,25 +2189,26 @@
     "composes": [
       "Button",
       "Input",
-      "Dropdown",
+      "MenuDropdown",
       "LabeledControl",
-      "Slider",
+      "ControlGroup",
+      "ControlSlider",
       "SwatchStack",
       "HueStrip",
       "SBSquare",
       "WheelTriangle",
-      "WindowPane"
+      "PopoverPanel"
     ]
   },
   "WindowSwatches": {
     "typeClasses": [],
     "composes": [
+      "Input",
       "Button",
-      "SearchInput",
       "Swatch",
-      "Dropdown",
+      "MenuDropdown",
       "SwatchGrid",
-      "WindowPane"
+      "PopoverPanel"
     ]
   },
   "WindowVersions": {
@@ -3194,7 +2224,7 @@
       "Button",
       "Input",
       "Checkbox",
-      "Dropdown",
+      "MenuDropdown",
       "LabeledControl",
       "ModalDialog"
     ]
@@ -3230,12 +2260,12 @@
       "Button",
       "Input",
       "ColorInputRow",
-      "Dropdown",
+      "MenuDropdown",
       "LabeledControl",
       "TabsRow",
       "ModalDialog",
       "Tooltip",
-      "ColorPickerPopover",
+      "PickerFill",
       "LabeledControlSection",
       "IconLoader"
     ]
@@ -3246,21 +2276,31 @@
       "Button",
       "Input",
       "ColorInputRow",
-      "Dropdown",
+      "MenuDropdown",
       "LabeledControl",
       "TabsRow",
       "ModalDialog",
       "Tooltip",
-      "ColorPickerPopover",
+      "PickerFill",
       "LabeledControlSection",
       "IconLoader"
+    ]
+  },
+  "WindowNew": {
+    "typeClasses": [],
+    "composes": [
+      "Button",
+      "Input",
+      "Switch",
+      "LabeledControl",
+      "ModalDialog"
     ]
   },
   "WindowNewSlide": {
     "typeClasses": [],
     "composes": [
+      "Input",
       "Button",
-      "SearchInput",
       "ModalShell"
     ]
   },
@@ -3270,21 +2310,6 @@
       "kol-mono-12"
     ],
     "composes": []
-  },
-  "TunerScreenChrome": {
-    "typeClasses": [],
-    "composes": [
-      "Button",
-      "ButtonSplit",
-      "NavRow",
-      "RailHeader",
-      "TabsRow",
-      "Tooltip",
-      "EditorShell",
-      "Rail",
-      "LabeledControlSection",
-      "IconLoader"
-    ]
   },
   "WindowExportFrame": {
     "typeClasses": [],
@@ -3319,8 +2344,9 @@
   "EditBar": {
     "typeClasses": [],
     "composes": [
+      "Button",
       "Input",
-      "SearchInput",
+      "LabeledControlSection",
       "ToggleGroup",
       "NavRow",
       "RailResizeSplit",
@@ -3330,33 +2356,29 @@
   "FontBar": {
     "typeClasses": [],
     "composes": [
+      "Button",
       "Input",
-      "SearchInput",
+      "LabeledControlSection",
       "ToggleGroup",
       "NavRow",
       "RailResizeSplit",
       "IconLoader"
     ]
   },
-  "StrokePanel": {
-    "typeClasses": [],
-    "composes": [
-      "Stroke"
-    ]
-  },
   "TransformationsPanel": {
     "typeClasses": [],
     "composes": [
       "Button",
+      "Input",
       "OriginPicker",
       "Toggle",
       "AlignmentGrid",
       "ButtonGroup",
-      "Dropdown",
+      "MenuDropdown",
       "FieldPair",
-      "Stepper",
       "Tooltip",
-      "LabeledControlSection"
+      "LabeledControlSection",
+      "RailMoreActions"
     ]
   },
   "FontWindow": {
@@ -3376,7 +2398,7 @@
     "composes": [
       "Button",
       "ButtonSplit",
-      "Dropdown",
+      "MenuDropdown",
       "RailHeader",
       "TabsDocument",
       "TabsRow",
@@ -3395,7 +2417,7 @@
     "composes": [
       "Button",
       "ButtonSplit",
-      "Dropdown",
+      "MenuDropdown",
       "RailHeader",
       "TabsDocument",
       "TabsRow",
@@ -3438,15 +2460,16 @@
     "typeClasses": [],
     "composes": [
       "NavRow",
-      "WindowPane"
+      "PopoverPanel"
     ]
   },
   "WindowNavigator": {
     "typeClasses": [],
     "composes": [
       "Button",
-      "Slider",
-      "WindowPane"
+      "ControlGroup",
+      "ControlSlider",
+      "PopoverPanel"
     ]
   },
   "WindowOutput": {
@@ -3454,10 +2477,10 @@
     "composes": [
       "Button",
       "ButtonSplit",
-      "Dropdown",
+      "MenuDropdown",
       "LabeledControl",
       "Menu",
-      "WindowPane"
+      "PopoverPanel"
     ]
   },
   "WindowStroke": {
@@ -3466,7 +2489,7 @@
       "Input",
       "LabeledControl",
       "TabsRow",
-      "WindowPane"
+      "PopoverPanel"
     ]
   },
   "ModalRollScopes": {
@@ -3481,7 +2504,7 @@
   "StepPicker": {
     "typeClasses": [],
     "composes": [
-      "SearchInput",
+      "Input",
       "NavRow",
       "ModalDialog"
     ]
@@ -3541,7 +2564,7 @@
   "WindowLineSwell": {
     "typeClasses": [],
     "composes": [
-      "SearchInput",
+      "Input",
       "DividerLabel",
       "MediaTile",
       "PopoverPanel"
@@ -3557,16 +2580,24 @@
       "LabeledControlSection"
     ]
   },
-  "PopoverStroke": {
-    "typeClasses": [],
-    "composes": [
-      "Stroke"
-    ]
-  },
   "EndPointSelect": {
     "typeClasses": [],
     "composes": [
-      "Stroke"
+      "Button",
+      "Input",
+      "ColorInputRow",
+      "MenuDropdown",
+      "ControlGroup",
+      "FieldPair",
+      "ControlSlider",
+      "TabsRow",
+      "ToggleGroup",
+      "PopoverPanel",
+      "Tooltip",
+      "PickerFill",
+      "RailAct",
+      "RailStrokeLine",
+      "LabeledControlSection"
     ]
   },
   "PopoverEffect": {
@@ -3576,23 +2607,16 @@
       "Input",
       "Switch",
       "ColorInputRow",
-      "Dropdown",
+      "MenuDropdown",
       "LabeledControl",
       "Menu",
       "MenuTrigger",
-      "Slider",
+      "ControlGroup",
+      "ControlSlider",
       "TabsRow",
       "PopoverPanel",
       "IconGlyph"
     ]
-  },
-  "PopoverPaint": {
-    "typeClasses": [],
-    "composes": []
-  },
-  "PopoverSolid": {
-    "typeClasses": [],
-    "composes": []
   },
   "PopoverStyles": {
     "typeClasses": [],
@@ -3600,7 +2624,7 @@
       "Button",
       "Input",
       "ColorInputRow",
-      "Dropdown",
+      "MenuDropdown",
       "FieldPair",
       "OptionRow",
       "PopoverPanel"
@@ -3614,9 +2638,10 @@
       "ToggleGroup",
       "ColorInputRow",
       "DividerLabel",
-      "Dropdown",
+      "MenuDropdown",
       "LabeledControl",
-      "Slider",
+      "ControlGroup",
+      "ControlSlider",
       "TabsRow",
       "PopoverPanel",
       "Tooltip"
@@ -3627,9 +2652,8 @@
     "composes": [
       "Button",
       "Input",
-      "SearchInput",
       "ButtonGroup",
-      "Dropdown",
+      "MenuDropdown",
       "LabeledControlSection",
       "Menu",
       "NavRow",
@@ -3675,26 +2699,10 @@
       "AlignmentGrid",
       "ButtonGroup",
       "ToolSplit",
-      "Dropdown",
+      "MenuDropdown",
       "FieldPair",
-      "InputMode",
-      "Tooltip",
-      "LabeledControlSection"
-    ]
-  },
-  "RailHeadAct": {
-    "typeClasses": [],
-    "composes": [
-      "Button",
-      "Toggle",
-      "RailFieldButton",
-      "Input",
-      "AlignmentGrid",
-      "ButtonGroup",
-      "ToolSplit",
-      "Dropdown",
-      "FieldPair",
-      "InputMode",
+      "InputGroup",
+      "Menu",
       "Tooltip",
       "LabeledControlSection"
     ]
@@ -3709,9 +2717,10 @@
       "AlignmentGrid",
       "ButtonGroup",
       "ToolSplit",
-      "Dropdown",
+      "MenuDropdown",
       "FieldPair",
-      "InputMode",
+      "InputGroup",
+      "Menu",
       "Tooltip",
       "LabeledControlSection"
     ]
@@ -3726,43 +2735,10 @@
       "AlignmentGrid",
       "ButtonGroup",
       "ToolSplit",
-      "Dropdown",
+      "MenuDropdown",
       "FieldPair",
-      "InputMode",
-      "Tooltip",
-      "LabeledControlSection"
-    ]
-  },
-  "RailField": {
-    "typeClasses": [],
-    "composes": [
-      "Button",
-      "Toggle",
-      "RailFieldButton",
-      "Input",
-      "AlignmentGrid",
-      "ButtonGroup",
-      "ToolSplit",
-      "Dropdown",
-      "FieldPair",
-      "InputMode",
-      "Tooltip",
-      "LabeledControlSection"
-    ]
-  },
-  "RailFieldMode": {
-    "typeClasses": [],
-    "composes": [
-      "Button",
-      "Toggle",
-      "RailFieldButton",
-      "Input",
-      "AlignmentGrid",
-      "ButtonGroup",
-      "ToolSplit",
-      "Dropdown",
-      "FieldPair",
-      "InputMode",
+      "InputGroup",
+      "Menu",
       "Tooltip",
       "LabeledControlSection"
     ]
@@ -3777,9 +2753,10 @@
       "AlignmentGrid",
       "ButtonGroup",
       "ToolSplit",
-      "Dropdown",
+      "MenuDropdown",
       "FieldPair",
-      "InputMode",
+      "InputGroup",
+      "Menu",
       "Tooltip",
       "LabeledControlSection"
     ]
@@ -3794,9 +2771,10 @@
       "AlignmentGrid",
       "ButtonGroup",
       "ToolSplit",
-      "Dropdown",
+      "MenuDropdown",
       "FieldPair",
-      "InputMode",
+      "InputGroup",
+      "Menu",
       "Tooltip",
       "LabeledControlSection"
     ]
@@ -3811,9 +2789,10 @@
       "AlignmentGrid",
       "ButtonGroup",
       "ToolSplit",
-      "Dropdown",
+      "MenuDropdown",
       "FieldPair",
-      "InputMode",
+      "InputGroup",
+      "Menu",
       "Tooltip",
       "LabeledControlSection"
     ]
@@ -3828,9 +2807,10 @@
       "AlignmentGrid",
       "ButtonGroup",
       "ToolSplit",
-      "Dropdown",
+      "MenuDropdown",
       "FieldPair",
-      "InputMode",
+      "InputGroup",
+      "Menu",
       "Tooltip",
       "LabeledControlSection"
     ]
@@ -3845,9 +2825,10 @@
       "AlignmentGrid",
       "ButtonGroup",
       "ToolSplit",
-      "Dropdown",
+      "MenuDropdown",
       "FieldPair",
-      "InputMode",
+      "InputGroup",
+      "Menu",
       "Tooltip",
       "LabeledControlSection"
     ]
@@ -3862,9 +2843,10 @@
       "AlignmentGrid",
       "ButtonGroup",
       "ToolSplit",
-      "Dropdown",
+      "MenuDropdown",
       "FieldPair",
-      "InputMode",
+      "InputGroup",
+      "Menu",
       "Tooltip",
       "LabeledControlSection"
     ]
@@ -3879,9 +2861,10 @@
       "AlignmentGrid",
       "ButtonGroup",
       "ToolSplit",
-      "Dropdown",
+      "MenuDropdown",
       "FieldPair",
-      "InputMode",
+      "InputGroup",
+      "Menu",
       "Tooltip",
       "LabeledControlSection"
     ]
@@ -3896,9 +2879,10 @@
       "AlignmentGrid",
       "ButtonGroup",
       "ToolSplit",
-      "Dropdown",
+      "MenuDropdown",
       "FieldPair",
-      "InputMode",
+      "InputGroup",
+      "Menu",
       "Tooltip",
       "LabeledControlSection"
     ]
@@ -3908,9 +2892,10 @@
     "composes": [
       "Button",
       "ButtonGroup",
-      "Dropdown",
+      "MenuDropdown",
       "LabeledControl",
-      "Slider",
+      "ControlGroup",
+      "ControlSlider",
       "StepList",
       "Tooltip",
       "LabeledControlSection"
@@ -3921,9 +2906,10 @@
     "composes": [
       "Button",
       "ButtonGroup",
-      "Dropdown",
+      "MenuDropdown",
       "LabeledControl",
-      "Slider",
+      "ControlGroup",
+      "ControlSlider",
       "StepList",
       "Tooltip",
       "LabeledControlSection"
@@ -3982,9 +2968,10 @@
       "Input",
       "Switch",
       "ColorInputRow",
-      "Dropdown",
+      "MenuDropdown",
       "LabeledControl",
-      "Slider",
+      "ControlGroup",
+      "ControlSlider",
       "SwatchGrid",
       "TabsRow",
       "LabeledControlSection"
@@ -3999,11 +2986,12 @@
       "Checkbox",
       "ButtonGroup",
       "ColorInputRow",
-      "Dropdown",
-      "DropdownStepper",
+      "MenuDropdown",
+      "InputGroup",
       "LabeledControl",
       "Menu",
-      "Slider",
+      "ControlGroup",
+      "ControlSlider",
       "TabsRow",
       "LabeledControlSection"
     ]
@@ -4014,7 +3002,7 @@
       "Button",
       "Input",
       "ButtonGroup",
-      "Dropdown",
+      "MenuDropdown",
       "LabeledControl",
       "NavRow",
       "TabsRow",
@@ -4027,7 +3015,7 @@
       "Button",
       "Input",
       "ButtonGroup",
-      "Dropdown",
+      "MenuDropdown",
       "LabeledControl",
       "NavRow",
       "TabsRow",
@@ -4040,7 +3028,7 @@
       "Button",
       "Input",
       "ButtonGroup",
-      "Dropdown",
+      "MenuDropdown",
       "LabeledControl",
       "NavRow",
       "TabsRow",
@@ -4053,7 +3041,7 @@
       "Button",
       "Input",
       "ButtonGroup",
-      "Dropdown",
+      "MenuDropdown",
       "LabeledControl",
       "NavRow",
       "TabsRow",
@@ -4066,7 +3054,7 @@
       "Button",
       "Input",
       "ButtonGroup",
-      "Dropdown",
+      "MenuDropdown",
       "LabeledControl",
       "NavRow",
       "TabsRow",
@@ -4078,7 +3066,6 @@
     "composes": [
       "Button",
       "Input",
-      "SearchInput",
       "LabeledControl",
       "NavRow",
       "RailHeader",
@@ -4093,7 +3080,7 @@
       "Button",
       "Toggle",
       "Input",
-      "Dropdown",
+      "MenuDropdown",
       "LabeledControl",
       "NavRow",
       "RailHeader",
@@ -4118,33 +3105,17 @@
       "IconLoader"
     ]
   },
-  "MobileEmptyState": {
-    "typeClasses": [],
-    "composes": [
-      "IconLoader"
-    ]
-  },
   "MobileTitlePill": {
     "typeClasses": [],
     "composes": [
       "IconLoader"
     ]
   },
-  "TooltipMobile": {
-    "typeClasses": [],
-    "composes": []
-  },
   "MobileFileRow": {
     "typeClasses": [],
     "composes": [
       "MobileThumbnail",
       "IconLoader"
-    ]
-  },
-  "MobileFileCard": {
-    "typeClasses": [],
-    "composes": [
-      "MobileThumbnail"
     ]
   },
   "MobileNotification": {
@@ -4159,12 +3130,6 @@
       "Button"
     ]
   },
-  "MobileActionsPill": {
-    "typeClasses": [],
-    "composes": [
-      "Button"
-    ]
-  },
   "DatePicker": {
     "typeClasses": [],
     "composes": [
@@ -4174,37 +3139,53 @@
       "Calendar"
     ]
   },
-  "MenuDatePicker": {
-    "typeClasses": [],
-    "composes": [
-      "Menu",
-      "MenuTrigger",
-      "MenuList",
-      "Calendar"
-    ]
-  },
-  "ColorPicker": {
+  "PickerColor": {
     "typeClasses": [
       "kol-mono-12"
     ],
     "composes": [
       "Button",
+      "Input",
+      "MenuDropdown",
+      "InputGroup",
+      "AlphaStrip",
+      "GreyStrip",
+      "HueStrip",
+      "SBSquare",
+      "IconLoader"
+    ]
+  },
+  "PickerFill": {
+    "typeClasses": [],
+    "composes": [
+      "Button",
       "Toggle",
       "ButtonBase",
       "Input",
-      "Dropdown",
+      "OriginPicker",
+      "MenuDropdown",
+      "InputGroup",
+      "LabeledControl",
+      "Menu",
       "OptionRow",
-      "Slider",
+      "ControlGroup",
+      "ControlSlider",
       "SliderStops",
       "Swatch",
       "SwatchGrid",
       "TabsRow",
+      "ToggleGroup",
       "PopoverPanel",
       "Tooltip",
-      "AlphaStrip",
-      "HueStrip",
-      "SBSquare",
+      "PickerColor",
+      "FreeformBody",
       "IconLoader"
+    ]
+  },
+  "ObjectControlGradient": {
+    "typeClasses": [],
+    "composes": [
+      "GradientPoints"
     ]
   },
   "Stroke": {
@@ -4213,17 +3194,18 @@
       "Button",
       "Input",
       "ColorInputRow",
-      "Dropdown",
-      "Slider",
+      "MenuDropdown",
+      "ControlGroup",
+      "FieldPair",
+      "ControlSlider",
       "TabsRow",
       "ToggleGroup",
       "PopoverPanel",
       "Tooltip",
-      "PopoverSolid",
+      "PickerFill",
       "RailAct",
       "RailStrokeLine",
-      "LabeledControlSection",
-      "IconLoader"
+      "LabeledControlSection"
     ]
   },
   "Bezier": {
@@ -4248,7 +3230,7 @@
   "ControlsCard": {
     "typeClasses": [],
     "composes": [
-      "Dropdown",
+      "MenuDropdown",
       "LabeledControl"
     ]
   },
@@ -4277,8 +3259,8 @@
   "FileRow": {
     "typeClasses": [],
     "composes": [
-      "TreeRow",
-      "RowMenuButton"
+      "Button",
+      "TreeRow"
     ]
   },
   "VariablePlayer": {
@@ -4287,7 +3269,9 @@
       "Button",
       "Badge",
       "ControlsCard",
-      "Slider"
+      "ControlGroup",
+      "ControlSlider",
+      "LabeledControl"
     ]
   },
   "VariableLoader": {
@@ -4295,7 +3279,9 @@
     "composes": [
       "Button",
       "ControlsCard",
-      "Slider"
+      "ControlGroup",
+      "ControlSlider",
+      "LabeledControl"
     ]
   },
   "GlyphMetrics": {
@@ -4312,12 +3298,6 @@
       "SideNav"
     ]
   },
-  "PageLayout": {
-    "typeClasses": [],
-    "composes": [
-      "SideNav"
-    ]
-  },
   "ShellTocContext": {
     "typeClasses": [],
     "composes": [
@@ -4328,12 +3308,6 @@
     "typeClasses": [],
     "composes": [
       "SideNav"
-    ]
-  },
-  "SideNav": {
-    "typeClasses": [],
-    "composes": [
-      "ThemeToggle"
     ]
   },
   "ShellHeader": {
@@ -4369,14 +3343,6 @@
     "typeClasses": [],
     "composes": []
   },
-  "Layout": {
-    "typeClasses": [
-      "kol-mono-14"
-    ],
-    "composes": [
-      "ScrollToTop"
-    ]
-  },
   "PageSection": {
     "typeClasses": [
       "kol-prose-label",
@@ -4385,27 +3351,7 @@
     ],
     "composes": []
   },
-  "PortalFooter": {
-    "typeClasses": [
-      "kol-helper-12",
-      "kol-sans-heading-03"
-    ],
-    "composes": []
-  },
-  "ScrollToTop": {
-    "typeClasses": [],
-    "composes": []
-  },
   "PageHero": {
-    "typeClasses": [
-      "kol-helper-12",
-      "kol-prose-display",
-      "kol-prose-label",
-      "kol-prose-lede"
-    ],
-    "composes": []
-  },
-  "SubPageHero": {
     "typeClasses": [
       "kol-helper-12",
       "kol-prose-display",
@@ -4461,16 +3407,6 @@
     ],
     "composes": [
       "IndexCard",
-      "IconLoader"
-    ]
-  },
-  "IndexCard": {
-    "typeClasses": [
-      "kol-mono-10",
-      "kol-mono-12",
-      "kol-mono-14"
-    ],
-    "composes": [
       "IconLoader"
     ]
   },

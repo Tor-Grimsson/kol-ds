@@ -4,10 +4,10 @@ import Button from '../atoms/Button.jsx'
 import Swatch from '../molecules/Swatch.jsx'
 import MenuDropdown from '../molecules/MenuDropdown.jsx'
 import SwatchGrid from '../molecules/SwatchGrid.jsx'
-import WindowPane from './WindowPane.jsx'
+import { PopoverPanel } from '../utilities/Popover.jsx'
 import { resolveCssVar } from '../hooks/cssVar.js'
 
-/* taxonomy-ok: organism — composes WindowPane, MenuDropdown, Swatch chips, SwatchGrid and Input */
+/* taxonomy-ok: organism — composes PopoverPanel, MenuDropdown, Swatch chips, SwatchGrid and Input */
 /**
  * WindowSwatches — The editor's Swatches window. the editor's Swatches window beside its left rail, from kol-fxr's
  * `editor/shell/windows/WindowSwatches.jsx` (kol-ds-ui plan-2026-12-09-fxr-forks-home 3.16): Recent, the palette picker
@@ -63,7 +63,7 @@ export default function WindowSwatches({ value, recent = [], custom = [], onPick
   const pick = (hex) => onPick?.(hex)
 
   return (
-    <WindowPane title="Swatches" name="swatches" onClose={onClose}>
+    <PopoverPanel variant="window" title="Swatches" name="swatches" onClose={onClose}>
       <div className="flex items-center gap-2">
         <span className="shrink-0 text-[11px] leading-[15px] text-oq-64">Recent</span>
         <div className="flex h-5 min-w-0 flex-1 items-center gap-1 rounded-[var(--kol-radius-2)] bg-ui-field px-0.5" data-swatch-recent>
@@ -80,6 +80,6 @@ export default function WindowSwatches({ value, recent = [], custom = [], onPick
       <SwatchGrid colors={[...new Set(shown.map((x) => x.hex))]} value={value?.toUpperCase()} onChange={pick} />
       {palette === 'custom' && custom.length === 0 && <span className="text-[11px] leading-[15px] text-oq-64">Add the current colour with +</span>}
       <Input type="search" aria-label="Search" placeholder="Search" onClear={() => setQuery('')} value={query} onChange={(e) => setQuery(e.target.value)} />
-    </WindowPane>
+    </PopoverPanel>
   )
 }

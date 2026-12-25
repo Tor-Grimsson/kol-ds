@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { TabsRow } from '@kolkrabbi/kol-component'
 
 export const stage = 'md'
-export const variants = ['underline', 'chip', 'text', 'stacked', 'track']
+export const variants = ['underline', 'chip', 'text', 'track']
 export const props = (variant) => ({
   type: variant === 'underline' ? ['mono', 'sans', 'mono-light'] : null,
   size: variant === 'track' ? ['sm', 'md'] : variant === 'chip' ? ['xs', 'sm', 'md'] : null,

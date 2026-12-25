@@ -4,7 +4,7 @@ import { createContext, useContext } from 'react'
  * ConstructionForm and its kit — the construction marks, from kol-fxr's `src/construction/index.jsx` (kol-ds-ui
  * plan-2026-12-09-fxr-forks-home 3.15). ONE CONSTRUCTION STYLE (fxr plan 73 1.1, 2026-11-29). The six marks of the Atlas
  * lockup sheet (Figma `❖ library--atlas`, node 1182:45214 "Lockup structure"), and nothing else: ConstructionForm,
- * ConstructionFrameLine, ConstructionGuide, ConstructionAnchor, ConstructionDimension, ConstructionUnitBlock (fxr's Form,
+ * ConstructionFrameLine (with `guide`, the guide), ConstructionAnchor, ConstructionDimension, ConstructionUnitBlock (fxr's Form,
  * FrameLine, Guide, Anchor, Dimension, UnitBlock). Every number is the sheet's. Each mark is SVG, drawn in the drawing's
  * own units, but its line widths, dashes, anchor, ticks and numbers are screen pixels whatever the zoom: the drawing says
  * how many screen pixels one of its units is through <ConstructionScale value={k}>. Colours are the roles in kol-theme's
@@ -32,14 +32,10 @@ export default function ConstructionForm({ d, fillRule, ...rest }) {
   return <path data-mark="form" d={d} fill={FORM} fillRule={fillRule} stroke="none" {...rest} />
 }
 
-export function ConstructionFrameLine({ d, x1, y1, x2, y2, ...rest }) {
+/** `guide` draws the dashed line in the guide colour. */
+export function ConstructionFrameLine({ d, x1, y1, x2, y2, guide = false, ...rest }) {
   const k = useK()
-  return <path data-mark="frame" d={seg(d, x1, y1, x2, y2, 1, k)} fill="none" stroke={LINE} strokeWidth={1} vectorEffect="non-scaling-stroke" {...rest} />
-}
-
-export function ConstructionGuide({ d, x1, y1, x2, y2, ...rest }) {
-  const k = useK()
-  return <path data-mark="guide" d={seg(d, x1, y1, x2, y2, 1, k)} fill="none" stroke={GUIDE} strokeWidth={1} strokeDasharray="3 4" vectorEffect="non-scaling-stroke" {...rest} />
+  return <path data-mark={guide ? 'guide' : 'frame'} d={seg(d, x1, y1, x2, y2, 1, k)} fill="none" stroke={guide ? GUIDE : LINE} strokeWidth={1} strokeDasharray={guide ? '3 4' : undefined} vectorEffect="non-scaling-stroke" {...rest} />
 }
 
 export function ConstructionAnchor({ x, y, corner = false, ...rest }) {

@@ -1,17 +1,15 @@
-// url=https://www.figma.com/design/n48kE2bJtrFjl7wxst30xH/library--kol-ds-ui?node-id=1337-18468
+// url=https://www.figma.com/design/pkH8n7uJB7rIZltD92GtFk/kol-ds-ui--library?node-id=625-74757
 // source=packages/component/src/organisms/MediaLibrary.jsx
 // component=MediaLibrary
 import figma from 'figma'
 
 const instance = figma.selectedInstance
-const variant = instance.getEnum('modal', { "false": "page", "true": "modal" })
+const modal = instance.getEnum('modal', { "false": "library", "true": "modal" })
 
 export default {
-  example: variant === 'float'
-    ? figma.code`<MediaLibrary variant="float" open={open} client={client} title="Scene assets" onClose={close} onSelect={pick} onImport={importImage} importLabel="Import image" />`
-    : variant === 'modal'
+  example: modal === 'modal'
     ? figma.code`<MediaLibrary variant="modal" open={open} client={client} onClose={close} onSelect={pick} />`
-    : figma.code`<MediaLibrary {...media.props} defaultView="grid" />`,
+    : figma.code`<MediaLibrary variant="library" client={client} />`,
   imports: ["import { MediaLibrary } from \"@kolkrabbi/kol-component\""],
   id: 'MediaLibrary',
 }

@@ -6,7 +6,7 @@ import usePointerSort from '../hooks/usePointerSort.js'
 import NavRow from './NavRow.jsx'
 
 /**
- * StepList — A numbered list put in order by hand: one row is open, a row can be taken away, and one more added.
+ * StepList — A numbered list put in order by hand. One row is open, a row can be taken away, and one more added.
  *
  * Drag a row by its grip, also by touch, or use the arrows. Rows can carry a colour, an eye, a control and buttons.
  *

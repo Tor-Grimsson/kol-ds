@@ -104,6 +104,11 @@
     "source": "kol-fxr/src/editor/pages/Library.jsx#L300",
     "date": null
   },
+  "BrowseControlsViewIcons": {
+    "repo": "kol-ds-ui",
+    "source": "kol-ds-ui/packages/shell/src/BrowseControls.jsx#L36-L41 (published kol-shell@0.177.0)",
+    "date": null
+  },
   "BrowseControls": {
     "repo": "kol-shell",
     "source": "kol-shell 0.174.0 src/BrowseControls.jsx:37",
@@ -507,6 +512,11 @@
   "FolioDashboard": {
     "repo": "kol-ds-ui",
     "source": "kol-ds-ui/apps/folio/src/fixture/dashboard.jsx#L1-L59 (layout) · kol-website/apps/record/src/pages/Dashboard.jsx (the copy on real data)",
+    "date": null
+  },
+  "FolioResumeToggleCheckbox": {
+    "repo": "kol-branding",
+    "source": "kol-branding/packages/kol-resume/src/components/KitOptions.jsx#L3-L54 (published as @kolkrabbi/kol-resume@0.3.0)",
     "date": null
   },
   "FontFolderNaming": {

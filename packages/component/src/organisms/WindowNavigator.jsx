@@ -2,7 +2,7 @@ import { useRef } from 'react'
 import Button from '../atoms/Button.jsx'
 import ControlGroup from '../molecules/ControlGroup.jsx'
 import ControlSlider from '../molecules/ControlSlider.jsx'
-import WindowPane from './WindowPane.jsx'
+import { PopoverPanel } from '../utilities/Popover.jsx'
 
 /**
  * WindowNavigator — The editor's Navigator window. the editor's Navigator window (from kol-fxr's `shell/windows/WindowNavigator.jsx`,
@@ -34,7 +34,7 @@ export default function WindowNavigator({ zoom = 100, onZoomBy, src, ratio = 1, 
     window.addEventListener('pointerup', up)
   }
   return (
-    <WindowPane title="Navigator" name="navigator" onClose={onClose}>
+    <PopoverPanel variant="window" title="Navigator" name="navigator" onClose={onClose}>
       <div className="flex items-center gap-1">
         <Button iconOnly="minus" aria-label="Zoom out" onClick={() => onZoomBy?.(0.8)} />
         <ControlGroup className="min-w-0 flex-1" aria-label="Zoom" min={10} max={800} step={1} value={Math.min(800, Math.max(10, zoom))} formatValue={(v) => `${v}%`} onChange={(next) => onZoomBy?.(next / zoom)} readout="text"><ControlSlider /></ControlGroup>
@@ -51,6 +51,6 @@ export default function WindowNavigator({ zoom = 100, onZoomBy, src, ratio = 1, 
           )}
         </div>
       </div>
-    </WindowPane>
+    </PopoverPanel>
   )
 }

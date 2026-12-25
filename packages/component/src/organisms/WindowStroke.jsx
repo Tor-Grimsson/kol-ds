@@ -1,7 +1,7 @@
 import Input from '../atoms/Input.jsx'
 import LabeledControl from '../molecules/LabeledControl.jsx'
 import TabsRow from '../molecules/TabsRow.jsx'
-import WindowPane from './WindowPane.jsx'
+import { PopoverPanel } from '../utilities/Popover.jsx'
 
 /**
  * WindowStroke — The editor's Stroke window. the editor's Stroke window (from kol-fxr's `shell/windows/WindowStroke.jsx`, plan-2026-12-08-ds-owns-the-ui
@@ -32,7 +32,7 @@ export default function WindowStroke({ value = {}, layerId, disabled = false, on
   const { weight = 0, style = 'solid', cap = 'butt', join = 'miter' } = value
   const commit = (raw) => { if (!disabled) onWeight?.(Math.max(0, Math.min(64, Number(parseFloat(raw)) || 0))) }
   return (
-    <WindowPane title="Stroke" name="stroke" onClose={onClose}>
+    <PopoverPanel variant="window" title="Stroke" name="stroke" onClose={onClose}>
       <LabeledControl horizontal label="Weight">
         <Input size="xs" key={`${layerId}-${weight}`} aria-label="Weight" defaultValue={`${weight} pt`} disabled={disabled} className="w-24"
           onBlur={(e) => commit(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()} />
@@ -40,6 +40,6 @@ export default function WindowStroke({ value = {}, layerId, disabled = false, on
       <LabeledControl horizontal label="Style"><TabsRow variant="track" choice ariaLabel="Style" tabs={off(STYLE_OPTIONS, disabled)} value={style} onChange={(s) => !disabled && onStyle?.(s)} className="w-full" /></LabeledControl>
       <LabeledControl horizontal label="Cap"><TabsRow variant="track" choice ariaLabel="Cap" tabs={off(CAP_OPTIONS, disabled)} value={cap} onChange={onCap} className="w-full" /></LabeledControl>
       <LabeledControl horizontal label="Join"><TabsRow variant="track" choice ariaLabel="Join" tabs={off(JOIN_OPTIONS, disabled)} value={join} onChange={onJoin} className="w-full" /></LabeledControl>
-    </WindowPane>
+    </PopoverPanel>
   )
 }

@@ -6,7 +6,7 @@ import useInViewAttention from '../hooks/useInViewAttention.js'
  * relative-import check can't see). */
 
 /**
- * SectionCardItem — the card SectionCards is made of. Renamed from
+ * SectionCardItem — A feature card with an icon and visual. A feature card: title, icon, visual and description. Renamed from
  * CardFeatureItem 2026-08-26 (user: the composition is the card, so its parts
  * are card ITEMS); `CardFeatureItem` was its deprecated alias until 2026-12-17.
  *
@@ -16,7 +16,7 @@ import useInViewAttention from '../hooks/useInViewAttention.js'
  * `mask-image` block tinted with `currentColor` (theme-correct line-art),
  * any other string renders as a cover-fit `<img>`, a ReactNode renders
  * as-is, and no visual falls back to a large 96px `Icon` (the header's
- * `icon` name). The grid child of FeaturesCardSection.
+ * `icon` name).
  *
  * Optionally the whole card is a link. `http*` / `mailto` hrefs open in a
  * new tab; any other href renders a plain same-tab anchor with an

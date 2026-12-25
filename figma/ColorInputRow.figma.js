@@ -1,4 +1,4 @@
-// url=https://www.figma.com/design/n48kE2bJtrFjl7wxst30xH/library--kol-ds-ui?node-id=3097-11114
+// url=https://www.figma.com/design/pkH8n7uJB7rIZltD92GtFk/kol-ds-ui--library?node-id=51-63164
 // source=packages/component/src/molecules/ColorInputRow.jsx
 // component=ColorInputRow
 import figma from 'figma'

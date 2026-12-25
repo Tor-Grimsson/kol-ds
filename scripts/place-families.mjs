@@ -20,19 +20,19 @@ const idx = JSON.parse(readFileSync(join(REPO, 'showcase/src/usage/usage-index.j
 const origins = JSON.parse(readFileSync(join(REPO, 'showcase/src/usage/component-origins.json'), 'utf8'))
 
 const RULED = {
-  Dashboard: 'Candlestick DashSlotCard Histogram Legend LiveCard LiveDot ProportionBar ScatterPlot WeeklyBars ChessHero',
-  Workbox: 'KanbanColumn TaskCard ProjectCard TaskRow SizeChip ValueField PeriodNav TopControlsBar FooterStrip RailFlyout CalendarDay CalendarWeek CalendarMonth CalendarTimeline',
+  Dashboard: 'Histogram Legend ProportionBar ScatterPlot ChessHero',
+  Workbox: 'KanbanColumn TaskCard TaskRow SizeChip ValueField',
   Chess: 'ChessBoardWithSidebar VariationTree',
-  Timeline: 'CurveOverlay FunctionPlot SelectionMeasure TimeStrip',
+  Timeline: 'FunctionPlot SelectionMeasure TimeStrip',
   Media: 'MediaLibraryProvider',
   Docs: 'DocsSearchField ProsePreview',
-  Website: 'WebsiteNavbar WebsiteFooter PortalFooter SectionFooter',
+  Website: 'WebsiteNavbar WebsiteFooter SectionFooter',
   Core: 'Toast PasswordInput CollectionTable RecordManager',
   Showcase: 'SpecimenDisplay SpecimenFontCard SpecimenFontSheet SpecimenFooterGroup SpecimenHeader SpecimenRamp SpecimenRampRow SpecimenRampSection SpecimenSample SpecimenSheet',
 }
 const BY_HAND = {
-  Core: 'SettingsColophon SettingsLinks SettingsScaffold SettingsSwitch TabStrip NavRail SectionSplit RailTabs CanvasFrame ShellSearchOverlay Layout PageShell ResizeHandle RouteLoader ScrollToTop SettingsChoice ShortcutsOverlay SortableGrid',
-  Editor: 'CanvasEditor CanvasStudio Bezier LayerStack InspectorRail EditorRightRail SceneBreadcrumb ZoomReadout EffectScreen EyedropPick AlignmentGrid',
+  Core: 'SettingsColophon SettingsLinks SettingsScaffold SettingsSwitch TabStrip NavRail SectionSplit CanvasFrame ShellSearchOverlay PageShell Resizable RouteLoader SettingsChoice ShortcutsOverlay SortableGrid',
+  Editor: 'CanvasEditor CanvasStudio Bezier LayerStack InspectorRail EditorRightRail EffectScreen EyedropPick AlignmentGrid',
   Website: 'FeaturesCardSection BentoCard CardFeatureItem CtaGlobal FullBleedHero FeatureSplit',
 }
 const byHand = {}

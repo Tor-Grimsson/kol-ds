@@ -33,7 +33,7 @@ The parts, pictured in both Styles: [[../03-components/families/09-website|Websi
 The CMS content system — the two Sanity streams `/stack` (blog editorial) and `/work` (portfolio) — lifted out of `kol-component` into one package because they share a content model and version on their own cadence.
 
 ```js
-import { StackHero, ArticleHeader, PortableTextRenderer, portableTextComponents, createPortableTextComponents, StickyNavCard } from '@kolkrabbi/kol-content'
+import { portableTextComponents, createPortableTextComponents, StickyNavCard } from '@kolkrabbi/kol-content'
 ```
 
 ## Component index
@@ -42,14 +42,8 @@ import { StackHero, ArticleHeader, PortableTextRenderer, portableTextComponents,
 
 | Component | What it is |
 |-----------|-----------|
-| `StackHero` | full-bleed article hero (`variant` `default` / `tall`) |
-| `ArticleHeader` | masthead — tags, title, `AuthorLine`, meta, excerpt, hero image |
-| `AuthorLine` | author cluster (Avatar + name + role), standalone |
 | `ArticleCard` | blog card family — `size` `hero` / `default` / `mini` |
-| `PortableTextRenderer` (+ `slugify`) | portable-text body → 10 block types + inline `link` / `segmentTitle` marks; `variant` `article` (default, `.kol-prose`) · `research` · `site`, MarkdownPage's map (kol-framework `markdownVariants.js`) |
 | `portableTextComponents` · `createPortableTextComponents({ imageUrl })` · `StickyNavCard` | kolkrabbi.io's /stack article renderer, carried verbatim (kol-content 0.15.0): the map for `@portabletext/react` over Sanity's real blocks, the image source a prop so no Sanity client lives in the package, and the scroll-spy card |
-| `ShareButtons` | share bar — copy-link + X / LinkedIn / email |
-| `SourcesReferences` | end-of-article sources / references block |
 
 ### Work (portfolio / project)
 
@@ -58,7 +52,6 @@ import { StackHero, ArticleHeader, PortableTextRenderer, portableTextComponents,
 | `WorkViewToggle` | Shelf ⇄ List view switch. Deprecated 2026-12-20: `ToggleGroup` |
 | `WorkCard` | project card (3D-tilt hover), 3 sizes |
 | `WorkListItem` | conservative list row |
-| `ParallaxShelf` | embla-driven horizontal shelf |
 
 ## Data boundary
 
@@ -66,8 +59,8 @@ import { StackHero, ArticleHeader, PortableTextRenderer, portableTextComponents,
 
 ## Consumer notes
 
-- Shared primitives stay in `kol-component` — `ContentFilters`, `DropdownTagFilter`, `ShellSearchOverlay`, `GalleryCarousel`, `Avatar`, `Tag`. This package depends on them.
-- **CSS** in `@kolkrabbi/kol-theme` (`.kol-prose` + component sheets). Peer: `gsap`; dep: `embla-carousel-react`.
+- Shared primitives stay in `kol-component` — `ContentFilters`, `DropdownTagFilter`, `ShellSearchOverlay`, `Avatar`, `Tag`. This package depends on them.
+- **CSS** in `@kolkrabbi/kol-theme` (`.kol-prose` + component sheets). Peer: `gsap`.
 - Vite + Tailwind v4 consumer (`@source "…/node_modules/@kolkrabbi/kol-content/src"` — Tailwind skips `node_modules`, or the utilities never generate).
 - No auto text-transform — strings render in their authored case (KOL rule).
 - Live: `showcase/src/sets/stack-blog.jsx` · `work-portfolio.jsx`.

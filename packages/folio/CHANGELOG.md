@@ -1,5 +1,25 @@
 # @kolkrabbi/kol-folio
 
+## 0.19.0 — 2026-12-25
+
+- BREAKING: `CommandPalette`, `Rich` and `ToolRow` are no longer exported; `Folio` draws them. The text helpers, `menuItems`, `barMenus` and `mainMenus` stay (`docs/operations/01-release/04-retirements.md`).
+- FolioDashboard's bar is a RailHeader, a TabsRow and a Button, its project a Card and its footer a StatusBar. The props are the same.
+- Needs kol-component 0.465.0, kol-shell 0.181.0, kol-framework 0.92.0 and kol-dashboards 0.28.0.
+
+## 0.18.2 — 2026-12-25
+
+- The browser is drawn in kol-shell's `CatalogFrame`; nothing draws differently. Needs kol-shell 0.180.0.
+
+## 0.18.1 — 2026-12-21
+
+- The resume parts carry no narration comments; nothing draws differently.
+
+## 0.18.0 — 2026-12-21
+
+- **The resume builder ships here** (FolioResumeToggleCheckbox). kol-resume 0.3.0 moved in from kol-branding as `@kolkrabbi/kol-folio/resume`, with `/resume/vite` (`kitExportPlugin`), `/resume.css` and the `kol-resume-pdf` bin; the API is unchanged. kol-folio no longer depends on `@kolkrabbi/kol-resume`, whose `ToggleCheckbox` import broke every clean install against kol-component 0.460.0.
+- The builder asks for kol-component's current names: `Checkbox`, `ToggleGroup` for the language and letter pickers, and `aria-expanded` on the Options button. No old-name warnings.
+- Optional peer `puppeteer-core` >=22.0.0, for the PDF bin only.
+
 ## 0.17.0 — 2026-12-21
 
 - The front and the two readers, built to his pictures (docs/documentation/09-apps/01-folio/10-design-reference.md): `/` opens on the Watercooler head, then The Library with Pick up where you left off, Fresh on the shelf, All documents and the Reference desk (`FolioLibrary.jsx`); a book of chapters opens in the ebook reader (Contents, Through the book, highlights and reading notes, the cover, Originals, the tick rail), a document of one chapter in the article reader (lede, byline, lead image, In this article, The idea in brief). Both end on Stay a little longer: the books it links to, the books linking to it, then shared tags (`related.js`). The reading position comes back after a reload. Every part carries a `data-part`; `src/parts.check.mjs` fails, naming the part, when one goes missing (gate `folio-parts` in `pnpm validate`).

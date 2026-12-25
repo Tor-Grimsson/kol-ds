@@ -1,11 +1,11 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
-import { AppItemMenuProvider, Button, CanvasStudio, ContentCard, ContentFilters, ContentRow, Divider, IconFrame, SectionText, SECTION_TEXT_LEVELS, useMediaQuery } from '@kolkrabbi/kol-component'
+import { useCallback, useRef, useState } from 'react'
+import { AppItemMenuProvider, Button, CanvasStudio, ContentCard, ContentFilters, ContentRow, Divider, IconFrame, SectionText, SECTION_TEXT_LEVELS, ZoomBar, useMediaQuery } from '@kolkrabbi/kol-component'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import PageShell from './PageShell.jsx'
 import CatalogGrid from './CatalogGrid.jsx'
 import { warnJsx } from './warnJsx.js'
 
-/* taxonomy-ok: organism — nests PageShell / CatalogGrid (relative) + kol-component's ContentFilters, ContentCard, ContentRow, CanvasStudio, PageHeader */
+/* taxonomy-ok: organism — nests PageShell / CatalogGrid (relative) + kol-component's ContentFilters, ContentCard, ContentRow, CanvasStudio, SectionText, ZoomBar */
 
 /**
  * StudioCreate — A catalog of parts beside a case. monitor's `CreatePage` made once
@@ -15,7 +15,7 @@ import { warnJsx } from './warnJsx.js'
  * the parts view; the dot grid over the whole page, under the chrome; an editable masthead (the case's name and
  * description — the pencil in the filter row opens them); `ContentFilters` with the view strip CASE ⇄ PARTS, the parts
  * view a catalog of the parts (the consumer's groups, LIST and GRID), the case view the consumer's case on
- * `CanvasStudio`; a bottom bar with the zoom readout and the consumer's case actions. What a part is, what a row is,
+ * `CanvasStudio`; a `ZoomBar` at the foot with the consumer's case actions. What a part is, what a row is,
  * and what Insert does are the consumer's — monitor's rows and HP, mirror's channel strips.
  *
  * @param {Object}   header        `{ title, subtitle, onTitleChange?, onSubtitleChange? }` — the masthead; with the
@@ -91,10 +91,6 @@ export default function StudioCreate({
     if (!view) setOwnView(resolved)
     onViewChange?.(resolved)
   }, [view, ownView, onViewChange])
-  const applyZoom = (fn) => setV((cur) => ({ ...cur, zoom: Math.min(2, Math.max(0.1, fn(cur.zoom))) }))
-  const [zoomInput, setZoomInput] = useState('100')
-  const zoomEditing = useRef(false)
-  useEffect(() => { if (!zoomEditing.current) setZoomInput(String(Math.round(v.zoom * 100))) }, [v.zoom])
 
   const exclusive = partGroups.filter((g) => g.exclusive).map((g) => g.key)
   const groups = partGroups.map(({ exclusive: _x, ...g }) => g)
@@ -199,38 +195,16 @@ export default function StudioCreate({
         />
 
         {page === 'case' && (
-          <div className="fixed flex items-center justify-between" style={{ bottom: 'calc(var(--kol-shell-bar-h, 0px) + var(--kol-shell-bar-clear, 0px) + 24px)', left: 'calc(var(--kol-shell-rail-width, 0px) + 24px)', right: 24, zIndex: 'var(--kol-z-sticky)' }}>
-            <div className="flex items-center gap-2">
-              <span onClick={() => applyZoom((z) => z - 0.1)} className="kol-helper-12 text-fg-48 hover:text-fg-96 cursor-pointer select-none">−</span>
-              <input
-                type="text"
-                inputMode="numeric"
-                value={zoomInput}
-                onFocus={(e) => { zoomEditing.current = true; e.target.select() }}
-                onChange={(e) => setZoomInput(e.target.value)}
-                onBlur={() => {
-                  zoomEditing.current = false
-                  const n = parseInt(zoomInput, 10)
-                  if (!isNaN(n)) applyZoom(() => n / 100)
-                  else setZoomInput(String(Math.round(v.zoom * 100)))
-                }}
-                onKeyDown={(e) => { if (e.key === 'Enter') e.target.blur() }}
-                className="kol-helper-12 text-fg-64 bg-transparent text-right border-none outline-none"
-                style={{ width: 32 }}
-                aria-label="Zoom"
-              />
-              <span className="kol-helper-12 text-fg-32">%</span>
-              <span onClick={() => applyZoom((z) => z + 0.1)} className="kol-helper-12 text-fg-48 hover:text-fg-96 cursor-pointer select-none">+</span>
-              {caseLink && (
-                <span style={{ marginLeft: 16 }}>
-                  {caseLink.label != null
-                    ? <span onClick={caseLink.onClick} className="kol-helper-12 text-fg-48 hover:text-fg-96 cursor-pointer select-none">{caseLink.label}</span>
-                    : (warnJsx('StudioCreate caseLink', 'Pass { label, onClick }.'), caseLink)}
-                </span>
-              )}
-            </div>
-            <div className="flex items-center gap-1">{caseActions}</div>
-          </div>
+          <ZoomBar value={v.zoom} onChange={(zoom) => setV((cur) => ({ ...cur, zoom }))} actions={caseActions} className="fixed"
+            style={{ bottom: 'calc(var(--kol-shell-bar-h, 0px) + var(--kol-shell-bar-clear, 0px) + 24px)', left: 'calc(var(--kol-shell-rail-width, 0px) + 24px)', right: 24, zIndex: 'var(--kol-z-sticky)' }}>
+            {caseLink && (
+              <span className="ml-4">
+                {caseLink.label != null
+                  ? <span onClick={caseLink.onClick} className="kol-helper-12 text-fg-48 hover:text-fg-96 cursor-pointer select-none">{caseLink.label}</span>
+                  : (warnJsx('StudioCreate caseLink', 'Pass { label, onClick }.'), caseLink)}
+              </span>
+            )}
+          </ZoomBar>
         )}
       </div>
     </PageShell>

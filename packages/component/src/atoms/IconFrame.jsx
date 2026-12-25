@@ -3,7 +3,7 @@ import { SOLO } from '../hooks/glyphLadders.js'
 import { toneClass } from '../utilities/tone.js'
 
 /**
- * IconFrame — An icon in a square, without hover or pressed states.
+ * IconFrame — An icon in a square. Without hover or pressed states.
  *
  * @param {string}                                                                 name           the icon
  * @param {'primary'|'secondary'|'accent'|'outline'|'ghost'|'nav'|'grey'|'danger'} [variant]      the look of the square

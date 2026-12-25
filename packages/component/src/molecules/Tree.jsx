@@ -7,7 +7,7 @@ const ids = (items, out = []) => {
 }
 
 /**
- * Tree — A list drawn as a tree: its rows, each step in, and the arrow that opens a row, as deep as the list goes.
+ * Tree — A list drawn as a tree. Its rows, each step in, and the arrow that opens a row, as deep as the list goes.
  *
  * A row with `children` is a folder: solid, with an arrow. Pressing a row picks it; its arrow opens it. The rows stand 8 in
  * from the list's edges, so the lit one shows its corners of 4.

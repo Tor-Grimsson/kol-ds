@@ -50,3 +50,35 @@ In the host's stylesheet, after kol-theme:
 ```
 
 Consumer contract as every KOL package: Vite and Tailwind v4. The writer shows only in a dev build (`import.meta.env.DEV`). Live: `apps/folio` in kol-ds-ui.
+
+## Resume builder
+
+A blank resume builder: a resume in three treatments, the cover, letter, portfolio and back pages, the A4 and continuous kit, and its PDF export. The person comes through `ResumeProvider`; nobody's details ship. Folio's own `/resume` uses it on the library's `resume` shelf; a host can use it alone:
+
+```jsx
+import { ResumeProvider, ResumeLibrary, ResumeSource, ResumeTreatment } from '@kolkrabbi/kol-folio/resume'
+
+<ResumeProvider person={{ BIO, SKILLS, LANGUAGES }} records={{ WORK, EDUCATION }} contact={BRAND_INFO}
+  letters={import.meta.glob('./letters/*.md', { query: '?raw', import: 'default', eager: true })}
+  portfolio={import.meta.glob('./portfolio/*.md', { query: '?raw', import: 'default', eager: true })}
+  assetUrl={(key) => `/bucket/${key}`} portrait="portraits/me.jpg" fileStem="ada-lovelace">
+  <Routes>
+    <Route path="/resume/library" element={<ResumeLibrary />} />
+    <Route path="/resume/source" element={<ResumeSource />} />
+    <Route path="/resume/t/:slug" element={<ResumeTreatment />} />
+  </Routes>
+</ResumeProvider>
+```
+
+```js
+// vite.config.js: GET /api/export builds, prints in headless Chrome and joins the PDF (needs Chrome and poppler)
+import { kitExportPlugin } from '@kolkrabbi/kol-folio/resume/vite'
+plugins: [react(), tailwindcss(), kitExportPlugin({ name: 'ada-lovelace' })]
+```
+
+```css
+@import "@kolkrabbi/kol-folio/resume.css"; /* the print rules, after kol-theme */
+```
+
+The URL-to-PDF renderer alone is the `kol-resume-pdf` bin. It moved here from `@kolkrabbi/kol-resume` 0.3.0 (kol-branding), which is retired.
+

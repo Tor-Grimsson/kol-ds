@@ -1,16 +1,12 @@
-// url=https://www.figma.com/design/n48kE2bJtrFjl7wxst30xH/library--kol-ds-ui?node-id=21-42
+// url=https://www.figma.com/design/pkH8n7uJB7rIZltD92GtFk/kol-ds-ui--library?node-id=26-2064
 // source=packages/component/src/atoms/Textarea.jsx
 // component=Textarea
 import figma from 'figma'
 
-const instance = figma.selectedInstance
-// size sm · md · lg, variant default · outline (W9 2026-11-12); filled is the default look; color is the instance's `tone` mode.
-const size = instance.getEnum('size', { "sm": "sm", "md": "md", "lg": "lg" })
-const sz = size === 'md' ? '' : ` size="${size}"`
-const dis = instance.getEnum('disabled', { "false": "", "true": " disabled" })
-const vr = instance.getEnum('outline', { "false": "", "true": ' variant="outline"' })
+// Size and look are variable modes on the instance, which Code Connect cannot read: set `size` and `variant` by hand.
+
 export default {
-  example: figma.code`<Textarea${vr}${sz} value={value} onChange={setValue}${dis} />`,
+  example: figma.code`<Textarea value={value} onChange={setValue} />`,
   imports: ["import { Textarea } from \"@kolkrabbi/kol-component\""],
   id: 'Textarea',
 }

@@ -4,7 +4,7 @@ import Button from '../atoms/Button.jsx'
 const TEXT = 'textarea, input:not([type="range"], [type="checkbox"], [type="radio"])'
 
 /**
- * ButtonExpand — A button that opens sideways to show what is in it.
+ * ButtonExpand — A button that opens sideways. A button that opens sideways to show what is in it.
  *
  * @param {string}                    icon                  the button's icon
  * @param {string}                    label                 the button's name

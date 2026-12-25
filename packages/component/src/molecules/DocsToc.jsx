@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef } from 'react'
 import useScrollSpy from '../hooks/useScrollSpy.js'
 
 /**
- * DocsToc — The headings of a page, with the one you are reading lit.
+ * DocsToc — The headings of a page. With the one you are reading lit.
  *
  * @param {Array}            toc                           `{ id, label, children }` for each heading, in order; each `id` is an element on the page
  * @param {'list'|'rail'}    [variant='list']              a list in the page's side column, or a ruler of ticks at the edge that swells under the pointer

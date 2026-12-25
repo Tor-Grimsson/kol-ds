@@ -343,8 +343,9 @@
 .kol-rail-grab--right { right: auto; left: -3.5px; }
 
 @media (prefers-reduced-motion: reduce) {
-  .kol-column-browser-resize-x::before,
-  .kol-column-browser-resize-y::before { transition: none; }
+  .kol-resizable-handle-x::before,
+  .kol-resizable-handle-y::before,
+  .kol-resizable-split { transition: none; }
 }
 
 .reveal {
@@ -423,14 +424,13 @@
 .kol-float-turn > * { transition: rotate var(--kol-float-duration) var(--kol-float-ease); }
 .kol-float-turn.is-open > * { rotate: 45deg; }
 
-.kol-more-sheet-float button,
-.kol-rail-flyout button{
+.kol-more-sheet-float button{
   transition: background-color var(--kol-float-duration) var(--kol-float-ease), color var(--kol-float-duration) var(--kol-float-ease);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .kol-float-motion, .kol-float-turn > *,
-  .kol-btn.kol-btn-float, .kol-btn.kol-float-action, .kol-more-sheet-float button, .kol-rail-flyout button{
+  .kol-btn.kol-btn-float, .kol-btn.kol-float-action, .kol-more-sheet-float button{
     animation: none;
     transition: none;
   }

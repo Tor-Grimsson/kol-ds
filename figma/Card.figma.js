@@ -1,9 +1,8 @@
-// url=https://www.figma.com/design/n48kE2bJtrFjl7wxst30xH/library--kol-ds-ui?node-id=563-19082
+// url=https://www.figma.com/design/pkH8n7uJB7rIZltD92GtFk/kol-ds-ui--library?node-id=143-6184
 // source=packages/dashboards/src/cards/Card.jsx
 // component=Card
 import figma from 'figma'
 
-const instance = figma.selectedInstance
 // float is a theme (a kol-color mode) since 2026-12-02, no longer a property
 const variant = "default"
 // `collapse-v`, `window` and `value` left with float; the set is header, body and foot slots

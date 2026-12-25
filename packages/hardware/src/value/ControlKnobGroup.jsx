@@ -13,7 +13,7 @@ const NARROW = 'w-7! px-0! [&_.kol-input-value]:text-center!'
 const UNDER = 'px-0! [&_.kol-input-value]:text-center!'
 
 /**
- * ControlKnobGroup — A ControlKnob with marks around it, or a ring that shows its value or a range.
+ * ControlKnobGroup — A ControlKnob with marks around it. Or a ring that shows its value or a range.
  *
  * Takes every prop of ControlKnob, and these. With `range`, the part between the points drags both, and between the points a full
  * turn goes from one to the other; the knob still turns past them. In a ControlGroup, a ControlKnobGroup with a `scale` has its

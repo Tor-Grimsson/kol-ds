@@ -3,7 +3,7 @@
   --kol-construction-ground: var(--kol-ui-canvas);
   --kol-construction-form: var(--kol-surface-on-primary);
   --kol-construction-line: color-mix(in srgb, var(--kol-surface-on-primary) var(--kol-ui-ruler-ink, 32%), transparent);
-  --kol-construction-accent: #d98a5f;
+  --kol-construction-accent: var(--ui-warning);
   --kol-construction-guide: color-mix(in srgb, var(--kol-construction-form) 64%, transparent);
 }
 :root:is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant])))[data-theme="light"],
@@ -11,7 +11,7 @@
   --kol-construction-ground: #eeede8;
   --kol-construction-form: #0b0d11;
   --kol-construction-line: #bdbcb5;
-  --kol-construction-accent: #a9532e;
+  --kol-construction-accent: var(--ui-warning);
   --kol-construction-guide: color-mix(in srgb, var(--kol-construction-form) 64%, transparent);
 }
 @media (prefers-color-scheme: light) {
@@ -20,7 +20,7 @@
     --kol-construction-ground: #eeede8;
     --kol-construction-form: #0b0d11;
     --kol-construction-line: #bdbcb5;
-    --kol-construction-accent: #a9532e;
+    --kol-construction-accent: var(--ui-warning);
     --kol-construction-guide: color-mix(in srgb, var(--kol-construction-form) 64%, transparent);
   }
 }

@@ -1,18 +1,12 @@
-import { CompareGrid } from '@kolkrabbi/kol-component'
 import { HubDev } from '@kolkrabbi/kol-shell'
-import { IconLoader } from '@kolkrabbi/kol-icons'
 
 export const stage = 'full'
-
-const icon = (name) => ({ size }) => <IconLoader name={name} size={size} />
-const ITEMS = ['chevron-down', 'arrow-right', 'grid'].map((n) => ({ id: n, label: n, a: icon(n), b: icon(n), state: 'same' }))
 
 export default function HubDevPreview() {
   return (
     <HubDev
       storageKey="kol-dev-tab:preview"
       tabs={[
-        { value: 'icons', label: 'ICONS', content: <CompareGrid items={ITEMS} labels={{ a: 'app', b: 'kol-icons' }} defaultSize={48} /> },
         { value: 'bench', label: 'BENCH', content: <p className="kol-mono-12 text-meta">The bench content.</p> },
       ]}
     />

@@ -1,12 +1,13 @@
 import { Component as ReactComponent, Suspense, lazy, useEffect, useState } from 'react'
 import { BrowserRouter, Navigate, Outlet, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { SiteLayout, WebsiteLayout, useWorkView } from '@kolkrabbi/kol-framework'
-import { Input, ToggleGroup, VariantsControl, useScrollSpy } from '@kolkrabbi/kol-component'
+import { Input, ToggleGroup, useScrollSpy } from '@kolkrabbi/kol-component'
 import { AppShell, ShellLayout } from '@kolkrabbi/kol-shell'
 
 import { VOYAGER } from 'layouts-fixture'
 import { PAGE_INFO } from '../../../showcase/src/nav/placements.js'
 import { loadPage, peekPage } from './pages.jsx'
+import VariantRows from './VariantRows.jsx'
 import { FRAMES, frameOf, first, groupOf, siteTree, appItems, shellRoutes } from './nav.js'
 
 const SiteHub = lazy(() => import('./site/App.jsx'))
@@ -16,12 +17,6 @@ const NoteHub = lazy(() => import('./notes/App.jsx'))
 const SearchCases = lazy(() => import('./search/App.jsx'))
 const Rails = lazy(() => import('./rails/App.jsx'))
 const folded = (C) => <Suspense fallback={<div className="min-h-dvh" />}><C /></Suspense>
-
-const CORNER = {
-  app: { top: 'calc(var(--kol-shell-page-pad, 24px) + 72px)' },
-  shell: { top: '128px', right: 'calc(var(--kol-shell-toc-w, 280px) + 24px)' },
-  website: { top: 'calc(var(--kol-nav-h) + 16px)' },
-}
 
 function PageInfo({ frame, page }) {
   const info = PAGE_INFO[page]
@@ -53,18 +48,17 @@ function Chooser() {
     return go(`/${frame}/${v}`)
   }
   return (
-    <VariantsControl
+    <VariantRows
       axes={[
         { key: 'layout', label: 'Layout', options: FRAMES.map((x) => ({ value: x.id, label: x.name })) },
         ...f.groups.map((g) => ({ key: g.id, label: g.label, options: g.pages.map((p) => ({ value: p, label: p })) })),
       ]}
       value={{ layout: frame, ...(group ? { [group.id]: page } : null) }}
       onChange={onChange}
-      style={{ zIndex: 70, ...CORNER[frame] }}
-      className={frame === 'site' ? 'max-md:!top-[72px]' : ''}
+      className="p-6"
     >
       <PageInfo frame={frame} page={page} />
-    </VariantsControl>
+    </VariantRows>
   )
 }
 
@@ -100,14 +94,17 @@ function Page() {
   if (page?.startsWith('~')) { const g = f?.groups.find((x) => x.id === page.slice(1)); return <Navigate to={g ? `/${frame}/${g.pages[0]}` : first(FRAMES[0])} replace /> }
   if (!f?.pages.includes(page)) return <Navigate to={f ? first(f) : first(FRAMES[0])} replace />
   const { name, entry } = shown
-  if (!entry) return <div className="min-h-dvh" />
+  if (!entry) return <div className="min-h-dvh"><Chooser /></div>
   const { Component, note } = entry
   return (
-    <Guard name={name}>
+    <>
+      <Chooser />
+      <Guard name={name}>
       <div data-layouts-page={name} data-frame={f.name}>
         {Component ? <Component /> : <p className="kol-sans-body-02 text-meta max-w-prose p-8">{note}</p>}
       </div>
-    </Guard>
+      </Guard>
+    </>
   )
 }
 
@@ -150,7 +147,6 @@ function WorkTools() {
 }
 
 function Website({ f }) {
-  const { pathname } = useLocation()
   const name = VOYAGER.brand.meta.name
   return (
     <WebsiteLayout
@@ -163,7 +159,7 @@ function Website({ f }) {
       tools={{ routes: ['/website/ContentCollection'], node: <WorkTools /> }}
       cursor
     >
-      <main id="main" style={{ paddingTop: pathname.endsWith('/SiteHero') ? 0 : 'var(--kol-nav-h)' }}><Outlet /></main>
+      <main id="main" style={{ paddingTop: 'var(--kol-nav-h)' }}><Outlet /></main>
     </WebsiteLayout>
   )
 }
@@ -180,7 +176,7 @@ function Frame() {
 }
 
 function Root() {
-  return <><Frame /><Chooser /></>
+  return <Frame />
 }
 
 export default function App() {

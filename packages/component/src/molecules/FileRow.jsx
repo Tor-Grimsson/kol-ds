@@ -3,7 +3,7 @@ import Button from '../atoms/Button.jsx'
 import TreeRow from './TreeRow.jsx'
 
 /**
- * FileRow — One folder or file in a list of files: Tree's row with the file's columns in it and its menu beside it.
+ * FileRow — One folder or file in a list. One folder or file in a list of files: Tree's row with the file's columns in it and its menu beside it.
  *
  * Every folder is solid. The row is the press and the drag; the space around it starts a marquee.
  *

@@ -1,8 +1,8 @@
 import { forwardRef } from 'react'
-import { PanelShell } from '../utilities/Popover.jsx'
+import { PopoverShell } from '../utilities/Popover.jsx'
 
 /**
- * ModalShell — The window every dialog draws: a header, a body that scrolls and a row of buttons.
+ * ModalShell — The window every dialog draws. A header, a body that scrolls and a row of buttons.
  *
  * @param {ReactNode}                    [title]      the heading; with it, or with `onClose`, `leading`, `actions` or `width`, the shell draws the whole window
  * @param {Function}                     [onClose]    shows the close button and is called by it
@@ -24,7 +24,7 @@ const VARIANTS = {
 const ModalShell = forwardRef(function ModalShell(props, ref) {
   if (props.title != null || props.leading || props.actions || props.onClose || props.width != null) {
     const { variant, ...shell } = props // eslint-disable-line no-unused-vars
-    return <PanelShell ref={ref} {...shell} />
+    return <PopoverShell ref={ref} {...shell} />
   }
   const { variant = 'lift', header, footer, className = '', style, children, ...rest } = props
   const look = VARIANTS[variant] ?? VARIANTS.lift

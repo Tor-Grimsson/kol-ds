@@ -3,7 +3,6 @@ import {
   GridCard,
   DashMetricCard,
   DashChartCard,
-  DashTableCard,
   DashStackedBarCard,
   LineChart,
   DonutChart,
@@ -11,6 +10,7 @@ import {
   Heatmap,
   formatPercent
 } from '@kolkrabbi/kol-dashboards'
+import { Table } from '@kolkrabbi/kol-component'
 
 const GREEN = 'var(--kol-palette-green)'
 const RED = 'var(--kol-palette-red)'
@@ -188,52 +188,52 @@ export const StatsDashboard = ({ stats }) => (
       </GridCard>
 
       <GridCard id="stat-open-white" span="2x2">
-        <DashTableCard
+        <DashChartCard
           title="Openings as White"
           subtitle="most played families"
-          rows={stats.openings.white.played}
-          columns={OPENING_COLUMNS}
           footer={
             stats.openings.white.best
               ? `best score: ${stats.openings.white.best.family} — ${formatPercent(stats.openings.white.best.scorePct)} over ${stats.openings.white.best.games} games`
               : undefined
           }
-        />
+        >
+          <Table columns={OPENING_COLUMNS} rows={stats.openings.white.played} />
+        </DashChartCard>
       </GridCard>
       <GridCard id="stat-open-black" span="2x2">
-        <DashTableCard
+        <DashChartCard
           title="Openings as Black"
           subtitle="most played families"
-          rows={stats.openings.black.played}
-          columns={OPENING_COLUMNS}
           footer={
             stats.openings.black.best
               ? `best score: ${stats.openings.black.best.family} — ${formatPercent(stats.openings.black.best.scorePct)} over ${stats.openings.black.best.games} games`
               : undefined
           }
-        />
+        >
+          <Table columns={OPENING_COLUMNS} rows={stats.openings.black.played} />
+        </DashChartCard>
       </GridCard>
 
       {stats.namedOpenings.map((o) => (
         <GridCard key={o.key} span="2x2">
-          <DashTableCard
+          <DashChartCard
             title={o.label}
             subtitle={`as ${o.side}, ${o.mine.games.toLocaleString()} games, ${formatPercent(o.mine.scorePct)}, as classified, transpositions included`}
-            rows={o.variations}
-            columns={VARIATION_COLUMNS}
             footer={bandTrend(o)}
-          />
+          >
+            <Table columns={VARIATION_COLUMNS} rows={o.variations} />
+          </DashChartCard>
         </GridCard>
       ))}
 
       <GridCard id="stat-opponents" span="2x2">
-        <DashTableCard
+        <DashChartCard
           title="Most frequent opponents"
           subtitle={`${stats.opponents.unique.toLocaleString()} unique opponents`}
-          rows={stats.opponents.frequent}
-          columns={OPPONENT_COLUMNS}
           footer={stats.opponents.bestMatchup && `best matchup ${stats.opponents.bestMatchup?.username} ${recordCell(stats.opponents.bestMatchup)}, worst ${stats.opponents.worstMatchup?.username} ${recordCell(stats.opponents.worstMatchup)} (min 5 games)`}
-        />
+        >
+          <Table columns={OPPONENT_COLUMNS} rows={stats.opponents.frequent} />
+        </DashChartCard>
       </GridCard>
       <GridCard id="stat-activity" span="2x2">
         <DashChartCard

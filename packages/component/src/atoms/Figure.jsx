@@ -1,10 +1,13 @@
+import { getEmbedUrl } from '../utilities/embedUrl.js'
+
 /**
- * Figure — A picture or a video in a long text, with a label over it and a caption under it.
+ * Figure — A picture or video in a long text. A picture or a video in a long text, with a label over it and a caption under it.
  *
  * @param {ReactNode} [children]       what fills the frame
  * @param {string}    [label]          a small line over the frame
  * @param {string}    [caption]        a line under the frame
  * @param {string}    [aspect='5/3']   the frame's shape; `''` lets the content set its height
+ * @param {Object}    [media]          a video in the frame, in place of `children`: `{ url, file, poster, autoplay, muted, controls, loop }`; `url` is a YouTube or Vimeo address, `file` a video's
  * @param {string}    [src]            a picture by its address, in place of `children`, drawn at its own shape
  * @param {string}    [alt]            the picture in words, with `src`
  * @param {number}    [width]          the picture's width in pixels, with `src`
@@ -34,6 +37,42 @@ function FigureImage({ src, alt, caption, width }) {
   )
 }
 
+function FigureVideo({ media, label, caption, ...props }) {
+  const { url, file, poster, autoplay = false, muted = false, controls = true, loop = false } = media
+  const embedSrc = getEmbedUrl(url)
+  if (!embedSrc && !file) return null
+  return (
+    <FigureDefault label={label} caption={caption} {...props}>
+      {embedSrc ? (
+        <iframe
+          src={embedSrc}
+          title={label || caption || 'Embedded video'}
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowFullScreen
+          className="w-full h-full"
+          style={{ border: 0 }}
+        />
+      ) : (
+        <video
+          src={file}
+          poster={poster}
+          controls={controls}
+          controlsList="nodownload noplaybackrate noremoteplayback"
+          autoPlay={autoplay}
+          loop={loop}
+          muted={autoplay ? true : muted}
+          disablePictureInPicture
+          disableRemotePlayback
+          playsInline
+          className="w-full h-full object-cover"
+          style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+        />
+      )}
+    </FigureDefault>
+  )
+}
+
 export default function Figure(props) {
+  if (props.media) return <FigureVideo {...props} />
   return props.src != null ? <FigureImage {...props} /> : <FigureDefault {...props} />
 }

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import AppShell from './AppShell.jsx'
 import HubHome from './HubHome.jsx'
+import HubLanding from './HubLanding.jsx'
 import HubSettings from './HubSettings.jsx'
 import HubSettingsRail, { hubThemeToggle } from './HubSettingsRail.jsx'
 import HubDev from './HubDev.jsx'
@@ -8,7 +9,7 @@ import { warnJsx } from './warnJsx.js'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import { Avatar, CommandOverlay, MediaLibrary, ModalProvider, RAIL_PRESETS, ShortcutsOverlay, railShortcuts, shortcutInScope, useModal } from '@kolkrabbi/kol-component'
 
-/* taxonomy-ok: organism — nests AppShell / HubHome / HubSettings / HubSettingsRail / HubDev (relative) + kol-component's CommandOverlay */
+/* taxonomy-ok: organism — nests AppShell / HubHome / HubLanding / HubSettings / HubSettingsRail / HubDev (relative) + kol-component's CommandOverlay */
 
 /**
  * AppHub — An app's shell and hub in one. Shell + Hub in one call; the app passes its Tool as children (the app anatomy,
@@ -53,6 +54,8 @@ import { Avatar, CommandOverlay, MediaLibrary, ModalProvider, RAIL_PRESETS, Shor
  *                              `filterGroups`, `views`, …; HubHomeContract 2026-10-23: the Hub draws every card).
  *                              OPT-IN (apps review 2026-09-29): no `home`, no Home page — `homePath` renders the
  *                              tool and the mark goes there (media-hub: the column browser IS the app).
+ *                              `home.stage`, `home.signedOut`, `home.chromes` and `home.signedOutActions` go to HubLanding, the page
+ *                              shown when nobody is signed in: `signedOut` says so, else a `stage` with no files does.
  *                              `home.railHidden` (HubSignedOutGutterAndSeams, 2026-10-29): the rail starts hidden on Home —
  *                              unset, it does while Home is signed out; `\` brings it back, signing in returns it
  * @param {Array}    walkthrough  the steps Home's Walkthrough button opens
@@ -87,7 +90,7 @@ import { Avatar, CommandOverlay, MediaLibrary, ModalProvider, RAIL_PRESETS, Shor
  *                              foot, opening `MediaLibrary variant="picker"` (the column browser with the preview pane,
  *                              Cancel and Use — mirror's) over `client` (kol-media-client's shape, or the media
  *                              fixture's). OPT-IN: no `media`, no row
- * @param {Object}   phoneNav   `{ more: (defaults) => rows }` — the phone pill's More sheet, edited by the app (HubAppOwnsItsRows).
+ * @param {Object}   phoneNav   `{ more: (defaults) => rows }` — the rows after the phone bar's first four, edited by the app (HubAppOwnsItsRows).
  *                              With `home.menu` · `home.signedOutActions` · `shell.foot`, the four places the Hub draws
  *                              rows: each takes a function of its default rows, `{ icon, label, onPress | path, avatar? }`
  * @param {Object}   signIn     `{ signedIn, user?, onProfile?, onPress, account?, page? }` — the user row at the rail's foot. OPT-IN: no
@@ -97,7 +100,7 @@ import { Avatar, CommandOverlay, MediaLibrary, ModalProvider, RAIL_PRESETS, Shor
  *                              `/signin`, frame C). Signed in, nothing changes
  *                              `form` (FloatingStyleAndSignInDemos, kol-fxr 2026-10-30, canvas Round 3): AccountForm's props
  *                              `{ title, fields, okLabel, footer, onSubmit, check? }` — signed out, every Sign in opens the sign-in
- *                              column over Home on a desk and the style-B box on a phone (HubHome `signInForm`), going Home first
+ *                              column over Home on a desk and a floating box on a phone (HubLanding `signInForm`), going Home first
  *                              from anywhere else. It wins over `page`
  *                              `account: { sections, content?, footer? }` (SettingsAccountTab, kol-fxr 2026-10-29 — *"why isnt
  *                              account just in settings in account tab?"*): an Account tab, first in the settings rail while
@@ -283,7 +286,7 @@ function HubFrame({
   const devOn = !!dev && (dev.always || !!import.meta.env?.DEV)
   const devPath = dev?.path ?? '/dev'
   const { path: _dp, always: _da, ...devProps } = dev ?? {}
-  const barOn = ['bar', 'pill', 'floats'].includes(shell?.touch ?? RAIL_PRESETS.app.phone)
+  const barOn = ['bar', 'pill'].includes(shell?.touch ?? RAIL_PRESETS.app.phone)
   const onHome = home && currentPath === homePath
   const accountAction = signIn?.signedIn && (signIn.user || signIn.account || signIn.onProfile)
     ? { label: signIn.user?.name ?? 'Account', icon: 'user', avatar: signIn.user?.avatar, onPress: () => askSignIn() }
@@ -295,7 +298,7 @@ function HubFrame({
   ] : []
   const homeActions = onHome && barOn && typeof home.menu === 'function' ? home.menu(homeDefaults) ?? [] : homeDefaults
   const signedOutHome = onHome && (home.signedOut ?? (home.stage != null && !(home.files?.length)))
-  const { railHidden: railHiddenOpt, ...homeData } = home ?? {}
+  const { railHidden: railHiddenOpt, signedOut: _so, stage, chromes, signedOutActions, ...homeData } = home ?? {}
   const railHidden = !!onHome && (railHiddenOpt ?? signedOutHome)
   const signInAction = signIn && !signIn.signedIn ? { label: 'Sign in', icon: 'user', onPress: () => askSignIn() } : undefined
   const dockMore = () => [...rows, ...bottom.map((r) => ({ ...r, icon: r.icon === ACCOUNT_GLYPH ? 'user' : r.icon, foot: true }))]
@@ -333,10 +336,13 @@ function HubFrame({
     if (pressed[path]) { pressed[path](); return }
     return onNavigate?.(path, ...rest)
   }
-  const page = onHome
-    ? <HubHome app={app} iconComponent={iconComponent} walkthrough={walkthrough} {...homeData} touring={touring} onTouringChange={setTouring} actionsInBar={barOn} signInAction={signInAction} accountAction={accountAction}
+  const page = signedOutHome
+    ? <HubLanding app={homeData.app ?? app} iconComponent={homeData.iconComponent ?? iconComponent} walkthrough={homeData.walkthrough ?? walkthrough} action={homeData.action} stage={stage} chromes={chromes}
+      touring={touring} onTouringChange={setTouring} actionsInBar={barOn} signInAction={signInAction} signedOutActions={signedOutActions}
       signInForm={signIn?.form && !signIn.signedIn ? { ...signIn.form, open: formOpen, onClose: () => setFormOpen(false) } : undefined}
-      dockMore={signedOutHome ? dockMore() : undefined} />
+      dockMore={dockMore()} />
+    : onHome
+    ? <HubHome app={app} iconComponent={iconComponent} walkthrough={walkthrough} {...homeData} touring={touring} onTouringChange={setTouring} actionsInBar={barOn} accountAction={accountAction} />
     : settingsPage && currentPath === settingsPath
       ? <HubSettings app={app} shortcuts={shortcuts} themeToggle={toggle} filters={settingsFilters} {...settingsProps} drawer={settingsProps.drawer ?? true} />
       : devOn && (currentPath === devPath || currentPath?.startsWith(`${devPath}/`))
@@ -366,12 +372,12 @@ function HubFrame({
     <AppShell
       items={rows}
       bottomItems={bottom}
-      barItems={signedOutHome && home.chromes?.length ? home.chromes.map((c) => ({ id: c.label, label: c.label, icon: c.icon, onPress: c.onPress, sub: c.sub })) : barItems}
+      barItems={signedOutHome && home.chromes?.length ? home.chromes.map((c) => ({ id: c.label, label: c.label, icon: c.icon, onPress: c.onPress })) : barItems}
       barActions={homeActions}
       phoneNav={(() => {
         const sheet = [...rows, ...bottom.map((r) => ({ ...r, icon: r.icon === ACCOUNT_GLYPH ? 'user' : r.icon, foot: true }))]
-        if (typeof phoneNavEdit?.more === 'function') return { sheetItems: asRows(phoneNavEdit.more(sheet)), moreKeepsOpen: signedOutHome || undefined }
-        return signedOutHome && home.chromes?.length ? { sheetItems: sheet, moreKeepsOpen: true } : undefined
+        if (typeof phoneNavEdit?.more === 'function') return { sheetItems: asRows(phoneNavEdit.more(sheet)) }
+        return signedOutHome && home.chromes?.length ? { sheetItems: sheet } : undefined
       })()}
       logomark={app.logomark ? { svgUrl: app.logomark, title: app.name } : undefined}
       currentPath={currentPath}

@@ -118,84 +118,78 @@ const off = (names, why) => Object.fromEntries(names.split(/\s+/).filter(Boolean
 
 /** Parts deliberately not on the new showcase, each with its reason. */
 export const OFF_SHOWCASE = {
-  ...off('ToolRailSlot', 'the old name of a ToolSplit with no menu, kept for one release'),
+  ...off('BadKey', 'kol-pulse: the error a refused key throws; a terminal program, nothing to draw'),
+  ...off('TuiTable Meter', 'kol-terminal\'s TUI parts the home screen does not draw; on the demo page /demo/terminal (plan-2026-12-21-kol-terminal 7.0)'),
   ...off('A4Pages', 'a print part: content over A4 sheets, drawn by Folio\'s Resume and kol-branding\'s kit preview'),
-  ...off(`ConstructionForm ConstructionFrameLine ConstructionGuide ConstructionAnchor ConstructionDimension ConstructionUnitBlock
-    CurveOverlay IconPlate KeylineGuide FpsChip CodeCell CropOverlay OverlayShapeHandles OverlayGradientHandles OverlayLineSwell
-    OverlayKineticElement OverlaySoftforms OverlayLetterTool OverlayCropChip FindBar StatusBar SelectionOverlay PageControls FieldRow
-    StatusChip SpectrumControls WheelTriangle SpectrumGrid CompareGrid DocumentEditor CanvasStudio EditorShell TimeSet WindowFrame
-    WindowGenerator SettingsDisclosure WindowPane WindowExport MotionWindow WindowColorModes ModalColorModes WindowFile WindowAssets
+  ...off(`ConstructionForm ConstructionFrameLine ConstructionAnchor ConstructionDimension ConstructionUnitBlock
+    IconPlate KeylineGuide FpsChip CodeCell CropOverlay OverlayShapeHandles OverlayLineSwell
+    OverlayKineticElement OverlaySoftforms OverlayLetterTool OverlayCropChip FindBar StatusBar SelectionOverlay PageControls
+    StatusChip WheelTriangle DocumentEditor CanvasStudio EditorShell TimeSet WindowFrame
+    WindowGenerator WindowExport MotionWindow WindowColorModes ModalColorModes WindowFile WindowAssets
     WindowColor WindowSwatches WindowVersions WindowSaveAs WindowBatchExport WindowLayerEffects WindowBaking DeckSections TemplateWindow
-    WindowNewSlide PresentChrome TunerScreenChrome WindowExportFrame GlyphCell GlyphArt RailResize RailResizeSplit EditBar FontBar
-    StrokePanel FontWindow TypeScreenChrome TypeInfoLetter TypeInfoSelection RailRecipe WindowHistory WindowNavigator WindowOutput
+    WindowNewSlide WindowNew PresentChrome WindowExportFrame GlyphCell GlyphArt RailResize RailResizeSplit EditBar FontBar
+    FontWindow TypeScreenChrome TypeInfoLetter TypeInfoSelection RailRecipe WindowHistory WindowNavigator WindowOutput
     WindowStroke ModalRollScopes StepPicker EntryScreen CategoryScreen EffectScreen SourceScreen RailRandomiser WindowLineSwell
-    LineSwellSettings PopoverStroke PopoverEffect PopoverStyles PopoverTypeSettings RailFind RailFile RailSchema PresentFrame
+    LineSwellSettings PopoverEffect PopoverStyles PopoverTypeSettings RailFind RailFile RailSchema PresentFrame
     RailPosition RailLayout RailAppearance RailHeaderActions RailPaintField RailForms RailCameraPoses RailEffectRow LeftRail
-    RailPill RailTweaks KineticPanel EffectBody StackCards EffectChips EffectSourceCard RailModules RailRack HomeRail SearchPopover
-    FolderCard TooltipMobile RailSwitcher SwitcherTools MediaPicker`,
+    RailPill RailTweaks KineticPanel EffectBody StackCards EffectChips EffectSourceCard RailModules RailRack HomeRail
+    FolderCard RailSwitcher SwitcherTools MediaPicker`,
   'a part of the design tools or of kol-fxr\'s screens taken into KOL; it comes with the tools, after Core (plan 2.53)'),
-  ...off(`AnimatedTitle AssetGrid SectionHeader ExitPreview ProsePreview TiltCard SectionCardItem ContentCard ContentRow ContentCollection
-    GalleryCarousel AsciiCursor GrowthLineStage SectionSplit SectionCards SectionCta SectionFaq SectionNewsletter FlipCard ProfileCard
-    Graphic LiveDot SpecList Chip VariantsControl SizeOrDownload`,
+  ...off(`AnimatedTitle AssetGrid ProsePreview TiltCard SectionCardItem ContentCard ContentRow ContentCollection
+    AsciiCursor GrowthLineStage SectionSplit FlipCard ProfileCard
+    SpecList SizeOrDownload`,
   'a website or content part (kol-website and the site layouts); Blocks shows whole layouts, not these (plan 3.2)'),
-  ...off(`MediaLibrary MediaInspector MediaLibraryExplorer SettingsMulti SettingsChipRow Kanban SortableGrid CollectionTable CalendarDay
-    CalendarWeek CalendarMonth CalendarTimeline ShortcutsOverlay NavRail`,
+  ...off(`MediaLibrary MediaInspector SettingsMulti Kanban SortableGrid CollectionTable
+    ShortcutsOverlay NavRail`,
   'an app\'s own panel or rail (media library, settings, boards, collections, the nav rail, the older calendar views); the apps draw it'),
-  ...off('SettingsAccount MediaTileGallery',
+  ...off('SettingsAccount',
     'a layout\'s own part: Blocks drew it in its settings window and media grid until Blocks kept the two sidebars only (plan-2026-12-20-menu-parts 4.4); the apps draw it'),
-  ...off(`MobileScreen MobileNavBar MobileSettingsRow MobileLargeTitle MobileThumbnail MobileSectionHeader MobileEmptyState MobileTitlePill
-    MobileFileRow MobileFileCard MobileNotification MobileAnnouncementCard`,
+  ...off(`MobileScreen MobileNavBar MobileSettingsRow MobileLargeTitle MobileThumbnail MobileSectionHeader MobileTitlePill
+    MobileFileRow MobileNotification MobileAnnouncementCard`,
     'a phone app\'s own screen part; the phone apps draw it, PhoneRail shows the phone\'s rail'),
-  ...off('MenuHead MenuFilter RailHint RailActions RailNav',
+  ...off('MenuFilter RailHint RailNav',
     'a member of a part on the showcase (Menu, Rail) that none of its examples uses yet'),
-  ...off('RailSlotProvider ErrorBoundary Slot ConstructionScale MediaLibraryProvider AppItemMenuProvider ChessControlsProvider TagModeProvider WorkViewProvider CursorProvider RouteLoader',
+  ...off('RailSlotProvider Slot ConstructionScale MediaLibraryProvider AppItemMenuProvider ChessControlsProvider TagModeProvider WorkViewProvider CursorProvider RouteLoader',
     'a context, provider, loader or slot: draws nothing of its own'),
-  ...off('EmblaNav', 'the arrows and dots of the carousels; drawn by Carousel and SectionHero'),
-  ...off('IconToggle ViewToggle',
-    'an old name kept for the repos that still import it (published kol-styleguide 0.33.0 for the toggles); Bezier and Toggle are shown'),
   ...off(`ChessAnalysisLayout ChessBoard ChessBoardWithControls ChessBoardWithSidebar ChessBoardFullscreen ChessSidebar GameArchiveTable
     NotationPanel PlaybackControls VariationTree AlternativeControlsMock SetupPanel PiecePalette GamePicker GamePaste MaterialSummary
     ChessEval ChessOpeningStrip ChessReviewSummary ChessClock ChessAutopsyRow ChessPiece ChessHero`,
   'kol-chess: the chess app\'s board, panels and analysis; apps/chess draws them'),
-  ...off('StackHero ArticleHeader PortableTextRenderer AuthorLine ShareButtons SourcesReferences ParallaxShelf',
-    'kol-content: blog and portfolio parts; kol-website draws them'),
-  ...off(`DashMetricCard DashStackedBarCard DashChartCard DashListCard DashFeaturedCard DashAlertCard DashSlotCard DashTableCard RankedList
-    DetailsOverlay ChangeBadge DeltaBadge Behaviours GoalsTable ColorKey RecordsTable SectionHead TaskCard SourceCard CaptureCard
-    KanbanColumn ProjectCard ContinueCard LiveCard Candlestick DashboardGrid GridCard CalendarIcon MetricsDashboard`,
+  ...off(`DashMetricCard DashStackedBarCard DashChartCard RankedList
+    DetailsOverlay DeltaBadge Behaviours TaskCard
+    KanbanColumn DashboardGrid GridCard`,
   'kol-dashboards: a dashboard\'s cards and frame; apps/metric draws them, the Chart page shows the charts'),
   ...off('DashboardWall', 'kol-dashboards: a whole screen for a big monitor; the Folio demo draws it at /dashboard (plan 6.4)'),
-  ...off('Folio Rich ToolRow CommandPalette', 'kol-folio: the texts app and its writer; apps/folio runs it'),
-  ...off(`SiteLayout Layout PageSection PortalFooter ScrollToTop PageHero SiteHero CategoryPage MarkdownPage DocumentIndex IndexCard
+  ...off('Folio', 'kol-folio: the texts app and its writer; apps/folio runs it'),
+  ...off(`SiteLayout PageSection PageHero SiteHero CategoryPage MarkdownPage DocumentIndex
     DocumentHeader WebsiteLayout WebsiteNavbar TakeoverMenu WebsiteFooter CursorOverlay CursorTrail`,
   'kol-framework: a website\'s frame and pages; kol-website and apps/layouts draw them'),
   ...off('Growth', 'kol-growth: the growing line engine; it comes with the tools, after Core (plan 2.53)'),
-  ...off(`Modulatable ModuleHeader ModuleFrame Scrubber RackCase RackRow RackSlot RackSlotArrows ModuleLayout ModuleControls
+  ...off(`Modulatable ModuleFrame Scrubber RackCase RackRow RackSlot RackSlotArrows ModuleLayout ModuleControls
     ModuleRow ModuleJacks ModulePatch ModulePerf ModulePower ModuleAttenuator ModuleClock ModuleClockDivider ModuleColorizer
     ModuleComparator ModuleConsole ModuleConstant ModuleDelay ModuleDither ModuleEnvelope ModuleExpression ModuleFilter ModuleGenHifi
-    ModuleGenLofi ModuleJoystick ModuleKaleidoscope ModuleLFO ModuleLife ModuleLineGen ModuleLogic ModuleMagneto ModuleMaths ModuleMixer
+    ModuleGenLofi ModuleJoystick ModuleKaleidoscope ModuleLFO ModuleLife ModuleLogic ModuleMagneto ModuleMaths ModuleMixer
     ModuleModulatorGen ModuleMonitor ModuleMult ModuleNoise ModuleOscilloscope ModuleOutput ModulePen ModuleQuadVCA ModuleQuantizer
-    ModuleRGBOscillator ModuleRadialGen ModuleRamp ModuleRaster ModuleRecorder ModuleReverb ModuleRingMod ModuleRuttEtra ModuleS2V
-    ModuleSMX3 ModuleSVG ModuleSampleHold ModuleScaleOffset ModuleScope ModuleSequencer ModuleSlitEcho ModuleSwitch ModuleTransform
+    ModuleRGBOscillator ModuleRadialGen ModuleRaster ModuleRecorder ModuleReverb ModuleRingMod ModuleRuttEtra ModuleS2V
+    ModuleSMX3 ModuleSVG ModuleSampleHold ModuleSequencer ModuleSlitEcho ModuleSwitch ModuleTransform
     ModuleV2S ModuleVCA ModuleWaveform ModuleWaveshaper ModuleWindow ModuleWireframe SignalScope SignalReference EnvelopeGenerator
     EnvelopeModeToggle`,
   'kol-hardware: the instrument rack, its frames and modules; the Analog page shows its panel controls, the rest comes with the tools'),
-  ...off('Notes NotesCatalog NoteEditor NoteThumb', 'kol-notes: the notes tool; it reads its own client, so the app draws it'),
-  ...off('TerminalRail TerminalEditor', 'kol-terminal: the terminal; it runs the host\'s own programs, so the app draws it'),
-  ...off(`EditorRightRail RailTop RightRailTop RailPillRight DocumentCapsule ZoomReadout SceneBreadcrumb TopControlsBar PanelsRestore
-    ReaderPage DocsRail DocsCards DocsTopRail DocsSearchField DocsHome DocsCopyPage AppCarousel ScreenLanding AppLanding DemoBar HomePhone
-    ScreenActivity ScreenMirror ScreenSearch ScreenSettings ScreenLogIn ScreenFile DeckScreenChrome FloatActionMenu RailFlyout FooterStrip
-    PeriodNav PageBleed WalkthroughPanel CatalogFile CatalogLibrary CatalogHome CatalogSearch BrowseControls BrowseBar BrowserTopBar
-    CatalogPage CatalogGrid SettingsShortcuts AppHub HubHome AccountForm SignInPage HubSettings HubDev AppStudio StudioCreate
+  ...off('Notes', 'kol-notes: the notes tool; it reads its own client, so the app draws it'),
+  ...off(`EditorRightRail RailTop RightRailTop RailPillRight
+    ReaderPage DocsRail DocsCards DocsTopRail DocsSearchField DocsHome DocsCopyPage ScreenLanding AppLanding DemoBar HomePhone
+    ScreenActivity ScreenMirror ScreenSearch ScreenSettings ScreenLogIn ScreenFile DeckScreenChrome FloatActionMenu
+    PageBleed WalkthroughPanel CatalogFile CatalogLibrary CatalogHome CatalogFrame CatalogSearch BrowseControls BrowseBar BrowserTopBar
+    CatalogPage CatalogGrid SettingsShortcuts AppHub AccountForm SignInPage HubSettings HubDev AppStudio StudioCreate
     StudioCreateAction StudioDetail`,
   'kol-shell: an app\'s own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them'),
-  ...off(`DocumentationReader DocsArticle DocsHeader DocsFrontmatter DocTable DocFigure TagModeGate ExhibitSidebar ExhibitCard
-    ExhibitLinkCard SearchPage ResultRow TagGraph TagModeContext TagModeOverlay TagPath`,
+  ...off(`DocumentationReader
+    SearchPage TagGraph TagModeContext TagModeOverlay TagPath`,
   'kol-workshop: the docs viewer, its shell and tag system; a docs site draws them'),
 }
 
 /** Two packages that export one name: a re-export of the owner's part, or two parts that share a name. */
 export const SHARED_NAMES = {
-  FlipCard: 're-export:kol-component',
   Card: 'namesake: kol-dashboards\' Card is the dashboard tile with its tabs and menu; kol-component\'s is the card after shadcn\'s',
   ShellTocContext: 'namesake: each shell keeps its own context on its own global key (kol-framework\'s site shell, kol-workshop\'s docs shell)',
   ShellTocCollapsedContext: 'namesake: each shell keeps its own context on its own global key (kol-framework\'s site shell, kol-workshop\'s docs shell)',

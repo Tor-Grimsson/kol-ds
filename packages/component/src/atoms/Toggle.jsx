@@ -10,7 +10,7 @@ const LOOK = { primary: 'kol-btn-tab-filled', ghost: 'kol-btn-tab' }
 const SOLID = new Set(KOL_ICON_SET_INTERFACE_NAMES.filter((n) => n.endsWith('-solid')))
 
 /**
- * Toggle — A button that stays on until you press it again.
+ * Toggle — A button that stays on. A button that stays on until you press it again.
  *
  * @param {boolean}                               [pressed=false]   on or off
  * @param {Function}                              onChange          `(next, event) => void`

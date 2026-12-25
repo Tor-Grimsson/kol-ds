@@ -45,14 +45,14 @@ related:
 | `MarkdownPage` | `@kolkrabbi/kol-framework` | The page. `source` in; headings with their numbers and marks, meta lines, notes under their passage, tables on `Table`, fences on `CodeBlock`, the figure grid, quotes with their cite |
 | `MarkdownBody` | `@kolkrabbi/kol-framework` | A text's blocks alone, no head or contents, for an app that draws its own page (folio's reader). Reads GFM (nested lists, task items, a fence in an item, bare addresses), where `MarkdownPage` reads kol-markdown's dialect. `variant` is the `data-markdown` set; a link to an audio, video or PDF file draws its player; `renderLink` keeps a link in the app's routes |
 | `parseDocsMarkdown`, `splitFrontmatter` | `@kolkrabbi/kol-markdown` | The one parser and the frontmatter split. `{ numbered: true }` lets a `###` carry a bare integer |
-| `markdownVariants.js` | kol-framework | The block to class map for the three variants. Shared with kol-content's `PortableTextRenderer` |
+| `markdownVariants.js` | kol-framework | The block to class map for the three variants. |
 | `PageHero`, `PageSection`, `Contents` | kol-framework | What the `site` variant draws: the hero, one section per `##`, and the Chapters cards (`Contents` is a list of `IndexCard`) |
 | `DocsToc`, `ShellTocContext` | kol-component, kol-framework | The TOC. Published to the frame's rail through the context, or drawn as `DocsToc variant="rail"` |
 | `Table`, `CodeBlock` | kol-component | Tables and fences |
 | `.kol-sheet`, `.kol-prose`, `.kol-page` | kol-theme (`kol-typography.css`), kol-framework (`kol-framework.css`) | The styles. `.kol-sheet` is `research`, `.kol-prose` is `article` and `site`, `.kol-page` is the inset |
 | `documentTabs(glob)` | kol-framework | A folder's markdown as rows `{ id, title, group, file, source }`. A row's `source` is what `MarkdownPage` takes |
 | `documentFiles(glob)` | kol-framework | The files beside the markdown as rows `{ id, title, group, file, ext, kind }`, from a `?url` glob |
-| `DocumentIndex` | kol-framework | A folder's index page: pages and files as contents cards grouped by `part`, or `variant="table"`. A file row opens in `FileQuickLook` |
+| `DocumentIndex` | kol-framework | A folder's index page: pages and files as contents cards grouped by `part`, or `variant="table"`. A file row opens in `MediaViewer variant="window"` |
 | `documentLibrary(glob, options)` | kol-framework | A folder of markdown as a library with a kind, date and language per row, and the originals beside each. Exported with `matchOriginals`, `kindAndTitle`, `libraryLinks`, `DOCUMENT_KINDS` and `DOCUMENT_LANGS` |
 | `LinkPreview` | kol-framework | The hover card for links inside `.kol-sheet`. `cardFor(anchor)` is the app's. Not mounted by `MarkdownPage` |
 
@@ -151,4 +151,4 @@ In a numbered document in `research`, text has three levels. Milestone text, the
 
 ## Why
 
-One parser and one set of classes, so the same file reads the same wherever it is shown. The variants are a map, not three components, so `PortableTextRenderer` draws the same blocks the same way.
+One parser and one set of classes, so the same file reads the same wherever it is shown. The variants are a map, not three components.

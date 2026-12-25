@@ -32,7 +32,7 @@ Same consumer contract as every KOL package — raw `.jsx` source, so:
 | `ContentFilters` | The catalog organism — chips, expanding pill search, view/layout strips, render-prop |
 | `TabStrip` | The flat text-tab idiom (view modes, settings tabs) |
 | `GridCard` | A4 card + `list` row + monitor's `expanded` 2×2; preview fits via `.kol-shell-card-preview--*` |
-| `CatalogSearch` | The results of a search: tabs, filters, order, grid or list. `{...useSearch(model).results}` from kol-component, inside `CatalogPage browser` |
+| `CatalogSearch` | The results of a search: tabs, filters, order, grid or list. `{...useSearch(model).results}` from kol-component, inside a `CatalogFrame` |
 | `SettingsScaffold` / `SettingsSection` / `LabelRow` | The settings idiom — tabs feed the header; 160px label rows |
 | `WalkthroughPanel` | Centred stepped intro card; steps/illustrations/actions are content |
 | `ShortcutsOverlay` | Blurred scrim + flat 2-col shortcut sheet at `--kol-z-modal` |

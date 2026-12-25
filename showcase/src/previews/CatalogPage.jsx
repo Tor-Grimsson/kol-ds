@@ -1,12 +1,12 @@
 import { useState } from 'react'
-import { Button, MenuRow, SectionText } from '@kolkrabbi/kol-component'
+import { Button, MenuRow } from '@kolkrabbi/kol-component'
 import { CatalogPage } from '@kolkrabbi/kol-shell'
 import { IconIdentity } from '@kolkrabbi/kol-identity'
 
 export const frame = 720
 
 export const stage = 'full'
-export const variants = ['catalog', 'app', 'shelf', 'browser']
+export const variants = ['catalog', 'app', 'shelf']
 
 const IMG = (h) => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="600" height="850"><rect width="600" height="850" fill="hsl(${h} 25% 50%)"/></svg>`)
 const RECENT = [
@@ -24,7 +24,6 @@ const DECKS = [
 ]
 
 export default function CatalogPagePreview({ variant = 'catalog' }) {
-  if (variant === 'browser') return <div className="h-dvh w-full"><CatalogPage browser sidebar={<div className="w-60 shrink-0" />}><SectionText pageHeader headline="Drafts" /></CatalogPage></div>
   const [view, setView] = useState('recent')
   const [tour, setTour] = useState(false)
   const [favs, setFavs] = useState(() => new Set(['press']))

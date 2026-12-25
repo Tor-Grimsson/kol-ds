@@ -11,7 +11,7 @@ const ALIGN_BUTTONS = [
 ]
 
 /**
- * AlignmentGrid — Align the selection left, centre or right, and top, middle or bottom.
+ * AlignmentGrid — Align the selection on both axes. Align the selection left, centre or right, and top, middle or bottom.
  *
  * Two joined strips of icon buttons, one per axis. A press is an action, so no button stays on.
  *

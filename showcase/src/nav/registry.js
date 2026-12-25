@@ -55,7 +55,6 @@ const DESCRIPTIONS = {
   MenuTrigger: 'The menu chip — a tab button, pressed while its menu is open; icon-only is the ⋮.',
   MenuPanel: 'The faint raised panel a menu floats on.',
   MenuRow: 'A clickable row inside a menu.',
-  MenuDivider: 'A rule between a menu’s groups.',
   MenuLabel: 'A section name inside a menu.',
   MenuFlyout: 'A menu row that opens a submenu beside it (or inline).',
   MenuFilter: 'A filter menu — category rows with flyouts and disabled rows, the active filters as chips under it.',
@@ -113,15 +112,12 @@ const DESCRIPTIONS = {
   LoaderOverlay: 'A loading curtain mounted over everything — wraps FullscreenOverlay, renders children or an injected `loader` slot.',
 
   SpectrumControls: 'The HSV color-picker family — HueStrip, SBSquare, WheelTriangle, and the composed square picker.',
-  SwatchControls: 'A paint-chip stack + eyedropper — swatch slots on ColorSwatch with an EyeDropper-API pick affordance.',
   ColorInputRow: 'A swatch chip + # hex input row — the merged ColorField/SwatchRow with optional palette-ref popover, lock toggle, and token-name column.',
   ColorRamp: 'One specimen row of color chips — label + note above captioned ColorSwatch chips, from live CSS vars or static colors.',
   SpectrumGrid: 'A matrix view of the ramp system — rows are ramps, columns are stops, each a live-resolved ColorSwatch tile.',
 
   SourcesReferences: 'An end-of-article sources & references list — numbered boxes with title, optional note, and link.',
   ArticleHeader: 'An article masthead — flat-prop title, meta, and an Avatar byline (de-Sanitized).',
-  ImageBlock: 'A prose image block on the Figure shell — aspect-locked frame, label, caption.',
-  VideoBlock: 'A prose video block on the Figure shell — embed or poster with a caption.',
   PortableTextRenderer: 'A block-array renderer — maps a plain {type,…} block list to KOL components.',
   StackHero: 'A blog hero on FullBleedHero — cover media + title/lede, with a tall variant.',
   WorkViewToggle: 'A sliding-pill grid/list toggle with inline search (controlled).',

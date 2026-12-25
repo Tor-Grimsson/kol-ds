@@ -3,7 +3,7 @@ import { IconLoader } from '@kolkrabbi/kol-icons'
 import ButtonBase from '../atoms/ButtonBase.jsx'
 
 /**
- * NavRow — A row in a Rail that takes you to a place, lit when you are there.
+ * NavRow — A row in a Rail that goes somewhere. A row in a Rail that takes you to a place, lit when you are there.
  *
  * @param {ReactNode}        label             the place's name
  * @param {string|ReactNode} [icon]            an icon by your icons' name, or your own

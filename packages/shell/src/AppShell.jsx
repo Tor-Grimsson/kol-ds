@@ -4,9 +4,9 @@ import { NavRail, useRailKeys } from '@kolkrabbi/kol-component'
 import { NavHiddenContext } from './navHidden.js'
 import { SettingsToggleContext } from './settingsToggle.js'
 import TouchDeviceOverlay, { useTouchPrimary } from './TouchDeviceOverlay.jsx'
-import AppFloatNav from './AppFloatNav.jsx'
+import PhoneNav from './PhoneNav.jsx'
 import RailTrigger from './RailTrigger.jsx'
-import { TABBAR_H, TABBAR_PILL_H, TABBAR_PILL_INSET, MastheadContext, RAIL_PRESETS } from '@kolkrabbi/kol-component'
+import { MastheadContext, RAIL_PRESETS } from '@kolkrabbi/kol-component'
 
 /**
  * AppShell — layout root: the rail + the content column. No header, no
@@ -70,7 +70,7 @@ import { TABBAR_H, TABBAR_PILL_H, TABBAR_PILL_INSET, MastheadContext, RAIL_PRESE
  *                                        lands the rail on the new rest. Fixed here, not in a consumer: the route-entry effect
  *                                        below runs after its children's, so a consumer could only hide the rail a frame late
  *                                        (fxr's `HomeStage` rAF). The Hub passes it for the signed-out Home
- * @param {'shell'|'bare'|'overlay'|'drawer'|'bar'|'pill'|'floats'} props.touch  the touch-primary policy (default 'shell' = the rail regardless):
+ * @param {'shell'|'bare'|'overlay'|'drawer'|'bar'|'pill'} props.touch  the touch-primary policy (default 'shell' = the rail regardless):
  *                                        'drawer' takes the rail OFF-CANVAS below `drawerBelow`, hands its width
  *                                        back to the content, and renders a trigger that brings it in over a scrim.
  *                                        Tapping a destination closes it. (ShellRailNoDrawerOnMobile, kol-chess
@@ -79,10 +79,10 @@ import { TABBAR_H, TABBAR_PILL_H, TABBAR_PILL_INSET, MastheadContext, RAIL_PRESE
  *                                        the rail costs most it could not be dismissed at all. `bare` was the only
  *                                        other way to reclaim the width and it throws navigation away entirely.)
  *                                        'bar' (apps review 2026-09-29) takes the rail off below `drawerBelow` too, and
- *                                        puts it in a BOTTOM BAR (`PhoneNav`, on kol-component's MobileTabBar): up to five
- *                                        destinations, else four + More, a sheet with the rest and Settings. No
- *                                        hamburger over the page's own controls, and ten pages still fit. The content
- *                                        gets the bar's height as bottom padding. `barItems` overrides what it lists.
+ *                                        draws `PhoneNav` over the page's foot: up to five destinations, else four and
+ *                                        More with the rest. The page runs under it and clears it with
+ *                                        `--kol-shell-bar-clear`. `barItems` overrides what it lists. 'pill' is the
+ *                                        same, the name the `app` rail preset passes
  * @param {'display'|'mono'} [props.masthead]  THE APP'S MASTHEAD, set once here and read by every
  *                                        page inside (apps review 2026-09-29, ruling D3): `PageHeader`, the Hub's
  *                                        pages, `CatalogPage` and a tool's own title. `display` = the display
@@ -90,30 +90,9 @@ import { TABBAR_H, TABBAR_PILL_H, TABBAR_PILL_INSET, MastheadContext, RAIL_PRESE
  *                                        description. One app, one header — media-hub wore both. NO DEFAULT (user, 2026-09-29): unset,
  *                                        every page renders as its own props say, so a consumer's bump moves nothing
  *                                        (fxr · mirror · monitor are mono by ruling).
- * @param {Object} [props.floats]          THE TWO FLOATS (PhoneTwoFloatLayout, kol-fxr 2026-10-31 — fxr's Labs on a phone, frame E):
- *                                        `touch="floats"` puts the nav in an AppFloatNav `panel` overlay pinned at the TOP (the
- *                                        bar's rows and actions), an AppFloatNav `transport` overlay over the foot, and between
- *                                        them the stage (children) and a bottom Rail. `{ transport: { items, sheetFor, … },
- *                                        rail: node, railHeight = '50dvh' }`. The stage starts under the top float and the Rail's
- *                                        rows scroll clear of the transport — both insets are `TABBAR_PILL_INSET + TABBAR_PILL_H +
- *                                        TABBAR_PILL_INSET` plus the safe area; the Rail rises on `--kol-shadow-rail-up`, no rule.
- *                                        THE PAGE'S OWN ROWS (FloatsOwnItems, kol-fxr 2026-10-31 — *"keep it as flexible as possible"*):
- *                                        `floats.items` (AppFloatNav items — `{ path | id, icon, label, onPress?, selected?, sub? }`)
- *                                        take the top float's slots and `floats.actions` (`[{ label, icon?, onPress, sub? }]`) its
- *                                        More's actions, wherever the app passes them — the page's route, typically. THE ONE RULE:
- *                                        the More keeps the app's whole nav (`barItems`, else items + bottomItems) — the page's
- *                                        rows replace the slots, never the way back (a `phoneNav.sheetItems` still wins). Unset,
- *                                        the top float is the app's nav and `barActions`, as 0.97.0.
- *                                        `floats.fold` (`{ side, tone }`, FloatFoldBothSidesGrey, kol-fxr 2026-11-03) is the top float's
- *                                        and the transport's `foldSide` · `foldTone` (AppFloatNav) — `{ side: 'swipe', tone: 'handle' }`
- *                                        folds either way into the grey handle. Unset, each folds to its own edge on its ground
- * @param {Array}  [props.barActions]      `[{ label, icon?, onPress }]` — the page's buttons in the bar's More sheet, under the nav (PhoneNav `actions`)
- * @param {'mobile'|'panel'|'transport'} [props.navVariant='mobile']  THE PHONE PILL'S PRESET (PhoneNavVariants, kol-fxr 2026-10-28 —
- *                                        the Home pill kept its hairline while Labs tuned its own by hand): `mobile` (was `nav`) is no hairline,
- *                                        no shadow, the circle; AppFloatNav's `APP_FLOAT_NAV_VARIANTS` is the table
- * @param {Object} [props.phoneNav]        any further PhoneNav prop for the pill (`sheetItems`, `moreKeepsOpen`, …) — the Hub's
- *                                        signed-out Home passes the rail as More's rows (2026-10-28)
- * @param {string[]|Function} [props.moreItems]  which rail rows the More sheet lists (PhoneNav `moreItems`) — unset, all of them
+ * @param {Array}  [props.barActions]      `[{ label, icon?, onPress }]` — the page's buttons, after the places in the bar's items: past five they are in More
+ * @param {Object} [props.phoneNav]        `{ sheetItems }` — the rows after the bar's first four, in place of the places that are left (the Hub's
+ *                                        signed-out Home passes the rail, 2026-10-28)
  * @param {Array}  [props.barItems]        the bar's destinations under `touch="bar"` (default items + bottomItems) —
  *                                        a Hub passes Home first, which the rail draws as the mark instead
  * @param {string[]} [props.barHiddenOn=[]]  paths (matched like the rail's active row) where the phone bar STEPS ASIDE
@@ -194,9 +173,6 @@ export default function AppShell({
   drawerOpenOn = NO_PATHS,
   barItems,
   barActions,
-  floats: floatsProp,
-  navVariant = 'mobile',
-  moreItems,
   phoneNav,
   barHiddenOn = NO_PATHS,
   masthead,
@@ -218,13 +194,15 @@ export default function AppShell({
   }, [drawerBelow])
   const touch = touchProp ?? 'shell'
   const drawer = touch === 'drawer' && narrow
-  const barLike = touch === 'bar' || touch === 'pill' || touch === 'floats'
+  const barLike = touch === 'bar' || touch === 'pill'
   const barAside = barLike && narrow && barHiddenOn.some((x) => (x === '/' ? currentPath === '/' : currentPath === x || currentPath?.startsWith(`${x}/`)))
   const bar = barLike && narrow && !barAside
-  const floats = bar && touch === 'floats'
-  const floatClear = `${TABBAR_PILL_INSET + TABBAR_PILL_H + TABBAR_PILL_INSET}px`
   const appNav = barItems ?? [...(items ?? []), ...(bottomItems ?? [])]
-  const pageRows = floats && floatsProp?.items?.length ? floatsProp.items : null
+  const inBar = appNav.slice(0, 4)
+  const phoneItems = [
+    ...(phoneNav?.sheetItems ? [...inBar, ...phoneNav.sheetItems.filter((r) => !inBar.some((i) => i.path != null && i.path === r.path))] : appNav),
+    ...(barActions ?? []),
+  ]
   const [drawerOpen, setDrawerOpen] = useState(false)
   useEffect(() => { if (!drawer) setDrawerOpen(false) }, [drawer])
   useEffect(() => {
@@ -343,8 +321,7 @@ export default function AppShell({
           onClick={() => setDrawerOpen(false)}
         />
       )}
-      {bar && <AppFloatNav iconComponent={iconComponent} items={pageRows ?? appNav} actions={floats && floatsProp?.actions ? floatsProp.actions : barActions} shape={touch === 'bar' ? 'bar' : 'pill'} variant={floats ? 'panel' : navVariant} moreItems={moreItems} {...(pageRows && { sheetItems: appNav })} {...phoneNav} {...(floats && floatsProp?.fold && { foldSide: floatsProp.fold.side, foldTone: floatsProp.fold.tone })} currentPath={currentPath} onNavigate={navigate} />}
-      {floats && floatsProp?.transport?.items?.length > 0 && <AppFloatNav variant="transport" foldable {...(floatsProp.fold && { foldSide: floatsProp.fold.side, foldTone: floatsProp.fold.tone })} {...floatsProp.transport} />}
+      {bar && <PhoneNav items={phoneItems} iconComponent={iconComponent} currentPath={currentPath} onNavigate={navigate} />}
       {navHidden && railTrigger && !bar && !barAside && (
         <RailTrigger iconComponent={iconComponent} items={appNav} currentPath={currentPath} onNavigate={navigate} className="fixed left-6 top-6 z-[var(--kol-z-sticky)]" {...(railTrigger === true ? {} : railTrigger)} />
       )}
@@ -364,18 +341,8 @@ export default function AppShell({
         />
       )}
       <div className="bg-surface-primary min-w-0" style={{ marginLeft: `var(--kol-shell-rail-width)`, '--kol-shell-page-wash': pageWash,
-      ...(bar && touch === 'bar' && { '--kol-shell-bar-h': `calc(${TABBAR_H}px + env(safe-area-inset-bottom, 0px))`, paddingBottom: 'var(--kol-shell-bar-h)' }),
-      ...(bar && touch === 'pill' && { '--kol-shell-bar-h': '0px', '--kol-shell-bar-clear': `calc(${TABBAR_PILL_H + TABBAR_PILL_INSET}px + env(safe-area-inset-bottom, 0px))` }), ...(barAside && { '--kol-shell-bar-h': '0px' }), ...(floats && { '--kol-shell-bar-h': '0px' }) }}>
-        {floats ? (
-          <div className="relative h-dvh">
-            <div className="isolate h-full overflow-y-auto" style={{ background: pageWash ?? undefined, '--kol-shell-page-wash': pageWash ? 'transparent' : undefined, '--kol-shell-bar-h': floatClear }}>{children}</div>
-            {floatsProp?.rail != null && (
-              <div className="absolute inset-x-0 bottom-0 overflow-y-auto bg-surface-primary shadow-[var(--kol-shadow-rail-up)]" style={{ maxHeight: floatsProp.railHeight ?? '50dvh' }}>
-                <div className="relative">{floatsProp.rail}<div aria-hidden className="pointer-events-none absolute inset-x-0 top-full" style={{ height: `calc(${floatClear} + env(safe-area-inset-bottom, 0px))` }} /></div>
-              </div>
-            )}
-          </div>
-        ) : children}
+      ...(bar && { '--kol-shell-bar-h': '0px', '--kol-shell-bar-clear': 'calc(var(--kol-phone-nav-clear, 91px) + env(safe-area-inset-bottom, 0px))' }), ...(barAside && { '--kol-shell-bar-h': '0px' }) }}>
+        {children}
       </div>
       </div>
       </SettingsToggleContext.Provider>

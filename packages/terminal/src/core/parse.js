@@ -1,5 +1,10 @@
 
-const OPS = ['&&', '||', '>>', '|', ';', '>']
+const OPS = ['2>>', '2>', '&&', '||', '>>', '|', ';', '>', '<']
+
+const MARK = { $: '\u0001', '*': '\u0002', '?': '\u0003' }
+const mark = (text, chars) => text.replace(chars, (c) => MARK[c])
+export const literal = (w) => w.replace(/\u0001/g, '$').replace(/\u0002/g, '*').replace(/\u0003/g, '?')
+export const hasGlob = (w) => /[*?]/.test(w)
 
 export function tokenize(line) {
   const tokens = []
@@ -13,13 +18,13 @@ export function tokenize(line) {
       if (word === null) { word = ''; start = i }
       const close = line.indexOf(c, i + 1)
       const end = close < 0 ? line.length : close
-      word += line.slice(i + 1, end)
+      word += mark(line.slice(i + 1, end), c === "'" ? /[$*?]/g : /[*?]/g)
       i = end + 1
       continue
     }
-    if (c === '\\' && i + 1 < line.length) { if (word === null) { word = ''; start = i } word += line[i + 1]; i += 2; continue }
+    if (c === '\\' && i + 1 < line.length) { if (word === null) { word = ''; start = i } word += mark(line[i + 1], /[$*?]/g); i += 2; continue }
     if (/\s/.test(c)) { push(); i++; continue }
-    const op = OPS.find((o) => line.startsWith(o, i))
+    const op = OPS.find((o) => line.startsWith(o, i) && (o[0] !== '2' || word === null))
     if (op) { push(); tokens.push({ op, start: i, end: i + op.length }); i += op.length; continue }
     if (word === null) { word = ''; start = i }
     word += c
@@ -37,13 +42,20 @@ export function parseLine(line) {
   let stage = null
   let redirect = null
   const endStage = (at) => {
-    if (stage) { stage.raw = line.slice(stage.from, at).replace(/\s*>>?\s*\S+\s*$/, '').trim(); delete stage.from; pipeline.push(stage) }
+    if (stage) { stage.raw = line.slice(stage.from, at).replace(/\s*(2>>?|>>?|<)\s*\S+/g, '').trim(); delete stage.from; pipeline.push(stage) }
     stage = null
   }
   const endPipeline = (at) => { endStage(at); if (pipeline.length) chains.push({ op, pipeline }); pipeline = [] }
   for (const t of tokens) {
-    if (redirect) { if (t.word !== undefined && stage) stage.out = { path: t.word, append: redirect === '>>' }; redirect = null; continue }
-    if (t.op === '>' || t.op === '>>') { redirect = t.op; continue }
+    if (redirect) {
+      if (t.word !== undefined && stage) {
+        if (redirect === '<') stage.in = literal(t.word)
+        else stage[redirect[0] === '2' ? 'errOut' : 'out'] = { path: literal(t.word), append: redirect.endsWith('>>') }
+      }
+      redirect = null
+      continue
+    }
+    if (['>', '>>', '2>', '2>>', '<'].includes(t.op)) { redirect = t.op; continue }
     if (t.op === '|') { endStage(t.start); continue }
     if (t.op) { endPipeline(t.start); op = t.op; continue }
     if (!stage) stage = { argv: [], from: t.start }
@@ -55,7 +67,14 @@ export function parseLine(line) {
 
 export function wordAt(line, cursor) {
   const before = line.slice(0, cursor)
-  const start = Math.max(before.lastIndexOf(' '), before.lastIndexOf('|'), before.lastIndexOf('&'), before.lastIndexOf(';'), before.lastIndexOf('>')) + 1
+  let start = 0
+  let quote = null
+  for (let i = 0; i < before.length; i++) {
+    const c = before[i]
+    if (quote) { if (c === quote) quote = null; continue }
+    if (c === '"' || c === "'") { quote = c; continue }
+    if (/[\s|&;><]/.test(c)) start = i + 1
+  }
   const head = before.slice(0, start).replace(/\s+$/, '')
   const first = head === '' || /(\||&&|;|\|\|)$/.test(head)
   return { word: before.slice(start), start, first }

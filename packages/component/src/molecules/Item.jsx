@@ -10,7 +10,7 @@ const PRESS = {
 }
 
 /**
- * Item — A row with a picture or an icon, a title, a description and actions.
+ * Item — A row with a picture and actions. A row with a picture or an icon, a title, a description and actions.
  *
  * @param {ReactNode}   title                the name
  * @param {ReactNode}   [description]        a line or two under the name

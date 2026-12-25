@@ -1,0 +1,2095 @@
+{
+  "_": "Kept by hand; extract:figma-sync reads it. Ruled by him 2026-12-25; the parts that left are out of this file. verdict: keep, merge (into, as), retire, no-drawing.",
+  "A4Pages": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
+  "Accordion": {
+    "verdict": "keep"
+  },
+  "AccordionPanel": {
+    "verdict": "keep"
+  },
+  "AccountForm": {
+    "verdict": "keep"
+  },
+  "AccountMenu": {
+    "verdict": "keep"
+  },
+  "Actions": {
+    "verdict": "no-drawing",
+    "reason": "The terminal"
+  },
+  "Alert": {
+    "verdict": "keep"
+  },
+  "AlertDialog": {
+    "verdict": "keep"
+  },
+  "AlignmentGrid": {
+    "verdict": "keep"
+  },
+  "AlphaStrip": {
+    "verdict": "keep"
+  },
+  "AlternativeControlsMock": {
+    "verdict": "no-drawing",
+    "reason": "Chess, left as it is on his word"
+  },
+  "AnimatedTitle": {
+    "verdict": "no-drawing",
+    "reason": "Motion and layout only"
+  },
+  "AppHub": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
+  "AppItemMenuProvider": {
+    "verdict": "no-drawing",
+    "reason": "Contexts, providers and pure logic"
+  },
+  "AppLanding": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
+  "AppShell": {
+    "verdict": "keep"
+  },
+  "AppStudio": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
+  "Art": {
+    "verdict": "no-drawing",
+    "reason": "The terminal"
+  },
+  "AsciiCursor": {
+    "verdict": "no-drawing",
+    "reason": "Motion and layout only"
+  },
+  "AssetGrid": {
+    "verdict": "no-drawing",
+    "reason": "Motion and layout only"
+  },
+  "AssetPlaceholder": {
+    "verdict": "keep"
+  },
+  "AudioTile": {
+    "verdict": "keep"
+  },
+  "Avatar": {
+    "verdict": "keep"
+  },
+  "AvatarGroup": {
+    "verdict": "keep"
+  },
+  "BackgroundVideo": {
+    "verdict": "no-drawing",
+    "reason": "Motion and layout only"
+  },
+  "Badge": {
+    "verdict": "keep"
+  },
+  "BadKey": {
+    "verdict": "no-drawing",
+    "reason": "Contexts, providers and pure logic"
+  },
+  "Banner": {
+    "verdict": "no-drawing",
+    "reason": "The terminal"
+  },
+  "Behaviours": {
+    "verdict": "no-drawing",
+    "reason": "The dashboards Card with four fixed tabs"
+  },
+  "Bezier": {
+    "verdict": "keep"
+  },
+  "Box": {
+    "verdict": "no-drawing",
+    "reason": "The terminal"
+  },
+  "Breadcrumb": {
+    "verdict": "keep"
+  },
+  "BrowseBar": {
+    "verdict": "keep"
+  },
+  "BrowseControls": {
+    "verdict": "keep"
+  },
+  "BrowserTopBar": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
+  "Button": {
+    "verdict": "keep"
+  },
+  "ButtonBase": {
+    "verdict": "keep"
+  },
+  "ButtonExpand": {
+    "verdict": "keep"
+  },
+  "ButtonGrip": {
+    "verdict": "keep"
+  },
+  "ButtonGroup": {
+    "verdict": "keep"
+  },
+  "ButtonSplit": {
+    "verdict": "keep"
+  },
+  "Calendar": {
+    "verdict": "keep"
+  },
+  "CalendarHeatmap": {
+    "verdict": "keep"
+  },
+  "CalendarScale": {
+    "verdict": "keep"
+  },
+  "CanvasEditor": {
+    "verdict": "keep"
+  },
+  "CanvasFrame": {
+    "verdict": "keep"
+  },
+  "CanvasGuides": {
+    "verdict": "keep"
+  },
+  "CanvasRuler": {
+    "verdict": "keep"
+  },
+  "CanvasStudio": {
+    "verdict": "keep"
+  },
+  "CanvasZoomContext": {
+    "verdict": "no-drawing",
+    "reason": "Contexts, providers and pure logic"
+  },
+  "Card": {
+    "verdict": "keep"
+  },
+  "Carousel": {
+    "verdict": "keep"
+  },
+  "CatalogFile": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
+  "CatalogFrame": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
+  "CatalogGrid": {
+    "verdict": "keep"
+  },
+  "CatalogHome": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
+  "CatalogLibrary": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
+  "CatalogPage": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
+  "CatalogSearch": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
+  "CategoryPage": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
+  "CategoryScreen": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
+  "ChartHead": {
+    "verdict": "keep"
+  },
+  "Checkbox": {
+    "verdict": "keep"
+  },
+  "ChessAnalysisLayout": {
+    "verdict": "no-drawing",
+    "reason": "Chess, left as it is on his word"
+  },
+  "ChessAutopsyRow": {
+    "verdict": "no-drawing",
+    "reason": "Chess, left as it is on his word"
+  },
+  "ChessBoard": {
+    "verdict": "no-drawing",
+    "reason": "Chess, left as it is on his word"
+  },
+  "ChessBoardFullscreen": {
+    "verdict": "no-drawing",
+    "reason": "Chess, left as it is on his word"
+  },
+  "ChessBoardWithControls": {
+    "verdict": "no-drawing",
+    "reason": "Chess, left as it is on his word"
+  },
+  "ChessBoardWithSidebar": {
+    "verdict": "no-drawing",
+    "reason": "Chess, left as it is on his word"
+  },
+  "ChessClock": {
+    "verdict": "no-drawing",
+    "reason": "Chess, left as it is on his word"
+  },
+  "ChessControlsProvider": {
+    "verdict": "no-drawing",
+    "reason": "Chess, left as it is on his word"
+  },
+  "ChessEval": {
+    "verdict": "no-drawing",
+    "reason": "Chess, left as it is on his word"
+  },
+  "ChessHero": {
+    "verdict": "no-drawing",
+    "reason": "Chess, left as it is on his word"
+  },
+  "ChessOpeningStrip": {
+    "verdict": "no-drawing",
+    "reason": "Chess, left as it is on his word"
+  },
+  "ChessPiece": {
+    "verdict": "no-drawing",
+    "reason": "Chess, left as it is on his word"
+  },
+  "ChessReviewSummary": {
+    "verdict": "no-drawing",
+    "reason": "Chess, left as it is on his word"
+  },
+  "ChessSidebar": {
+    "verdict": "no-drawing",
+    "reason": "Chess, left as it is on his word"
+  },
+  "CodeBlock": {
+    "verdict": "keep"
+  },
+  "CodeCell": {
+    "verdict": "keep"
+  },
+  "Collapsible": {
+    "verdict": "keep"
+  },
+  "CollectionTable": {
+    "verdict": "keep"
+  },
+  "ColorInputRow": {
+    "verdict": "keep"
+  },
+  "ColorRamp": {
+    "verdict": "keep"
+  },
+  "ColumnBrowser": {
+    "verdict": "keep"
+  },
+  "CommandOverlay": {
+    "verdict": "keep"
+  },
+  "ConstructionAnchor": {
+    "verdict": "no-drawing",
+    "reason": "Handles and marks on a canvas"
+  },
+  "ConstructionDimension": {
+    "verdict": "keep"
+  },
+  "ConstructionForm": {
+    "verdict": "no-drawing",
+    "reason": "Handles and marks on a canvas"
+  },
+  "ConstructionFrameLine": {
+    "verdict": "no-drawing",
+    "reason": "Handles and marks on a canvas"
+  },
+  "ConstructionScale": {
+    "verdict": "no-drawing",
+    "reason": "Contexts, providers and pure logic"
+  },
+  "ConstructionUnitBlock": {
+    "verdict": "no-drawing",
+    "reason": "Handles and marks on a canvas"
+  },
+  "ContentCard": {
+    "verdict": "keep"
+  },
+  "ContentCollection": {
+    "verdict": "no-drawing",
+    "reason": "Layout and motion around other parts"
+  },
+  "ContentFilters": {
+    "verdict": "keep"
+  },
+  "ContentMedia": {
+    "verdict": "keep"
+  },
+  "ContentRow": {
+    "verdict": "keep"
+  },
+  "ContentText": {
+    "verdict": "keep"
+  },
+  "ContextMenu": {
+    "verdict": "keep"
+  },
+  "ControlGroup": {
+    "verdict": "keep"
+  },
+  "ControlKnob": {
+    "verdict": "keep"
+  },
+  "ControlKnobGroup": {
+    "verdict": "keep"
+  },
+  "ControlsCard": {
+    "verdict": "keep"
+  },
+  "ControlSlider": {
+    "verdict": "keep"
+  },
+  "ControlSliderGroup": {
+    "verdict": "keep"
+  },
+  "CropOverlay": {
+    "verdict": "no-drawing",
+    "reason": "Handles and marks on a canvas"
+  },
+  "CursorOverlay": {
+    "verdict": "no-drawing",
+    "reason": "Motion and layout only"
+  },
+  "CursorProvider": {
+    "verdict": "no-drawing",
+    "reason": "Contexts, providers and pure logic"
+  },
+  "CursorTrail": {
+    "verdict": "no-drawing",
+    "reason": "Motion and layout only"
+  },
+  "CurveEditor": {
+    "verdict": "keep",
+    "reason": "his ruling 2026-12-25: stays",
+    "ruled": true
+  },
+  "DashboardGrid": {
+    "verdict": "no-drawing",
+    "reason": "Motion and layout only"
+  },
+  "dashboards/Card": {
+    "verdict": "keep"
+  },
+  "DashboardWall": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
+  "DashChartCard": {
+    "verdict": "keep"
+  },
+  "DashMetricCard": {
+    "verdict": "keep"
+  },
+  "DashStackedBarCard": {
+    "verdict": "keep"
+  },
+  "DashTooltip": {
+    "verdict": "no-drawing",
+    "reason": "Motion and layout only"
+  },
+  "DatePicker": {
+    "verdict": "keep"
+  },
+  "DeckScreenChrome": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
+  "DeckSections": {
+    "verdict": "no-drawing",
+    "reason": "One app's rail contents"
+  },
+  "DeltaBadge": {
+    "verdict": "keep"
+  },
+  "DemoBar": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
+  "DetailsOverlay": {
+    "verdict": "no-drawing",
+    "reason": "Motion and layout only"
+  },
+  "Divider": {
+    "verdict": "keep"
+  },
+  "DividerLabel": {
+    "verdict": "keep"
+  },
+  "DocFrontmatter": {
+    "verdict": "keep",
+    "reason": "read 2026-12-25: kol-workshop's DocumentationReader draws it bare, DocPage would put its plate around it; the export stays"
+  },
+  "DocHeader": {
+    "verdict": "keep"
+  },
+  "DocPage": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
+  "DocsCards": {
+    "verdict": "keep",
+    "reason": "his ruling 2026-12-25: the Docs set ships whole (27-docs-set.md)",
+    "ruled": true
+  },
+  "DocsCopyPage": {
+    "verdict": "keep",
+    "reason": "his ruling 2026-12-25: the Docs set ships whole (27-docs-set.md)",
+    "ruled": true
+  },
+  "DocSection": {
+    "verdict": "keep"
+  },
+  "DocsHome": {
+    "verdict": "keep",
+    "reason": "his ruling 2026-12-25: the Docs set ships whole (27-docs-set.md)",
+    "ruled": true
+  },
+  "DocsRail": {
+    "verdict": "keep",
+    "reason": "his ruling 2026-12-25: the Docs set ships whole (27-docs-set.md)",
+    "ruled": true
+  },
+  "DocsSearchField": {
+    "verdict": "keep",
+    "reason": "his ruling 2026-12-25: the Docs set ships whole (27-docs-set.md)",
+    "ruled": true
+  },
+  "DocsToc": {
+    "verdict": "keep"
+  },
+  "DocsTopRail": {
+    "verdict": "keep",
+    "reason": "his ruling 2026-12-25: the Docs set ships whole (27-docs-set.md)",
+    "ruled": true
+  },
+  "DocumentationReader": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
+  "DocumentEditor": {
+    "verdict": "keep"
+  },
+  "DocumentHeader": {
+    "verdict": "keep"
+  },
+  "DocumentIndex": {
+    "verdict": "keep"
+  },
+  "DonutChart": {
+    "verdict": "keep"
+  },
+  "EditBar": {
+    "verdict": "no-drawing",
+    "reason": "One app's rail contents"
+  },
+  "EditorRightRail": {
+    "verdict": "no-drawing",
+    "reason": "One app's rail contents"
+  },
+  "EditorShell": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
+  "EffectBody": {
+    "verdict": "no-drawing",
+    "reason": "One app's rail contents"
+  },
+  "EffectChips": {
+    "verdict": "no-drawing",
+    "reason": "One app's rail contents"
+  },
+  "EffectScreen": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
+  "EffectSourceCard": {
+    "verdict": "no-drawing",
+    "reason": "One app's rail contents"
+  },
+  "EmptyState": {
+    "verdict": "keep"
+  },
+  "EndPointSelect": {
+    "verdict": "no-drawing",
+    "reason": "One app's rail contents"
+  },
+  "EntryScreen": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
+  "EnvelopeGenerator": {
+    "verdict": "no-drawing",
+    "reason": "Module bodies and the rack"
+  },
+  "EnvelopeModeToggle": {
+    "verdict": "no-drawing",
+    "reason": "Module bodies and the rack"
+  },
+  "Eyedropper": {
+    "verdict": "keep"
+  },
+  "Facts": {
+    "verdict": "no-drawing",
+    "reason": "The terminal"
+  },
+  "FieldGroup": {
+    "verdict": "keep"
+  },
+  "FieldLegend": {
+    "verdict": "keep"
+  },
+  "FieldPair": {
+    "verdict": "keep"
+  },
+  "FieldSeparator": {
+    "verdict": "keep",
+    "reason": "read 2026-12-25: a line with words centred on it, not DividerLabel (label then line); part of the Field set",
+    "ruled": true
+  },
+  "FieldSet": {
+    "verdict": "keep"
+  },
+  "Figure": {
+    "verdict": "keep"
+  },
+  "FileIcon": {
+    "verdict": "keep"
+  },
+  "FileRow": {
+    "verdict": "keep"
+  },
+  "Files": {
+    "verdict": "keep"
+  },
+  "FileTable": {
+    "verdict": "keep"
+  },
+  "FindBar": {
+    "verdict": "keep"
+  },
+  "FlipCard": {
+    "verdict": "no-drawing",
+    "reason": "Motion and layout only"
+  },
+  "FlipToggle": {
+    "verdict": "keep"
+  },
+  "FloatActionMenu": {
+    "verdict": "keep"
+  },
+  "FolderCard": {
+    "verdict": "keep"
+  },
+  "FolderCount": {
+    "verdict": "keep"
+  },
+  "Folio": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
+  "FontBar": {
+    "verdict": "no-drawing",
+    "reason": "One app's rail contents"
+  },
+  "FontWindow": {
+    "verdict": "no-drawing",
+    "reason": "Editor windows, modals and popovers"
+  },
+  "FpsChip": {
+    "verdict": "no-drawing",
+    "reason": "Handles and marks on a canvas"
+  },
+  "FullscreenOverlay": {
+    "verdict": "keep"
+  },
+  "FunctionPlot": {
+    "verdict": "keep"
+  },
+  "FunnelChart": {
+    "verdict": "keep"
+  },
+  "GameArchiveTable": {
+    "verdict": "no-drawing",
+    "reason": "Chess, left as it is on his word"
+  },
+  "GamePaste": {
+    "verdict": "no-drawing",
+    "reason": "Chess, left as it is on his word"
+  },
+  "GamePicker": {
+    "verdict": "no-drawing",
+    "reason": "Chess, left as it is on his word"
+  },
+  "GlyphArt": {
+    "verdict": "no-drawing",
+    "reason": "Handles and marks on a canvas"
+  },
+  "GlyphCell": {
+    "verdict": "no-drawing",
+    "reason": "Handles and marks on a canvas"
+  },
+  "GlyphMetrics": {
+    "verdict": "keep"
+  },
+  "GridCard": {
+    "verdict": "no-drawing",
+    "reason": "Motion and layout only"
+  },
+  "Growth": {
+    "verdict": "no-drawing",
+    "reason": "Contexts, providers and pure logic"
+  },
+  "GrowthLineStage": {
+    "verdict": "no-drawing",
+    "reason": "One app's rail contents"
+  },
+  "HeadingLink": {
+    "verdict": "no-drawing",
+    "reason": "Motion and layout only"
+  },
+  "Heatmap": {
+    "verdict": "keep"
+  },
+  "Histogram": {
+    "verdict": "keep"
+  },
+  "HomePhone": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
+  "HomeRail": {
+    "verdict": "no-drawing",
+    "reason": "One app's rail contents"
+  },
+  "HubDev": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
+  "HubSettings": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
+  "HubSettingsRail": {
+    "verdict": "keep"
+  },
+  "HueStrip": {
+    "verdict": "keep"
+  },
+  "IconFrame": {
+    "verdict": "keep"
+  },
+  "IconLoader": {
+    "verdict": "keep"
+  },
+  "IconPlate": {
+    "verdict": "no-drawing",
+    "reason": "Handles and marks on a canvas"
+  },
+  "Image": {
+    "verdict": "keep"
+  },
+  "Input": {
+    "verdict": "keep"
+  },
+  "InputGroup": {
+    "verdict": "keep"
+  },
+  "InputSuggest": {
+    "verdict": "keep"
+  },
+  "InTooltip": {
+    "verdict": "no-drawing",
+    "reason": "Contexts, providers and pure logic"
+  },
+  "Item": {
+    "verdict": "keep"
+  },
+  "JackSocket": {
+    "verdict": "keep"
+  },
+  "JourneyExplorer": {
+    "verdict": "keep"
+  },
+  "Kanban": {
+    "verdict": "keep"
+  },
+  "KanbanColumn": {
+    "verdict": "keep",
+    "reason": "read 2026-12-25: a plain lane for any children in the host's grid, not Kanban's board with its own dragging and cards"
+  },
+  "Kbd": {
+    "verdict": "keep"
+  },
+  "KbdKeys": {
+    "verdict": "keep"
+  },
+  "KeyBar": {
+    "verdict": "no-drawing",
+    "reason": "The terminal"
+  },
+  "KeylineGuide": {
+    "verdict": "no-drawing",
+    "reason": "Handles and marks on a canvas"
+  },
+  "KindPreview": {
+    "verdict": "no-drawing",
+    "reason": "A switch that shows another part"
+  },
+  "KineticPanel": {
+    "verdict": "no-drawing",
+    "reason": "One app's rail contents"
+  },
+  "KnobCv": {
+    "verdict": "keep"
+  },
+  "LabeledControl": {
+    "verdict": "keep"
+  },
+  "LabeledControlSection": {
+    "verdict": "keep"
+  },
+  "LabeledJack": {
+    "verdict": "keep"
+  },
+  "LayerRow": {
+    "verdict": "keep"
+  },
+  "LayerStack": {
+    "verdict": "keep"
+  },
+  "LED": {
+    "verdict": "keep"
+  },
+  "LedKey": {
+    "verdict": "keep"
+  },
+  "LedToggle": {
+    "verdict": "keep"
+  },
+  "LeftRail": {
+    "verdict": "no-drawing",
+    "reason": "One app's rail contents"
+  },
+  "Legend": {
+    "verdict": "keep"
+  },
+  "LineChart": {
+    "verdict": "keep"
+  },
+  "LineSwellSettings": {
+    "verdict": "no-drawing",
+    "reason": "One app's rail contents"
+  },
+  "LinkPreview": {
+    "verdict": "keep"
+  },
+  "MarkdownBody": {
+    "verdict": "keep"
+  },
+  "MarkdownPage": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
+  "MastheadContext": {
+    "verdict": "no-drawing",
+    "reason": "Contexts, providers and pure logic"
+  },
+  "MaterialSummary": {
+    "verdict": "no-drawing",
+    "reason": "Chess, left as it is on his word"
+  },
+  "MediaInspector": {
+    "verdict": "no-drawing",
+    "reason": "Editor windows, modals and popovers"
+  },
+  "MediaLibrary": {
+    "verdict": "keep"
+  },
+  "MediaLibraryProvider": {
+    "verdict": "no-drawing",
+    "reason": "Contexts, providers and pure logic"
+  },
+  "MediaPicker": {
+    "verdict": "no-drawing",
+    "reason": "Editor windows, modals and popovers"
+  },
+  "MediaPlayer": {
+    "verdict": "keep"
+  },
+  "MediaTile": {
+    "verdict": "keep"
+  },
+  "MediaViewer": {
+    "verdict": "keep"
+  },
+  "Menu": {
+    "verdict": "keep"
+  },
+  "MenuBar": {
+    "verdict": "keep"
+  },
+  "MenuDropdown": {
+    "verdict": "keep"
+  },
+  "MenuFilter": {
+    "verdict": "keep"
+  },
+  "MenuFlyout": {
+    "verdict": "keep",
+    "reason": "read 2026-12-25: LayerStack uses its accordion nest and fxr its scrolling flyout; MenuList does neither",
+    "ruled": true
+  },
+  "MenuItem": {
+    "verdict": "keep"
+  },
+  "MenuList": {
+    "verdict": "keep"
+  },
+  "MenuMore": {
+    "verdict": "keep"
+  },
+  "MenuNavigation": {
+    "verdict": "keep"
+  },
+  "MenuPanel": {
+    "verdict": "keep"
+  },
+  "MenuRow": {
+    "verdict": "keep"
+  },
+  "MenuSelect": {
+    "verdict": "keep"
+  },
+  "MenuTrigger": {
+    "verdict": "keep"
+  },
+  "Meter": {
+    "verdict": "no-drawing",
+    "reason": "The terminal"
+  },
+  "MobileAnnouncementCard": {
+    "verdict": "keep"
+  },
+  "MobileFileRow": {
+    "verdict": "keep"
+  },
+  "MobileLargeTitle": {
+    "verdict": "keep"
+  },
+  "MobileNavBar": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
+  "MobileNotification": {
+    "verdict": "keep"
+  },
+  "MobileScreen": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
+  "MobileSectionHeader": {
+    "verdict": "keep"
+  },
+  "MobileSettingsRow": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
+  "MobileThumbnail": {
+    "verdict": "keep"
+  },
+  "MobileTitlePill": {
+    "verdict": "keep"
+  },
+  "ModalColorModes": {
+    "verdict": "no-drawing",
+    "reason": "Editor windows, modals and popovers"
+  },
+  "ModalDialog": {
+    "verdict": "keep"
+  },
+  "ModalHeader": {
+    "verdict": "keep"
+  },
+  "ModalProvider": {
+    "verdict": "no-drawing",
+    "reason": "Contexts, providers and pure logic"
+  },
+  "ModalRollScopes": {
+    "verdict": "no-drawing",
+    "reason": "Editor windows, modals and popovers"
+  },
+  "ModalShell": {
+    "verdict": "keep"
+  },
+  "Modulatable": {
+    "verdict": "no-drawing",
+    "reason": "Contexts, providers and pure logic"
+  },
+  "ModuleAttenuator": {
+    "verdict": "no-drawing",
+    "reason": "Module bodies and the rack"
+  },
+  "ModuleClock": {
+    "verdict": "no-drawing",
+    "reason": "Module bodies and the rack"
+  },
+  "ModuleClockDivider": {
+    "verdict": "no-drawing",
+    "reason": "Module bodies and the rack"
+  },
+  "ModuleColorizer": {
+    "verdict": "no-drawing",
+    "reason": "Module bodies and the rack"
+  },
+  "ModuleComparator": {
+    "verdict": "no-drawing",
+    "reason": "Module bodies and the rack"
+  },
+  "ModuleConsole": {
+    "verdict": "no-drawing",
+    "reason": "Module bodies and the rack"
+  },
+  "ModuleConstant": {
+    "verdict": "no-drawing",
+    "reason": "Module bodies and the rack"
+  },
+  "ModuleControls": {
+    "verdict": "no-drawing",
+    "reason": "Module bodies and the rack"
+  },
+  "ModuleDelay": {
+    "verdict": "no-drawing",
+    "reason": "Module bodies and the rack"
+  },
+  "ModuleDither": {
+    "verdict": "no-drawing",
+    "reason": "Module bodies and the rack"
+  },
+  "ModuleEnvelope": {
+    "verdict": "no-drawing",
+    "reason": "Module bodies and the rack"
+  },
+  "ModuleExpression": {
+    "verdict": "no-drawing",
+    "reason": "Module bodies and the rack"
+  },
+  "ModuleFilter": {
+    "verdict": "no-drawing",
+    "reason": "Module bodies and the rack"
+  },
+  "ModuleFrame": {
+    "verdict": "no-drawing",
+    "reason": "Module bodies and the rack"
+  },
+  "ModuleGenHifi": {
+    "verdict": "no-drawing",
+    "reason": "Module bodies and the rack"
+  },
+  "ModuleGenLofi": {
+    "verdict": "no-drawing",
+    "reason": "Module bodies and the rack"
+  },
+  "ModuleJacks": {
+    "verdict": "no-drawing",
+    "reason": "Module bodies and the rack"
+  },
+  "ModuleJoystick": {
+    "verdict": "no-drawing",
+    "reason": "Module bodies and the rack"
+  },
+  "ModuleKaleidoscope": {
+    "verdict": "no-drawing",
+    "reason": "Module bodies and the rack"
+  },
+  "ModuleLayout": {
+    "verdict": "no-drawing",
+    "reason": "Module bodies and the rack"
+  },
+  "ModuleLFO": {
+    "verdict": "no-drawing",
+    "reason": "Module bodies and the rack"
+  },
+  "ModuleLife": {
+    "verdict": "no-drawing",
+    "reason": "Module bodies and the rack"
+  },
+  "ModuleLogic": {
+    "verdict": "no-drawing",
+    "reason": "Module bodies and the rack"
+  },
+  "ModuleMagneto": {
+    "verdict": "no-drawing",
+    "reason": "Module bodies and the rack"
+  },
+  "ModuleMaths": {
+    "verdict": "no-drawing",
+    "reason": "Module bodies and the rack"
+  },
+  "ModuleMixer": {
+    "verdict": "no-drawing",
+    "reason": "Module bodies and the rack"
+  },
+  "ModuleModulatorGen": {
+    "verdict": "no-drawing",
+    "reason": "Module bodies and the rack"
+  },
+  "ModuleMonitor": {
+    "verdict": "no-drawing",
+    "reason": "Module bodies and the rack"
+  },
+  "ModuleMult": {
+    "verdict": "no-drawing",
+    "reason": "Module bodies and the rack"
+  },
+  "ModuleNoise": {
+    "verdict": "no-drawing",
+    "reason": "Module bodies and the rack"
+  },
+  "ModuleOscilloscope": {
+    "verdict": "no-drawing",
+    "reason": "Module bodies and the rack"
+  },
+  "ModuleOutput": {
+    "verdict": "no-drawing",
+    "reason": "Module bodies and the rack"
+  },
+  "ModulePatch": {
+    "verdict": "no-drawing",
+    "reason": "Module bodies and the rack"
+  },
+  "ModulePen": {
+    "verdict": "no-drawing",
+    "reason": "Module bodies and the rack"
+  },
+  "ModulePerf": {
+    "verdict": "no-drawing",
+    "reason": "Module bodies and the rack"
+  },
+  "ModulePower": {
+    "verdict": "no-drawing",
+    "reason": "Module bodies and the rack"
+  },
+  "ModuleQuadVCA": {
+    "verdict": "no-drawing",
+    "reason": "Module bodies and the rack"
+  },
+  "ModuleQuantizer": {
+    "verdict": "no-drawing",
+    "reason": "Module bodies and the rack"
+  },
+  "ModuleRadialGen": {
+    "verdict": "no-drawing",
+    "reason": "Module bodies and the rack"
+  },
+  "ModuleRaster": {
+    "verdict": "no-drawing",
+    "reason": "Module bodies and the rack"
+  },
+  "ModuleRecorder": {
+    "verdict": "no-drawing",
+    "reason": "Module bodies and the rack"
+  },
+  "ModuleReverb": {
+    "verdict": "no-drawing",
+    "reason": "Module bodies and the rack"
+  },
+  "ModuleRGBOscillator": {
+    "verdict": "no-drawing",
+    "reason": "Module bodies and the rack"
+  },
+  "ModuleRingMod": {
+    "verdict": "no-drawing",
+    "reason": "Module bodies and the rack"
+  },
+  "ModuleRow": {
+    "verdict": "no-drawing",
+    "reason": "Module bodies and the rack"
+  },
+  "ModuleRuttEtra": {
+    "verdict": "no-drawing",
+    "reason": "Module bodies and the rack"
+  },
+  "ModuleS2V": {
+    "verdict": "no-drawing",
+    "reason": "Module bodies and the rack"
+  },
+  "ModuleSampleHold": {
+    "verdict": "no-drawing",
+    "reason": "Module bodies and the rack"
+  },
+  "ModuleSequencer": {
+    "verdict": "no-drawing",
+    "reason": "Module bodies and the rack"
+  },
+  "ModuleSlitEcho": {
+    "verdict": "no-drawing",
+    "reason": "Module bodies and the rack"
+  },
+  "ModuleSMX3": {
+    "verdict": "no-drawing",
+    "reason": "Module bodies and the rack"
+  },
+  "ModuleSVG": {
+    "verdict": "no-drawing",
+    "reason": "Module bodies and the rack"
+  },
+  "ModuleSwitch": {
+    "verdict": "no-drawing",
+    "reason": "Module bodies and the rack"
+  },
+  "ModuleTransform": {
+    "verdict": "no-drawing",
+    "reason": "Module bodies and the rack"
+  },
+  "ModuleV2S": {
+    "verdict": "no-drawing",
+    "reason": "Module bodies and the rack"
+  },
+  "ModuleVCA": {
+    "verdict": "no-drawing",
+    "reason": "Module bodies and the rack"
+  },
+  "ModuleWaveform": {
+    "verdict": "no-drawing",
+    "reason": "Module bodies and the rack"
+  },
+  "ModuleWaveshaper": {
+    "verdict": "no-drawing",
+    "reason": "Module bodies and the rack"
+  },
+  "ModuleWindow": {
+    "verdict": "no-drawing",
+    "reason": "Module bodies and the rack"
+  },
+  "ModuleWireframe": {
+    "verdict": "no-drawing",
+    "reason": "Module bodies and the rack"
+  },
+  "MotionWindow": {
+    "verdict": "no-drawing",
+    "reason": "Editor windows, modals and popovers"
+  },
+  "NavHiddenContext": {
+    "verdict": "no-drawing",
+    "reason": "Contexts, providers and pure logic"
+  },
+  "NavRail": {
+    "verdict": "keep"
+  },
+  "NavRow": {
+    "verdict": "keep"
+  },
+  "NotationPanel": {
+    "verdict": "no-drawing",
+    "reason": "Chess, left as it is on his word"
+  },
+  "Notes": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
+  "ObjectControlGradient": {
+    "verdict": "keep"
+  },
+  "OptionRow": {
+    "verdict": "keep"
+  },
+  "OriginPicker": {
+    "verdict": "keep"
+  },
+  "OverlayCropChip": {
+    "verdict": "no-drawing",
+    "reason": "Handles and marks on a canvas"
+  },
+  "OverlayGlassPanel": {
+    "verdict": "no-drawing",
+    "reason": "Motion and layout only"
+  },
+  "OverlayKineticElement": {
+    "verdict": "no-drawing",
+    "reason": "Handles and marks on a canvas"
+  },
+  "OverlayLetterTool": {
+    "verdict": "no-drawing",
+    "reason": "Handles and marks on a canvas"
+  },
+  "OverlayLineSwell": {
+    "verdict": "no-drawing",
+    "reason": "Handles and marks on a canvas"
+  },
+  "OverlayShapeHandles": {
+    "verdict": "no-drawing",
+    "reason": "Handles and marks on a canvas"
+  },
+  "OverlaySoftforms": {
+    "verdict": "no-drawing",
+    "reason": "Handles and marks on a canvas"
+  },
+  "PageBleed": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
+  "PageControls": {
+    "verdict": "keep"
+  },
+  "PageHero": {
+    "verdict": "keep"
+  },
+  "PageSection": {
+    "verdict": "no-drawing",
+    "reason": "Motion and layout only"
+  },
+  "PageShell": {
+    "verdict": "keep"
+  },
+  "Pagination": {
+    "verdict": "keep"
+  },
+  "PaletteGenerator": {
+    "verdict": "keep"
+  },
+  "PaletteHarmonyWheel": {
+    "verdict": "keep"
+  },
+  "ParamBindDot": {
+    "verdict": "keep"
+  },
+  "ParamSheet": {
+    "verdict": "no-drawing",
+    "reason": "Module bodies and the rack"
+  },
+  "PatchCableOverlay": {
+    "verdict": "keep"
+  },
+  "PathNodeOverlay": {
+    "verdict": "keep"
+  },
+  "PhoneButton": {
+    "verdict": "keep"
+  },
+  "PhoneCatalog": {
+    "verdict": "keep"
+  },
+  "PhoneHoldButton": {
+    "verdict": "keep"
+  },
+  "PhoneNav": {
+    "verdict": "keep"
+  },
+  "PhoneRail": {
+    "verdict": "keep"
+  },
+  "PhoneTopBar": {
+    "verdict": "keep"
+  },
+  "PickerColor": {
+    "verdict": "keep"
+  },
+  "PickerFill": {
+    "verdict": "keep"
+  },
+  "PiecePalette": {
+    "verdict": "no-drawing",
+    "reason": "Chess, left as it is on his word"
+  },
+  "PlaybackBar": {
+    "verdict": "keep"
+  },
+  "PlaybackControls": {
+    "verdict": "no-drawing",
+    "reason": "Chess, left as it is on his word"
+  },
+  "PopoverEffect": {
+    "verdict": "no-drawing",
+    "reason": "Editor windows, modals and popovers"
+  },
+  "PopoverLayer": {
+    "verdict": "no-drawing",
+    "reason": "Contexts, providers and pure logic"
+  },
+  "PopoverPanel": {
+    "verdict": "keep"
+  },
+  "PopoverStyles": {
+    "verdict": "no-drawing",
+    "reason": "Editor windows, modals and popovers"
+  },
+  "PopoverTypeSettings": {
+    "verdict": "no-drawing",
+    "reason": "Editor windows, modals and popovers"
+  },
+  "PresentChrome": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
+  "PresentFrame": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
+  "ProfileCard": {
+    "verdict": "keep"
+  },
+  "Progress": {
+    "verdict": "keep"
+  },
+  "ProportionBar": {
+    "verdict": "keep"
+  },
+  "ProsePreview": {
+    "verdict": "keep"
+  },
+  "Questionnaire": {
+    "verdict": "keep"
+  },
+  "QuickLookFrame": {
+    "verdict": "keep"
+  },
+  "RackCase": {
+    "verdict": "no-drawing",
+    "reason": "Module bodies and the rack"
+  },
+  "RackRow": {
+    "verdict": "no-drawing",
+    "reason": "Module bodies and the rack"
+  },
+  "RackSlot": {
+    "verdict": "no-drawing",
+    "reason": "Module bodies and the rack"
+  },
+  "RackSlotArrows": {
+    "verdict": "no-drawing",
+    "reason": "Module bodies and the rack"
+  },
+  "RadioGroup": {
+    "verdict": "keep"
+  },
+  "Rail": {
+    "verdict": "keep"
+  },
+  "RailAct": {
+    "verdict": "no-drawing",
+    "reason": "One app's rail contents"
+  },
+  "RailAlignment": {
+    "verdict": "no-drawing",
+    "reason": "One app's rail contents"
+  },
+  "RailAppearance": {
+    "verdict": "no-drawing",
+    "reason": "One app's rail contents"
+  },
+  "RailCameraPoses": {
+    "verdict": "no-drawing",
+    "reason": "One app's rail contents"
+  },
+  "RailDim": {
+    "verdict": "no-drawing",
+    "reason": "One app's rail contents"
+  },
+  "RailEffectRow": {
+    "verdict": "no-drawing",
+    "reason": "One app's rail contents"
+  },
+  "RailFieldButton": {
+    "verdict": "keep"
+  },
+  "RailFile": {
+    "verdict": "no-drawing",
+    "reason": "One app's rail contents"
+  },
+  "RailFind": {
+    "verdict": "no-drawing",
+    "reason": "One app's rail contents"
+  },
+  "RailFoot": {
+    "verdict": "no-drawing",
+    "reason": "One app's rail contents"
+  },
+  "RailForms": {
+    "verdict": "no-drawing",
+    "reason": "One app's rail contents"
+  },
+  "RailGrip": {
+    "verdict": "no-drawing",
+    "reason": "The terminal"
+  },
+  "RailHeader": {
+    "verdict": "keep"
+  },
+  "RailHeaderActions": {
+    "verdict": "no-drawing",
+    "reason": "One app's rail contents"
+  },
+  "RailHeadSplit": {
+    "verdict": "no-drawing",
+    "reason": "One app's rail contents"
+  },
+  "RailHint": {
+    "verdict": "keep"
+  },
+  "RailLayout": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
+  "RailModules": {
+    "verdict": "no-drawing",
+    "reason": "One app's rail contents"
+  },
+  "RailNav": {
+    "verdict": "keep"
+  },
+  "RailPaintField": {
+    "verdict": "no-drawing",
+    "reason": "One app's rail contents"
+  },
+  "RailPill": {
+    "verdict": "no-drawing",
+    "reason": "One app's rail contents"
+  },
+  "RailPillRight": {
+    "verdict": "no-drawing",
+    "reason": "One app's rail contents"
+  },
+  "RailPosition": {
+    "verdict": "no-drawing",
+    "reason": "One app's rail contents"
+  },
+  "RailRack": {
+    "verdict": "no-drawing",
+    "reason": "One app's rail contents"
+  },
+  "RailRandomiser": {
+    "verdict": "no-drawing",
+    "reason": "One app's rail contents"
+  },
+  "RailRecipe": {
+    "verdict": "no-drawing",
+    "reason": "One app's rail contents"
+  },
+  "RailResize": {
+    "verdict": "no-drawing",
+    "reason": "Motion and layout only"
+  },
+  "RailResizeSplit": {
+    "verdict": "no-drawing",
+    "reason": "Motion and layout only"
+  },
+  "RailSchema": {
+    "verdict": "keep"
+  },
+  "RailSizeRow": {
+    "verdict": "no-drawing",
+    "reason": "One app's rail contents"
+  },
+  "RailSlotProvider": {
+    "verdict": "no-drawing",
+    "reason": "Contexts, providers and pure logic"
+  },
+  "RailStrokeLine": {
+    "verdict": "no-drawing",
+    "reason": "One app's rail contents"
+  },
+  "RailSwitcher": {
+    "verdict": "no-drawing",
+    "reason": "One app's rail contents"
+  },
+  "RailTop": {
+    "verdict": "no-drawing",
+    "reason": "One app's rail contents"
+  },
+  "RailTweaks": {
+    "verdict": "no-drawing",
+    "reason": "One app's rail contents"
+  },
+  "RankedList": {
+    "verdict": "keep"
+  },
+  "ReaderPage": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
+  "ResizableGroup": {
+    "verdict": "keep"
+  },
+  "ResizableHandle": {
+    "verdict": "keep"
+  },
+  "ResizablePanel": {
+    "verdict": "keep"
+  },
+  "RightRail": {
+    "verdict": "no-drawing",
+    "reason": "One app's rail contents"
+  },
+  "RightRailTop": {
+    "verdict": "no-drawing",
+    "reason": "One app's rail contents"
+  },
+  "RockerSwitch": {
+    "verdict": "keep"
+  },
+  "RouteLoader": {
+    "verdict": "no-drawing",
+    "reason": "Contexts, providers and pure logic"
+  },
+  "SBSquare": {
+    "verdict": "keep"
+  },
+  "ScatterPlot": {
+    "verdict": "keep"
+  },
+  "Schedule": {
+    "verdict": "keep"
+  },
+  "ScreenActivity": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
+  "ScreenFile": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
+  "ScreenLanding": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
+  "ScreenLogIn": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
+  "ScreenMirror": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
+  "ScreenSearch": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
+  "ScreenSettings": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
+  "ScrollArea": {
+    "verdict": "keep"
+  },
+  "Scrubber": {
+    "verdict": "no-drawing",
+    "reason": "Module bodies and the rack"
+  },
+  "SearchPage": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
+  "SectionCardItem": {
+    "verdict": "keep"
+  },
+  "SectionHero": {
+    "verdict": "keep"
+  },
+  "SectionSplit": {
+    "verdict": "keep"
+  },
+  "SectionText": {
+    "verdict": "keep"
+  },
+  "SegmentedField": {
+    "verdict": "keep"
+  },
+  "SelectionMeasure": {
+    "verdict": "keep"
+  },
+  "SelectionOverlay": {
+    "verdict": "no-drawing",
+    "reason": "Handles and marks on a canvas"
+  },
+  "SettingsAccount": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
+  "SettingsColophon": {
+    "verdict": "keep"
+  },
+  "SettingsFooter": {
+    "verdict": "keep"
+  },
+  "SettingsLinks": {
+    "verdict": "keep"
+  },
+  "SettingsMulti": {
+    "verdict": "keep"
+  },
+  "SettingsPanel": {
+    "verdict": "keep"
+  },
+  "SettingsScaffold": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
+  "SettingsSections": {
+    "verdict": "keep"
+  },
+  "SettingsShortcuts": {
+    "verdict": "keep"
+  },
+  "SettingsToggleContext": {
+    "verdict": "no-drawing",
+    "reason": "Contexts, providers and pure logic"
+  },
+  "SetupPanel": {
+    "verdict": "no-drawing",
+    "reason": "Chess, left as it is on his word"
+  },
+  "shell/ShellTocCollapsedContext": {
+    "verdict": "no-drawing",
+    "reason": "Contexts, providers and pure logic"
+  },
+  "shell/ShellTocContext": {
+    "verdict": "no-drawing",
+    "reason": "Contexts, providers and pure logic"
+  },
+  "ShellContentWidthContext": {
+    "verdict": "no-drawing",
+    "reason": "Contexts, providers and pure logic"
+  },
+  "ShellFullHeightContext": {
+    "verdict": "no-drawing",
+    "reason": "Contexts, providers and pure logic"
+  },
+  "ShellHeader": {
+    "verdict": "keep"
+  },
+  "ShellLayout": {
+    "verdict": "keep"
+  },
+  "ShellNavCollapsedContext": {
+    "verdict": "no-drawing",
+    "reason": "Contexts, providers and pure logic"
+  },
+  "ShellRailModeContext": {
+    "verdict": "no-drawing",
+    "reason": "Contexts, providers and pure logic"
+  },
+  "ShellSearchScopeContext": {
+    "verdict": "no-drawing",
+    "reason": "Contexts, providers and pure logic"
+  },
+  "ShellTocCollapsedContext": {
+    "verdict": "no-drawing",
+    "reason": "Contexts, providers and pure logic"
+  },
+  "ShellTocContext": {
+    "verdict": "no-drawing",
+    "reason": "Contexts, providers and pure logic"
+  },
+  "ShortcutsOverlay": {
+    "verdict": "keep"
+  },
+  "SignalReference": {
+    "verdict": "no-drawing",
+    "reason": "Module bodies and the rack"
+  },
+  "SignalScope": {
+    "verdict": "no-drawing",
+    "reason": "Module bodies and the rack"
+  },
+  "SignInPage": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
+  "SiteHero": {
+    "verdict": "keep"
+  },
+  "SiteLayout": {
+    "verdict": "keep"
+  },
+  "SizeOrDownload": {
+    "verdict": "keep"
+  },
+  "Skeleton": {
+    "verdict": "keep"
+  },
+  "SliderStops": {
+    "verdict": "keep"
+  },
+  "Slot": {
+    "verdict": "no-drawing",
+    "reason": "Contexts, providers and pure logic"
+  },
+  "SortableGrid": {
+    "verdict": "no-drawing",
+    "reason": "Motion and layout only"
+  },
+  "SortControls": {
+    "verdict": "keep"
+  },
+  "SortHeader": {
+    "verdict": "keep"
+  },
+  "SourceScreen": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
+  "Spark": {
+    "verdict": "no-drawing",
+    "reason": "The terminal"
+  },
+  "Sparkline": {
+    "verdict": "keep"
+  },
+  "SpecList": {
+    "verdict": "keep"
+  },
+  "Spinner": {
+    "verdict": "keep"
+  },
+  "StackCards": {
+    "verdict": "no-drawing",
+    "reason": "One app's rail contents"
+  },
+  "StatTiles": {
+    "verdict": "keep"
+  },
+  "StatusBar": {
+    "verdict": "keep"
+  },
+  "StatusChip": {
+    "verdict": "keep"
+  },
+  "StepList": {
+    "verdict": "keep"
+  },
+  "Stepper": {
+    "verdict": "keep"
+  },
+  "StepPicker": {
+    "verdict": "no-drawing",
+    "reason": "Editor windows, modals and popovers"
+  },
+  "StickyNavCard": {
+    "verdict": "keep"
+  },
+  "Stroke": {
+    "verdict": "keep"
+  },
+  "StudioCreate": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
+  "StudioCreateAction": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
+  "StudioDetail": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
+  "Swatch": {
+    "verdict": "keep"
+  },
+  "SwatchCaption": {
+    "verdict": "keep"
+  },
+  "SwatchGrid": {
+    "verdict": "keep"
+  },
+  "SwatchStack": {
+    "verdict": "keep"
+  },
+  "SwatchTile": {
+    "verdict": "keep"
+  },
+  "Switch": {
+    "verdict": "keep"
+  },
+  "SwitcherTools": {
+    "verdict": "no-drawing",
+    "reason": "One app's rail contents"
+  },
+  "Table": {
+    "verdict": "keep"
+  },
+  "Tabs": {
+    "verdict": "no-drawing",
+    "reason": "The terminal"
+  },
+  "TabsDocument": {
+    "verdict": "keep"
+  },
+  "TabsRow": {
+    "verdict": "keep"
+  },
+  "Tag": {
+    "verdict": "keep"
+  },
+  "TagGraph": {
+    "verdict": "no-drawing",
+    "reason": "Motion and layout only"
+  },
+  "TagModeContext": {
+    "verdict": "no-drawing",
+    "reason": "Contexts, providers and pure logic"
+  },
+  "TagModeOverlay": {
+    "verdict": "no-drawing",
+    "reason": "Motion and layout only"
+  },
+  "TagModeProvider": {
+    "verdict": "no-drawing",
+    "reason": "Contexts, providers and pure logic"
+  },
+  "TagPath": {
+    "verdict": "no-drawing",
+    "reason": "Motion and layout only"
+  },
+  "TakeoverMenu": {
+    "verdict": "keep"
+  },
+  "TaskCard": {
+    "verdict": "keep"
+  },
+  "TemplateWindow": {
+    "verdict": "no-drawing",
+    "reason": "Editor windows, modals and popovers"
+  },
+  "TerminalEditor": {
+    "verdict": "no-drawing",
+    "reason": "The terminal"
+  },
+  "TerminalHome": {
+    "verdict": "no-drawing",
+    "reason": "The terminal"
+  },
+  "TerminalRail": {
+    "verdict": "no-drawing",
+    "reason": "The terminal"
+  },
+  "Textarea": {
+    "verdict": "keep"
+  },
+  "ThemeToggle": {
+    "verdict": "keep"
+  },
+  "TiltCard": {
+    "verdict": "no-drawing",
+    "reason": "Motion and layout only"
+  },
+  "Timecode": {
+    "verdict": "keep"
+  },
+  "TimelineDock": {
+    "verdict": "keep"
+  },
+  "TimeSet": {
+    "verdict": "keep"
+  },
+  "TimeStrip": {
+    "verdict": "keep"
+  },
+  "Toast": {
+    "verdict": "keep"
+  },
+  "ToastHost": {
+    "verdict": "no-drawing",
+    "reason": "Contexts, providers and pure logic"
+  },
+  "Toggle": {
+    "verdict": "keep"
+  },
+  "ToggleGroup": {
+    "verdict": "keep"
+  },
+  "ToolRail": {
+    "verdict": "keep"
+  },
+  "ToolSplit": {
+    "verdict": "keep"
+  },
+  "Tooltip": {
+    "verdict": "keep"
+  },
+  "TopStats": {
+    "verdict": "keep"
+  },
+  "TransformationsPanel": {
+    "verdict": "keep"
+  },
+  "TransparentX": {
+    "verdict": "keep"
+  },
+  "Transport": {
+    "verdict": "keep"
+  },
+  "Tree": {
+    "verdict": "keep"
+  },
+  "TreeRow": {
+    "verdict": "keep"
+  },
+  "TrendChart": {
+    "verdict": "keep"
+  },
+  "TuiTable": {
+    "verdict": "no-drawing",
+    "reason": "The terminal"
+  },
+  "TypeInfoLetter": {
+    "verdict": "no-drawing",
+    "reason": "One app's rail contents"
+  },
+  "TypeInfoSelection": {
+    "verdict": "no-drawing",
+    "reason": "One app's rail contents"
+  },
+  "TypeScreenChrome": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
+  "TypeTester": {
+    "verdict": "keep"
+  },
+  "VariableLoader": {
+    "verdict": "keep"
+  },
+  "VariablePlayer": {
+    "verdict": "keep"
+  },
+  "VariationTree": {
+    "verdict": "no-drawing",
+    "reason": "Chess, left as it is on his word"
+  },
+  "VectorLoader": {
+    "verdict": "keep"
+  },
+  "WalkthroughPanel": {
+    "verdict": "keep"
+  },
+  "WebsiteFooter": {
+    "verdict": "keep"
+  },
+  "WebsiteLayout": {
+    "verdict": "keep"
+  },
+  "WebsiteNavbar": {
+    "verdict": "keep"
+  },
+  "WheelTriangle": {
+    "verdict": "no-drawing",
+    "reason": "Handles and marks on a canvas"
+  },
+  "WindowAssets": {
+    "verdict": "no-drawing",
+    "reason": "Editor windows, modals and popovers"
+  },
+  "WindowBaking": {
+    "verdict": "no-drawing",
+    "reason": "Editor windows, modals and popovers"
+  },
+  "WindowBatchExport": {
+    "verdict": "no-drawing",
+    "reason": "Editor windows, modals and popovers"
+  },
+  "WindowColor": {
+    "verdict": "no-drawing",
+    "reason": "Editor windows, modals and popovers"
+  },
+  "WindowColorModes": {
+    "verdict": "no-drawing",
+    "reason": "Editor windows, modals and popovers"
+  },
+  "WindowExport": {
+    "verdict": "no-drawing",
+    "reason": "Editor windows, modals and popovers"
+  },
+  "WindowExportFrame": {
+    "verdict": "no-drawing",
+    "reason": "Editor windows, modals and popovers"
+  },
+  "WindowFile": {
+    "verdict": "no-drawing",
+    "reason": "Editor windows, modals and popovers"
+  },
+  "WindowFrame": {
+    "verdict": "no-drawing",
+    "reason": "Editor windows, modals and popovers"
+  },
+  "WindowGenerator": {
+    "verdict": "no-drawing",
+    "reason": "Editor windows, modals and popovers"
+  },
+  "WindowHistory": {
+    "verdict": "no-drawing",
+    "reason": "Editor windows, modals and popovers"
+  },
+  "WindowLayerEffects": {
+    "verdict": "no-drawing",
+    "reason": "Editor windows, modals and popovers"
+  },
+  "WindowLineSwell": {
+    "verdict": "no-drawing",
+    "reason": "Editor windows, modals and popovers"
+  },
+  "WindowNavigator": {
+    "verdict": "no-drawing",
+    "reason": "Editor windows, modals and popovers"
+  },
+  "WindowNew": {
+    "verdict": "no-drawing",
+    "reason": "Editor windows, modals and popovers"
+  },
+  "WindowNewSlide": {
+    "verdict": "no-drawing",
+    "reason": "Editor windows, modals and popovers"
+  },
+  "WindowOutput": {
+    "verdict": "no-drawing",
+    "reason": "Editor windows, modals and popovers"
+  },
+  "WindowSaveAs": {
+    "verdict": "no-drawing",
+    "reason": "Editor windows, modals and popovers"
+  },
+  "WindowSignIn": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
+  "WindowStroke": {
+    "verdict": "no-drawing",
+    "reason": "Editor windows, modals and popovers"
+  },
+  "WindowSwatches": {
+    "verdict": "no-drawing",
+    "reason": "Editor windows, modals and popovers"
+  },
+  "WindowVersions": {
+    "verdict": "no-drawing",
+    "reason": "Editor windows, modals and popovers"
+  },
+  "WorkViewProvider": {
+    "verdict": "no-drawing",
+    "reason": "Contexts, providers and pure logic"
+  },
+  "WorldMap": {
+    "verdict": "keep"
+  },
+  "XYPad": {
+    "verdict": "keep"
+  },
+  "ZoomBar": {
+    "verdict": "keep"
+  }
+}

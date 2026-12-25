@@ -1,12 +1,20 @@
 # Figma library scripts
 
-The KOL Figma library (n48kE2bJtrFjl7wxst30xH) mirrors the showcase (plan `.kol/llm-context/plan-2026-11-03-figma-mirrors-showcase.md`). Its pages, tiers and cards come from the showcase's own data. Nothing is laid out by hand.
+The KOL Figma library (`kol-ds-ui--library`, pkH8n7uJB7rIZltD92GtFk) mirrors the showcase (plan `.kol/llm-context/plan-2026-11-03-figma-mirrors-showcase.md`). Its pages, tiers and cards come from the showcase's own data. Nothing is laid out by hand.
 
 | Step | Command / file | What it does |
 |---|---|---|
 | 1 | `pnpm figma:manifest` | Writes `showcase/src/usage/figma-manifest.json`: every component the showcase lists, with tier, package, description, props, used-by, nested text styles and sets. |
 | 2 | `figma/scripts/kol-card.js` | Card builder (paste into a `use_figma` call). Define `CARDS` and `TARGET` first: the target is the tier section's card row. It draws one card per master, with a labelled grid, props, used-by and the master itself under "Component". |
 | 3 | `figma/scripts/kol-sheet.js` | Foundations sheet builder. Define `SHEETS` first. Section titles follow `showcase/src/nav/page-sections.json`, and every swatch is bound to its variable or style. |
+
+## The masters snapshot
+
+`figma/masters.json` lists every master and icon in the library. Retake it after a master is added, renamed or trashed.
+
+1. Paste `kol-masters-snapshot.js` into a `use_figma` call with `PART = 0`. It only reads, all pages in one go. The first line of the result says how many parts there are.
+2. Run it again for each further part, with nothing edited in between.
+3. Run `node figma/scripts/kol-masters-join.mjs <session transcript .jsonl>`, or give it one text file per part. It stops if a part is missing.
 
 ## Re-sync after a new component
 

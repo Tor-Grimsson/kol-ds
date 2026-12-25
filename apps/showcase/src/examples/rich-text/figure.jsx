@@ -1,7 +1,7 @@
 import { Figure } from '@kolkrabbi/kol-component'
 
 export const title = 'A picture with a caption'
-export const text = 'A picture or a video in a long text, with a label over it and a caption under it. For a picture or a video alone, ImageBlock and VideoBlock put one in a Figure for you.'
+export const text = 'A picture or a video in a long text, with a label over it and a caption under it.'
 export const height = 480
 
 export default function Example() {

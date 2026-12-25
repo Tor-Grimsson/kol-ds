@@ -1,5 +1,44 @@
 # @kolkrabbi/kol-theme
 
+## 0.306.2 — 2026-12-25
+
+- BREAKING: `--kol-dash-card-bg` is `--kol-ui-card`, with the same values. The old name is gone, with no alias. Take it with kol-dashboards 0.28.1: 0.28.0 on this theme draws its Card on `--kol-surface-secondary`.
+
+## 0.306.1 — 2026-12-25
+
+- `--kol-dash-card-bg` (kolbox) is the ink over `--kol-surface-tertiary`, at 2% in light and 4% in dark, and `--kol-ui-track` in light is the same 2%, so both follow the `fg-*` ladder. Each is one step of 255 darker than before.
+- `--kol-ui-track-active` in dark names `--kol-ui-field`, the fill it already drew.
+
+## 0.306.0 — 2026-12-25
+
+- BREAKING: the rules of parts that left are gone: `kol-rail-flyout`, `kol-view-toggle` with its `--kol-view-toggle-*` names, `kol-spectrum-grid`, `kol-control--plain`, `kol-media-tiles` and `kol-document-title--breadcrumb`. Take it with kol-component 0.465.0 and kol-shell 0.181.0. An older one of either draws its own parts without them.
+- `.kol-dd-panel` is an old name now: write `kol-menu-panel kol-menu-panel--fused`. The rule stays for 30 days, and the `kol-dd-panel--` looks stay.
+
+## 0.305.0 — 2026-12-25
+
+- `data-density="phone"`: a menu's rows are 44 high with 16 over 20 type and icons of 20, on a `kol-menu-panel` inside it or one that carries the attribute. A MenuDropdown's list keeps its own size.
+- `--kol-menu-glyph`: the size of a menu row's icon, 20 at phone density and 16 where it is not set. MenuList reads it from kol-component 0.463.0.
+- Nothing in KOL stamps `kol-more-sheet`, `kol-more-sheet-bordered`, `kol-more-sheet-float`, `kol-phone-nav`, `kol-phone-nav-pill`, `kol-phone-nav-slot`, `kol-phone-nav-more` or `kol-btn-float` any more; the rules stay for markup of your own.
+
+## 0.304.0 — 2026-12-23
+
+- `--kol-btn-danger-bg`, `--kol-btn-danger-hover-bg` and `--kol-btn-inverted-hover-fill` (kolbox): the danger Button's fill, its hover, and the inverse Button's hover, as names. The danger fill reads its name; the two hovers still draw as a layer and the names state the result. Nothing looks different.
+- BREAKING (look): `--kol-construction-accent` is `--ui-warning`, the yellow, in both modes. It was its own orange (`#d98a5f` dark, `#a9532e` light).
+- `--kol-shadow-color-float`, `--kol-shadow-color-float-near` and `--kol-shadow-color-rail-up`: the black of the float and rail shadows, by mode. `--kol-shadow-float`, `--kol-menu-shadow`, `--kol-modal-shadow` and `--kol-shadow-rail-up` read them; every value is unchanged.
+
+## 0.303.0 — 2026-12-23
+
+- BREAKING (look): the kolbox inverse surface in dark is the grey `#e6e6e6` (was the cream `#ebdbb2`).
+- BREAKING (look): `.kol-ui-document` is 14px (was 13) and `.kol-ui-brand` 16px (was 15), so both sit on the type ramp; their line heights are unchanged.
+
+## 0.302.0 — 2026-12-21
+
+- `.kol-resizable-split` (the line between panels) and `.kol-resizable-handle-x`, `-y` (the edge line); `.kol-column-browser-resize-x` and `-y` are their old names, kept beside them.
+
+## 0.301.1 — 2026-12-21
+
+- The Home head (the Home trigger and the action at its right) keeps full ink at rest and on hover, with the hover layer behind it.
+
 ## 0.301.0 — 2026-12-21
 
 - A kolbox menu row lights under the pointer in any MenuList, not only in an open Menu; with the arrow keys in use only the keyed row is lit.

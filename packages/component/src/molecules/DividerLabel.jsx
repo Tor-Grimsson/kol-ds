@@ -1,5 +1,5 @@
 /**
- * DividerLabel — A label, then a line to the end of the row.
+ * DividerLabel — A label, then a line beside it. A label, then a line to the end of the row.
  *
  * @param {ReactNode} children     the label
  * @param {string}    [className]  extra classes

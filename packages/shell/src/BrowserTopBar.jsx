@@ -3,7 +3,7 @@ import { useBrowserMenu } from './browserMenu.js'
 
 /* taxonomy-ok: organism, a browser page's top bar: the way back, the breadcrumb and the page's actions */
 /**
- * BrowserTopBar — A browser page's top bar, from kol-fxr's `editor/home/BrowserTopBar.jsx` (plan-2026-12-15-browse-alignment 1.4).
+ * BrowserTopBar — A browser page's top bar. From kol-fxr's `editor/home/BrowserTopBar.jsx` (plan-2026-12-15-browse-alignment 1.4).
    The browser's top bar (Figma `BrowserTopBar`): 49 high, the breadcrumb at the left, inset 32; actions at the right
    (Create, Share, the adjust icon, the star). crumbs: KOL's Breadcrumb items, strings or { label, onPress }. lead: a node before the breadcrumb (Home's KOL mark and
    its one menu, round 4 W12: Home has no top rail, so the way out sits here).

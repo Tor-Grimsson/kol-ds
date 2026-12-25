@@ -63,8 +63,7 @@ One rule → two selectors (`.kol-prose <tag>, .kol-doc-<role>`):
 
 - `DocHeader` — eyebrow + heading + lede
 - `DocSection` — section title + body slot
-- `DocTable` — absorbs `ApiTable`
-- `DocFigure` — absorbs `PreviewCard`
+- `DocTable` and `DocFigure` left 2026-12-25: `Table` and `Figure` (kol-component)
 
 Home = kol-workshop (already owns the docs apparatus). ❓ Exact absorb details (ApiTable's react-docgen merge path, PreviewCard's stage contract) scoped at build time.
 

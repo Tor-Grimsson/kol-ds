@@ -7,7 +7,7 @@ const PRESS = 400
 const isGraphic = (file = '') => /\.(svg|png)$/i.test(file)
 
 /**
- * LinkPreview — A card that shows where a link goes when you point at it.
+ * LinkPreview — A card that shows where links go. A card that shows where a link goes when you point at it.
  *
  * It watches every link under `root`: pointing at one for a moment, or holding it on a touch screen, opens the card under
  * it, or over it when there is no room. Leaving, scrolling or Escape closes it.

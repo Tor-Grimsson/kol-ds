@@ -1,30 +1,24 @@
 import { useState } from 'react'
-import { Button, PopoverPanel, usePopover, floatMotion } from '@kolkrabbi/kol-component'
-import { MenuFloatRows } from '@kolkrabbi/kol-component'
+import { Button, MenuList, PopoverPanel, usePopover, floatMotion } from '@kolkrabbi/kol-component'
+import { menuRows } from './menuRows.js'
 
-/* taxonomy-ok: molecule — a round Button that opens the More sheet's rows */
+/* taxonomy-ok: molecule — a round Button that opens a MenuList */
 
 /**
- * FloatActionMenu — A round masthead button and its menu. The masthead's round button and its sheet (FloatActionMenuExport, kol-website 2026-11-04 — lifted as is
- * from HubHome's private `HomeMenu`, which it still is): the inverted round button, × while its sheet is open, the sheet
- * beside it to the LEFT, top edges on one line, 12 off (user 2026-10-23), the phone More's rows. The catalog's
- * VariantsButton shape. FloatLayout draws it at the bar's end from `bar.menu`.
+ * FloatActionMenu — A round button and its menu of actions.
  *
- * @param {Array}    actions  `[{ label, icon?, onPress }]` — MenuFloatRows' actions
- * @param {'more'|'plus'|string} [icon='more']  the button's glyph; anything but `more` turns to × while open
- * @param {'rotate'|'swap'} [iconMotion='rotate']  how a glyph that is not `more` becomes the × while open: `rotate` turns
- *                                the one glyph 45° (the + into the ×) and back on close; `swap` exchanges the icon
- * @param {boolean|Object} [motion=true]  the button's states, the turn and the sheet's enter and leave: `true` the
- *                                `--kol-float-*` tokens · `false` none · `{ duration, ease }` per app (floatMotion)
- * @param {string}   [className]
+ * The button is a round `Button` in its default look, size md. The menu is a `MenuList` that opens to its left, 12 off, with the
+ * top edges on one line. A pick runs the row and closes the menu. HubHome draws it over its page.
  *
- * The button's ladder (FloatActionStatesAndMotion, kol-website 2026-11-04): rest the solid inverted circle with the float
- * shadow · hover the same fill at `--kol-app-hover-opacity` · pressed `--kol-app-press-scale` · open the × on the same
- * fill and shadow (`.kol-float-action`).
+ * @param {Array}  actions the rows, `{ label, icon, avatar, checked, disabled, sub, onPress }`; `sub` holds a row's next level
+ * @param {string} [icon=more] the button's icon; any other than `more` becomes a × while the menu is open
+ * @param {'rotate'|'swap'} [iconMotion=rotate] how it becomes the ×: `rotate` turns the icon 45 degrees, so a plus reads as a ×; `swap` changes the icon
+ * @param {boolean|Object} [motion=true] the button's and the menu's movement; `false` for none, or `{ duration, ease }`
+ * @param {string} [className] on the box around the button
  */
 export default function FloatActionMenu({ actions, icon = 'more', iconMotion = 'rotate', motion = true, className = '' }) {
   const [open, setOpen] = useState(false)
-  const popover = usePopover({ open, onOpenChange: setOpen, placement: 'left-start', offset: 12 })
+  const popover = usePopover({ open, onOpenChange: setOpen, placement: 'left-start', offset: 12, role: 'menu' })
   const turn = icon !== 'more' && iconMotion === 'rotate'
   const glyph = icon === 'more' ? 'more' : open && !turn ? 'x' : icon
   return (
@@ -33,8 +27,8 @@ export default function FloatActionMenu({ actions, icon = 'more', iconMotion = '
         <Button iconOnly={glyph} size="md" radius="full" aria-label={open ? 'Close' : 'Actions'} aria-expanded={open}
           className={`kol-float-action${turn ? ` kol-float-turn${open ? ' is-open' : ''}` : ''}`} />
       </span>
-      <PopoverPanel popover={popover} panel={false} motion={motion} className="kol-more-sheet" style={{ minWidth: 220 }}>
-        <MenuFloatRows actions={actions} onPick={() => setOpen(false)} />
+      <PopoverPanel popover={popover} panel={false} motion={motion} className="kol-menu-panel flex flex-col" style={{ minWidth: 220 }}>
+        <MenuList items={menuRows(actions, () => setOpen(false))} />
       </PopoverPanel>
     </div>
   )

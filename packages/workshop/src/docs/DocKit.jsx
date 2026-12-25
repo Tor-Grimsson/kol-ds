@@ -7,13 +7,7 @@
  *   DocHeader  — eyebrow → h1 → lede page header
  *   DocSection — anchored section: rule + h2 + optional lede + content
  *   HeadingLink — the link inside an h2 or h3, with its # on hover
- *   DocTable   — the props table (Prop / Type / Default / Description)
- *   DocFigure  — framed content container + optional caption
  */
-
-import { Table } from '@kolkrabbi/kol-component'
-import { renderInlineTokens } from './render-tokens.jsx'
-import { processInlineMarkdown } from '@kolkrabbi/kol-markdown'
 
 export function DocHeader({ eyebrow, title, lede, children }) {
   return (
@@ -42,39 +36,5 @@ export function HeadingLink({ id, children }) {
     <a href={`#${id}`} className="group text-inherit no-underline after:ml-2 after:text-(--kol-fg-meta) after:opacity-0 after:transition-opacity after:content-['#'/''] hover:after:opacity-100 focus-visible:after:opacity-100 motion-reduce:after:transition-none">
       <span className="underline-offset-4 group-hover:underline">{children}</span>
     </a>
-  )
-}
-
-const inline = (v, key) =>
-  typeof v === 'string' && v
-    ? renderInlineTokens(processInlineMarkdown(v), key)
-    : v ?? '—'
-
-const PROPS_COLUMNS = [
-  { accessor: 'prop', header: 'Prop', sortable: true, className: 'kol-doc-table-value text-emphasis' },
-  { accessor: 'type', header: 'Type', className: 'kol-doc-table-value kol-doc-table-value--wrap text-meta', render: (r) => (r.type ? <code className="kol-table-token">{r.type}</code> : '—') },
-  { accessor: 'def', header: 'Default', className: 'kol-doc-table-value text-meta', render: (r) => (r.def ? <code className="kol-table-token">{r.def}</code> : '—') },
-  { accessor: 'desc', header: 'Description', render: (r) => inline(r.desc, `${r.prop}-desc`) },
-]
-
-export function DocTable({ rows }) {
-  if (!rows?.length) return null
-  return (
-    <Table
-      variant="simple"
-      caption="Props"
-      columns={PROPS_COLUMNS}
-      rows={rows.map((r) => ({ id: r.prop, ...r }))}
-      className="kol-doc-table"
-    />
-  )
-}
-
-export function DocFigure({ caption, className = '', children }) {
-  return (
-    <figure className={`kol-doc-figure ${className}`}>
-      {children}
-      {caption && <figcaption className="kol-doc-caption border-t border-fg-08 px-4 py-2.5">{caption}</figcaption>}
-    </figure>
   )
 }

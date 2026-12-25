@@ -9,7 +9,7 @@ const WIDTHS = {
   column: '',
 }
 
-const TableDefault = ({ caption, columns, rows, footer, variant = 'default', className = '', width = 'panel', rowClassName, size = 'sm', compact = false, lastRule = false, onOpen, sort: heldKey, dir: heldDir = 'desc', onSort }) => {
+const TableDefault = ({ caption, columns, rows, footer, variant = 'default', className = '', width = 'panel', rowClassName, size = 'sm', compact = false, lastRule = false, onOpen, sort: heldKey, dir: heldDir = 'desc', onSort, empty }) => {
   const [own, setOwn] = useState({ key: null, dir: null })
   const sort = onSort ? { key: heldKey ?? null, dir: heldKey != null ? heldDir : null } : own
 
@@ -31,6 +31,8 @@ const TableDefault = ({ caption, columns, rows, footer, variant = 'default', cla
       return collator.compare(String(x ?? ''), String(y ?? '')) * sign
     })
   }, [rows, columns, sort, onSort])
+
+  if (empty != null && !rows.length) return <div className="kol-dash-text text-[var(--kol-ui-meta-ink,var(--kol-fg-48))] py-10 text-center">{empty}</div>
 
   const variantClass = variant === 'simple' ? 'kol-table--simple' : ''
   const wrapperClass = ['kol-table-wrapper', variantClass, lastRule && 'kol-table--last-rule', size === 'md' && 'kol-table--md', compact && 'kol-table--compact', WIDTHS[width] ?? WIDTHS.panel, className].filter(Boolean).join(' ')
@@ -123,12 +125,13 @@ function TableList({ columns = [], rows = [], rowKey = (r) => r.id, onOpen, rowH
 }
 
 /**
- * Table — Rows and columns of data; a column can sort the rows.
+ * Table — Rows and columns of data. A column can sort the rows.
  *
  * @param {Array}                                          columns              `{ header, accessor, render, sortable, sortValue, wrap, style }` for each column
  * @param {Array}                                          rows                 one object per row, read by each column's `accessor`
  * @param {'default'|'simple'|'list'|'catalog'|'files'}    [variant='default']  `default` with lines and a header fill, `simple` with neither, `list` a row of 48 per item, `catalog` every row a link, `files` the file list
  * @param {Object}                                         [footer]             a last row read by each column's `accessor`, such as a total
+ * @param {ReactNode}                                      [empty]              `default` and `simple`: the words in place of the table when there are no rows
  * @param {string}                                         [caption]            what the table holds, for screen readers
  * @param {'panel'|'column'}                               [width='panel']      as wide as a panel, or as its column
  * @param {'sm'|'md'}                                      [size='sm']          `default` and `simple`: the cells' text, the control text of that size

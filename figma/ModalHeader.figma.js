@@ -1,30 +1,28 @@
-// url=https://www.figma.com/design/n48kE2bJtrFjl7wxst30xH/library--kol-ds-ui?node-id=1625-8555
+// url=https://www.figma.com/design/pkH8n7uJB7rIZltD92GtFk/kol-ds-ui--library?node-id=51-22189
 // source=packages/component/src/molecules/ModalHeader.jsx
 // component=ModalHeader
 import figma from 'figma'
 
-// row=menu — the avatar/glyph row (lead = avatar · icon · none; `actions` is the trailing close Button)
-// row=window — the default window row (nav · title · meta · close); the float window row is Header variant=modal (Header.figma.js)
 const instance = figma.selectedInstance
+const glyph = (name, fallback) => {
+  const swap = instance.getInstanceSwap(name)
+  return (swap && typeof swap.codeConnectId === 'function' && swap.codeConnectId()) || fallback
+}
+// window=false is the avatar or glyph row; window=true the window row (nav, title, meta, close)
 const row = instance.getEnum('window', { "false": "menu", "true": "window" })
-const lead = instance.getEnum('lead', { "avatar": "avatar", "icon": "icon", "none": "none" })
-// float is a theme (a kol-color mode) since 2026-12-02, no longer a property
-const variant = ""
+const settings = instance.getEnum('settings', { "false": "no", "true": "settings" })
 const title = instance.getString('title')
-const actions = instance.getBoolean('actions')
-const meta = instance.getString('meta')
-const xn = instance.getBoolean('nav') ? ' nav={{ index, total, onPrev, onNext }}' : ''
-const xm = '' // `minimise` is not a property of the set
-const xc = instance.getBoolean('close') ? ' onClose={close}' : ''
-const l = lead === 'avatar' ? ' avatar="TG"' : lead === 'icon' ? ' icon="search"' : ''
-const a = actions ? ' actions={<Button variant="float" size="sm" tone="ghost" iconOnly="x" aria-label="Close" />}' : ''
+const lead = instance.getBoolean('avatar') ? ' avatar="TG"' : instance.getBoolean('icon') ? ` icon="${glyph('icon glyph', 'search')}"` : ''
+const actions = instance.getBoolean('actions') ? figma.code` actions={<>${instance.getSlot('actions slot')}</>}` : ''
+const nav = instance.getBoolean('nav') ? ' nav={{ index, total, onPrev, onNext }}' : ''
+const close = instance.getBoolean('close') ? ' onClose={close}' : ''
 
 export default {
-  example: row === 'window'
-    ? (variant
-      ? figma.code`<Header variant="modal"${lead === 'icon' ? ' icon="share"' : ''} title="${title}"${xm}${xc} />`
-      : figma.code`<ModalHeader title="${title}" meta="${meta}"${xn}${xc} />`)
-    : figma.code`<ModalHeader${variant}${l} title="${title}"${a} />`,
-  imports: ["import { ModalHeader, Header, Button } from \"@kolkrabbi/kol-component\""],
+  example: settings === 'settings'
+    ? figma.code`<ModalHeader variant="settings" title="${title}" kind="${instance.getString('kind')}"${actions}${close} />`
+    : row === 'window'
+    ? figma.code`<ModalHeader title="${title}" meta="${instance.getString('meta')}"${nav}${close} />`
+    : figma.code`<ModalHeader${lead} title="${title}"${actions} />`,
+  imports: ["import { ModalHeader } from \"@kolkrabbi/kol-component\""],
   id: 'ModalHeader',
 }

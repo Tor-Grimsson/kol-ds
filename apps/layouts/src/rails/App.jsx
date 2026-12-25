@@ -2,9 +2,10 @@ import { useState } from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { AppHub, PageShell } from '@kolkrabbi/kol-shell'
 import { SiteLayout } from '@kolkrabbi/kol-framework'
-import { Button, Divider, MenuDropdown, LabeledControl, LabeledControlSection, SectionText, Rail, RailActions, RailHeader, RailHint, RailNav, SettingsFooter, SettingsPanel, SettingsSections, Table, TabsRow, VariantsControl, useRailKey } from '@kolkrabbi/kol-component'
+import { Button, ButtonGroup, Divider, MenuDropdown, LabeledControl, LabeledControlSection, SectionText, Rail, RailHeader, RailHint, RailNav, SettingsFooter, SettingsPanel, SettingsSections, Table, TabsRow, useRailKey } from '@kolkrabbi/kol-component'
 import logomark from '@kolkrabbi/kol-identity/svg/kolkrabbi/kolkrabbi-logomark.svg?url'
 import { useSubPath } from '../subpath.js'
+import VariantRows from '../VariantRows.jsx'
 
 const BASE = '/rails'
 const cap = (v) => v[0].toUpperCase() + v.slice(1)
@@ -79,9 +80,9 @@ function PatchRail({ open, onClose, tier }) {
               <MenuDropdown size="xs" className="w-24" options={PORTS} value={add.toPort} onChange={pick('toPort')} ariaLabel="To port" />
             </div>
           </LabeledControl>
-          <RailActions className="mt-2">
+          <ButtonGroup columns={1} className="mt-2">
             <Button size="xs" onClick={() => setCables((cs) => [...cs, [cap(add.from), add.fromPort, cap(add.to), add.toPort]])}>Add cable</Button>
-          </RailActions>
+          </ButtonGroup>
         </LabeledControlSection>
       </div>
     </Rail>
@@ -156,10 +157,11 @@ function BottomRail({ open, onClose, tier }) {
   )
 }
 
-function Page({ label, open, toggle }) {
+function Page({ label, open, toggle, variants }) {
   const rows = [['patch', 'Patch table', 'P'], ['page', 'Page settings', 'H'], ['bottom', 'Bottom rail', 'E']]
   return (
     <PageShell mode="fixed" className="gap-10 [--kol-page-header-mb:0]">
+      {variants}
       <SectionText level="page" headline={label.toUpperCase()} />
       <div className="flex flex-wrap gap-2">
         {rows.map(([id, text, key]) => (
@@ -194,7 +196,7 @@ function PageRails({ open, close, tier, label }) {
 const RAIL_KEY = 'rails:rail'
 const loadRail = () => { try { return localStorage.getItem(RAIL_KEY) === 'site' ? 'site' : 'app' } catch { return 'app' } }
 
-function AppFrame() {
+function AppFrame({ variants }) {
   const [path, navigate] = useSubPath(BASE)
   const [prefs, setPrefs] = useState(DEFAULTS)
   const set = (k) => (v) => setPrefs((p) => ({ ...p, [k]: v }))
@@ -222,7 +224,7 @@ function AppFrame() {
           drawer: { onReset: () => setPrefs(DEFAULTS) },
         }}
       >
-        <Page label={page.label} open={open} toggle={toggle} />
+        <Page label={page.label} open={open} toggle={toggle} variants={variants} />
       </AppHub>
       <PageRails open={open} close={close} label={page.label} />
     </>
@@ -230,11 +232,11 @@ function AppFrame() {
 }
 
 const TREE = PAGES.map((p) => ({ id: p.path.slice(1), label: p.label, icon: p.icon, to: `${BASE}${p.path}` }))
-function SitePage({ open, toggle }) {
+function SitePage({ open, toggle, variants }) {
   const [path] = useSubPath(BASE)
-  return <Page label={pageOf(path).label} open={open} toggle={toggle} />
+  return <Page label={pageOf(path).label} open={open} toggle={toggle} variants={variants} />
 }
-function SiteFrame() {
+function SiteFrame({ variants }) {
   const [prefs, setPrefs] = useState(DEFAULTS)
   const set = (k) => (v) => setPrefs((p) => ({ ...p, [k]: v }))
   const { open, toggle, close } = useRails()
@@ -246,7 +248,7 @@ function SiteFrame() {
     <>
       <Routes>
         <Route element={<SiteLayout navTree={TREE} sideNav={{ bottomItems: bottom }} pageWash="var(--kol-fg-02)" />}>
-          {PAGES.map((p) => <Route key={p.path} path={p.path.slice(1)} element={<SitePage open={open} toggle={toggle} />} />)}
+          {PAGES.map((p) => <Route key={p.path} path={p.path.slice(1)} element={<SitePage open={open} toggle={toggle} variants={variants} />} />)}
           <Route path="*" element={<Navigate to={`${BASE}/stage`} replace />} />
         </Route>
       </Routes>
@@ -267,10 +269,6 @@ function SiteFrame() {
 export default function App() {
   const [rail, setRailState] = useState(loadRail)
   const setRail = (v) => { setRailState(v); try { localStorage.setItem(RAIL_KEY, v) } catch {   } }
-  return (
-    <>
-      {rail === 'site' ? <SiteFrame /> : <AppFrame />}
-      <VariantsControl axes={[{ key: 'rail', label: 'Rail', values: ['app', 'site'] }]} value={{ rail }} onChange={(_, v) => setRail(v)} />
-    </>
-  )
+  const variants = <VariantRows axes={[{ key: 'rail', label: 'Rail', options: [{ value: 'app', label: 'App' }, { value: 'site', label: 'Site' }] }]} value={{ rail }} onChange={(_, v) => setRail(v)} />
+  return rail === 'site' ? <SiteFrame variants={variants} /> : <AppFrame variants={variants} />
 }

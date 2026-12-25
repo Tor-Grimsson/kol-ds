@@ -8,9 +8,12 @@ parts:
 examples:
   - basic
   - side
+  - backdrop
   - push
   - docked
+  - resize
   - rail-header
+  - terminal
 tags:
   - domain/components
 ---

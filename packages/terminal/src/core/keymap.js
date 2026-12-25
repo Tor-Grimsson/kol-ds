@@ -14,6 +14,7 @@ export const KEYMAP = [
   { id: 'cutStart', scope: 'prompt', ctrl: true, code: 'KeyU', label: 'Ctrl+U', about: 'cut to the start of the line' },
   { id: 'cutEnd', scope: 'prompt', ctrl: true, code: 'KeyK', label: 'Ctrl+K', about: 'cut to the end of the line' },
   { id: 'cutWord', scope: 'prompt', ctrl: true, code: 'KeyW', label: 'Ctrl+W', about: 'cut the word before the cursor' },
+  { id: 'yank', scope: 'prompt', ctrl: true, code: 'KeyY', label: 'Ctrl+Y', about: 'put back what Ctrl+U, K or W cut' },
   { id: 'complete', scope: 'prompt', key: 'Tab', label: 'Tab', about: 'complete a command, a slug or a path; twice lists the choices' },
   { id: 'older', scope: 'prompt', key: 'ArrowUp', label: '↑ ↓', about: 'what you typed before, kept between visits' },
   { id: 'newer', scope: 'prompt', key: 'ArrowDown', label: '', about: '' },

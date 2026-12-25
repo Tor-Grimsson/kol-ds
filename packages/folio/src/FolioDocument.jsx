@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
-import { Button, FileQuickLook, CodeBlock, DocsToc, NavRow, Progress, Tag, useScrollSpy } from '@kolkrabbi/kol-component'
+import { Button, CodeBlock, DocsToc, MediaViewer, NavRow, Progress, Tag, useScrollSpy } from '@kolkrabbi/kol-component'
 import { MarkdownBody, headingId as slug } from '@kolkrabbi/kol-framework'
 import { ReaderPage } from '@kolkrabbi/kol-shell'
 import { VOLUMES, findDoc, bodyOf, urlOf, docByKey } from './shelf.js'
@@ -370,7 +370,7 @@ export default function FolioDocument() {
           <Button variant="primary" size="xs" onClick={marks.add}>Highlight</Button>
         </div>
       )}
-      {open != null && <FileQuickLook files={book.originals} index={open} onIndex={setOpen} onClose={() => setOpen(null)} urlOf={urlOf} />}
+      {open != null && <MediaViewer variant="window" files={book.originals} index={open} onIndex={setOpen} onClose={() => setOpen(null)} urlOf={urlOf} />}
     </FolioBrowser>
   )
 }

@@ -43,6 +43,7 @@
  * is the gate, without it the sweep is a report.
  */
 import { readFileSync, readdirSync, statSync, existsSync, writeFileSync } from 'node:fs'
+import { FROZEN } from './lib/consumer-roots.mjs'
 import { join, dirname, basename } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -159,7 +160,7 @@ const addRepo = (repo, dir) => {
   return found
 }
 for (const repo of readdirSync(DEV)) {
-  if (!repo.startsWith('kol-') || repo === 'kol-ds-ui') continue
+  if (!repo.startsWith('kol-') || repo === 'kol-ds-ui' || FROZEN.has(repo)) continue
   if (!addRepo(repo, join(DEV, repo))) {
     let nested = []
     try { nested = readdirSync(join(DEV, repo)) } catch { nested = [] }

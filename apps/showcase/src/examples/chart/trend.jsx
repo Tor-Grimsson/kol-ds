@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ChartHead, ChartWithLegend, TrendChart, formatCount } from '@kolkrabbi/kol-dashboards'
+import { ChartHead, Legend, TrendChart, formatCount } from '@kolkrabbi/kol-dashboards'
 
 export const title = 'Trend'
 export const text = 'TrendChart with ChartHead above it: this period against the last, the views as chips and the series in a menu. Hover for a day.'
@@ -21,10 +21,11 @@ export default function Example() {
   return (
     <div className="flex w-full flex-col">
       <ChartHead title="Visitors" view={view} views={VIEWS} onView={setView} seriesOptions={SERIES} picked={picked} onPicked={setPicked} />
-      <ChartWithLegend items={SERIES.filter((s) => picked.includes(s.key))}>
+      <div className="flex flex-col gap-5 flex-1 min-h-0">
         <TrendChart metric={{ key: view, label: VIEWS.find((v) => v.id === view).label, fmt: formatCount }} series={series} unit="day"
           period={{ start: START, end: START + 29 * DAY }} height={240} onPick={() => {}} />
-      </ChartWithLegend>
+        <Legend variant="dots" className="kol-helper-12 text-fg-64" items={SERIES.filter((s) => picked.includes(s.key))} />
+      </div>
     </div>
   )
 }

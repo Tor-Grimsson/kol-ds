@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { Button, CommandOverlay, ContentCard, HomeRail, Input, useSearch } from '@kolkrabbi/kol-component'
-import { BrowserTopBar, CatalogPage, CatalogSearch, useStyle } from '@kolkrabbi/kol-shell'
+import { BrowserTopBar, CatalogFrame, CatalogSearch, useStyle } from '@kolkrabbi/kol-shell'
 import { CASES, STATE_NOTE, closed, serverOf } from './data.js'
 
 const BASE = '/app/search'
@@ -39,7 +39,7 @@ function Screen({ id, onCase }) {
   const commands = s.top(words, 5).map((r) => ({ id: r.item.id, label: r.item.title, group: r.type.label, highlights: r.highlights.title, disabled: closed(r.item), disabledHint: STATE_NOTE[r.item.state], run: () => open(r.item) }))
   return (
     <div className="h-dvh overflow-hidden" data-search-case={id}>
-      <CatalogPage browser sidebar={
+      <CatalogFrame sidebar={
         <HomeRail title="Search" account={null} starred={null} {...all.field}
           items={places.map((p) => ({ id: String(p.id), icon: p.icon, label: p.label, selected: !s.open && (scope?.id ?? null) === p.id, onClick: () => goPlace(p.id) }))}
           groups={[{ id: 'cases', label: 'Cases', items: Object.entries(CASES).map(([k, c]) => ({ id: k, icon: 'layout', label: c.label, selected: k === id, onClick: () => onCase(k) })) }]} />
@@ -54,7 +54,7 @@ function Screen({ id, onCase }) {
               related={scope?.id === 'community' ? [{ id: 'a', label: 'Website templates', icon: 'folder', onClick: () => {} }, { id: 'b', label: 'Software development', icon: 'folder', onClick: () => {} }] : []} relatedLabel="Explore related collections"
               columns={[{ header: 'Name', sortKey: 'title', render: (i) => <span className="truncate" title={i.title}>{i.title}</span> }, { header: 'Last edit', width: 120, sortKey: 'date', phone: false, render: (i) => <span className="truncate text-oq-64">{STATE_NOTE[i.state] ?? i.date}</span> }]} />
           : <div className="min-h-0 flex-1 overflow-y-auto px-[34px] pt-5" data-search-place>{listed.length ? <div className="grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-8 pb-8">{listed.slice(0, 24).map((i) => <div key={i.id}>{card(i)}</div>)}</div> : <p className="kol-ui-body pt-3 text-oq-64">No files yet.</p>}</div>}
-      </CatalogPage>
+      </CatalogFrame>
       <CommandOverlay open={command} onClose={() => setCommand(false)} query={words} onQueryChange={setWords} placeholder="Search everything"
         results={[...commands, ...s.allRow(words)]} onSelect={(r) => r.run?.()} />
     </div>

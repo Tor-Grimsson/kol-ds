@@ -9,7 +9,7 @@ const addMonths = (d, n) => new Date(d.getFullYear(), d.getMonth() + n, 1)
 const asDate = (d) => (d == null || d === '' ? null : toDate(d))
 
 /**
- * Calendar — A small month to pick one date, or a range of dates, from.
+ * Calendar — A small month to pick dates from. A small month to pick one date, or a range of dates, from.
  *
  * @param {Date|string|Object}  [value]           the picked date; with `range`, `{ from, to }`
  * @param {Function}            [onChange]        `(next) => void`, a Date, or `{ from, to }` with `range`

@@ -1,7 +1,6 @@
 @import "tailwindcss";
 @source "../node_modules/@kolkrabbi/kol-component/src";
 @source "../node_modules/@kolkrabbi/kol-framework/src";
-@source "../node_modules/@kolkrabbi/kol-folio/node_modules/@kolkrabbi/kol-resume/src";
 @source "../node_modules/@kolkrabbi/kol-folio/node_modules/@kolkrabbi/kol-styleguide/src";
 @source "../node_modules/@kolkrabbi/kol-icons/src";
 @source "../node_modules/@kolkrabbi/kol-folio/src";

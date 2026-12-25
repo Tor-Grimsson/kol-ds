@@ -4,7 +4,7 @@ import IconGlyph from '../utilities/IconGlyph.jsx'
 import { Tooltip } from '../utilities/Popover.jsx'
 
 /**
- * TabsDocument — A strip of open documents, each with its close, and a plus for a new one.
+ * TabsDocument — A strip of open documents. Each with its close, and a plus for a new one.
  *
  * @param {Array}    tabs                `{ value, label, icon, dirty, pinned }` for each open document; `dirty` shows a dot until it is saved, `pinned` shows the icon alone
  * @param {string}   [value]             the document you are on

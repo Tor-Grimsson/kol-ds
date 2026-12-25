@@ -1,5 +1,12 @@
 # @kolkrabbi/kol-framework
 
+## 0.92.0 — 2026-12-25
+
+- BREAKING: `Layout`, `PortalFooter` and `ScrollToTop` are gone, and `IndexCard` is no longer exported. What to write instead is in `docs/operations/01-release/04-retirements.md`.
+- BREAKING: the rules `kol-exit-preview*`, `kol-portal-footer` and `kol-graphic*` left the stylesheet with their parts.
+- DocumentIndex opens a file in MediaViewer's window; it looks the same.
+- Needs kol-component 0.465.0.
+
 ## 0.91.0 — 2026-12-21
 
 - BREAKING: the old names are gone: `PageLayout`, `SideNav` and `SubPageHero`. Each one's replacement is in `docs/operations/01-release/04-retirements.md` under Dropped 2026-12-20.

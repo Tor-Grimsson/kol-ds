@@ -34,13 +34,14 @@ UI packages, an engine tier and a clients tier. Every content/domain system that
 | **Foundation** | `@kolkrabbi/kol-theme` | all CSS — tokens, `.kol-prose`, per-component sheets (chess/dashboards/workshop/etc.) |
 | | `@kolkrabbi/kol-icons` | `Icon` loader + `kol-icon-set-interface` |
 | **Core** | `@kolkrabbi/kol-component` | general atoms → organisms + hooks (see below) |
-| | `@kolkrabbi/kol-framework` | site shell — `SiteLayout` (was `PageLayout`), `SideNav` (alias of kol-component's `NavRail variant="site"`, with the router wired), `ShellHeader`, `ThemeToggle`, `Layout`, `ScrollToTop`; the page kit `PageHero` · `PageSection` |
+| | `@kolkrabbi/kol-framework` | site shell — `SiteLayout` (was `PageLayout`), `SideNav` (alias of kol-component's `NavRail variant="site"`, with the router wired), `ShellHeader`, `ThemeToggle`; the page kit `PageHero` · `PageSection` |
 | **Domain** (standalone) | `@kolkrabbi/kol-workshop` | docs system — docs viewer, tag graph, shell; runs on the two engines below |
-| | `@kolkrabbi/kol-dashboards` | analytics — cards, SVG charts, `MetricsDashboard` |
+| | `@kolkrabbi/kol-dashboards` | analytics — cards, SVG charts |
 | | `@kolkrabbi/kol-hardware` | hardware panel controls in five groups — value · switches · indicators · panel · frames — and the signal engine (`./signal`); renamed from `kol-controls` 2026-09-27 |
 | | `@kolkrabbi/kol-chess` | chess apparatus + pieces + `./data` adapter |
 | | `@kolkrabbi/kol-content` | CMS — `/stack` (blog) + `/work` (portfolio) |
 | | `@kolkrabbi/kol-terminal` | the terminal: a line reader core (`./core`, plain JS: parse, shell, filters, fs, history, keymap) and `TerminalRail`, the shell on an edge Rail any app hosts with its own programs and mounts; kol-website's Option+L terminal is its first consumer |
+| | `@kolkrabbi/kol-pulse` | a site's live visitors and deploys as a terminal dashboard (`npx @kolkrabbi/kol-pulse`), Node only, on kol-terminal's `/cells` and `/figlet` |
 | **Engines** (plain JS) | `@kolkrabbi/kol-markdown` | markdown parser, frontmatter read + round-trip, inventory, tag counts — proved in `apps/tools` (`/markdown`) |
 | | `@kolkrabbi/kol-search` | query language, ranking with reasons, disjunctive facets — proved in `apps/tools` (`/search`) |
 | | `@kolkrabbi/kol-growth` | the growing line (differential growth into any shape), its seeded rng and shape sources; kol-component's `GrowthLineStage` draws it — proved in `apps/tools` (`/growth`) |
@@ -52,11 +53,11 @@ UI packages, an engine tier and a clients tier. Every content/domain system that
 
 The domain packages import these — they are **not** duplicated:
 
-- **Form/atoms:** `Button`, `Input`, `MenuDropdown`, `Slider`, `Tag`, `Pill`, `Divider`, `Avatar`, `SegmentedToggle`, `Switch`, `CopyButton` _(`PriceDisplay` moved to store)_
-- **Molecules/organisms:** `Table`, `Image`, `CodeBlock`, `ImageBlock`, `VideoBlock`, `SpecList`, `TabsRow`, `ContentFilters`, `DropdownTagFilter`, `ShellSearchOverlay`, `GalleryCarousel`, `DocsToc`
+- **Form/atoms:** `Button`, `Input`, `MenuDropdown`, `ControlSlider`, `Tag`, `Pill`, `Divider`, `Avatar`, `SegmentedToggle`, `Switch`, `CopyButton` _(`PriceDisplay` moved to store)_
+- **Molecules/organisms:** `Table`, `Image`, `CodeBlock`, `Figure`, `SpecList`, `TabsRow`, `ContentFilters`, `DropdownTagFilter`, `ShellSearchOverlay`, `Carousel`, `DocsToc`
 - **Hooks:** `usePrefersReducedMotion`, `useAxisAnimation`, `useScrollSpy`
 
-Filtering (`ContentFilters`/`DropdownTagFilter`), search (`ShellSearchOverlay`), and the embla wrapper (`GalleryCarousel`) are **core** — used by 7–10 consumers — and stay here on purpose.
+Filtering (`ContentFilters`/`DropdownTagFilter`), search (`ShellSearchOverlay`), and the embla wrapper (`Carousel`) are **core** — used by 7–10 consumers — and stay here on purpose.
 
 ## Domain index
 
@@ -65,9 +66,9 @@ Per-package READMEs carry the authoritative tables; the dedicated docs are linke
 | Package | Components |
 |---------|-----------|
 | **chess** | `ChessAnalysisLayout`, `ChessBoard`(+WithControls/WithSidebar/Fullscreen), `ChessSidebar`, `GameSelector`, `NotationPanel`, `PlaybackControls`, `VariationTree`, `ChessPiece`, `ChessHero`, `ChessControlsProvider`, `buildMoveTree`; data adapter at `@kolkrabbi/kol-chess/data` |
-| **dashboards** | `DashMetricCard`/`DashChartCard`/`DashListCard`/`DashFeaturedCard`/`DashTableCard`/`DashStackedBarCard`/`DashAlertCard`/`DashSlotCard`, `LineChart`/`DonutChart`/`Sparkline`/`Heatmap`/`Histogram`/`ScatterPlot`/`Candlestick`, `DashboardGrid`, `MetricsDashboard` |
-| **content** | Stack: `StackHero`, `ArticleHeader`, `AuthorLine`, `ArticleCard`, `PortableTextRenderer`, `ShareButtons`, `SourcesReferences`. Work: `WorkCard`, `WorkListItem`, `WorkViewToggle`, `ParallaxShelf`, `ScrollDriftGallery` |
-| **brand side** | left for kol-branding 2026-12-05, which publishes them under the same names: `kol-styleguide`, `kol-brand`, `kol-brand-template`, `kol-print`, `kol-deck`, `kol-resume`. The Specimen kit stays here as the showcase's unpublished copy (`showcase/src/specimen/`). History in the retirement ledger. |
+| **dashboards** | `DashMetricCard`/`DashChartCard`/`DashStackedBarCard`, `LineChart`/`DonutChart`/`Sparkline`/`Heatmap`/`Histogram`/`ScatterPlot`, `DashboardGrid` |
+| **content** | Stack: `ArticleCard`, `StickyNavCard`. Work: `WorkCard`, `WorkListItem`, `WorkViewToggle`, `ScrollDriftGallery` |
+| **brand side** | left for kol-branding 2026-12-05, which publishes them under the same names: `kol-styleguide`, `kol-brand`, `kol-brand-template`, `kol-print`, `kol-deck`, `kol-resume` (retired 2026-12-21: the resume builder is kol-folio's `/resume`). The Specimen kit stays here as the showcase's unpublished copy (`showcase/src/specimen/`). History in the retirement ledger. |
 | **foundry** | retired from this repo 2026-12-05 (last published 0.17.0): the foundry system is kol-website's, `apps/web/src/components/foundry/`. History in the retirement ledger. |
 | **store** | retired 2026-12-19 (last published 0.5.2): nothing outside this repo imported it; kol-website draws its own prints pages (`_local/retired/286-kol-store/`) |
 

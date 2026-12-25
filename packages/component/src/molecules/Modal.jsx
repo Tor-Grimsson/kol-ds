@@ -3,9 +3,9 @@ import { createPortal } from 'react-dom'
 import Button from '../atoms/Button.jsx'
 import Input from '../atoms/Input.jsx'
 import Checkbox from '../atoms/Checkbox.jsx'
-import Header from './Header.jsx'
+import ModalHeader from './ModalHeader.jsx'
 import ModalShell from './ModalShell.jsx'
-import { PanelShell, PopoverLayer } from '../utilities/Popover.jsx'
+import { PopoverLayer } from '../utilities/Popover.jsx'
 import { openLayer } from '../utilities/layerStack.js'
 import { Steps } from './Steps.jsx'
 
@@ -191,7 +191,7 @@ function ModalView({ state, closeWith, contained }) {
         display: 'flex', alignItems: 'center', justifyContent: 'center',
       }}
     >
-      <PanelShell
+      <ModalShell
         ref={dialogRef}
         role={typing ? 'dialog' : 'alertdialog'}
         aria-modal="true"
@@ -255,7 +255,7 @@ function ModalView({ state, closeWith, contained }) {
             ))}
           </div>
         )}
-      </PanelShell>
+      </ModalShell>
     </div>
   )
 }
@@ -287,7 +287,7 @@ export function useModal() {
 
 /**
  * ModalDialog (was `Dialog`, renamed 2026-11-12; `Dialog` stays a deprecated alias) — Modal's shell holding any content (MetricDashboardUpstream, kol-website 2026-10-31 — metric's filter and
- * segment dialogs). ONE WINDOW (plan-2026-11-29-one-set-fold 1.3): kolbox's Modal for everyone — `PanelShell` centred
+ * segment dialogs). ONE WINDOW (plan-2026-11-29-one-set-fold 1.3): kolbox's Modal for everyone — `ModalShell` centred
  * in `PopoverLayer` on the theme's dim: its header holds the `title` and the close, then `children`, then `footer` (a
  * row of buttons). `width` any CSS length or a number of px (unset: the theme's `--kol-modal-w`). The stacking is the
  * theme's (`--kol-modal-z`, 150 by default so KOL's portalled floats, z 300+, open ABOVE it — a MenuDropdown or InputSuggest
@@ -406,7 +406,7 @@ function ModalWindow({ open, onClose, width = 'var(--kol-modal-w)', className = 
   const close = () => { if (!mv.dragged()) onClose?.() }
   return (
     <PopoverLayer open={open} onClose={close} placement="center" kind="modal" blocking={blocking} container={container}>
-      <PanelShell ref={ref} tabIndex={-1} aria-modal={blocking ? 'true' : undefined} onClose={onClose} width={width} className={`outline-none ${mv.handle} ${className}`}
+      <ModalShell ref={ref} tabIndex={-1} aria-modal={blocking ? 'true' : undefined} onClose={onClose} width={width} className={`outline-none ${mv.handle} ${className}`}
         {...shell} edges={rs.edges} style={{ width, ...mv.style, ...rs.size }} onPointerDown={mv.onPointerDown} />
     </PopoverLayer>
   )
@@ -438,7 +438,7 @@ function ModalDialogSettings({ open, onClose, title, width, blocking = true, con
         onPointerDown={mv.onPointerDown}
         className={`kol-settings-window pointer-events-auto overflow-hidden ${mv.handle}`.trim()}
         style={{ width: `min(${width ?? 880}px, calc(${within} - 32px))`, height: `min(${height}px, calc(${withinH} - 32px))`, ...mv.style }}
-        header={<Header variant="settings" title={title} kind={kind} end={headerEnd} onClose={onClose} />}
+        header={<ModalHeader variant="settings" title={title} kind={kind} actions={headerEnd} onClose={onClose} />}
         footer={footer && <footer className="flex items-center gap-3 h-[60px] shrink-0 px-6 border-t border-ui-line">{footer}</footer>}>
         <div className="flex flex-1 min-h-0">
           {sections?.length > 0 && (

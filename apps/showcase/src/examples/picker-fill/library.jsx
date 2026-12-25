@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { PopoverSolid, Swatch } from '@kolkrabbi/kol-component'
+import { PickerFill, Swatch } from '@kolkrabbi/kol-component'
 
 export const title = 'Library'
 export const text = 'Pass `library` for Custom and Libraries tabs. The plus saves the colour as a style.'
@@ -20,7 +20,7 @@ export default function Example() {
         <Swatch size={32} hex={color.value} selected={open} aria-label="Background" onClick={() => setOpen(!open)} />
       </span>
       <span className="kol-field-label">Background</span>
-      <PopoverSolid anchor={anchor} open={open} onClose={() => setOpen(false)} placement="bottom-start"
+      <PickerFill anchor={anchor} open={open} onClose={() => setOpen(false)} placement="bottom-start"
         color={color.value} opacity={color.opacity} onChange={setColor}
         library={{ styles, colors: ['#F2C14E', '#49A0A2', '#E74C3C', '#3C8CE7'], onAdd: add }} />
     </div>

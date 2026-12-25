@@ -3,7 +3,7 @@ import { IconLoader } from '@kolkrabbi/kol-icons'
 import ButtonBase from './ButtonBase.jsx'
 
 /**
- * RailFieldButton — A row in an editor's right rail that opens its settings, such as a fill or an effect.
+ * RailFieldButton — A right rail row that opens its settings. A row in an editor's right rail that opens its settings, such as a fill or an effect.
  *
  * @param {ReactNode}            children          what the row is, such as the color's hex or the effect's name
  * @param {string|ReactNode}     [icon]            a swatch or an icon before it, by name or your own

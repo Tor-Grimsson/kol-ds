@@ -2,7 +2,7 @@ import MenuDropdown from './MenuDropdown.jsx'
 import LabeledControl from './LabeledControl.jsx'
 
 /**
- * ControlsCard — A preview with the controls that change it: a menu, then fields or sliders.
+ * ControlsCard — A preview with its controls. A preview with the controls that change it: a menu, then fields or sliders.
  *
  * @param {ReactNode} preview  what the controls change, drawn in its own box
  * @param {Array} [options]  the menu, `[{ value, label }]`; unset, no menu

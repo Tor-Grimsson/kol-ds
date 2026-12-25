@@ -32,7 +32,7 @@ import { NAV_TREE } from './sidebars.config'
 <PageLayout navTree={NAV_TREE} pageWash="var(--kol-fg-02)" />
 ```
 
-Exports: `PageLayout` (alias `AppShell`), `SideNav`, `ThemeToggle`, `Layout`, `PageHero` (aliases `BrandHero`, `SubPageHero`), `PageSection`, `PortalFooter`, `ScrollToTop`.
+Exports: `PageLayout` (alias `AppShell`), `SideNav`, `ThemeToggle`, `PageHero` (aliases `BrandHero`, `SubPageHero`), `PageSection`.
 
 ## Tailwind v4 consumers
 

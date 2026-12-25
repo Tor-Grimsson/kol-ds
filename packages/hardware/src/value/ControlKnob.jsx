@@ -24,7 +24,7 @@ export function KnobAt({ value = 0, onChange, min = 0, max = 100, step, defaultV
 }
 
 /**
- * ControlKnob — A knob you drag up and down to set a number, or sideways on the wheel.
+ * ControlKnob — A knob to set a number. A knob you drag up and down to set a number, or sideways on the wheel.
  *
  * Arrow keys move it one step, and Alt and a press put it back to `defaultValue`. Its marks, ring and range are ControlKnobGroup's;
  * its label and fields are ControlGroup's.

@@ -8,7 +8,7 @@
  * consumer renders. The DS stays decoupled: it never reaches into an app's
  * canvas/scene — the consumer supplies the fallback.
  *
- * Pairs with the EyedropPick affordance in SwatchControls: gate the button on
+ * Pairs with the EyedropPick affordance beside SwatchStack: gate the button on
  * `supported`, wire the button's `onPick` to `pick`.
  *
  *   const { supported, pick } = useEyedropper({ fallback })

@@ -1,13 +1,12 @@
 import { useState } from 'react'
-import { Button, usePopover, PopoverPanel, floatSurfaceClass, floatMotion } from '@kolkrabbi/kol-component'
-import { MenuFloatRows, MenuFloat } from '@kolkrabbi/kol-component'
+import { Button, IconLoader, Menu, floatSurfaceClass, floatMotion } from '@kolkrabbi/kol-component'
 
-/* taxonomy-ok: molecule — a float Button that opens the More sheet's rows */
+/* taxonomy-ok: molecule — a Button that opens a Menu */
 
 /**
  * RailTrigger — A corner button that opens the hidden rail. The rail's hidden state (float-everything W9 row 129, 2026-11-04): no rail space is reserved — one 44
  * float button at the page's corner, the breadcrumb beside it (`kol-app-hint`, oq-64), and a press opens the whole
- * nav as a float card over the page (the title with its ×, then the rail's rows as the float menu — a row with `sub`
+ * nav as a Menu over the page (the title with its ×, then the rail's rows — a row with `sub`
  * opens its level in place). Escape and an outside press close it; a pick routes and closes. `AppShell railTrigger`
  * draws it while the rail is hidden. The exploration's `Hidden navigation · Closed` + `Temporary navigation overlay`
  * (style-float--kol-ds-ui 9:15047 · 9:15071).
@@ -28,22 +27,28 @@ import { MenuFloatRows, MenuFloat } from '@kolkrabbi/kol-component'
  */
 export default function RailTrigger({ items = [], currentPath = '/', onNavigate, title, breadcrumb, surface = 'solid', onRestore, motion = true, className = '', iconComponent }) {
   const [open, setOpen] = useState(false)
-  const popover = usePopover({ open, onOpenChange: setOpen, placement: 'bottom-start', offset: 8, dismiss: { outsidePress: (e) => !e.target?.closest?.('.kol-float-level') } })
-  const card = `kol-more-sheet kol-more-sheet-float ${floatSurfaceClass(surface, true)}`
-  const pick = (x) => { setOpen(false); if (x.restore) { onRestore?.(); return } if (x.onPress) { x.onPress(); return } if (x.path) onNavigate?.(x.path) }
+  const pick = (x) => { setOpen(false); if (x.onPress) { x.onPress(); return } if (x.path) onNavigate?.(x.path) }
+  const Glyph = iconComponent ?? IconLoader
+  const rows = (list) => list.filter((i) => !i.heading).map((i) => ({
+    key: i.path ?? i.label,
+    label: i.label,
+    icon: i.icon && <Glyph name={i.icon} size={16} />,
+    indicator: i.path != null && i.path === currentPath ? 'dot' : undefined,
+    items: i.sub?.length ? rows(i.sub) : undefined,
+    onClick: () => pick(i),
+  }))
   return (
     <div className={`kol-rail-trigger kol-float-chrome inline-flex items-center gap-4 ${className}`.trim()} style={floatMotion(motion).style}>
-      <span ref={popover.refs.setReference} {...popover.getReferenceProps()} className="inline-flex">
-        <Button size="md" iconOnly="hamburger" aria-label="Open navigation" aria-haspopup="menu" aria-expanded={open} className={floatSurfaceClass(surface)} />
-      </span>
+      <Menu open={open} onOpenChange={setOpen} beside={false} motion={motion} offset={8} aria-label={title}
+        panelClassName={surface === 'solid' ? '' : floatSurfaceClass(surface, true)} panelStyle={{ width: 280, maxWidth: 'calc(100vw - 24px)' }}
+        items={[...rows(items), ...(onRestore ? [{ key: 'restore', label: 'Show navigation', icon: 'panel-left', onClick: onRestore }] : [])]}
+        trigger={({ props }) => <Button size="md" iconOnly="hamburger" aria-label="Open navigation" aria-expanded={open} className={floatSurfaceClass(surface)} {...props} />}>
+        <div className="flex w-full min-w-0 shrink-0 items-center justify-between gap-2 pl-2 pb-2">
+          <span className="kol-app-panel text-emphasis min-w-0 flex-1 truncate">{title}</span>
+          <Button variant="ghost" size="xs" iconOnly="x" aria-label="Close" onClick={() => setOpen(false)} />
+        </div>
+      </Menu>
       {breadcrumb && <span className="kol-app-hint text-oq-64">{Array.isArray(breadcrumb) ? breadcrumb.join('  /  ') : breadcrumb}</span>}
-      <PopoverPanel popover={popover} panel={false} focus={false} motion={motion} className={`${card} w-[280px]`} style={{ maxWidth: 'calc(100vw - 24px)' }}>
-        <MenuFloat cardClass={card} onLeaf={pick} title={title}
-          titleActions={<Button variant="ghost" size="xs" iconOnly="x" aria-label="Close" onClick={() => setOpen(false)} />}>
-          <MenuFloatRows items={items.filter((i) => !i.heading)} active={currentPath} onPick={pick} iconComponent={iconComponent} itemsFirst
-            actions={onRestore ? [{ label: 'Show navigation', icon: 'panel-left', restore: true }] : undefined} />
-        </MenuFloat>
-      </PopoverPanel>
     </div>
   )
 }

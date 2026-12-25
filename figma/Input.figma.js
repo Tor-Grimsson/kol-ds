@@ -1,4 +1,4 @@
-// url=https://www.figma.com/design/n48kE2bJtrFjl7wxst30xH/library--kol-ds-ui?node-id=9-20
+// url=https://www.figma.com/design/pkH8n7uJB7rIZltD92GtFk/kol-ds-ui--library?node-id=51-17801
 // source=packages/component/src/atoms/Input.jsx
 // component=Input
 import figma from 'figma'
@@ -8,22 +8,23 @@ import figma from 'figma'
 // folded 2026-12-06 from InputKolboxMd.figma.js (its retired set 2323:11860): kolbox's search field: Input variant="kolbox" size="md" with the search glyph. (F4, 2026-11-19)
 
 const instance = figma.selectedInstance
-// variant default · property × size xs · sm · md (2026-11-07, the values the code uses). Color is the instance's `tone` mode
-// (filled = primary, outline = outline — the code's tone aliases), which Code Connect cannot read.
-const variant = instance.getEnum('variant', { "default": "default", "property": "property", "outline": "outline", "filled": "filled", "bare": "bare" })
-const size = instance.getEnum('size', { "xs": "xs", "sm": "sm", "md": "md", "lg": "lg" })
-const sz = size === 'md' ? '' : ` size="${size}"`
-const dis = instance.getEnum('disabled', { "false": "", "true": " disabled" })
-// W9 2026-11-12: the frame is the field; `leading` and `trailing` are SLOTS (icon or prefix · suffix, clear, unit)
-const leading = instance.getSlot('leading')
-const trailing = instance.getSlot('trailing')
-const lead = leading ? figma.code` slotLeft={<>${leading}</>}` : ''
-const aff = leading ? figma.code` affordance={<>${leading}</>}` : ''
-const trail = trailing ? figma.code` slotRight={<>${trailing}</>}` : ''
+const glyph = (name, fallback) => {
+  const swap = instance.getInstanceSwap(name)
+  return (swap && typeof swap.codeConnectId === 'function' && swap.codeConnectId()) || fallback
+}
+// The look is a variable mode on the instance, which Code Connect cannot read: set `variant` by hand.
+const size = instance.getEnum('size', { "xs": '', "sm": ' size="sm"', "md": ' size="md"', "lg": ' size="lg"' })
+const on = (flag, text) => (instance.getBoolean(flag) ? text : '')
+const icon = on('iconLeft', ` iconLeft="${glyph('iconLeft glyph', 'search')}"`)
+const prefix = on('prefix', ` prefix="${instance.getString('prefix text')}"`)
+const suffix = on('suffix', ` suffix="${instance.getString('suffix text')}"`)
+const unit = on('unit', ` unit="${instance.getString('unit text')}"`)
+const left = instance.getBoolean('show slotLeft') ? figma.code` slotLeft={<>${instance.getSlot('slotLeft')}</>}` : ''
+const right = instance.getBoolean('show slotRight') ? figma.code` slotRight={<>${instance.getSlot('slotRight')}</>}` : ''
+const rest = on('shortcut', ' shortcut="⌘K"') + on('stepper', ' stepper onCommit={commit}') + on('onClear', ' onClear={clear}') + on('error', ' error={error}')
+
 export default {
-  example: variant === 'property'
-    ? figma.code`<Input variant="property"${sz}${aff} value={value} onChange={setValue}${trail}${dis} />`
-    : figma.code`<Input${sz} value={value} onChange={setValue} placeholder="Search"${lead}${trail}${dis} />`,
+  example: figma.code`<Input${size}${icon}${prefix}${left} value={value} onChange={setValue}${unit}${suffix}${right}${rest} />`,
   imports: ["import { Input } from \"@kolkrabbi/kol-component\""],
   id: 'Input',
 }

@@ -26,62 +26,15 @@ related:
 
 Tasks, planning and the overview of them: kanban, task and project cards, calendars. Alias: `planner`.
 
-14 components, 14 pictured. Default on the left, Kolbox on the right.
+3 components, 3 pictured. Default on the left, Kolbox on the right.
 
 | Component | Drawn |
 |---|---|
-| CalendarDay | its own preview |
-| CalendarMonth | its own preview |
-| CalendarTimeline | its own preview |
-| CalendarWeek | its own preview |
-| DocumentCapsule | its own preview |
-| FooterStrip | its own preview |
 | Kanban | its own preview |
 | KanbanColumn | its own preview |
-| PanelsRestore | its own preview |
-| PeriodNav | its own preview |
-| ProjectCard | its own preview |
-| RailFlyout | its own preview |
 | TaskCard | its own preview |
-| TopControlsBar | its own preview |
 
 ---
-
-## CalendarDay
-
-One day as an all-day lane and hours.
-
-![[../_assets/families/workbox/calendar-day--default.png|320]] ![[../_assets/families/workbox/calendar-day--kolbox.png|320]]
-
-## CalendarMonth
-
-A month as a grid of weeks.
-
-![[../_assets/families/workbox/calendar-month--default.png|320]] ![[../_assets/families/workbox/calendar-month--kolbox.png|320]]
-
-## CalendarTimeline
-
-A year of phases on one scale.
-
-![[../_assets/families/workbox/calendar-timeline--default.png|320]] ![[../_assets/families/workbox/calendar-timeline--kolbox.png|320]]
-
-## CalendarWeek
-
-A week as seven day columns.
-
-![[../_assets/families/workbox/calendar-week--default.png|320]] ![[../_assets/families/workbox/calendar-week--kolbox.png|320]]
-
-## DocumentCapsule
-
-The open document's name and save state.
-
-![[../_assets/families/workbox/document-capsule--default.png|320]] ![[../_assets/families/workbox/document-capsule--kolbox.png|320]]
-
-## FooterStrip
-
-The page's foot line of counts and meta.
-
-![[../_assets/families/workbox/footer-strip--default.png|320]] ![[../_assets/families/workbox/footer-strip--kolbox.png|320]]
 
 ## Kanban
 
@@ -95,38 +48,8 @@ A board column with its stacked cards.
 
 ![[../_assets/families/workbox/kanban-column--default.png|320]] ![[../_assets/families/workbox/kanban-column--kolbox.png|320]]
 
-## PanelsRestore
-
-The Panels control that opens the panels menu.
-
-![[../_assets/families/workbox/panels-restore--default.png|320]] ![[../_assets/families/workbox/panels-restore--kolbox.png|320]]
-
-## PeriodNav
-
-Previous, next and today for a period.
-
-![[../_assets/families/workbox/period-nav--default.png|320]] ![[../_assets/families/workbox/period-nav--kolbox.png|320]]
-
-## ProjectCard
-
-A project's card with status and progress.
-
-![[../_assets/families/workbox/project-card--default.png|320]] ![[../_assets/families/workbox/project-card--kolbox.png|320]]
-
-## RailFlyout
-
-A section's pages in a hover card.
-
-![[../_assets/families/workbox/rail-flyout--default.png|320]] ![[../_assets/families/workbox/rail-flyout--kolbox.png|320]]
-
 ## TaskCard
 
 A task as a row with a date.
 
 ![[../_assets/families/workbox/task-card--default.png|320]] ![[../_assets/families/workbox/task-card--kolbox.png|320]]
-
-## TopControlsBar
-
-The one bar of controls over a workspace.
-
-![[../_assets/families/workbox/top-controls-bar--default.png|320]] ![[../_assets/families/workbox/top-controls-bar--kolbox.png|320]]

@@ -6,48 +6,7 @@ import { IconLoader } from '@kolkrabbi/kol-icons'
 const PRESS = 'inline-flex items-center border-0 bg-transparent p-0 text-oq-64 [--kol-press-hover-bg:transparent] [--kol-press-hover-fg:var(--kol-oq-96)]'
 
 /**
- * ZoomReadout — The canvas zoom, with a menu to pick one and a button to fit.
- *
- * @param {string} value  the zoom as it reads, "58.3%"
- * @param {Function} [onMenu]  the value pressed; you open the menu. Unset, no arrow
- * @param {Function} [onFit]  the fit button pressed. Unset, no button
- * @param {string} [className]  on the wrapper
- */
-export function ZoomReadout({ value, onMenu, onFit, className = '' }) {
-  return (
-    <div className={`kol-zoom-readout inline-flex items-center gap-3 ${className}`.trim()}>
-      <ButtonBase onClick={onMenu} aria-haspopup={onMenu ? 'menu' : undefined} className={`${PRESS} kol-app-timecode gap-3`}>
-        {value}
-        {onMenu && <IconLoader name="chevron-down" size="var(--kol-app-chev-sm)" />}
-      </ButtonBase>
-      {onFit && <ButtonBase icon="maximize" onClick={onFit} aria-label="Fit" className={PRESS} />}
-    </div>
-  )
-}
-
-/**
- * SceneBreadcrumb — The scene's name and meta on the canvas. The scene's line on the canvas (float-everything W5 row 74, 2026-11-04): the scene glyph, its name
- * (`kol-app-label`, oq-64), a slash and the technical meta in `kol-app-ruler` (oq-48). The exploration's
- * `Scene breadcrumb` (style-float--kol-ds-ui 9:8983).
- *
- * @param {string} icon  the glyph (default `video`)
- * @param {string} name  the scene ("Scene 01")
- * @param {string} meta  the readout ("1920 × 1080 · 30 fps · 12 s")
- * @param {string} className
- */
-export function SceneBreadcrumb({ icon = 'video', name, meta, className = '' }) {
-  return (
-    <div className={`kol-scene-breadcrumb inline-flex items-center gap-3 ${className}`.trim()}>
-      <IconLoader name={icon} size={16} className="text-oq-64" />
-      <span className="kol-app-label text-oq-64">{name}</span>
-      {meta && <span className="kol-app-label text-oq-48">/</span>}
-      {meta && <span className="kol-app-ruler text-oq-48">{meta}</span>}
-    </div>
-  )
-}
-
-/**
- * SelectionMeasure — The outline around a selected object, with its name above and its size below.
+ * SelectionMeasure — The outline around a selected object. With its name above and its size below.
  *
  * With a size it has eight handles; without one, four small corners, as on a selected row.
  *

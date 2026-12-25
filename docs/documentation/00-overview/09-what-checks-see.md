@@ -3,7 +3,7 @@ title: What checks see
 type: reference
 status: active
 created: 2026-12-13
-updated: 2026-12-13
+updated: 2026-12-25
 description: Which gates read source, which read pages
 covers:
   - every gate, and whether it reads source text or a rendered page
@@ -27,7 +27,7 @@ related:
 A green gate proves only what it reads. **Source** gates read text (code, CSS, docs, SVGs, generated
 files): a class that exists, a tone that exists and a third-party theme prop all pass, whatever the page
 then draws. **Page** gates open the page in Chrome and read what it computes. `pnpm validate` runs the
-52 gates in the first table, all of them source; the page gates run on their own, and
+56 gates in the first table, all of them source; the page gates run on their own, and
 `pnpm validate:render` runs before every publish wave (release pipeline, step 3).
 
 Written after the 50 source gates and the old render check passed a chess page that drew off-system in
@@ -35,7 +35,7 @@ Kolbox (plan-2026-12-13-checks-that-see W4).
 
 ## Source gates
 
-The 52 gates `pnpm validate` runs.
+The 56 gates `pnpm validate` runs.
 
 | Gate | Reads | Holds |
 |---|---|---|
@@ -87,6 +87,7 @@ The 52 gates `pnpm validate` runs.
 | `views` | source | nothing hidden |
 | `helper-text` | source | no `kol-helper-*` on a sentence |
 | `public` | source | every file in `public/` is loaded |
+| `figma-sync` | source, `figma/masters.json` | every kept part has a master, every master a code part, every drawn part a linked Code Connect file; icon files match their generator |
 | `mirrors` | source | the system-follow dark block matches the stamped one |
 | `tone-aliases` | source | no `tone="grey"` or `tone="faint"`: they draw primary |
 | `comments` | source | no comment the no-comments rule refuses |

@@ -1,12 +1,17 @@
-// url=https://www.figma.com/design/n48kE2bJtrFjl7wxst30xH/library--kol-ds-ui?node-id=2906-8513
+// url=https://www.figma.com/design/pkH8n7uJB7rIZltD92GtFk/kol-ds-ui--library?node-id=51-67979
 // source=packages/component/src/molecules/MediaTile.jsx
 // component=MediaTile
 import figma from 'figma'
-// a framed image tile with its caption; coarse shows the RowMenuButton a touch screen gets (onMenu)
+
 const instance = figma.selectedInstance
-const coarse = instance.getBoolean('coarse')
+const name = instance.getString('name')
+const pick = instance.getEnum('pick', { "false": '', "true": ' variant="pick"' })
+const preview = instance.getSlot('preview')
+// `menu` is the button a touch screen gets; in code it opens from onContextMenu
+const menu = instance.getBoolean('menu') ? ' onContextMenu={openMenu}' : ''
+
 export default {
-  example: figma.code`<MediaTile item={item} onOpen={open}${coarse ? ' onMenu={openMenu}' : ''} />`,
+  example: figma.code`<MediaTile${pick} name="${name}" preview={<>${preview}</>} onClick={select}${menu} />`,
   imports: ["import { MediaTile } from \"@kolkrabbi/kol-component\""],
   id: 'MediaTile',
 }

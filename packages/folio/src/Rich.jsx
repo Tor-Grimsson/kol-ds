@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { Button, CanvasRuler, ColorPickerPopover, MenuDropdown, Input, LabeledControl, LabeledControlSection, ModalShell, Stepper as KolStepper, Toggle, TreeRow } from '@kolkrabbi/kol-component'
+import { Button, CanvasRuler, MenuDropdown, Input, LabeledControl, LabeledControlSection, ModalShell, PickerFill, Stepper as KolStepper, Toggle, TreeRow } from '@kolkrabbi/kol-component'
 import { useSettings } from './settings.js'
 import GOOGLE from './google-fonts.json'
 
@@ -477,7 +477,7 @@ export default function Rich({ source, sheet, onSheet, onInput, find, repl, matc
     <span ref={inkAt} className="flex shrink-0">
       <Button iconOnly="text-color" aria-label="Text colour" aria-expanded={inkOpen} onMouseDown={(e) => e.preventDefault()} onClick={() => setInkOpen((o) => !o)} data-write-ink style={{ '--kol-folio-write-ink': color }} />
     </span>
-    <ColorPickerPopover variant="panel" anchor={inkAnchor} open={inkOpen} onClose={() => setInkOpen(false)} placement="bottom-start" color={color} onChange={({ value }) => {
+    <PickerFill anchor={inkAnchor} open={inkOpen} onClose={() => setInkOpen(false)} placement="bottom-start" color={color} onChange={({ value }) => {
       setColor(value)
       setTimeout(() => { const back = document.activeElement; cmd('foreColor', value)(); if (back !== page.current) back?.focus?.() })
     }} />

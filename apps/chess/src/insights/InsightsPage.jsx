@@ -1,5 +1,5 @@
-import { DashboardGrid, GridCard, DashTableCard } from '@kolkrabbi/kol-dashboards'
-import { SectionText } from '@kolkrabbi/kol-component'
+import { DashboardGrid, GridCard, DashChartCard } from '@kolkrabbi/kol-dashboards'
+import { SectionText, Table } from '@kolkrabbi/kol-component'
 import OpeningAutopsy from './OpeningAutopsy.jsx'
 import Suggestions from './Suggestions.jsx'
 import EngineSample from './EngineSample.jsx'
@@ -44,14 +44,14 @@ export const InsightsBody = ({ result }) => (
     <DashboardGrid layout="4-col">
       {result.findings.map((f) => (
         <GridCard key={f.id} id={`ins-${f.id}`} span="2x1">
-          <DashTableCard
+          <DashChartCard
             icon={KIND[f.kind].icon}
             title={f.title}
             subtitle={f.line}
-            rows={f.evidence.map(([k, v]) => ({ k, v }))}
-            columns={EVIDENCE_COLUMNS}
             footer={KIND[f.kind].label}
-          />
+          >
+            <Table columns={EVIDENCE_COLUMNS} rows={f.evidence.map(([k, v]) => ({ k, v }))} />
+          </DashChartCard>
         </GridCard>
       ))}
     </DashboardGrid>

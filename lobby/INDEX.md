@@ -36,7 +36,11 @@ Live work only: every row here is a file in `inbox/`.
 
 | | Entry | About | Staged | State |
 |---|---|---|---|---|
-| 🔵 | [KolTerminal](inbox/KolTerminal.md) | `@kolkrabbi/kol-terminal`: the kolkrabbi.io terminal's shell core (pipes, Ctrl+C, line editor, file tree) and its Rail frame as a package (kol-website) | 2026-12-21 | 🔵 `filed` |
+| 🟢 | [FigmaLibraryForFxrScreens](done/FigmaLibraryForFxrScreens.md) | The Figma library parts and variants fxr's screens use and the library lacks: 34 parts, 22 variants (kol-fxr) | 2026-12-21 | 🔵 `filed` |
+| 🟢 | [KolPulse](done/KolPulse.md) | `@kolkrabbi/kol-pulse`: a client's live visitors and deploys as a terminal dashboard, `npx`-runnable, on kol-terminal's banner (kol-website) | 2026-12-21 | 🔵 `filed` |
+| 🟢 | [WindowNew](done/WindowNew.md) | The New file window with size presets, built in source through kol-fxr's link; publish it (kol-fxr) | 2026-12-21 | 🔵 `filed` |
+| 🟢 | [WindowNewPerKind](done/WindowNewPerKind.md) | WindowNew: a kind may hide Transparent background (kol-fxr's Labs has no ground) | 2026-12-21 | 🔵 `filed` |
+| 🟢 | [KolTerminal](done/KolTerminal.md) | `@kolkrabbi/kol-terminal`: the kolkrabbi.io terminal's shell core (pipes, Ctrl+C, line editor, file tree) and its Rail frame as a package (kol-website) | 2026-12-21 | 🔵 `filed` |
 | 🟢 | [FolioLibraryToHisDesigns](done/FolioLibraryToHisDesigns.md) | Folio's front and two readers built to his 9 pictures, with a parts check that blocks a publish when one goes missing (kol-website) | 2026-12-21 | 🟢 closed 2026-12-21, kol-folio 0.17.0 |
 
 ## Closed
@@ -66,7 +70,12 @@ Tickets this repo filed into another lobby, while they are waiting there. A fini
 
 | | Receipt | Destination | Last known | Remainder here |
 |---|---|---|---|---|
-| 🔵 | [ButtonSevenLooks-website](outbox/ButtonSevenLooks-website.md) | **kol-website** — `~/dev/projects/kol-website/lobby/INDEX.md` | 🔵 `filed` 2026-12-19 | none until it returns |
+| 📌 | [KolRelease1217-atlas](outbox/KolRelease1217-atlas.md) | **kol-atlas** — `~/dev/projects/kol-atlas/lobby/INDEX.md` | ⚫ `retired` 2026-12-25, Atlas is frozen | 📌 take kol-atlas off the consumer list: no more tickets to it, no alias waits on it |
+| 🔵 | [CatalogPageBrowserToCatalogFrame-fxr](outbox/CatalogPageBrowserToCatalogFrame-fxr.md) | **kol-fxr** — `~/dev/projects/kol-fxr/lobby/INDEX.md` | 🔵 filed 2026-12-25 | publish kol-component 0.464.0, kol-shell 0.180.0, kol-folio 0.18.2 |
+| 🔵 | [TabsRowStackedLeaves-monitor](outbox/TabsRowStackedLeaves-monitor.md) | **kol-monitor** — `~/dev/projects/kol-monitor/lobby/INDEX.md` | 🔵 filed 2026-12-25 | publish kol-component 0.464.0 |
+| 🔵 | [AppFloatNavToPhoneNav-fxr](outbox/AppFloatNavToPhoneNav-fxr.md) | **kol-fxr** — `~/dev/projects/kol-fxr/lobby/INDEX.md` | 🔵 filed 2026-12-25 | publish kol-theme 0.305.0, kol-component 0.463.0, kol-shell 0.179.0 |
+| 🔵 | [ResumeBuilderInFolio-branding](outbox/ResumeBuilderInFolio-branding.md) | **kol-branding** — `~/dev/projects/kol-branding/lobby/INDEX.md` | 🔵 `filed` 2026-12-21 | none until it returns |
+| 🟢 | [ButtonSevenLooks-website](outbox/ButtonSevenLooks-website.md) | **kol-website** — `~/dev/projects/kol-website/lobby/INDEX.md` | 🟢 `closed` 2026-12-21 | none |
 | 🔵 | [ButtonSevenLooks-branding](outbox/ButtonSevenLooks-branding.md) | **kol-branding** — `~/dev/projects/kol-branding/lobby/INDEX.md` | 🔵 `filed` 2026-12-19 | none until it returns |
 | 🔵 | [ButtonSevenLooks-fxr](outbox/ButtonSevenLooks-fxr.md) | **kol-fxr** — `~/dev/projects/kol-fxr/lobby/INDEX.md` | 🔵 `filed` 2026-12-19 | none until it returns |
 | 🟢 | [RecordOffDocumentLibraryAndDeck-website](outbox/RecordOffDocumentLibraryAndDeck-website.md) | **kol-website** — `~/dev/projects/kol-website/lobby/INDEX.md` | 🟢 `closed` 2026-12-19 | plan 2.5 is free to go |
@@ -82,7 +91,7 @@ Tickets this repo filed into another lobby, while they are waiting there. A fini
 | 🔵 | [MinimizedUI-fxr](outbox/MinimizedUI-fxr.md) | **kol-fxr** — `~/dev/projects/kol-fxr/lobby/INDEX.md` | 🔵 `filed` 2026-12-16 | none until it returns |
 | 🟢 | [BrowseAlignment-website](outbox/BrowseAlignment-website.md) | **kol-website** — `~/dev/projects/kol-website/lobby/INDEX.md` | 🟢 closed 2026-12-15 | **none** |
 | 🟢 | [BrowseAlignment-fxr](outbox/BrowseAlignment-fxr.md) | **kol-fxr** — `~/dev/projects/kol-fxr/lobby/INDEX.md` | 🟢 closed 2026-12-15 | **none** |
-| 🔵 | [SignInProtocol-atlas](outbox/SignInProtocol-atlas.md) | **kol-atlas** — `~/dev/projects/kol-atlas/lobby/INDEX.md` | 🔵 `filed` 2026-12-15 | none until it returns |
+| ⚫ | [SignInProtocol-atlas](outbox/SignInProtocol-atlas.md) | **kol-atlas** — `~/dev/projects/kol-atlas/lobby/INDEX.md` | ⚫ `retired` 2026-12-25, Atlas is frozen | none |
 | 🔵 | [SignInProtocol-fxr](outbox/SignInProtocol-fxr.md) | **kol-fxr** — `~/dev/projects/kol-fxr/lobby/INDEX.md` | 🔵 `filed` 2026-12-15 | none until it returns |
 | 🔵 | [OneSearch-monitor](outbox/OneSearch-monitor.md) | **kol-monitor** — `~/dev/projects/kol-monitor/lobby/INDEX.md` | 🔵 filed 2026-12-15 | **none** |
 | 🟢 | [OneSearch-website](outbox/OneSearch-website.md) | **kol-website** — `~/dev/projects/kol-website/lobby/INDEX.md` | 🟢 closed 2026-12-15 | **none** |
@@ -91,7 +100,7 @@ Tickets this repo filed into another lobby, while they are waiting there. A fini
 | 🟢 | [TgRotMono-fxr](outbox/TgRotMono-fxr.md) | **kol-fxr** — `~/dev/projects/kol-fxr/lobby/INDEX.md` | 🟢 closed 2026-12-15 | none |
 | 🔵 | [TgRotMono-branding](outbox/TgRotMono-branding.md) | **kol-branding** — `~/dev/projects/kol-branding/lobby/INDEX.md` | 🔵 filed 2026-12-14 | none |
 | 🔵 | [TgRotMono-hq](outbox/TgRotMono-hq.md) | **kol-hq** — `~/dev/projects/kol-hq/lobby/INDEX.md` | 🔵 filed 2026-12-14 | none |
-| 🔵 | [OldNamesIconMenuRow-atlas](outbox/OldNamesIconMenuRow-atlas.md) | **kol-atlas** — `~/dev/projects/kol-atlas/lobby/INDEX.md` | 🔵 filed 2026-12-13 | none, follow-up in AGENT-CONTEXT |
+| ⚫ | [OldNamesIconMenuRow-atlas](outbox/OldNamesIconMenuRow-atlas.md) | **kol-atlas** — `~/dev/projects/kol-atlas/lobby/INDEX.md` | ⚫ `retired` 2026-12-25, Atlas is frozen | none |
 | 🟢 | [OldNamesIconMenuRow-fxr](outbox/OldNamesIconMenuRow-fxr.md) | **kol-fxr** — `~/dev/projects/kol-fxr/lobby/INDEX.md` | 🟢 closed 2026-12-15 | none, follow-up in AGENT-CONTEXT |
 | 🔵 | [OldNamesIconMenuRow-hq](outbox/OldNamesIconMenuRow-hq.md) | **kol-hq** — `~/dev/projects/kol-hq/lobby/INDEX.md` | 🔵 filed 2026-12-13 | none, follow-up in AGENT-CONTEXT |
 | 🔵 | [OldNamesIconMenuRow-mirror](outbox/OldNamesIconMenuRow-mirror.md) | **kol-mirror** — `~/dev/projects/kol-mirror/lobby/INDEX.md` | 🔵 filed 2026-12-13 | none, follow-up in AGENT-CONTEXT |
@@ -111,7 +120,15 @@ Tickets this repo filed into another lobby, while they are waiting there. A fini
 
 | Date | Event |
 |---|---|
+| 2026-12-25 | ⚫ **`KolRelease1217-atlas`, `SignInProtocol-atlas` and `OldNamesIconMenuRow-atlas` returned retired from kol-atlas**: user ruling, Atlas is frozen on its pinned KOL packages; 📌 take it off the consumer list |
+| 2026-12-25 | 🔵 **`CatalogPageBrowserToCatalogFrame` filed to kol-fxr**: CatalogPage lost `browser`; its Home and Library move to CatalogFrame |
+| 2026-12-25 | 🔵 **`TabsRowStackedLeaves` filed to kol-monitor**: TabsRow lost its stacked look; one dev page shows it |
+| 2026-12-25 | 🔵 **`AppFloatNavToPhoneNav` filed to kol-fxr**: AppFloatNav, MenuFloat and MenuFloatRows are gone; its two files move to PhoneNav and MenuList |
+| 2026-12-21 | 🔵 **`FigmaLibraryForFxrScreens` filed from kol-fxr**: the Figma library parts and variants fxr's screens need, so they can be assembled from the library |
+| 2026-12-21 | 🔵 **`KolPulse` filed from kol-website**: `@kolkrabbi/kol-pulse`, the pulse dashboard as a package for clients |
 | 2026-12-21 | 🟢 **`FolioLibraryToHisDesigns` closed**: kol-folio 0.17.0 |
+| 2026-12-21 | 🔵 **`WindowNewPerKind` filed from kol-fxr**: a kind may hide Transparent background |
+| 2026-12-21 | 🔵 **`WindowNew` filed from kol-fxr**: the New file window, built in source; publish it |
 | 2026-12-21 | 🔵 **`MenuPartsAndPickers-fxr` filed to kol-fxr** |
 | 2026-12-21 | 🔵 **`KolTerminal` filed from kol-website**: the terminal's core and frame as `@kolkrabbi/kol-terminal` |
 | 2026-12-21 | 🔵 **`FolioLibraryToHisDesigns` filed from kol-website**: the front, the ebook and article readers, cross references, and a parts check, to his pictures |
@@ -1156,3 +1173,12 @@ Verified from the published tarball, not the version doc: npm was serving 200 on
 | 2026-12-19 | **`MenuButtonKeepsItsFill` closed** → **kol-theme@0.300.0**. A Button that opens a menu and has no `variant` keeps its grey fill and its ink at rest, hovered, pressed and open. |
 | 2026-12-19 | **`SplitArrowGreyWhenOpen` closed** → **kol-theme@0.300.0**. The open arrow of a joined ButtonSplit is grey with the plain ink in every look without a color of its own. |
 | 2026-12-19 | **`PagesSearchAndFindBar` closed** → **kol-component@0.459.0**. The Pages head shows search and then the plus with one page too. RailFind has the line under it, the spacing asked for and the `settings-sliders-vertical` icon. |
+| 2026-12-21 | 🔵 FolioResumeToggleCheckbox filed from kol-fxr |
+| 2026-12-21 | 🟢 **`FolioResumeToggleCheckbox` closed** → **kol-folio 0.18.0**: the resume builder moved into kol-folio as `/resume`, no kol-resume dependency; receipt returned to kol-fxr. 🔵 `ResumeBuilderInFolio-branding` filed to kol-branding |
+| 2026-12-21 | 🔵 BrowseControlsViewIcons filed from kol-fxr |
+| 2026-12-21 | 🟢 **`BrowseControlsViewIcons` closed** → **kol-shell 0.177.1**: the view switch is ToggleGroup `variant="icons"` again; receipt returned to kol-fxr |
+| 2026-12-21 | **`KolTerminal` closed** → **kol-terminal@0.2.0**. @kolkrabbi/kol-terminal 0.2.0 is published (checked on npm: latest 0.2.0, 51 files): the shell core (pipes, && || ;, > >>, Ctrl+C, line editor, Tab, Ctrl+R, kept history, aliases, a file tree of mounts) and the TerminalRail frame (side, wide, full, overlay, inline), with the host's programs and mounts plugged in. It also ships the games, the desk cards (ref, note) as a desk mount, ASCII video (watch), themes, figlet banners and the home screen: Kolkrabbi in TG Gullhamrar 16 with a hatch shadow, cut out of a braille octopus. Full validate clean (54 gates). |
+| 2026-12-21 | **`WindowNew` closed** → **kol-component@0.462.0**. WindowNew ships in kol-component 0.462.0, as written from kol-fxr. Fixed on this side for the gates: the preview's corner is --kol-radius-2, the effect's comment became a named function (startOnFirstSize), and WindowNew is listed with WindowNewSlide as drawn by the app. kol-fxr bumps off the link. |
+| 2026-12-21 | **`KolPulse` closed** → **kol-pulse@0.1.0**. New package @kolkrabbi/kol-pulse 0.1.0: npx @kolkrabbi/kol-pulse draws the studio's live numbers with the Python version's sections (banner in TG Gullhamrar 8 with the hatch shadow when the rows allow, now, sparklines kept per host in ~/.cache/kol-pulse/<host>.json, apps as bars, deploys from 90 columns). --url/KOL_PULSE_URL, --key/KOL_PULSE_KEY as a Bearer token, --name, --once. A 401 or 403 prints 'that key is not valid' and exits 1. q, Ctrl+C and a crash restore the terminal (checked under a pty). Node only, its one dependency kol-terminal 0.3.1, which now exports /cells and /figlet and has kol-theme as an optional peer; npx from an empty folder works. |
+| 2026-12-21 | **`WindowNewPerKind` closed** → **kol-component@0.462.1**. WindowNew takes transparent: false on a kind: the Transparent background row is not drawn for it and onCreate gets transparent: false; other kinds unchanged. Published in kol-component 0.462.1. |
+| 2026-12-23 | **`FigmaLibraryForFxrScreens` closed** → **library--kol-ds-ui@2026-12-23**. All parts and variants in this ticket are built in the KOL Figma library from the code, audited clean, and published by him 2026-12-23. Assemble fxr's screens from library instances. |

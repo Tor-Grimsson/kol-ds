@@ -2,7 +2,7 @@ import ButtonBase from '../atoms/ButtonBase.jsx'
 import IconGlyph from '../utilities/IconGlyph.jsx'
 
 /**
- * TreeRow — One row of a tree: its icon, its name, a count, and the arrow that opens its children.
+ * TreeRow — One row of a tree. Its icon, its name, a count, and the arrow that opens its children.
  *
  * The arrow stands beside the pressed area, so a row is picked without opening it. Tree draws these rows from a list.
  *

@@ -29,7 +29,7 @@ const fieldClass = (look, size, icon, typed) => {
 }
 
 /**
- * ButtonSplit — A main action with a menu of the others beside it.
+ * ButtonSplit — A main action with a menu beside it. A main action with a menu of the others beside it.
  *
  * @param {ReactNode}                 children                    the main action's label
  * @param {string}                    [iconLeft]                  an icon before the label

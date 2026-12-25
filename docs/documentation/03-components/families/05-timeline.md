@@ -26,12 +26,11 @@ related:
 
 Time-based parts: curves, keyframes, scrubbers, function plots, selection measures.
 
-7 components, 7 pictured. Default on the left, Kolbox on the right.
+6 components, 6 pictured. Default on the left, Kolbox on the right.
 
 | Component | Drawn |
 |---|---|
 | CurveEditor | its own preview |
-| CurveOverlay | its own preview |
 | FunctionPlot | its own preview |
 | SelectionMeasure | its own preview |
 | TimeStrip | its own preview |
@@ -42,42 +41,36 @@ Time-based parts: curves, keyframes, scrubbers, function plots, selection measur
 
 ## CurveEditor
 
-Author a curve by kind and expression.
+Write a curve by its formulas.
 
 ![[../_assets/families/timeline/curve-editor--default.png|320]] ![[../_assets/families/timeline/curve-editor--kolbox.png|320]]
 
-## CurveOverlay
-
-An easing curve drawn over a frame.
-
-![[../_assets/families/timeline/curve-overlay--default.png|320]] ![[../_assets/families/timeline/curve-overlay--kolbox.png|320]]
-
 ## FunctionPlot
 
-A plot of a function over one loop.
+A function drawn over one loop.
 
 ![[../_assets/families/timeline/function-plot--default.png|320]] ![[../_assets/families/timeline/function-plot--kolbox.png|320]]
 
 ## SelectionMeasure
 
-The selection's outline, label and size.
+The outline around a selected object.
 
 ![[../_assets/families/timeline/selection-measure--default.png|320]] ![[../_assets/families/timeline/selection-measure--kolbox.png|320]]
 
 ## TimeStrip
 
-The clock drawn as a line to scrub.
+The clock as a line to scrub.
 
 ![[../_assets/families/timeline/time-strip--default.png|320]] ![[../_assets/families/timeline/time-strip--kolbox.png|320]]
 
 ## Timecode
 
-The transport's position and total readout.
+Where the playhead is.
 
 ![[../_assets/families/timeline/timecode--default.png|320]] ![[../_assets/families/timeline/timecode--kolbox.png|320]]
 
 ## TimelineDock
 
-The keyframe timeline, docked below a canvas.
+The keyframe timeline under a canvas.
 
 ![[../_assets/families/timeline/timeline-dock--default.png|320]] ![[../_assets/families/timeline/timeline-dock--kolbox.png|320]]

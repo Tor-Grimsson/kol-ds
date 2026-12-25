@@ -2,7 +2,7 @@ import Button from '../atoms/Button.jsx'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 
 /**
- * Alert — A note on the page that asks for attention.
+ * Alert — A note on the page. A note on the page that asks for attention.
  *
  * @param {ReactNode} [title]           the first line
  * @param {ReactNode} [description]     the words under it

@@ -26,26 +26,14 @@ related:
 
 Folio's reading and writing parts (kol-folio). Alias: `folio`.
 
-8 components, 4 pictured. Default on the left, Kolbox on the right.
+2 components, 1 pictured. Default on the left, Kolbox on the right.
 
 | Component | Drawn |
 |---|---|
-| CommandPalette | no preview: the writer's command list over its menus, a host of CommandOverlay (which has a preview); seen in apps/folio's Write |
 | Folio | no preview: a whole app over a client: it runs as apps/folio on record's real corpus, which never goes on the showcase (2026-12-06) |
-| NoteEditor | drawn in Notes's preview |
-| NoteThumb | drawn in Notes's preview |
 | Notes | its own preview |
-| NotesCatalog | drawn in Notes's preview |
-| Rich | no preview: the writer's rich-text page, toolbar and ruler, handed to the writer's shell through `children`; seen in apps/folio's Write and kol-fxr's Write (2026-12-09) |
-| ToolRow | no preview: the writer's tool row and its More menu, drawn around the tools Rich hands it; seen in apps/folio's Write and kol-fxr's Write |
 
 ---
-
-## CommandPalette
-
-
-
-No preview: the writer's command list over its menus, a host of CommandOverlay (which has a preview); seen in apps/folio's Write.
 
 ## Folio
 
@@ -53,44 +41,8 @@ The Folio app's routes.
 
 No preview: a whole app over a client: it runs as apps/folio on record's real corpus, which never goes on the showcase (2026-12-06).
 
-## NoteEditor
-
-One note open for editing.
-
-Drawn in Notes's preview.
-
-![[../_assets/families/reader/notes--default.png|320]] ![[../_assets/families/reader/notes--kolbox.png|320]]
-
-## NoteThumb
-
-A note as a thumbnail.
-
-Drawn in Notes's preview.
-
-![[../_assets/families/reader/notes--default.png|320]] ![[../_assets/families/reader/notes--kolbox.png|320]]
-
 ## Notes
 
 The whole notes tool.
 
 ![[../_assets/families/reader/notes--default.png|320]] ![[../_assets/families/reader/notes--kolbox.png|320]]
-
-## NotesCatalog
-
-The notes list.
-
-Drawn in Notes's preview.
-
-![[../_assets/families/reader/notes--default.png|320]] ![[../_assets/families/reader/notes--kolbox.png|320]]
-
-## Rich
-
-
-
-No preview: the writer's rich-text page, toolbar and ruler, handed to the writer's shell through `children`; seen in apps/folio's Write and kol-fxr's Write (2026-12-09).
-
-## ToolRow
-
-
-
-No preview: the writer's tool row and its More menu, drawn around the tools Rich hands it; seen in apps/folio's Write and kol-fxr's Write.

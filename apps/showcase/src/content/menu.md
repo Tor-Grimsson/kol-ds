@@ -14,6 +14,7 @@ examples:
   - pick-one
   - search
   - menu-list
+  - phone
 tags:
   - domain/components
 ---
@@ -31,4 +32,4 @@ A Menu runs a command: each row does something when you pick it, and the button 
 
 A row with `type: 'checkbox'` ticks on its own, and `{ group, value, onChange, rows }` is a radio group under a heading. Both keep the menu open on a press and on Space; Enter picks and closes.
 
-The rows are data. A row with `items` opens a submenu beside it.
+The rows are data. A row with `items` opens a submenu beside it, or in place of the rows with `beside={false}`. A row with `avatar` shows a picture or initials in place of its icon. A menu opened from inside `data-density="phone"` has rows 44 high.

@@ -1,16 +1,18 @@
-// url=https://www.figma.com/design/n48kE2bJtrFjl7wxst30xH/library--kol-ds-ui?node-id=3060-51320
+// url=https://www.figma.com/design/pkH8n7uJB7rIZltD92GtFk/kol-ds-ui--library?node-id=620-61279
 // source=packages/component/src/molecules/FieldPair.jsx
 // component=FieldPair
 import figma from 'figma'
-// kolbox: the `kolbox dark` and `kolbox light` modes of the library's kol-color collection on this set; in code the kolbox theme (`data-theme-variant="kolbox"`) (`variant="kolbox"` left in kol-component 0.442.0). Code Connect cannot read a mode, so one example serves both themes.
-// folded 2026-12-06 from FieldPairKolbox.figma.js (its retired set 2323:12195): FieldPair variant="kolbox" (kolbox's PropertyRow). (F4, 2026-11-19)
+
 const instance = figma.selectedInstance
-// float is a theme (a kol-color mode) since 2026-12-02, no longer a property
-const variant = "default"
+const first = instance.getSlot('first')
+// `span` true is a row of one field over both columns
+const span = instance.getEnum('span', { "false": "pair", "true": "span" })
+const trailing = instance.getBoolean('showTrailing') ? figma.code` trailing={<>${instance.getSlot('trailing')}</>}` : ''
+
 export default {
-  example: variant === 'float'
-    ? figma.code`<FieldPair variant="float" size="sm" fields={[{ prefix: 'X', value: x, onChange: setX }, { prefix: 'Y', value: y, onChange: setY }]} />`
-    : figma.code`<FieldPair fields={[{ prefix: 'X', value: x, onChange: setX }, { prefix: 'Y', value: y, onChange: setY }]} />`,
+  example: span === 'span'
+    ? figma.code`<FieldPair span first={<>${first}</>}${trailing} />`
+    : figma.code`<FieldPair first={<>${first}</>} second={<>${instance.getSlot('second')}</>}${trailing} />`,
   imports: ["import { FieldPair } from \"@kolkrabbi/kol-component\""],
   id: 'FieldPair',
 }

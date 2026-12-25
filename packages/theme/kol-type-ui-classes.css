@@ -2,8 +2,8 @@
 :root {
   --kol-ui-title-text: 16px; --kol-ui-title-text-lh: 22px; --kol-ui-title-weight: 500;
   --kol-ui-body-weight: 400;
-  --kol-ui-document-text: 13px; --kol-ui-document-text-lh: 22px;
-  --kol-ui-brand-text: 15px; --kol-ui-brand-text-lh: 21px; --kol-ui-brand-weight: 600;
+  --kol-ui-document-text: 14px; --kol-ui-document-text-lh: 22px;
+  --kol-ui-brand-text: 16px; --kol-ui-brand-text-lh: 21px; --kol-ui-brand-weight: 600;
   --kol-ui-row-weight: 400;
   --kol-ui-help-text: 11px; --kol-ui-help-text-lh: 15px; --kol-ui-help-weight: 400;
   --kol-ui-value-weight: 400;

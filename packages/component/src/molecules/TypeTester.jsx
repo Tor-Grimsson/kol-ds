@@ -5,7 +5,7 @@ import ControlSlider from './ControlSlider.jsx'
 import LabeledControl from './LabeledControl.jsx'
 
 /**
- * TypeTester — A line of type to write in, with its style, size, leading and spacing over it.
+ * TypeTester — A line of type to write in. With its style, size, leading and spacing over it.
  *
  * Under the md width only the size shows. Your text stays when the part draws again.
  *

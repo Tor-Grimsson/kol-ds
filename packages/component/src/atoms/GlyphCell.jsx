@@ -21,7 +21,7 @@ const OWN = { 'light-green': 'var(--kol-palette-green-light)' }
 export const labelFill = (k) => OWN[k] ?? `var(--kol-palette-${k})`
 
 /**
- * GlyphCell — One glyph of a font in its grid, drawn from its outline, with its name under it.
+ * GlyphCell — One glyph of a font in its grid. Drawn from its outline, with its name under it.
  *
  * @param {Object} tile  the glyph, `{ c, name, d, advance }`: its character, its name, its outline as SVG path data in font units, its width
  * @param {Object} params  the font's lines in font units, `{ ascender, descender, capHeight }`

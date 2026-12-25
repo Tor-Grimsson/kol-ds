@@ -34,7 +34,7 @@ export function BrowseControls({ filters = [], sort, view = 'grid', onView }) {
           )} />
       )}
       {onView && (
-        <ToggleGroup ariaLabel="View" value={view} onChange={onView} options={[
+        <ToggleGroup variant="icons" ariaLabel="View" value={view} onChange={onView} options={[
           { value: 'grid', icon: 'grid', ariaLabel: 'Grid view' },
           { value: 'list', icon: 'list-bullet', ariaLabel: 'List view' },
         ]} />

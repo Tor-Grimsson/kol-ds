@@ -3,7 +3,7 @@ import { useEffect, useRef } from 'react'
 import { pushLayer, popLayer, isTopLayer } from '../utilities/layerStack.js'
 
 /**
- * FullscreenOverlay — A sheet over the whole page, closed by Escape, a press outside or its close button.
+ * FullscreenOverlay — A sheet over the whole page. Closed by Escape, a press outside or its close button.
  *
  * @param {boolean}   open                 shown or not
  * @param {Function}  [onClose]            called to close it

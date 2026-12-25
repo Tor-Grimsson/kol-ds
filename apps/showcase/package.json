@@ -20,6 +20,7 @@
     "@kolkrabbi/kol-markdown": "workspace:*",
     "@kolkrabbi/kol-search": "workspace:*",
     "@kolkrabbi/kol-shell": "workspace:*",
+    "@kolkrabbi/kol-terminal": "workspace:*",
     "@kolkrabbi/kol-theme": "workspace:*",
     "@kolkrabbi/kol-workshop": "workspace:*",
     "@tailwindcss/vite": "^4.2.4",

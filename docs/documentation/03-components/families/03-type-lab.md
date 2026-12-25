@@ -63,7 +63,7 @@ No preview: GlyphCell's drawing, a font engine's path at a cap height; drawn ins
 
 ## GlyphCell
 
-
+One glyph of a font in its grid.
 
 No preview: draws a glyph's path from the app's font engine (`tile.d`); seen in kol-fxr's Type screen (2026-12-09).
 
@@ -99,6 +99,6 @@ No preview: the type lab's whole screen, its canvas, rails and timeline the app'
 
 ## TypeTester
 
-One live type-testing block.
+A line of type to write in.
 
 ![[../_assets/families/type-lab/type-tester--default.png|320]] ![[../_assets/families/type-lab/type-tester--kolbox.png|320]]

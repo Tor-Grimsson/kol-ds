@@ -29,31 +29,18 @@ A public site: navbar, footers, Section parts, content cards. Alias: `site`.
 
 How the family works together: [[../../04-compositions/07-content-system|Content system]].
 
-27 components, 26 pictured. Default on the left, Kolbox on the right.
+14 components, 13 pictured. Default on the left, Kolbox on the right.
 
 | Component | Drawn |
 |---|---|
 | AppHub | its own preview |
-| ArticleHeader | its own preview |
-| AuthorLine | its own preview |
 | ContentFilters | its own preview |
 | CursorOverlay | its own preview |
 | CursorTrail | its own preview |
-| FileQuickLook | its own preview |
 | HubDev | its own preview |
 | HubSettings | its own preview |
-| ParallaxShelf | its own preview |
-| PortableTextRenderer | its own preview |
-| PortalFooter | its own preview |
-| SectionCards | its own preview |
-| SectionCta | its own preview |
-| SectionFaq | its own preview |
 | SectionHero | its own preview |
-| SectionNewsletter | its own preview |
-| ShareButtons | its own preview |
 | SiteHero | its own preview |
-| SourcesReferences | its own preview |
-| StackHero | its own preview |
 | StickyNavCard | its own preview |
 | TakeoverMenu | its own preview |
 | TimeSet | its own preview |
@@ -68,18 +55,6 @@ How the family works together: [[../../04-compositions/07-content-system|Content
 An app's shell and hub in one.
 
 ![[../_assets/families/website/app-hub--default.png|320]] ![[../_assets/families/website/app-hub--kolbox.png|320]]
-
-## ArticleHeader
-
-An article masthead.
-
-![[../_assets/families/website/article-header--default.png|320]] ![[../_assets/families/website/article-header--kolbox.png|320]]
-
-## AuthorLine
-
-An author's avatar and name.
-
-![[../_assets/families/website/author-line--default.png|320]] ![[../_assets/families/website/author-line--kolbox.png|320]]
 
 ## ContentFilters
 
@@ -99,12 +74,6 @@ Universal filter component for content grids.
 
 ![[../_assets/families/website/cursor-trail--default.png|320]] ![[../_assets/families/website/cursor-trail--kolbox.png|320]]
 
-## FileQuickLook
-
-Quick Look over a list of files.
-
-![[../_assets/families/website/file-quick-look--default.png|320]] ![[../_assets/families/website/file-quick-look--kolbox.png|320]]
-
 ## HubDev
 
 A hub's development page.
@@ -117,77 +86,17 @@ A hub's settings page.
 
 ![[../_assets/families/website/hub-settings--default.png|320]] ![[../_assets/families/website/hub-settings--kolbox.png|320]]
 
-## ParallaxShelf
-
-A shelf of project cards with parallax.
-
-![[../_assets/families/website/parallax-shelf--default.png|320]] ![[../_assets/families/website/parallax-shelf--kolbox.png|320]]
-
-## PortableTextRenderer
-
-Render block content as prose.
-
-![[../_assets/families/website/portable-text-renderer--default.png|320]] ![[../_assets/families/website/portable-text-renderer--kolbox.png|320]]
-
-## PortalFooter
-
-Site footer chrome.
-
-![[../_assets/families/website/portal-footer--default.png|320]] ![[../_assets/families/website/portal-footer--kolbox.png|320]]
-
-## SectionCards
-
-A header over a row of feature cards.
-
-![[../_assets/families/website/section-cards--default.png|320]] ![[../_assets/families/website/section-cards--kolbox.png|320]]
-
-## SectionCta
-
-A closing call-to-action band.
-
-![[../_assets/families/website/section-cta--default.png|320]] ![[../_assets/families/website/section-cta--kolbox.png|320]]
-
-## SectionFaq
-
-Questions and answers in an accordion.
-
-![[../_assets/families/website/section-faq--default.png|320]] ![[../_assets/families/website/section-faq--kolbox.png|320]]
-
 ## SectionHero
 
 Full-bleed media hero with a glass panel.
 
 ![[../_assets/families/website/section-hero--default.png|320]] ![[../_assets/families/website/section-hero--kolbox.png|320]]
 
-## SectionNewsletter
-
-A newsletter signup card.
-
-![[../_assets/families/website/section-newsletter--default.png|320]] ![[../_assets/families/website/section-newsletter--kolbox.png|320]]
-
-## ShareButtons
-
-Share an article or a work page.
-
-![[../_assets/families/website/share-buttons--default.png|320]] ![[../_assets/families/website/share-buttons--kolbox.png|320]]
-
 ## SiteHero
 
 A site's full-screen landing with mark and name.
 
 ![[../_assets/families/website/site-hero--default.png|320]] ![[../_assets/families/website/site-hero--kolbox.png|320]]
-
-## SourcesReferences
-
-An end-of-article sources / references block.
-
-![[../_assets/families/website/sources-references--default.png|320]] ![[../_assets/families/website/sources-references--kolbox.png|320]]
-
-## StackHero
-
-A full-bleed hero with its title low.
-
-![[../_assets/families/website/stack-hero--default.png|320]] ![[../_assets/families/website/stack-hero--kolbox.png|320]]
 
 ## StickyNavCard
 
@@ -221,6 +130,6 @@ A project in time across four views.
 
 ## WorkViewToggle
 
-Switch the work index between views.
+
 
 No preview: none yet.

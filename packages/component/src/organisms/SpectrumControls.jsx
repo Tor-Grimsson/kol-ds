@@ -1,8 +1,5 @@
 import { useCallback, useEffect, useId, useRef } from 'react'
 
-/* taxonomy-ok: the default composed control nests the same-file HueStrip and
- * SBSquare (KOL named exports the relative-import check can't see). */
-
 const HANDLE_R = 7
 
 const insetOf = (node) => {
@@ -147,7 +144,7 @@ export function GreyStrip({ value = 1, onChange, className }) {
   return <UnitStrip value={value} label="Darkest grey" onChange={onChange} className={className} background="linear-gradient(to right, #000, #fff)" />
 }
 
-/** SBSquare — Saturation across and brightness up; with `lightness`, `val` is the lightness of HSL, white along the top; with `grey`, 0 to 100, white across to that grey and down to black. */
+/** SBSquare — Saturation across and brightness up. With `lightness`, `val` is the lightness of HSL, white along the top; with `grey`, 0 to 100, white across to that grey and down to black. */
 export function SBSquare({ hue = 0, sat = 100, val = 100, lightness = false, grey, onChange, className = '' }) {
   const ref = useRef(null)
   const dragging = useRef(false)
@@ -440,31 +437,5 @@ function SvgHandle({ cx, cy, r = 2.4 }) {
       <circle cx={cx} cy={cy} r={r + 0.5} fill="none" className="kol-wheel-triangle-halo" strokeOpacity="0.7" strokeWidth="0.5" />
       <circle cx={cx} cy={cy} r={r}       fill="none" className="kol-wheel-triangle-ring" strokeWidth="1.4" />
     </g>
-  )
-}
-
-/**
- * SpectrumControls — A hue strip over a saturation square. The composed classic square picker: HueStrip stacked
- * over a fill-height SBSquare, per the source color panel's Hue mode layout
- * (SBSquare wrapped in `rounded-[var(--kol-radius-2)] overflow-hidden`, see its comment).
- * Fills its container — the consumer owns the outer size. For the ring
- * picker, use WheelTriangle directly; the primitives are also exported for
- * custom layouts.
- *
- * Controlled on a single HSV object; hex/RGB conversion stays at the call
- * site (pairs with ColorSwatch + a hex Input there).
- *
- * @param {Object}   value    { hue: 0–360, sat: 0–100, val: 0–100 }
- * @param {Function} onChange (next: { hue, sat, val }) => void
- */
-export default function SpectrumControls({ value, onChange }) {
-  const { hue, sat, val } = value
-  return (
-    <div className="flex flex-col gap-3 w-full h-full min-h-0">
-      <HueStrip hue={hue} onChange={(h) => onChange({ hue: h, sat, val })} />
-      <div className="flex-1 min-h-0 rounded-[var(--kol-radius-2)] overflow-hidden">
-        <SBSquare hue={hue} sat={sat} val={val} onChange={(s, v) => onChange({ hue, sat: s, val: v })} />
-      </div>
-    </div>
   )
 }

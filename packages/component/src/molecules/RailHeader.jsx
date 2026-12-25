@@ -1,5 +1,5 @@
 /**
- * RailHeader — A rail's title row, with a line under the title and its actions.
+ * RailHeader — A rail's title row. With a line under the title and its actions.
  *
  * @param {ReactNode} [title]           the title
  * @param {ReactNode} [subtitle]        under the title, or at its right on a docked `md` header

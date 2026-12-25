@@ -4,7 +4,7 @@ import { MenuList } from './MenuList.jsx'
 import { PopoverPanel, usePopover } from '../utilities/Popover.jsx'
 
 /**
- * InputSuggest — A field with a list under it that filters as you type. Was `Combobox` until 2026-12-20.
+ * InputSuggest — A field with a list that filters. A field with a list under it that filters as you type. Was `Combobox` until 2026-12-20.
  *
  * The field is `Input`; the list is the Menu's panel at the field's width, under it, or above it when there is no room below. Rows match on label or value, up to 50.
  *

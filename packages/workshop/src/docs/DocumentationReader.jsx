@@ -1,16 +1,13 @@
 import { Fragment, useContext, useEffect, useMemo, useState } from 'react'
 import { useParams, Link, useNavigate } from 'react-router-dom'
-import { CodeBlock, Divider, IconLoader, Table, useScrollSpy } from '@kolkrabbi/kol-component'
+import { CodeBlock, Divider, DocFrontmatter, IconLoader, Table, useScrollSpy } from '@kolkrabbi/kol-component'
 import { ShellTocContext, RightRail, SHELL_SCROLL_ROOT } from '@kolkrabbi/kol-shell'
 import { useTagMode } from '../tags/index.js'
 import TagPath from '../tags/TagPath.jsx'
 import { parseDocsMarkdown, isIndexFile } from '@kolkrabbi/kol-markdown'
 import { buildTagCounts } from '@kolkrabbi/kol-markdown'
 import { fileLabel } from '@kolkrabbi/kol-markdown'
-import DocsHeader from './DocsHeader.jsx'
-import DocsArticle from './DocsArticle.jsx'
-import DocsFrontmatter from './DocsFrontmatter.jsx'
-import { DocSection } from './DocKit.jsx'
+import { DocHeader, DocSection } from './DocKit.jsx'
 import { renderInlineTokens } from './render-tokens.jsx'
 
 const DocReaderSidebar = ({ toc, allTags, related, docId, docsIndexHref, componentsHref, docFilePath, topTags = [] }) => {
@@ -68,8 +65,6 @@ const DocReaderSidebar = ({ toc, allTags, related, docId, docsIndexHref, compone
  *                                        (2026-09-30, the names audit: every level has a home).
  * @param {boolean}  [props.showFrontmatter=true]  the frontmatter panel; a home hides it by
  *                                        default and the consumer toggles it.
- * @param {Object}   [props.fields]       per-key frontmatter config, handed to DocsFrontmatter:
- *                                        `{ [key]: { label, icon, order, hidden, render } }`
  * @param {node}     [props.actions]      the page's own actions (a button to the live app),
  *                                        rendered under the title and before the intro; absent,
  *                                        nothing (2026-10-05, kol-website /workshop)
@@ -85,7 +80,6 @@ const DocumentationReader = ({
   routes = {},
   docId: docIdProp,
   showFrontmatter = true,
-  fields,
   actions,
   blocks: blockRenderers,
   rail = true,
@@ -294,7 +288,7 @@ const DocumentationReader = ({
   if (!doc) {
     return (
       <div className="max-w-[var(--kol-content-panel)] py-16">
-        <DocsHeader title="Document Not Found" subtitle={`Could not find document: ${docId}`} />
+        <DocHeader title="Document Not Found" lede={`Could not find document: ${docId}`} />
         <p className="kol-mono-12 mt-6">
           <Link to={docsIndex} className="text-accent-primary">
             ← Back to documentation
@@ -305,8 +299,8 @@ const DocumentationReader = ({
   }
 
   return (
-    <DocsArticle>
-        {showFrontmatter && <DocsFrontmatter metadata={doc.metadata} docId={docId} fields={fields} />}
+    <article className="docs-article flex w-full min-w-0 flex-col gap-6">
+        {showFrontmatter && <DocFrontmatter metadata={doc.metadata} />}
         {docTitle && (
           <h1 id="page-top" className="kol-doc-heading scroll-mt-20">{docTitle}</h1>
         )}
@@ -320,7 +314,7 @@ const DocumentationReader = ({
             {blocks.map((block, index) => renderBlock(block, `${id}-${block.type}-${index}`))}
           </DocSection>
         ))}
-      </DocsArticle>
+      </article>
   )
 }
 

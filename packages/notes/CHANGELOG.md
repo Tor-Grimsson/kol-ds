@@ -1,5 +1,9 @@
 # @kolkrabbi/kol-notes
 
+## 0.4.0 — 2026-12-25
+
+- BREAKING: `NoteEditor`, `NotesCatalog` and `NoteThumb` are no longer exported; `Notes` draws them (`docs/operations/01-release/04-retirements.md`).
+
 ## 0.3.2 — 2026-12-16
 
 - Its controls pass the new size names, 24 high as before. Needs kol-component 0.456.0 and kol-theme 0.297.0.

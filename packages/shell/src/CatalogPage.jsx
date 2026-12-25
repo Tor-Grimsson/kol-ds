@@ -1,10 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { AppItemMenuProvider, Button, ContentCard, ContentFilters, ContentRow, Rail, SizeOrDownload, Toggle, formatSize, useMediaQuery } from '@kolkrabbi/kol-component'
+import { AppItemMenuProvider, Button, ContentCard, ContentFilters, ContentRow, SizeOrDownload, Toggle, formatSize, useMediaQuery } from '@kolkrabbi/kol-component'
 import PageShell from './PageShell.jsx'
 import { SectionText } from '@kolkrabbi/kol-component'
 import WalkthroughPanel from './WalkthroughPanel.jsx'
 import CatalogGrid from './CatalogGrid.jsx'
-import { BrowserMenuContext } from './browserMenu.js'
 import { headerText } from './headerText.js'
 
 /* taxonomy-ok: organism — nests PageShell / PageHeader / WalkthroughPanel / CatalogGrid (relative) + kol-component's ContentFilters + ContentCard / ContentRow */
@@ -88,11 +87,6 @@ import { headerText } from './headerText.js'
  * @param {boolean}  flipped · backHover  the cards' back (AppCardWholeFlip, 2026-10-24): `flipped` turns every card that has a `back`
  *                                (a page turns them on a key), `backHover` opts the hover reveal in; a card's own from `toCard` wins
  * @param {Object}   filtersProps  spread onto ContentFilters last — e.g. `{ mutuallyExclusiveFilters: ['category', 'u_label'] }`
- * @param {boolean}  browser       the file browser frame at the foot of this file: `sidebar` and a main column of `children`,
- *                                every other prop unread (kolbox's Browser). Under 768 the page comes first and `sidebar` is a
- *                                Rail that BrowserTopBar's Menu button opens; a tap on a row in it closes it, scrolls the page
- *                                to its top and focuses it
- * @param {boolean}  home          with `browser`, under 768 the sidebar stays in the column above the page, as at the home screen
  *
  * THE PAGE KEEPS ITS PLACE per history entry (CatalogPageKeepsPlaceOnBack, kol-mirror 2026-10-24): Back restores the
  * chips, the search, LIST / GRID, the page's own view and the fixed region's scroll; a fresh navigation starts clean.
@@ -210,7 +204,7 @@ function toSlideCard(c, { layout }) {
   }
 }
 
-function CatalogPageDefault({
+export default function CatalogPage({
   preset = 'catalog',
   header,
   mode,
@@ -314,47 +308,4 @@ function CatalogPageDefault({
     </PageShell>
     </AppItemMenuProvider>
   )
-}
-
-let arriving = null
-
-function CatalogPageBrowser({ sidebar, home = false, children, className = '' }) {
-  const phone = useMediaQuery('(max-width: 767px)')
-  const railed = phone && !home && !!sidebar
-  const [open, setOpen] = useState(false)
-  const frame = useRef(null)
-  const main = useRef(null)
-  const menu = useMemo(() => (railed ? { open, onOpen: () => setOpen(true) } : null), [railed, open])
-  useEffect(() => { if (!railed) setOpen(false) }, [railed])
-  const met = useRef(null)
-  const toTop = () => {
-    frame.current.scrollTop = 0
-    main.current.scrollTop = 0
-    ;(railed ? main : frame).current.focus({ preventScroll: true })
-  }
-  useEffect(() => {
-    if (!arriving || arriving.from === location.href || met.current === arriving) return
-    met.current = arriving
-    toTop()
-  })
-  const onTap = (e) => {
-    const row = phone && !main.current?.contains(e.target) && e.target.closest?.('.kol-nav-row, [role="menuitem"]')
-    if (!row) return
-    const tap = arriving = { from: location.href }
-    setTimeout(() => { if (arriving === tap) arriving = null }, 1000)
-    setOpen(false)
-    if (row.getAttribute('aria-current') === 'page') requestAnimationFrame(toTop)
-  }
-  return (
-    <BrowserMenuContext.Provider value={menu}>
-      <div ref={frame} tabIndex={phone && !railed ? -1 : undefined} className={`kol-catalog-page--browser flex h-full overflow-hidden max-md:flex-col max-md:overflow-y-auto max-md:outline-none ${className}`.trim()} data-browser onClickCapture={onTap}>
-        {railed ? <Rail open={open} onClose={() => setOpen(false)} side="left">{sidebar}</Rail> : sidebar}
-        <main ref={main} tabIndex={railed ? -1 : undefined} className={`flex min-w-0 flex-1 flex-col ${railed ? 'outline-none' : 'max-md:contents'}`} data-browser-main>{children}</main>
-      </div>
-    </BrowserMenuContext.Provider>
-  )
-}
-
-export default function CatalogPage(props) {
-  return props.browser ? <CatalogPageBrowser {...props} /> : <CatalogPageDefault {...props} />
 }

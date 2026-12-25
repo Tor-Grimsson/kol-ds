@@ -1,6 +1,6 @@
 export { default as Folio } from './Folio.jsx'
-export { default as Rich, withFonts, withoutFonts, lorem, LOREM_SENTENCE, LOREM_PARAGRAPH, LOREM_WRAP, CANVASES, groundOf, paperTheme } from './Rich.jsx'
-export { menuItems, barMenus, mainMenus, ToolRow, CommandPalette } from './ToolRow.jsx'
+export { withFonts, withoutFonts, lorem, LOREM_SENTENCE, LOREM_PARAGRAPH, LOREM_WRAP, CANVASES, groundOf, paperTheme } from './Rich.jsx'
+export { menuItems, barMenus, mainMenus } from './ToolRow.jsx'
 export { setWriterHost } from './host.js'
 export { setClient } from './client.js'
 export { ago, useSettings, setSettings, useSKey } from './settings.js'

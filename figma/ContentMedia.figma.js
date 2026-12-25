@@ -1,15 +1,14 @@
-// url=https://www.figma.com/design/n48kE2bJtrFjl7wxst30xH/library--kol-ds-ui?node-id=1264-5161
+// url=https://www.figma.com/design/pkH8n7uJB7rIZltD92GtFk/kol-ds-ui--library?node-id=51-63958
 // source=packages/component/src/molecules/ContentMedia.jsx
 // component=ContentMedia
 import figma from 'figma'
-// media empty = no children → AssetPlaceholder; image = children is the media (the slot)
+
 const instance = figma.selectedInstance
-const media = instance.getEnum('empty', { "false": "image", "true": "empty" })
+// with no children the code draws an AssetPlaceholder
 const children = instance.getSlot('children')
+
 export default {
-  example: media === 'empty'
-    ? figma.code`<ContentMedia ratio="16 / 9" />`
-    : figma.code`<ContentMedia ratio="16 / 9">${children}</ContentMedia>`,
+  example: figma.code`<ContentMedia ratio="16 / 9">${children}</ContentMedia>`,
   imports: ["import { ContentMedia } from \"@kolkrabbi/kol-component\""],
   id: 'ContentMedia',
 }

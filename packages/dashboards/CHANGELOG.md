@@ -1,5 +1,17 @@
 # @kolkrabbi/kol-dashboards
 
+## 0.28.1 — 2026-12-25
+
+- Cards read `--kol-ui-card`, the new name of `--kol-dash-card-bg`, at the same colour. The old name is gone, with no alias, so take it with kol-theme 0.306.2: 0.28.0 on that theme draws its Card on `--kol-surface-secondary`.
+
+## 0.28.0 — 2026-12-25
+
+- BREAKING: `CalendarIcon`, `Candlestick`, `CaptureCard`, `ContinueCard`, `DashAlertCard`, `DashSlotCard`, `LiveCard`, `MetricsDashboard`, `SectionHead` and `SourceCard` are gone. What to write instead is in `docs/operations/01-release/04-retirements.md`.
+- BREAKING: `ChangeBadge`, `ChartWithLegend`, `ColorKey`, `DashFeaturedCard`, `DashListCard`, `DashTableCard`, `GoalsTable`, `MetricTiles`, `ProjectCard`, `RecordsTable` and `WeeklyBars` are a prop of another part now; the same page has the prop for each.
+- DashChartCard takes `metricLabel`, its number large at the right, and `items`, rows in place of a chart, with `variant` for the rows.
+- Legend takes `variant="dots"`, StatTiles `variant="metric"`, RankedList `columns` and Histogram `current`.
+- DeltaBadge takes `lowerIsBetter`, and has no arrow and no colour when nothing moved.
+
 ## 0.27.0 — 2026-12-21
 
 - BREAKING: the old names are gone: `SegmentBar`. Each one's replacement is in `docs/operations/01-release/04-retirements.md` under Dropped 2026-12-20.

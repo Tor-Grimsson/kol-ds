@@ -29,19 +29,14 @@ Documentation: the docs shell, search, the workshop's exhibit parts. Alias: `wor
 
 How the family works together: [[../../04-compositions/04-workshop-system|Workshop system]].
 
-31 components, 26 pictured. Default on the left, Kolbox on the right.
+19 components, 15 pictured. Default on the left, Kolbox on the right.
 
 | Component | Drawn |
 |---|---|
-| DocFigure | its own preview |
 | DocFrontmatter | drawn in DocPage's preview |
 | DocHeader | its own preview |
 | DocSection | its own preview |
-| DocTable | its own preview |
-| DocsArticle | drawn in DocumentationReader's preview |
 | DocsCards | its own preview |
-| DocsFrontmatter | drawn in DocumentationReader's preview |
-| DocsHeader | drawn in DocumentationReader's preview |
 | DocsRail | its own preview |
 | DocsSearchField | no preview: shown inside the DocsHome preview |
 | DocsToc | its own preview |
@@ -50,28 +45,15 @@ How the family works together: [[../../04-compositions/04-workshop-system|Worksh
 | DocumentHeader | its own preview |
 | DocumentIndex | its own preview |
 | DocumentationReader | its own preview |
-| ExhibitCard | its own preview |
-| ExhibitLinkCard | its own preview |
-| ExhibitSidebar | its own preview |
-| IndexCard | its own preview |
 | MarkdownBody | its own preview |
 | ProsePreview | its own preview |
-| ResultRow | its own preview |
 | RightRail | its own preview |
 | ShellHeader | its own preview |
-| ShellNavColumn | no preview: the left rail's column — a frame around a rail, sticky inside the shell's scroll region. The Module /modules/shell-rail-states mounts it with the real header and both rails in its three states (2026-10-02) |
-| ShellRail | its own preview |
 | TagGraph | no preview: the tag graph opens over the whole shell (the T key or the rail's Tag graph); drawn live on the site, not in a card (2026-12-13) |
 | TagModeOverlay | no preview: the tag mode overlay covers the whole shell (the T key); drawn live on the site, not in a card (2026-12-13) |
 | TagPath | its own preview |
 
 ---
-
-## DocFigure
-
-
-
-![[../_assets/families/docs/doc-figure--default.png|320]] ![[../_assets/families/docs/doc-figure--kolbox.png|320]]
 
 ## DocFrontmatter
 
@@ -93,41 +75,11 @@ Drawn in DocPage's preview.
 
 ![[../_assets/families/docs/doc-section--default.png|320]] ![[../_assets/families/docs/doc-section--kolbox.png|320]]
 
-## DocTable
-
-
-
-![[../_assets/families/docs/doc-table--default.png|320]] ![[../_assets/families/docs/doc-table--kolbox.png|320]]
-
-## DocsArticle
-
-
-
-Drawn in DocumentationReader's preview.
-
-![[../_assets/families/docs/documentation-reader--default.png|320]] ![[../_assets/families/docs/documentation-reader--kolbox.png|320]]
-
 ## DocsCards
 
 A docs front page's cards.
 
 ![[../_assets/families/docs/docs-cards--default.png|320]] ![[../_assets/families/docs/docs-cards--kolbox.png|320]]
-
-## DocsFrontmatter
-
-
-
-Drawn in DocumentationReader's preview.
-
-![[../_assets/families/docs/documentation-reader--default.png|320]] ![[../_assets/families/docs/documentation-reader--kolbox.png|320]]
-
-## DocsHeader
-
-
-
-Drawn in DocumentationReader's preview.
-
-![[../_assets/families/docs/documentation-reader--default.png|320]] ![[../_assets/families/docs/documentation-reader--kolbox.png|320]]
 
 ## DocsRail
 
@@ -143,7 +95,7 @@ No preview: shown inside the DocsHome preview.
 
 ## DocsToc
 
-A page's table of contents.
+The headings of a page.
 
 ![[../_assets/families/docs/docs-toc--default.png|320]] ![[../_assets/families/docs/docs-toc--kolbox.png|320]]
 
@@ -177,30 +129,6 @@ The docs render surface, decoupled from Vite.
 
 ![[../_assets/families/docs/documentation-reader--default.png|320]] ![[../_assets/families/docs/documentation-reader--kolbox.png|320]]
 
-## ExhibitCard
-
-The header of an exhibit section.
-
-![[../_assets/families/docs/exhibit-card--default.png|320]] ![[../_assets/families/docs/exhibit-card--kolbox.png|320]]
-
-## ExhibitLinkCard
-
-A card linking to an exhibit page.
-
-![[../_assets/families/docs/exhibit-link-card--default.png|320]] ![[../_assets/families/docs/exhibit-link-card--kolbox.png|320]]
-
-## ExhibitSidebar
-
-An exhibit page's rail block.
-
-![[../_assets/families/docs/exhibit-sidebar--default.png|320]] ![[../_assets/families/docs/exhibit-sidebar--kolbox.png|320]]
-
-## IndexCard
-
-A chapter or page as one linked card.
-
-![[../_assets/families/docs/index-card--default.png|320]] ![[../_assets/families/docs/index-card--kolbox.png|320]]
-
 ## MarkdownBody
 
 
@@ -213,12 +141,6 @@ One style collection shown as a reading surface.
 
 ![[../_assets/families/docs/prose-preview--default.png|320]] ![[../_assets/families/docs/prose-preview--kolbox.png|320]]
 
-## ResultRow
-
-One search result.
-
-![[../_assets/families/docs/result-row--default.png|320]] ![[../_assets/families/docs/result-row--kolbox.png|320]]
-
 ## RightRail
 
 THE right rail.
@@ -230,18 +152,6 @@ THE right rail.
 The shell's sticky two-row top chrome.
 
 ![[../_assets/families/docs/shell-header--default.png|320]] ![[../_assets/families/docs/shell-header--kolbox.png|320]]
-
-## ShellNavColumn
-
-The left rail's column.
-
-No preview: the left rail's column — a frame around a rail, sticky inside the shell's scroll region. The Module /modules/shell-rail-states mounts it with the real header and both rails in its three states (2026-10-02).
-
-## ShellRail
-
-
-
-![[../_assets/families/docs/shell-rail--default.png|320]] ![[../_assets/families/docs/shell-rail--kolbox.png|320]]
 
 ## TagGraph
 

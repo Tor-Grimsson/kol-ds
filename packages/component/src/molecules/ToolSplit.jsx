@@ -6,7 +6,7 @@ import { IconLoader } from '@kolkrabbi/kol-icons'
 import { useSplitMenu } from './splitMenu.jsx'
 
 /**
- * ToolSplit — A tool or an icon action, with a narrow chevron that opens the others when it has any.
+ * ToolSplit — A tool with its others under a chevron. A tool or an icon action, with a narrow chevron that opens the others when it has any.
  *
  * Give it no menu and it is the icon alone. Other props go on the icon's button.
  *

@@ -3,7 +3,7 @@ title: Search system
 type: reference
 status: active
 created: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-25
 description: One search, and every place it shows
 aliases:
   - search
@@ -43,7 +43,7 @@ An app describes what it can search once. The field, its panel, the results, a p
 ```jsx
 import { createSearch, dateFilter } from '@kolkrabbi/kol-search'
 import { HomeRail, useSearch } from '@kolkrabbi/kol-component'
-import { CatalogPage, CatalogSearch } from '@kolkrabbi/kol-shell'
+import { CatalogFrame, CatalogSearch } from '@kolkrabbi/kol-shell'
 
 const model = createSearch({
   given: 'Most recent',
@@ -55,9 +55,9 @@ const model = createSearch({
 
 const s = useSearch(model, { address, keep, recent: items, row })
 
-<CatalogPage browser sidebar={<HomeRail {...s.field} />}>
+<CatalogFrame sidebar={<HomeRail {...s.field} />}>
   {s.open ? <CatalogSearch {...s.results} onOpen={open} /> : <Listing />}
-</CatalogPage>
+</CatalogFrame>
 ```
 
 Make the model once, outside the component, or keep it with its items. Folio's is `packages/folio/src/search.js`, chess's `apps/chess/src/lib/search.js`.

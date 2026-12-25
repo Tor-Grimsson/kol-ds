@@ -22,6 +22,18 @@ export function createHistory(store, key = 'kol-cli-history', max = 500) {
   }
 }
 
+/** `!!`, `!n` (n lines back, newest is 1) and `!word` (the newest line starting with it), as bash. null when none matches. */
+export function expandBang(line, past) {
+  if (!/(^|\s)!/.test(line)) return line
+  let missing = false
+  const out = line.replace(/(^|\s)!(!|\d+|[^\s!=]+)/g, (m, sp, ref) => {
+    const hit = ref === '!' ? past[0] : /^\d+$/.test(ref) ? past[Number(ref) - 1] : past.find((l) => l.startsWith(ref))
+    if (hit == null) { missing = true; return m }
+    return sp + hit
+  })
+  return missing ? null : out
+}
+
 export function complete(word, candidates) {
   const hits = [...new Set(candidates)].filter((c) => c.startsWith(word)).sort()
   if (!hits.length) return { common: word, hits }

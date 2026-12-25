@@ -3,7 +3,7 @@ title: Sizes
 type: reference
 status: canonical
 created: 2026-09-03
-updated: 2026-12-16
+updated: 2026-12-25
 verified: 2026-09-03
 description: One height per size, every family
 aliases:
@@ -143,12 +143,12 @@ size in kolbox: the top rail (56), the tab windows (320), the Layer Effects wind
 | Token | Default | Kolbox | Read by |
 |---|---|---|---|
 | `--kol-size-xs`, `-sm`, `-md`, `-lg` | 24, 28, 32, 40 | 24, 28, 32, 40 | every control in the sweep below marked on the ladder |
-| `--kol-ctl-text-*` | 12, 12, 14, 16 | 11, 12, 14, 16 | the text of every control on the ladder, Button's and the control shell's (Input, SearchInput, Stepper, Textarea, ViewToggle) |
+| `--kol-ctl-text-*` | 12, 12, 14, 16 | 11, 12, 14, 16 | the text of every control on the ladder, Button's and the control shell's (Input, SearchInput, Stepper, Textarea) |
 | `--kol-glyph-solo-*` | 16, 16, 16, 20 | 16, 16, 16, 20 | a Button's glyph alone |
 | `--kol-glyph-adj-*` | 16 at every step | 16 at every step | a Button's glyph beside a label |
 | `--kol-ctl-px-*` | 10, 12, 14, 16 | 10, 12, 14, 16 | a Button's inset at the sides |
 
-**Phone density** (Unreleased, PhoneControlSizes, kol-fxr 2026-12-17): `data-density="phone"` on any container, beside the root's `comfortable`, sizes the controls inside it and the windows (`[role=dialog]`, `.kol-panel-shell`) opened while one is on the page: a control 44 (button, field, dropdown, icon button), a list row 48, type 16 / 20, a small label and a tab 14 / 20, an icon 20, a chevron and a caret 16 (`--kol-chevron`, `--kol-chevron-glyph`, `--kol-dd-caret`, `--kol-btn-chevron`), a button fully round, a field's and a dropdown's corner 8 on `--kol-ui-field` with no line and 12 in, the label column 96 and wrapping. It sits in `kol-design-tokens.css` beside `comfortable`, with no `!important`. PhoneRail sets it on its head and body.
+**Phone density** (Unreleased, PhoneControlSizes, kol-fxr 2026-12-17): `data-density="phone"` on any container, beside the root's `comfortable`, sizes the controls inside it and the windows (`[role=dialog]`, `.kol-panel-shell`) opened while one is on the page: a control 44 (button, field, dropdown, icon button), a menu row 44 with an icon of 20 (kol-theme 0.305.0), a list row 48, type 16 / 20, a small label and a tab 14 / 20, an icon 20, a chevron and a caret 16 (`--kol-chevron`, `--kol-chevron-glyph`, `--kol-dd-caret`, `--kol-btn-chevron`), a button fully round, a field's and a dropdown's corner 8 on `--kol-ui-field` with no line and 12 in, the label column 96 and wrapping. It sits in `kol-design-tokens.css` beside `comfortable`, with no `!important`. PhoneRail sets it on its head and body.
 
 `--kol-ctl-*` stays the fixed ladder for everything else, the same in both skins. The one named exception is Tag: Kolbox's is fxr's control-height chip and Default's a four-size pill, so its box stays the skin's.
 
@@ -253,7 +253,7 @@ a 32px square ends up around a 14px `x` — the exact defect found in
 | | Why |
 |---|---|
 | **Tag** (`ICON_SIZES` 10/12/14) | Chip scale is a smaller family than the control sizes, not a third opinion about them. |
-| **Slider** | A bare range row, not a pressable surface — one look, no variants. |
+| **ControlSlider** | A bare range row, not a pressable surface — one look, no variants. |
 | **`.kol-icon-frame-plate`** | An affordance on a photo needs its own opaque plate; the box still takes a size. |
 
 ## Touch floor
@@ -267,7 +267,7 @@ it.
 
 So: `xs` is a fine-pointer size. If it is ever wanted on a touch surface the
 remedy is the established one — a `::before` extent that lifts the hit box
-without moving the drawn size, as `Switch` and `Slider` got in theme
+without moving the drawn size, as `Switch` and the slider got in theme
 0.51.0 — but nothing ships that today and no consumer needs it.
 
 ## History

@@ -11,7 +11,7 @@ const CARD = 'w-full rounded-[var(--kol-radius-12)] bg-(--kol-state-rest) p-3'
 const empty = (v) => v == null || v === '' || (Array.isArray(v) && v.length === 0)
 
 /**
- * Questionnaire — Questions one at a time, with how far you are, Previous, Skip and Next.
+ * Questionnaire — Questions, one at a time. Questions one at a time, with how far you are, Previous, Skip and Next.
  *
  * A question takes one choice, several (`multiple`), or words of your own (`input`). One that is `required` cannot be
  * skipped, and Next asks for an answer first. Enter goes to the next question; the last one submits.

@@ -7,7 +7,6 @@ import LabeledControl from '../molecules/LabeledControl.jsx'
 import Rail from './Rail.jsx'
 import FullscreenOverlay from '../molecules/FullscreenOverlay.jsx'
 import ModalShell from '../molecules/ModalShell.jsx'
-import { CollapsibleBody } from '../molecules/Collapsible.jsx'
 import { Tooltip } from '../utilities/Popover.jsx'
 import { RailHeader } from './RailKit.jsx'
 
@@ -241,33 +240,22 @@ export const chipCls = (on) => `${CHIP_CLS} ${on ? 'kol-control--filled' : 'text
  * @param {Array|Set} selected
  * @param {Function} onToggle (value) => void
  * @param {string} noun      the trigger's noun (default 'kinds')
- * @param {string} variant   passed to the MenuDropdown — unset inherits the page's
+ * @param {'chips'|string} variant  `chips` draws every option as a toggle chip in a wrapping row, with its `count` when it
+ *                           has one. Any other is passed to the MenuDropdown — unset inherits the page's
  *                           tone. It was hard-coded `primary` until 2026-09-29, so on a sunken settings
  *                           page it was the one lighter dropdown in the section.
+ * @param {boolean|string} allChip  `chips`: an "all" chip first (a string = its label), filled when every option is on
+ * @param {Function} onAll   `chips`: (nextAllOn: boolean) => void, when it is pressed
  */
-export function SettingsMulti({ options = [], selected = [], onToggle, noun = 'kinds', tone = 'default', size = 'xs', variant, className = '' }) {
-  const on = selected instanceof Set ? selected : new Set(selected)
-  const opts = options.map((o) => ({ value: o.value, label: o.label ?? String(o.value) }))
-  return <MenuDropdown multiple label={`${on.size} of ${options.length} ${noun}`} size={size} variant={variant} tone={tone} value={on} options={opts} onChange={(v) => onToggle?.(v)} className={`w-full ${className}`.trim()} />
+export function SettingsMulti({ allChip, onAll, ...props }) {
+  return props.variant === 'chips' ? <MultiChips allChip={allChip} onAll={onAll} {...props} /> : <MultiDropdown {...props} />
 }
 
-/**
- * SettingsChipRow — A row of toggle chips. a wrap of toggle chips with optional counts (an
- * allow-list: every chip sets a default, never a gate). `allChip` puts an
- * "all" chip first — the same control chip, filled when every option is on
- * (SettingsPanelEyebrowAndDropdowns — user: "Show all in ghost mode? makes no
- * sense"); `onAll(nextAllOn)` fires when it is clicked.
- * @param {Array}  options   [{ value, label, count? }]
- * @param {Array|Set} selected  the values that are on
- * @param {Function} onToggle  (value) => void
- * @param {boolean|string} allChip  render the "all" chip (a string = its label)
- * @param {Function} onAll     (nextAllOn: boolean) => void
- */
-export function SettingsChipRow({ options = [], selected = [], onToggle, allChip = false, onAll }) {
+function MultiChips({ options = [], selected = [], onToggle, allChip = false, onAll, className = '' }) {
   const on = selected instanceof Set ? selected : new Set(selected)
   const allOn = options.length > 0 && options.every((o) => on.has(o.value))
   return (
-    <div className="flex flex-wrap gap-1">
+    <div className={`flex flex-wrap gap-1 ${className}`.trim()}>
       {allChip && (
         <button type="button" aria-pressed={allOn} onClick={() => onAll?.(!allOn)} className={chipCls(allOn)}>
           {typeof allChip === 'string' ? allChip : 'all'}
@@ -287,6 +275,12 @@ export function SettingsChipRow({ options = [], selected = [], onToggle, allChip
       ))}
     </div>
   )
+}
+
+function MultiDropdown({ options = [], selected = [], onToggle, noun = 'kinds', tone = 'default', size = 'xs', variant, className = '' }) {
+  const on = selected instanceof Set ? selected : new Set(selected)
+  const opts = options.map((o) => ({ value: o.value, label: o.label ?? String(o.value) }))
+  return <MenuDropdown multiple label={`${on.size} of ${options.length} ${noun}`} size={size} variant={variant} tone={tone} value={on} options={opts} onChange={(v) => onToggle?.(v)} className={`w-full ${className}`.trim()} />
 }
 
 /** SettingsFooter — Reset settings to their defaults. one `IconFrame refresh` (primary · sm) at the
@@ -314,21 +308,3 @@ export function SettingsFooter({ onReset, resetLabel = 'Reset to defaults', rese
       </div>
   )
 }
-
-/** SettingsDisclosure — A settings group that starts closed: the settings window's Collapsible, with the 12 chevron, the title and its note at the right. */
-export function SettingsDisclosure({ label, note, open, onToggle, children }) {
-  return (
-    <div data-labeled-control-section="" className="flex flex-col">
-      <div className="flex items-baseline justify-between gap-4 pr-3" data-rail-head>
-        <button type="button" aria-expanded={!!open} onClick={() => onToggle?.(!open)}
-          className="flex flex-1 items-center gap-[11px] h-[19px] text-left rounded kol-press">
-          <IconLoader name="chevron-right" size="var(--kol-app-chev-sm)" className={`shrink-0 text-oq-64 kol-motion-turn kol-motion-turn--fold ${open ? 'rotate-90' : ''}`} />
-          <span className={`text-[11px] leading-[13px] text-scream font-(family-name:--kol-font-family-sans) font-medium`}>{label}</span>
-          {note && <span className={`text-[10px] leading-[12px] text-oq-64 font-(family-name:--kol-font-family-sans) ml-auto`}>{note}</span>}
-        </button>
-      </div>
-      <CollapsibleBody open={!!open}><div className="flex flex-col gap-[7px] pt-4">{children}</div></CollapsibleBody>
-    </div>
-  )
-}
-

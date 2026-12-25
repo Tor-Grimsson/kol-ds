@@ -41,7 +41,7 @@ proposal came from grepping code for something already written down.
 | a Figma page, section, doc frame or label | [[../operations/10-figma/06-page-setup\|Figma page setup]] | the Atoms page copied whole; util holds the doc styles; one source, everything points there |
 
 **Precedence.** These docs **define**. Code is the current *state*, and current
-state can be wrong — that is what the gates exist for. `pnpm validate` runs 52
+state can be wrong — that is what the gates exist for. `pnpm validate` runs 56
 of them, all reading source; [[00-overview/09-what-checks-see|what checks see]] lists every
 gate, source or page, and what none of them sees. A green gate is proof of what it reads, a doc
 is the rule, unexamined source is neither.
@@ -60,7 +60,7 @@ loud — that is a claim, and it belongs in the doc before it reaches the code.
 | **03 — Components** | [[03-components/00-taxonomy\|taxonomy]] · [[03-components/01-inventory\|inventory]] · [[03-components/04-diamond-tier\|diamond tier]] · [[03-components/05-control-chrome\|control chrome]] · [[03-components/02-placement\|placement rules]] · [[03-components/03-taxonomy-audit-and-plan\|taxonomy audit & plan]] | `/components` |
 | **04 — Compositions** | [[04-compositions/01-blocks-and-sets\|blocks & sets]] · [[04-compositions/02-shells\|shells]] · [[04-compositions/03-slug-composition-gallery\|composition gallery]] · [[04-compositions/04-workshop-system\|workshop system]] · [[04-compositions/07-content-system\|content system]] · [[04-compositions/08-chess-system\|chess system]] · [[04-compositions/09-dashboards-system\|dashboards system]] · [[04-compositions/11-shell-system\|shell system]] · [[04-compositions/12-section-system\|section system]] · [[04-compositions/13-controls-system\|controls system]] · [[04-compositions/15-media-uploads\|media uploads]] · [[04-compositions/16-app-anatomy\|app anatomy]] | `/blocks`, `/sets`, `/docs/shell-and-layout` |
 | *05 — Brand kit* | **Moved out 2026-12-05.** The brand side (kol-styleguide, kol-brand, kol-brand-template, kol-print, kol-deck, kol-resume and their docs) lives in kol-branding, under its `docs/documentation/03-brand-kit/` and `04-brand-compositions/`. | — |
-| **06 — Research** | [[06-research/01-comparison\|shadcn ⇄ KOL benchmark]] · [[06-research/04-tools-on-a-phone\|tools on a phone]] · [[06-research/05-figma-file-setup\|Figma file setup]] · [[../operations/06-workflows/INDEX\|how other teams work]] | — |
+| **06 — Research** | [[06-research/01-comparison\|shadcn ⇄ KOL benchmark]] · [[06-research/04-tools-on-a-phone\|tools on a phone]] · [[06-research/05-figma-file-setup\|Figma file setup]] · [[06-research/13-figma-variable-collections\|Figma variable collections]] · [[../operations/06-workflows/INDEX\|how other teams work]] | — |
 | *07 — Usage* | **Moved out 2026-07-31.** The mined per-component references are app content, not a chapter — they live at `showcase/src/usage/components/`, and the app renders them from `usage-index.json`. See [[../operations/04-content-pipeline/01-sources\|content pipeline → sources]]. | `/components/:slug` |
 | [[08-breakpoints/INDEX\|08 — Breakpoints]] | [[08-breakpoints/01-values\|values]] · [[08-breakpoints/02-best-practices\|best practices]] · [[../operations/06-workflows/07-device-testing|testing methods]] · [[08-breakpoints/04-kol-ds-rules\|KOL-DS rules]] | — |
 | [[09-apps/INDEX\|09 — Apps]] | A page for every app and feature: what it is for, its regions, what the host passes, keys, search, phone; and where fxr's, record's and metric's are | each app |

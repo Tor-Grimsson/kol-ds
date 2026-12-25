@@ -3,7 +3,7 @@ import ButtonBase from '../atoms/ButtonBase.jsx'
 import { Menu } from './Menu.jsx'
 
 /**
- * Breadcrumb — The path to the page you are on, one crumb per step.
+ * Breadcrumb — The path to the page you are on. One crumb per step.
  *
  * @param {Array}          items                     `{ label, onPress }` or a string for each, the first one first; a crumb with `onPress` is a button, the last is the page
  * @param {'sm'|'md'|'lg'} [size='sm']                `md` 14 high text for a page, `lg` for the path in an app's top bar

@@ -68,10 +68,6 @@ Every page that fits WebsiteLayout, from `showcase/src/nav/placements.js` (the l
 | `SiteHero` | fits, placed for review |
 | `SectionHero` | fits, placed for review |
 | `SectionSplit` | fits, placed for review |
-| `SectionNewsletter` | fits, placed for review |
-| `SectionCta` | fits, placed for review |
-| `StackHero` | runs here today |
-| `ArticleHeader` | runs here today |
 | `StickyNavCard` | runs here today |
 | `ContentCollection` | runs here today |
 | `SectionText` | runs here today |

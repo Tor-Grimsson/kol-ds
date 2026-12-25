@@ -9,7 +9,7 @@ import { BrowseControls } from './BrowseControls.jsx'
  * CatalogSearch — The results of a search. the results view every app's search opens (plan-2026-12-15-one-search 3.2,
  * after Figma's): under the host's top bar, a row of tabs with their counts at the left and the filters, the order and grid or
  * list at the right, then the listing. In a place searched alone (`scopeLabel`) a sentence above says so, with the press
- * that widens the search to everything. It sits where a listing does, in `CatalogPage browser`.
+ * that widens the search to everything. It sits where a listing does, in a `CatalogFrame`.
  *
  *   const s = useSearch(model, …)
  *   <CatalogSearch {...s.results} card={(item) => <ContentCard file={…} />} columns={COLUMNS} rowHref={(item) => item.href} />

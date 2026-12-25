@@ -17,7 +17,7 @@ const ASSETS = join(dirname(PAGE), '_assets/unused-components')
 const { FAMILIES, FAMILY_BY_NAME } = await import(join(REPO, 'showcase/src/nav/families.js'))
 const idx = JSON.parse(readFileSync(join(REPO, 'showcase/src/usage/usage-index.json'), 'utf8'))
 
-const KEEP = 'Candlestick DashSlotCard Histogram Legend LiveCard LiveDot ProportionBar ScatterPlot WeeklyBars ChessHero KanbanColumn TaskCard ProjectCard TaskRow SizeChip ValueField PeriodNav TopControlsBar FooterStrip RailFlyout CalendarDay CalendarWeek CalendarMonth CalendarTimeline ChessBoardWithSidebar VariationTree CurveOverlay FunctionPlot SelectionMeasure MediaLibraryProvider DocsSearchField WebsiteNavbar Toast TimeStrip WebsiteFooter PortalFooter SectionFooter PasswordInput CollectionTable ProsePreview SpecimenDisplay SpecimenFontCard SpecimenFontSheet SpecimenFooterGroup SpecimenHeader SpecimenRamp SpecimenRampRow SpecimenRampSection SpecimenSample SpecimenSheet'
+const KEEP = 'Histogram Legend ProportionBar ScatterPlot ChessHero KanbanColumn TaskCard TaskRow SizeChip ValueField ChessBoardWithSidebar VariationTree FunctionPlot SelectionMeasure MediaLibraryProvider DocsSearchField WebsiteNavbar Toast TimeStrip WebsiteFooter SectionFooter PasswordInput CollectionTable ProsePreview SpecimenDisplay SpecimenFontCard SpecimenFontSheet SpecimenFooterGroup SpecimenHeader SpecimenRamp SpecimenRampRow SpecimenRampSection SpecimenSample SpecimenSheet'
 const RETIRE = ''
 const ruling = {}
 for (const n of KEEP.split(' ').filter(Boolean)) ruling[n] = 'Keep'

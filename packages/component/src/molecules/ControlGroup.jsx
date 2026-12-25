@@ -57,7 +57,7 @@ export function ControlGroupField({ value, set, low, high, step, read, size, cha
 }
 
 /**
- * ControlGroup — Puts a label and fields for its values on any control.
+ * ControlGroup — Puts a label and fields on any control. Puts a label and fields for its values on any control.
  *
  * The number is the group's, and it hands it to the control: a ControlSlider, a ControlSliderGroup, a ControlKnob, a
  * ControlKnobGroup, or any part that takes `value` and `onChange`. Two values give a field at each end. A ControlKnobGroup

@@ -7,7 +7,7 @@ import MenuDropdown from '../molecules/MenuDropdown.jsx'
 import LabeledControl from '../molecules/LabeledControl.jsx'
 import ControlGroup from '../molecules/ControlGroup.jsx'
 import ControlSlider from '../molecules/ControlSlider.jsx'
-import ColorPickerPopover from './ColorPickerPopover.jsx'
+import PickerFill from './PickerFill.jsx'
 import WindowFrame from './WindowFrame.jsx'
 
 const GROUP = 'lineswell'
@@ -49,7 +49,7 @@ function LoopPreview({ def, params }) {
   return <canvas ref={ref} width={512} height={512} className="aspect-square w-full rounded-[var(--kol-radius-4)] bg-surface-primary" data-preview-pad />
 }
 
-export default function MotionWindow({ onClose, generators: g, addLayer, plainLabel, picker = ColorPickerPopover }) {
+export default function MotionWindow({ onClose, generators: g, addLayer, plainLabel, picker = PickerFill }) {
   const named = (r) => ({ ...r, label: plainLabel(r.label) })
   const presets = useMemo(() => (g ? motionPresets(g) : []), [g])
   const styles = useMemo(() => [...new Set(presets.map((p) => p.loop))].map((id) => ({ value: id, label: g.loopById(id).label })), [presets, g])

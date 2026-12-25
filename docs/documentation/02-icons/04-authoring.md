@@ -37,7 +37,3 @@ Every meaning a drawing stands for is a tag on its one icon in `packages/icons/s
 ## Keyline guide
 
 The gallery's GRID toggle overlays the icon **keyline** (Material-style paint-by-numbers): dashed diagonals + three keyline rounded-rects + center circle on the 24×24 grid — yellow on dark, magenta on light. Shared component: `showcase/src/lib/icon-controls.jsx` (`KeylineBg` + the `SegGroup` BG · SIZE · GRID toggles) — consumed by the `/icons` v1 gallery.
-
-## Graphics
-
-`<Graphic category name>` (in **kol-component**, not the loader) is the illustration loader — same async-chunk model (`graphicData.js`, off the entry path), keys-only `GRAPHICS` inventory, missing assets render a labeled `AssetPlaceholder`.

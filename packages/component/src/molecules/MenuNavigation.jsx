@@ -8,7 +8,7 @@ const OPEN_DELAY = 120
 const CLOSE_DELAY = 160
 
 /**
- * MenuNavigation — A site's navigation menu: a row of links, some of which open a card of more links on hover or press.
+ * MenuNavigation — A site's navigation menu. A row of links, some of which open a card of more links on hover or press.
  *
  * Pointing at a name opens its card, and moving along the row swaps the card at once. A press opens and closes it too.
  * The arrow keys walk the row and the links in a card, Enter or Down opens a card from the keyboard, Escape closes it.

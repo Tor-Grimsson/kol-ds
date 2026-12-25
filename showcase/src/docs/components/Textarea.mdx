@@ -14,7 +14,7 @@ export const meta = {
     "family/core",
     "pattern/input",
   ],
-  description: "Multi-line text input.",
+  description: "A field for longer text.",
   aliases: [
     "textarea",
   ],
@@ -60,7 +60,7 @@ grip; `data-theme-variant="kolbox"` sets kolbox's: the field in the one edge,
 <Api name="Textarea" rows={[
   {"prop":"value","type":"string","def":"—","desc":"Field value (controlled)."},
   {"prop":"onChange","type":"(event) => void","def":"—","desc":"Change handler."},
-  {"prop":"variant","type":"filled | outline","def":"filled","desc":"Filled = button-primary chrome; outline = the one secondary treatment. ghost is a legacy alias for outline."},
+  {"prop":"variant","type":"primary | outline"},
   {"prop":"size","type":"sm | md | lg","desc":"Field size."},
   {"prop":"rows","type":"number","def":"3","desc":"Visible rows."}
 ]} />

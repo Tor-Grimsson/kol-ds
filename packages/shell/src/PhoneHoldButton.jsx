@@ -4,7 +4,7 @@ import Icon from '@kolkrabbi/kol-component/utilities/kolboxGlyph'
 import { PHONE_FILLED } from './PhoneTopBar.jsx'
 
 /**
- * PhoneHoldButton — One button for a list of related actions: a tap runs the first, a hold opens them all. A fill grows
+ * PhoneHoldButton — One button for related actions. One button for a list of related actions: a tap runs the first, a hold opens them all. A fill grows
  * behind the word across the hold; a finger slid off the button runs nothing. Enter and Space run the first, the down
  * arrow opens the list.
  *

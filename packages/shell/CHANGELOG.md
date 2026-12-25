@@ -1,5 +1,42 @@
 # @kolkrabbi/kol-shell
 
+## 0.181.0 — 2026-12-25
+
+- BREAKING: `DocumentCapsule`, `FooterStrip`, `PanelsRestore`, `PeriodNav`, `RailFlyout`, `SceneBreadcrumb`, `TopControlsBar` and `ZoomReadout` are gone, and `ToolRailSlot` with them. What to write instead is in `docs/operations/01-release/04-retirements.md`.
+- BREAKING: `AppCarousel`, `HubHome`, `HubLanding`, `RailTrigger`, `ShellNavColumn`, `ShellRail` and `TouchDeviceOverlay` are no longer exported; the part that draws each one is. `ShellRailModeContext` and `useTouchPrimary` stay.
+- Needs kol-component 0.465.0 and kol-framework 0.92.0.
+
+## 0.180.0 — 2026-12-25
+
+- `HubLanding` (new): a hub's front page when nobody is signed in. AppHub draws it for `home.signedOut`, or a `home.stage` with no files, as before; `home` takes the same props.
+- BREAKING: HubHome is the signed-in Home only. `signedOut`, `stage`, `chromes`, `surface`, `signInAction`, `signedOutActions`, `signInForm` and `dockMore` are HubLanding's (`surface` is gone).
+- `CatalogFrame` (new): the frame a file browser stands in, `sidebar` beside the page, with `home`. CatalogHome is drawn in it.
+- BREAKING: CatalogPage's `browser`, `sidebar` and `home` are gone; write `<CatalogFrame sidebar={...}>`.
+- BREAKING: AccountForm's `variant="box"` and `surface` are gone; put the form on your own box. Its title and its lines are the UI text now, not the mono and the eyebrow.
+- StudioCreate's zoom is kol-component's `ZoomBar`.
+- StudioDetail draws its sections as `SectionText` and its rows as `SpecList`: a line between rows, the value at the right, `kind` before the label and `hint` after the value.
+- Needs kol-component 0.464.0.
+
+## 0.179.0 — 2026-12-25
+
+- `PhoneNav` (new): an app's places on a phone, the labelled bar at the foot of the screen. It is what `AppFloatNav variant="phone" labels` drew, with the same `items`, `currentPath`, `onNavigate` and `iconComponent`. It has one look, so it takes no `variant` and no `labels`.
+- BREAKING: `AppFloatNav` and `APP_FLOAT_NAV_VARIANTS` are gone, with the dock, the panel, the transport, the toolbar and the bar without labels. The phone bar is `PhoneNav`, the transport is `Transport`.
+- BREAKING: AppShell on a phone draws `PhoneNav` for `touch="bar"` and `touch="pill"`, which are now the same. `touch="floats"`, `floats`, `navVariant` and `moreItems` are gone. `barActions` come after the places, and `phoneNav.sheetItems` are the rows after the first four.
+- BREAKING: HubHome's signed-out Home draws its `chromes` in `PhoneNav` on a phone and nothing on a desk; a chrome's `sub` is not drawn.
+- BREAKING: `MenuFloat` and `MenuFloatRows` are no longer exported; use kol-component's `MenuList`.
+- RailTrigger, PanelsRestore and DocumentCapsule open a `Menu`, and the phone screens' menus are a `MenuList` at phone density. Their props are unchanged.
+- FloatActionMenu is a `Button` and a `MenuList`, with the same props.
+- Needs kol-component 0.463.0 and kol-theme 0.305.0.
+
+## 0.178.0 — 2026-12-21
+
+- CatalogFile: the actions sit beside the name, not under the sections (kol-fxr plan 115).
+- CatalogHome draws its files through the same listing as CatalogLibrary: picking with click, Shift and Cmd, the drag band and drops.
+
+## 0.177.1 — 2026-12-21
+
+- BrowseControls' grid or list switch is ToggleGroup's `variant="icons"` again, the joined group with only the on icon lit; 0.177.0 dropped `icons` without the new name and drew the grey track (BrowseControlsViewIcons).
+
 ## 0.177.0 — 2026-12-21
 
 - Comments and More on the phone's file screen are two round Buttons, 8 apart, and no longer one joined bar.

@@ -5,7 +5,7 @@ import { useFixtureMedia, useMediaTool, TOOL_SHORTCUTS } from 'media-fixture/wir
 
 const fixtureClient = createFixtureClient();
 import { PageShell, ShortcutsOverlay } from '@kolkrabbi/kol-shell';
-import { Button, SectionText, MediaTileGallery } from '@kolkrabbi/kol-component';
+import { Button, SectionText, MediaTile, MediaViewer } from '@kolkrabbi/kol-component';
 
 const TITLE = 'MEDIA';
 
@@ -54,6 +54,7 @@ function PickerPage({ variant }) {
 
 function ViewerPage() {
   const [items, setItems] = useState([]);
+  const [current, setCurrent] = useState(null);
   useEffect(() => {
     let on = true;
     fixtureClient.listMedia('img/01-shoots/', { bucket: 'r2' }).then((objs) => {
@@ -72,7 +73,12 @@ function ViewerPage() {
        
        
       />
-      <MediaTileGallery items={items} layout="grid" cols={4} />
+      <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+        {items.map((item, i) => (
+          <MediaTile key={item.url} preview={<img src={item.url} alt={item.alt} loading="lazy" />} name={item.caption} onClick={() => setCurrent(i)} />
+        ))}
+      </div>
+      <MediaViewer open={current != null} media={items} index={current ?? 0} onIndexChange={setCurrent} onClose={() => setCurrent(null)} />
     </PageShell>
   );
 }

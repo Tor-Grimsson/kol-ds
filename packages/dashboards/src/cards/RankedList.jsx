@@ -10,7 +10,50 @@ const fmtNum = (n) => {
   return `${Math.round(n * 100) / 100}`
 }
 
-export default function RankedList({ rows, total, column, valueLabel = 'Visitors', onPick, loading, empty = 'No data yet', limit = 9, format = fmtNum }) {
+/**
+ * RankedList — Rows with a bar behind each name. Longest first, and the number at the right.
+ *
+ * @param {Array}     rows                  `[{ key, label, value, icon, prev, display, disabled }]`; `value` sets the bar
+ * @param {string}    column                the words over the names
+ * @param {string}    [valueLabel='Visitors']  the words over the numbers
+ * @param {Array}     [columns]             several numbers in place of one: `[{ label, value: (row) => node }]`; every row is then drawn
+ * @param {number}    [total]               a share of it shows on hover
+ * @param {Function}  [onPick]              `(row) => void`
+ * @param {boolean}   [loading]             the words while there is nothing yet
+ * @param {ReactNode} [empty='No data yet'] the words when there is nothing
+ * @param {number}    [limit=9]             how many rows
+ * @param {Function}  [format]              the number as text
+ */
+export default function RankedList({ columns, ...props }) {
+  return columns ? <ColumnList columns={columns} {...props} /> : <OneNumber {...props} />
+}
+
+function ColumnList({ rows = [], column, columns, onPick, loading }) {
+  const max = Math.max(1, ...rows.map((r) => r.value))
+  const tracks = { '--cols': `minmax(0, 1fr) 8ch${' 6ch'.repeat(columns.length - 1)}`, '--cols-sm': `minmax(0, 1fr) repeat(${columns.length}, 8ch)` }
+  const grid = 'grid grid-cols-(--cols) sm:grid-cols-(--cols-sm) gap-2 sm:gap-4 kol-dash-text'
+  return (
+    <div className="pt-4" style={tracks}>
+      <div className={`${grid} text-[var(--kol-ui-meta-ink,var(--kol-fg-48))] pb-2`}>
+        <span>{column}</span>{columns.map((c) => <span key={c.label} className="text-right">{c.label}</span>)}
+      </div>
+      {loading && <div className="py-10 text-center kol-helper-12 text-fg-48">Loading…</div>}
+      <div className="flex flex-col" style={{ gap: 'var(--kol-gap-wall-list)' }}>
+        {rows.map((r) => (
+          <div key={r.key ?? r.label} className={`group items-center ${grid}`}>
+            <ButtonBase hover={false} onClick={() => onPick?.(r)} className="relative min-h-8 sm:h-8 text-left">
+              <span className="absolute inset-y-0 left-0 rounded bg-[var(--kol-kolbox-field,var(--kol-fg-08))] group-hover:bg-fg-12" style={{ width: `${Math.max(1.5, (r.value / max) * 100)}%` }} />
+              <span className="relative block px-2 py-1.5 sm:py-0 text-[var(--kol-ui-row-ink,var(--kol-fg-88))] sm:truncate">{r.label}</span>
+            </ButtonBase>
+            {columns.map((c) => <span key={c.label} className="text-right text-fg-96 tabular-nums">{c.value(r)}</span>)}
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function OneNumber({ rows, total, column, valueLabel = 'Visitors', onPick, loading, empty = 'No data yet', limit = 9, format = fmtNum }) {
   const shown = (rows || []).slice(0, limit)
   const max = Math.max(1, ...shown.map((r) => r.value))
   const md = useMediaQuery('(min-width: 768px)')

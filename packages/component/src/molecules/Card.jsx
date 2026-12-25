@@ -1,5 +1,5 @@
 /**
- * Card — A title, a description, a body and a footer, together on one fill.
+ * Card — A title and a body on one fill. A title, a description, a body and a footer, together on one fill.
  *
  * @param {ReactNode} [title]        the heading
  * @param {ReactNode} [description]  a line under the heading

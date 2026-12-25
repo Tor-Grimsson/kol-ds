@@ -90,7 +90,7 @@
   --kol-surface-on-flip:      var(--kol-base-kolbox-grey-1000);
   --kol-surface-secondary:    var(--kol-base-kolbox-grey-1000);
   --kol-surface-on-secondary: var(--kol-base-kolbox-grey-000);
-  --kol-dash-card-bg:         var(--kol-surface-sunken);
+  --kol-ui-card:              color-mix(in srgb, var(--kol-surface-on-primary) 2%, var(--kol-surface-tertiary));
   --kol-surface-tertiary:     var(--kol-base-kolbox-grey-961);
   --kol-surface-sunken:       var(--kol-base-kolbox-grey-949);
   --kol-surface-deep:         var(--kol-base-kolbox-grey-925);
@@ -98,7 +98,7 @@
   --kol-surface-on-inverse:   var(--kol-base-kolbox-grey-1000);
   --kol-accent-primary:       var(--kol-base-kolbox-blue-670);
   --kol-accent-on-primary:    var(--kol-base-kolbox-grey-1000);
-  --kol-ui-track:        var(--kol-base-kolbox-grey-949);
+  --kol-ui-track:        color-mix(in srgb, var(--kol-surface-on-primary) 2%, var(--kol-surface-tertiary));
   --kol-ui-track-active: var(--kol-surface-primary);
   --kol-ui-canvas:       var(--kol-base-kolbox-grey-961);
   --kol-ui-field:        var(--kol-base-kolbox-grey-961);
@@ -137,19 +137,22 @@
   --kol-oq-32: var(--kol-base-kolbox-grey-764);
   --kol-oq-48: var(--kol-base-kolbox-grey-617);
   --kol-oq-64: var(--kol-base-kolbox-grey-475);
+  --kol-btn-danger-bg: color-mix(in srgb, var(--ui-error) 10%, var(--kol-ui-base, var(--kol-surface-primary)));
+  --kol-btn-danger-hover-bg: color-mix(in srgb, var(--ui-error) 15.4%, var(--kol-ui-base, var(--kol-surface-primary)));
+  --kol-btn-inverted-hover-fill: color-mix(in srgb, var(--kol-surface-on-flip) 16%, var(--kol-surface-on-primary));
 }
 
 :is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))):is([data-theme="dark"], .dark),
 :is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) :is([data-theme="dark"], .dark) {
   --kol-ui-label-weight: 450; --kol-ui-list-row-weight: 450; --kol-ui-title-weight: 550;
   --kol-ui-track: initial;
-  --kol-ui-track-active: initial;
+  --kol-ui-track-active: var(--kol-ui-field);
   --kol-surface-primary:      var(--kol-base-kolbox-grey-248);
   --kol-surface-on-primary:   var(--kol-base-kolbox-grey-1000);
   --kol-surface-on-flip:      var(--kol-base-kolbox-grey-000);
   --kol-surface-secondary:    var(--kol-base-kolbox-grey-277);
   --kol-surface-on-secondary: var(--kol-base-kolbox-grey-1000);
-  --kol-dash-card-bg:         var(--kol-surface-secondary);
+  --kol-ui-card:              color-mix(in srgb, var(--kol-surface-on-primary) 4%, var(--kol-surface-tertiary));
   --kol-surface-tertiary:     var(--kol-base-kolbox-grey-235);
   --kol-surface-sunken:       var(--kol-base-kolbox-grey-200);
   --kol-surface-deep:         var(--kol-base-kolbox-grey-168);
@@ -173,6 +176,9 @@
   --kol-palette-ink-cut: 0;
   --kol-palette-ink-floor: 0.247757;
   --kol-ui-base: var(--kol-surface-secondary);
+  --kol-btn-danger-bg: color-mix(in srgb, var(--ui-error) 10%, var(--kol-ui-base));
+  --kol-btn-danger-hover-bg: color-mix(in srgb, var(--ui-error) 15.4%, var(--kol-ui-base));
+  --kol-btn-inverted-hover-fill: color-mix(in srgb, var(--kol-surface-on-flip) 16%, var(--kol-surface-on-primary));
   --kol-ui-field: color-mix(in srgb, var(--kol-surface-on-primary) 6%, var(--kol-ui-base));
   --kol-ui-field-strong: color-mix(in srgb, var(--kol-surface-on-primary) 16%, var(--kol-ui-base));
   --kol-ui-field-lift: color-mix(in srgb, var(--kol-surface-on-primary) 8%, var(--kol-ui-base));
@@ -199,13 +205,13 @@
   :root:not([data-theme]):is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) {
     --kol-ui-label-weight: 450; --kol-ui-list-row-weight: 450; --kol-ui-title-weight: 550;
     --kol-ui-track: initial;
-    --kol-ui-track-active: initial;
+    --kol-ui-track-active: var(--kol-ui-field);
     --kol-surface-primary:      var(--kol-base-kolbox-grey-248);
     --kol-surface-on-primary:   var(--kol-base-kolbox-grey-1000);
     --kol-surface-on-flip:      var(--kol-base-kolbox-grey-000);
     --kol-surface-secondary:    var(--kol-base-kolbox-grey-277);
     --kol-surface-on-secondary: var(--kol-base-kolbox-grey-1000);
-    --kol-dash-card-bg:         var(--kol-surface-secondary);
+    --kol-ui-card:              color-mix(in srgb, var(--kol-surface-on-primary) 4%, var(--kol-surface-tertiary));
     --kol-surface-tertiary:     var(--kol-base-kolbox-grey-235);
     --kol-surface-sunken:       var(--kol-base-kolbox-grey-200);
     --kol-surface-deep:         var(--kol-base-kolbox-grey-168);
@@ -229,6 +235,9 @@
     --kol-palette-ink-cut: 0;
     --kol-palette-ink-floor: 0.247757;
     --kol-ui-base: var(--kol-surface-secondary);
+    --kol-btn-danger-bg: color-mix(in srgb, var(--ui-error) 10%, var(--kol-ui-base));
+    --kol-btn-danger-hover-bg: color-mix(in srgb, var(--ui-error) 15.4%, var(--kol-ui-base));
+    --kol-btn-inverted-hover-fill: color-mix(in srgb, var(--kol-surface-on-flip) 16%, var(--kol-surface-on-primary));
     --kol-ui-field: color-mix(in srgb, var(--kol-surface-on-primary) 6%, var(--kol-ui-base));
     --kol-ui-field-strong: color-mix(in srgb, var(--kol-surface-on-primary) 16%, var(--kol-ui-base));
     --kol-ui-field-lift: color-mix(in srgb, var(--kol-surface-on-primary) 8%, var(--kol-ui-base));

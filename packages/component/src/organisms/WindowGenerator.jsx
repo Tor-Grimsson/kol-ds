@@ -10,10 +10,10 @@ import ControlGroup from '../molecules/ControlGroup.jsx'
 import ControlSlider from '../molecules/ControlSlider.jsx'
 import TabsRow from '../molecules/TabsRow.jsx'
 import { Tooltip } from '../utilities/Popover.jsx'
-import { SettingsDisclosure } from './SettingsPanel.jsx'
+import Collapsible from '../molecules/Collapsible.jsx'
 import WindowFrame from './WindowFrame.jsx'
 
-/* taxonomy-ok: organism — composes WindowFrame, the base controls and SettingsDisclosure */
+/* taxonomy-ok: organism — composes WindowFrame, the base controls and Collapsible */
 /**
  * WindowGenerator — The generator window. the generator window, from kol-fxr's `editor/shell/generate/GeneratorWindow.jsx` (kol-ds-ui
  * plan-2026-12-09-fxr-forks-home 3.8): a tool's settings on WindowFrame. Header: the name and its kind, Expand, the style
@@ -379,9 +379,9 @@ export default function WindowGenerator({ tool, title, kind, dock, steps, step, 
       {wide && fill && <div className="mt-5 flex min-h-0 flex-1 flex-col border-t border-ui-line pt-5" data-fill>{fill}</div>}
       {advCount > 0 && (
         <section className={`flex flex-col gap-4 ${groups.length ? 'mt-5 border-t border-ui-line pt-5' : ''}`} data-group="Advanced">
-          <SettingsDisclosure label="Advanced" note={`${advCount} more`} open={advOpen} onToggle={(v) => { ADVANCED.set(advancedKey, v); redraw((n) => n + 1) }}>
+          <Collapsible size="sm" label="Advanced" note={`${advCount} more`} open={advOpen} onToggle={(v) => { ADVANCED.set(advancedKey, v); redraw((n) => n + 1) }}>
             <div className="flex flex-col">{advanced.map((g, i) => <Group key={`${step}-adv-${i}`} g={g} t={tool} w={w} />)}</div>
-          </SettingsDisclosure>
+          </Collapsible>
         </section>
       )}
     </WindowFrame>

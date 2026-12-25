@@ -1,5 +1,5 @@
 import { A4Pages } from '@kolkrabbi/kol-component'
-import { KIT_PAGES, ResumeGrid, ResumeMarginalia, ResumeProvider, ResumeRail, TREATMENTS, kitSections } from '@kolkrabbi/kol-resume'
+import { KIT_PAGES, ResumeGrid, ResumeMarginalia, ResumeProvider, ResumeRail, TREATMENTS, kitSections } from './resume/index.js'
 import { client } from './client.js'
 import { RESUME } from './resumeData.js'
 

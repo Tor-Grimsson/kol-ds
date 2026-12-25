@@ -1,4 +1,4 @@
-// url=https://www.figma.com/design/n48kE2bJtrFjl7wxst30xH/library--kol-ds-ui?node-id=2323-11482
+// url=https://www.figma.com/design/pkH8n7uJB7rIZltD92GtFk/kol-ds-ui--library?node-id=424-4423
 // source=packages/component/src/molecules/DividerLabel.jsx
 // component=DividerLabel
 import figma from 'figma'

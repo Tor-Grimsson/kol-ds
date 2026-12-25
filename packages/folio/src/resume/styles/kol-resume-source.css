@@ -1,0 +1,14 @@
+
+.kol-resume-source main {
+  padding: 0;
+  max-width: none;
+}
+
+.kol-resume-source main > div[class*="aspect-"] {
+  aspect-ratio: auto;
+  max-width: none;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+}

@@ -18,12 +18,13 @@ import { fileURLToPath } from 'node:url'
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..')
 
 export const ALLOWED = [
-  ['packages/component/src/organisms/ColorPickerPopover.jsx', '0 0 0 2px #fff', 'a handle over a colour field, ringed white then black so it reads on any colour'],
-  ['packages/component/src/organisms/PopoverPaint.jsx', '0 0 0 2px #fff', 'a handle over a colour field, ringed white then black so it reads on any colour'],
-  ['packages/component/src/utilities/OverlayGradientHandles.jsx', 'drop-shadow(', 'a gradient line drawn over the canvas, haloed black so it reads on any picture'],
+  ['packages/component/src/utilities/OverlayShapeHandles.jsx', 'drop-shadow(', 'a gradient line drawn over the canvas, haloed black so it reads on any picture'],
   ['packages/print/src/PrintStudio.jsx', '.sheet{', 'CSS written into the print preview frame, which loads no theme'],
   ['packages/theme/kol-components-atoms.css:.kol-play-disc', '', 'the play disc sits on media, so its halo is black on any page'],
   ['packages/theme/kol-components-organisms.css:.kol-a4-sheet', '', 'a sheet of paper on the desk, white with a black shadow in either mode, as kol-styleguide drew it'],
+  ['packages/folio/src/resume/pages/Cover.jsx', 'shadow-lg', 'the resume\'s cover, a sheet of paper on the desk, as .kol-a4-sheet (moved from kol-resume 2026-12-21)'],
+  ['packages/folio/src/resume/pages/Backside.jsx', 'shadow-lg', 'the resume\'s back page, a sheet of paper on the desk, as .kol-a4-sheet (moved from kol-resume 2026-12-21)'],
+  ['packages/folio/src/resume/styles/kol-kit-preview.css:.kol-kit-preview', '', 'the kit preview\'s continuous sheet, paper on the desk, as .kol-a4-sheet (moved from kol-resume 2026-12-21)'],
 ]
 
 const LITERAL = /rgba?\(\s*\d|hsla?\(\s*\d|#[0-9a-fA-F]{3,8}\b/

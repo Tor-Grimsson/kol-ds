@@ -13,7 +13,7 @@ const PASSWORD = [{ id: 'password', placeholder: 'Password', type: 'password', a
  * @param {Object}   connection  the account connection (`signIn(values)`; see `connection.js`)
  * @param {string[]} allow       the origins `next` may return to, beside this page's own
  * @param {string}   fallback    where to go with no valid `next` (default `/`)
- * @param {string}   title       the form's eyebrow (default "Sign in")
+ * @param {string}   title       the form's title (default "Sign in")
  * @param {Array}    fields      the form's fields (default a password)
  * @param {string}   okLabel     the button (default "Sign in")
  * @param {Object}   footer      `{ text, link, href?, onPress? }`

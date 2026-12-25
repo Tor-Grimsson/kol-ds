@@ -1,5 +1,5 @@
 /**
- * Accordion — A stack of headings that each open to show their content. One panel is open at a time: opening a
+ * Accordion — Headings that each open to show their content. A stack of headings that each open to show their content. One panel is open at a time: opening a
  * panel closes the one that was open, and a click on the open one closes it. One size: the
  * `kol-ui-body` text style, the heading in it at the label weight. The content slides to its own height and fades, the chevron turns; nothing
  * moves under reduced motion.

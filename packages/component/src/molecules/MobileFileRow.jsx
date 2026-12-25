@@ -8,6 +8,9 @@ import MobileThumbnail from '../atoms/MobileThumbnail.jsx'
  * opens; a press held 500 ms asks for the row's menu (`onLongPress(rect)`, the row's box) and the tap that ends it opens
  * nothing.
  *
+ * `variant="card"` stands it up: 162 wide, the 92 high cover over the name (13 / 16) and its folder (12 / 15, muted).
+ *
+ * @param {'card'}  [variant]  a card in place of a row; no star
  * @param {string}  [src]
  * @param {string} [glyph]
  * @param {boolean} [folder]  the cover's (MobileThumbnail)
@@ -17,13 +20,25 @@ import MobileThumbnail from '../atoms/MobileThumbnail.jsx'
  * @param {Function} [onClick]
  * @param {Function} [onLongPress]
  */
-export default function MobileFileRow({ src, glyph, folder = false, name, sub, starred = false, onClick, onLongPress, ...rest }) {
+export default function MobileFileRow({ variant, src, glyph, folder = false, name, sub, starred = false, onClick, onLongPress, ...rest }) {
   const timer = useRef(null)
   const self = useRef(null)
   const ask = () => onLongPress(self.current.getBoundingClientRect())
   const held = useRef(false)
   const down = () => { held.current = false; if (onLongPress) timer.current = setTimeout(() => { held.current = true; ask() }, 500) }
   const up = () => clearTimeout(timer.current)
+  if (variant === 'card') {
+    return (
+      <button ref={self} type="button" data-mobile-file-card
+        onPointerDown={down} onPointerUp={up} onPointerLeave={up} onPointerCancel={up} onContextMenu={onLongPress && ((e) => { e.preventDefault(); if (!held.current) { held.current = true; ask() } })}
+        onClick={() => { if (!held.current) onClick?.() }}
+        className={`flex w-[162px] shrink-0 flex-col items-start text-left font-[family-name:var(--kol-font-family-sans)] outline-none ${sub ? 'gap-1' : 'gap-2'}`} {...rest}>
+        <MobileThumbnail src={src} glyph={glyph} folder={folder} wide />
+        <span className="w-full truncate text-[13px] leading-[16px] text-surface-on-primary" data-name>{name}</span>
+        {sub && <span className="w-full truncate text-[12px] leading-[15px] text-oq-64">{sub}</span>}
+      </button>
+    )
+  }
   return (
     <button ref={self} type="button" className="flex h-16 w-full shrink-0 items-center gap-4 text-left font-[family-name:var(--kol-font-family-sans)] outline-none select-none [-webkit-touch-callout:none]"
       onPointerDown={down} onPointerUp={up} onPointerLeave={up} onPointerCancel={up} onContextMenu={(e) => { e.preventDefault(); if (onLongPress && !held.current) { held.current = true; ask() } }}

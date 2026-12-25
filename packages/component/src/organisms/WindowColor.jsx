@@ -5,12 +5,12 @@ import MenuDropdown from '../molecules/MenuDropdown.jsx'
 import LabeledControl from '../molecules/LabeledControl.jsx'
 import ControlGroup from '../molecules/ControlGroup.jsx'
 import ControlSlider from '../molecules/ControlSlider.jsx'
-import { SwatchStack } from '../molecules/SwatchControls.jsx'
+import SwatchStack from '../molecules/SwatchStack.jsx'
 import { HueStrip, SBSquare, WheelTriangle } from './SpectrumControls.jsx'
-import WindowPane from './WindowPane.jsx'
+import { PopoverPanel } from '../utilities/Popover.jsx'
 import { hexToHsva, hsvaToHex } from '../hooks/colorMath.js'
 
-/* taxonomy-ok: organism — composes WindowPane, SwatchStack, the SpectrumControls family, MenuDropdown, ControlSlider rows and Input */
+/* taxonomy-ok: organism — composes PopoverPanel, SwatchStack, the SpectrumControls family, MenuDropdown, ControlSlider rows and Input */
 /**
  * WindowColor — The editor's Color window. the editor's Color window beside its left rail, from kol-fxr's `editor/shell/windows/WindowColor.jsx`
  * (kol-ds-ui plan-2026-12-09-fxr-forks-home 3.16). In its order: the top row (the fill and stroke swatches with the
@@ -69,7 +69,7 @@ export default function WindowColor({ hex, fillHex, strokeHex, activePaint, onAc
   const set = (next) => onChange?.(next.toUpperCase())
   const hsv = hexToHsv(hex)
   return (
-    <WindowPane title="Color" name="color" onClose={onClose}>
+    <PopoverPanel variant="window" title="Color" name="color" onClose={onClose}>
       <div className="flex items-center gap-1">
         <SwatchStack variant="square" fillColor={fillHex} strokeColor={strokeHex} activePaint={activePaint} onPick={onActivePaint}
           onSwap={onSwap} onClear={() => onChange?.(null)} fillLabel="Fill" strokeLabel="Stroke" swapLabel="Swap fill and stroke" clearLabel="None" />
@@ -109,6 +109,6 @@ export default function WindowColor({ hex, fillHex, strokeHex, activePaint, onAc
         )
       })()}
       {hex && <Button className="w-full" onClick={() => onAddStyle?.(hex)}>Add style</Button>}
-    </WindowPane>
+    </PopoverPanel>
   )
 }

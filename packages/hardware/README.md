@@ -20,11 +20,8 @@ A different TIER from `kol-component`'s app atoms: a `kol-component` ControlSlid
 | | `JackSocket`, `LabeledJack` | the 3.5mm jack, presentational: ring, hole, label, a rim that glows with `signalRef`. **Routing stays in the consumer** |
 | | `SignalScope` | the oscilloscope — a trace of any `sample(t)`, the knob range dashed, a live playhead; zoom X/Y, drag to pan, a clock `rate` or a host's `now`, `loop` or one-shot on `trigger`, the played part in the accent, `height="fill"` |
 | panel | `PanelLabel` | label wrapper, four positions |
-| | `ModuleHeader` | Toggle + module name + edit-mode remove dot / bypass dot |
 | | `SignalReference` | an expression / envelope reference — `variant` `panel` (mirror's box) · `tabs` · `popover` (EX / REF) · `sheet` |
-| frames | `ModuleFrame` | a module's front panel — header pinned, body below |
-| | `ChannelStrip` | a mixer channel's face — power · control grid · action column · faders · footer, as slots |
-| | `FlipCard` | a face that turns over in place to its back |
+| frames | `ModuleFrame` | a module's front panel — header pinned (toggle, module name, edit-mode remove dot / bypass dot), body below |
 
 ```js
 import { ControlKnob, LED, ModuleFrame, EnvelopeGenerator } from '@kolkrabbi/kol-hardware'
@@ -52,7 +49,7 @@ Hardware is theme-INVARIANT — a knob cap is black on a white panel too — so 
 ## Seams
 
 - **Icons** through `iconComponent` (`LedKey`, `LabeledJack`) — the seam the DS Button uses; default is kol-icons' `Icon`.
-- **Power** — `ModuleHeader powered` (default true); the consumer's case-power context decides.
+- **Power** — `ModuleFrame powered` (default true); the consumer's case-power context decides.
 - **Routing** — `JackSocket` takes `active` · `pending` · `dimPending` · `cablesHidden` · `color` · `onPointerDown`; drag-to-patch, the registry and the pending cable are the consumer's.
 
 ## Consumer requirements

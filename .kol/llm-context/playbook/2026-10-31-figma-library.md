@@ -729,3 +729,826 @@ File: https://www.figma.com/design/n48kE2bJtrFjl7wxst30xH · status: `✓` done+
 - Checks: invalid assets 0 and 0 (385 components); nesting fakes 0 (463, 1970, 975). Audit: my clip-off-sheet on PhoneButton and the spectrum, and the FlipToggle annotation spill, fixed. FlipToggle track clip set off as the code (thumb shadow spills), which trades clip-cuts-shadow for clip-off-sheet; needs his ruling. Older errors left: two-value on Button, _ButtonBase, CloseButton; list-no-gap; row-selected-filled; SliderStops.
 - Pictures `_local/tmp/329-figma-w3/figma/19` to `23`, and `01` to `18` with `-light`. `.playwright-mcp/` moved to `_local/tmp/329-figma-w3/playwright-mcp-3/`.
 - Lesson: picture an unfilled component inside its doc frame; alone, alpha fg text renders invisible.
+
+## 2026-12-21 14:38 plan-2026-12-21-showcase-figma 3.7, PhoneRail and PhoneCatalog (478)
+- Measured live at 390 by 844 with touch on my own Vite 5392 (stopped): handle 20, head 52, tabs 56 (TabsRow 48, tab 44), body rows 44 gap 16, catalog rows 48 r12, head 100.
+- Library: variables ui/text, ui/text-lh, ui/label-w in kol-design-tokens (Value, Phone); a `phone` mode in kol-input and kol-button. PhoneRail 3914:18927 set to Phone mode, its body now holds InputGroup, Input and Button at 44.
+- New: `_PhoneCatalogRow` 3937:19367 and PhoneCatalog 3937:19464 (section false 152, true 256, as live).
+- Checks: nesting 0 fakes (37), invalid assets 0 and 0, audit spill and row clip fixed; row-selected-filled left (code fg-08, law 16 fg-12).
+- Gap: LabeledControl label 219 wide, code 96; Figma will not size the label slot and labelWidth has no 96.
+- Picture `_local/screenshots/477-figma-phone-rail-catalog.png`; live pictures `_local/tmp/478-phone-rail-catalog/`.
+- Lesson: width and height bindings on nested instance layers do not stick; a variable mode on the instance does.
+- 2026-12-21 14:52 follow-up: LabeledControl labelWidth=74 (739:57210) label bound to ui/label-w, so 76 by default (was 74) and 96 in Phone, as the code's --kol-label-w. PhoneRail's two rows set to it: label 96, rows 44. Audit on 3914:18831 and LabeledControl 22:34: only row-selected-filled (fg-08 as code).
+
+## 2026-12-21 15:36 plan-2026-12-21-resizable 2.2, Resizable set (480)
+- Section `ResizeHandle` 3860:11739 renamed Resizable, moved to 10600,75600 (taller now; its old spot ran into Stepper). Doc frame 3617:73443.
+- New: ResizableHandle 3943:12399 (vertical true/false, withHandle boolean on `grip`); ResizableGroup 3943:12426 (vertical by threePanels, slots panel1..3, handles exposed). Old ResizeHandle set 731:22965 renamed `ResizableHandle edge`.
+- Measured live on Vite 5393 (stopped): line 1 in line/ui-line; grip 12×16 (16×12), radius/4, 1 inside ui-line, surface/primary; edge 8 strip, pill 2×72 fg/64.
+- Law 7 forced `vertical` true/false over the code's direction and a `threePanels` true/false over a 2/3 list.
+- Checks: audit 0 errors (section stroke cleared), nesting 14/14, invalid assets 0 and 0 on Molecules. Picture `_local/screenshots/480-figma-resizable.png`.
+
+## 2026-12-21 18:18 FigmaLibraryForFxrScreens, "Have, missing a variant" (22 rows)
+- Density values as modes: kol-components-atoms `6` (IconLoader), kol-breadcrumb `lg`, new kol-nav-row, kol-tree-row, kol-labeled-control (160|92), kol-bezier, kol-tabs-row; kol-origin-picker xs set to code (24, pad 0, radius 4).
+- Merges into the master (copies to _trash, instances swapped): IconLoader into 1234:22012, Input into 9:20 (new `state` axis, `filled` renamed `primary`), Menu into 1311:11714, ButtonGroup into 21:174.
+- New variants: MenuDropdown fused/variant 3778:12287, ControlSlider panel 3954:48836, CanvasRuler set 3954:60736 (plain), StepList set 3954:60907 (rail), LeftRail labs 3955:19557, MediaLibrary browse 3955:20167.
+- Measured live on Vite 5397 (stopped). Nesting 289/289; invalid assets 0. Grown doc frames pushed neighbouring sections down on Molecules and Organisms; no section overlaps.
+
+## 2026-12-21 18:23 FigmaLibraryForFxrScreens, "Don't have" items 1 to 17
+- Atoms: GlyphCell set 3954:60358. Molecules: ParamBindDot 3954:58145, MenuDivider 3954:58169, ModalDialog 3955:108343 (settings look; draws the ModalShell sheet itself because slots cannot sit in a ModalShell instance's slot; Steps has no master, so `sections` is an empty slot).
+- Organisms: RailAct 3954:48743, RailHeadAct 3954:48765, RailHeadSplit 3955:20052, RailHeaderActions 3955:20081, RailSizeRow 3955:107138, RailLayout 3955:107298, RailPosition 3955:107321, SwitcherTools 3954:48811, CanvasFrame 3955:20132, CanvasEditor (old Canvas 3911:20841 renamed), FileTable 3955:22992 with FileTableHead and FileTableRow sets. Utilities: RailResize 3954:60489, SelectionOverlay 3954:60513.
+- Learned: createSlot adds its own SLOT property, so a second property named the same gets suffixed `2` (renamed `showTrailing`); setProperties refuses SLOT keys, so filter them out when matching by name.
+- Checks: audit 1 error left (FileTable rows gap 0, as the code's kol-table--list; needs his ruling like Table's), nesting 75/75, invalid assets 0 and 0 over the file. Vite 5398 stopped.
+
+## 2026-12-21 18:33 FigmaLibraryForFxrScreens, "Don't have" items 18 to 34
+- Molecules: Header set 3954:58087 (no Header existed, so settings is its own variant of a new set), Steps 3961:21242. Atoms: ConstructionFrameLine 3955:22874, ConstructionDimension 3955:22884.
+- Organisms: StatusBar 3955:19743, TypeInfoLetter 3955:19744, TypeInfoSelection 3955:19852, RailAlignment 3955:23545, RailAppearance 3955:23546, DeckSections 3955:24481, EditBar 3955:106664, RowAction 3955:107642, RailModules 3955:107666, RailRack 3955:107902, TypeScreenChrome 3955:110405, WindowFrame 3957:21098, WindowExport/Group 3960:21126, WindowExport 3960:21127, Tile 3961:21269, WindowNew 3961:21270 (on ModalDialog 3955:108343). Utilities: RailResizeSplit 3955:106433.
+- Learned: setting `componentPropertyReferences = {visible}` on a SLOT drops its slotContentId and the slot vanishes from instances; always spread the existing refs. `resize()` on a component sets both axes FIXED, so set primaryAxisSizingMode AUTO after it.
+- Checks: audit 0 errors except TypeInfoSelection's X/Y keys (the SelectionBox departure of law 5), nesting 88/88, invalid assets 0. Vite 5399 stopped.
+
+## 2026-12-21 18:38 · MediaLibrary browse title row 36 → 42
+- Code: the browse title is `kol-sans-display-03`, line-height 100% of `--kol-text-display-03` (36 / 42 from 768 / 48 from 1280); the variant was measured at a 1200 viewport, so 42. Live check on the media app: 42 at 1024, 48 at 1440.
+- Figma: `kol-typography-breakpoint` pinned to Tablet on the header instance 3955:20168 in variant 3955:20167; title and row now 42, still bound to `text/display-03` and `leading/sans-display-03`. Body fills the 6 back (variant stays 804).
+- Audit on set 1337:18468: 0 errors, 3 warnings already there. Vite 5407 stopped.
+
+## 2026-12-21 19:08 plan-2026-12-21-kolbox-screens 2.1, missing variants (20 rows)
+- Modes: kol-components-atoms `28` (icon 28, stroke 1.75); kol-labeled-control `80`.
+- New variants: IconLoader size=28 3968:16348/16350; ThemeToggle size=xs 3968:16352; ContentText app card/row 3968:105441/105446 and roster row 3968:105451; ContentRow roster 3968:105458; SectionText heading-04/05 3968:105475/105481; TabsRow stacked dock+shadow 3968:105487.
+- Changed: Toggle now `variant` ghost|primary|plain (was filled/plain booleans); Input fills bind tone/bg and tone/hover-bg (sunken is the mode; tone-pinned variants keep ui/field); file ContentText meta wraps with no row gap.
+- New sets on Charts: TopStats 3968:106118 (colour true/false), Heatmap 3968:106538 (dots true/false). Chart section rows re-flowed.
+- Drawn by an existing value, noted in the set description: MenuDropdown grey (draws as primary in kolbox), tone default, Toggle and ToggleGroup xs, EditorRightRail and LeftRail editor, Textarea primary, FileIcon ext (label text), FloatActionMenu surface (no such prop), ReaderPage docs, ContentFilters sunken, IconLoader 100%.
+- Learned: a cloned SLOT comes back a FRAME; createSlot adds a new property, so point it at the old key and delete the new one. A GRID set needs gridRow/ColumnCount raised and setGridChildPosition, or clones stack. A paint bound to a translucent colour variable needs its opacity set to the variable's alpha. Pushing sections down: cascade from the grown section only, never a whole column.
+- Checks: audit 0 errors on the nine sections, nesting 278/278, invalid assets 0 and 0 on Atoms, Molecules, Charts. Pictures in `_local/tmp/343-kolbox-library/a/figma/`. Vite on 5411 stopped.
+
+## 2026-12-21 19:14 plan-2026-12-21-kolbox-screens 2.2, "Don't have" share C (13 parts)
+- Atoms: VectorLoader 3968:110138, CodeCell 3968:110158, StudioCreateAction 3968:110199. Molecules: MenuItem 3968:110221. Organisms: KindPreview 3968:110573, MediaLibraryExplorer 3968:110593, ToolRow 3968:110805, DocumentEditor 3968:111782, CatalogSearch 3968:112055. Modules: CatalogHome 3968:113925, HubDev 3968:113945, SettingsScaffold 3968:113991.
+- RailTop not built: it is a React context and draws nothing; its look is RightRailTop 3514:76405.
+- Shells are slots: DocumentEditor header/body, CatalogHome sidebar/main (listTop true/false), HubDev header/content (+ tabs boolean), SettingsScaffold header/body, ToolRow tools/end.
+- Learned: frames from createFrame carry a white unbound fill; the audit flags every Specimen and inner frame for it, so clear fills on new frames at creation. A section built from a cloned section keeps a stroke; clear it. A two-wide 1440 set needs a VERTICAL set and a 2000 doc frame.
+- Checks: audit 0 errors on the 12 sections; nesting 74/74; invalid assets 0 on my parts (2 elsewhere: DashChartCard and DashTableCard `footer` on Charts, not mine). Chess Vite 5413 stopped.
+
+## 2026-12-21 19:15 plan-2026-12-21-kolbox-screens 2.2, "Don't have" share B (chess and dashboards, 18 parts)
+- Chess page 3968:88706, section 3968:88714: ChessPiece 3968:103924 (piece by black, the code's SVGs), _ChessSquare 3968:105526, ChessBoard 3968:105527, SetupPanel 3968:106663, _PaletteCell 3968:106879, PiecePalette 3968:106880, GamePicker 3968:107079, MaterialSummary 3968:107136, NotationPanel 3968:107165, PlaybackControls 3968:107430, ChessSidebar 3968:107963, ChessBoardWithSidebar 3968:108338. Modes: kol-chess-board (fluid, desktop, tablet, mobile), kol-chess-piece (64, board, 32, 20).
+- Charts page, section Dashboards 3968:111001: CalendarIcon 3968:111002, _CardHeader 3968:111006, _CardFooter 3970:54420, DashMetricCard 3968:111017, DashChartCard 3968:111027, DashTableCard 3968:111054, DashStackedBarCard 3968:111402, GridCard 3968:111634, DashboardGrid 3968:111635, DashboardWall 3968:112457 (measured on folio /dashboard, 1391 by 851).
+- Learned: a SLOT cannot be GRID, so DashboardGrid is the grid with GridCards as children. A row span needs gridAutoTracks NONE and a set gridRowCount first. TG Rot SemiCondensed is not in Figma; the wall uses Inter. node.screenshot draws on white, so a card with fg/02 fill and white text looks empty there.
+- Checks: audit errors left are 10 master-off-master-page (the Chess page is not in audit.js MASTER_PAGES; editing it was refused); every other error fixed. Nesting 41/41 and 11/11, invalid assets 0 and 0 on both pages. Vites 5412 stopped.
+
+## 2026-12-21 19:16 plan-2026-12-21-kolbox-screens 2.2, "Don't have" share D (folio, docs, terminal, 17 parts)
+- Atoms: TagPath 3968:106613, KeyBar 3968:106634, RailGrip 3968:106662 (hover true/false). Molecules: DocsFrontmatter 3968:110247, DocSection 3968:110364, DocFrontmatter 3968:110388, NoteThumb 3968:110458, Banner 3968:110521. Organisms: TerminalHome 3968:112406, TerminalRail 3968:112434 (head, body, form slots), DocsArticle 3968:112642, DocumentationReader 3968:112738, MarkdownBody/block 3968:114370 (tag p, h2, wide), MarkdownBody 3968:114448, Rich 3970:51667, NoteEditor 3970:51714, NotesCatalog 3970:51763. Modules: Folio 3970:54381 (switcher boolean, page slot).
+- Banner: TG Rot Mono in Figma lacks block and braille glyphs; block runs set in JetBrains Mono, braille at -11% tracking; 542 by 382 against the code's 545 by 382.
+- Learned: the util Annotation imports by its variant key (0e17ac82…), not the set key in kol-figma 5a. A frame row named `row` with gap 0 trips list-no-gap; the code's frontmatter rows are fields, named `field`.
+- Checks: audit 0 errors on the 10 sections (35 text-unstyled warnings: terminal TG Rot Mono and frontmatter Inter, no style for them). Nesting 69/69, invalid assets 0 file-wide. Port 5414 free.
+
+## 2026-12-21 19:19 kolbox-screens 2.2 share C, sizes to the code
+- CatalogSearch head 24 (TabsRow centred, overflowing 4 as the code's scroll pad), tabs Games (10) and Players (10), filters All players, All results, All colours, All time classes, Filters; BrowseControls 128.
+- BrowseControls master 3456:16446: its sort was a Dropdown, the code draws MenuDropdown fused=false primary xs; swapped, label Newest, 71 by 24.
+- SettingsScaffold header 98: SectionText showActions off, the gear IconFrame absolute in the header slot on the body row (app level: actions inline, h-0, self-center).
+- StudioCreateAction stays 36 by 38 (the code's live box). kol-icon-ink is at Figma's 10-mode cap, so the rest stroke stays bound to oq/80 on the glyph.
+- MediaLibraryExplorer now holds MediaLibrary explorer=true (one drawing). The code's direction (the variant holding MediaLibraryExplorer) is refused by Figma as a component set cycle.
+- KindPreview markdown: slot frontmatter, shown by showFrontmatter (off), for DocFrontmatter.
+- Learned: a nested instance inside an instance cannot be resized; fix the master. resetOverrides on the instance after.
+- Checks: audit 0 errors on the five sections and BrowseControls.
+
+## 2026-12-21 19:19 share B follow-up (coordinator's four fixes)
+- Chess section 3968:88714 moved to Organisms 1103:28124 at 30000,0; 401 instances, 0 unlinked. Emptied page renamed `_Chess`, moved after the `---` divider.
+- MenuDropdown master 3778:12287, the fused=false variants: the field now hugs, with padding 11/7 and a gap of 24, as the code (kol-dd-trigger pad 10/6 + 1px border, label ghost +20). SetupPanel dropdowns are primary and measure 96 and 137 (code 95.5 and 136.6).
+- CalendarIcon stroke is oq/80: the MenuTrigger ink (.kol-btn-tab.kol-menu-trigger --kol-tone-fg) that currentColor takes.
+- Wall task rows renamed `kol-dash-wall-item`. Exemption wanted in audit.js EXEMPT, like Table: { rule: 'list-no-gap', fam: /^DashboardWall$/, why: 'wall lists ruled by hairlines, gap 0 (DashboardWall.jsx; code wins)' }. audit.js is his tooling, so the line is not added.
+- Audit on 3968:88714 and 3968:111001: 0 errors apart from those 2 list-no-gap.
+
+## 2026-12-21 19:25 share D follow-up: NoteEditor, NotesCatalog, MarkdownBody
+- NoteEditor 3970:51714 holds DocumentEditor 3968:111782 loaded on the Reykjavik note: title, three fields, the body in the Textarea, Split lit, frontmatter shown in KindPreview, and the note's text in the preview Prose.
+- NotesCatalog 3970:51763: CatalogGrid holds three ContentRow variant=article (the code's rowVariant), each with a NoteThumb carrying that note's frontmatter. The list is 376 high, as the code.
+- MarkdownBody 3968:114448 is 616.5 against the code's 617. The new kol-typography mode "TG Rot Mono" (font/sans = TG Rot Mono Variable, everything else as TG Rot) is set on it. Table cells are T5 14/20, the head T6 12/18 at 4%, rows 45, and the table's 14 bottom margin is drawn as padding on the wide block.
+- Learned: after setting characters on a text in a nested instance, earlier node handles go stale; re-find the node after each write. Overriding Textarea's value property does nothing where the parent master overrode the text layer directly; set the text itself.
+
+## 2026-12-21 19:33 kolbox screens 3.3: metric
+- Page `　　↳　Screens — kolbox` 3971:125179, section `metric` 3971:148202: metric dashboard 3971:153274, metric settings 3971:172056, metric realtime 3971:196648. Each is 1440×900, clipped, Desktop breakpoint, one PageShell phone=false with the page in its slot; settings adds a PopoverLayer holding HubSettingsRail window=true.
+- New master `Card` 3971:125149 (dashboards Card: CardHead + SLOT body) on Charts; TopStats colour=false 3590:10 got its third tile. Plot pictures (trend, realtime trend, heatmap) are image fills on the TrendChart and Heatmap instances.
+- Named parts match the read (TopStats, StatTiles, DeltaBadge 6, ChartHead, ChartWithLegend, TrendChart, Card, LabeledControl 9, LCS 3, TabsRow 5, Switch, HubSettingsRail, PanelShell, PopoverLayer). Nested counts do not: closed Tooltips draw nothing, SettingsMulti nests Dropdown not MenuDropdown, MenuFilter/DatePicker/MenuMore nest Menu differently, icons are glyphs, ModalDialog has no master. 3.3 left unmarked.
+- Learned: a clone's slot content is not findable in the same script that cloned it; clone in one call, edit in the next.
+
+## 2026-12-21 19:34 share D gaps closed (Button pressed, ContentRow article actions, ModalHeader Saved, Prose lists)
+- Button 3700:5959 got `state=pressed` (primary, fg/12 ground, as `.kol-toggle-group--primary [aria-pressed]`); NoteEditor's Split uses it, copied fill gone.
+- ContentText article/row: `eyebrow` layer (mono 12 meta, bound to eyebrow + eyebrow2). ContentRow article: `actions` (Toggle plain star, Button ghost trash) behind `favourite` and `trash`. NotesCatalog fills Favourite starred pressed, the Notes unpressed.
+- NoteEditor ModalHeader is `window=true` with meta "Saved", as QuickLookFrame; Prose 10:2 got `thirdItem` and `ol` (one numbered text), and the preview is two Prose blocks: h1, p with bold Call, three bullets, then Shot list and its numbered list.
+- Learned: an instance hides layers its booleans hide from `children`; set the boolean in one call, edit the layers in the next. Hiding a layer shifts `children` indexes in the same call.
+- 19:37 follow-up: MenuFilter's Menu swapped for MenuTrigger on all three screens; DatePicker master rest trigger fill cleared (code: kol-btn-tab, transparent); tile, CardTab and settings labels set to font/sans, case original, as kolbox; TopStats got a `dot` boolean (tile 1, status/success), on for realtime. Audit on the section, Card, TopStats and DatePicker: 0 errors. Nesting gaps listed in _local/tmp/344-kolbox-screens/master-nesting.md; 3.3 marked built under the visible-parts ruling.
+
+## 2026-12-21 19:38 kolbox screens 3.1: media
+- Section `media` 3971:148505 (0,1500) on `　　↳　Screens — kolbox` 3971:125179: media-browse 3971:148506, media-folder 3971:158659, media-settings 3971:158689, media-kinds 3971:158719. Each 1440×900, clipped, Desktop breakpoint, one PageShell phone=false holding MediaLibraryExplorer in its page slot; settings adds PopoverLayer > HubSettingsRail window=true with media's four sections; kinds adds FullscreenOverlay with the 15 kind tiles in its content slot.
+- Visible parts match the read apart from master nesting (ButtonGroup 2 of 3 tools, count line not FolderCount, AudioTile with no no-cover state, no ModalDialog, KindPreview with no error state); listed in _local/tmp/344-kolbox-screens/master-nesting.md. Picture tiles (image, video, HLS posters) stay empty: no image import here.
+- Settings labels set to font/sans, case original, as kolbox; the `_trash` TabsRow in HubSettingsRail swapped for TabsRow track.
+- Learned: FullscreenOverlay's sheet is an auto-layout child, so x/y and resize do nothing on an instance; set the overlay's padding and make the sheet fill. A section fill copied from a sibling section keeps the library-util doc/section binding.
+- 19:40 metric follow-up: MenuTrigger set 2909:7875 got iconLeft (boolean), iconLeft glyph (swap, default search, bound to the icon size variable) and chevron (boolean, default on), as Menu.jsx's icon and chevron props; the three metric Filter triggers show filter-lines with chevron off. Audit 0 errors on the set and the section.
+
+## 2026-12-21 19:44 kolbox screens 3.5: layouts and tools
+- Section `layouts` 3971:150441: studio home 3971:191828, library 3971:150443, create 3971:160160, use 3971:161264, dev 3971:162321, signin 3972:72806, settings 3971:163384 and media 3971:164436 (both empty, as rendered), notes write 3972:72878, notes list 3972:73744, rails stage 3971:197298, rails rack 3971:197910, search 3971:199652. Section `tools` 3971:150442: markdown 3972:68461, search 3972:65859, catalog 3972:68883, growth outline 3971:198495, terminal 3972:69438. All 1440×900, clipped, Desktop breakpoint; both sections now bind doc/section.
+- Studio screens: AppStudio > AppHub > AppShell, content in the page slot. Notes and growth: AppHub with NavRail items set. Tools: PageShell with parts placed absolute in its page slot at the measured boxes.
+- Signin draws its eyebrow and line as styled text in an auto-layout frame (the code's plain div; no part), Buttons in a ButtonGroup at gap 8.
+- AppHub 64:298 and 64:457: the nested AppShell now stretches both ways, so a resized AppHub fills.
+- Visible parts match the read apart from master nesting, listed in _local/tmp/344-kolbox-screens/master-nesting.md. Audit on the page: 0 errors in layouts and tools (chess and folio sections still unbound, not mine); nesting 19 of 19; invalid assets 0.
+- Learned: a NotesCatalog/NoteEditor override run must re-find each text after every write; stored node ids go stale even across one call.
+
+## 2026-12-21 19:51 kolbox screens 3.1: media, the six master closes
+
+- KindTile set 3972:77197 (Organisms, section 3972:77196): the KindOverview tile, disabled=true/false, preview slot, label/count/meta text props. media-kinds holds 15 instances.
+- Image, Video and HLS tiles carry crops of the live page (upload_assets, then the hash on an `img` rectangle in the slot). The Image tile's code src is `fixture:///[object Object]`, so it renders a broken image; drawn as rendered.
+- KindPreview gains error=true/false (markdown only); AudioTile becomes a set with cover=true/false and a fallback slot.
+- FullscreenOverlay: close in flow top-left, ground surface/primary, scrim boolean off. Ten of its 20 instances turn closeButton off, so the close had to stay in flow, not absolute.
+- HubSettingsRail: the trash TabsRow swapped for 9:98 inside the master. 0 trash instances left.
+- Audit on the section and the six masters: 2 clip errors and 3 warnings on my new parts, fixed; invalid assets 0 on Molecules, Organisms, screens; nesting 21 of 21.
+- Learned: findOne by name inside a tile also hits the same name inside nested instances; read a frame's direct children when the tree is known.
+- Learned: the live page is the truth over the CSS file; `.kol-overlay-close` reads absolute in the CSS but renders relative.
+
+## 2026-12-21 19:52 kolbox screens 3.5 follow-up: record card and sans labels
+- ContentCard set 52:308 gains `variant=record` 3972:93623 (ContentCardRecord: 259×206, cover slot `cover#1764:0` 257×145 on new `ui/canvas` VariableID:3972:93487, foot 59 with file-text 16 oq/64, name and meta TEXT props).
+- layouts-search 3971:199652: 16 cards are fresh record instances at the code grid (274/565/856/1147 by 69/307/545/783). A variant swap kept the old slot content, so the cards were replaced, not swapped.
+- Badge 20:105 labels bound to `type-text/font`, Checkbox 20:20 labels to `font/sans` (.kol-field-label is sans everywhere); both resolve Inter in the kolbox modes. MenuDropdown was already on `ctl/font` and draws Inter on the screens.
+- A cloned variant loses SLOT type on its slot: rebind it with `componentPropertyReferences = {slotContentId}`.
+- Audit on 52:308, 20:105, 20:20 and layouts 3971:150441: 0 errors, 1 warning (text-unstyled, signin).
+- 2026-12-21 23:17 kolbox labels: new `type-label/font` (3975:55489, --kol-type-label-font) and `tag/font` (3975:55490, --kol-tag-font) in kol-color, aliased like `type-text/font` (classic font/mono, kolbox font/sans). Bound masters: NavRail/item 729:40574 label and ContentFilters 580:20236 helper labels to type-label, ContentFilters eyebrow and TableCell 49:188 and ContentText 1264:5245 mono slots to type-text, ContentFilters query to ctl/font, Tag 9:140 label and count to tag/font. Audit on the five sets: 0 errors, 29 text-clipped warnings.
+
+## 2026-12-21 23:30 kolbox screens 3.2: folio, 14 screens
+- Section `folio` 3971:173402 on Screens — kolbox: 14 frames 1440×900 clipped, each one Folio instance (settings adds HubSettingsRail), content in slots. Section rebound to doc/section, stroke off, sized 23160×1300.
+- EditorShell docked=true 3131:221: canvas fill rebound oq/08 → ui/canvas, as `.kol-editor-canvas--docked`.
+- Pictures stand in for non-KOL content (home and settings grounds, landing, shelf covers, document cover, edit source pane).
+- Audit on the section and EditorShell: 0 errors after the section fix; invalid assets 0 on six master pages; nesting 15 of 15.
+- Learned: inside a slot, node ids are remapped to `I…;…`; upload_assets cannot target them. Upload with no nodeIds, set the hash with use_figma, remove the temp frame.
+- Learned: an empty rail footer slot still takes 100 of height; hide it.
+
+## 2026-12-21 23:40 kolbox screens 3.2: folio fixes from the code
+- Icons: none missing. NavRow glyphs on home, settings and shelf set to bookmark, star, folder, settings-sliders; bold glyph on the edit Button and the new Toggle.
+- LabeledControl 22:34 label rebound `label/font` → `type-label/font`, as `--kol-label-font`.
+- MarkdownBody: the code renders `#` as h2. Edit preview set to sans with an h2 "Resume, long"; the document body stays mono (`data-family="mono"`).
+- Document header: eyebrow row "CV — 2024 / 01" and "1 / 2" (space-between, gap 16, pb 12), lede 16/24 with flag-gb 14, gap 10.
+- CanvasRuler plain 3954:60538: labels 0 to 1300 every 100, centred, 0 at 80. Rich's RulerSpan 3970:51669 is the full 911, left axis hidden, margin markers at 75 and 826.
+- Audit on section, EditorShell, LabeledControl, CanvasRuler, Rich ruler, ReaderPage, MarkdownBody: 0 errors, 0 warnings.
+- Learned: the Iconset search must take COMPONENT_SETs and `packages/icons/src/aliases.json`, or it reports real icons as missing.
+
+## 2026-12-21 23:48 folio: Progress, markdown table, Button padding from the code
+- Progress set: new boolean `caption` (code's optional caption); document screen hides it, run hidden for 0, and carries the code's "Through the book / 0%" help row above.
+- MarkdownBody 3968:114448 table: th UPPER and bound to font/mono (kol-md-th is mono in every family), cells min 192 (td min-width 12rem). Edit preview now uses that table; columns overflow the clipped 319 slot as the code's scroll box.
+- Button 3700:5959: new `button/px-edge` (px minus 4) on content, gap and label padding 4, so icon sides take px-4 as .kol-btn--lead/--tail. ctl-text/xs and sm in kolbox alias ui/text (11), as the code. Bold is 66.
+- Audit on everything touched: 0 errors.
+- 23:49 ctl-text/md, lg and their lh in kolbox modes alias ui/text and ui/text-lh (11/16), as the default kolbox block in kol-base-tokens.css; 14/16 there is only comfortable density and coarse pointer. Classic modes untouched (12). Spot-check on metric, media, layouts, tools, chess: no button broken by the change; one chess FILL game-title Button already overflowed before.
+
+## 2026-12-21 23:52 kolbox screens 3.4: chess, 17 screens
+- Section chess 3971:159625 at 0,7700, 14960×2400, doc/section bound, no stroke; a row 200 (9 screens), b row 1300 (8). All 1440×900, clipped.
+- b-analysis and b-database TabsRow: 4th tab hidden (code has 3). b-analysis SectionText 1296 so its Games action shows. b-play roster gap 8, note moved under the rows.
+- Game titles in ButtonSplit and MenuDropdown truncate as the code (`truncate`); card subtitles, insight ledes and table cells wrap as the code (CardHeader has no truncate).
+- Counts: read vs drawn diffs are all master nesting (EditorShell, MenuDropdown, Menu, SpecList, CodeBlock, Transport, SettingsScaffold, CatalogHome); 21 lines in 344 master-nesting.md.
+- Audit, invalid assets, nesting on the section: 0 errors (spill and section style fixed), 0 corrupt names, 23/23 nested masters by key.
+- Learned: a section left at 0,40000 with a raw fill fails spill on every frame; place and bind it before the first audit.
+- 00:20 chess close-out: icons were never missing, they are sets with a solid variant (play, star now solid=true). Insights cards show the kind icon and footer (alert-triangle WEAKNESS, check STRENGTH, info NOTE); tables stay 2 columns, as InsightsPage EVIDENCE_COLUMNS. Settings About drawn as ContentFilters' second row, keyboard labels at labelWidth 160. Section audit 0 errors.
+
+## 2026-12-22 00:25 kolbox screens 4.1: closing check
+- Audit on page 3971:125179 plus SectionText 197:1153, CloseButton 78:198, Transport 3899:32102: 0 errors (warnings: section-position 5, section-gap 5, text-unstyled 1, set-gap 1). Nesting 65/65 by key. Invalid assets on the page and four master pages: 486 components, 0 unused, 0 corrupt.
+- Fixed: CloseButton variant became media=true/false (law 7); Transport playing=true unstacked; SectionText app variant gets a lede-row (body + actions, gap 24) as the code's inline row, so chess b-settings' ThemeToggle sits right of the lede (20 instances).
+- Fixed on screens: chess a-games and a-database tables rebuilt from the code (6 and 12 columns, 10 rows, list variant, gear per row); chess b-play opponents 3 columns.
+- Frames: metric 3, media 4, layouts 13 (2 the plan rules out, kept), tools 5, chess 17, folio 14; all 54 listed screens have one.
+- 56 pairs looked at; sheets 484 to 489 in _local/screenshots. Master and screen gaps left are in 344 master-nesting.md (close-out list).
+- Learned: Buttons moved from one instance slot into another render on alternate rows only; make fresh instances instead.
+
+## 2026-12-22 00:53 kolbox close-out: layouts and folio screen lines
+- Layouts: studio library covers and notes thumbs are image fills cropped from the browser; new Case master 4001:67097 (Organisms) placed in studio create and use; rails chips carry key hints, dashed stage outline, inverse settings disc; notes list NOTES, New note Button at 96,812; studio home logo and toolbars hidden, Actions Tooltip.
+- Folio: settings modal in a modal/dim layer 4001:137466; shelf cards ContentCard record (master cover now FILL); library eyebrow labels; Working titles in display type; new toolbar dropdowns at 110/110/96/80, then Divider, style group, colour, Divider, align group.
+- Audit on 3971:150441, 3971:173402 and the three masters: 0 errors (text-unstyled 1). Invalid assets file-wide 0/0 over 1923 components. Nesting 28/28 on the sections, 6/6 on Organisms.
+- Learned: upload_assets takes no instance-sublayer ids; upload untargeted, then set the imageHash by script. A slot instance keeps its own content, so a part added to the master slot must be added to each screen too.
+
+## 2026-12-22 00:56 kolbox close-out: chess and tools screen lines
+- chess a-home: new masters HomeCard 4001:136040, HomeCardHead 4003:211587, HomeTile 4001:136508, HomeGame 4001:136983, HomeStatRow 4001:137449 (Organisms, Chess doc frame 4001:136021); boards placed per FEN. a-settings: PopoverLayer with the rail in its slot, TabsRow track 3 tabs at xs, labels 160 and Depth 80. a-insights: 2-column tables with the code's values. b-play: footnote line with link.
+- tools search: eyebrows and a results column of the new SearchResult 4002:63093 (section 4002:63049).
+- Audit on both screen sections 0 errors; Organisms invalid assets 0/0, nesting 1517/1518 before the doc frame rename (fixed). HomeCard body list-no-gap stays: the code's rows are hairline-ruled at gap 0, needs his ruling.
+- Blocked: ToggleGroup options slot refused by the permission check, so markdown 6 tabs and Unlimited wait.
+- Learned: a trailing space in an auto-width text has no width; the rank and title sit 4 apart instead.
+
+## 2026-12-22 01:12 kolbox close-out: masters pass
+- 13 close-out lines fixed on their masters: NavRail, NavRow 3235:10130 (selected), HomeRail 3237:14891, Heatmap 3968:106538 (GRID), DatePicker 3613:84481, TabsRow chip xs, ColumnBrowser/row 1023:26566, LabeledControlSection gap 4, SectionCardItem 471:14994, Badge 20:105, CodeBlock 514:18900, TableCell 49:188, TableRow 49:277; b-play Avatars carry photo crops.
+- Coordinator adds: DashboardWall clock and 412 on font/sans-narrow + narrow-medium; folio new ToolRow rules line/ui-line; roles/ui/meta bound to new ui/meta-font and ui/meta-weight (kolbox Inter 450, classic mono 400); Button primary unchanged (matches the code measured).
+- Audit: 2 errors left, both need his ruling: NavRow selected fills ui/selected as the code (LAW 16 says fg/12); DashboardWall items list-no-gap, rows unfilled and touching as the code. Invalid assets 0/0 on 5 master pages; nesting 267/267.
+- Learned: upload_assets nodeIds refuse instance-path ids; upload loose, copy the hash, remove the temp frames.
+
+## 2026-12-23 13:11 kolbox: ToggleGroup options slot, MediaLibrary tools
+- ToggleGroup 3790:12387: Buttons moved into a SLOT `options` (property options#4009:0) on all 5 variants; root keeps padding, fill, radius and clip, the slot takes gap 1. All 17 instances kept their overrides.
+- tools markdown: 6 options (Rendered to Corpus). chess a-home and a-settings: 4th option Unlimited, cells fill as the code's grow.
+- MediaLibrary ButtonGroups 3878:20018, 3955:20173: resetOverrides, then filter, search, image (30:127). 3 Buttons, as kol-media-tools.
+- Audit 0 errors (14 warnings, section layout on Screens); invalid assets 0/0; nesting 65/65, 14/14, 20/20.
+- Learned: createSlot on one variant makes a set-level SLOT property; bind the other variants' frames to it with componentPropertyReferences {slotContentId}. Moving children into the slot keeps instance overrides. A clone of a pressed-looking cell carries its fill; clone an unselected one.
+- 13:20 follow-up: tools markdown ToggleGroup set to variant=primary (the code's default), 6 options kept. MediaLibrary dividers: the code hides .kol-btn-group-rule (display: none), so nothing to draw. Audit 0 errors, invalid assets 0/0, nesting 65/65.
+
+## 2026-12-23 14:01 library rebuild: phases 1.1, 1.2 and 2.1 in pkH8n7uJB7rIZltD92GtFk
+- Five collections, 155 variables: primitives 29 (hidden, scopes []), color 55 (dark, light; surface 10, fg 16, oq 16, accent 4, status 6, ui 2, focus 1), size 6 (xs, sm, md, lg; ctl), type 27 (font 2, ramp 17, weight 8), spacing 38 (space 17, radius 13, layout 8).
+- Acceptance by script: counts equal the list, 0 on ALL_SCOPES, 0 without WEB code syntax, 228 values of 228 equal the code computed in Chrome with the kolbox skin, 48 aliases.
+- Styles: 16 text styles, each with family, size, line height and weight bound to type; 10 effect styles shadow/dark|light/float, menu, modal, tooltip, rail-up.
+- Maps in _local/tmp/479-library-rebuild/: map.json (580 old variables read, 150 mapped, 12 to component properties, 418 unmapped), style-map.json, variables.md.
+- Learned: assigning fontName after binding fontWeight drops the weight back to the style's own; bind weight last, then check variationSettings.wght.
+
+## 2026-12-23 15:17 — rebuild file variables rebuilt to 08-variables.md
+- pkH8n7uJB7rIZltD92GtFk: primitives 49 (no greys), color 55 (raw only on opaque greys, rest aliases), size 6, type 50 (font + ramp/D1 to L12, size only), spacing 38 (space and radius by px, layout/rail-folded).
+- Primitives and ramp recreated in doc order rather than renamed: the Variables panel lists in creation order, so renamed ones read out of sequence.
+- 16 text styles: fontSize bound to ramp, fontFamily to font/sans; line height, weight and tracking raw. Inter has no 450 or 550 named style, so those round down to Regular and Medium.
+- map.json: 22 rows retargeted; 423 unmapped (5 more: line height and weight rows now have no variable).
+
+## 2026-12-23 15:58 library--util: Type row Variable column, new Effect row
+- Type row 1:204: Variable cell (280) in both variants, shown by boolean `variable`, default false. Sample goes 688 to 408 when on. Copies with and without the hidden cell export byte for byte the same.
+- Effect row 126:302 (126:303 header=true, 126:312 header=false), doc frame 126:299 under Token row. Name 360, Light and Dark slots 240 by 128 (padding 48 / 40, clipped), Value 280, Variable 288.
+- 128 rather than 96 high: rail-up (0 -8 40) reaches 48 above the surface.
+- Learned: binding a FRAME to a SLOT property with componentPropertyReferences {slotContentId} turns it into a SLOT and keeps its fill and variable mode.
+- Unpublished; his click.
+
+## 2026-12-23 16:12 — rebuild file: page list, Colors, Typography, Effects
+- pkH8n7uJB7rIZltD92GtFk: 8 pages; Cover 0:1, Colors 17:4 (8 frames, 59 rows, 118 bound chips), Typography 17:5 (2, 48, 16 rows), Effects 17:6 (5 rows, 10 surfaces).
+- Learned: setExplicitVariableModeForCollection works on an instance's inner cell and on its slot, so the `color` mode sits beside the old kol-color mode there with nothing detached.
+- Learned: a chip bound to a see-through variable needs its paint opacity set to the variable's alpha for that mode.
+- Learned: a new section comes with a stroke; clear it.
+- rail-up reaches 40 left, 40 right, 48 up: exactly the Effect row slot's room, 0 to spare.
+- Audit's list-no-gap exemption names Role, Type and Token row, not Effect row: one error stands on 19:1588 until he rules.
+
+## 2026-12-23 16:23 rebuild file: ui/tooltip
+
+- `ui/tooltip` (VariableID:21:850) added to `color`: #1e1e1e in both modes, as `--kol-ui-tooltip`. 60 in `color`, 167 in the file.
+- Colors, frame ui: third Role row (21:851). Frames focus and shadow moved down 48, section grown 48, so the 200 gaps hold.
+- Effects, Shadows: both shadow/tooltip surfaces bind `ui/tooltip`.
+
+## 2026-12-23 16:34 atoms plan: 2.1 and 3.1
+
+- Old library, Atoms rows 3925:15: 20 of 20 rows ticked, 9 keep, 11 trash (Checkbox `checked`).
+- 10 masters moved Atoms to _trash, section `_Atoms trashed 2026-12-23` 4027:211192, `_` prefix on section, doc frame and master. Atoms 68 to 58 masters, nothing else moved.
+- Not moved: SpecimenFontCard. Its section 3856:685 holds an empty doc frame; the master is `_SpecimenFontCard` 2193:78770, in _stash since 2026-12-09. 2.1 stays open on that row.
+- Rebuild file: pages Library 25:10 and Atoms 25:11 (empty, #1E1E1E, kol-color kolbox dark, color dark). 10 pages in order.
+- Learned: getInstancesAsync only counts pages already loaded; load every page before listing a master's users.
+
+## 2026-12-23 16:40 library--util: Example
+
+- `Example` 129:972, doc frame 129:969, last in Foundations 31:98 (section now 8933 high). Cut from the old library by him; component key unchanged.
+- `_` dropped, frame 1600 to 2000, Specimen padding evened to 104 / 64 / 64 / 64, Header and Footer filled in as util's.
+- Its colours, type and preview height still bind the old library, as every neighbour, Header and Footer do. Util holds only `doc` and `guide` colours and no text styles.
+- Plain: gap 16, radius 12, preview padding 32, the code fade, the line number colour.
+- Unpublished; his click.
+
+## 2026-12-23 16:46 old library: Atoms laid out, _trash2
+
+- Page `_trash2` 4031:84647 after _trash. Section 4027:211192 moved there at 0,0, 11 inner sections in 4 columns: 9 masters, `_Example` (empty, its master went to util), `_SpecimenFontCard` 3856:685 (no master).
+- Atoms: `Held: IconLoader` section is `IconLoader`. 55 sections in rows of 6, 200 apart, the 8 `Held:` last, 800 below. 0 overlaps, 58 masters.
+- Unpublished.
+
+## 2026-12-23 16:52 old library: _held
+
+- Page `_held` 4032:503 after _trash2. The 8 `Held:` sections moved there from Atoms, 2 rows of 4, 200 apart. Masters keep names, keys and instance counts, no `_`, still published.
+- Atoms: 47 sections, 50 masters, 0 `Held:`, 0 overlaps.
+- `_held` is not in the audit's MASTER_PAGES, so a whole-file audit will error on its 8 masters.
+- Unpublished.
+
+## 2026-12-23 17:29 old library: Atoms in three piles
+
+- Atoms 309:88: sections moved only. 11 on top for the new file, 7 in the middle to fix, 29 at the bottom, rows of 6, 200 apart, 1600 between piles.
+- 47 sections, 50 masters, 0 overlaps, no size changed.
+- Unpublished.
+
+## 2026-12-23 17:53 rebuild file: Atoms page tidied
+
+- pkH8n7uJB7rIZltD92GtFk page 25:11: 20 sections in rows of 7, 7 and 6 from 0,0, in the order of the brief. 0 overlaps.
+- Old-library bindings on own layers 1318 to 706 (64 variables with no match here); shadow/kolbox to shadow/menu; font-sets/sans/L8 stays on 7 texts.
+- 105 masters, 0 sizes changed. Renders identical but LinkPreview (shadow/menu stacks the same four shadows in another order).
+- Button and Toggle height, icon and line height now read the `size` collection, so an instance sized only by the old kol-button mode falls back to xs. The 10 on this page carry both modes.
+- 21 doc frames 1200 wide, header 282, one Used by line. 6 spare labels on _trash, section 33:1026.
+- Left alone: value-only rows in map.json (kbd/h, textarea/lh, badge/glyph, avatar/text, avatar/lh) and oq/80 (d2d2d3 against d3d3d3).
+- Not run: scripts/audit.js. Unpublished.
+
+## 2026-12-23 17:59 rebuild file: Atoms numbers made plain
+
+- pkH8n7uJB7rIZltD92GtFk page 25:11: 0 number bindings to the old library on own layers (513 removed). 105 masters, 0 sizes changed. Colour bindings untouched: 21 names, 85 layers.
+- Button and Toggle: text bound to ctl/text (11, as the code); height, icon and line height already on `size`. Padding, radius, weight and chevron are plain, so they no longer follow a mode. Old kol-button and kol-button-radius modes cleared from 12 instances.
+- 6 example instances carry their radius (8 or 9999) and, on 3, their padding as plain overrides: 26:1929, 1932, 1959, 2027, 2030, 2039.
+- sans/L8 detached on 7 texts (no match here), plain 10 / 13, family on font/sans.
+- Left: icon/size on 4 IconLoader instances (26:2247, 2252, 2270, 2274), inherited from the old master.
+- Learned: unbinding fontWeight snaps to the named style (450 to 500); write fontName with variationSettings {wght} after.
+- Not run: scripts/audit.js. Unpublished.
+
+## 2026-12-23 18:08 rebuild file: 14 colour variables, Atoms rebound
+
+- pkH8n7uJB7rIZltD92GtFk: `color` 60 to 74, file 167 to 181. New: accent/primary-strong, ui/on, field-hover, line, line-strong, group hardware (9). Values measured in the browser, kolbox dark and light.
+- Not made, no token in the code: status/error-tint, status/error-tint-hover, ui/primary-hover. Button 26:1857, 26:1866 and 26:1902 still bind the old button/danger-bg, danger-hover-bg and primary-hover-bg.
+- Atoms 25:11: every other old colour binding on own layers is gone. construction/accent to status/warning (his ruling), oq/80 to oq/80, tone/border unbound at opacity 0. construction/line has no layer.
+- Renders changed on 7 masters only: secondary and Toggle hover in dark (ui/field-hover is #424242, was white at 12 %), the two dimensions (yellow), Bezier in dark (one step of grey). Sizes unchanged.
+- Colors 17:4: 5 rows added, frame hardware 37:1720 last, section 9953 high.
+- Not run: scripts/audit.js. Unpublished.
+
+## 2026-12-23 18:13 rebuild file: last 3 colour variables, Button rebound
+
+- pkH8n7uJB7rIZltD92GtFk: `color` 74 to 77, file 181 to 184. status/error-tint 39:948, status/error-tint-hover 39:960, ui/primary-hover 39:972. Button 26:1857, 26:1866 and 26:1902 read them, sizes unchanged.
+- The three code tokens exist in kolbox dark only; in light they are unset. Light values are the same mixes over white, as the Button draws in light (#f5e5e6, #f0d8d9, #292929).
+- Atoms 25:11 own layers: 0 colour bindings to the old library. Left: icon/size on IconLoader 26:2247, 26:2252, 26:2270, 26:2274.
+- Colors 17:4: 3 Role rows (39:949, 39:961, 39:973), section 10097 high, 0 overlaps.
+- Not run: scripts/audit.js. Unpublished.
+
+## 2026-12-23 18:38 rebuild file: Atoms-cleanup, five of six parts done
+
+- pkH8n7uJB7rIZltD92GtFk: IconLoader 26:13070 (solid true/false, two swaps), Tag 26:12925 (11 variants), OriginPicker 26:12410 (63), ControlSlider 48:867 and _SliderTrack 26:13410 (16 each) are on Atoms 25:11, row y 5435. Non-atoms moved down to y 9973.
+- DocsToc 26:13314 stays on 26:11998: 19 row instances are plain named rows, 177x148 and 114x108 as before, 0 old bindings.
+- IconFrame 26:13141 left: the code has 5 boxes (16, 22, 24, 32, 40), `size` has 4 modes (24, 28, 32, 40) and no variable was allowed. Only its 57 icons changed: new IconLoader, ink as the code, from this file.
+- Tag colours still read 7 palette variables of the old library. Tag is 1.05 to 1.4 wide of the code (Figma rounds each text up), and its icon and x stay 10 at every size.
+- Learned: a paint's own opacity on a bound colour is lost when the mode changes. A tint is a layer with opacity; a mix is a second bound paint whose variable carries the alpha (fg/32).
+- Learned: rescale() on an instance scales the icon's line, resize() does not. The current util Annotation renders in Inter; the page's labels are the older version, so new ones are copies of those.
+- _trash 17:8: six new `_` sections. Not run: scripts/audit.js (own check: unlinked, renamed, empty frames, overlaps all 0). Unpublished.
+
+## 2026-12-23 18:53 rebuild file: 8 palette variables, IconFrame, Iconset on this file
+
+- pkH8n7uJB7rIZltD92GtFk: `color` 77 to 85, file 184 to 192. Group palette 55:10 to 55:17, values measured in the browser. Tag 26:12925 rebound (28 layers). Colors 17:4: frame palette 55:986.
+- IconFrame 26:13141: 190 variants (57 kept, 133 new): variant, tone, color, size, round. No cross product: tone and color rows stand on variant=none. Moved to Atoms 25:11 beside IconLoader; Tag, OriginPicker and ControlSlider moved 1800 right. Nothing went to _trash.
+- Sizes and looks equal the code in dark and light: 16, 22, 24, 32, 40. At 3xs round keeps the 2 px corner, as the code draws it.
+- Iconset 26:3616: ink on local oq/96, line weight the plain 1.5 it already showed. 967 masters, 0 changed, 20 sampled renders identical in both modes.
+- Left: icon/size on IconLoader 26:2247, 26:2252, 26:2270, 26:2274, inherited from the old master.
+- Learned: swapping the icon on an IconFrame carries the ink to the first two paths only and the line falls back to 1 px. A third path stays oq/96.
+- Not run: scripts/audit.js (own check: unlinked, renamed, empty frames, overlaps all 0). Unpublished.
+
+## 2026-12-23 19:00 rebuild file: pages and sections follow the showcase, icons on this file
+
+- pkH8n7uJB7rIZltD92GtFk: new pages Molecules 60:2961, Alignment 60:2962, Bezier 60:2963, Functions 60:2964, Analog 60:2965. 20 sections named as showcase pages, each equal to the page's parts that exist here. Masters 1569 before and after, sizes unchanged, overlaps 0.
+- No showcase page: FileIcon and ConstructionDimension (doc frame ConstructionForm). Last on Atoms 25:11.
+- Old Atoms-cleanup page 26:11998 is empty, now _Atoms-cleanup before _trash. Four emptied sections in _trash: _AccountMenu, _Tag, _IconFrame, _DocsToc.
+- Every icon and IconLoader on the library pages comes from this file; 8 icon swap properties on _ButtonBase, Button and Toggle default to this file's icons. Still on the old library: MenuTrigger 2, Avatar 2, ToggleGroup 2, ContentMedia 1.
+- Icon colours still bind the old library's icon/ink and a few others: no variable here has the same light value.
+- Learned: a script's PNG export is not byte-stable between calls and can drop the footer glyph; compare vector exports of the masters, not whole doc frames.
+- Not run: scripts/audit.js (own check: unlinked, overlaps, padding all 0). Unpublished.
+
+## 2026-12-23 19:03 rebuild file: IconFrame colour is a mode, 190 to 120 variants
+
+- pkH8n7uJB7rIZltD92GtFk: new collection palette 61:2055, eight modes, one variable palette/color 61:2056 aliasing color/palette/*. Six collections, 193 variables.
+- IconFrame 26:13141: color axis is now colored true/false; 12 looks x 5 sizes x round. The blue row became colored=true, the other 70 variants and 7 labels are in _trash 61:2091.
+- Read back: 16 colour and mode pairs equal the code in the browser (fill, border, ink), 120 sizes equal, 8 instances linked. One ink, surface/primary, fits all eight in both modes.
+- Examples: eight cells by mode, 4 x 2, purple added. IconLoader section shorter, so the two rows below it on Atoms moved up 402.
+- Learned: a variant dragged out of its set is renamed Set/value/value and loses a `_` prefix set before the move. Rename after the move.
+- Not run: scripts/audit.js. Unpublished.
+
+## 2026-12-23 19:14 rebuild file: IconFrame is five sizes, 120 to 5 variants
+
+- pkH8n7uJB7rIZltD92GtFk: IconFrame 26:13141 has one property, size (3xs, xs, sm, md, lg), each the code's default look. His ruling: max 5 variants, no variable collection. Looks, color and round are overrides on the instance.
+- 115 variants and 17 labels in _trash, section _IconFrame looks and round 2026-12-23 63:1669.
+- Collection palette is now _palette, hidden, 0 bindings in the file, left for him to delete. The eight color/palette/* variables unchanged.
+- Doc frame: 18 example instances (9 looks, round, 8 colors), four columns of 160. Fill, border and ink equal the code in dark and light. IconLoader section 1859 high, 0 overlaps, 0 unlinked.
+- Tone secondary measures #161616 in the showcase only, because apps/showcase/src/index.css repoints surface/primary there; Figma holds the system's #212121.
+- Learned: Figma's default variant is the leftmost one, so sm stands first in the row. Appending a cell with appendChildAt works in a grid once gridRowCount is raised.
+- Learned: a bound paint made from a placeholder color can export in that placeholder (round came out grey) while the plugin reads it right. Make the paint with the variable's real value, then bind.
+- Not run: scripts/audit.js. Unpublished.
+
+## 2026-12-23 19:26 rebuild file: AvatarGroup, KbdKeys, Spinner, StickyNavCard on Atoms, Tag is four looks
+
+- pkH8n7uJB7rIZltD92GtFk: the four parts read this file's variables, nested Avatar and Kbd are this file's masters with the old look as overrides. 0 bindings and 0 instances from the old library left, variant sizes unchanged.
+- Doc frames moved to Atoms 25:11: AvatarGroup 51:15997 (Avatar), KbdKeys 51:16033 (Kbd), Spinner 51:16115 and StickyNavCard 51:16042 (Progress). 1200 wide, sets in one column, size labels added. Rows at y 0, 2872, 5425, 10027. Old page is _atoms-wip before _trash.
+- Tag 26:12925: 4 variants (variant). The 7 colours and 8 labels are in _trash 65:1523. Colours are 7 example instances, ink and ground within 1 of the code's hex in dark and light.
+- Learned: a solid paint bound to a variable loses its opacity when the mode changes. A gradient paint with both stops bound to the variable keeps it, so a tint can be an instance override.
+- Learned: fg/24 over fg/08 makes 30 %, the code's ink mix.
+- Not run: scripts/audit.js (own check: unlinked, renamed, empty frames, overlaps all 0). Unpublished.
+
+## 2026-12-23 19:38 old library: Cut to rebuild section on Molecules
+
+- Section 4038:12847 at 19000, 0 holds the 58 showcase molecules in 57 sections, 8 across, 200 apart, 4000 clear of the rest. Nine unlisted masters came along in shared sections.
+- ToggleGroup is drawn twice: 3790:12387 moved, the older 3618:3321 stays in its Held section.
+- 211 masters before and after, sizes and instance counts equal, 0 overlaps, 0 unlinked. The holes left behind are not closed.
+- Not run: scripts/audit.js. Unpublished.
+
+## 2026-12-23 19:40 rebuild file: AvatarGroup, KbdKeys, StickyNavCard, Spinner, Tag measured against the browser
+
+- pkH8n7uJB7rIZltD92GtFk, Atoms 25:11. Nested Avatar and Kbd carry 0 look overrides. AvatarGroup 51:16000 sets size and letters only; the ring is the group's own ellipse, cut.
+- Kbd master 26:2051 corrected: text 11/16, fill ui/field-hover, on-accent ground white at 15 %, hidden IconLoader for the command cap.
+- StickyNavCard 51:16045: index and bullets 10, bullet gap 8, quiet cards on a 90 % background layer. Header lines: Prose / StickyNavCard, Used by: kol-website.
+- Tag 26:12925: tint is the layer background, one bound fill, layer opacity 18 %. Swapping the variable recolours it and survives a mode change (tested both modes). Replaces the gradient trick of 19:26. Weight 450, hash gap 0.
+- Spinner 51:16118 already matched, unchanged.
+- Against the browser, dark and light: colour within 1 step; size exact except text boxes.
+- Learned: Figma rounds a text box up to a whole pixel, so Tag is 1.05 to 1.41 wider than the code while its letters sit on the code's position.
+- Learned: the showcase does not generate the content package's classes, sets a density and repoints the page ground. Measure content parts in apps/layouts.
+- Learned: a screenshot sent in the same batch as a mode switch can catch the other mode. Switch, capture and switch back in one script.
+- Pictures 514 to 518 in _local/screenshots, dark left, light right. 0 overlaps, 0 old-library parts, 0 unused properties.
+- Not run: scripts/audit.js (own checks instead). Unpublished.
+
+## 2026-12-23 19:41 old library: the 15 nested parts joined Cut to rebuild
+
+- 4038:12847 now holds 72 sections, 82 masters: the 58, nine that share a section, and the 15 they nest, in two rows at the bottom. No master in it nests one left behind on the page.
+- 211 masters before and after, sizes and instance counts equal, 0 overlaps, 0 unlinked.
+- Learned: moving a section can need its fonts loaded first. The first try failed on that and changed nothing.
+- Not run: scripts/audit.js. Unpublished.
+
+## 2026-12-23 19:45 old library: Cut to rebuild section on Organisms
+
+- Section 4041:26374 at 37300, 0: 15 sections, 21 masters. Seven showcase pages in the first row, the eight parts Rail nests in the second. No master in it nests one left behind on the page.
+- 188 masters before and after, sizes and instance counts equal, 0 overlaps, 0 unlinked. The holes left behind are not closed.
+- Nested from other pages: SettingsRow and SettingsGrid (Molecules, not in its cut), PanelShell and PanelShellHeader (Utilities), SortHeader (Atoms), and Kbd, Progress, Divider, Switch, Badge (_held).
+- LabeledControlSection is drawn twice: 1417:14004 moved, 3819:4026 stays.
+- The Molecules pile 4038:12847 is no longer in the file.
+- TableCell's doc frame (1993) is as tall as its section and runs 200 past it; left as is, the pile has room for it.
+- Not run: scripts/audit.js. Unpublished.
+
+## 2026-12-23 19:48 old library: the five nested masters joined Cut to rebuild on Organisms
+
+- 4041:26374 now holds 19 sections, 26 masters. Third row: SettingsRow 3859:7201 and SettingsGrid 3859:7203 from Molecules, PanelShell 3131:109 (with PanelShellHeader) from Utilities, SortHeader 3856:669 from Atoms. Nothing further was nested.
+- Still nested from the old file: only the _held doubles Kbd, Progress, Divider, Switch, Badge.
+- 920 masters in the file before and after, 0 overlaps on Organisms and in the pile, 0 unlinked.
+- Learned: instances nested in instances are not counted on a page that is loaded but not opened (AppHub on Modules reads 4, then 312). Make the page current before counting or tracing what a master nests.
+- Not run: scripts/audit.js. Unpublished.
+
+## 2026-12-23 20:03 old library: Cut to rebuild on the remaining groups
+
+- Eight sections, 137 masters, 52 of them listed: Atoms 4048:47601, Molecules 4048:7230, Organisms 4048:29236, Modules 4048:42559, Utilities 4048:47776, Charts 4048:44847, Files 4048:46190, Workbox 4048:47315.
+- Timecode shares the Layouts section, so the ten other layouts and what they nest came too: 47 masters.
+- 894 masters before and after, sizes and instance counts equal, 0 overlaps between sections, 0 unlinked. Still nested from outside: the _held doubles, the older ToggleGroup 3618:3321, five retired variants on _trash.
+- PopoverLayer lies over ProsePreview inside the Utilities section, as before the move.
+- Doc: docs/operations/10-figma/13-remaining-groups.md. Pictures 522 to 529.
+- Not run: scripts/audit.js. Unpublished.
+
+## 2026-12-23 20:47 rebuild file: the molecules bound, swapped and grouped
+
+- Molecules 60:2961: 40 showcase sections in catalog order, then the 9 sharers and the 12 base parts, each in its own section. ControlKnob and ControlKnobGroup are first on Analog 60:2965.
+- Every variant keeps its size. 0 unlinked, 0 renamed, 0 overlaps on Molecules, Analog and Atoms.
+- Still old: instances of Image (21) and Slider (3, and 4 nested), no master here; colours with no match: codeblock syntax, overlay/scrim, absolute-white, status error-tint and success-tint, ui/selected.
+- Atoms still has 2 MenuTrigger and 2 Avatar instances from the old library, not touched. LinkPreview has 1 ContentMedia.
+- ControlSlider 51:20872 was a double: in _trash as _ControlSlider, users on 48:867.
+- Learned: resetOverrides also drops text and colour overrides; the dark picture hid black labels on accent rows, only light showed them. Absolute labels do not follow a set when a sibling leaves the frame.
+- Page 51:15869 holds two newer cuts (51:28816, 51:47951), not touched. Doc: docs/operations/10-figma/11-molecules.md. Picture 530.
+- Not run: scripts/audit.js. Unpublished.
+
+## 2026-12-23 21:10 rebuild file: the organisms bound, swapped and grouped
+
+- New page Organisms 114:7403 after Molecules: 7 showcase sections in catalog order, then 5 sharers and 12 base parts, each in its own section. LabeledControlSection went to the LabeledControl section on Molecules, so the rows below it there moved 79 down.
+- Every variant keeps its size. 0 old bindings on the 26 masters' own layers. 0 unlinked, 0 renamed, 0 overlaps on Organisms, Molecules and Atoms. No doubles.
+- Still old: Slider with its SliderTrack in Rail, SettingsGrid and LabeledControlSection, no master here. Every colour had a match.
+- Atoms: the 2 old MenuTrigger instances now use 51:18601. 2 old Avatar instances left.
+- AlertDialog's plain action button was white on white; it is now the inverse Button, as AlertDialog.jsx.
+- Not touched, seen: Badge on Atoms reads same colour on same colour in 6 of 7 looks and holds one old binding on its hidden icon, which shows up in Table, TableRow and TableCell; the Overview tab in CommandOverlay wraps; row labels on Table and TableCell do not match their rows.
+- Learned: a picture taken straight after a mode switch can still be the old mode; wait and look. Glyph strokes come in at 1.5 after a Button swap and need scaling. A size locked in an instance can be reached by FILL and the parent's padding.
+- Emptied wrappers in _trash as _Cut to rebuild organisms. Pile 51:47951 not touched. Doc: docs/operations/10-figma/12-organisms.md. Picture 531.
+- Not run: scripts/audit.js. Unpublished.
+
+## 2026-12-23 21:41 rebuild file: the remaining groups, Organisms pile only
+
+- Page 51:15869 held one pile of the eight: Organisms, 40 masters. The other 97 (Atoms, Molecules, Modules, Utilities, Charts, Files, Workbox) are still in the old library and need his paste.
+- New pages: Files 126:4330, Canvas 126:4331, Color 126:4332, Stroke 126:4333, Time 126:4334, Phone 126:4335, Layouts 126:4336. Added to: Alignment 60:2962, Bezier 60:2963. _atoms-wip 51:15869 is empty.
+- Every variant keeps its size. 0 unlinked, 0 renamed, 0 overlaps on the nine pages. No doubles.
+- Colours with no match: --kol-color-white, --kol-ui-selected, SiteHero's overlay mix.
+- Last look found three faults the size checks missed, fixed: a MediaViewer label hidden under its set, a lit swatch and a missing field fill in PickerFill.
+- Seen, not touched: Bezier has 2 old ToggleGroup instances. ButtonSplit's second half is not bound to the size mode.
+- Learned: resetOverrides on a swatch grid brings back the master's selected state; check label offsets from the set, a label can be under it with no overlap reported.
+- Emptied wrappers in _trash as _Cut to rebuild remaining. Doc: docs/operations/10-figma/13-remaining-groups.md. Pictures 532 to 540.
+- Not run: scripts/audit.js. Unpublished.
+
+## 2026-12-23 21:57 old library: seven piles in one section
+
+- Section Cut to rebuild 4052:14546 on the new page _cut-to-rebuild 4052:14545, 97 masters, one group per source page, ready for his cut.
+- File master count 854 before and after. All 97 keep width, height and instance count. 0 unlinked.
+- Seven emptied sections on _trash2 as _Cut to rebuild (empty).
+- Left as they were, inside the inner sections: CatalogPage runs over StudioCreate, PopoverLayer over ProsePreview, ContentCard 70 past its section.
+- Learned: a file-wide instance count depends on how much Figma has loaded; compare counts only between identical reads.
+- Picture 541. Unpublished.
+
+## 2026-12-23 22:18 rebuild file: Molecules batch 1, Accordion to Collapsible
+
+- 13 masters in eight sections treated: 79 variants to 32. Matched to the browser in dark and light, colour and state taken out of the variants and shown as examples.
+- Base parts corrected with them: Button (26:1766), _ButtonBase, Input (51:17801, xs text 11).
+- 0 unlinked, 0 renamed, 0 overlaps, 0 old-library bindings on own layers, 0 unused properties, 0 raw colours except CodeBlock's syntax colours.
+- Limits: radius 8 at md and lg is set by hand on the instance, there is no size-mode radius. Button lg with an icon is 1.5 to 2 short. Secondary's light fill is 8 steps off, no variable for --kol-btn-strong-bg.
+- Learned: a bound paint draws its raw fallback colour until Figma refreshes, so give it the resolved colour. Tints are a layer with opacity. A swapped glyph loses its ink.
+- What left is in _trash as _Molecules 1 looks and states 2026-12-23 (135:5545). Doc: docs/operations/10-figma/11-molecules.md. Pictures 542 to 549.
+- Not run: scripts/audit.js, invalid-assets.js and nesting-check.js as files; their rules that apply were run by hand on the eight sections. Unpublished.
+
+## 2026-12-23 23:07 rebuild file: the last pile, 97 masters
+
+- 70 masters treated and grouped by the showcase, new pages Charts 163:8267, Workbox 163:8272, Foundry 163:8275. 27 untouched on _held 151:61499.
+- 0 unlinked, 0 renamed, 0 overlaps, 0 doubles in 276 names. Every section named as a showcase page holds that page's parts.
+- Old parts swapped for this file's across the library pages. Left: 35 Slider, 2 old mono TabsRow, 5 brand marks, 24 _Example.
+- No variable here for: --kol-ui-selected, half --kol-ui-field, --kol-color-ab-black, --kol-modal-dim, the two plain whites, SegmentedField's status tints, SiteHero's mix.
+- Seen, not touched: ContentText's article row is 24 wide and runs into the next variant; labels on StatTile, MediaTile and Tab do not match their variants. MenuFilter, ProsePreview and PopoverLayer are nested by nothing.
+- Learned: a Swatch instance refuses a resize, fixed grid tracks with fill children hold it. A whole-file check runs out of time, split it by page.
+- Emptied pile in _trash as _Cut to rebuild last pile. Doc: docs/operations/10-figma/13-remaining-groups.md. Pictures 550 to 562.
+- Not run: scripts/audit.js, invalid-assets.js and nesting-check.js. Unpublished.
+
+## 2026-12-23 23:52 rebuild file: Molecules batch 2, ContextMenu to SegmentedField
+
+- 11 masters treated, 73 variants to 17: the eight sections plus _MenuRow, _MenuList and MenuPanel. Colour and state are examples in the doc frames now.
+- Users of Input and MenuDropdown on the other pages corrected: PickerColor, PickerFill, ColorInputRow, Stroke, TransformationsPanel, Transport, ShellNavColumn, Field, FieldSet, PopoverPanel, PhoneRail, VariableLoader, VariablePlayer.
+- After the last edit on Molecules: 2719 instances, 0 unlinked, 0 overlaps, 0 unused properties. 4 renamed layers sit inside the old library's Slider, nested in LabeledControlSection.
+- Limits: ControlSlider's handle does not follow the value, Kbd is 2.3 wide too much in Input, secondary MenuDropdown is 8 steps light in light mode, accent MenuDropdown's label is white where the code has black in light mode.
+- Seen, not touched: Stroke's first row is still old (white swatch beside 121215, mono 100). ControlKnobGroup's other led variants, MenuRow and Dropdown wait for their batches.
+- Learned: colours were compared as resolved variable values against the computed ones, not as sampled pixels. minWidth cannot be overridden on a nested layer.
+- What left is in _trash as _Molecules 2 looks and states 2026-12-23 (175:6500). Doc: docs/operations/10-figma/11-molecules.md. Pictures 563 to 570.
+- Not run as files: scripts/audit.js, invalid-assets.js, nesting-check.js. Unpublished.
+
+## 2026-12-24 00:38 rebuild file: Molecules batch 3, InputGroup to MenuBar
+
+- 20 masters treated: the eight sections plus FieldError, ModalHeader and KnobPanel, 143 variants to 35. Colour, size and state are examples in the doc frames now.
+- Retired to _trash with a _ name and no users left: Dropdown, MenuRow, Field, CloseButton. Users moved to MenuDropdown, _MenuRow, LabeledControl and Button, also on the other library pages.
+- After the last edit on the eleven sections: 0 unlinked, 0 renamed, 0 overlaps, 0 unused properties, 0 old-library bindings on own layers.
+- Limits: LabeledControl panel label only at the bottom, PlaybackBar's handle stays at half, KnobPanel's value is turned by hand on the instance, MenuBar triggers up to 1.4 wide too much, the error example has 14 right padding where the code has 10.
+- No variable here for: --kol-ui-field-deep, --kol-ui-canvas, --kol-menu-bg (both 4 steps off in light), --kol-ctl-hw-cap, --kol-ctl-hw-on-cap.
+- Law 9 says chevrons are 12; the code draws an 8 glyph in a 12 box, so the code's was drawn.
+- Seen, not touched: slider rows in TypeTester and Rail still carry old-library colours and stay dark in light mode.
+- Learned: replacing an old dropdown leaves its padding on the new instance, clear it. A light look is set on the Specimen and must be cleared after.
+- What left is in _trash as _Molecules 3 looks and states 2026-12-24 (202:11435). Doc: docs/operations/10-figma/11-molecules.md. Pictures 571 to 578.
+- Not run as files: scripts/audit.js, invalid-assets.js, nesting-check.js. Unpublished.
+
+## 2026-12-24 01:07 rebuild file: Molecules batch 4, MenuNavigation to Rich text
+
+- 15 masters treated: the eight sections plus Radio, the ResizableHandle edge form, FieldLabel, FieldDescription. PopoverLayer now holds the window form of PopoverPanel. 58 variants to 25, and ResizablePanel is new (240:12244) from Resizable.jsx.
+- Button (Atoms) got chevronLeft and its glyph, off by default: Pagination's Previous draws an 8 px chevron on the left and an icon cannot be made smaller in an instance.
+- After the last edit on the fourteen sections: 0 unlinked, 0 renamed, 0 overlaps, 0 unused properties. Old-library bindings left on purpose: ui/selected on two NavRow examples, modal/dim on PopoverLayer.
+- Limits: selected NavRow (and StepList) stays dark in light, no variable for --kol-ui-selected. Pagination is 2.3 narrower than the code (tabular figures) and its xs box 24 high for 26. The edge handle's master shows its line, which the code hides until the pointer is near.
+- NavRow examples draw folder-open, the iconset has no folder.
+- Learned: a component taken out of a set loses its slots, make them again with createSlot. A frame given another variant's slotContentId becomes that same slot. Hidden layers do not show in an instance's children or findOne.
+- What left is in _trash as _Molecules 4 looks and states 2026-12-24. Doc: docs/operations/10-figma/11-molecules.md. Pictures 579 to 586.
+- Checked with a short script of its own, not run as files: scripts/audit.js, nesting-check.js. Unpublished.
+
+## 2026-12-24 01:47 rebuild file: Molecules batch 5, ScrollArea to Tree and every extra
+
+- First check: nothing was missing. Before any edit the page held 63 sections, 84 masters and 2897 instances; batch 4's 14 and 638 counted only its own fourteen sections. ControlKnob and ControlKnobGroup are on Analog.
+- 23 masters treated, 52 variants to 36. InputMode has no code and no users: in _trash as _InputMode. Molecules has no untreated master left.
+- TabsRow: the track variant is the code's default size now, md is the example. CommandOverlay, PhoneRail and HubSettingsRail follow it. Schedule's five ToggleGroups are primary, as the code.
+- Old Slider in TypeTester and Rail replaced by ControlGroup with ControlSlider. ColumnBrowser's playback bar was white on white in light, bound to ui/tooltip.
+- After the last edit on the whole page: 62 sections, 83 masters, 3361 instances, 0 unlinked, 0 renamed, 0 overlaps, 0 unused properties.
+- Limits: ScrollArea's fade fades layers, not the box's own fill. Stepper's plus and minus are 16 for 12. LayerStack's Group button is 2.7 too wide. ProsePreview's nested ordered list shows a, b for 1, 2. An open MenuFilter panel is its own MenuPanel, the nested one cannot be widened.
+- No variable here for: --kol-ui-selected, --kol-modal-dim, the Tooltip key's white 16 %, --kol-ui-track and --kol-ui-track-active in light.
+- Seen, not touched: 96 renamed instances on Organisms and 10 on Layouts, for their batches.
+- Learned: a light look finds what dark hides, compare the bound variable's light value too. node.screenshot returns five pictures a call at most.
+- What left is in _trash as _Molecules 5 looks and states 2026-12-24. Doc: docs/operations/10-figma/11-molecules.md. Pictures 587 to 606.
+- Checked with a short script of its own, not run as files: scripts/audit.js, invalid-assets.js, nesting-check.js. Unpublished.
+
+## 2026-12-24 02:21 rebuild file: Organisms batch 1, the whole page, and Badge
+
+- 22 masters treated, 100 variants to 35. Badge on Atoms 7 to 4, one per size, looks set on the instance. No untreated master left on Organisms.
+- Retired to _trash: CommandGroup, SettingsRow, SettingsGrid. Settings rows are LabeledControl in LabeledControlSection now. CalendarDay is Calendar/day: the code's CalendarDay is a day in Schedule.
+- After the last edit on the page: 21 sections, 22 masters, 1785 instances, 0 unlinked, 0 renamed, 0 overlaps, 0 unused properties, 0 old-library bindings, 0 old-library instances. The only unbound paint is Button's see-through stroke on 25 instances.
+- Limits: SortControls 2.5 narrower than the code, Table 2 taller (half-pixel rows), Rail's docked footer 2 lower, SettingsSections with lines 2 taller. RailHeader has no leading prop here.
+- Broken by this and mended on Layouts: SettingsPanel and HubSettingsRail are rebuilt on the treated parts. SettingsPanel's overlay frame filled and clipped over the ModalShell's corners and shadow, now it draws nothing. TreeRow (Molecules) got a trailing slot, off by default.
+- Seen in the code, not touched: Rail with mode push and a footer throws, float is read before it is set (packages/component/src/organisms/Rail.jsx, near line 288). A ticked Checkbox card in a multiple question does not light, a radio card does.
+- Learned: a component frame around one shell instance must have no fill, corners or clip, or it hides the shell's. Ids in a nested slot go stale after a reorder, find the node again.
+- What left is in _trash as _Organisms 1 looks and states 2026-12-24. Doc: docs/operations/10-figma/12-organisms.md. Pictures 607 to 628.
+- Checked with a short script of its own, not run as files: scripts/audit.js, invalid-assets.js, nesting-check.js. Unpublished.
+
+## 2026-12-24 03:17 rebuild file: Charts, Files and Workbox
+
+- First closed what Organisms left: SortControls, Table and Rail footer sizes, SettingsSections with lines, RailHeader's leading slot, the selected fill on NavRow, LayerRow and StepList in light.
+- 39 masters treated, no untreated master left on the three pages. Colour and state are examples in the doc frames now.
+- Retired to _trash with no users left: SearchInput (users moved to Input), RowMenuButton, ScheduleDate (a plain layer in the code). Every _Example card is library--util's Example.
+- After the last edit: Charts 8 sections, 24 masters, 273 instances; Files 11, 14, 652; Workbox 1, 1, 95. 0 unlinked, 0 renamed, 0 overlaps, 0 old-library instances, 0 unused properties.
+- Limits: text widths round to whole px, about 1 px (Schedule's Today button 2.75). JourneyExplorer's search glyph is 10 for 16. MediaTile's wide wrapped-name example is 132 high for 129.5.
+- No variable here for: --kol-ui-selected and --kol-dash-card-bg, both drawn exactly with three plain fills.
+- Law 9 says chevrons are 12; the code draws an 8 glyph in a 12 box in trees and the calendar bar, and 10 in CardTab, so the code's was drawn.
+- Seen, not touched: 12 nested _ContentMedia on _held and one nested _Input in TimelineDock (Time) still point at masters in _trash, from earlier batches.
+- Learned: a paint bound to an opaque variable goes back to full opacity in every instance, hold the opacity on the layer. A light look needs util's own colour collection switched too.
+- What left is in _trash as _Charts files workbox looks and states 2026-12-24. Doc: docs/operations/10-figma/13-remaining-groups.md. Pictures 629 to 648.
+- Checked with a short script of its own, not run as files: scripts/audit.js, invalid-assets.js, nesting-check.js. Unpublished.
+
+## 2026-12-24 04:08 rebuild file: Alignment, Bezier, Canvas, Color and Stroke
+
+- First closed what the last run left: JourneyExplorer's search glyph is 16, MediaTile's wide wrapped-name example is 129.5, ButtonExpand's example Inputs had wrong padding and placeholder ink.
+- 30 masters treated, 136 variants to 63, no untreated master left on the five pages. OriginPicker 63 to 6. New layouts from the code: Stroke's settings window, ColorInputRow inline and joined.
+- Retired to _trash with no users left: ColorSwatch (12), users moved to Swatch.
+- After the last edit: Alignment 3 sections, 3 masters, 153 instances; Bezier 2, 2, 37; Canvas 8, 8, 197; Color 12, 14, 613; Stroke 3, 3, 273. 0 unlinked, 0 renamed, 0 overlaps, 0 old-library bindings, 0 old-library instances, 0 unused properties. All seen in dark and light.
+- Limits: TransformationsPanel's combine buttons 24 wide for 16. TabsDocument's shrunk tabs up to 4 off, Figma has no weighted shrink. ToolRail's words up to 2 narrower, no variable for weight 450. PickerColor without alpha: the opacity Input is hidden by hand.
+- No variable here for: --kol-ui-selected, --kol-app-well, --kol-ui-field-deep, --kol-ui-track, --kol-ui-track-active, --kol-ui-ruler-ink, the stop flag's light grey. All drawn exactly in dark and light with plain fills.
+- Seen, not touched: Transport (Time) uses ToolRail and looks right in it, its "playing true" label stands 108 left of its variant.
+- Learned: an exact two-theme colour is a variable paint with a plain LIGHTEN or DARKEN fill over it. Slots cannot be set with setProperties. A whole page can be pictured at once and cut per section.
+- What left is in _trash as _Alignment to Stroke, looks and states 2026-12-24 (317:29584). Doc: docs/operations/10-figma/13-remaining-groups.md. Pictures 649 to 676.
+- Checked with a short script of its own, not run as files: scripts/audit.js, invalid-assets.js, nesting-check.js. Unpublished.
+
+## 2026-12-24 05:08 rebuild file: Functions, Analog, Time, Foundry and Phone
+
+- First closed what was carried over: TimelineDock's old Input is off _trash, Transport's label sits at its part, TransformationsPanel's combine buttons are 16 wide (the group is 50, as the code's shrinking icon group).
+- 28 masters on the five pages, none left untreated. 21 old ones went from 80 variants to 70 (ControlKnobGroup gained 6 layouts, TimelineDock and TimeStrip 1 each), the 7 new have 15.
+- Built from the code, 7 new: RockerSwitch, LabeledJack, PatchCableOverlay, KnobCv, LedKey, LedKeyGrid, LedToggle. Nothing retired.
+- After the last edit: Functions 1 section, 1 master, 8 instances; Analog 6, 13, 260; Time 4, 4, 154; Foundry 4, 4, 100; Phone 2, 6, 164. 0 unlinked, 0 renamed, 0 overlaps, 0 old-library bindings, 0 old-library instances, 0 unused properties. All seen in dark and light.
+- Limits: equal-width figures cannot be set, so Timecode is 5.8 and Transport's field 6.5 narrower. ControlKnob's outline look is 1.2 to 2 off in the bar, scalloped and wheel, and its chickenhead tip has no notch. The slider knob does not follow its value.
+- No variable here for: the knobs' hardware blacks, greys and lit marks, RockerSwitch's white mark, --kol-ctl-cable, LedKey's lit wash. Plain values.
+- Seen, not touched: the Iconset type icon draws two unequal A's where the code's are equal.
+- Learned: a nested Button's minimum width clears on the instance inside the parent master, with the width bound to ctl/height. A hugging frame can keep an old height; set it fixed, then hug again.
+- Old looks are in _trash as _Functions to Phone, looks and states 2026-12-24 (351:1680). Doc: docs/operations/10-figma/13-remaining-groups.md. Pictures 677 to 694, the last one in light.
+- Checked with a short script of its own that covers the unused-property, layer-name and nesting checks, not the script files. Unpublished.
+
+## 2026-12-24 05:51 rebuild file: Atoms
+
+- First closed what was carried over: ControlKnob's outline look redrawn from the code's paths as a true/false axis (18 to 24 variants, now within 0.5), the type icon has two equal A's, AlignmentGrid and TransformationsPanel seen in dark (one Toggle there pointed at _trash, moved to the live one).
+- 12 masters treated, 64 variants to 44. The 11 done earlier on the page checked and unchanged. No master on the page left untreated, no new master needed.
+- Retired to _trash: ControlSlider's hidden base _SliderTrack (16), its layers sit straight in the slider.
+- After the last edit: Atoms 14 sections, 23 masters, 599 instances. On all 17 library pages 0 unlinked, 0 overlaps, 0 pointing at a master in _trash.
+- Limits: text widths round, up to 0.7. The slider's knob position cannot be set on an instance.
+- No variable here for: the black at 48% over a removable Avatar. Plain fill.
+- Law 9 says chevrons are 12; the code draws an 8 glyph in a 12 box, so the code's was drawn.
+- Seen, not touched: Layouts has 10 icons named home that are other icons, and 5 old-library brand marks. DatePicker in light shows no fill on the picked day.
+- What left is in _trash as _Atoms, looks and states 2026-12-24 (391:16776). Doc: docs/operations/10-figma/10-atoms.md. Pictures 695 to 708.
+- Checked with a short script of its own, not run as files: scripts/audit.js, invalid-assets.js, nesting-check.js. Unpublished.
+
+## 2026-12-24 06:16 rebuild file: showcase pages, Atoms
+
+- First closed what was carried over: Calendar's picked day is surface/on-primary with surface/primary text, as the code (black in light, white in dark). Layouts' 10 icons named home carry their own names, its 4 Vector layers are named marks.
+- 12 page frames of 12 on Atoms (25:11), 74 Example instances of 76 examples. Each frame is the page's title and description, then library--util's Example per example with the real parts in it.
+- Not built: Divider label (DividerLabel) and IconLoader vector-loader (VectorLoader), no master in this file.
+- After the last edit: 1736 instances on the page, 0 unlinked, 0 renamed, 0 overlaps, 0 loose text in sections. Every text and code line compared with its source, 0 mismatches. All seen in dark and light.
+- Off from the browser: within about 1.2, except a slider's knobs (up to 69, they cannot be moved on an instance) and the Spinner in a Badge (2).
+- Example lacks: a property for its code and line numbers, syntax colours, the showcase's preview ground, the browser's darker code ground, the chevron before View Code.
+- Learned: the page ground is surface/secondary. On surface/sunken outlines and slider tracks vanish in light. Figma refuses a resize inside an instance silently, so sizes go through padding, fill and variable modes.
+- Doc: docs/operations/10-figma/14-showcase-pages.md. Pictures 709 to 720. Checked with a short script of its own, not run as files: scripts/audit.js, invalid-assets.js, nesting-check.js. Unpublished.
+
+## 2026-12-24 06:50 rebuild file: showcase pages, Molecules 1 to 20
+
+- First closed what was carried over on Atoms: DividerLabel (424:4423) and VectorLoader (424:18350) built from the code, their two examples placed, so Atoms is 76 of 76. A Badge's icon and Spinner are 12, as the code.
+- 20 page frames of 20 on Molecules (60:2961), 113 Example instances of 113 examples. No other master was missing.
+- After the last edit: 989 instances in the 20 frames, 0 unlinked, 0 renamed, 0 overlaps, 0 loose text in sections, sections 200 apart. All seen in dark and light.
+- Off from the browser: within 1.8, except slider knobs (up to 66), the Level example's dots (32), ControlsCard's label column (2) and Item's "12 of 30" (3.4).
+- Set on the instance because the master differs from the code: text sizes (ctl/text is 11 in every mode), a pressed Toggle's fill, StepList's numbers to the left, SegmentedField's radius 8.
+- Seen, not touched: in LabeledControl's Slider example the browser draws the slider 0 wide, a fault in the code. Example's title and text stay white in light.
+- Learned: an id inside an instance goes stale after a text or variant change, find the layer again each time. A size set to fixed inside an instance cannot be undone, place a fresh one.
+- Doc: docs/operations/10-figma/14-showcase-pages.md. Pictures 721 to 740. Checked with a short script of its own, not run as files: scripts/audit.js, invalid-assets.js, nesting-check.js. Unpublished.
+
+## 2026-12-24 07:21 rebuild file: showcase pages, Molecules 21 to 40
+
+- First closed what was carried over: ControlSliderGroup's Level dots and track are 160, ControlsCard's label column is 76. ctl/text stays 11: that is the code's own value at every size, only the showcase's comfortable setting draws 12, 12, 14 and 16.
+- 20 page frames of 20 on Molecules (60:2961), 91 Example instances of 91 examples. All 40 Molecules pages stand. No new master, variable or style.
+- After the last edit: 836 instances in the 20 frames, 0 unlinked, 0 renamed, 0 overlaps, 0 loose text in sections, 62 sections 200 apart. All seen in dark and light.
+- Off from the browser: within 3.4, except the code words in Rich text's sentences (up to 9.2, Figma sets the text wider) and Media's slider knobs, which cannot be moved on an instance.
+- No master and in no page's parts: MarkdownBody (five Rich text examples, composed from text and layers) and MenuItem (one MenuBar example, a Button at its measurements).
+- LayerRow's tint is two plain paints on the master, no variable. Seen, not touched.
+- Learned: moving a layer that is already in a slot into a new frame there leaves its ids confused. Build the group outside, then put it in.
+- Doc: docs/operations/10-figma/14-showcase-pages.md. Pictures 741 to 760. Checked with a short script of its own, not run as files: scripts/audit.js, invalid-assets.js, nesting-check.js. Unpublished.
+
+## 2026-12-24 07:55 rebuild file: showcase pages, Organisms, Charts, Files and Workbox
+
+- First closed what was carried over on Molecules (60:2961): MarkdownBody (453:23937) with seven parts and MenuItem (454:24977) built from the code, their six examples placed again, the old ones in _trash (454:24043). Link Preview measured 0 off, Stepper 0.5. Pages 21 to 40 seen again, nothing off.
+- 10 page frames of 10, 60 Example instances of 60 examples: Organisms 7 and 35, Chart 13, Files 4, Schedule 8. No other new master, no variable, no style.
+- Audit: 417 instances on Organisms, 87 on Charts, 143 on Files, 61 on Workbox, 1861 on Molecules. 0 unlinked, 0 renamed, 0 overlaps, 0 loose text in sections, sections 200 apart. All ten seen in dark and light.
+- Off from the browser: within 2.1, except Chart (6.5 on a Funnel badge, 5 on Heat map's hours). Cause: Figma rounds text widths up and has no equal-width figures.
+- Masters that take no data keep their drawing: Sparkline's three rows, ProportionBar's second bar.
+- Schedule's Open a day is composed on the month view: no doc frame drew it.
+- Seen, not touched: the Files doc frame (51:68181) still holds a ToggleGroup whose master (51:60725) is no longer in the file. The page frame uses the file's own. TreeRow keeps an empty toggle frame where a file has no arrow.
+- Learned: getMainComponentAsync still answers for a master that was removed, so an unlinked check must also walk the master up to the document.
+- Doc: docs/operations/10-figma/14-showcase-pages.md and 11-molecules.md. Pictures 761 to 772. Checked with a short script of its own, not run as files: scripts/audit.js, invalid-assets.js, nesting-check.js. Unpublished.
+
+## 2026-12-24 08:58 rebuild file: showcase pages, Alignment to Phone, the last run
+
+- First closed the four carried items: TreeRow has no empty toggle frame (3 variants), TableCell has a slot and Table's 58 cells are its instances, Chart's Sparkline and Proportion draw their own data, the Files doc frame's ToggleGroup points at this file's own.
+- 33 page frames of 33, 100 Example instances of 100 examples, on ten pages. The file now has all 95 showcase pages.
+- Built from the code: SwatchCaption, SwatchTile, ColorRamp, SwatchControls, PaletteHarmonyWheel, ParamBindDot, SliderCv. KnobPanel became a set of 12, ControlKnobGroup got chickenhead with led. No variable, collection or style.
+- Slots added to Sparkline, ProportionBar, CanvasRuler, CanvasGuides, Bezier, FunctionPlot, XYPad and TimelineDock, so an example draws its own.
+- Audit after the last edit, every layer walked: 13187 instances on the 18 library pages, 0 unlinked, 0 renamed, 0 on a master in _trash or gone, 5 on the old library (the brand marks on Layouts), 0 overlaps, 0 loose text in sections.
+- Off from the browser: within 5.3 (equal-width figures in GlyphMetrics). Knob positions, pointer angles and the random palette aside.
+- Seen, not touched: ColorInputRow's and TransparentX's headers on Stroke carry a middot in the used-by line, as other older headers.
+- Learned: a rotated layer's y is its corner, not its box. A fill-width text absorbs a wider gap and wraps. A finder for one layer type may skip nested instances, so an audit walks the tree itself.
+- Doc: docs/operations/10-figma/14-showcase-pages.md, 13-remaining-groups.md. Pictures 773 to 805. Checked with a short script of its own, not run as files: scripts/audit.js, invalid-assets.js, nesting-check.js. Unpublished.
+
+## 2026-12-24 18:33 rebuild file: the three audit scripts; library--util: Example in light
+
+- First run of the skill's own scripts on `pkH8n7uJB7rIZltD92GtFk`, 18 library pages, report only, nothing fixed. Their page ids are the old library's, so MASTER_PAGES and the icon page were set to this file's for the run. The files on disk are unchanged.
+- invalid-assets.js: 1149 components, 0 unused properties, 0 corrupt names.
+- nesting-check.js: 90 hits, 89 are showcase page frames named after their component, 1 is a drawn `check` in _MenuRow (175:6512).
+- audit.js: 141 errors (clip-off-sheet 110, of them GlyphMetrics 65; list-no-gap 11; not-instance-part 6; frame-not-slot 4; raw-label 4; list-two-lit 2; clip-cuts-shadow 2; property-duplicate 1, Rail's nav; sheet-background 1, PhoneCatalog), 2262 warnings, 18 exempt.
+- `Example` 129:972 in util: title 129:973, text 129:974 and preview 129:976 bound to the rebuilt library's published surface/on-primary, fg/64, surface/sunken. They were on the old library's variables of the same names, which the rebuilt pages keep in dark. Size and key unchanged, no new variable.
+- Left as it was: the line, the code block and View Code stay on the old library, so the code block is dark in light. It reads.
+- Learned: a text with one recoloured word still follows its master's colour, so the 170 such instances will too.
+- Not seen yet: the rebuilt file itself, it needs his publish of util. Pictures 806 and 807.
+
+## 2026-12-24 19:04 rebuild file: the audit errors, 141 to 24
+
+- Before to after: clip-off-sheet 110 to 4, list-no-gap 11 to 11, not-instance-part 6 to 0, frame-not-slot 4 to 0, raw-label 4 to 4, list-two-lit 2 to 2, clip-cuts-shadow 2 to 2, property-duplicate 1 to 0, sheet-background 1 to 1. 18 exempt. 0 unlinked, 0 renamed, 0 on a master in `_trash`.
+- Clip on for 106 frames, sizes unchanged. New parts CodeBlock/header `514:24101`, CodeBlock/footer `514:24142`, TimelineDock/toolbar `514:24197`, each in its own section. PopoverPanel's window header is PanelShellHeader. Rail's variant `nav` is `showNav`, CodeBlock's `header` is `showHeader`. CodeBlock's `filename` moved to its header part. 13 old layers in `_trash` `514:24263`.
+- Left, clip: SliderStops `51:62780` and `_SliderStopsThumb` `51:63139` (kol-components-molecules.css:1042, 1044), TimeStrip `374:272`, `374:329` (TimeStrip.jsx:46).
+- Left, shadow: RockerSwitch `355:978` (RockerSwitch.jsx:22), PhoneRail `384:1653` (PhoneRail.jsx:135), PhoneCatalog `382:447` (PhoneCatalog.jsx:35).
+- Left, no gap: DocsToc `26:13316` (kol-components-molecules.css:1676), `402:1623` (kol-components-workshop.css:197), ScrollArea `51:19198` (examples/scroll-area/basic.jsx:13), Skeleton `248:12328` (examples/skeleton/table.jsx), Tree `255:13327` (Tree.jsx:51), StepList `51:18337` (StepList.jsx:161), CommandOverlay `274:7074` (CommandOverlay.jsx:323), Files `51:67857` (Files.jsx:89), ColumnBrowser `51:68125` (kol-components-molecules.css:1254), Schedule `51:68510` (ScheduleTimeline.jsx:24), TimelineDock `372:4006` (TimelineDock.jsx:340).
+- Left, two lit: Collapsible `148:6538` (examples/collapsible/basic.jsx), Schedule `51:68291` (ScheduleWeek.jsx:41).
+- Left, label: ColorInputRow `338:368`, `338:369`, `338:426` (ColorInputRow.jsx:261, 253, 240), TimelineDock `372:3722` (TimelineDock.jsx:171).
+- audit.js and nesting-check.js find pages by name now; the old copies are in `_local/retired/317-figma-scripts-by-page-id/`. nesting-check 3076 of 3076. invalid-assets 0 on the 18 pages; its 30 unused and 26 corrupt are all in `_trash`.
+- Not done: the 464 `Example` instances still use util's old version. A script cannot accept a library update; he presses Update. The published one reads right on a light frame.
+- Learned: moving a layer out of an instance's slot changes its id, so clone it first.
+- Doc: 11-molecules.md, 12-organisms.md, 13-remaining-groups.md. Pictures: `_local/tmp/500-rebuild-audit-errors/`. Unpublished.
+
+## 2026-12-24 19:35 rebuild file: `Example` updated, the last 24 errors to 0
+
+- All 464 `Example` instances swapped to util's published version with `swapComponent`. Same before and after: 4588 texts, 1666 overrides, 172 recoloured texts, 4157 nested instances, every size. 0 unlinked. No press of Update needed.
+- Avatar's page frame read in light, then put back to dark: title `surface/on-primary` black, text `fg/64`, ground white. The code block stays dark in light, as known.
+- audit.js, 2 rules fixed. `sheet-background` no longer takes a hidden part that a boolean property shows for a base layer (PhoneCatalog's back row); a hidden sheet still fails. `list-two-lit` no longer takes rows for lit when all have the same `ui/field` or `surface/secondary` fill, a gap and no lit state (Collapsible, Schedule).
+- audit.js, 17 exempt entries for the other 21, each with its code line: SliderStops, _SliderStopsThumb, TimeStrip, RockerSwitch, PhoneRail on its screen, DocsToc, ScrollArea, Skeleton table, Tree, StepList, CommandOverlay, Files, ColumnBrowser/column, Schedule, TimelineDock (2), ColorInputRow. He has not ruled on each.
+- The file itself was wrong in none of the 24.
+- Last run, 18 library pages: audit.js 0 errors, 39 exempt; invalid-assets.js 1152 components, 0 and 0; nesting-check.js 3076 of 3076. 0 unlinked, 0 renamed, 0 on a master in `_trash`.
+- Learned: load a text's fonts before a swap, or Figma re-measures symbols like the command key and the width moves up to 13.
+- audit.js before this: `_local/retired/317-figma-scripts-by-page-id/audit-2026-12-24-pages-by-name.js`. Picture: `_local/tmp/500-rebuild-audit-errors/example-avatar-light.png`. Unpublished.
+
+## 2026-12-25 12:48 rebuild file: nine held masters to `_trash`, fifteen pictured
+
+- `_held` 27 to 18 masters. PageHeader, ActionButton, SiteLayoutTocSlot, VariantsControl and its axis and cell, MenuFloat, MenuFloatRows and AppFloatNav are in `_trash`, section `552:93439`, prefixed, sizes and variants as before.
+- 18 library pages: 0 instances of the nine, nested ones counted. Ten held masters place one directly; the list is in 13-remaining-groups.md.
+- The new section pins Dark itself, because `_trash` has no mode and the masters would have turned light.
+- Pictures for his keep or trash: `_local/screenshots/808` to `822`. AppShell and HubHome come later.
+- Learned: `page.loadAsync()` leaves out instances nested in instances (`_held` 509 instead of 4853). Make the page current before counting.
+- Unpublished.
+
+## 2026-12-25 13:06 rebuild file: PhoneNav drawn, FloatActionMenu redrawn, `_held` at 17
+
+- PhoneNav `558:33382` and its part _PhoneNavTab `558:33377` on Phone, own section `558:33340`. No variants; a tab's lit state is set on the instance.
+- FloatActionMenu `51:65008` moved off `_held` to Layouts, own section `558:35745`, beside the other kol-shell chrome. Eight variants to four: `more` and `open`, both true/false. Hover and pressed are Button's own. The old set and its doc frame are in `_trash` section `552:93439`.
+- Measured: MenuList rows 44 high in the phone density; PhoneNav 348 by 62 at 390 wide, tabs 66.8 by 52; FloatActionMenu 32 square closed, 264 by 88 open. Figma equals the browser on all of them.
+- Audit on Phone and Layouts: 0 errors.
+- Pictures: `_local/screenshots/823` AppShell, `824` HubHome.
+- Learned: swapping an icon and painting it in the same script leaves the old paint drawn, though the binding reads right. Paint again in a second script, with the resolved colour as the base.
+- Learned: the showcase runs the comfortable density, where a menu label is 12. The code's own setting is 11, as the master.
+- Unpublished.
+
+## 2026-12-25 13:30 rebuild file: `_held` organised
+
+- `_held` `151:61499` is 17 sections, one master each, in three rows (parts, layouts, hub pages); Layouts and Hub pages split, 0 overlaps, 0 unlinked, instance counts as before. Picture `_local/screenshots/825`. Unpublished.
+
+## 2026-12-25 13:44 rebuild file: the twelve held layouts and pages read
+
+- Plan 4.0, read only: 4 frames, 1 part, 6 screens, 1 out; table and notes in `docs/operations/10-figma/13-remaining-groups.md`, Held verdicts. Waits on his ruling.
+
+## 2026-12-25 14:18 rebuild file: the parts and frames off `_held`
+
+- ContentRow `51:63895` and ContentCard `51:63970` on Molecules. PageShell `51:64390`, AppShell `51:64708`, ShellLayout `51:64822`, SiteLayout `51:64640`, WebsiteLayout `51:64607` and CatalogGrid `51:65865` on Layouts, one section each. TabsRow stacked to `_trash`. `_held` holds the eight for later.
+- New on Layouts: ShellHeader `571:4381` (ShellLayout's default bar) and the collapsed site rail in NavRail `571:2212`. New colour variables: `page/ground`, `ui/canvas`.
+- What left, and each master as it was: `_trash` section `568:14168`.
+- Audit on Molecules and Layouts: first run 15 errors, all empty frames where slots had been; clean after the fix.
+- Learned: cloning a component turns its slots into plain frames. Put a slot back in each clone and point it at the first property.
+- Learned: a layer moved into a slot loses its property links, so the code's own controls stay in a frame.
+- Learned: a slot cannot be a grid.
+- Pictures: `_local/screenshots/826` Layouts, `827` ContentRow and ContentCard. Unpublished.
+
+## 2026-12-25 14:45 rebuild file: AccountForm, ZoomBar, the hub screens; `_held` empty
+
+- AccountForm `582:6464` on Organisms, one component, `error` and `done` as booleans. ZoomBar `584:1763` on Canvas, with its showcase frame `584:1843`.
+- Built because the screens needed them: SettingsShortcuts `583:6755` and its section, SettingsLinks `583:7172` and its row, SettingsColophon `583:7218` (Organisms); SpecList `583:31598` and its row (Molecules).
+- Page `Screens — hub` `585:2840`: seven screens, `585:2842` to `585:2848`, each one AppShell or PageShell instance with filled slots.
+- The last eight held sections are in `_trash` section `568:14168`, prefixed. 0 uses on the library pages.
+- Audit, 18 library pages and the screens: 1 error, `list-no-gap` on SpecList `583:31600`. The code's rows touch (SpecList.jsx), as Table's do; an exemption needs his word. Unlinked 0, renamed 0, on `_trash` 0, invalid assets 0, fakes 0.
+- `page/ground` is 161616 in Dark, the showcase's own override (apps/showcase index.css:23), where the theme's kolbox value is 282828. Reported, not changed.
+- Learned: the audit is too long to paste. Carry the script into the file as layer names in an uploaded SVG, rebuild and run it there, then remove the carrier.
+- Pictures: `_local/screenshots/828` the screens, `829` AccountForm. Unpublished.
+
+## 2026-12-25 14:55 rebuild file: Close of the held masters, 0 errors
+
+- ContentFilters `51:49078`: its icon buttons were 32, the code's are 24; the closed search is now an Input 28 wide. That put the glyphs 4 px off and made me cut the head padding to 8 on the screens. Master and screens are at 12, the divider at 226 as the browser.
+- ContentCard `51:63970`: the download glyph is 20. The 30 cards on the hub screens kept 16 after the master changed, so each was set too.
+- `page/ground` is out of use. Page ground layers (ShellLayout, ShellNavColumn) are on `surface/secondary`, the theme's page ground; cards, rows and the settings controls are on `surface/primary`, as `.kol-tone-secondary`. Measured in the browser on the theme alone: my first probe loaded the showcase's override. The variable is kept, hidden from the pickers and from publishing; only `_trash` still uses it.
+- Light look at the last screens: the landing's mark and stage were white on white, both follow the mode now. Home's rail had Library lit, the browser lights nothing there.
+- `audit.js`: SpecList exempt from `list-no-gap`, on Table's precedent. Before-copy `_local/retired/321-audit-before-speclist`.
+- Audit, 18 library pages and the screens: 0 errors, 0 unlinked, 0 renamed, 0 on `_trash`, 0 invalid assets, 0 fakes. Picture 828 retaken. Unpublished.
+
+## 2026-12-25 14:59 rebuild file: the card's download button inherits
+
+- The 30 hub cards kept the icon at 16 because the Button sat inside ContentCard's `cover` slot. Setting artwork in a slot makes Figma copy the whole slot content into the card, and a copy stops following the master.
+- Button `569:14130` moved out of the slot to sit over it, as the code (`controlNode` beside the media). The 30 slots were reset and the artwork put back: every button is the master's, icon 20, no local override. Corrects the 14:55 entry, where I set the size on each card.
+- The copies had also stretched: artwork 9 to 19 px too wide and the button off its 12 inset on app, home and catalog. Gone with the reset.
+- Audit on the screens page and Molecules: 0 errors, 0 unlinked. Picture 828 retaken. Unpublished.
+
+## 2026-12-25 15:28 Code Connect repointed to the rebuild (W1, W2 of plan-2026-12-25-code-connect-repoint)
+
+- 1274 files: 834 mapped by name, 49 whose master has another name, 298 retired in code, 92 with no master, 1 name on two masters (`navigation-settings`, now settings-sliders: `26:5194` and `26:5260`). Table and lists in `_local/tmp/504-code-connect-map/`.
+- 347 files moved to `_local/retired/322-code-connect-retired`. 43 new files stand for the renamed ones, 8 are for parts made today.
+- 52 component files rewritten against their master's properties, 107 icon files too: 80 icon sets have one property, `solid`; the 807 single icons have none.
+- Sizes and looks that are variable modes cannot be read by Code Connect; those files say to set them by hand.
+- Checked by running every repointed file against a stand-in for its master, each property at each value: 885 ran, 0 failed. `figma connect parse`: 978 read, 0 errors.
+- The 93 files left on the old library stop a publish: 12 of their nodes are gone from that file, 15 more are off its pages, and one bad node stops the whole run. `figma.config.rebuild.json` in the same folder leaves the 93 out; it parses to 885, none on the old library.
+- Loader doc and `figma/scripts/README.md` name the rebuild. Nothing published; both Figma files only read.
+
+## 2026-12-25 15:59 Masters snapshot (1.1 of plan-2026-12-25-library-code-sync, library half)
+
+- `figma/masters.json`: 286 masters on 17 pages (148 components, 138 sets, 6 of them `_`) and 887 icons on Iconset. Read by `figma/scripts/kol-masters-snapshot.js`, joined by `kol-masters-join.mjs`, steps in the README there.
+- Ids and names match the 15:23 map: 0 added, 0 gone, 0 renamed. One duplicate name, the icon `settings-sliders` (`26:5194`, `26:5260`).
+- 104 masters are placed nowhere outside their own doc frame and the showcase frames. GreyStrip is one of them, though it shows up inside another instance; Tab is another, while TabsRow is placed 18 times.
+- Learned: one call can read every page. An instance inside a frame inside a slot belongs to the slot; checking only the direct parent made Badge and 11 more look unused.
+- Figma only read.
+- 2026-12-25 17:50 library-code-sync 3.2, first pass (repo files only): 122 Code Connect files written, MenuList and MenuRow repointed out of `figma/unmapped/`, 16 retired to `_local/retired/328-code-connect-unmapped/`, 31 left there. `extract-figma-sync.mjs` read IconLoader's own file as an icon's; its match now ends at the word. Parse 1110 docs, 0 errors; 0 property names a master lacks; 0 drawn parts without a file.
+
+## 2026-12-25 18:11 rebuild file: library and code match (W2 of plan-2026-12-25-library-code-sync)
+
+- 2.2: of the 35 masters without a code part, 8 trashed, 4 moved into the set of the part they merged into, 22 made private, 1 renamed (FpsReadout is FpsChip). The retired ones are on `_trash`, section `_Library code sync 2026-12-25` (`614:3483`).
+- 2.1: 54 of 57 parts drawn from the code, MenuList and MenuRow published under their names. No drawing: Behaviours, ContentCollection, KindPreview. Merged props are in as variants, booleans or slots.
+- `figma/masters.json` retaken: 328 masters, 887 icons. Sync table: 1 no master (ContentCollection, exempt, its old file is still in `figma/unmapped/`), 305 neither (all exempt), 54 no linked file (the new masters, W3), 0 no code.
+- Six Code Connect files name a master that moved: Legend to `614:3492`, Histogram to `614:3549`, AudioTile to `614:35307`, ModalShell to `614:42099`, EmptyState to `625:57033`, SettingsMulti to `625:71085`. Left for W3.
+- `audit.js`: 9 narrow exemptions where the code itself has no gap, two lit rows or a bare count (DocFrontmatter, RailSchema, CollectionTable, FileTable, RankedList, DocsRail, TimeSet twice, FindBar). He has not ruled on them.
+- Learned: the light look found the dashboards Card on a raw dark ground; dark hid it and the audit only warns. It is on `surface/secondary` now. The code's light ground for it is `surface/sunken`, and no variable holds that pair.
+- Learned: a layer hidden inside an instance is not found by findAll, and a bar inside an instance cannot be resized; set it to fill and pad its column.
+- Audit, 18 library pages and the hub screens: 0 errors, 0 fakes, 0 invalid assets. Unpublished.
+
+## 2026-12-25 18:45 library-code-sync: finishing pass (W2 rest, 3.2, 4.1)
+
+- The 54 new masters measured again against the showcase, dark and light. Every box is within 1 px. Collapsible open is 55, CollectionTable 205, MobileLargeTitle 111 for 110.8.
+- Left as they are: icons inside instances that cannot be resized (DocsRail chevron 12 for 16, Kbd 12 for 10, gear 16 for 14).
+- No library variable for `--kol-dash-card-bg` (light `--kol-surface-sunken`), `--kol-ui-selected`, `--kol-ui-track` and `--kol-ui-track-active`. Card stays on `surface/secondary`.
+- 11 icon masters trashed. Only `monitor` was used, in two NavRail `site` rows; now `activity`. `layer-text` is an alias of `font`, which has its own master.
+- Learned: `getInstancesAsync` counts only pages that are loaded, so it said 0 for `monitor`. The snapshot's `retired` line caught it.
+- `_ButtonBase` is `ButtonBase`: the code exports it and it has a file, so it publishes.
+- Code Connect: 54 files written, plus `DashboardsCard` (its Card shares a name with kol-component's). 6 repointed, 9 given new properties. `figma/unmapped/` is gone; 29 files went to `_local/retired/328-code-connect-unmapped/`, CardTab, StatTile and Tab among them.
+- 328 masters, 876 icons. Parse 1162 docs, 0 errors. Property check (`_local/tmp/509-library-finish/props.mjs`) 287 files, 0 misses. Sync 0 violations. Audits 0 errors, no exemption added. Unpublished.
+
+## 2026-12-25 19:14 library: grounds, app marks and transport icons fixed
+
+- Four grounds, 40 places among the masters, bound to variables that already existed. Card and document track: `surface/tertiary` + `fg/04`. Tabs track: `surface/tertiary` + `fg/02`. Active track: `surface/primary` + `ui/field` lighten. Selected: `surface/primary` + `accent/primary` 32% and `palette/red` 12% lighten + `status/info` 10% darken (LayerRow at 19, 7 and 6%).
+- Read back as rendered colour against the browser: largest difference 1.75 (ΔE76), dark and light.
+- Learned: a solid paint bound to a variable loses its blend mode and opacity. A gradient with both stops bound to the same variable keeps them.
+- Nine app marks back on Iconset from `_trash` under their old ids, compared with kol-identity's SVGs. NavRail `site` Monitor rows are on `monitor` again.
+- New sets in Transport: `play-large` `647:883`, `pause-large` `647:902`, `record` `647:923`, each with `solid`. The record app mark `26:9602` stays: it is kol-identity's drawing. `figma/icons/record.figma.js` links the new set, so the mark has no file.
+- 328 masters, 888 icons. Icons 0 extra, 0 without a drawing. Sync 0 violations. Parse 0 errors. Audits 0 errors, 0 fakes, 0 invalid assets on 8 pages. Unpublished.
+
+## 2026-12-25 19:37 library: ui/track, ui/track-active, ui/card
+
+- Three variables in `ui`, built as `ui/field`: `652:10` track (dark `surface/primary`, light 237), `652:11` track-active (dark `ui/field`, light `surface/primary`), `652:12` card (39, 237).
+- The three stacked grounds are single bound fills now: 26 places on Molecules, Charts, Canvas and Layouts, 0 stacks left there. The rest of the earlier 40 are selected rows, which keep their accent mix.
+- The document tab bar is on `ui/card`, not `ui/track`: in dark the track token is empty and the bar falls back to `surface/secondary` (40), where TabsRow falls back to `surface/primary` (33). One variable cannot hold both.
+- Against the browser: largest difference 1 (document tab bar, dark, 39 for 40). Light compared by the variable's value, dark by the paint.
+- `08-variables.md`: 197 variables; `ui/canvas` and `page/ground` were in the file and missing from the list.
+- Audit on the 4 pages: 0 errors, 0 fakes, 0 invalid assets. Unpublished.

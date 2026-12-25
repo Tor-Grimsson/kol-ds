@@ -378,70 +378,6 @@ body {
   max-width: 100%;
 }
 
-.kol-exit-preview {
-  position: fixed;
-  bottom: 24px;
-  left: 24px;
-  z-index: 9999;
-  display: inline-flex;
-  align-items: center;
-  height: 48px;
-  background: var(--kol-surface-inverse);
-  color: var(--kol-surface-on-inverse);
-  border: 1px solid color-mix(in srgb, var(--kol-surface-on-inverse) 16%, transparent);
-  border-radius: 4px;
-  overflow: hidden;
-  font-family: var(--kol-font-family-mono, monospace);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-decoration: none;
-  cursor: pointer;
-  transition: background 200ms ease, border-color 200ms ease;
-}
-
-.kol-exit-preview:hover {
-  border-color: color-mix(in srgb, var(--kol-surface-on-inverse) 32%, transparent);
-}
-
-.kol-exit-preview-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 48px;
-  height: 48px;
-  font-size: 22px;
-  flex-shrink: 0;
-}
-
-.kol-exit-preview-label {
-  max-width: 0;
-  overflow: hidden;
-  white-space: nowrap;
-  transition: max-width 220ms ease, padding-right 220ms ease;
-  padding-right: 0;
-}
-
-.kol-exit-preview:hover .kol-exit-preview-label {
-  max-width: 120px;
-  padding-right: 20px;
-}
-
-.kol-portal-footer {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  padding: 48px 24px;
-  border-top: 1px solid var(--kol-fg-08);
-}
-
-.kol-portal-footer p { margin: 0; }
-
-.kol-portal-footer a { text-decoration: none; transition: opacity 150ms ease; }
-.kol-portal-footer a:hover { opacity: 0.8; }
-
 .kol-back-link {
   display: inline-flex;
   align-items: center;
@@ -468,15 +404,6 @@ body {
 .kol-accordion-trigger:has(.kol-accordion-meta) .kol-accordion-chevron {
   margin-left: 0;
 }
-
-.kol-graphic svg {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
-.kol-graphic--native { width: auto; }
-.kol-graphic--native svg { width: auto; height: auto; }
 
 .kol-logo-subsection-body p {
   font-family: var(--kol-type-text-font, var(--kol-font-family-mono));

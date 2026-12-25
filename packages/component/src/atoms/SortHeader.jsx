@@ -1,7 +1,7 @@
 import { IconLoader } from '@kolkrabbi/kol-icons'
 
 /**
- * SortHeader — A field's name that sorts by it, with its arrow: quiet until it is the sort, then the direction.
+ * SortHeader — A field's name that sorts by it. With its arrow: quiet until it is the sort, then the direction.
  *
  * @param {ReactNode}    label           the field's name, shown in capitals
  * @param {boolean}      [active=false]  this field is the sort

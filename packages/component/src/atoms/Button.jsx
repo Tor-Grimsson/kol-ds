@@ -7,7 +7,7 @@ import Spinner from './Spinner.jsx'
 import { OldPart, fromOldNames, warnOnce } from './buttonOldNames.jsx'
 
 /**
- * Button — Starts an action, or goes to a page when it has an address.
+ * Button — Starts an action, or opens an address. Starts an action, or goes to a page when it has an address.
  *
  * @param {ReactNode}                                                             children             the label
  * @param {'primary'|'secondary'|'inverse'|'accent'|'outline'|'ghost'|'danger'|'text'} [variant]       the look: the grey fill, a stronger grey, the ink fill, the colored fill, a line, no fill until hover, red, or words alone; unset is the grey fill, and no fill on an icon alone

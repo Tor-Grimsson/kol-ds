@@ -1,5 +1,5 @@
 import { parseDocument } from 'yaml'
-import { KIT_PAGE_IDS, TREATMENTS } from '@kolkrabbi/kol-resume'
+import { KIT_PAGE_IDS, TREATMENTS } from './resume/index.js'
 import { DOCS } from './shelf.js'
 import { client } from './client.js'
 import { resumeOf } from './resume.js'

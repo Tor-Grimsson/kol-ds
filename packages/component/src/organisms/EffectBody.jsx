@@ -131,7 +131,7 @@ function PostList({ engine, parts, chain, from, layer, hostView, setStagePropAt,
 }
 
 /**
- * EffectChips — Pick a photo layer's halftone effect from its family. Draws nothing for any other effect.
+ * EffectChips — Pick a photo's halftone effect. Pick a photo layer's halftone effect from its family. Draws nothing for any other effect.
  *
  * @param {Object} engine  your app's effect engine, the one EffectBody takes; this uses `useComposeState`, `resolvedChain`, `effectCategories`, `categoryOf` and `FILTERS`
  * @param {Object} layer  the photo layer
@@ -263,12 +263,11 @@ export default function EffectBody({ engine, parts, layer, tab, editor = false }
 }
 
 /**
- * EffectSourceCard — An effect asking for its media. kol-fxr's `SourceCard` from Effect.jsx (`SourceCard` is a
- * dashboards card's name): an effect picked before any media, the card on the canvas asks for it. `onLibrary` opens
+ * EffectSourceCard — An effect asking for its media. kol-fxr's `SourceCard` from Effect.jsx: an effect picked before any media, the card on the canvas asks for it. `onLibrary` opens
  * the app's media picker for this layer; Upload and Camera write the layer's source through `engine` (useLayerEdit,
- * stillToDataUrl, ensureWebcam). `title`, `onBack`.
+ * stillToDataUrl, ensureWebcam). `onApp(layerId, row)`: a first row for the app's own pictures. `title`, `onBack`.
  */
-export function EffectSourceCard({ engine, layer, title, onBack, onLibrary }) {
+export function EffectSourceCard({ engine, layer, title, onBack, onLibrary, onApp }) {
   const { patch } = engine.useLayerEdit(layer.id)
   const fileRef = useRef(null)
   const onFile = (e) => {
@@ -287,6 +286,7 @@ export function EffectSourceCard({ engine, layer, title, onBack, onLibrary }) {
           <span className="kol-ui-help text-oq-64">Pick the media it works on.</span>
         </div>
         <div className="flex flex-col gap-2">
+          {onApp && <NavRow size="xs" icon="grid" label="From the app" onClick={(e) => onApp(layer.id, e.currentTarget)} />}
           <NavRow size="xs" icon="image" label="From library" onClick={() => onLibrary?.(layer.id)} />
           <NavRow size="xs" icon="upload" label="Upload" onClick={() => fileRef.current?.click()} />
           <NavRow size="xs" icon="camera" label="Camera" onClick={() => engine.ensureWebcam(layer.id).then(() => patch({ src: null, srcType: 'webcam' })).catch(() => {})} />

@@ -2,7 +2,7 @@ import { isValidElement, useCallback, useEffect, useRef, useState } from 'react'
 import useEmblaCarousel from 'embla-carousel-react'
 import Image from '../atoms/Image.jsx'
 import BackgroundVideo from '../utilities/BackgroundVideo.jsx'
-import EmblaNav from '../molecules/EmblaNav.jsx'
+import { IconLoader } from '@kolkrabbi/kol-icons'
 import OverlayGlassPanel from '../utilities/OverlayGlassPanel.jsx'
 
 /**
@@ -14,6 +14,8 @@ import OverlayGlassPanel from '../utilities/OverlayGlassPanel.jsx'
  * `onTimeUpdate` attach to video elements only — they drive the active slide's
  * auto-advance and the progress bar; images ignore them.
  */
+const ARROW = 'kol-embla-btn border border-ui-line hover:border-ui-line-strong text-auto'
+
 function InertVideo({ active, ...props }) {
   const ref = useRef(null)
   useEffect(() => {
@@ -220,15 +222,10 @@ export default function FeaturedCarousel({
   const showProgress = autoPlay && items.length > 1
 
   const nav = (
-    <EmblaNav
-      onPrev={() => emblaApi?.scrollPrev()}
-      onNext={() => emblaApi?.scrollNext()}
-      canPrev={canPrev}
-      canNext={canNext}
-      placement={navPosition === 'header' ? 'inline' : 'stack'}
-      prevLabel="Previous slide"
-      nextLabel="Next slide"
-    />
+    <div className={`kol-embla-controls ${navPosition === 'header' ? 'is-inline' : ''}`.trim()}>
+      <button type="button" className={ARROW} aria-label="Previous slide" onClick={() => emblaApi?.scrollPrev()} disabled={!canPrev}><IconLoader name="chevron-left" size={16} /></button>
+      <button type="button" className={ARROW} aria-label="Next slide" onClick={() => emblaApi?.scrollNext()} disabled={!canNext}><IconLoader name="chevron-right" size={16} /></button>
+    </div>
   )
 
   return (

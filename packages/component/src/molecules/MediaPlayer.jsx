@@ -5,7 +5,7 @@ import FileIcon from '../atoms/FileIcon.jsx'
 import { useCover } from './PlayTile.jsx'
 
 /**
- * MediaPlayer — Plays a video or an audio file, with a bar to play, scrub and set the volume.
+ * MediaPlayer — Plays a video or an audio file. With a bar to play, scrub and set the volume.
  *
  * @param {'video'|'audio'}             [variant='video']      what plays
  * @param {string}                      src                    the file's address

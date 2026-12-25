@@ -8,8 +8,5 @@
  * `../tags`; the shell TOC injection context in `../shell`.
  */
 export { default as DocumentationReader } from './DocumentationReader.jsx'
-export { default as DocsArticle } from './DocsArticle.jsx'
-export { default as DocsHeader } from './DocsHeader.jsx'
-export { default as DocsFrontmatter } from './DocsFrontmatter.jsx'
 export { renderInlineTokens } from './render-tokens.jsx'
-export { DocHeader, DocSection, DocTable, DocFigure, HeadingLink } from './DocKit.jsx'
+export { DocHeader, DocSection, HeadingLink } from './DocKit.jsx'

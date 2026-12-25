@@ -36,10 +36,10 @@ Every component gets exactly one location, decided by **judgment on what it IS**
 
 1. **Imports are irrelevant to placement.** A hand-rolled trigger + panel + tag list is a molecule (`DropdownTagFilter`); a single dial importing nothing is an atom (`RotaryDial`) — and so is a single Image wrapper importing its fallback (`Image`).
 2. **Downward-only imports.** Atoms never import molecules or organisms; molecules never import organisms; sideways is legal at every step. Enforced by `scripts/validate-taxonomy.mjs` — the one mechanical residue.
-3. **Single-value selection controls are atoms** — `ViewToggle`, `ToggleBracket`. Cells are options of one control, not Buttons. The segmented control is `ButtonGroup layout="joined"` (a molecule) since 2026-11-06; `SegmentedToggle` is its alias.
+3. **Single-value selection controls are atoms** — `ToggleBracket`. Cells are options of one control, not Buttons. The segmented control is `ButtonGroup layout="joined"` (a molecule) since 2026-11-06; `SegmentedToggle` is its alias.
 4. **A real input beside real buttons is a molecule** — `Stepper`, `SearchInput`.
 5. **One element with elaborate behavior is still an atom** — `AsciiCursor`, `InteractiveImage`, `TiltCard`.
-6. **kol-icons `IconLoader`/`Graphic` are infrastructure, not components** — they never affect tier.
+6. **kol-icons `IconLoader` is infrastructure, not components** — it never affects tier.
 7. **If you're debating molecule vs organism**, ask "is this a self-contained section of an interface?" — a card is a molecule; the gallery of cards is an organism.
 
 ## Decision checklist
@@ -136,6 +136,8 @@ their demos landed later the same day.
 one thing. Not a membership fail; recorded so the next dedup arc finds it.
 
 ### The worked call — ExitPreview
+
+**Closed 2026-12-25:** `ExitPreview`, `Layout` and `TagModeGate` left the packages. The call below is kept as the worked example.
 
 Fails 1 and 2, and failed 3 until the demo was scoped. Its only in-repo consumer is `packages/framework/src/Layout.jsx`, gated on a `/site` route that does not exist here, so nothing renders it in the showcase but its own demo. **Verdict: flagged for removal, kept pending the owner's decision.**
 

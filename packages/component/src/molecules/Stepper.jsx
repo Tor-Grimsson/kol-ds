@@ -4,7 +4,7 @@ import { warnOnce } from '../atoms/buttonOldNames.jsx'
 import InputGroup from './InputGroup.jsx'
 
 /**
- * Stepper — A number, or a list, with a button on each side to step through it.
+ * Stepper — A number with a button each side. A number, or a list, with a button on each side to step through it.
  *
  * @param {number|string}       [value]              the number, or one of `options`
  * @param {Function}            onChange             called with `{ target: { value } }`, as a field's event

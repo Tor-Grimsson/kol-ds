@@ -1,7 +1,7 @@
 import { accountOf, addressOf, isHome, isListedShelf, listedPlaces, ownPlaces, trailOf } from './features.js'
 import { Fragment, useMemo } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { BrowserTopBar, CatalogPage, useThemeAction } from '@kolkrabbi/kol-shell'
+import { BrowserTopBar, CatalogFrame, useThemeAction } from '@kolkrabbi/kol-shell'
 import { Avatar, Button, HomeRail, Menu, MenuTrigger, NavRow, Rail, RailHeader, Tooltip } from '@kolkrabbi/kol-component'
 import { SHELVES, VOLUMES } from './shelf.js'
 import { useNarrow, useShell } from './Shell.jsx'
@@ -121,10 +121,10 @@ export default function FolioBrowser({ place, crumbs = [], actions, rail, bar = 
 
   return (
     <div className="h-dvh overflow-hidden" data-folio-browser>
-      <CatalogPage browser home={pathname === '/' && !params.has('shelf') && !params.has('place')} sidebar={sidebar}>
+      <CatalogFrame home={pathname === '/' && !params.has('shelf') && !params.has('place')} sidebar={sidebar}>
         {bar && <BrowserTopBar crumbs={crumbs} actions={actions} />}
         {children}
-      </CatalogPage>
+      </CatalogFrame>
     </div>
   )
 }

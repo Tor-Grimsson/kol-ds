@@ -1,4 +1,4 @@
-// url=https://www.figma.com/design/n48kE2bJtrFjl7wxst30xH/library--kol-ds-ui?node-id=706-52572
+// url=https://www.figma.com/design/pkH8n7uJB7rIZltD92GtFk/kol-ds-ui--library?node-id=51-48273
 // source=packages/shell/src/CanvasReadouts.jsx
 // component=SelectionMeasure
 import figma from 'figma'

@@ -1,5 +1,5 @@
 /**
- * IconPlate — An icon on a plain light or dark square, for judging how it is drawn.
+ * IconPlate — An icon on a plain square. An icon on a plain light or dark square, for judging how it is drawn.
  *
  * @param {number|'fill'}   [size=24]         the width of the square, or `fill` for the width of its parent
  * @param {'light'|'dark'}  [ground='light']  a white or a black square, the same in both themes

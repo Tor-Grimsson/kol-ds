@@ -17,7 +17,7 @@ export const SECTIONS = [
     lead: 'The parts every app and tool is built from.',
     groups: built({
       Atoms: ['Avatar', 'Badge', 'Button', 'Checkbox', 'ControlSlider', 'Divider', 'IconLoader', 'Kbd', 'Progress', 'Switch', 'Textarea', 'Toggle'],
-      Molecules: ['Accordion', 'Alert', 'Breadcrumb', 'ButtonGroup', 'Card', 'Carousel', 'CodeBlock', 'Collapsible', 'ContextMenu', 'ControlGroup', 'ControlSliderGroup', 'ControlsCard', 'MenuDropdown', 'EmptyState', 'Input', 'SegmentedField', 'InputGroup', 'InputSuggest', 'Item', 'LabeledControl', 'LinkPreview', 'Media', 'Menu', 'MenuBar', 'MenuNavigation', 'MenuSelect', 'NavRow', 'Pagination', 'PopoverPanel', 'RadioGroup', 'ResizeHandle', 'Rich text', 'ScrollArea', 'Skeleton', 'Stepper', 'TabsRow', 'Toast', 'ToggleGroup', 'Tooltip', 'Tree'],
+      Molecules: ['Accordion', 'Alert', 'Breadcrumb', 'ButtonGroup', 'Card', 'Carousel', 'CodeBlock', 'Collapsible', 'ContextMenu', 'ControlGroup', 'ControlSliderGroup', 'ControlsCard', 'MenuDropdown', 'EmptyState', 'Input', 'SegmentedField', 'InputGroup', 'InputSuggest', 'Item', 'LabeledControl', 'LinkPreview', 'Media', 'Menu', 'MenuBar', 'MenuNavigation', 'MenuSelect', 'NavRow', 'Pagination', 'PopoverPanel', 'RadioGroup', 'Resizable', 'Rich text', 'ScrollArea', 'Skeleton', 'Stepper', 'TabsRow', 'Toast', 'ToggleGroup', 'Tooltip', 'Tree'],
       Organisms: ['AlertDialog', 'CommandOverlay', 'DatePicker', 'ModalShell', 'Questionnaire', 'Rail', 'Table'],
       Charts: ['Chart'],
       Files: ['Files'],
@@ -26,7 +26,7 @@ export const SECTIONS = [
     later: built({
       Alignment: ['AlignmentGrid', 'OriginPicker', 'TransformationsPanel'],
       Bezier: ['Bezier', 'PathNodeOverlay'],
-      Canvas: ['Canvas', 'CanvasGuides', 'CanvasRuler', 'SelectionMeasure', 'TabsDocument', 'ToolRail'],
+      Canvas: ['Canvas', 'CanvasGuides', 'CanvasRuler', 'SelectionMeasure', 'TabsDocument', 'ToolRail', 'ZoomBar'],
       Color: ['PickerFill', 'Eyedropper', 'PaletteGenerator', 'Swatch', 'SwatchStack'],
       Stroke: ['Stroke'],
       Functions: ['FunctionPlot'],

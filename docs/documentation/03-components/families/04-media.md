@@ -29,44 +29,30 @@ Pictures and video: viewers, galleries, the media window and library.
 
 How the family works together: [[../../04-compositions/15-media-uploads|Media uploads]].
 
-22 components, 22 pictured. Default on the left, Kolbox on the right.
+14 components, 14 pictured. Default on the left, Kolbox on the right.
 
 | Component | Drawn |
 |---|---|
-| AppCarousel | its own preview |
 | AudioTile | drawn in KindPreview's preview |
 | Carousel | its own preview |
 | ColumnBrowser | its own preview |
-| GalleryCarousel | its own preview |
 | Image | its own preview |
-| ImageBlock | its own preview |
 | KindPreview | its own preview |
 | MediaInspector | drawn in MediaLibrary's preview |
 | MediaLibrary | its own preview |
-| MediaLibraryExplorer | drawn in MediaLibrary's preview |
 | MediaLibraryProvider | its own preview |
 | MediaPicker | its own preview |
 | MediaPlayer | its own preview |
 | MediaTile | its own preview |
-| MediaTileGallery | its own preview |
 | MediaViewer | its own preview |
-| SettingsChipRow | drawn in MediaLibrary's preview |
 | SettingsMulti | its own preview |
 | SettingsPanel | its own preview |
-| VideoBlock | its own preview |
-| VideoTile | drawn in KindPreview's preview |
 
 ---
 
-## AppCarousel
-
-
-
-![[../_assets/families/media/app-carousel--default.png|320]] ![[../_assets/families/media/app-carousel--kolbox.png|320]]
-
 ## AudioTile
 
-
+A square that plays a sound or video.
 
 Drawn in KindPreview's preview.
 
@@ -74,7 +60,7 @@ Drawn in KindPreview's preview.
 
 ## Carousel
 
-
+A row of slides to drag or step.
 
 ![[../_assets/families/media/carousel--default.png|320]] ![[../_assets/families/media/carousel--kolbox.png|320]]
 
@@ -84,23 +70,11 @@ Finder-style columns over a bucket.
 
 ![[../_assets/families/media/column-browser--default.png|320]] ![[../_assets/families/media/column-browser--kolbox.png|320]]
 
-## GalleryCarousel
-
-A shelf of media that opens fullscreen.
-
-![[../_assets/families/media/gallery-carousel--default.png|320]] ![[../_assets/families/media/gallery-carousel--kolbox.png|320]]
-
 ## Image
 
-Raster wrapper with graceful missing-asset fallback.
+A picture that keeps its space.
 
 ![[../_assets/families/media/image--default.png|320]] ![[../_assets/families/media/image--kolbox.png|320]]
-
-## ImageBlock
-
-A captioned image for prose.
-
-![[../_assets/families/media/image-block--default.png|320]] ![[../_assets/families/media/image-block--kolbox.png|320]]
 
 ## KindPreview
 
@@ -122,14 +96,6 @@ Browse and pick files from a bucket.
 
 ![[../_assets/families/media/media-library--default.png|320]] ![[../_assets/families/media/media-library--kolbox.png|320]]
 
-## MediaLibraryExplorer
-
-The media browser.
-
-Drawn in MediaLibrary's preview.
-
-![[../_assets/families/media/media-library--default.png|320]] ![[../_assets/families/media/media-library--kolbox.png|320]]
-
 ## MediaLibraryProvider
 
 The data core behind the media views.
@@ -144,7 +110,7 @@ Pick one file from a media bucket.
 
 ## MediaPlayer
 
-Play a video or an audio file.
+Plays a video or an audio file.
 
 ![[../_assets/families/media/media-player--default.png|320]] ![[../_assets/families/media/media-player--kolbox.png|320]]
 
@@ -154,25 +120,11 @@ One file in the grid view.
 
 ![[../_assets/families/media/media-tile--default.png|320]] ![[../_assets/families/media/media-tile--kolbox.png|320]]
 
-## MediaTileGallery
-
-Media tiles that open a fullscreen viewer.
-
-![[../_assets/families/media/media-tile-gallery--default.png|320]] ![[../_assets/families/media/media-tile-gallery--kolbox.png|320]]
-
 ## MediaViewer
 
 The one media viewer in three variants.
 
 ![[../_assets/families/media/media-viewer--default.png|320]] ![[../_assets/families/media/media-viewer--kolbox.png|320]]
-
-## SettingsChipRow
-
-A row of toggle chips.
-
-Drawn in MediaLibrary's preview.
-
-![[../_assets/families/media/media-library--default.png|320]] ![[../_assets/families/media/media-library--kolbox.png|320]]
 
 ## SettingsMulti
 
@@ -185,17 +137,3 @@ A many-of-many setting in one dropdown.
 Settings beside the thing they change.
 
 ![[../_assets/families/media/settings-panel--default.png|320]] ![[../_assets/families/media/settings-panel--kolbox.png|320]]
-
-## VideoBlock
-
-A captioned video for prose.
-
-![[../_assets/families/media/video-block--default.png|320]] ![[../_assets/families/media/video-block--kolbox.png|320]]
-
-## VideoTile
-
-
-
-Drawn in KindPreview's preview.
-
-![[../_assets/families/media/kind-preview--default.png|320]] ![[../_assets/families/media/kind-preview--kolbox.png|320]]

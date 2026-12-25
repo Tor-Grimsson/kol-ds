@@ -1,16 +1,16 @@
-// url=https://www.figma.com/design/n48kE2bJtrFjl7wxst30xH/library--kol-ds-ui?node-id=563-19222
+// url=https://www.figma.com/design/pkH8n7uJB7rIZltD92GtFk/kol-ds-ui--library?node-id=621-71196
 // source=packages/dashboards/src/cards/RankedList.jsx
 // component=RankedList
 import figma from 'figma'
 
 const instance = figma.selectedInstance
-// float is a theme (a kol-color mode) since 2026-12-02, no longer a property
-const variant = "default"
+// `trend` is not read: the arrow comes from each row's `prev`
+const columns = instance.getEnum('columns', { "false": '', "true": ' columns={columns}' })
+// `empty` is a list with no rows
+const rows = instance.getEnum('empty', { "false": 'rows', "true": '[]' })
 
 export default {
-  example: variant === 'float'
-    ? figma.code`<RankedList variant="float" rows={rows} total={931} column="Link" valueLabel="Clicks" />`
-    : figma.code`<RankedList rows={rows} total={931} column="Link" valueLabel="Clicks" />`,
+  example: figma.code`<RankedList rows={${rows}} column={column}${columns} />`,
   imports: ["import { RankedList } from \"@kolkrabbi/kol-dashboards\""],
   id: 'RankedList',
 }

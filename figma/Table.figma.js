@@ -1,12 +1,16 @@
-// url=https://www.figma.com/design/n48kE2bJtrFjl7wxst30xH/library--kol-ds-ui?node-id=23-60
+// url=https://www.figma.com/design/pkH8n7uJB7rIZltD92GtFk/kol-ds-ui--library?node-id=51-29557
 // source=packages/component/src/organisms/Table.jsx
 // component=Table
 import figma from 'figma'
+
 const instance = figma.selectedInstance
-const variant = instance.getEnum('simple', { "false": "default", "true": "simple" })
+const variant = instance.getEnum('list', { "false": '', "true": ' variant="list"' })
+const simple = instance.getEnum('simple', { "false": '', "true": ' variant="simple"' })
+const compact = instance.getEnum('compact', { "true": ' compact', "false": '' })
+const footer = instance.getBoolean('showFooter') ? ' footer={footer}' : ''
 
 export default {
-  example: variant === 'kolbox' ? figma.code`<Table variant="files" rows={files} onOpen={onOpen} />` : variant === 'float' ? figma.code`<Table variant="float" columns={[{ accessor: 'referrer', header: 'Referrer' }, { accessor: 'visitors', header: 'Visitors', align: 'right' }, { accessor: 'share', header: 'Share', align: 'right' }]} rows={rows} />` : figma.code`<Table variant="${variant}" columns={columns} rows={rows} />`,
+  example: figma.code`<Table${simple || variant}${compact} columns={columns} rows={rows}${footer} />`,
   imports: ["import { Table } from \"@kolkrabbi/kol-component\""],
   id: 'Table',
 }

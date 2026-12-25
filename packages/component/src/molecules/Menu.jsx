@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useLayoutEffect, use
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import Button from '../atoms/Button.jsx'
 import IconGlyph from '../utilities/IconGlyph.jsx'
-import { MenuDivider } from './MenuItem.jsx'
+import Divider from '../atoms/Divider.jsx'
 import { MenuList, MenuLabel } from './MenuList.jsx'
 import { PopoverPanel, usePopover, spend, OVERLAY } from '../utilities/Popover.jsx'
 import { TONE_VARS } from '../utilities/tone.js'
@@ -43,7 +43,7 @@ export const MenuHead = ({ avatar, label, className = '' }) => (
 )
 
 /**
- * MenuPanel — The box a MenuList stands in: its ground, corners, shadow and inside space.
+ * MenuPanel — The box a MenuList stands in. Its ground, corners, shadow and inside space.
  *
  * @param {'tertiary'|'sunken'|'primary'|'secondary'} [ground=tertiary] the menu's ground, one of four surfaces
  * @param {string} [className] on the box
@@ -88,7 +88,7 @@ const itemsOfGroups = (groups) => groups.flatMap((g, gi) => {
   ]
 })
 /** A radio group `{ group, value, onChange, rows }` becomes its heading and its radio rows, so search and the mark column see them. */
-const flatGroups = (rows) => rows?.flatMap((it, gi) => {
+export const flatGroups = (rows) => rows?.flatMap((it, gi) => {
   if (!it || !Array.isArray(it.rows) || it.group === undefined) return [it]
   return [
     ...(it.group ? [{ heading: it.group, key: it.key ?? `g${gi}` }] : []),
@@ -109,7 +109,7 @@ const PLACE = { 'bottom-start': 'bottom-start', 'bottom-end': 'bottom-end', 'lef
 const GAP = { 'left-start': 8, 'right-start': 8 }
 
 /**
- * Menu — A list of actions that opens from a button.
+ * Menu — Actions in a list that a button opens. A list of actions that opens from a button.
  *
  * Every list that floats over a trigger is this one: MenuDropdown, InputSuggest, ContextMenu and MenuBar draw it. Its look is
  * the theme's. Keys: the arrows move the lit row, Enter picks or opens a submenu, ArrowRight and ArrowLeft open and
@@ -127,6 +127,8 @@ const GAP = { 'left-start': 8, 'right-start': 8 }
  * @param {number} [offset=4] the gap to the trigger
  * @param {number} [minWidth] the least width
  * @param {Object} [search] `{ placeholder, empty }`: a field above the rows that filters them
+ * @param {boolean} [beside=true] a submenu opens beside its row; `false` opens it in place of the rows, for a menu with no room at its side
+ * @param {boolean|Object} [motion] the list's enter and leave, as PopoverPanel's
  * @param {ReactNode} [head] a node above the rows that stays while they scroll, such as `MenuHead`
  * @param {boolean} [open] open, when you keep the state
  * @param {boolean} [defaultOpen=false] opens on mount
@@ -145,7 +147,7 @@ const GAP = { 'left-start': 8, 'right-start': 8 }
 export function Menu({
   items, groups, onSelect, trigger, anchor, placement, align = 'start', minWidth, offset, defaultOpen = false,
   open: openProp, onOpenChange, onClose, stayOpen = false, closeOnSelect = true, fused = false, search, role = 'menu',
-  panelClassName = '', panelStyle, rootClassName, className = '', 'aria-label': ariaLabel, nested = false, head, size, ground,
+  panelClassName = '', panelStyle, rootClassName, className = '', 'aria-label': ariaLabel, nested = false, head, size, ground, beside, motion,
   children,
 }) {
   const [own, setOwn] = useState(defaultOpen)
@@ -209,8 +211,12 @@ export function Menu({
 
   const rootRef = useRef(null)
   const [ambient, setAmbient] = useState(null)
+  const [density, setDensity] = useState()
   useLayoutEffect(() => {
-    if (!open || !rootRef.current) return
+    if (!open) return
+    const from = rootRef.current ?? (a instanceof Element ? a : here.current)
+    setDensity(from?.closest('[data-density="phone"]') ? 'phone' : undefined)
+    if (!rootRef.current) return
     const cs = getComputedStyle(rootRef.current.firstElementChild ?? rootRef.current)
     const vars = {}
     for (const v of TONE_VARS) {
@@ -262,6 +268,8 @@ export function Menu({
   const onKeyDown = (e) => {
     if (e.key === 'Escape') return
     e.stopPropagation()
+    const back = e.key === 'ArrowLeft' && e.target.tagName !== 'INPUT' && panel.current?.querySelector('[data-menu-back] > button')
+    if (back) { e.preventDefault(); back.click(); return }
     if (e.key === 'ArrowLeft' && nested) { e.preventDefault(); setOpen(false); return }
     const live = liveRows()
     if (!live.length) return
@@ -299,18 +307,18 @@ export function Menu({
           {trigger({ open, props: { ...popover.getReferenceProps(), 'aria-pressed': undefined } })}
         </span>
       ) : !a && <span ref={here} hidden />}
-      {open && (
+      {(open || motion) && (
         <Root.Provider value={root ?? { close, closes: closeOnSelect }}>
-        <PopoverPanel popover={popover} panel={false} focus={false} lockScroll={!stayOpen} panelRef={mount}
+        <PopoverPanel popover={popover} panel={false} focus={false} motion={motion} lockScroll={!stayOpen} panelRef={mount}
           className={`kol-menu-panel${fused ? ' kol-menu-panel--fused' : ' w-max'}${size === 'sm' || size === 'md' || size === 'lg' ? ` kol-menu-panel--${size}` : ''}${ground ? ` kol-menu-panel--${ground}` : ''} outline-none ${panelClassName}`.replace(/\s+/g, ' ').trim()}
           style={{ ...ambient, ...(minWidth ? { minWidth } : null), ...panelStyle }}
           floatingProps={{
-            tabIndex: -1, 'aria-label': ariaLabel, 'data-menu-panel': '', 'data-side': popover.placement?.split('-')[0], 'data-overlay': 'menu', 'data-kolbox-overlay': 'menu', 'data-kolbox-menu': '',
+            tabIndex: -1, 'aria-label': ariaLabel, 'data-menu-panel': '', 'data-density': density, 'data-side': popover.placement?.split('-')[0], 'data-overlay': 'menu', 'data-kolbox-overlay': 'menu', 'data-kolbox-menu': '',
             onKeyDown, onPointerMove, onScroll: measure,
           }}>
           <div role="none" className="flex flex-col gap-[var(--kol-menu-gap,var(--kol-spacing-0-5))] min-h-0" onClick={(e) => { const item = e.target.closest('[data-menu-item]'); if (!item || item.hasAttribute('data-stay')) return; if (item.hasAttribute('data-close') || closeOnSelect) close() }}>
             {head != null && <div data-menu-head="" className="kol-menu-head sticky z-[1] shrink-0">{head}</div>}
-            <MenuList items={rows} search={search} onSelect={onSelect}>
+            <MenuList items={rows} beside={beside} search={search} onSelect={onSelect}>
               {typeof children === 'function' ? children({ close }) : children}
             </MenuList>
             {more && <MenuScroll panel={panel} />}
@@ -357,7 +365,7 @@ export function MenuFilter({ groups = [], onPick, active = [], onRemove, onClear
             </div>
           ))}
           {active.length > 1 && onClear && <MenuList items={[{ key: 'clear', rowClass: rowCls, label: 'Clear all', onClick: onClear }]} />}
-          <MenuDivider className="kol-menu-rule" />
+          <Divider ink="oq" className="kol-menu-rule" />
         </>
       )}
     </Menu>

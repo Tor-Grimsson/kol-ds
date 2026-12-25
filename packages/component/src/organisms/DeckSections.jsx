@@ -8,7 +8,7 @@ import LabeledControl from '../molecules/LabeledControl.jsx'
 import TabsRow from '../molecules/TabsRow.jsx'
 import { ModalDialog } from '../molecules/Modal.jsx'
 import { Tooltip } from '../utilities/Popover.jsx'
-import ColorPickerPopover from './ColorPickerPopover.jsx'
+import PickerFill from './PickerFill.jsx'
 import {LabeledControlSection } from './SettingsPanel.jsx'
 
 const WEIGHTS = [200, 300, 400, 500, 600, 700, 800].map((w) => ({ value: w, label: String(w) }))
@@ -45,7 +45,7 @@ function Colour({ engine, label, value, onChange, clearable = false }) {
   const hex = hexOf(engine, value)
   return (
     <div className="min-w-0 flex-1">
-      <ColorInputRow joined picker={ColorPickerPopover} clearable={clearable} label={label} value={hex} resolved={hex} opacity={null}
+      <ColorInputRow joined picker={PickerFill} clearable={clearable} label={label} value={hex} resolved={hex} opacity={null}
         onChange={(v) => onChange(v ? toHex(v) : undefined)} />
     </div>
   )
@@ -63,7 +63,7 @@ function ColourDropdown({ engine, label, value, deck, onChange }) {
     <span ref={at} className="flex min-w-0 flex-1">
       <MenuDropdown fused={false} ariaLabel={label} className="min-w-0 flex-1" options={options} value={value} data-bg-colour
         onChange={(v) => (v === '__custom' ? setCustom(true) : onChange(v))} />
-      <ColorPickerPopover variant="panel" anchor={at} open={custom} onClose={() => setCustom(false)} placement="bottom-start" color={hexOf(engine, value)}
+      <PickerFill anchor={at} open={custom} onClose={() => setCustom(false)} placement="bottom-start" color={hexOf(engine, value)}
         onChange={({ value: v }) => v && onChange(toHex(v))} />
     </span>
   )

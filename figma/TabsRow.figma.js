@@ -1,21 +1,14 @@
-// url=https://www.figma.com/design/n48kE2bJtrFjl7wxst30xH/library--kol-ds-ui?node-id=9-123
+// url=https://www.figma.com/design/pkH8n7uJB7rIZltD92GtFk/kol-ds-ui--library?node-id=51-19339
 // source=packages/component/src/molecules/TabsRow.jsx
 // component=TabsRow
 import figma from 'figma'
 
 const instance = figma.selectedInstance
-const variant = instance.getEnum('variant', { "underline": "underline", "chip": "chip", "text": "text", "track": "track" })
-const type = instance.getEnum('type', { "mono": "mono", "sans": "sans", "mono-light": "mono-light" })
-const size = instance.getEnum('sm', { "false": "md", "true": "sm" })
-// tabs: the `tabs` slot holds Tab instances (Tab.figma.js) or the Button / Button float the row renders (W10.2)
-const xt = variant === 'underline' && type !== 'mono' ? ` type="${type}"` : ''
+// stacked left the code on 2026-12-25 and the master still draws it: its example is the plain row
+const variant = instance.getEnum('variant', { "underline": ' variant="underline"', "chip": ' variant="chip"', "text": ' variant="text"', "track": ' variant="track"', "stacked": '' })
 
 export default {
-  example: variant === 'kolbox' ? figma.code`<TabsRow variant="track" size="${size}" tabs={tabs} value={tab} onChange={setTab} />`
-    : variant === 'float' && size === 'xs' ? figma.code`<TabsRow variant="float" size="xs" tabs={[{ id: 'design', label: 'Design' }, { id: 'animate', label: 'Animate' }]} value={tab} onChange={setTab} />`
-    : variant === 'float' && size === 'lg' ? figma.code`<TabsRow variant="float" size="lg" surface="solid" tabs={[{ id: 'tasks', label: 'Tasks', icon: 'checklist', count: 5 }, …]} value={tab} onChange={setTab} trailing={actions} />`
-    : variant === 'float' && size === 'sm' ? figma.code`<TabsRow variant="float" size="sm" tabs={tabs} value={tab} onChange={setTab} />`
-    : figma.code`<TabsRow variant="${variant}"${xt} tabs={tabs} value={tab} onChange={setTab} />`,
+  example: figma.code`<TabsRow${variant} tabs={tabs} value={tab} onChange={setTab} />`,
   imports: ["import { TabsRow } from \"@kolkrabbi/kol-component\""],
   id: 'TabsRow',
 }

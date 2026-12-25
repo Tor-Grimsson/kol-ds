@@ -3,7 +3,7 @@ title: Chassis
 type: reference
 status: active
 created: 2026-12-15
-updated: 2026-12-16
+updated: 2026-12-25
 description: The app frame that began in fxr
 aliases:
   - chassis
@@ -48,7 +48,7 @@ fxr is the origin (ARCHITECTURE §12). Its files are under `kol-fxr/src/editor/`
 
 | Region | What it is for | What goes in | What never does | KOL part | fxr's file |
 |---|---|---|---|---|---|
-| Home | The app's file system, its first screen | Every file and every place in the app | The switcher, a tool, a setting | `CatalogHome` (kol-shell), on `CatalogPage browser` | `pages/Home.jsx` |
+| Home | The app's file system, its first screen | Every file and every place in the app | The switcher, a tool, a setting | `CatalogHome` (kol-shell), on `CatalogFrame` | `pages/Home.jsx` |
 | Home rail | Getting to a place | The title as the main menu, the search field, the places, Settings last, Starred, the account at the foot, the theme toggle at the head's right (`useThemeAction`, kol-shell) | A second rail beside it, a control that changes the page | `HomeRail` (kol-component) | `pages/Home.jsx` |
 | Top bar | Where you are, and making a new file | Back, Forward, the path, the create buttons, a field that searches this place alone | Filters, settings, a search of everything | `BrowserTopBar` (kol-shell), as `CatalogHome`'s `topBar` | `home/BrowserTopBar.jsx` |
 | List row | Narrowing and ordering what Home lists | The count or the tabs at the left; the app's filters, the sort, grid or list at the right | A search field, a create button | `BrowseBar`, `BrowseControls` (kol-shell), as `CatalogHome`'s `controls` | `pages/Home.jsx` |
@@ -61,7 +61,7 @@ fxr is the origin (ARCHITECTURE §12). Its files are under `kol-fxr/src/editor/`
 | Search | Reaching anything by name | The field on Home's rail and its panel, the results in the canvas, a place's own field in the top bar, ⌘K | Two searches that answer differently, being the only way to a thing | `useSearch`, `SearchPopover`, `CommandOverlay` (kol-component), `CatalogSearch` (kol-shell) | `search/ModalSearchHost.jsx` |
 | Windows | Work that floats over a live canvas | Settings, shortcuts, one effect, one generator | An address; a window is never a page | `HubSettingsRail frame="window"`, `ShortcutsOverlay`, `PopoverPanel` | `shell/windows/WindowSettings.jsx` |
 | Main menu | Every command, from the mark | Home, Actions, the screen's own menus, Settings | A row that repeats the rail beside it | `Menu`, `MenuTrigger` (kol-component) | `ui/MenuMain.jsx` |
-| Phone | The same app under 768 | Home's rail over its list; a bottom bar in place of the switcher | The switcher, two rails side by side | `AppFloatNav` (kol-shell) | `app/PhoneNav.jsx`, `app/GateNarrow.jsx` |
+| Phone | The same app under 768 | Home's rail over its list; a bottom bar in place of the switcher | The switcher, two rails side by side | `PhoneNav` (kol-shell) | `app/PhoneNav.jsx`, `app/GateNarrow.jsx` |
 | Signed out | What an open app shows before sign-in | The app's mark and name, Sign in once, a hero with one picture and one action, the header and the hero filling the first screen, the app's screens to step through below | The app itself, a second Sign in | `AppLanding` and `DemoBar` (kol-shell) | `landing/Landing.jsx` |
 | Sign in | Getting in | A locked app's full page or an open app's window, over one account connection | A password in `modal.prompt` | `SignInPage`, `WindowSignIn`, `useSession` (kol-shell): [[31-sign-in\|Sign-in]] | `app/WindowSignIn.jsx` |
 

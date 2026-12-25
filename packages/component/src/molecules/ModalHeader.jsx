@@ -7,10 +7,26 @@ const HEAD = 'flex items-center px-3 kol-mono-16 text-oq-80'
 const isSrc = (a) => /[/.:]/.test(a)
 const WINDOW = ['meta', 'nav', 'onMinimise', 'onClose']
 
+function SettingsHeader({ title, kind, actions, onClose, className = '' }) {
+  return (
+    <header className={`flex items-center gap-4 h-[60px] shrink-0 pl-6 pr-[15px] border-b border-ui-line ${className}`.trim()}>
+      <h2 className="text-[14px] font-semibold leading-none">{title}</h2>
+      {kind && <span className="text-[11px] text-oq-64 leading-none mt-px">{kind}</span>}
+      <div className="ml-auto flex items-center gap-4">
+        {actions}
+        {onClose && <button type="button" aria-label="Close" onClick={onClose}
+          className="ml-3 size-7 inline-flex items-center justify-center rounded-md text-[20px] leading-none text-oq-64 hover:text-(--kol-fg-96) hover:bg-(--kol-oq-08) kol-press">×</button>}
+      </div>
+    </header>
+  )
+}
+
 /**
- * ModalHeader — The top row of a menu or a window: a picture or an icon and a title, or a window's name, its facts and the close.
+ * ModalHeader — The top row of a menu or window. The top row of a menu or a window: a picture or an icon and a title, or a window's name, its facts and the close.
  *
+ * @param {'settings'}       [variant]     a settings window's header: 60 high over a rule, the title, its `kind`, the actions and the close
  * @param {ReactNode}        title         the title
+ * @param {ReactNode}        [kind]        `settings`: the quiet second text beside the title
  * @param {string|ReactNode} [avatar]      a picture's address, initials, or a node
  * @param {string}           [icon]        one of your icons, when there is no avatar
  * @param {ReactNode}        [actions]     controls at the right
@@ -22,6 +38,7 @@ const WINDOW = ['meta', 'nav', 'onMinimise', 'onClose']
  * @param {string}           [className]   extra classes
  */
 export default function ModalHeader(props) {
+  if (props.variant === 'settings') return <SettingsHeader {...props} />
   const { title, avatar, icon, actions, onClick, meta, nav, onMinimise, onClose, className = '' } = props
   if (avatar == null && !onClick && WINDOW.some((k) => k in props)) {
     return (

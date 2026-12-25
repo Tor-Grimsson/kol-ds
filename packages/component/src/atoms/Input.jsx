@@ -8,7 +8,7 @@ import Kbd from './Kbd.jsx'
 import { warnOnce } from './buttonOldNames.jsx'
 
 /**
- * Input — A field for one line of text or a number.
+ * Input — A field for one line of text. A field for one line of text or a number.
  *
  * @param {string}                                                      [value]               the text
  * @param {Function}                                                    [onChange]            called with the event on every key

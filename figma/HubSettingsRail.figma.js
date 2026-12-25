@@ -1,4 +1,4 @@
-// url=https://www.figma.com/design/n48kE2bJtrFjl7wxst30xH/library--kol-ds-ui?node-id=395-20610
+// url=https://www.figma.com/design/pkH8n7uJB7rIZltD92GtFk/kol-ds-ui--library?node-id=51-49388
 // source=packages/shell/src/HubSettingsRail.jsx
 // component=HubSettingsRail
 import figma from 'figma'

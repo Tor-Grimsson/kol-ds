@@ -10,7 +10,7 @@ import ControlSlider from '../molecules/ControlSlider.jsx'
 import TabsRow from '../molecules/TabsRow.jsx'
 import ToggleGroup from '../molecules/ToggleGroup.jsx'
 import { PopoverPanel, Tooltip } from '../utilities/Popover.jsx'
-import { PopoverSolid } from './PopoverPaint.jsx'
+import PickerFill from './PickerFill.jsx'
 import { RailAct, RailStrokeLine } from './RailSections.jsx'
 import { LabeledControlSection } from './SettingsPanel.jsx'
 
@@ -107,7 +107,7 @@ function Row({ label, children }) {
 }
 
 /**
- * Stroke — An outline's colour, weight and position, and its settings window.
+ * Stroke — An outline's colour, weight and position. And its settings window.
  *
  * A section of an editor's rail. The settings button opens style, width profile, end points, join and miter angle;
  * with `value.mode`, tabs for Basic, Dynamic and Brush. Every change comes back as one small part, such as
@@ -133,7 +133,7 @@ function StrokeRail({ value = {}, onChange, brushes }) {
   const align = value.align ?? 'center'
   return (
     <LabeledControlSection variant="editor" label="Stroke">
-      <ColorInputRow joined picker={PopoverSolid} label="Stroke" value={value.color ?? ''} opacity={value.opacity ?? 100}
+      <ColorInputRow joined picker={PickerFill} label="Stroke" value={value.color ?? ''} opacity={value.opacity ?? 100}
         onChange={(color) => onChange?.({ color })} onOpacity={(opacity) => onChange?.({ opacity })} />
       <RailStrokeLine lineRef={line} canAlign positions={ALIGNS}
         layer={{ type: 'rect', strokeWidth: value.weight ?? 1, strokeAlign: align }}

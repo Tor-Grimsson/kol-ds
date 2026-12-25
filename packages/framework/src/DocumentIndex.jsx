@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { FileQuickLook, SectionText, KIND_LABEL, Table } from '@kolkrabbi/kol-component'
+import { MediaViewer, SectionText, KIND_LABEL, Table } from '@kolkrabbi/kol-component'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import IndexCard from './IndexCard.jsx'
 
@@ -21,7 +21,8 @@ export default function DocumentIndex({ rows, title, lede, onNavigate, variant =
       {variant === 'table'
         ? <ContentsTable index={index} onNavigate={onNavigate} columns={columns} accent={accent} caption={title ?? 'Contents'} />
         : <Contents index={index} onNavigate={onNavigate} />}
-      <FileQuickLook
+      <MediaViewer
+        variant="window"
         files={files.map((f) => ({ key: f.file.split('?')[0], name: f.title, url: f.file, type: f.kind === 'image' ? 'image/' : undefined }))}
         index={open}
         onIndex={setOpen}

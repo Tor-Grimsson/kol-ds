@@ -41,7 +41,7 @@ const level = (objects, prefix) => {
 const date = (v) => (v ? String(v).slice(0, 10) : '')
 
 /**
- * Files — Files and folders as columns, rows or a grid, from one flat list of keys.
+ * Files — Files and folders in three layouts. Files and folders as columns, rows or a grid, from one flat list of keys.
  *
  * Every folder is solid. The rows are Tree's rows with a date and a size; the grid is MediaTile; the columns are ColumnBrowser.
  *

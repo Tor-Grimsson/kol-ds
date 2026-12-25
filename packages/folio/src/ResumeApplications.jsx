@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { Button, MenuDropdown, EmptyState, Input, LabeledControl, Badge, SectionText, Table, Checkbox } from '@kolkrabbi/kol-component'
-import { KIT_PAGES, KIT_PAGE_IDS, TREATMENTS } from '@kolkrabbi/kol-resume'
+import { KIT_PAGES, KIT_PAGE_IDS, TREATMENTS } from './resume/index.js'
 import ResumeKit from './ResumeKit.jsx'
 import ResumePdf from './ResumePdf.jsx'
 import { client } from './client.js'

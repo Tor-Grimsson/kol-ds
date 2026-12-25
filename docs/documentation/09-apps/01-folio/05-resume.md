@@ -47,7 +47,7 @@ A shelf called `resume` in `library`; without one there is no Resume. `'resume'`
 
 ## Parts
 
-kol-resume's parts. How a resume is drawn is written in kol-branding: `docs/documentation/04-brand-compositions/04-resume.md`.
+The resume builder's parts, in kol-folio since 0.18.0 (`@kolkrabbi/kol-folio/resume`, moved from kol-branding's kol-resume 2026-12-21). How a resume is drawn is written in kol-branding: `docs/documentation/04-brand-compositions/04-resume.md`.
 
 ## Keys
 

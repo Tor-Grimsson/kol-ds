@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import Button from '../atoms/Button.jsx'
 import TabsRow from '../molecules/TabsRow.jsx'
-import WindowPane from './WindowPane.jsx'
+import { PopoverPanel } from '../utilities/Popover.jsx'
 
 function PhotoFile({ layer, engine }) {
   const { patch, stillToDataUrl, saveClip, ensureWebcam, pickMedia } = engine
@@ -95,9 +95,9 @@ function AudioInput({ engine }) {
 export default function WindowFile({ onClose, engine }) {
   const { layer } = engine
   return (
-    <WindowPane title="File" name="file" onClose={onClose}>
+    <PopoverPanel variant="window" title="File" name="file" onClose={onClose}>
       {layer?.type === 'photo' ? <PhotoFile layer={layer} engine={engine} /> : <SettingsFile engine={engine} />}
       <AudioInput engine={engine} />
-    </WindowPane>
+    </PopoverPanel>
   )
 }

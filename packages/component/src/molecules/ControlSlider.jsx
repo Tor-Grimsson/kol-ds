@@ -7,7 +7,7 @@ import { warnOnce } from '../utilities/Lights.jsx'
 const HANDLE = { sm: 12, lg: 16 }
 
 /**
- * ControlSlider — A track to pick a number, or a range, between two ends.
+ * ControlSlider — A track to pick a number on. A track to pick a number, or a range, between two ends.
  *
  * Only the track: a ControlGroup puts the value beside it, a LabeledControl the words. Arrow keys move it one step, and Alt and a
  * press put it back. A ControlSliderGroup is the same with marks beside the track.

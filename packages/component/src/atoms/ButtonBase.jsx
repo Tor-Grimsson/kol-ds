@@ -2,7 +2,7 @@ import { isValidElement } from 'react'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 
 /**
- * ButtonBase — What everything you press stands on: the press, the hover, the focus ring and the disabled state.
+ * ButtonBase — What everything you press stands on. The press, the hover, the focus ring and the disabled state.
  *
  * Button, the rows and the tabs are drawn on it. It has no size, padding, alignment or color: the part sets those, and
  * gives its hover colors as `--kol-press-hover-bg` and `--kol-press-hover-fg`.

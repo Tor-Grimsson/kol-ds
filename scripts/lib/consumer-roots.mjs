@@ -17,9 +17,12 @@ export const DEV = join(homedir(), 'dev/projects')
 
 export const SKIP_DIRS = new Set(['node_modules', 'dist', '.git', '.vite', 'build', '.next', 'coverage', '_local', '_tmp', '_parked', 'src-tauri'])
 
+/* Repos frozen on the versions they have pinned (his ruling in each): they follow no release, so nothing waits on them. */
+export const FROZEN = new Set(['kol-atlas'])
+
 export function consumerRoots(who) {
   const roots = readdirSync(DEV)
-    .filter((d) => d.startsWith('kol-') && d !== 'kol-ds-ui' && statSync(join(DEV, d)).isDirectory())
+    .filter((d) => d.startsWith('kol-') && d !== 'kol-ds-ui' && !FROZEN.has(d) && statSync(join(DEV, d)).isDirectory())
     .sort()
     .map((path) => ({ path, kind: 'app', abs: join(DEV, path) }))
   if (!existsSync(join(DEV, 'kol-website')) || roots.length < 2) {

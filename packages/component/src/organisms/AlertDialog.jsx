@@ -5,7 +5,7 @@ import ModalShell from '../molecules/ModalShell.jsx'
 import { openLayer, pushLayer, popLayer, isTopLayer } from '../utilities/layerStack.js'
 
 /**
- * AlertDialog — A window that asks before something happens and waits for the answer.
+ * AlertDialog — A window that asks and waits. A window that asks before something happens and waits for the answer.
  *
  * @param {boolean}   open               shown or not
  * @param {ReactNode} title              the question

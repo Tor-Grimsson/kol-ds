@@ -49,7 +49,7 @@ The frame's own rules are on [[../../04-compositions/29-chassis|Chassis]].
 
 ## Parts
 
-`ReaderPage`, `MarkdownBody`, `CodeBlock`, `FileQuickLook`. A brand book draws with kol-styleguide.
+`ReaderPage`, `MarkdownBody`, `CodeBlock`, `MediaViewer`. A brand book draws with kol-styleguide.
 
 ## Keys
 

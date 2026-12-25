@@ -1,13 +1,64 @@
-import { useEffect, useRef, useState } from 'react'
-import { ContentCard, FolderCard, SectionText } from '@kolkrabbi/kol-component'
-import CatalogGrid from './CatalogGrid.jsx'
-import CatalogPage from './CatalogPage.jsx'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { Rail, SectionText, useMediaQuery } from '@kolkrabbi/kol-component'
+import CatalogListing from './CatalogListing.jsx'
 import { BrowseBar, BrowseControls } from './BrowseControls.jsx'
+import { BrowserMenuContext } from './browserMenu.js'
+
+let arriving = null
+
+/**
+ * CatalogFrame — The frame a file browser stands in. A rail beside the page.
+ *
+ * CatalogHome is drawn in it. Use it on its own for a page beside the same rail that is not a listing of files. Under 768
+ * the page comes first and the rail opens from BrowserTopBar's Menu button; a tap on a row in it closes it and goes to the
+ * top of the page.
+ *
+ * @param {ReactNode} [sidebar]     the rail
+ * @param {boolean}   [home=false]  under 768 the rail stays in the column over the page, as on a home screen
+ * @param {ReactNode} children      the page
+ * @param {string}    [className]   extra classes
+ */
+export function CatalogFrame({ sidebar, home = false, children, className = '' }) {
+  const phone = useMediaQuery('(max-width: 767px)')
+  const railed = phone && !home && !!sidebar
+  const [open, setOpen] = useState(false)
+  const frame = useRef(null)
+  const main = useRef(null)
+  const menu = useMemo(() => (railed ? { open, onOpen: () => setOpen(true) } : null), [railed, open])
+  useEffect(() => { if (!railed) setOpen(false) }, [railed])
+  const met = useRef(null)
+  const toTop = () => {
+    frame.current.scrollTop = 0
+    main.current.scrollTop = 0
+    ;(railed ? main : frame).current.focus({ preventScroll: true })
+  }
+  useEffect(() => {
+    if (!arriving || arriving.from === location.href || met.current === arriving) return
+    met.current = arriving
+    toTop()
+  })
+  const onTap = (e) => {
+    const row = phone && !main.current?.contains(e.target) && e.target.closest?.('.kol-nav-row, [role="menuitem"]')
+    if (!row) return
+    const tap = arriving = { from: location.href }
+    setTimeout(() => { if (arriving === tap) arriving = null }, 1000)
+    setOpen(false)
+    if (row.getAttribute('aria-current') === 'page') requestAnimationFrame(toTop)
+  }
+  return (
+    <BrowserMenuContext.Provider value={menu}>
+      <div ref={frame} tabIndex={phone && !railed ? -1 : undefined} className={`kol-catalog-page--browser flex h-full overflow-hidden max-md:flex-col max-md:overflow-y-auto max-md:outline-none ${className}`.trim()} data-browser onClickCapture={onTap}>
+        {railed ? <Rail open={open} onClose={() => setOpen(false)} side="left">{sidebar}</Rail> : sidebar}
+        <main ref={main} tabIndex={railed ? -1 : undefined} className={`flex min-w-0 flex-1 flex-col ${railed ? 'outline-none' : 'max-md:contents'}`} data-browser-main>{children}</main>
+      </div>
+    </BrowserMenuContext.Provider>
+  )
+}
 
 /* taxonomy-ok: organism — a whole page: the file browser beside its rail, its head, and the listing with its selection */
 /**
  * CatalogHome — An app's Home file browser. an app's Home, the file browser, from kol-fxr's `editor/pages/Home.jsx` (kol-ds-ui
- * plan-2026-12-09-fxr-forks-home 3.13): `CatalogPage browser` with the host's `sidebar` and `topBar`; then the head,
+ * plan-2026-12-09-fxr-forks-home 3.13): a `CatalogFrame` with the host's `sidebar` and `topBar`; then the head,
  * a list's 24 row (`listTop`: the `lead` at its left, the `filters` at its right) or the title row (`title`, the host's
  * `glyph`, or the `mark` in its 40 square with a `tag` after the name; `titleMenu`; the `filters` at the right); then the
  * listing, the `cards` on the grid (a `folder` card is a FolderCard) or the host's `list`.
@@ -40,86 +91,8 @@ export default function CatalogHome({
   view = 'grid', cards = [], cardProps = {}, list, gridClassName,
   selected = new Set(), onSelect, scope, dragType, draggable = false, onDropFolder, onDelete, children,
 }) {
-  const sel = selected
-  const setSel = (next) => onSelect?.(next)
-  const last = useRef(null)
-  const boxRef = useRef(null)
-  const [band, setBand] = useState(null)
-  const [dropOver, setDropOver] = useState(null)
-  useEffect(() => { last.current = null }, [scope])
-  const ids = cards.map((f) => f.id)
-  const itemOf = (t) => t?.closest?.('[data-file-card], [data-file-row]')
-  const idOf = (el) => el.getAttribute('data-file-card') ?? el.getAttribute('data-file-row')
-  const pick = (id, e) => {
-    if (e.shiftKey && last.current && ids.includes(last.current)) {
-      const a = ids.indexOf(last.current), b = ids.indexOf(id)
-      setSel(new Set(ids.slice(Math.min(a, b), Math.max(a, b) + 1)))
-      return
-    }
-    last.current = id
-    if (e.metaKey || e.ctrlKey) { const n = new Set(sel); if (n.has(id)) n.delete(id); else n.add(id); setSel(n) }
-    else setSel(new Set([id]))
-  }
-  const onMenu = cardProps.onMenu && ((f, e) => {
-    if (!sel.has(f.id)) { setSel(new Set([f.id])); last.current = f.id }
-    cardProps.onMenu(f, e)
-  })
-  const verbs = { ...cardProps, ...(onMenu ? { onMenu } : {}) }
-  const onBoxClick = (e) => {
-    if (e.target.closest('button, input')) return
-    const el = itemOf(e.target)
-    if (el) { const id = idOf(el); if (el.hasAttribute('data-file-row') || cards.find((f) => f.id === id)?.folder) pick(id, e) }
-    else if (!band?.moved) setSel(new Set())
-  }
-  const onBoxDown = (e) => {
-    if (e.button !== 0 || itemOf(e.target) || e.target.closest('button, input')) return
-    const x0 = e.clientX, y0 = e.clientY
-    const before = e.metaKey || e.ctrlKey || e.shiftKey ? new Set(sel) : new Set()
-    const els = [...(boxRef.current?.querySelectorAll('[data-file-card], [data-file-row]') ?? [])]
-    const move = (m) => {
-      const r = { left: Math.min(x0, m.clientX), top: Math.min(y0, m.clientY), right: Math.max(x0, m.clientX), bottom: Math.max(y0, m.clientY) }
-      if (r.right - r.left < 3 && r.bottom - r.top < 3) return
-      setBand({ ...r, moved: true })
-      const hit = new Set(before)
-      els.forEach((el) => { const b = el.getBoundingClientRect(); if (b.left < r.right && b.right > r.left && b.top < r.bottom && b.bottom > r.top) hit.add(idOf(el)) })
-      setSel(hit)
-    }
-    const up = () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); setTimeout(() => setBand(null)) }
-    window.addEventListener('pointermove', move)
-    window.addEventListener('pointerup', up)
-  }
-  const onBoxDragStart = (e) => {
-    const el = itemOf(e.target)
-    if (!el || !dragType) return
-    const id = idOf(el)
-    const moving = sel.has(id) ? [...sel] : [id]
-    if (!sel.has(id)) setSel(new Set([id]))
-    e.dataTransfer.setData(dragType, JSON.stringify(moving))
-    e.dataTransfer.effectAllowed = 'move'
-  }
-  const folderCardOf = (e) => { const el = onDropFolder && dragType && e.dataTransfer.types.includes(dragType) && itemOf(e.target); return el ? idOf(el) : null }
-  const onBoxDragOver = (e) => { const id = folderCardOf(e); if (!id) return; e.preventDefault(); e.dataTransfer.dropEffect = 'move'; setDropOver(id) }
-  const onBoxDrop = (e) => { const id = folderCardOf(e); setDropOver(null); if (!id) return; e.preventDefault(); onDropFolder(JSON.parse(e.dataTransfer.getData(dragType)), id) }
-  useEffect(() => {
-    boxRef.current?.querySelectorAll('[data-file-card], [data-file-row]').forEach((el) => {
-      const id = idOf(el)
-      el.toggleAttribute('data-selected', sel.has(id))
-      el.toggleAttribute('data-drop-over', dropOver === id)
-      el.draggable = draggable
-    })
-  })
-  useEffect(() => {
-    const on = (e) => {
-      if (!['Delete', 'Backspace'].includes(e.key) || !sel.size || !onDelete || e.target.closest?.('input, textarea, [contenteditable]')) return
-      e.preventDefault()
-      onDelete([...sel])
-    }
-    window.addEventListener('keydown', on)
-    return () => window.removeEventListener('keydown', on)
-  })
-
   return (
-    <CatalogPage browser sidebar={sidebar}>
+    <CatalogFrame sidebar={sidebar}>
       {topBar}
       {listTop ? (
         <BrowseBar lead={lead} view={view} {...controls}>{filters}</BrowseBar>
@@ -131,14 +104,9 @@ export default function CatalogHome({
           actions={controls || filters ? <>{controls && <BrowseControls view={view} {...controls} />}{filters}</> : undefined}
         />
       )}
-      <div ref={boxRef} className="relative flex min-h-0 flex-1 flex-col [&_[data-file-card][data-selected]]:border-accent-primary [&_[data-file-card][data-selected]]:outline-1 [&_[data-file-card][data-selected]]:outline-accent-primary [&_[data-file-card][data-selected]]:outline-solid [&_[data-file-card][data-drop-over]]:border-accent-primary [&_[data-file-card][data-drop-over]]:bg-accent-tint [&_[data-file-row][data-selected]]:bg-accent-tint"
-        onClick={onBoxClick} onPointerDown={onBoxDown} onDragStart={onBoxDragStart} onDragOver={onBoxDragOver} onDragLeave={() => setDropOver(null)} onDrop={onBoxDrop} data-file-box>
-        {view === 'grid'
-          ? <CatalogGrid browser className={gridClassName}>{cards.map((f) => (f.folder ? <FolderCard key={f.id} folder={f} {...verbs} /> : <ContentCard key={f.id} file={f} fit="cover" selected={sel.has(f.id)} onSelect={(x, e) => pick(x.id, e)} {...verbs} />))}</CatalogGrid>
-          : list?.(verbs)}
-        {band?.moved && <div aria-hidden className="pointer-events-none fixed z-30 border border-accent-primary bg-accent-tint" style={{ left: band.left, top: band.top, width: band.right - band.left, height: band.bottom - band.top }} data-select-band />}
-      </div>
+      <CatalogListing view={view} cards={cards} cardProps={cardProps} list={list} gridClassName={gridClassName}
+        selected={selected} onSelect={onSelect} scope={scope} dragType={dragType} draggable={draggable} onDropFolder={onDropFolder} onDelete={onDelete} />
       {children}
-    </CatalogPage>
+    </CatalogFrame>
   )
 }

@@ -1,7 +1,7 @@
 /* taxonomy-ok: atom — one line of the float's mono role */
 
 /**
- * Timecode — Where the playhead is, and how long the whole thing runs.
+ * Timecode — Where the playhead is. And how long the whole thing runs.
  *
  * @param {string} current  the position, "00:04:12"
  * @param {string} [total]  the length, "00:12:00"; unset, the position alone

@@ -4,7 +4,7 @@ const counted = (n, one, many) => `${n} ${n === 1 ? one : many}`
 const tally = (folders, files, bytes) => [folders ? counted(folders, 'folder', 'folders') : null, counted(files ?? 0, 'file', 'files'), bytes != null ? formatSize(bytes) : null].filter(Boolean).join(', ')
 
 /**
- * FolderCount — Where you are and what is there, in two lines: the folders, files and size here, then the whole of the place you are in.
+ * FolderCount — Where you are and what is there. In two lines: the folders, files and size here, then the whole of the place you are in.
  *
  * @param {number}    [folders]   the folders here; none writes no folder count
  * @param {number}    files       the files here

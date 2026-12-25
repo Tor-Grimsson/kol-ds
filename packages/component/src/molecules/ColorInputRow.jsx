@@ -30,7 +30,7 @@ import { usePopover, PopoverPanel, Tooltip } from '../utilities/Popover.jsx'
  *                   row from a flex row to the fixed 4-column grid
  *                   (24px / label / token / input).
  *
- *   picker        — ColorPickerPopover, handed in (a molecule cannot import the
+ *   picker        — PickerFill, handed in (a molecule cannot import the
  *                   organism): the swatch opens its square and hue, with the
  *                   refs grid and Theme / None in its footer (kol-fxr's
  *                   ColorField, plan-2026-12-08-ds-owns-the-ui 3.7). Wins over
@@ -54,7 +54,7 @@ import { usePopover, PopoverPanel, Tooltip } from '../utilities/Popover.jsx'
  *   onChange        — (next: string | null) => void — '#'+UPPER hex on a hex
  *                     commit or a picker drag, entry.value on a palette pick,
  *                     autoValue on Theme, null on None
- *   picker          — the ColorPickerPopover component (see Modes)
+ *   picker          — the PickerFill component (see Modes)
  *   inline          — the Labs order, or with hideLabel the paint bar (see Modes)
  *   label           — row label (kol-helper-12); also prefixes aria-labels
  *   hideLabel       — suppress the visible label (aria keeps it)
@@ -138,6 +138,7 @@ function ColorInputRowDefault({
   const swatchCell = Picker ? (
     <span className={`inline-flex items-center shrink-0${inBar ? ' -ml-[var(--kol-input-px,12px)] -my-[var(--kol-input-py,3px)]' : ''}`}>
       <Picker
+        variant="hex"
         color={/^#[0-9a-f]{6}/i.test(displayHex ?? '') ? displayHex.slice(0, 7) : '#808080'}
         onChange={(hex) => onChange?.(hex.slice(0, 7))}
         alpha={false}
@@ -337,8 +338,8 @@ function ColorInputRowJoined({ size = 'xs', label, value, resolved, onChange, on
   const anchor = useMemo(() => ({
     getBoundingClientRect() {
       const sw = swatchRef.current?.getBoundingClientRect()
-      const rail = swatchRef.current?.closest('[data-rail]')?.getBoundingClientRect()
-      return rail ? { left: rail.left, right: rail.left, top: sw.top, bottom: sw.top } : sw
+      const field = swatchRef.current?.closest('[data-fill-row]')?.getBoundingClientRect()
+      return field ? { left: field.left, right: field.left, top: field.top, bottom: field.top } : sw
     },
     contains: (t) => !!swatchRef.current?.contains(t),
   }), [])
@@ -372,7 +373,6 @@ function ColorInputRowJoined({ size = 'xs', label, value, resolved, onChange, on
   )
   const picker = !onSwatch && Picker && (
         <Picker
-          variant="panel"
           anchor={anchor}
           open={picking}
           onClose={() => setPicking(false)}

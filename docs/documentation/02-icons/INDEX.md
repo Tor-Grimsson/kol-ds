@@ -32,7 +32,7 @@ related:
 | [[01-inventory\|Icon inventory]] | Every name in the four sets, by group |
 | [[02-loader\|Icon loader]] | The `<IconLoader>` component and the packaged set |
 | [[03-custom\|Custom icons]] | `registerIcons`, the retired legacy trees, the promotion loop |
-| [[04-authoring\|Authoring an icon]] | The keyline guide and `<Graphic>` |
+| [[04-authoring\|Authoring an icon]] | The keyline guide |
 | [[06-survey\|Icon survey]] | Every repeating shape, the bases the workshop builds, the duplicates decided |
 
 **Five pages beside the index** (2026-08-01; the survey 2026-11-21; app icons, 2026-10-09, left with the identity marks for kol-branding 2026-12-05) — the chapter minimum is three.

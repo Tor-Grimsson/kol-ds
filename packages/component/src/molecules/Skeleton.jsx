@@ -1,5 +1,5 @@
 /**
- * Skeleton — A soft shape that stands in for something still loading.
+ * Skeleton — A soft shape for something still loading.
  *
  * @param {string} [className]  its size and shape, such as `h-4 w-40` or `size-10 rounded-full`
  * @param {Object} [style]

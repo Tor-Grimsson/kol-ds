@@ -76,7 +76,7 @@ Ruled 2026-11-21 (W21), his words: *"I guess this shape builder base system does
 |---|---|
 | `iconset--kol-ds-ui`, Figma file `Lud0oSRKPTyHvT9MDVIczN` | the workshop: every base with live radius, caps, dashes, fills and shown or hidden parts, and every icon built from them. The only place the base system exists. |
 | `packages/icons/` | one flat drawing file per icon, everything baked, exported from the workshop. No composing in code. |
-| `library--kol-ds-ui`, Figma file `n48kE2bJtrFjl7wxst30xH` | the same finished icons as flat components on its Iconset page, updated in place; what masters use and what Code Connect maps |
+| `kol-ds-ui--library`, Figma file `pkH8n7uJB7rIZltD92GtFk` | the same finished icons as flat components on its Iconset page, updated in place; what masters use and what Code Connect maps |
 
 His model, from his atlas set (`Icon/File/base` and the set `Icon/File` with `modifier=search`, `check`, `pulse`, `heart`, `plus`, `star`, `code`, `terminal`, `pen`, `chart`, `text`), is how the workshop is laid out: a base, then its set. Names: the base word first, then the modifier (`file-search`, `clock-reverse`, `cloud-rain`). A number is not a modifier.
 

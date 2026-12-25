@@ -37,7 +37,7 @@ const ALIGN = { h: { start: 'left', center: 'centre', end: 'right' }, v: { start
 const COMBINE = [['union', 'boolean-unite-solid', 'Union'], ['subtract', 'boolean-subtract-solid', 'Subtract'], ['intersect', 'boolean-intersect-solid', 'Intersect']]
 
 /**
- * TransformationsPanel — Scale, rotate, slant, flip, align and combine shapes by set amounts, as a rail section.
+ * TransformationsPanel — Transform shapes by set amounts. Scale, rotate, slant, flip, align and combine shapes by set amounts, as a rail section.
  *
  * The amounts are kept in the panel; a button sends its change with the amount in its field. The align row is an AlignmentGrid.
  *

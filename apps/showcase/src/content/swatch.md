@@ -17,7 +17,6 @@ examples:
   - swatch-grid
   - swatch-tile
   - swatch-caption
-  - swatch-controls
 tags:
   - domain/components
 ---

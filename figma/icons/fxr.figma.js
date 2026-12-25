@@ -1,10 +1,10 @@
-// url=https://www.figma.com/design/n48kE2bJtrFjl7wxst30xH/library--kol-ds-ui?node-id=38-119
-// source=packages/icons/src
-// component=Icon
+// url=https://www.figma.com/design/pkH8n7uJB7rIZltD92GtFk/kol-ds-ui--library?node-id=26-9525
+// source=@kolkrabbi/kol-identity
+// component=IconIdentity
 import figma from 'figma'
 
 export default {
-  example: figma.code`<IconLoader name="fxr" />`,
-  imports: ["import { IconLoader } from \"@kolkrabbi/kol-component\""],
+  example: figma.code`<IconIdentity name="fxr" />`,
+  imports: ["import { IconIdentity } from \"@kolkrabbi/kol-identity\""],
   id: 'fxr',
 }

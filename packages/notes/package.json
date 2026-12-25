@@ -1,6 +1,6 @@
 {
   "name": "@kolkrabbi/kol-notes",
-  "version": "0.3.2",
+  "version": "0.4.0",
   "private": false,
   "description": "Notes with a markdown body",
   "license": "MIT",

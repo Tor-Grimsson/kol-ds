@@ -32,7 +32,7 @@ Everything assembled FROM components — blocks, sets, shells, and the seven dom
 | [[17-rail-and-overlay\|Rail and overlay]] | The two words for every surface at the edge or over the page |
 | [[18-site-frame\|Site frame]] | `SiteLayout` plus a nav tree and routes — the frame every site on the site rail stands in, its tree contract and its parts |
 | [[23-website-frame\|Website frame]] | kolkrabbi.io's frame as `WebsiteLayout` — the bar, takeover, footer, intro and cursor layer, content as props; the pages it holds; apps/layouts shows all four frames |
-| [[19-rails\|Rails]] | The rail kit (RailHeader · RailTabs · RailSection · RailRow · RailHint · RailActions · RailFoot), the two tiers' widths and paddings, and the whole rails — settings, inspector, list, bottom — with the rails page of `apps/layouts` (`/rails`) as the reference |
+| [[19-rails\|Rails]] | The rail kit (RailHeader, RailHint, RailFoot, with ToggleGroup and ButtonGroup), the two tiers' widths and paddings, and the whole rails — settings, inspector, list, bottom — with the rails page of `apps/layouts` (`/rails`) as the reference |
 | [[29-chassis\|Chassis]] | The frame fxr, Folio, chess and record stand in: Home, its rail, the switcher, the two rails, the dock and the windows; the map, the rules, how to build one |
 | [[30-search-system\|Search system]] | One search model and every place it shows: the field, the panel, the results, a place's own field, ⌘K; the address and the extreme cases |
 | [[31-sign-in\|Sign-in]] | One sign-in for every app: the account connection, `SignInPage` for a locked app and `WindowSignIn` for an open one, the behaviour and the server checklist |

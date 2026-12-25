@@ -103,7 +103,7 @@ function readCss(text) {
 }
 
 /**
- * PickerColor — Picks one color: the square, the hue, the opacity and its value.
+ * PickerColor — Picks one color. The square, the hue, the opacity and its value.
  *
  * @param {string}    [color]             the hex; unset, the accent
  * @param {number}    [opacity=100]       0 to 100

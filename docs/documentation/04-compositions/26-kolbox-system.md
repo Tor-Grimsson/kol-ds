@@ -3,7 +3,7 @@ title: Kolbox style
 type: reference
 status: active
 created: 2026-11-18
-updated: 2026-12-15
+updated: 2026-12-25
 description: The Kolbox Style, its look part by part
 aliases:
   - kolbox
@@ -65,17 +65,17 @@ The parts, by family.
 |---|---|---|---|
 | Type | kolbox's eleven steps → `kol-ui-title` … `kol-ui-meta` | kol-theme | 0 |
 | Controls | Toggle → `Switch`, Checkbox → `Checkbox`, Button and IconButton → `Button` (`iconOnly`), SplitButton → `ButtonSplit` and `ToolSplit`, IconGroup → `ButtonGroup variant="icons"`, Kbd and Keys → `Kbd`, `KbdKeys`, Link → `Link` (new), XYPad → `XYPad`, OriginPicker → `OriginPicker` (no variant) | kol-component | 1 to 3 |
-| Fields | Input → `Input`, Textarea → `Textarea`, Slider → `Slider`, LabeledControl → `LabeledControl`, PropertyRow → `FieldPair`, Tabs → `TabsRow`, AlignmentRow → `AlignmentGrid`, GroupLabel → `DividerLabel` (new) | kol-component | 2, 3 |
+| Fields | Input → `Input`, Textarea → `Textarea`, Slider → `ControlSlider`, LabeledControl → `LabeledControl`, PropertyRow → `FieldPair`, Tabs → `TabsRow`, AlignmentRow → `AlignmentGrid`, GroupLabel → `DividerLabel` (new) | kol-component | 2, 3 |
 | Floating | Menu → `Menu` (+ `MenuScroll`, new), MenuDropdown → `MenuDropdown`, DropdownStepper (new), Tooltip → `Tooltip`, Popover → `PopoverPanel` (its shell `ModalShell`, its layer `PopoverLayer`), Modal → `ModalDialog`, the confirm and the prompt → `ModalProvider`, Toast (new), AccountChip → `AccountMenu` | kol-component | 4 |
-| Color | ColorField → `SBSquare`, HueSlider → `HueStrip`, OpacitySlider → `AlphaStrip`, ColorWheel → `WheelTriangle`, SwatchGrid (new), SwatchStack → `SwatchStack`, FillRow → `ColorInputRow`, PopoverColor → `ColorPickerPopover` | kol-component | 2, 4, 5 |
+| Color | ColorField → `SBSquare`, HueSlider → `HueStrip`, OpacitySlider → `AlphaStrip`, ColorWheel → `WheelTriangle`, SwatchGrid (new), SwatchStack → `SwatchStack`, FillRow → `ColorInputRow`, PopoverColor → `PickerFill` | kol-component | 2, 4, 5 |
 | Rails | Rail → `Rail`, RailHeader → `RailHeader` (`size` md, sm), RailSection → `LabeledControlSection`, ListRow → `TreeRow` (`size` xs, sm, md, lg) | kol-component | 5 |
-| Editor chrome | Shell → `EditorShell`, ToolDock → `ToolRail` (its cell `ToolSplit`), ToolbarTransport → `AppFloatNav transport`, MotionTimeline → `TimelineDock`, RailPhone → `AppFloatNav`, the top rail's document title → `DocumentCapsule`, ModalSearch → `CommandOverlay`, BindDot → `ParamBindDot` | kol-component, kol-shell | 5 |
-| Home | Browser → `CatalogPage`, BrowserTitleRow → `SectionText`, FileGrid → `CatalogGrid`, FileCard → `ContentCard`, FileList with its head and rows → `Table` | kol-component, kol-shell | 5 |
+| Editor chrome | Shell → `EditorShell`, ToolDock → `ToolRail` (its cell `ToolSplit`), ToolbarTransport → `Transport`, MotionTimeline → `TimelineDock`, RailPhone → `PhoneNav`, the top rail's document title → `RailHeader`, ModalSearch → `CommandOverlay`, BindDot → `ParamBindDot` | kol-component, kol-shell | 5 |
+| Home | Browser → `CatalogFrame`, BrowserTitleRow → `SectionText`, FileGrid → `CatalogGrid`, FileCard → `ContentCard`, FileList with its head and rows → `Table` | kol-component, kol-shell | 5 |
 
 What is kolbox's own, in the editor engine since C3 (plan-2026-11-19-kolbox-whats-left, 2026-11-19): kol-fxr's
 `src/editor/` (in `packages/design-editor/src/editor/kolbox/` here until 2026-11-29, when the editor left KOL). `ui/`: the rails' contents (`LeftRail`, `RightRail`), the menus
 that hold one app's rows (`MenuMain`, `MenuFile`, `MenuEffects`, `MenuVector`, `MenuBoolean`, `MenuBlendMode`,
-`MenuZoom`), the engine's popovers (`PopoverEffect`, `PopoverEffects`, `PopoverStroke`), the glyph glue (`Icon`, `Tag`)
+`MenuZoom`), the engine's popovers (`PopoverEffect`, `PopoverEffects`, `Stroke`), the glyph glue (`Icon`, `Tag`)
 and the confirm bridge (`ask.js`); beside it `search/`, `app/` (Settings, the narrow gate, the providers, the phone's
 bottom bar `PhoneNav`, the shell's states `chrome.js`, the rails' drag `RailResize.jsx`), `files/`, `editor/` (the inspector, layers, windows, export, the generator, Tune), `labs/`,
 `morph/`, `randomiser/`, `pages/` (Editor, Labs, Morph, Randomiser), the screens' host `KolboxView.jsx` and the sheet
@@ -154,7 +154,9 @@ and handed to the editor as its `pages` prop. Each is built from the package par
   light, white ink), so a match to the reference blue needs no translating; the old yellow (dark) and rust (light) are the
   secondary, drawn by any base part given `accent="secondary"` ([[../01-foundations/02-color|color § The second accent]]).
 - **Light is near neutral.** In light the top rail's mode track
-  takes oq-08 and its current tab the ground (`--kol-ui-track`, `--kol-ui-track-active`).
+  takes the ink at 2% over `--kol-surface-tertiary` and its current tab the ground (`--kol-ui-track`,
+  `--kol-ui-track-active`). In dark the current tab is `--kol-ui-field` and the track has no value of its own.
+  The dashboards card (`--kol-ui-card`) is the ink over the same surface, 2% in light and 4% in dark.
 - **The color row** (`ColorInputRow variant="kolbox"`): a 14 swatch at radius 2, 6 in from the field's edge; no accent
   line on the field while typing or picking; `hidden` (the paint's eye is off) dims the opacity value.
 - **On the canvas** (the engine, so every app that mounts it): a frame's name is plain words, in the accent while the

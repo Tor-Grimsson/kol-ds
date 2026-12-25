@@ -1,11 +1,11 @@
 import { useLayoutEffect, useRef, useState } from 'react'
-import { Button, ContentCard, Input, SectionText, TabsRow, Toggle } from '@kolkrabbi/kol-component'
-import CatalogGrid from './CatalogGrid.jsx'
+import { Button, Input, SectionText, TabsRow, Toggle } from '@kolkrabbi/kol-component'
+import CatalogListing from './CatalogListing.jsx'
 import { BrowseControls } from './BrowseControls.jsx'
 
 /* taxonomy-ok: organism — a whole page: the head with its tabs, the filter bar, the group chips and the listing */
 /**
- * CatalogLibrary — A catalog's Library list. a catalog's Library list, the body of a `CatalogPage browser` under the top bar, from kol-fxr's
+ * CatalogLibrary — A catalog's Library list. a catalog's Library list, the body of a `CatalogFrame` under the top bar, from kol-fxr's
  * `editor/pages/Library.jsx` (kol-ds-ui plan-2026-12-09-fxr-forks-home 3.13): the head (`title`, the `subtitle` beside
  * it, the `tabs` at the right; under 768 the strip scrolls sideways), the 48 bar (the tab's `label`, the filter toggle,
  * Search, the `count`, grid or list), the group chips while the filters are on, then the `cards` on the grid or the
@@ -23,12 +23,13 @@ import { BrowseControls } from './BrowseControls.jsx'
  * @param {Object}   [groups]    { label, options: [string], selected: [string], onToggle(g) } the chips under the bar
  * @param {Array}    cards       ContentCard's `file`s, on the grid
  * @param {Object}   [cardProps] the cards' verbs (onOpen, onDownload, onSettings, onRemove, onMenu)
- * @param {ReactNode} [list]     what the list view draws
+ * @param {ReactNode|Function} [list] what the list view draws, or `(verbs) => node`
+ * @param {Set}      [selected]  the files selected, as on Home (CatalogListing): `onSelect(next)`, `onDelete(ids)`
  * @param {number}   [scroll]    the listing's scrollTop to put back; `onScroll(top)`
  */
 export default function CatalogLibrary({
   title, subtitle, tabs, tab, onTab, label, filters = false, onFilters, query = '', onQuery, count, view = 'grid', onView,
-  groups, cards = [], cardProps, list, scroll = 0, onScroll,
+  groups, cards = [], cardProps, list, scroll = 0, onScroll, selected, onSelect, onDelete,
 }) {
   const [searching, setSearching] = useState(!!query)
   const listRef = useRef(null)
@@ -66,9 +67,7 @@ export default function CatalogLibrary({
         </div>
       )}
       <div ref={listRef} className="flex min-h-0 flex-1 flex-col" onScrollCapture={(e) => { if (e.target.matches?.('[data-file-grid], [data-file-list]')) onScroll?.(e.target.scrollTop) }}>
-        {view === 'grid'
-          ? <CatalogGrid browser>{cards.map((f) => <ContentCard key={f.id} file={f} fit="cover" {...cardProps} />)}</CatalogGrid>
-          : list}
+        <CatalogListing view={view} cards={cards} cardProps={cardProps} list={list} selected={selected} onSelect={onSelect} scope={tab} onDelete={onDelete} />
       </div>
     </>
   )

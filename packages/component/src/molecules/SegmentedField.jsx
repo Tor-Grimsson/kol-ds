@@ -9,7 +9,7 @@ const TINT = {
 const fit = (text, length, digits) => (digits ? text.replace(/\D/g, '') : text.replace(/\s/g, '')).slice(0, length)
 
 /**
- * SegmentedField — A code typed one character to a box, such as the one a sign-in sends by email.
+ * SegmentedField — A code typed one character to a box. Such as the one a sign-in sends by email.
  *
  * @param {number}              [length=6]        how many boxes
  * @param {number[]}            [groups]          the boxes in each group, as many groups as you like, with a bridge between, such as `[3, 3]`

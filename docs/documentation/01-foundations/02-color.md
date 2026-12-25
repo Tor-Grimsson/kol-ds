@@ -122,6 +122,7 @@ A component's ground or line names a role. The skin sets the value in `packages/
 | `--kol-ui-field-hover` | `bg-ui-field-hover` | its hover |
 | `--kol-ui-field-strong` | `bg-ui-field-strong` | a stronger fill, or the picked cell in a track |
 | `--kol-ui-field-deep` | `bg-ui-field-deep` | a strong fill's own hover or press |
+| `--kol-ui-card` | none | a dashboard card's ground, set by kolbox: the ink over `--kol-surface-tertiary`, 2% in light and 4% in dark; a theme without it draws `--kol-surface-secondary` |
 | `--kol-ui-line` | `border-ui-line` | a divider or a part's edge |
 | `--kol-ui-line-strong` | `border-ui-line-strong` | an edge on hover or focus |
 | `--kol-ui-icon` | none | a bare icon button's ink at rest, opaque; lit it is `--kol-surface-on-primary` |

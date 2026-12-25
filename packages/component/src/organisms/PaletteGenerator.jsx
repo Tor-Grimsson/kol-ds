@@ -40,7 +40,7 @@ function Spectrum({ colors, onMove }) {
 }
 
 /**
- * PaletteGenerator — Roll, tune, lock and save a palette of colours.
+ * PaletteGenerator — Makes a palette of colours. Roll, tune, lock and save a palette of colours.
  *
  * Each colour is a flag on the spectrum: drag it across for its hue and up or down for its lightness. Roll makes a new
  * palette from the base and keeps the locked colours. The palette maths and the open file come from the host as `engine`.

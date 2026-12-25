@@ -128,7 +128,7 @@
 @media (prefers-reduced-motion: reduce) { :is(.kol-btn-text, .kol-btn-disclosure) .kol-btn-chevron { transition: none; } }
 .kol-btn.kol-tone-inverted { font-weight: var(--kol-btn-inverted-weight, 500); }
 .kol-btn.kol-btn-danger {
-  --kol-btn-tone-bg: color-mix(in srgb, var(--ui-error) 10%, var(--kol-ui-base, var(--kol-surface-primary))); --kol-btn-tone-fg: var(--ui-error); --kol-btn-tone-border: transparent;
+  --kol-btn-tone-bg: var(--kol-btn-danger-bg, color-mix(in srgb, var(--ui-error) 10%, var(--kol-ui-base, var(--kol-surface-primary)))); --kol-btn-tone-fg: var(--ui-error); --kol-btn-tone-border: transparent;
   --kol-btn-tone-hover-bg: color-mix(in srgb, var(--ui-error) 14%, var(--kol-ui-base, var(--kol-surface-primary))); --kol-btn-tone-hover-fg: var(--ui-error); --kol-btn-tone-hover-border: transparent;
   --kol-btn-tone-active-bg: color-mix(in srgb, var(--ui-error) 18%, var(--kol-ui-base, var(--kol-surface-primary)));
 }

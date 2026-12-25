@@ -38,7 +38,7 @@ This doc is the map: what it is, what the package owns vs. reuses, the engine AP
 | Part | What | Where it lives now |
 |---|---|---|
 | **Engine** | Handrolled markdown parser, frontmatter parser, doc inventory, search-match predicate, tag co-occurrence, doc helpers. **No `remark`/`gray-matter`/`fuse.js`** — all bespoke. | `kol-workshop/src/engine/` (React-free, zero-dep) |
-| **Docs viewer** | Renders a parsed doc — `DocumentationReader` + `DocsArticle`/`DocsHeader`/`DocsFrontmatter` + `render-tokens` (the JSX render layer for the parser). **Speaks the doc voice, not prose** (0.3.4 retype): every element typed through the `kol-doc-*` roles — the same dialect as the showcase MDX map — sections via `DocSection`, markdown tables via the kol-component `Table` (`variant="simple"` + `.kol-doc-table`), code/tables panel-capped. `.kol-prose` is the blog/CMS voice and never wraps a docs surface. | `kol-workshop/src/docs/` |
+| **Docs viewer** | Renders a parsed doc — `DocumentationReader` with kol-component's `DocHeader` and `DocFrontmatter` + `render-tokens` (the JSX render layer for the parser). **Speaks the doc voice, not prose** (0.3.4 retype): every element typed through the `kol-doc-*` roles — the same dialect as the showcase MDX map — sections via `DocSection`, markdown tables via the kol-component `Table` (`variant="simple"` + `.kol-doc-table`), code/tables panel-capped. `.kol-prose` is the blog/CMS voice and never wraps a docs surface. | `kol-workshop/src/docs/` |
 | **Tag system** | `TagMode` context/overlay/gate + `TagGraph` (force-directed, **the only heavy dep — `d3`**). Frontmatter `tags:` + inline `#hashtags` merged. | `kol-workshop/src/tags/` |
 | **Shell composition** | `ShellLayout` (grid + 3 contexts) + `ShellRail` (`iconComponent`, 0.51.0: the host's renderer for the routes' `icon` names). Composes the DS shell primitives; owns the docs-specific `FullHeight` context. Grid gutter is theme-owned (0.3.1): `.shell-content-grid` gap 32px / 48px ≥1600 — no `gap-*` utility on the element (§5: a utility outranks the layered rule and killed the wide step). | `kol-workshop/src/shell/` |
 | **Compositions** | `WorkshopRail` (primary + docs nav) + `WorkshopDefaultRail` (right rail) — example consumers copy. | `kol-workshop/src/compositions/` |
@@ -191,7 +191,7 @@ The rails resize: a 6px grip on the edge facing the page (200–420px, remembere
 resets), through `--kol-shell-nav-w` / `--kol-shell-toc-w`. The right rail lists **the page's own
 tags only, grouped by namespace with the leaf printed**; an empty chapter does not render; a folded
 `This page` / `Links` shows its count; **Pin** in Quick actions keeps a page in a *Pinned* chapter
-on every page (localStorage). `ResultRow` is one search result, `underline` (default) or `wash`.
+on every page (localStorage). `SearchPage` draws each search result as a row, `rowVariant` `underline` (default) or `wash`.
 `DocumentationReader` takes `docId` and `showFrontmatter`, so a home page renders its markdown at
 the space's own URL.
 

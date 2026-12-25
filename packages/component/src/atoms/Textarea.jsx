@@ -7,7 +7,7 @@ const grow = (ta) => {
 }
 
 /**
- * Textarea — A field for longer text, over several lines.
+ * Textarea — A field for longer text. Over several lines.
  *
  * @param {string}              [value]             the text
  * @param {Function}            [onChange]          called with the event on every key

@@ -3,21 +3,21 @@ title: Rich text
 description: Long text with its headings, inline code, code blocks, pictures, quotes, lists and pull-outs.
 was:
   - Figure
+  - ImageBlock
+  - VideoBlock
 related:
   - CodeBlock
   - LinkPreview
   - Media
 parts:
   - Figure
-  - ImageBlock
-  - VideoBlock
 examples:
   - article
   - text-styles
   - inline-code
   - figure
-  - image-block
-  - video-block
+  - figure-crop
+  - figure-video
   - figure-natural
   - quote
   - lists

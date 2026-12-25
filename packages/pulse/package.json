@@ -1,0 +1,43 @@
+{
+  "name": "@kolkrabbi/kol-pulse",
+  "version": "0.1.0",
+  "description": "Live visitors and deploys as a terminal dashboard",
+  "license": "MIT",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "bin": {
+    "kol-pulse": "./bin/kol-pulse.mjs"
+  },
+  "files": [
+    "src",
+    "bin",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node src/pulse.check.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@kolkrabbi/kol-terminal": "workspace:^"
+  },
+  "keywords": [
+    "kol",
+    "kolkrabbi",
+    "terminal",
+    "dashboard",
+    "analytics"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Tor-Grimsson/kol-ds-ui.git",
+    "directory": "packages/pulse"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

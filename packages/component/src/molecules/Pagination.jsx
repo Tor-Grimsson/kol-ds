@@ -14,7 +14,7 @@ const pagesOf = (page, count, siblings) => {
 }
 
 /**
- * Pagination — Buttons that move through pages, with the page you are on lit.
+ * Pagination — Buttons that move through pages. With the page you are on lit.
  *
  * @param {number}                  page              the page you are on, counted from 1
  * @param {number}                  count             how many pages there are

@@ -29,7 +29,7 @@ kol-fxr's canvas editor: tools, layers, inspector, overlays, export. Alias: `fxr
 
 How the family works together: [[../../04-compositions/29-chassis|Chassis]].
 
-107 components, 66 pictured. Default on the left, Kolbox on the right.
+99 components, 57 pictured. Default on the left, Kolbox on the right.
 
 | Component | Drawn |
 |---|---|
@@ -50,6 +50,7 @@ How the family works together: [[../../04-compositions/29-chassis|Chassis]].
 | CanvasRuler | drawn in CanvasEditor's preview |
 | CanvasStudio | its own preview |
 | CatalogFile | its own preview |
+| CatalogFrame | its own preview |
 | CatalogLibrary | its own preview |
 | CloseButton | no preview: none yet |
 | ColorSwatch | no preview: none yet |
@@ -63,7 +64,7 @@ How the family works together: [[../../04-compositions/29-chassis|Chassis]].
 | EffectChips | no preview: the halftone family picker over the app's filter chain; seen in kol-fxr's #/labs (2026-12-09) |
 | EffectSourceCard | no preview: over the canvas of an effect with no media, writing the app's layer source; seen in kol-fxr's #/labs (2026-12-09) |
 | EndPointSelect | no preview: a member of PopoverStroke, shown in its preview (2026-12-09) |
-| EyedropPick | drawn in SwatchControls's preview |
+| EyedropPick | no preview: none yet |
 | FileTable | its own preview |
 | FullscreenOverlay | its own preview |
 | GrowthLineStage | its own preview |
@@ -85,9 +86,6 @@ How the family works together: [[../../04-compositions/29-chassis|Chassis]].
 | PaletteBody | no preview: the Color Modes modal's body over the app's palette generator, layers and library; drawn inside ModalColorModes (2026-12-09) |
 | PathNodeOverlay | no preview: editing chrome over a consumer path layer — packages/design-editor runs it on real layers (2026-09-03 ruling) |
 | PopoverEffect | its own preview |
-| PopoverPaint | its own preview |
-| PopoverSolid | its own preview |
-| PopoverStroke | its own preview |
 | PopoverStyles | its own preview |
 | PresentChrome | no preview: takes the whole screen through the Fullscreen API over the app's slide renderer; seen from Present in kol-fxr's #/deck (2026-12-09) |
 | PresentFrame | its own preview |
@@ -106,7 +104,6 @@ How the family works together: [[../../04-compositions/29-chassis|Chassis]].
 | RailTop | no preview: a context: what a screen puts over every EditorRightRail on it; shown inside EditorRightRail's preview |
 | RailTweaks | its own preview |
 | RightRailTop | no preview: the rail's top, handed to EditorRightRail through RailTop; shown inside EditorRightRail's preview |
-| SceneBreadcrumb | its own preview |
 | ScreenActivity | its own preview |
 | ScreenFile | its own preview |
 | ScreenLanding | its own preview |
@@ -114,44 +111,39 @@ How the family works together: [[../../04-compositions/29-chassis|Chassis]].
 | ScreenMirror | its own preview |
 | ScreenSearch | its own preview |
 | ScreenSettings | its own preview |
-| SearchPopover | its own preview |
 | SettingsAccount | its own preview |
 | SliderStops | its own preview |
 | StackCards | no preview: the added effects of the app's filter chain, drawn inside EffectBody; seen in kol-fxr's #/labs (2026-12-09) |
 | StepList | its own preview |
 | StepPicker | no preview: Morph's add-step window over the app's presets and saved files; opened from Steps in kol-fxr's #/morph (2026-12-09) |
-| StrokePanel | its own preview |
-| SwatchStack | drawn in SwatchControls's preview |
+| SwatchStack | no preview: none yet |
 | TabsDocument | its own preview |
 | TabsRow | its own preview |
 | Tag | its own preview |
 | TemplateWindow | no preview: the deck's Template style window over the app's slide model; opened from DeckSections in kol-fxr's #/deck (2026-12-09) |
-| ToolRailSlot | no preview: a member of ToolRail kolbox, drawn in ToolRail's kolbox preview (W31.2 batch 5) |
 | TransformationsPanel | its own preview |
-| TunerScreenChrome | no preview: the tuner's whole screen, its board, rolls and panels the app's engines; seen as kol-fxr's #/tune (2026-12-09) |
 | WindowBaking | its own preview |
 | WindowColorModes | no preview: the Color Modes window over the app's palette generator, layers and library; opened from Window, Color Modes in kol-fxr's editor (2026-12-09) |
 | WindowExportFrame | no preview: the tuner's Export window over the app's export frame engine; opened from File, Export in kol-fxr's #/tune (2026-12-09) |
 | WindowGenerator | its own preview |
 | WindowLineSwell | no preview: the Line Swell picker, each tile drawn by the app's board engine; opened from Effects in kol-fxr's editor (2026-12-09) |
 | WindowNewSlide | no preview: the deck's New slide window over the app's set store and slide renderer; opened in kol-fxr's #/deck (2026-12-09) |
-| WindowPane | no preview: opens beside an editor's left rail (`[data-rail="left"]`, else its canvas); seen as kol-fxr's File, Stroke and History windows (2026-12-09) |
 | WindowSaveAs | no preview: the Save as window over the app's file places and save; opened from File, Save as in kol-fxr's editor (2026-12-09) |
 | WindowSignIn | its own preview |
 | WindowVersions | its own preview |
-| ZoomReadout | its own preview |
+| ZoomBar | its own preview |
 
 ---
 
 ## AccountMenu
 
-The account's circle and its menu.
+The account's picture and its menu.
 
 ![[../_assets/families/editor/account-menu--default.png|320]] ![[../_assets/families/editor/account-menu--kolbox.png|320]]
 
 ## AlignmentGrid
 
-Align on X and Y.
+Align the selection on both axes.
 
 ![[../_assets/families/editor/alignment-grid--default.png|320]] ![[../_assets/families/editor/alignment-grid--kolbox.png|320]]
 
@@ -163,51 +155,51 @@ An app's signed-out page.
 
 ## Avatar
 
-Initials or a photo in a disc.
+A person or team in a disc.
 
 ![[../_assets/families/editor/avatar--default.png|320]] ![[../_assets/families/editor/avatar--kolbox.png|320]]
 
 ## Bezier
 
-
+Shape a curve by dragging its points.
 
 
 ## Breadcrumb
 
-The path to the page as crumbs.
+The path to the page you are on.
 
 ![[../_assets/families/editor/breadcrumb--default.png|320]] ![[../_assets/families/editor/breadcrumb--kolbox.png|320]]
 
 ## BrowseBar
 
-
+A listing's 24 row.
 
 
 ## BrowseControls
 
-
+A listing's filters, order and view.
 
 
 ## BrowserTopBar
 
-
+A browser page's top bar.
 
 
 ## Button
 
-Canonical KOL button.
+Starts an action, or opens an address.
 
 ![[../_assets/families/editor/button--default.png|320]] ![[../_assets/families/editor/button--kolbox.png|320]]
 
 ## ButtonGrip
 
-The handle a row is reordered by.
+The handle a row is dragged by.
 
 ![[../_assets/families/editor/button-grip--default.png|320]] ![[../_assets/families/editor/button-grip--kolbox.png|320]]
 
 ## ButtonSplit
 
-A main action with a menu of others.
+A main action with a menu beside it.
 
 ![[../_assets/families/editor/button-split--default.png|320]] ![[../_assets/families/editor/button-split--kolbox.png|320]]
 
@@ -227,7 +219,7 @@ Drawn in CanvasEditor's preview.
 
 ## CanvasRuler
 
-Rulers along the canvas edges.
+Rulers along the edges of a canvas.
 
 Drawn in CanvasEditor's preview.
 
@@ -245,6 +237,11 @@ One file's own page in a catalog.
 
 ![[../_assets/families/editor/catalog-file--default.png|320]] ![[../_assets/families/editor/catalog-file--kolbox.png|320]]
 
+## CatalogFrame
+
+The frame a file browser stands in.
+
+
 ## CatalogLibrary
 
 A catalog's Library list.
@@ -253,19 +250,19 @@ A catalog's Library list.
 
 ## CloseButton
 
-The X that dismisses a thing.
+
 
 No preview: none yet.
 
 ## ColorSwatch
 
-Fixed-size color chip atom.
+
 
 No preview: none yet.
 
 ## CommandOverlay
 
-The ⌘K search modal.
+The search window.
 
 ![[../_assets/families/editor/command-overlay--default.png|320]] ![[../_assets/families/editor/command-overlay--kolbox.png|320]]
 
@@ -306,7 +303,7 @@ No preview: an effect layer's settings, called on the app's labs engine and its 
 
 ## EffectChips
 
-The halftone family's picker.
+Pick a photo's halftone effect.
 
 No preview: the halftone family picker over the app's filter chain; seen in kol-fxr's #/labs (2026-12-09).
 
@@ -324,11 +321,9 @@ No preview: a member of PopoverStroke, shown in its preview (2026-12-09).
 
 ## EyedropPick
 
-Sample a color from the screen.
 
-Drawn in SwatchControls's preview.
 
-![[../_assets/families/editor/swatch-controls--default.png|320]] ![[../_assets/families/editor/swatch-controls--kolbox.png|320]]
+No preview: none yet.
 
 ## FileTable
 
@@ -338,7 +333,7 @@ A list of files.
 
 ## FullscreenOverlay
 
-The scrim and sheet every overlay wears.
+A sheet over the whole page.
 
 ![[../_assets/families/editor/fullscreen-overlay--default.png|320]] ![[../_assets/families/editor/fullscreen-overlay--kolbox.png|320]]
 
@@ -362,13 +357,13 @@ The rail outside a document.
 
 ## IconFrame
 
-A STATIC square frame holding one icon.
+An icon in a square.
 
 ![[../_assets/families/editor/icon-frame--default.png|320]] ![[../_assets/families/editor/icon-frame--kolbox.png|320]]
 
 ## Input
 
-Single-input atom built on the .kol-control shell.
+A field for one line of text.
 
 ![[../_assets/families/editor/input--default.png|320]] ![[../_assets/families/editor/input--kolbox.png|320]]
 
@@ -380,7 +375,7 @@ A kinetic type layer's controls.
 
 ## LayerStack
 
-The layers panel.
+The layers of a canvas as a tree.
 
 ![[../_assets/families/editor/layer-stack--default.png|320]] ![[../_assets/families/editor/layer-stack--kolbox.png|320]]
 
@@ -392,13 +387,13 @@ No preview: a Line Swell form's settings, its presets drawn by the app's board e
 
 ## MenuBar
 
-The app's menu bar above the app.
+The menus at the top of an app.
 
 ![[../_assets/families/editor/menu-bar--default.png|320]] ![[../_assets/families/editor/menu-bar--kolbox.png|320]]
 
 ## MenuTrigger
 
-
+The button that opens a menu.
 
 Drawn in Menu's preview.
 
@@ -448,7 +443,7 @@ No preview: the Color Modes modal's body over the app's palette generator, layer
 
 ## PathNodeOverlay
 
-Editing inside a path layer, over the stage.
+The points and handles of a path.
 
 No preview: editing chrome over a consumer path layer — packages/design-editor runs it on real layers (2026-09-03 ruling).
 
@@ -457,24 +452,6 @@ No preview: editing chrome over a consumer path layer — packages/design-editor
 An effect's settings beside the rail.
 
 ![[../_assets/families/editor/popover-effect--default.png|320]] ![[../_assets/families/editor/popover-effect--kolbox.png|320]]
-
-## PopoverPaint
-
-The paint picker beside a rail.
-
-![[../_assets/families/editor/popover-paint--default.png|320]] ![[../_assets/families/editor/popover-paint--kolbox.png|320]]
-
-## PopoverSolid
-
-
-
-![[../_assets/families/editor/popover-solid--default.png|320]] ![[../_assets/families/editor/popover-solid--kolbox.png|320]]
-
-## PopoverStroke
-
-The stroke settings popover.
-
-![[../_assets/families/editor/popover-stroke--default.png|320]] ![[../_assets/families/editor/popover-stroke--kolbox.png|320]]
 
 ## PopoverStyles
 
@@ -546,7 +523,7 @@ No preview: the collapsed rail's pill, over the editor's canvas at its top left;
 
 ## RailPillRight
 
-
+The minimized UI's right stack.
 
 No preview: the undocked editor's right pill over a canvas, the same account, zoom and Preview as RightRailTop; seen in kol-fxr's Editor.
 
@@ -585,12 +562,6 @@ A spec drawn as rail sections.
 The right rail's top rows.
 
 No preview: the rail's top, handed to EditorRightRail through RailTop; shown inside EditorRightRail's preview.
-
-## SceneBreadcrumb
-
-The scene's name and meta on the canvas.
-
-![[../_assets/families/editor/scene-breadcrumb--default.png|320]] ![[../_assets/families/editor/scene-breadcrumb--kolbox.png|320]]
 
 ## ScreenActivity
 
@@ -634,12 +605,6 @@ Settings on a phone.
 
 ![[../_assets/families/editor/screen-settings--default.png|320]] ![[../_assets/families/editor/screen-settings--kolbox.png|320]]
 
-## SearchPopover
-
-A search panel over its field.
-
-![[../_assets/families/editor/search-popover--default.png|320]] ![[../_assets/families/editor/search-popover--kolbox.png|320]]
-
 ## SettingsAccount
 
 The account's rows in Settings.
@@ -648,7 +613,7 @@ The account's rows in Settings.
 
 ## SliderStops
 
-A gradient bar with draggable color stops.
+A gradient bar with flags for its stops.
 
 ![[../_assets/families/editor/slider-stops--default.png|320]] ![[../_assets/families/editor/slider-stops--kolbox.png|320]]
 
@@ -660,7 +625,7 @@ No preview: the added effects of the app's filter chain, drawn inside EffectBody
 
 ## StepList
 
-A numbered list of slots ordered by hand.
+A numbered list put in order by hand.
 
 ![[../_assets/families/editor/step-list--default.png|320]] ![[../_assets/families/editor/step-list--kolbox.png|320]]
 
@@ -670,19 +635,11 @@ Morph's add-step picker.
 
 No preview: Morph's add-step window over the app's presets and saved files; opened from Steps in kol-fxr's #/morph (2026-12-09).
 
-## StrokePanel
-
-
-
-![[../_assets/families/editor/stroke-panel--default.png|320]] ![[../_assets/families/editor/stroke-panel--kolbox.png|320]]
-
 ## SwatchStack
 
-The overlapping fill + stroke paint chips.
+The fill and stroke chips, overlapping.
 
-Drawn in SwatchControls's preview.
-
-![[../_assets/families/editor/swatch-controls--default.png|320]] ![[../_assets/families/editor/swatch-controls--kolbox.png|320]]
+No preview: none yet.
 
 ## TabsDocument
 
@@ -692,13 +649,13 @@ A strip of open documents.
 
 ## TabsRow
 
-Text tabs with an underline.
+Tabs that switch what a page shows.
 
 ![[../_assets/families/editor/tabs-row--default.png|320]] ![[../_assets/families/editor/tabs-row--kolbox.png|320]]
 
 ## Tag
 
-An interactive chip to filter or select.
+A label.
 
 ![[../_assets/families/editor/tag--default.png|320]] ![[../_assets/families/editor/tag--kolbox.png|320]]
 
@@ -708,23 +665,11 @@ An interactive chip to filter or select.
 
 No preview: the deck's Template style window over the app's slide model; opened from DeckSections in kol-fxr's #/deck (2026-12-09).
 
-## ToolRailSlot
-
-One square tool tile in the dock.
-
-No preview: a member of ToolRail kolbox, drawn in ToolRail's kolbox preview (W31.2 batch 5).
-
 ## TransformationsPanel
 
-
+Transform shapes by set amounts.
 
 ![[../_assets/families/editor/transformations-panel--default.png|320]] ![[../_assets/families/editor/transformations-panel--kolbox.png|320]]
-
-## TunerScreenChrome
-
-
-
-No preview: the tuner's whole screen, its board, rolls and panels the app's engines; seen as kol-fxr's #/tune (2026-12-09).
 
 ## WindowBaking
 
@@ -762,12 +707,6 @@ No preview: the Line Swell picker, each tile drawn by the app's board engine; op
 
 No preview: the deck's New slide window over the app's set store and slide renderer; opened in kol-fxr's #/deck (2026-12-09).
 
-## WindowPane
-
-
-
-No preview: opens beside an editor's left rail (`[data-rail="left"]`, else its canvas); seen as kol-fxr's File, Stroke and History windows (2026-12-09).
-
 ## WindowSaveAs
 
 
@@ -786,8 +725,7 @@ A file's version history window.
 
 ![[../_assets/families/editor/window-versions--default.png|320]] ![[../_assets/families/editor/window-versions--kolbox.png|320]]
 
-## ZoomReadout
+## ZoomBar
 
-The canvas zoom with its menu and fit.
+The canvas zoom, in steps or typed.
 
-![[../_assets/families/editor/zoom-readout--default.png|320]] ![[../_assets/families/editor/zoom-readout--kolbox.png|320]]

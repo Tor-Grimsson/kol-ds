@@ -9,7 +9,7 @@ export const clock = (s) => `${String(Math.floor((s || 0) / 60)).padStart(2, '0'
 const RATES = [1, 1.5, 2]
 
 /**
- * PlaybackBar — Play, skip, scrub, volume and speed for a video or a sound, tight, the timeline taking the width.
+ * PlaybackBar — One tight bar to control playback. Play, skip, scrub, volume and speed for a video or a sound, tight, the timeline taking the width.
  *
  * @param {boolean}  playing                                 it is playing
  * @param {number}   time                                    the seconds played

@@ -1,6 +1,6 @@
-export { tokenize, parseLine, wordAt } from './parse.js'
+export { tokenize, parseLine, wordAt, literal } from './parse.js'
 export { createShell, textOf } from './shell.js'
 export { FILTERS } from './filters.js'
 export { createFs, homeProvider, filesProvider, resolve, MAX_FILE, HOME } from './fs.js'
-export { createHistory, complete } from './history.js'
+export { createHistory, complete, expandBang } from './history.js'
 export { KEYMAP, matches, keyFor, keyRows } from './keymap.js'

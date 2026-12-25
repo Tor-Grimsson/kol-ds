@@ -29,61 +29,39 @@ Metrics only: charts, live cards, legends (kol-dashboards). Alias: `metrics`.
 
 How the family works together: [[../../04-compositions/09-dashboards-system|Dashboards system]].
 
-52 components, 51 pictured. Default on the left, Kolbox on the right.
+30 components, 29 pictured. Default on the left, Kolbox on the right.
 
 | Component | Drawn |
 |---|---|
 | Behaviours | its own preview |
 | CalendarHeatmap | its own preview |
-| CalendarIcon | its own preview |
 | CalendarScale | its own preview |
-| Candlestick | its own preview |
-| CaptureCard | its own preview |
 | Card | its own preview |
-| ChangeBadge | its own preview |
 | ChartHead | its own preview |
-| ChartWithLegend | its own preview |
 | ChessHero | its own preview |
-| ColorKey | its own preview |
-| ColorPickerPopover | its own preview |
-| ContinueCard | its own preview |
-| DashAlertCard | its own preview |
 | DashChartCard | its own preview |
-| DashFeaturedCard | its own preview |
-| DashListCard | its own preview |
 | DashMetricCard | its own preview |
-| DashSlotCard | its own preview |
 | DashStackedBarCard | its own preview |
-| DashTableCard | its own preview |
 | DashTooltip | its own preview |
 | DashboardGrid | its own preview |
 | DeltaBadge | its own preview |
 | DetailsOverlay | its own preview |
 | DonutChart | its own preview |
 | FunnelChart | its own preview |
-| GoalsTable | its own preview |
 | GridCard | drawn in DashboardGrid's preview |
 | Heatmap | its own preview |
 | Histogram | its own preview |
 | JourneyExplorer | its own preview |
 | Legend | its own preview |
 | LineChart | its own preview |
-| LiveCard | its own preview |
-| LiveDot | its own preview |
-| MetricTiles | its own preview |
-| MetricsDashboard | its own preview |
 | ProportionBar | its own preview |
 | RankedList | its own preview |
-| RecordsTable | its own preview |
 | ScatterPlot | its own preview |
-| SectionHead | its own preview |
 | SegmentBar | no preview: none yet |
-| SourceCard | its own preview |
 | Sparkline | its own preview |
 | StatTiles | its own preview |
 | TopStats | its own preview |
 | TrendChart | its own preview |
-| WeeklyBars | its own preview |
 | WorldMap | its own preview |
 
 ---
@@ -100,41 +78,17 @@ How the family works together: [[../../04-compositions/09-dashboards-system|Dash
 
 ![[../_assets/families/dashboard/calendar-heatmap--default.png|320]] ![[../_assets/families/dashboard/calendar-heatmap--kolbox.png|320]]
 
-## CalendarIcon
-
-
-
-![[../_assets/families/dashboard/calendar-icon--default.png|320]] ![[../_assets/families/dashboard/calendar-icon--kolbox.png|320]]
-
 ## CalendarScale
 
 
 
 ![[../_assets/families/dashboard/calendar-scale--default.png|320]] ![[../_assets/families/dashboard/calendar-scale--kolbox.png|320]]
 
-## Candlestick
-
-
-
-![[../_assets/families/dashboard/candlestick--default.png|320]] ![[../_assets/families/dashboard/candlestick--kolbox.png|320]]
-
-## CaptureCard
-
-A captured screen as a card.
-
-![[../_assets/families/dashboard/capture-card--default.png|320]] ![[../_assets/families/dashboard/capture-card--kolbox.png|320]]
-
 ## Card
 
-
+A title and a body on one fill.
 
 ![[../_assets/families/dashboard/card--default.png|320]] ![[../_assets/families/dashboard/card--kolbox.png|320]]
-
-## ChangeBadge
-
-
-
-![[../_assets/families/dashboard/change-badge--default.png|320]] ![[../_assets/families/dashboard/change-badge--kolbox.png|320]]
 
 ## ChartHead
 
@@ -142,59 +96,17 @@ A captured screen as a card.
 
 ![[../_assets/families/dashboard/chart-head--default.png|320]] ![[../_assets/families/dashboard/chart-head--kolbox.png|320]]
 
-## ChartWithLegend
-
-
-
-![[../_assets/families/dashboard/chart-with-legend--default.png|320]] ![[../_assets/families/dashboard/chart-with-legend--kolbox.png|320]]
-
 ## ChessHero
 
 
 
 ![[../_assets/families/dashboard/chess-hero--default.png|320]] ![[../_assets/families/dashboard/chess-hero--kolbox.png|320]]
 
-## ColorKey
-
-
-
-![[../_assets/families/dashboard/color-key--default.png|320]] ![[../_assets/families/dashboard/color-key--kolbox.png|320]]
-
-## ColorPickerPopover
-
-A swatch that opens a colour picker.
-
-![[../_assets/families/dashboard/color-picker-popover--default.png|320]] ![[../_assets/families/dashboard/color-picker-popover--kolbox.png|320]]
-
-## ContinueCard
-
-A card to resume a book where left.
-
-![[../_assets/families/dashboard/continue-card--default.png|320]] ![[../_assets/families/dashboard/continue-card--kolbox.png|320]]
-
-## DashAlertCard
-
-
-
-![[../_assets/families/dashboard/dash-alert-card--default.png|320]] ![[../_assets/families/dashboard/dash-alert-card--kolbox.png|320]]
-
 ## DashChartCard
 
-
+A dashboard card.
 
 ![[../_assets/families/dashboard/dash-chart-card--default.png|320]] ![[../_assets/families/dashboard/dash-chart-card--kolbox.png|320]]
-
-## DashFeaturedCard
-
-
-
-![[../_assets/families/dashboard/dash-featured-card--default.png|320]] ![[../_assets/families/dashboard/dash-featured-card--kolbox.png|320]]
-
-## DashListCard
-
-
-
-![[../_assets/families/dashboard/dash-list-card--default.png|320]] ![[../_assets/families/dashboard/dash-list-card--kolbox.png|320]]
 
 ## DashMetricCard
 
@@ -202,23 +114,11 @@ A card to resume a book where left.
 
 ![[../_assets/families/dashboard/dash-metric-card--default.png|320]] ![[../_assets/families/dashboard/dash-metric-card--kolbox.png|320]]
 
-## DashSlotCard
-
-
-
-![[../_assets/families/dashboard/dash-slot-card--default.png|320]] ![[../_assets/families/dashboard/dash-slot-card--kolbox.png|320]]
-
 ## DashStackedBarCard
 
 
 
 ![[../_assets/families/dashboard/dash-stacked-bar-card--default.png|320]] ![[../_assets/families/dashboard/dash-stacked-bar-card--kolbox.png|320]]
-
-## DashTableCard
-
-
-
-![[../_assets/families/dashboard/dash-table-card--default.png|320]] ![[../_assets/families/dashboard/dash-table-card--kolbox.png|320]]
 
 ## DashTooltip
 
@@ -234,7 +134,7 @@ A card to resume a book where left.
 
 ## DeltaBadge
 
-
+How far a number has moved.
 
 ![[../_assets/families/dashboard/delta-badge--default.png|320]] ![[../_assets/families/dashboard/delta-badge--kolbox.png|320]]
 
@@ -256,12 +156,6 @@ A card to resume a book where left.
 
 ![[../_assets/families/dashboard/funnel-chart--default.png|320]] ![[../_assets/families/dashboard/funnel-chart--kolbox.png|320]]
 
-## GoalsTable
-
-
-
-![[../_assets/families/dashboard/goals-table--default.png|320]] ![[../_assets/families/dashboard/goals-table--kolbox.png|320]]
-
 ## GridCard
 
 
@@ -278,7 +172,7 @@ Drawn in DashboardGrid's preview.
 
 ## Histogram
 
-
+A bar for each range.
 
 ![[../_assets/families/dashboard/histogram--default.png|320]] ![[../_assets/families/dashboard/histogram--kolbox.png|320]]
 
@@ -300,30 +194,6 @@ A chart's series key.
 
 ![[../_assets/families/dashboard/line-chart--default.png|320]] ![[../_assets/families/dashboard/line-chart--kolbox.png|320]]
 
-## LiveCard
-
-A live count with its peak and insight.
-
-![[../_assets/families/dashboard/live-card--default.png|320]] ![[../_assets/families/dashboard/live-card--kolbox.png|320]]
-
-## LiveDot
-
-A live count with its pulse.
-
-![[../_assets/families/dashboard/live-dot--default.png|320]] ![[../_assets/families/dashboard/live-dot--kolbox.png|320]]
-
-## MetricTiles
-
-
-
-![[../_assets/families/dashboard/metric-tiles--default.png|320]] ![[../_assets/families/dashboard/metric-tiles--kolbox.png|320]]
-
-## MetricsDashboard
-
-A full analytics dashboard fed by data.
-
-![[../_assets/families/dashboard/metrics-dashboard--default.png|320]] ![[../_assets/families/dashboard/metrics-dashboard--kolbox.png|320]]
-
 ## ProportionBar
 
 A whole split into shares as one bar.
@@ -332,15 +202,9 @@ A whole split into shares as one bar.
 
 ## RankedList
 
-
+Rows with a bar behind each name.
 
 ![[../_assets/families/dashboard/ranked-list--default.png|320]] ![[../_assets/families/dashboard/ranked-list--kolbox.png|320]]
-
-## RecordsTable
-
-
-
-![[../_assets/families/dashboard/records-table--default.png|320]] ![[../_assets/families/dashboard/records-table--kolbox.png|320]]
 
 ## ScatterPlot
 
@@ -348,23 +212,11 @@ A whole split into shares as one bar.
 
 ![[../_assets/families/dashboard/scatter-plot--default.png|320]] ![[../_assets/families/dashboard/scatter-plot--kolbox.png|320]]
 
-## SectionHead
-
-A float card's head with title and controls.
-
-![[../_assets/families/dashboard/section-head--default.png|320]] ![[../_assets/families/dashboard/section-head--kolbox.png|320]]
-
 ## SegmentBar
 
 
 
 No preview: none yet.
-
-## SourceCard
-
-A connected source and its state.
-
-![[../_assets/families/dashboard/source-card--default.png|320]] ![[../_assets/families/dashboard/source-card--kolbox.png|320]]
 
 ## Sparkline
 
@@ -374,7 +226,7 @@ One trend line in a box.
 
 ## StatTiles
 
-
+Numbers side by side.
 
 ![[../_assets/families/dashboard/stat-tiles--default.png|320]] ![[../_assets/families/dashboard/stat-tiles--kolbox.png|320]]
 
@@ -389,12 +241,6 @@ One trend line in a box.
 
 
 ![[../_assets/families/dashboard/trend-chart--default.png|320]] ![[../_assets/families/dashboard/trend-chart--kolbox.png|320]]
-
-## WeeklyBars
-
-One bar per week with its count.
-
-![[../_assets/families/dashboard/weekly-bars--default.png|320]] ![[../_assets/families/dashboard/weekly-bars--kolbox.png|320]]
 
 ## WorldMap
 

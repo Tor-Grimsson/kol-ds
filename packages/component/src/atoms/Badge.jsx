@@ -3,7 +3,7 @@ import { IconLoader } from '@kolkrabbi/kol-icons'
 import ButtonBase from './ButtonBase.jsx'
 
 /**
- * Badge — A small label for a status or a count.
+ * Badge — A small label for a status or count.
  *
  * @param {ReactNode}                                                          children             the label
  * @param {'default'|'secondary'|'outline'|'success'|'warning'|'error'|'info'} [variant='default']  the text color as fill, a quiet fill, a line, or the color of a status

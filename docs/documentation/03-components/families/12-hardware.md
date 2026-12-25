@@ -26,21 +26,18 @@ related:
 
 Hardware panels and instruments (kol-hardware). Alias: `mirror`.
 
-88 components, 81 pictured. Default on the left, Kolbox on the right.
+79 components, 74 pictured. Default on the left, Kolbox on the right.
 
 | Component | Drawn |
 |---|---|
-| ChannelStrip | its own preview |
 | EnvelopeGenerator | its own preview |
 | EnvelopeModeToggle | drawn in EnvelopeGenerator's preview |
 | FlipToggle | its own preview |
 | JackSocket | its own preview |
-| Knob | no preview: none yet |
 | KnobCv | its own preview |
 | LED | its own preview |
 | LabeledJack | its own preview |
 | LedKey | its own preview |
-| LedKeyGrid | its own preview |
 | LedToggle | its own preview |
 | Modulatable | its own preview |
 | ModuleAttenuator | drawn in Modules's preview |
@@ -59,13 +56,11 @@ Hardware panels and instruments (kol-hardware). Alias: `mirror`.
 | ModuleFrame | its own preview |
 | ModuleGenHifi | drawn in Modules's preview |
 | ModuleGenLofi | drawn in Modules's preview |
-| ModuleHeader | its own preview |
 | ModuleJacks | no preview: a part of ModuleLayout; drawn on the ModuleLayout preview |
 | ModuleJoystick | drawn in Modules's preview |
 | ModuleKaleidoscope | drawn in Modules's preview |
 | ModuleLFO | drawn in Modules's preview |
 | ModuleLife | drawn in Modules's preview |
-| ModuleLineGen | drawn in Modules's preview |
 | ModuleLogic | drawn in Modules's preview |
 | ModuleMagneto | drawn in Modules's preview |
 | ModuleMaths | drawn in Modules's preview |
@@ -84,7 +79,6 @@ Hardware panels and instruments (kol-hardware). Alias: `mirror`.
 | ModuleQuantizer | drawn in Modules's preview |
 | ModuleRGBOscillator | drawn in Modules's preview |
 | ModuleRadialGen | drawn in Modules's preview |
-| ModuleRamp | drawn in Modules's preview |
 | ModuleRaster | drawn in Modules's preview |
 | ModuleRecorder | drawn in Modules's preview |
 | ModuleReverb | drawn in Modules's preview |
@@ -95,8 +89,6 @@ Hardware panels and instruments (kol-hardware). Alias: `mirror`.
 | ModuleSMX3 | drawn in Modules's preview |
 | ModuleSVG | drawn in Modules's preview |
 | ModuleSampleHold | drawn in Modules's preview |
-| ModuleScaleOffset | drawn in Modules's preview |
-| ModuleScope | drawn in Modules's preview |
 | ModuleSequencer | drawn in Modules's preview |
 | ModuleSlitEcho | drawn in Modules's preview |
 | ModuleSwitch | drawn in Modules's preview |
@@ -117,15 +109,8 @@ Hardware panels and instruments (kol-hardware). Alias: `mirror`.
 | Scrubber | its own preview |
 | SignalReference | its own preview |
 | SignalScope | its own preview |
-| SliderCv | its own preview |
 
 ---
-
-## ChannelStrip
-
-A mixer channel.
-
-![[../_assets/families/hardware/channel-strip--default.png|320]] ![[../_assets/families/hardware/channel-strip--kolbox.png|320]]
 
 ## EnvelopeGenerator
 
@@ -153,15 +138,9 @@ A patch jack.
 
 ![[../_assets/families/hardware/jack-socket--default.png|320]] ![[../_assets/families/hardware/jack-socket--kolbox.png|320]]
 
-## Knob
-
-Drag-to-set rotary knob numeric input.
-
-No preview: none yet.
-
 ## KnobCv
 
-A CV jack and the knob it modulates.
+A CV jack and what it modulates.
 
 ![[../_assets/families/hardware/knob-cv--default.png|320]] ![[../_assets/families/hardware/knob-cv--kolbox.png|320]]
 
@@ -179,17 +158,12 @@ A jack with a label.
 
 ## LedKey
 
-
-
-
-## LedKeyGrid
-
-
+An icon-only panel key.
 
 
 ## LedToggle
 
-
+An LED on/off button.
 
 
 ## Modulatable
@@ -322,12 +296,6 @@ Drawn in Modules's preview.
 
 ![[../_assets/families/hardware/modules--default.png|320]] ![[../_assets/families/hardware/modules--kolbox.png|320]]
 
-## ModuleHeader
-
-A module's name and power dot.
-
-![[../_assets/families/hardware/module-header--default.png|320]] ![[../_assets/families/hardware/module-header--kolbox.png|320]]
-
 ## ModuleJacks
 
 A module's jacks in a row or column.
@@ -361,14 +329,6 @@ Drawn in Modules's preview.
 ## ModuleLife
 
 The body of the Life module.
-
-Drawn in Modules's preview.
-
-![[../_assets/families/hardware/modules--default.png|320]] ![[../_assets/families/hardware/modules--kolbox.png|320]]
-
-## ModuleLineGen
-
-The LineGen module's body.
 
 Drawn in Modules's preview.
 
@@ -512,14 +472,6 @@ Drawn in Modules's preview.
 
 ![[../_assets/families/hardware/modules--default.png|320]] ![[../_assets/families/hardware/modules--kolbox.png|320]]
 
-## ModuleRamp
-
-The Ramp module's body.
-
-Drawn in Modules's preview.
-
-![[../_assets/families/hardware/modules--default.png|320]] ![[../_assets/families/hardware/modules--kolbox.png|320]]
-
 ## ModuleRaster
 
 The body of the Raster module.
@@ -593,22 +545,6 @@ Drawn in Modules's preview.
 ## ModuleSampleHold
 
 The body of the Sample and Hold module.
-
-Drawn in Modules's preview.
-
-![[../_assets/families/hardware/modules--default.png|320]] ![[../_assets/families/hardware/modules--kolbox.png|320]]
-
-## ModuleScaleOffset
-
-The body of the ScaleOffset module.
-
-Drawn in Modules's preview.
-
-![[../_assets/families/hardware/modules--default.png|320]] ![[../_assets/families/hardware/modules--kolbox.png|320]]
-
-## ModuleScope
-
-The body of the Scope module.
 
 Drawn in Modules's preview.
 
@@ -753,9 +689,3 @@ The reference for a signal tool.
 An oscilloscope trace of a signal.
 
 ![[../_assets/families/hardware/signal-scope--default.png|320]] ![[../_assets/families/hardware/signal-scope--kolbox.png|320]]
-
-## SliderCv
-
-A CV jack and the slider it modulates.
-
-![[../_assets/families/hardware/slider-cv--default.png|320]] ![[../_assets/families/hardware/slider-cv--kolbox.png|320]]

@@ -1,9 +1,8 @@
-// url=https://www.figma.com/design/n48kE2bJtrFjl7wxst30xH/library--kol-ds-ui?node-id=559-19016
+// url=https://www.figma.com/design/pkH8n7uJB7rIZltD92GtFk/kol-ds-ui--library?node-id=51-67536
 // source=packages/dashboards/src/charts/Sparkline.jsx
 // component=Sparkline
 import figma from 'figma'
 
-const instance = figma.selectedInstance
 export default {
   example: figma.code`<Sparkline data={data} height={24} />`,
   imports: ["import { Sparkline } from \"@kolkrabbi/kol-dashboards\""],

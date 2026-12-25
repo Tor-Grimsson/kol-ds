@@ -1,8 +1,7 @@
-// url=https://www.figma.com/design/n48kE2bJtrFjl7wxst30xH/library--kol-ds-ui?node-id=584-20281
+// url=https://www.figma.com/design/pkH8n7uJB7rIZltD92GtFk/kol-ds-ui--library?node-id=51-18532
 // source=packages/component/src/molecules/QuickLookFrame.jsx
 // component=QuickLookFrame
 import figma from 'figma'
-const instance = figma.selectedInstance
 // float: the header slot holds Header variant=modal
 // float is a theme (a kol-color mode) since 2026-12-02, no longer a property
 const variant = "default"

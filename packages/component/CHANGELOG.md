@@ -1,5 +1,51 @@
 # @kolkrabbi/kol-component
 
+## 0.465.0 — 2026-12-25
+
+- BREAKING: 27 parts are gone, unused or already drawn by another part: `Chip`, `CompareGrid`, `CurveOverlay`, `Dropdown` (with the `./molecules/Dropdown` path), `ErrorBoundary`, `ExitPreview`, `FileQuickLook`, `GalleryCarousel`, `Graphic`, `IconToggle`, `Label`, `LiveDot`, `MediaTileGallery`, `PopoverStroke`, `ResizeHandle`, `SectionCards`, `SectionCta`, `SectionFaq`, `SectionHeader`, `SectionNewsletter`, `Slider`, `SpectrumControls`, `SpectrumGrid`, `StrokePanel`, `ToolRailSlot`, `TunerScreenChrome` and `ViewToggle`. What to write instead of each is in `docs/operations/01-release/04-retirements.md`.
+- BREAKING: 26 parts are a prop of another part now: the four `Calendar*` views, `ColorPickerPopover`, `PopoverPaint`, `PopoverSolid`, `ConstructionGuide`, `EmblaNav`, `Header`, `ImageBlock`, `VideoBlock`, `MenuDivider`, `MobileEmptyState`, `MobileFileCard`, `OverlayGradientHandles`, `PanelShell`, `RailActions`, `RailHeadAct`, `RailTabs`, `SettingsChipRow`, `SettingsDisclosure`, `SwatchControls`, `TooltipMobile`, `VideoTile` and `WindowPane`. The same page has the prop for each.
+- BREAKING: `FieldRow`, `MediaLibraryExplorer`, `MenuHead`, `MenuLabel`, `MenuScroll` and `SearchPopover` are no longer exported; the part that draws each one is.
+- PickerFill takes `variant="hex"`, the colour in and out as one string, `variant="swatches"`, a grid of your own colours, and `kinds="all"`.
+- Figure takes `media`, a video in its frame. AudioTile takes `media="video"`.
+- ModalHeader takes `variant="settings"` and PopoverPanel `variant="window"`.
+- EmptyState takes `size="phone"` and `"phone-sm"`, MobileFileRow `variant="card"`, Collapsible `size="sm"` and SettingsMulti `variant="chips"`.
+- Carousel takes `nav`, your own arrows. SwatchStack takes children beside its chips. ConstructionFrameLine takes `guide` and OverlayShapeHandles `lines`.
+- Needs kol-framework 0.92.0, kol-shell 0.181.0, kol-dashboards 0.28.0, kol-content 0.21.0 and kol-folio 0.19.0 beside it, where you use them: the ones before import a name that left.
+
+## 0.464.0 — 2026-12-25
+
+- `ZoomBar` (new): the canvas zoom, a step down, a field to type a percent and a step up, with `actions` at the far end. `value` 1 is 100%.
+- BREAKING: TabsRow's `stacked` variant is gone, with `placement`, `shape`, `collapsed`, `onExpand`, `trailing` and the phone pill's props, and the `TABBAR_*`, `tabbarPillWidth` and `tabbarPillSlot` exports. A phone's places are kol-shell's `PhoneNav`.
+- MediaLibrary's phone tabs look the same and are its own.
+
+## 0.463.0 — 2026-12-25
+
+- BREAKING: `VariantsControl` is gone. A demo page draws its variants as ToggleGroup rows at the top of the page.
+- BREAKING: `MenuFloat` and `MenuFloatRows` are gone; use `MenuList`, in a `MenuPanel` or a `Menu`. `actions` and `items` are `items`, `onPress` is `onClick`, `sub` is `items`, and `title` is a first row `{ heading }`.
+- MenuList and Menu take `beside`: `true` (the default) opens a row's next level beside it, `false` opens it in place of the rows, under a row that goes back. ArrowLeft goes back too.
+- A MenuList row takes `avatar`: a picture's address, initials or a node, in place of its icon.
+- A MenuList row's named icon takes its size from the theme's `--kol-menu-glyph`, 16 when it is not set.
+- Menu takes `motion`, the list's enter and leave. A Menu opened from inside `data-density="phone"` takes the phone's sizes. Rows 44 high need kol-theme 0.305.0.
+
+## 0.462.1 — 2026-12-21
+
+- WindowNew: a kind with `transparent: false` hides Transparent background, and its `onCreate` gets `transparent: false` (ticket WindowNewPerKind).
+
+## 0.462.0 — 2026-12-21
+
+- WindowNew (new, from kol-fxr): the New file window, sizes in groups with a search, the user's own presets, width and height, and a transparent toggle.
+- Rail: `backdrop="dim"` darkens the page instead of blurring it.
+- Resizable (new): `ResizableGroup`, `ResizablePanel` and `ResizableHandle`, panels in percent with a line between them to drag or key (arrows, Shift, Home, End), a grip with `withHandle`, groups nest. Outside a group `ResizableHandle` is the edge line that reports pixels; `ResizeHandle` is its old name, which draws the same and warns once.
+- ColumnBrowser drags with ResizableHandle.
+- Rail: the `resizable` grip is ResizableHandle, focusable with the arrows (16 px, Shift 64) and Enter to close; `snapClose` closes it when let go that far under `minSize`; `storageKey` keeps the width in the browser.
+
+## 0.461.0 — 2026-12-21
+
+- EffectSourceCard takes `onApp(layerId, row)`: a first row, From the app, for the host's own pictures (kol-fxr plan 115).
+- ColorInputRow opens its picker at its field, not at the Rail's edge.
+- Popover: a window beside its field moves up to fit whole, and an `over` popover may touch the screen's left edge.
+- PopoverEffect no longer caps its height.
+
 ## 0.460.0 — 2026-12-21
 
 - BREAKING: five second names leave the exports; the parts stay. `BezierPathEditor` is `Bezier`, `ColorPicker` is `PickerFill` (`PopoverPaint` keeps its own default of every fill beside your button), `ControlGradient` is `ObjectControlGradient`, `Combobox` is `InputSuggest` and `MultiSelect` is `MenuSelect` with a radio group per setting.

@@ -1,15 +1,14 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import { Menu } from './Menu.jsx'
-import Divider from '../atoms/Divider.jsx'
 import ButtonBase from '../atoms/ButtonBase.jsx'
 import { indicatorSize } from '../hooks/glyphLadders.js'
 
 /**
- * MenuItem — A button with a chevron that opens a menu of any rows.
+ * MenuItem — A button that opens a menu. A button with a chevron that opens a menu of any rows.
  *
  * @param {ReactNode} label the button's text
- * @param {ReactNode} children the rows: MenuRow, MenuDivider, MenuFlyout
+ * @param {ReactNode} children the rows: MenuRow, Divider, MenuFlyout
  * @param {'start'|'end'} [align=start] which edge the list keeps with the button
  * @param {boolean} [caret=true] the chevron after the text
  * @param {'xs'|'sm'|'md'|'lg'} [size=xs] the button's height
@@ -137,10 +136,6 @@ function MenuKbd({ keys, plain = false }) {
       {cmd ? s.slice(1) : s}
     </kbd>
   )
-}
-
-export function MenuDivider({ className = 'my-1' }) {
-  return <Divider ink="oq" opacity="08" className={className} />
 }
 
 /**

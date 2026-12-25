@@ -36,7 +36,7 @@ function HoldTool({ size, menuLabel, open, onOpen, ...tool }) {
 }
 
 /**
- * ToolRail — The editor's tools in one bar, along the bottom or down the side.
+ * ToolRail — The editor's tools in one bar. Along the bottom or down the side.
  *
  * Each tool is named in a tooltip with its key. A tool with `more` has a chevron that opens the others of its group, and the
  * bar shows the one last picked. Down the side it has a small triangle instead: hold it, or press the right arrow key.

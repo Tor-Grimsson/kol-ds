@@ -1,5 +1,9 @@
 # @kolkrabbi/kol-print
 
+## 0.2.3 — 2026-12-21
+
+- PrintStudio's Layout picker is MenuDropdown (Dropdown is its old name).
+
 ## 0.2.2 — 2026-12-17
 
 - PrintStudio's fields, Layout dropdown and export buttons take the new size names (`xs`); PDF is the `primary` Button.

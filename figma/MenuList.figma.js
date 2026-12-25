@@ -1,14 +1,12 @@
-// url=https://www.figma.com/design/n48kE2bJtrFjl7wxst30xH/library--kol-ds-ui?node-id=1591-9345
+// url=https://www.figma.com/design/pkH8n7uJB7rIZltD92GtFk/kol-ds-ui--library?node-id=51-19619
 // source=packages/component/src/molecules/MenuList.jsx
 // component=MenuList
 import figma from 'figma'
 
-const instance = figma.selectedInstance
-// the rows only (plan-2026-11-07-menu-system W2.2); Menu / Dropdown render it in their PopoverPanel
-const variant = instance.getEnum('variant', { "default": "", "sheet": ' variant="sheet"', "select": "" })
+// `rows` is not read: a slot of MenuRows, the `items` list in code
 
 export default {
-  example: figma.code`<MenuList${variant} items={items} />`,
-  imports: ["import { MenuList } from \"@kolkrabbi/kol-component\""],
+  example: figma.code`<MenuPanel><MenuList items={items} /></MenuPanel>`,
+  imports: ["import { MenuList, MenuPanel } from \"@kolkrabbi/kol-component\""],
   id: 'MenuList',
 }

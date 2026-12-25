@@ -1,7 +1,7 @@
 import SortHeader from '../atoms/SortHeader.jsx'
 
 /**
- * SortControls — A row of SortHeaders: press one to sort by it, press it again to turn the direction.
+ * SortControls — A row of SortHeaders. Press one to sort by it, press it again to turn the direction.
  *
  * @param {Array}        options          `{ value, label }` for each field
  * @param {string}       sortBy           the field sorted by

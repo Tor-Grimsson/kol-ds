@@ -60,7 +60,7 @@ export function Scrubber({ transport, width = 232 }) {
 }
 
 /**
- * TimeStrip — The clock as a line to scrub: the time, a ruler with the playhead, and the loop under it.
+ * TimeStrip — The clock as a line to scrub. The time, a ruler with the playhead, and the loop under it.
  *
  * Grabbing it moves the playhead and never starts or stops the clock. Lay your lanes under the bar as `children`;
  * as a function they get `{ now, span, origin, state }`.

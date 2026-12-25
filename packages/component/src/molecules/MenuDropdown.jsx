@@ -67,7 +67,7 @@ function DropdownField({ size, tone, value, options = [], onChange, menu, ariaLa
 }
 
 /**
- * MenuDropdown — Pick one value from a list. (`Dropdown` is its old name, kept working.)
+ * MenuDropdown — Pick one value from a list.
  *
  * @param {Array} [options=[]] `{ value, label, icon?, shortcut?, disabled? }`, a word or a number, or `{ heading }` and `{ divider: true }` to group them
  * @param {*} [value] the picked value
@@ -270,9 +270,3 @@ const DropdownOn = ({
 }
 
 export default MenuDropdown
-
-/** @deprecated Dropdown — The old name of MenuDropdown; it draws the same and warns once. */
-export function Dropdown(props) {
-  warnOnce('Dropdown:name', 'Dropdown is now MenuDropdown: the same part under its family name.')
-  return <MenuDropdown {...props} />
-}

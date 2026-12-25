@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { AudioTile, VideoTile } from './PlayTile.jsx'
+import { AudioTile } from './PlayTile.jsx'
 import BackgroundVideo from '../utilities/BackgroundVideo.jsx'
 import CodeBlock from './CodeBlock.jsx'
 import AssetPlaceholder from '../utilities/AssetPlaceholder.jsx'
@@ -18,9 +18,9 @@ import { credentialsFor } from '../utilities/credentials.js'
  * promoted 2026-08-27 (SettingsPanelChromeAndColumnPreview). Before it, anything
  * that was not an image or a video showed a grey box with the word "text".
  * HLS → `BackgroundVideo` (inert — the DS's background-video atom, preview only),
- * video → `VideoTile` and audio → `AudioTile` (ColumnBrowserMediaFacts
+ * video and audio → `AudioTile` (ColumnBrowserMediaFacts
  * 2026-08-27 — the square column tile with one play/pause control; no Figure, no
- * border — `VideoBlock`'s Figure border is why kol-r2b2 bypassed it; the overlay
+ * border — Figure's border is why kol-r2b2 bypassed it; the overlay
  * player is `MediaPlayer`), markdown → rendered prose in `.kol-prose`
  * (markdownToHtml, KindPreviewMarkdown 2026-08-27), json / yaml / text / code →
  * `CodeBlock` (language by kind or extension) — every document on ONE plate,
@@ -134,7 +134,7 @@ export default function KindPreview({
       </div>
     )
   }
-  if (kind === 'video') return <VideoTile src={url} poster={poster} />
+  if (kind === 'video') return <AudioTile media="video" src={url} poster={poster} />
   if (kind === 'audio') return <AudioTile src={url} fallback={icon} />
   if (isText) {
     const picture = (node) => (fit === 'tile' || fit === 'thumb' ? <div inert className="contents">{node}</div> : node)

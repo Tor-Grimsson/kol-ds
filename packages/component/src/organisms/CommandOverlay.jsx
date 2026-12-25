@@ -65,7 +65,7 @@ function shortcutFolds(shortcuts, path) {
 }
 
 /**
- * CommandOverlay — The search window: find a page, a file or an action, and go.
+ * CommandOverlay — The search window. Find a page, a file or an action, and go.
  *
  * You filter the rows and pass them in; picking one hands it to `onSelect`. The ⌘K key that opens it is yours to bind.
  * The arrows move the lit row, Enter picks it, ⌘Enter opens every result, Escape closes. A row with `items` is a

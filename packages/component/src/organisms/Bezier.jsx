@@ -15,7 +15,7 @@ const clamp01 = (v) => Math.min(1, Math.max(0, v))
 const opposite = (part) => (part === 'hl' ? 'hr' : 'hl')
 
 /**
- * Bezier — Shape a curve by dragging its points and their handles, with a reset and the three mirroring choices.
+ * Bezier — Shape a curve by dragging its points. Shape a curve by dragging its points and their handles, with a reset and the three mirroring choices.
  *
  * Drag a point or a handle; a press on a point picks it, and the mirroring choice is that point's. Double click the box
  * to add a point on the curve; Alt and click a point to take it away; Alt and drag a handle to break its mirroring for

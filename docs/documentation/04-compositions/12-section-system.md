@@ -46,12 +46,10 @@ Every section takes **`background`** — a named surface (`primary` · `secondar
 |---|---|---|
 | `SectionHero` | `FullBleedHero` | `variant="media"`: cover media + scrim; text props render as `SectionText` in the hero's own glass panel, or pass `panel` and your node renders verbatim. **`variant="split"`**: the viewport in two halves — media edge to edge in one (placeholder when none), the headline centred and uppercase in the other; `align` picks the media side. Round 2 (2026-08-26): `height` presets `full` · `80` · `60`, `justify="end"`, `veil`, `foot` + `overlap`, `media` as an array = the carousel, no media = the text-only hero |
 | `SectionSplit` | `FeatureSplit` | text column (`SectionText`) beside the media frame; **`align: 'right' \| 'left' \| 'center'`** — media side, or one centred column. `flip` → `align="left"` |
-| `SectionCards` | `FeaturesCardSection` | `SectionText` header over a row of `SectionCardItem`s + a centred action row |
-| `SectionCardItem` | `CardFeatureItem` | the card `SectionCards` is made of — title + icon, visual, description (the composition is the card; its parts are card items) |
-| `SectionCta` | `CtaGlobal` | `editorial`: display wordmark beside stacked label-over-value rows, each a `SectionText` · `centered`: rule · heading · mono line · Buttons (was FoundryCTA) |
-| `SectionFaq` | new | `SectionText` header over `Accordion` `{ q, a }` items, one open at a time |
-| `SectionNewsletter` | `NewsletterBand` | `SectionText` (centred) over the email form — Input + Button + aria-live status line — in its children slot; `title` → `headline`, `description` → `body` (2026-08-27) |
+| `SectionCardItem` | `CardFeatureItem` | a feature card — title + icon, visual, description (the composition is the card; its parts are card items) |
 | `LabeledControlSection variant="inspector"` | `Section`, `InspectorSection` | the inspector's label + stack (+ `divided`); renamed so it stops sitting inside this family's rail, folded into LabeledControlSection 2026-12-13 |
+
+`SectionCards`, `SectionCta`, `SectionFaq` and `SectionNewsletter` left 2026-12-25: a `SectionText` over a `ContentCollection`, Buttons, an `Accordion` or an `InputGroup` draws each.
 
 Every old name stays exported as an **alias** — same render, old prop names mapped (`kicker` → `eyebrow`, `title` → `headline`, `titleSize` → `headlineSize`, `ctas` → `actions`, `mediaAspect` → `ratio`, `headerLabel` / `headerDescription` → `headline` / `body`) — with `@deprecated` in source and removal at the next major. The four existing organisms were rebuilt for parity, not redesigned.
 
@@ -69,7 +67,7 @@ neither a block (shells and tools) nor a set (a package's family). One file per 
 
 ## Not folded
 
-`NewsletterBand` joined the family as `SectionNewsletter` (2026-08-27); `FramedMediaBand` is the same class and stays under its name — a follow-up when the wave has room. Media inside a section is the caller's node (an image, `HlsVideo`, an interactive card); `ContentMedia` remains the card family's slot.
+`FramedMediaBand` stays under its name — a follow-up when the wave has room. Media inside a section is the caller's node (an image, `HlsVideo`, an interactive card); `ContentMedia` remains the card family's slot.
 
 ## Classes
 

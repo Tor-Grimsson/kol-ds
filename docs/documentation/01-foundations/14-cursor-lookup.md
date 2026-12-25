@@ -30,16 +30,16 @@ here when it is found or made.
 | `default` | nothing to do here | static chrome that sits inside a clickable area |
 | `text` | it can be typed in | `Input` |
 | `move` | drag it to move it | editor canvas layers, `PathNodeOverlay` |
-| `grab` | it can be picked up | `CurveOverlay`, `SelectionOverlay`, `TimelineDock`, `CollectionTable`, the deck editor, the kinetic panel |
+| `grab` | it can be picked up | `SelectionOverlay`, `TimelineDock`, `CollectionTable`, the deck editor, the kinetic panel |
 | `grabbing` | it is being dragged | the deck editor, the editor canvas, `SignalScope` |
-| `crosshair` | pick a point | `SpectrumControls`, `XYPad` |
+| `crosshair` | pick a point | `SBSquare`, `XYPad` |
 | `copy` | it will be duplicated | `TimelineDock` |
-| `zoom-in` | click to see it larger | `MediaLibrary`, `MediaTileGallery`, `AssetTable` |
-| `not-allowed` | it is disabled | `MenuItem`, `SwatchControls`, disabled buttons |
+| `zoom-in` | click to see it larger | `MediaLibrary`, `AssetTable` |
+| `not-allowed` | it is disabled | `MenuItem`, `Eyedropper`, disabled buttons |
 | `col-resize` | drag the edge sideways | the rail grab handle (pill and line variants), `Canvas` rulers, the column browser |
 | `row-resize` | drag the edge up or down | `Canvas` rulers, the column browser |
 | `ew-resize` | resize left or right | `CropOverlay`, `SelectionOverlay`, `TimelineDock` |
-| `ns-resize` | resize up or down, or turn a value | `CropOverlay`, `SelectionOverlay`, `Knob`, `Fader` |
+| `ns-resize` | resize up or down, or turn a value | `CropOverlay`, `SelectionOverlay`, `ControlKnob`, `Fader` |
 | `nwse-resize` | resize from a corner | `CropOverlay`, `SelectionOverlay`, the kinetic overlay |
 | `nesw-resize` | resize from the other corner | `CropOverlay`, `SelectionOverlay`, the kinetic overlay |
 | `none` | hidden, because we draw our own | `AsciiCursor`, the foundry intro loader |

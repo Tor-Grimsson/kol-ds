@@ -2,7 +2,7 @@ import Button from '../atoms/Button.jsx'
 import { Menu } from './Menu.jsx'
 
 /**
- * MenuSelect — A button that opens a menu of actions and of settings that tick or pick. The button keeps its own name.
+ * MenuSelect — A button that opens actions and settings. A button that opens a menu of actions and of settings that tick or pick. The button keeps its own name.
  * Rows are Menu's: actions, `type: 'checkbox'` rows, `{ group, value, onChange, rows }` radio groups, headings, lines,
  * icons, shortcuts, `inset`, `disabled`, `tone: 'danger'` and `items` for a submenu. The values live in the rows.
  */

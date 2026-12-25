@@ -3,7 +3,7 @@ title: Retirements
 type: reference
 status: active
 created: 2026-08-26
-updated: 2026-12-20
+updated: 2026-12-25
 audience: internal
 description: Every shipped alias and when it drops
 tags:
@@ -15,12 +15,15 @@ related:
   - "[[INDEX|release pipeline]]"
   - "[[02-shipped-packages|shipped packages]]"
   - "[[05-button-move|button move]]"
+  - "[[../10-figma/15-sync-table|sync table]]"
   - "[[../../documentation/03-components/06-content-card-system|content card system]]"
 ---
 
 # Retirements
 
 Every alias the packages ship — an old name kept so a consumer's next bump does not break — with its replacement and the date it was deprecated. **This table is enforced, not remembered:** `pnpm validate:retirements` reads the barrels, and `pnpm retirements` prints who in the estate still imports each one.
+
+**kol-atlas is off the consumer list** (2026-12-25, his ruling in that repo): it is frozen on the versions it has pinned and follows no release. No release or rename ticket goes to it, and no alias waits on it before it drops. The scripts skip it (`FROZEN` in `scripts/lib/consumer-roots.mjs`).
 
 ## Rules
 
@@ -36,9 +39,6 @@ What counts as an alias is detected from source — a barrel line exporting one 
 
 | Alias | Package | Replacement | Since |
 |---|---|---|---|
-| `Slider` | component | `ControlSlider`; its value is a `ControlGroup` around it, its `label` a `LabeledControl` around that. `minimal` is `simple`, `dual` is `knobs={2}` with `value={[low, high]}`, `size` and `height` are `length`, `displayWidth` is `chars`, `readoutPreset` is `preset`, `readout="value"` is `readout="text"`; `fontSize` is gone | 2026-12-20 |
-| `Knob` | hardware | `ControlKnob`, the same props | 2026-12-20 |
-| `Dropdown` | component | `MenuDropdown`, the same props: the same part under its family name; it draws the same and warns once | 2026-12-21 |
 | ControlKnob's `variant="dial"` | hardware | `variant="flat"`, which it draws, warning once; a number for `size` takes the nearest of `xs`, `md`, `lg` (plan-2026-12-20-finish-page-and-sync 8.3) | 2026-12-20 |
 | ControlSlider's `variant="range"` and `variant="single"` | component | `knobs={2}` and `variant="simple"`, warning once (8.3) | 2026-12-20 |
 | `kol-expand` | theme | `kol-motion-open` | 2026-12-21 |
@@ -64,7 +64,6 @@ What counts as an alias is detected from source — a barrel line exporting one 
 | ButtonSplit's `variant="joined"`, `joined` | component | nothing: `onMenu` alone says the menu is yours (5.2) | 2026-12-19 |
 | ButtonSplit's `icon` | component | `iconLeft`, as on Button | 2026-12-20 |
 | ButtonSplit's `iconOnly`, with `filled`, `pressed`, `variant="tool"` and `"action"` | component | `ToolSplit` (5.2) | 2026-12-19 |
-| `ToolRailSlot` with `active` and `kbd` | component, shell | `ToolSplit` with no menu, `pressed` and `shortcut` (5.4) | 2026-12-19 |
 | ButtonGroup's `layout` | component | `direction`, `wrap`, `columns` or `variant="icons"`; with a `value`, ToggleGroup (5.2) | 2026-12-19 |
 | ButtonGroup's `tone="sunken"` | component | ToggleGroup (5.2) | 2026-12-19 |
 | Dropdown's `tone="primary"` with `fused={false}` | component | `variant="primary"` (7.5) | 2026-12-20 |
@@ -73,7 +72,6 @@ What counts as an alias is detected from source — a barrel line exporting one 
 | ToolRail's `size` | shell | nothing: each variant has one size (8.4) | 2026-12-20 |
 | Stepper's `layout="inline"` | component | nothing: it is the only Stepper (8.3) | 2026-12-20 |
 | Stepper's `layout="stacked"` | component | `<Input stepper>`, with `min`, `max`, `step` and `options` (8.3) | 2026-12-20 |
-| `AppFloatNav variant="toolbar"` | shell | `Transport`; `more` is `end`, `loopLength` and `onLoopLength` are `length` and `onLength` (7.8) | 2026-12-20 |
 | ToggleGroup's `track`, `icons`, `multiple` | component | nothing for `track`; `variant="icons"`; `variant="multiple"` | 2026-12-19 |
 | classes `kol-color-row-field`, `kol-color-row-hex`, `kol-color-row-rule`, `kol-color-row-unit` | theme | `kol-input-group`, `kol-input` and `kol-input-suffix`: the row is an `InputGroup` (8.3); the published rules are kept for markup of your own | 2026-12-20 |
 | `--kol-radius-13` | theme | `--kol-radius-12` | 2026-12-16 |
@@ -99,9 +97,9 @@ On 2026-12-20 every old component name left at once, on his word ("we are REMOVI
 
 | Package | Name | Replacement |
 |---|---|---|
-| component | `Knob` | `Knob` (kol-hardware), same props |
+| component | `Knob` | `ControlKnob` (kol-hardware), same props |
 | hardware | `IconButton` | `LedKey`, same props |
-| hardware | `IconButtonSelect` | `LedKeyGrid`, same props |
+| hardware | `IconButtonSelect` | a css grid around `LedKey` |
 | hardware | `Toggle` | `LedToggle`, same props |
 | workshop | `RailRow` | `NavRow` (kol-component): `to` is `href` with a router `linkComponent`, `active` is `selected`, the children are `label` |
 | workshop | `RailSection` | `NavRow` with its rows as children: `level={1}` is `heading`, `collapsed` is `open` turned round |
@@ -112,11 +110,11 @@ On 2026-12-20 every old component name left at once, on his word ("we are REMOVI
 | component | `FieldContent` | LabeledControl with `controlFirst`, or `align="end"` |
 | component | `SettingsRow` | `<LabeledControl align="end">`, or `align="fill"`; `stack` is `horizontal={false}` |
 | component | `SettingsSwitch` | `<Switch size="sm">`; `on` is `checked`, `label` is `aria-label` |
-| component | `SettingsChoice` | `<Dropdown className="w-full">` |
+| component | `SettingsChoice` | `<MenuDropdown className="w-full">` |
 | component | `SearchInput` | `<Input type="search">`; `shortcutHint` is `shortcut`, `expandedWidth` is `width` |
 | component | `PasswordInput` | `<Input type="password">` |
 | component | `InputMode` | `<InputGroup>` with an Input and a Menu |
-| component | `DropdownStepper` | `<InputGroup>` with a Button, a Dropdown and a Button |
+| component | `DropdownStepper` | `<InputGroup>` with a Button, a MenuDropdown and a Button |
 | component | `RailField` | `<Input scrub onCommit={onSum(fn)}>` |
 | component | `RailFieldMode` | `<InputGroup>` with an Input and a Menu |
 | component | `CopyButton` | `<Button iconOnly="copy" confirmIcon="check" onClick={() => copyText(text)}>` |
@@ -139,7 +137,7 @@ On 2026-12-20 every old component name left at once, on his word ("we are REMOVI
 | component | `InTooltipKolbox` | `InTooltip` — the same context, the one Tooltip's (plan-2026-11-29-one-set-fold 1.1) |
 | component | `MenuKolbox` | `Menu` — kolbox's menu is the one Menu (`groups`, check, shortcut, tag, flyouts, typeahead are every menu's) and its look the theme's (`--kol-menu-*`) (plan-2026-11-29-one-set-fold W3) |
 | component | `MenuFolio` | `Menu` — Folio wears the kolbox theme, and the one Menu draws it (W3) |
-| component | `KolboxShell` | `PanelShell` — the same shell, same props; the one panel shell under PopoverPanel, ModalShell, ModalDialog and useModal (plan-2026-11-29-one-set-fold 1.3) |
+| component | `KolboxShell` | `ModalShell` with a `title` — the same shell, same props; the one panel shell under PopoverPanel, ModalShell, ModalDialog and useModal (plan-2026-11-29-one-set-fold 1.3) |
 | workshop | `ShellSidebar` | `ShellRail` — the same component, same props (a rail is a rail: "if it comes to view form the sides ITS RAIL") |
 | icons | `Icon` | `IconLoader` — the same component, same props; kol-component re-exports both names Still imported 2026-12-13 by kol-atlas, kol-fxr, kol-hq, kol-mirror, kol-monitor, kol-website and kol-chess (tickets `OldNamesIconMenuRow`); iMac-only repos unchecked. |
 | component | `Dialog` | `ModalDialog` — the same component, same props (a family leads with its word: Modal) |
@@ -149,7 +147,7 @@ On 2026-12-20 every old component name left at once, on his word ("we are REMOVI
 | component | `RailSection` | `LabeledControlSection` — the same component, same props (it has nothing to do with a Rail; "I never approved the rename"). kol-workshop's own `RailSection` is a different, nav component and keeps its name |
 | component | `RailRow` | `SettingsRow` — the same component, same props. kol-workshop's own `RailRow` is a different, nav component and keeps its name |
 | component | `MenuDropdownItem` | `MenuRow` — same component, same props (the Menu* family, metric Round 4) Still imported 2026-12-13 by kol-fxr and kol-monitor (tickets `OldNamesIconMenuRow`); iMac-only repos unchecked. |
-| component | `MenuDropdownDivider` | `MenuDivider` — same component, same props |
+| component | `MenuDropdownDivider` | `<Divider ink="oq" className="my-1">` |
 | component | `MenuDropdownNest` | `MenuFlyout` — same component, same props |
 | component | `SegmentedToggle` | `TabsRow variant="track" choice` (`options` become `tabs`; `fill={false}` where it hugs its labels). Until callers move it is `ButtonGroup layout="joined"`, which draws that track since 2026-12-15 |
 | component | `kol-component/atoms/CloseButton` (deep path) | `kol-component/molecules/CloseButton` or the barrel — the file moved to `molecules/` (it composes Button and IconFrame); the old path is an `exports` alias |
@@ -161,21 +159,182 @@ On 2026-12-20 every old component name left at once, on his word ("we are REMOVI
 | shell | `TabStrip` | kol-component's `TabsRow variant="text"` (`options` → `tabs`) |
 | component | `ShellDrawer` | `Rail` (same props, plus `side="top"` · `mode="push"` · `resizable`) |
 | component | `ShellSearchOverlay` | `CommandOverlay` (same props, plus `mode` · `shortcuts` · `currentPath`) |
-| hardware | `Fader` | `Slider variant="panel"` (kol-component) — same props |
+| hardware | `Fader` | `ControlSlider variant="panel"` (kol-component) |
 | hardware | `PanelLabel` | `LabeledControl variant="panel"` (kol-component) — same props; `horizontal` is `labelPosition="right"` |
 | component | `Canvas` | `CanvasEditor` — same component, same props; the artboard of the canvas family (`CanvasStudio` is the dotted surface, both on `useCanvasViewport`) |
 | component | `PanZoomViewport` | `CanvasEditor panEnabled` — the pan and zoom are `useCanvasViewport`'s, shared with `CanvasStudio`; same props on the editor |
 | component | `FullBleedHero` | `SectionHero` |
 | component | `FeatureSplit` | `SectionSplit` (`flip` → `align="left"`) |
-| component | `FeaturesCardSection` | `SectionCards` |
-| component | `CtaGlobal` | `SectionCta` |
+| component | `FeaturesCardSection` | `ContentCollection` |
+| component | `CtaGlobal` | `SectionText` with Buttons |
 | component | `FeaturedCarousel` | `SectionHero media={[…]}` |
 | component | `Section` | `LabeledControlSection variant="inspector"` (was `InspectorSection`) |
-| component | `NewsletterBand` | `SectionNewsletter` (`title` → `headline`, `description` → `body`) |
+| component | `NewsletterBand` | `InputGroup` under a `SectionText` |
 | dashboards | `SegmentBar` | `ProportionBar` |
 | component | `ControlGradient` | `ObjectControlGradient`, the same props; it also takes `mesh` and `freeform`. Left 2026-12-21 with `Combobox` and `MultiSelect`; their files are in `_local/retired/313-old-names/` |
 | component | `Combobox` | `InputSuggest`, the same props |
 | component | `MultiSelect` | `MenuSelect` with a radio group per setting |
+| component | `VariantsControl` | ToggleGroup rows at the top of the page. Left 2026-12-25 with the four under it (plan-2026-12-25-held-masters, his word: *"it cant be a solution to maintain outdated components because of 2 repos outside of here"*); no window. Files in `_local/retired/318-variants-control/` and `319-float-menu-and-nav/` |
+| component, shell | `MenuFloat` | `MenuList`, in a `MenuPanel` or a `Menu`: `sub` is `items`, `title` a `{ heading }` row, `beside={false}` opens a level in place |
+| component, shell | `MenuFloatRows` | `MenuList`: `actions` and `items` are `items`, `onPress` is `onClick`. The 44 high rows come from `data-density="phone"` |
+| shell | `AppFloatNav`, `APP_FLOAT_NAV_VARIANTS` | `variant="phone" labels` is `PhoneNav`, same props; `transport` and `toolbar` are `Transport`; `dock`, `panel` and `mobile` have none. kol-fxr has a ticket (`AppFloatNavToPhoneNav`) |
+| shell | AppShell's `touch="floats"`, `floats`, `navVariant`, `moreItems` | nothing: a phone draws `PhoneNav` |
+| component | TabsRow's `variant="stacked"`, `placement`, `shape`, `collapsed`, `onExpand`, `trailing` and the phone pill's props; the `TABBAR_*`, `tabbarPillWidth` and `tabbarPillSlot` exports | kol-shell's `PhoneNav` for a phone's places. Left 2026-12-25 with the three under it (plan-2026-12-25-held-masters 4.2, 4.5, 5.1, 5.2), no window; the files as they were are in `_local/retired/320-hub-and-tabs-code/`. kol-monitor has a ticket (`TabsRowStackedLeaves`) |
+| shell | AccountForm's `variant="box"` and `surface` | the form in your own box, as HubLanding draws it on `kol-overlay-surface` |
+| shell | HubHome's `signedOut`, `stage`, `chromes`, `signInAction`, `signedOutActions`, `signInForm`, `dockMore` and `surface` | `HubLanding`, the same props without `signedOut` and `surface`. AppHub's `home` is unchanged |
+| shell | CatalogPage's `browser`, `sidebar` and `home`, and its `variant="kolbox"` and `"folio"` names | `CatalogFrame`, the same `sidebar` and `home`. kol-fxr has a ticket (`CatalogPageBrowserToCatalogFrame`) |
+
+On 2026-12-25 68 parts left at once, on his go (plan-2026-12-25-library-code-sync 1.3, first batch): unused parts, old names, and parts another one already draws. No alias and no window. The files are in `_local/retired/323-parts-cut/`, and their CSS in its `removed.css`.
+
+| Package | Name | Replacement |
+|---|---|---|
+| component | `Chip` | `ContentCard` |
+| component | `CompareGrid` | nothing |
+| component | `CurveOverlay` | `Bezier` |
+| component | `Dropdown` | `MenuDropdown`, the same props; the `./molecules/Dropdown` path left too |
+| component | `ErrorBoundary` | nothing |
+| component | `ExitPreview` | nothing; only Layout drew it |
+| component | `FileQuickLook` | `<MediaViewer variant="window">`, the same props |
+| component | `GalleryCarousel` | `Carousel` with a `MediaViewer` |
+| component | `Graphic` | `Image`; `GRAPHICS` and `GRAPHIC_RAW` left with it |
+| component | `IconToggle` | `Toggle` |
+| component | `Label` | `LabeledControl`'s `label` |
+| component | `LiveDot` | `StatTiles` (kol-dashboards) |
+| component | `MediaTileGallery` | a grid of `MediaTile` |
+| component | `PopoverStroke` | `<Stroke variant="settings">` |
+| component | `ResizeHandle` | `ResizableHandle` |
+| component | `SectionCards` | `ContentCollection` |
+| component | `SectionCta` | `SectionText` with Buttons |
+| component | `SectionFaq` | `Accordion` under a `SectionText` |
+| component | `SectionHeader` | `SectionText` |
+| component | `SectionNewsletter` | `InputGroup` under a `SectionText` |
+| component | `Slider` | `ControlSlider`; its value is a `ControlGroup` around it, its `label` a `LabeledControl` around that. `minimal` is `simple`, `dual` is `knobs={2}` with `value={[low, high]}`, `size` and `height` are `length`, `displayWidth` is `chars`, `readoutPreset` is `preset`, `readout="value"` is `readout="text"`; `fontSize` is gone |
+| component | `SpectrumControls` | `PickerColor`; `HueStrip`, `SBSquare`, `WheelTriangle` and `AlphaStrip` stay |
+| component | `SpectrumGrid` | `PickerColor` |
+| component | `StrokePanel` | `<Stroke variant="nib">` |
+| component | `ToolRailSlot` | `ToolSplit` with no menu; `active` is `pressed`, `kbd` is `shortcut` |
+| component | `TunerScreenChrome` | nothing; the tuner screen is gone |
+| component | `ViewToggle` | `ToggleGroup` |
+| shell | `DocumentCapsule` | `RailHeader`; its menu is a Menu with a MenuTrigger as the `title` |
+| shell | `FooterStrip` | `StatusBar variant="page"` (kol-component) |
+| shell | `PanelsRestore` | `Menu` under a `Button` (kol-component) |
+| shell | `PeriodNav` | nothing; `Schedule` (kol-component) has its own |
+| shell | `RailFlyout` | `Rail` (kol-component) |
+| shell | `SceneBreadcrumb` | `Breadcrumb` |
+| shell | `TopControlsBar` | `RailHeader`, `TabsRow` and Buttons in a row, as FolioDashboard draws them |
+| shell | `ZoomReadout` | `ZoomBar` (kol-component) |
+| dashboards | `CalendarIcon` | `IconLoader` with `calendar`; DatePicker draws it by default |
+| dashboards | `Candlestick` | nothing; no repo plots one |
+| dashboards | `CaptureCard` | `MediaTile` (kol-component) |
+| dashboards | `ContinueCard` | `Card` |
+| dashboards | `DashAlertCard` | `Alert` (kol-component) |
+| dashboards | `DashSlotCard` | `DashChartCard`, the same children |
+| dashboards | `LiveCard` | `StatTiles` |
+| dashboards | `MetricsDashboard` | nothing; apps/metric has its own file |
+| dashboards | `SectionHead` | `Card`, whose head it was |
+| dashboards | `SourceCard` | `Card` |
+| content | `ArticleHeader` | `PageHero` (kol-framework) |
+| content | `AuthorLine` | nothing; only ArticleHeader drew it |
+| content | `ParallaxShelf` | nothing |
+| content | `PortableTextRenderer` | `MarkdownBody` (kol-framework); `slugify` left with it |
+| content | `ShareButtons` | `ButtonGroup` (kol-component) |
+| content | `SourcesReferences` | `SpecList` (kol-component) |
+| content | `StackHero` | `SectionHero` with a preset (kol-component) |
+| framework | `Layout` | `SiteLayout` |
+| framework | `PortalFooter` | `WebsiteFooter` |
+| framework | `ScrollToTop` | nothing; only Layout drew it |
+| hardware | `ChannelStrip` | nothing |
+| hardware | `FlipCard` | `FlipCard` (kol-component), the same part |
+| hardware | `Knob` | `ControlKnob`, the same props |
+| hardware | `LedKeyGrid` | a css grid around `LedKey`, `active` on the picked one |
+| workshop | `DocFigure` | `Figure` |
+| workshop | `DocsArticle` | `MarkdownBody` (kol-framework), or an `<article className="docs-article">` |
+| workshop | `DocsFrontmatter` | `DocFrontmatter` (kol-component); it takes no `fields`, so DocumentationReader's `fields` left too |
+| workshop | `DocsHeader` | `DocHeader`; `subtitle` is `lede` |
+| workshop | `DocTable` | `Table` (kol-component) |
+| workshop | `ExhibitCard` | nothing; the exhibit pages are retired |
+| workshop | `ExhibitLinkCard` | nothing; the exhibit pages are retired |
+| workshop | `ExhibitSidebar` | nothing; the exhibit pages are retired; `useExhibitToc` left with it |
+| workshop | `TagModeGate` | nothing; ShellLayout draws the tag results |
+
+On 2026-12-25 42 parts merged into another part, which took a prop, a variant or a slot for them (plan-2026-12-25-library-code-sync 1.3, second batch). No alias and no window. The files are in `_local/retired/325-parts-merged/`. `KanbanColumn` stays: Kanban is a board with its own dragging and card, KanbanColumn a plain lane for any children.
+
+| Package | Name | Write instead |
+|---|---|---|
+| component | `CalendarDay`, `CalendarWeek`, `CalendarMonth`, `CalendarTimeline` | `<Schedule views={['day']} view="day">`, and `week`, `month`, `timeline` the same way. The day's `allDay` items go in `events`; `week`, `month` and `year` are `date`; the timeline's `rows` are `events` |
+| component | `ColorPickerPopover` | `<PickerFill variant="hex">`, the colour in and out as one hex; `variant="swatches"` is the same; `variant="panel"` is a plain `PickerFill` |
+| component | `PopoverPaint` | `<PickerFill kinds="all">`, the same props |
+| component | `PopoverSolid` | `PickerFill`, the same props |
+| component | `ConstructionGuide` | `<ConstructionFrameLine guide>`, the same props |
+| component | `EmblaNav` | `Carousel`'s `nav`, `({ prev, next, canPrev, canNext }) => node` |
+| component | `Header` | `<ModalHeader variant="settings">`; `end` is `actions`. The `property`, `nav` and `modal` looks and the collapse, expand and minimise buttons left |
+| component | `ImageBlock` | `Figure` around an `Image` |
+| component | `VideoBlock` | `<Figure media={{ url, file, poster, autoplay, muted, controls, loop }}>`; `getEmbedUrl` stays |
+| component | `MenuDivider` | `<Divider ink="oq" className="my-1">` |
+| component | `MobileEmptyState` | `<EmptyState size="phone">`; `compact` is `size="phone-sm"`, `lines` is `description` |
+| component | `MobileFileCard` | `<MobileFileRow variant="card">`, the same props |
+| component | `OverlayGradientHandles` | `<OverlayShapeHandles lines>`; `points` is `dots` |
+| component | `PanelShell` | `ModalShell` with a `title`, the same props |
+| component | `RailActions` | `<ButtonGroup columns={1}>`; `row` is `wrap` |
+| component | `RailHeadAct` | `<RailAct size="xs">`, the same props |
+| component | `RailTabs` | `<ToggleGroup size="xs" className="w-full">`; `tabs` is `options` |
+| component | `SettingsChipRow` | `<SettingsMulti variant="chips">`, the same props |
+| component | `SettingsDisclosure` | `<Collapsible size="sm">`, the same props |
+| component | `SwatchControls` | `SwatchStack` with an `Eyedropper` inside it; `eyedropDisabled` is the Eyedropper's `disabled` |
+| component | `TooltipMobile` | `<Button variant="accent" radius="full" className="[--kol-btn-h:44px] [--kol-btn-size:11px] [--kol-btn-lh:13px]">` |
+| component | `VideoTile` | `<AudioTile media="video">`, the same props |
+| component | `WindowPane` | `<PopoverPanel variant="window">`, the same props |
+| dashboards | `ChangeBadge` | `DeltaBadge`, the same props; one decimal, in `kol-helper-12` |
+| dashboards | `ChartWithLegend` | the chart with a `<Legend variant="dots">` under it |
+| dashboards | `ColorKey` | `<Legend variant="dots" items={[{ color, label, value }]}>` |
+| dashboards | `DashFeaturedCard` | `<DashChartCard metricLabel currentValue>`; `metricValue` is `currentValue`, `description` is `subtitle`, `chart` is the children |
+| dashboards | `DashListCard` | `<DashChartCard items>`, the same props |
+| dashboards | `DashTableCard` | `DashChartCard` with a `Table` (kol-component) inside it |
+| dashboards | `GoalsTable` | `<RankedList columns={[{ label, value: (row) => node }]}>`; `goals` is `rows`, each with a `value` for its bar |
+| dashboards | `MetricTiles` | `<StatTiles variant="metric">`, the same props |
+| dashboards | `ProjectCard` | `Card` (kol-component): `status` a `Tag` in `action`, `progress` a `Progress` in the children, the button in `footer` |
+| dashboards | `RecordsTable` | `<Table variant="simple" width="column" compact empty="No data yet">` (kol-component) |
+| dashboards | `WeeklyBars` | `<Histogram current>`; `weeks` is `data`, `label` is `range`, the week with `current` is named in the prop |
+| hardware | `SliderCv` | `<KnobCv control="slider">`, the same props |
+| hardware | `ModuleLineGen` | `<ModuleWaveform ports={['freq', 'dens', 'spd']} columns={3}>`, the same props |
+| hardware | `ModuleRamp` | `<ModuleLFO shapes columns={3} clkPort="rst" knobs>`; the rate is a knob with `port: 'rateCV'`, `syncRef` is `syncInRef`, `words.rst` is `words.clk` |
+| hardware | `ModuleScaleOffset` | `<ModuleQuantizer knobs>`, the scale and the offset as two knobs |
+| hardware | `ModuleScope` | `<ModuleMonitor variant="scope">`, the same props |
+
+On 2026-12-25 22 inner parts lost their export and kept their code (plan-2026-12-25-library-code-sync 1.3, third batch): one part draws each of them, from the same package. No alias and no window. Their Code Connect files are in `_local/retired/324-inner-parts/`.
+
+| Package | Name | Write instead |
+|---|---|---|
+| component | `FieldRow` | `CollectionTable`, which draws it from `fields`; `StatusChip` stays |
+| component | `MediaLibraryExplorer` | `<MediaLibrary variant="explorer">` |
+| component | `MenuHead` | `Menu`'s `head`, a node of your own; HomeRail draws the avatar and label |
+| component | `MenuLabel` | a `{ heading }` row in `Menu`'s or `MenuList`'s `items` |
+| component | `MenuScroll` | `Menu`, which draws it when the rows are taller than the window |
+| component | `SearchPopover` | `HomeRail` with `recent` |
+| shell | `AppCarousel` | `ScreenLanding`, the same `items` and `onOpen` |
+| shell | `HubHome` | `AppHub`, its props in `home` |
+| shell | `HubLanding` | `AppHub` with `home.signedOut` |
+| shell | `RailTrigger` | AppShell's `railTrigger` |
+| shell | `ShellNavColumn` | `ShellLayout` |
+| shell | `ShellRail` | `ShellLayout`'s `routes`, or `<NavRail preset="workshop">`; `ShellRailModeContext` stays |
+| shell | `TouchDeviceOverlay` | `<AppShell touch="overlay">`; `useTouchPrimary` stays |
+| framework | `IndexCard` | `DocumentIndex` |
+| hardware | `ModuleHeader` | `ModuleFrame`, the same props |
+| workshop | `ResultRow` | `SearchPage` |
+| folio | `CommandPalette` | `Folio` |
+| folio | `Rich` | `Folio`; the text helpers beside it stay |
+| folio | `ToolRow` | `Folio`; `menuItems`, `barMenus` and `mainMenus` stay |
+| notes | `NoteEditor` | `Notes` |
+| notes | `NotesCatalog` | `Notes` |
+| notes | `NoteThumb` | `Notes` |
+
+On 2026-12-25 one kol-theme colour name changed, so the dashboards card's ground sits with the other `ui` grounds. No alias and no window: take kol-theme 0.306.2 and kol-dashboards 0.28.1 together, as kol-dashboards 0.28.0 on the new theme draws its Card on `--kol-surface-secondary`.
+
+| Package | Name | Write instead |
+|---|---|---|
+| theme | `--kol-dash-card-bg` | `--kol-ui-card`, the same values |
+
+`PhoneNav` was AppFloatNav's old name until kol-shell 0.143.0, when that alias dropped. Since 0.179.0 it is a component of its own, the phone bar, and no alias.
 
 ## kol-foundry leaves
 
@@ -256,11 +415,9 @@ Aliases the gate cannot see — a prop value is not an export. Same lifetime, ke
 | `SectionText level` · `PageHeader level` | component | `variant` — same values (page · app · section · content · document); `variant` is the only word for a variant (user 2026-10-31). Still read by kol-shell (CatalogPage, AppStudio, HubDev, StudioDetail) and kol-framework (DocumentIndex) until their next release | 2026-10-31 |
 | `ModalHeader` window row (`onMinimise` · `onClose`) | component | `Header variant="modal"` — the same row; `actions` → `end`. ModalHeader's menu row and default window row stay | 2026-11-12 |
 | `foldable` · `folded` · `defaultFolded` · `onFold` on `RailFloat` · `NavRail` · `PropertyRail` | component · shell | `collapsibleV` · `collapsedV` · `defaultCollapsedV` · `onCollapseV` — collapse-v, the Rail collapses up to its header bar (plan-2026-11-12-one-header W2.1: *"we dont say 'folded'… we say EXPAND COLLAPSE"*) | 2026-11-12 |
-| `foldable` · `folded` · `onFoldChange` on `AppFloatNav variant="transport"` | shell | `collapsibleH` · `collapsedH` · `onCollapseH` — collapse-h; the inline capsule collapses to the play/pause + timecode (plan-2026-11-12-one-header W11) | 2026-11-13 |
 | `PropertyRail onCollapse` | shell | `onCollapseH` — collapse-h, the panel button: the Rail collapses sideways out of view | 2026-11-12 |
 | ToggleSwitch `label` · `hint` | component | a `LabeledControl` (`horizontal`) around the bare switch — a control never carries its own label (LAW 17, P8: *"illegal toggleswitch that has LABEL!!"*). Still drawn, warns once in dev | 2026-11-12 |
 | `folded` · `onFold` · `defaultFolded` on `Card` · `SectionHead` | dashboards | `collapsedV` · `onCollapseV` · `defaultCollapsedV` — collapse-v, as the Rails (plan-2026-11-12-one-header W2.1) | 2026-11-12 |
-| `MenuFloat` · `MenuFloatRows` from `@kolkrabbi/kol-shell` | shell | import them from `@kolkrabbi/kol-component` — the same components, moved so ButtonSplit's float menu is the one menu; kol-shell re-exports both | 2026-11-12 |
 | `ReadingPanel onFold` | component | `onCollapseV` — the same ⌃ | 2026-11-12 |
 | `--kol-float-fold-h` (token) | theme | `--kol-float-collapsed-h` — the same 40 (48 on touch); the old name is `var(--kol-float-collapsed-h)` | 2026-11-12 |
 | `--kol-radius-none` (token) | theme | `--kol-radius-0` — the same 0px; the old name is `var(--kol-radius-0)`. Radius is named by its number (plan-2026-11-18-kolbox-system W1.2); `packages/` moved off it the same day | 2026-11-18 |
@@ -286,6 +443,8 @@ Type and chrome classes retire the same way — the marker line above the rule i
 
 | Alias | Package | Replacement | Since |
 |---|---|---|---|
+| class `kol-dd-panel` | theme | `kol-menu-panel kol-menu-panel--fused` — the list under a MenuDropdown; the old name stays beside the rule. The `kol-dd-panel--` looks are not aliases, MenuDropdown stamps them | 2026-12-25 |
+| `kol-column-browser-resize-x`, `kol-column-browser-resize-y` | theme | `kol-resizable-handle-x`, `kol-resizable-handle-y` — the edge line of ResizableHandle, which ColumnBrowser now uses; the old names stay beside the new rules (plan-2026-12-21-resizable 1.3) | 2026-12-21 |
 | `kol-swatch-grid-cell` | theme | `kol-color-swatch` — SwatchGrid draws Swatches, whose corner follows their size; the published rule is kept for markup of your own | 2026-12-21 |
 | `kol-swatch-none-marker` | theme | `kol-color-swatch` with `showTransparent` — the red line on white; the published rule is kept for markup of your own | 2026-12-21 |
 | `kol-swatch-stack--compact` | theme | `kol-color-swatch` — SwatchStack's compact chips and none marker are round Swatches; it still stamps the class, and its none marker rule is kept for markup of your own | 2026-12-21 |
@@ -321,6 +480,7 @@ Type and chrome classes retire the same way — the marker line above the rule i
 | classes `kol-tree-row--list-xs`, `kol-tree-row--list-sm`, `kol-tree-row--list-md`, `kol-tree-row--type-xs`, `kol-tree-row--type-sm`, `kol-tree-row--type-md`, `kol-tree-row--type-lg` | theme | `kol-tree-row`: the tree row has one rule set; the size classes read it, the type classes keep their published rule for markup of your own | 2026-12-17 |
 | classes `kol-codeblock--md`, `kol-tabs-document-label`, `kol-search-input-glyph`, `kol-slider-range--in`, `kol-slider-range--out`, and the layer row states `is-tinted`, `is-drop-above`, `is-drop-below` | theme | `kol-codeblock`, `kol-tabs-document-tab`, `kol-search-field` (the search field is Input's) and `kol-slider-range`; the published rules are kept for markup of your own | 2026-12-17 |
 | classes `kol-feature-split`, `kol-feature-split-kicker`, `kol-feature-split-body`, `kol-feature-split-meta`, `kol-feature-split-meta-num`, `kol-feature-split-meta-label`, `kol-feature-split-visual`, `kol-feature-split-visual-veil`, `kol-feature-split-visual-caption` | theme | `kol-section-split` and its parts, beside which each stands: FeatureSplit is SectionSplit; the published rules are kept for markup of your own | 2026-12-21 |
+| classes `kol-more-sheet`, `kol-more-sheet-bordered`, `kol-more-sheet-float`, `kol-phone-nav`, `kol-phone-nav-pill`, `kol-phone-nav-slot`, `kol-phone-nav-more`, `kol-btn-float` | theme | `kol-menu-panel` and `kol-menu-row` for the sheets and their rows, PhoneNav's own bar for the pill, `kol-btn` for the button: the parts that stamped them left (plan-2026-12-25-held-masters W3); the published rules are kept for markup of your own | 2026-12-25 |
 | classes `kol-dd-trigger--icon`, `kol-input-mode`, `kol-slider-number`, and the deprecated swatch grid cell's state `is-current` | theme | nothing: MenuDropdown's `iconOnly` is a Button with a Menu, InputMode left with the old names, Slider's readout is a ControlGroup's, and SwatchGrid draws Swatches; the published rules are kept for markup of your own | 2026-12-21 |
 
 ## Theme names
@@ -464,6 +624,9 @@ Old names that gained a feature while already on the ledger. The rule (R4) is th
 
 ## History
 
+- 2026-12-25 — **42 parts merged into the part that draws them, BREAKING** (plan-2026-12-25-library-code-sync 1.3): the rows are under Dropped, each with what to write instead.
+- 2026-12-25 — **22 inner parts lose their export, BREAKING** (plan-2026-12-25-library-code-sync 1.3): the rows are under Dropped; the code stays and the parent draws it. `DocFrontmatter` keeps its export, as kol-workshop's DocumentationReader draws it without DocPage's plate.
+- 2026-12-25 — **68 parts dropped in one batch, BREAKING** (plan-2026-12-25-library-code-sync 1.3): the rows are under Dropped. The alias rows of `Slider`, `Knob`, `Dropdown` and `ToolRailSlot` left the table above with them. Nine kol-theme classes went too: `kol-view-toggle`, `kol-control--plain`, `kol-spectrum-grid`, `kol-media-tiles`, `kol-rail-flyout` and the four `kol-document-title-*`; from kol-framework's sheet `kol-exit-preview`, `kol-portal-footer` and `kol-graphic`. In `_local/retired/323-parts-cut/`.
 - 2026-12-17 — **`CardFeatureItem` dropped, R3: 113 days old, nobody in the estate imports it.** kol-component drops the export, BREAKING; `SectionCardItem` stays. The rows of `DropdownTagFilter` and `BentoCard` leave too: their exports had already gone with the 26 parts nothing imported (kol-component 0.456.0).
 - 2026-12-16 — **`--kol-neutral-980`, `--kol-neutral-076` and `--kol-float-well` removed** (kol-theme 0.296.0, BREAKING): kol-website and kol-fxr moved off them (tickets `OldColourNames-website`, `-fxr`), so nothing reads them; use `--kol-base-default-grey-985`, `--kol-base-default-grey-184` and `--kol-app-well`. Kept in `_local/retired/238-last-colour-aliases/`.
 - 2026-12-16 — **63 colour names that only repeated another, removed; 12 greys merged** (plan-2026-12-16-colour-cut W2 and the grey merge, kol-theme Unreleased, BREAKING): their readers read the name they repeated, equal in the six scenes; no alias, as no other repo reads them. `--kol-color-absolute-black`, `--kol-color-absolute-white` and `--kol-float-well` become aliases with rows above. Originals in `_local/retired/236-colour-cut-w2/`.
@@ -477,6 +640,7 @@ Old names that gained a feature while already on the ledger. The rule (R4) is th
 - 2026-12-13 — **LabeledControlSection is the name again** (plan-2026-12-13-chess-ui-match 2.1): the rename below is reversed on his word, *"I only know it as LabeledControlSection"*; `ControlSection` is the alias now, kol-fxr's 24 files keep working on it.
 - 2026-12-13 — **ControlSection** (plan-2026-12-13-component-families 5.1): `LabeledControlSection` is renamed `ControlSection` with its fold, and `InspectorSection` folds in as `variant="inspector"`; both old names, and `Section`, are aliases. KOL's own uses moved; kol-fxr's 21 files keep working on the alias.
 - 2026-12-13 — **41 unused components removed, not aliased** (plan-2026-12-13-component-families W4, his rulings on `docs/documentation/00-overview/07-unused-components.md`). Each had 0 apps, 0 apps reached through a host and 0 internal uses on the corrected counter, and a source search of kol-fxr, kol-website, kol-chess, kol-mirror and kol-foundry found none. kol-component 0.438.0 (19), kol-dashboards 0.21.0 (6), kol-shell 0.158.0 (9), kol-workshop 0.56.0 (4), kol-store 0.5.0 (2), kol-content 0.19.0 (1), each BREAKING. Files, previews, pages and pictures in `_local/retired/206-unused-components/`.
+- 2026-12-21 — **kol-resume came back as kol-folio's resume builder** (FolioResumeToggleCheckbox, his word: *"resume as in a blank resume builder should live here and ship with folio"*): kol-resume 0.3.0's source copied from kol-branding to `packages/folio/src/resume/`, exported as `@kolkrabbi/kol-folio/resume` in 0.18.0; kol-folio drops its kol-resume dependency. kol-branding's `apps/brand` switches and retires its copy (ticket filed there).
 - 2026-12-12 — **9 aliases dropped, R3: past 30 days, nobody in the estate imports them** (plan-2026-12-12-two-simple-tickets W3, his "sure"). kol-component 0.436.0 `FloatModule`, `SettingsGroup`, `SettingsCell`, `SettingsSlider`, `SettingsRange`, `SettingsSelect`, `SettingsSegmented`, `SettingsToggle` and `SettingsText`; kol-shell 0.156.0 the `FloatModule` re-export. Each BREAKING in its changelog; the originals in `_local/retired/200-nine-aliases-dropped/`.
 - 2026-12-06 — **19 aliases dropped, R3: past 30 days, nobody in the estate imports them** (plan-2026-12-06-validate-green 3.1). Each export left its barrel, flagged BREAKING in its changelog, its row left the table above: kol-component 0.412.0 `AudioPlayer`, `AudioPreview` and `AudioSheet` (use `MediaPlayer variant="audio"`, `frame` for the window, `onDuration(s)` is `onMeta({ len })`), `VideoSheet` (`MediaPlayer variant="video" frame`), `HlsVideo` (`BackgroundVideo`), `Logomark` (`VectorLoader`), `MobileTabBar` (`TabsRow variant="stacked" placement="phone"`), `PAGE_HEADER_ROLES` (`SECTION_TEXT_LEVELS`), `PanViewport` (`CanvasEditor panEnabled`) and `RotaryDial` (`Knob`, with its `./atoms/RotaryDial` deep path); kol-framework 0.79.0 `AppShell` (`SiteLayout`, or `PageLayout`; kol-shell's `AppShell` is a different component and stays) and `BrandHero` (`PageHero`); kol-shell 0.143.0 `PhoneNav` (`AppFloatNav`, `nav` is `mobile`), `PHONE_NAV_VARIANTS` (`APP_FLOAT_NAV_VARIANTS`), `TransportPill` (`AppFloatNav variant="transport"`) and its `Logomark` re-export; kol-icons 0.82.0 `KOL_ICON_SET_V1`, `KOL_ICON_SET_V1_NAMES` and `KOL_ICON_SET_V1_META` (the `KOL_ICON_SET_INTERFACE` names); kol-theme 0.258.0 the class `kol-dd-menu` (`kol-menu-panel`), the class baseline rewritten. Nothing in this repo imported or rendered any of them (only comments named them). `MobileTabBar.jsx`, `PhoneNav.jsx`, `TransportPill.jsx`, the showcase's `BrandHero.mdx`, and every edited file as it was (`before/`) are in `_local/retired/152-aliases-dropped/`. Two ghost rows left the tables the same day (3.2): `GeneratorRail` (kol-design-editor's, which no barrel here ships: the editor left this repo) and `RailHeader` (a live component, never marked as an alias; the row, which mapped it onto `Header variant="property"`, is in `before/`). The ten R1 lines on `TabsRow`, its seven `TABBAR_*` constants and `tabbarPillWidth` and `tabbarPillSlot` were not aliases: see the `TabsRow look` row under Props.
 - 2026-12-05 — **the identity set dropped from kol-icons, not windowed** (his word: *"ok do it then? whats the blocker"*): kol-icons 0.81.0, kol-workshop 0.52.0 (no kol-brand dependency), kol-framework 0.78.0 and kol-component 0.410.0, each BREAKING; the four Props rows are gone; the section The identity marks leave for kol-branding says what left. Everything is in `_local/retired/149-identity-set/`.
