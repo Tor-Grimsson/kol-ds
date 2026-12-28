@@ -1,19 +1,19 @@
 #!/usr/bin/env node
 /**
- * extract-docs-meta — mines component SOURCE for the doc-page meta rows,
+ * extract-docs-meta: mines component SOURCE for the doc-page meta rows,
  * so D1/D2 render from truth instead of hand-authored data:
  *
- *   typeClasses — kol type classes the component renders text with
+ *   typeClasses: kol type classes the component renders text with
  *                 (kol-sans-* / kol-mono-* / kol-helper-* / kol-prose*)
- *   composes    — KOL components it nests (relative imports, named or
+ *   composes: KOL components it nests (relative imports, named or
  *                 default; + Icon when kol-icons is used; + the same-file
  *                 augments the import scan can't see)
- *   freestyle   — Tailwind font-size/family utilities in source (text-sm,
+ *   freestyle: Tailwind font-size/family utilities in source (text-sm,
  *                 text-[13px], font-sans …): the type-conformance sweep.
  *                 Non-blocking; printed as a report.
  *
- * Granularity is per source FILE — multi-export files (MenuItem) share meta.
- * Output: showcase/src/usage/docs-meta.json
+ * Granularity is per source FILE: multi-export files (MenuItem) share meta.
+ * Output: scripts/data/usage/docs-meta.json
  */
 import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { join, dirname } from 'node:path'
@@ -75,13 +75,13 @@ for (const { index, base } of roots) {
   }
 }
 
-const out = join(REPO, 'showcase/src/usage/docs-meta.json')
+const out = join(REPO, 'scripts/data/usage/docs-meta.json')
 writeFileSync(out, JSON.stringify(meta, null, 2) + '\n')
 console.log(`docs-meta: ${Object.keys(meta).length} components → ${out}`)
 
 if (freestyleReport.length) {
-  console.log(`\ntype-conformance sweep — ${freestyleReport.length} component(s) using freestyle Tailwind type utilities:`)
+  console.log(`\ntype-conformance sweep: ${freestyleReport.length} component(s) using freestyle Tailwind type utilities:`)
   for (const line of freestyleReport) console.log('  · ' + line)
 } else {
-  console.log('\ntype-conformance sweep: clean — no freestyle type utilities in component source')
+  console.log('\ntype-conformance sweep: clean, no freestyle type utilities in component source')
 }

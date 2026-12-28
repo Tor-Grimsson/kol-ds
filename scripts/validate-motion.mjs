@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
- * validate-motion.mjs — the motion sheet stays ONE file (pnpm validate:motion).
+ * validate-motion.mjs: the motion sheet stays ONE file (pnpm validate:motion).
  *
  * The law (user, 2026-08-28): *"shouldn't we localise animation to its own
- * css?"* — a rule he had given before and that every agent agreed to and none
+ * css?"*: a rule he had given before and that every agent agreed to and none
  * carried out. `packages/theme/kol-animation.css` is that file: every
  * `@keyframes` in the system, every named motion class, every
  * `prefers-reduced-motion` block.
@@ -11,7 +11,7 @@
  * WHY A GATE. The sheet was assembled out of four component files, and nothing
  * stopped a fifth: the next agent adding a keyframe writes it beside the
  * component it moves, exactly as the last six did. That is not carelessness,
- * it is the path of least resistance — so the gate is the thing that has to
+ * it is the path of least resistance, so the gate is the thing that has to
  * change, not the intent.
  *
  * THE RULES
@@ -27,12 +27,12 @@
  *       source order decides the winner, nothing errors, and the animation
  *       either stops or starts doing something else. The DS shipped `pulse`,
  *       `fadeIn`, `numberTick` and `lineDraw` in its chess pack until the
- *       motion sheet was minted — every one of them a name Tailwind or an app
+ *       motion sheet was minted: every one of them a name Tailwind or an app
  *       could also define.
  *
  * NOT a rule: a bare `transition:` inside a component's own rest rule. Pulling
  * those out means two rules for one selector, and two rules for one selector
- * drift — the rest rule owns its easing. Named animations move; per-property
+ * drift: the rest rule owns its easing. Named animations move; per-property
  * easing stays.
  */
 import { readdirSync, readFileSync } from 'node:fs'
@@ -50,9 +50,9 @@ for (const f of files) {
   for (const m of src.matchAll(/^@keyframes\s+([\w-]+)/gm)) {
     total++
     if (basename(f) !== HOME) {
-      errors.push(`\`@keyframes ${m[1]}\` is in ${f} — every keyframe lives in ${HOME} (M1). Move it and leave the rule that uses it where it is.`)
+      errors.push(`\`@keyframes ${m[1]}\` is in ${f}: every keyframe lives in ${HOME} (M1). Move it and leave the rule that uses it where it is.`)
     } else if (!m[1].startsWith('kol-')) {
-      errors.push(`\`@keyframes ${m[1]}\` is unprefixed — a keyframe name is global, so it must be \`kol-*\` (M2).`)
+      errors.push(`\`@keyframes ${m[1]}\` is unprefixed: a keyframe name is global, so it must be \`kol-*\` (M2).`)
     }
   }
 }

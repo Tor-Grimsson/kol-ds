@@ -3,7 +3,7 @@ title: Size lookup
 type: reference
 status: canonical
 created: 2026-09-03
-updated: 2026-12-20
+updated: 2026-12-27
 verified: 2026-09-03
 description: One height per size, every family
 aliases:
@@ -23,13 +23,13 @@ related:
   - "[[12-typography-lookup|type lookup]]"
 ---
 
-> **Generated** by `pnpm lookups` from the theme CSS — every value below is
+> **Generated** by `pnpm lookups` from the theme CSS: every value below is
 > parsed, never typed. Edit the token, re-run, do not hand-edit this file.
 
 # Size lookup
 
 **A size is a HEIGHT**, and every control family hits the same number at the
-same size — so a Button, a MenuDropdown and an Input in one row are one box (user
+same size, so a Button, a Dropdown and an Input in one row are one box (user
 ruling 2026-09-03: *"xs sm md and lg all have height in pixels that has to
 match"*).
 
@@ -42,10 +42,10 @@ match"*).
 | Button, text | **24** | **28** | **32** | **40** |
 | Button `iconOnly` | **24** | **28** | **32** | **40** |
 | IconFrame | **22** | **24** | **32** | **40** |
-| MenuDropdown trigger | **24** | **28** | **32** | **40** |
+| Dropdown trigger | **24** | **28** | **32** | **40** |
 | SegmentedToggle | **24** | **28** | **32** | **40** |
 
-> ⚠️ **MISMATCH at xs, sm** — the families disagree. One height per size is the law; see the control chrome page.
+> ⚠️ **MISMATCH at xs, sm**: the families disagree. One height per size is the law; see the control chrome page.
 
 ## Derivation
 
@@ -62,7 +62,7 @@ they have no line box of their own.
 ## Glyphs
 
 Glyphs are their own scale and never follow the box. `iconSize` overrides
-either ladder and is almost always a mistake — change the size, not the glyph.
+either ladder and is almost always a mistake: change the size, not the glyph.
 
 | Ladder | xs | sm | md | lg |
 |---|---|---|---|---|

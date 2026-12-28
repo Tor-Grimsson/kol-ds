@@ -12,7 +12,7 @@ const FADER_GAP = { sm: 6, lg: 8 }
 const HANDLE = { sm: 12, lg: 16 }
 
 /**
- * ControlSliderGroup — A ControlSlider with marks beside its track.
+ * ControlSliderGroup: A ControlSlider with marks beside its track.
  *
  * Drawn, not a native range: `fader` has a wide cap, `simple` a round handle. Two values give two handles, and the part between
  * them is lit and drags both. Arrow keys move it one step, and Alt and a press put it back. `<ControlSlider variant="fader">` is this

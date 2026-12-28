@@ -3,7 +3,7 @@ title: The new showcase
 type: index
 status: active
 created: 2026-12-16
-updated: 2026-12-17
+updated: 2026-12-27
 description: The small showcase, kolbox only
 aliases:
   - new-showcase
@@ -18,6 +18,7 @@ related:
   - "[[03-third-walk|The third walk]]"
   - "[[04-fourth-walk|The fourth walk]]"
   - "[[05-one-box|One box]]"
+  - "[[../../documentation/09-apps/07-showcase/01-showcase|Showcase app]]"
 ---
 
 # The new showcase
@@ -46,3 +47,6 @@ pnpm showcase
 | Its words | `apps/showcase/src/content/<slug>.md` |
 | Its examples | `apps/showcase/src/examples/<slug>/<id>.jsx`; the function in every file is called `Example` (`pnpm validate:preview-files` fails on another name) |
 | Its props | the comment over the component in its package |
+| Its code | under each example: Usage is the example's file, Source the package file of the part it shows, whole, with its path and links to the parts it draws |
+
+Nothing names an example's source by hand. `sourcesOf` in `apps/showcase/vite-props.js` picks the page's part the example draws, the one named like the example first (`donut` is DonutChart), and falls back to the page's `source`. An example with no KOL part in it, on a page with no `source`, has no tabs.

@@ -9,18 +9,18 @@ import { formatSize } from '@kolkrabbi/kol-media-client'
 const TYPES = [
   { id: 'image', label: 'Image', exts: 'jpg · png · webp · gif · avif · svg', kinds: ['image'] },
   { id: 'video', label: 'Video', exts: 'mp4 · mov · webm', kinds: ['video'] },
-  { id: 'hls', label: 'HLS stream', exts: 'm3u8 — its .ts segments fold into it', kinds: ['playlist'] },
+  { id: 'hls', label: 'HLS stream', exts: 'm3u8, its .ts segments fold into it', kinds: ['playlist'] },
   { id: 'audio', label: 'Audio', exts: 'mp3 · wav · flac · m4a · ogg · aif', kinds: ['audio'] },
   { id: 'pdf', label: 'PDF', exts: 'pdf', kinds: ['pdf'] },
   { id: 'text', label: 'Text', exts: 'md · txt · csv · tsv', kinds: ['markdown', 'text'] },
   { id: 'code', label: 'Code', exts: 'json · yaml · js · ts · jsx · css · html · sh · py · xml', kinds: ['json', 'yaml', 'code'] },
   { id: 'font', label: 'Font', exts: 'ttf · otf · woff · woff2', kinds: ['font'] },
   { id: 'archive', label: 'Archive', exts: 'zip · gz · tar · rar · 7z', kinds: ['archive'],
-    note: 'No preview — the contents need unpacking. It shows its file icon.' },
+    note: 'No preview: the contents need unpacking. It shows its file icon.' },
   { id: 'other', label: 'Other', exts: 'any other extension', kinds: ['other'],
     note: 'No renderer matches, so it shows its file icon and extension.' },
   { id: 'folder', label: 'Folder', exts: 'a prefix in the bucket', folder: true },
-  { id: 'bucket', label: 'Bucket', exts: 'a source — R2 · B2', bucket: true },
+  { id: 'bucket', label: 'Bucket', exts: 'a source, R2 · B2', bucket: true },
 ]
 
 const PREFER = ['markdown', 'json', 'playlist']
@@ -131,7 +131,7 @@ export default function FileFormats({ open, onClose, client, buckets }) {
                     <span className="absolute inset-0 flex items-center justify-center">
                       {count || type.folder || type.bucket
                         ? <CardPreview type={type} sample={sample} client={client} folders={folders} />
-                        : <span className="kol-mono-12 text-meta text-center px-6">No {type.label.toLowerCase()} file in any bucket — add one to see its preview.</span>}
+                        : <span className="kol-mono-12 text-meta text-center px-6">No {type.label.toLowerCase()} file in any bucket. Add one to see its preview.</span>}
                     </span>
                   </span>
                   <span className="flex items-baseline justify-between gap-2">
@@ -140,7 +140,7 @@ export default function FileFormats({ open, onClose, client, buckets }) {
                   </span>
                   <span className="kol-mono-12 text-meta truncate">{type.exts}</span>
                   <span className="kol-mono-12 text-meta line-clamp-2 min-h-8">
-                    {type.note ?? (sample ? `${sample.key.split('/').pop()} · ${formatSize(sample.size)}` : type.folder || type.bucket ? `${count} here` : '—')}
+                    {type.note ?? (sample ? `${sample.key.split('/').pop()} · ${formatSize(sample.size)}` : type.folder || type.bucket ? `${count} here` : 'No files')}
                   </span>
                 </div>
               )

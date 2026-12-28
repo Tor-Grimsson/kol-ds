@@ -7,9 +7,9 @@ import SwatchGrid from '../molecules/SwatchGrid.jsx'
 import { PopoverPanel } from '../utilities/Popover.jsx'
 import { resolveCssVar } from '../hooks/cssVar.js'
 
-/* taxonomy-ok: organism — composes PopoverPanel, MenuDropdown, Swatch chips, SwatchGrid and Input */
+/* taxonomy-ok: organism, composes PopoverPanel, MenuDropdown, Swatch chips, SwatchGrid and Input */
 /**
- * WindowSwatches — The editor's Swatches window. the editor's Swatches window beside its left rail, from kol-fxr's
+ * WindowSwatches: The editor's Swatches window. the editor's Swatches window beside its left rail, from kol-fxr's
  * `editor/shell/windows/WindowSwatches.jsx` (kol-ds-ui plan-2026-12-09-fxr-forks-home 3.16): Recent, the palette picker
  * (AC, Standard, Custom) with Add swatch (the colour in front into Custom, then Custom shown) and the four fixed chips
  * (None, Black, Grey, White), the grid, the hint while Custom is empty, Search. AC reads the theme's palette live from the CSS

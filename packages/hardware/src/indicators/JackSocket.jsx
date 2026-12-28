@@ -26,9 +26,9 @@ function stopJackLoop() {
 }
 
 /**
- * JackSocket — A patch jack. the 3.5mm eurorack jack, PRESENTATIONAL (kol-monitor's rack,
+ * JackSocket: A patch jack. the 3.5mm eurorack jack, PRESENTATIONAL (kol-monitor's rack,
  * lifted 2026-09-01): ring (well) + hole + label, and a rim that glows with the
- * signal — `signalRef.current` is `{ type: 'scalar'|'color'|'points', value, … }`,
+ * signal: `signalRef.current` is `{ type: 'scalar'|'color'|'points', value, … }`,
  * read on a shared rAF at ~15fps, dirty-checked. Drag-to-patch, the registry and
  * the pending cable are the CONSUMER'S: they arrive as the props below and
  * `onPointerDown`. Color role: `color` is a HEX (the glow appends a hex alpha);
@@ -38,18 +38,18 @@ function stopJackLoop() {
  * @param {'in'|'out'} type
  * @param {'sm'|'md'}  size         12 · 16 (default md)
  * @param {string}     label · {string|number} labelSize  (the hardware type role: 8 label, 10 tip, 12 head, default 8;
- *                      a retired t-shirt name — `xxs` — still resolves, to 8)
+ *                      a retired t-shirt name: `xxs`, still resolves, to 8)
  * @param {boolean}    active       a cable is connected here
  * @param {boolean}    pending      this output is the pending cable's source
  * @param {boolean}    dimPending   a cable is pending elsewhere (an input shows a dim ring)
- * @param {boolean}    cablesHidden the consumer hides cables — a connected hole fills solid
+ * @param {boolean}    cablesHidden the consumer hides cables: a connected hole fills solid
  * @param {string}     color        HEX role color (default `--kol-ctl-led-red`)
- * @param {object}     signalRef    `{ current }` — the live signal for the glow
+ * @param {object}     signalRef    `{ current }`: the live signal for the glow
  * @param {boolean}    bg           the fg-04 plate behind the ring (default: outputs only)
  * @param {Function}   onPointerDown  the consumer's routing gesture
  * @param {string}     title        the DS `Tooltip` (default `label`), on the jack itself; silent while a
  *                                cable is pending anywhere, so a drag never flashes tooltips (HardwareNativeTitle)
- * @param {object|Function} ringRef  the RING element (ControlsJackSeams, kol-monitor 2026-09-01) — the
+ * @param {object|Function} ringRef  the RING element (ControlsJackSeams, kol-monitor 2026-09-01): the
  *                                consumer's drag-to-patch registers it for hit-testing (pointerup finds
  *                                the nearest input ring centre); a ref object or a callback
  */

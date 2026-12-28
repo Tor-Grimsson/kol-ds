@@ -1,0 +1,36 @@
+---
+title: Metric look
+type: reference
+status: active
+created: 2026-12-26
+updated: 2026-12-28
+description: How Metric looks
+tags:
+  - domain/compositions
+  - domain/app-shell
+  - domain/dashboards
+related:
+  - "[[INDEX|Metric]]"
+  - "[[01-overview|Overview]]"
+  - "[[02-references|References]]"
+---
+
+# Metric look
+
+| Part | Rule |
+|---|---|
+| Frame | The figures across the top, then cards in a grid |
+| Card | One card set for every dashboard: title or tabs on the header's rule, controls right, a body that fills, a foot |
+| Charts | Hand-drawn SVG, no d3 |
+| Type | Follows the Style (`.kol-dash-text`, `.kol-dash-figure`) |
+| Phone | One column, in the same order |
+
+## Type
+
+**The cards' text follows the Style (2026-12-15, plan-2026-12-15-metric-on-kolbox 2.3).** `Card`, `StatTiles`, `RankedList`, `DeltaBadge`, `TrendChart`, `Heatmap`, `CalendarHeatmap`, `SegmentBar` and `WorldMap` draw their labels, heads, rows, values, axis and foot in `.kol-dash-text` (`kol-components-dashboards.css`: Default's `kol-helper-12`, with `--sm` for the 10, `--lg` for the 14, `--caps` and `--tab` for the capitals), the stat figure in `.kol-dash-figure` (the tile's `--n-size`, the title weight). Each value falls back to Default's, so Default is unchanged; Kolbox gives Inter 11 / 16 at its label weight, no capitals, `--kol-ui-meta-ink` for meta and `--kol-ui-row-ink` for rows and values. Lines read `--kol-kolbox-line`, bars `--kol-kolbox-field`, the segment track `--kol-kolbox-track`, each with Default's `fg-08` behind it. The tab underline is unchanged.
+
+## Picture
+
+![[../../09-apps/_assets/dashboard/metric.png]]
+
+The parts are on [[../../04-compositions/09-dashboards-system|Dashboards system]].

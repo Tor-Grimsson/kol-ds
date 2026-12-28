@@ -17,14 +17,14 @@ related:
 
 # Distribution & consumption models
 
-How the system **reaches the apps that use it**. This choice drives everything about versioning, ownership, and how updates propagate. Three common patterns — not mutually exclusive (1 and 2 often combine).
+How the system **reaches the apps that use it**. This choice drives everything about versioning, ownership, and how updates propagate. Three common patterns, not mutually exclusive (1 and 2 often combine).
 
 ## Npm package
 
 The system is **published to a registry**; apps `npm install @scope/ui` and pin a version.
 
 - **Clear boundary + semver.** Consumers opt into updates by bumping the version.
-- Needs **release infra** — version bumps, changelogs, publish auth (see [[06-versioning-testing|versioning & testing]]).
+- Needs **release infra**: version bumps, changelogs, publish auth (see [[06-versioning-testing|versioning & testing]]).
 - Update lag: a consumer is on whatever version they installed until they upgrade.
 - The model for shipping to **teams/apps you don't control**.
 
@@ -33,8 +33,8 @@ The system is **published to a registry**; apps `npm install @scope/ui` and pin 
 The system lives in the **same repo** as the apps that use it, linked locally.
 
 - Tooling: **pnpm / yarn / npm workspaces** for linking, **Turborepo** or **Nx** for task orchestration + caching.
-- Apps consume via `workspace:*` — **always on the latest local source**, no publish step between change and use.
-- **Internal-only by nature.** External consumers can't reach a workspace link — they need a published version (so monorepos that also ship externally still publish, combining 1 + 2).
+- Apps consume via `workspace:*`: **always on the latest local source**, no publish step between change and use.
+- **Internal-only by nature.** External consumers can't reach a workspace link: they need a published version (so monorepos that also ship externally still publish, combining 1 + 2).
 - Fast iteration; the boundary is enforced by convention/lint, not by a version wall.
 
 ## Copy-in model
@@ -42,7 +42,7 @@ The system lives in the **same repo** as the apps that use it, linked locally.
 **Not a dependency at all.** A **CLI copies component source into the consumer's repo**; they own and edit it.
 
 - `npx shadcn add button` drops `button.jsx` into the app. It's now **their file**.
-- **Maximum ownership/customization, zero version coupling** — the consumer edits freely.
+- **Maximum ownership/customization, zero version coupling**: the consumer edits freely.
 - Cost: **no upstream updates**. A fix in the source doesn't reach copies already taken; each consumer maintains their own.
 - Works because the components are thin (Radix + Tailwind + `cn()`); the "library" is a registry of source to copy, not runtime code.
 
@@ -63,4 +63,4 @@ The system lives in the **same repo** as the apps that use it, linked locally.
 - `workspace:*` + a `pnpm-workspace.yaml` / `turbo.json` → **monorepo** (2).
 - A `components/ui/` folder of source with no matching dependency + a `components.json` → **copy-in** (3).
 
-Many teams **don't consciously pick** — they drift into one. The pattern they're in dictates their versioning story, so it's worth naming explicitly.
+Many teams **don't consciously pick**: they drift into one. The pattern they're in dictates their versioning story, so it's worth naming explicitly.

@@ -23,7 +23,7 @@ sources:
   - packages/component/src/molecules/PageControls.jsx
   - packages/theme/kol-typography.css
   - apps/layouts/src/site/App.jsx
-  - showcase/src/nav/placements.js
+  - scripts/data/nav/placements.js
 tags:
   - domain/compositions
   - audience/agency-internal
@@ -46,21 +46,21 @@ A site is `SiteLayout` plus a nav tree and routes. That is the whole contract: t
 |---|---|---|
 | `SiteLayout` | kol-framework | the frame: the `.kol-brand-layout` grid, the site rail in the first track, the plane with its `pageWash`, the TOC rail, the phone drawer. Aliases `PageLayout` and `AppShell` (its earlier names) |
 | `SideNav` = `NavRail variant="site"` | kol-framework over kol-component | the grouped rail: categories, pages, groups, the foldernote; the router read and the theme row are kol-framework's |
-| the theme row | kol-framework `ThemeToggle variant="row"` | the rail's last row — the roll in the icon column, the target's words in the rows' voice; no credit box |
-| `CategoryPage` | kol-framework | the foldernote's page: the category's label and lede over its pages as the article card, read from the tree; `view="toc"` lists every page in the rail's order (groups as sub-headings), `list` as a table, `head` `hero` · `section` · `none` · a node (0.65.0; site-hub's Mission log `/log`) |
-| `PageControls` | kol-component | a page's own controls in one sticky strip — toggles, views, count, jump, legend |
+| the theme row | kol-framework `ThemeToggle variant="row"` | the rail's last row: the roll in the icon column, the target's words in the rows' voice; no credit box |
+| `CategoryPage` | kol-framework | the foldernote's page: the category's label and lede over its pages as the article card, read from the tree; `view="toc"` lists every page in the rail's order (groups as sub-headings), `list` as a table, `head` `hero`, `section`, `none`, a node (0.65.0; site-hub's Mission log `/log`) |
+| `PageControls` | kol-component | a page's own controls in one sticky strip: toggles, views, count, jump, legend |
 | `.kol-sheet` | kol-theme | the document voice (kol-atlas's Research-Spec), beside `.kol-prose` the article voice |
-| `MarkdownPage` · `LinkPreview` · `documentTabs` · `documentFiles` | kol-framework | a markdown file as `.kol-sheet`, the hover card for its links, a folder's markdown as page rows and its PDFs and images as file rows |
+| `MarkdownPage`, `LinkPreview`, `documentTabs`, `documentFiles` | kol-framework | a markdown file as `.kol-sheet`, the hover card for its links, a folder's markdown as page rows and its PDFs and images as file rows |
 | `DocumentIndex` | kol-framework | a folder's pages as the brand book's contents cards |
 | `documentLibrary` | kol-framework | a library of documents as data: a table per folder with kind, date, language, the originals and the markdown. `DocumentLibrary` and `DocumentView`, which draw it, are kol-styleguide's, in kol-branding since 2026-12-05 |
-| `SiteHero` | kol-framework | a site's landing — image, wash, mark, name, tagline, actions (0.61.0) |
-| `PageHero` · `PageHeader` | kol-framework · kol-component | the brand book's opening band (`size="compact"` drops the band's height for an ordinary page head, 0.65.0); the page header at the top of every other page |
-| `BrandBook` · `BrandAssets` | kol-styleguide, in kol-branding since 2026-12-05 | the brand pages, chapters on the rail |
+| `SiteHero` | kol-framework | a site's landing: image, wash, mark, name, tagline, actions (0.61.0) |
+| `PageHero`, `PageHeader` | kol-framework, kol-component | the brand book's opening band (`size="compact"` drops the band's height for an ordinary page head, 0.65.0); the page header at the top of every other page |
+| `BrandBook`, `BrandAssets` | kol-styleguide, in kol-branding since 2026-12-05 | the brand pages, chapters on the rail |
 
 ## Pages
 
 <!-- placements: site -->
-Every page that fits SiteLayout, from `showcase/src/nav/placements.js` (the list apps/layouts and `validate-placements` read).
+Every page that fits SiteLayout, from `scripts/data/nav/placements.js` (the list apps/layouts and `validate-placements` read).
 
 | Page | Placement |
 |---|---|
@@ -98,16 +98,16 @@ Every row is overridable (kol-component 0.317.0). With none passed, the rail ren
 
 | Prop | Where | Default | Does |
 |---|---|---|---|
-| `case` | rail | — | the label case on every level: `as-written`, `upper`, `lower`, `title`, `sentence` |
+| `case` | rail | none | the label case on every level: `as-written`, `upper`, `lower`, `title`, `sentence` |
 | `caseCategory` / `caseGroup` / `casePage` | rail | `upper` / `upper` / `as-written` | the case per level; CSS only, so the label stays the authored string |
-| `case` | node | — | that row's case; wins over the level |
-| `icon` | node, any depth | — | a glyph on a page, group label, action row or nested child, through `iconComponent` |
+| `case` | node | none | that row's case; wins over the level |
+| `icon` | node, any depth | none | a glyph on a page, group label, action row or nested child, through `iconComponent` |
 | `iconSize` | rail `{ category, group, page }` or node (a number) | 16 / 12 / 12 | the glyph size; the node's wins |
 | `alignIcons` | rail | `true` | a level where any row has an icon reserves the icon column for all its rows |
 | `collapsedIcons` | rail | `'category'` | `'all'`: collapsed, an open category's icon pages show under it |
-| `trailing` | node | — | a count, badge or node at the row's right end |
-| `className` / `title` | node | — | a class on the row; a tooltip when the label truncates |
-| `external` | node with `to` | — | the external-link glyph, opens a new tab |
+| `trailing` | node | none | a count, badge or node at the row's right end |
+| `className` / `title` | node | none | a class on the row; a tooltip when the label truncates |
+| `external` | node with `to` | none | the external-link glyph, opens a new tab |
 
 The site hub's Mission log category (`apps/layouts`, `/site/hub/log`) is the reference: an `upper` page beside pages as written, icon rows beside plain ones on one column, a group label with an icon, trailing counts.
 
@@ -117,12 +117,12 @@ The frame's behaviour.
 
 | | |
 |---|---|
-| widths | collapsed below 1024 · 264 to 1535 · 320 from 1536 — the app rail's ladder |
+| widths | collapsed below 1024, 264 to 1535, 320 from 1536: the app rail's ladder |
 | collapse | the grab edge: a press toggles, a drag resizes; a press from collapsed lands on the step for the viewport, not a remembered drag width |
 | the toggle | one motion: the narrow row is the wide row with its gutter eased and its label faded on the grid's 180ms clock; nothing remounts |
 | a press when collapsed | does its job and the rail stays collapsed (`expandOnSelect` is off by default) |
 | opening on load | nothing opens: `defaultOpen` (category ids) opens some on first render, `openOnRoute` opens the route's category on every arrival |
-| the fade | the tree fades where it clips — the head once scrolled, the foot while more lies below; kol-theme's `.kol-scroll-fade` with `useScrollFade`, the one rule the app and workshop rails wear too (2026-10-29) |
+| the fade | the tree fades where it clips: the head once scrolled, the foot while more lies below; kol-theme's `.kol-scroll-fade` with `useScrollFade`, the one rule the app and workshop rails wear too (2026-10-29) |
 | the footer | none: the Kolkrabbi credit is opt-in, `sideNav={{ footer: 'credit' }}` (kol-component 0.307.0); a node renders that node |
 | the phone | below 768 the rail is the app rail's drawer: off-canvas, a 32px nav Button top-right (hamburger, ×), a scrim that closes on tap, closed by a destination or Escape |
 | the TOC rail | a page registers it through `ShellTocContext`; `DocsToc` draws it from the page's headings |
@@ -140,4 +140,4 @@ Building a site.
 
 Why one frame.
 
-Every site on the site rail used to carry its own copy of this frame (`BrandLayout.jsx` in kol-website, kol-branding, kol-acyr-website, kol-olina, and a forked `SideNav.jsx`), and the copies drifted the way the app shells drifted before kol-shell. The frame is the package's now, named for the rail variant it frames, and the sites adopt rather than copy — [[../../operations/07-apps-tier/08-site-adoption|Site adoption]] is the playbook.
+Every site on the site rail used to carry its own copy of this frame (`BrandLayout.jsx` in kol-website, kol-branding, kol-acyr-website, kol-olina, and a forked `SideNav.jsx`), and the copies drifted the way the app shells drifted before kol-shell. The frame is the package's now, named for the rail variant it frames, and the sites adopt rather than copy: [[../../operations/07-apps-tier/08-site-adoption|Site adoption]] is the playbook.

@@ -39,7 +39,7 @@ const DocReaderSidebar = ({ toc, allTags, related, docId, docsIndexHref, compone
 }
 
 /**
- * DocumentationReader — the docs render surface, decoupled from Vite.
+ * DocumentationReader: the docs render surface, decoupled from Vite.
  *
  * The monorepo original re-declared its own `import.meta.glob('@docs/…')` and
  * hardcoded `/workshop/*` routes. Both are lifted OUT here: the raw markdown
@@ -60,7 +60,7 @@ const DocReaderSidebar = ({ toc, allTags, related, docId, docsIndexHref, compone
  *                                        (default `/docs?tag=…`).
  *   @param {Function} routes.docFilePath (id) => on-disk path copied to clipboard
  *                                        (default `docs/documentation/${id}.md`).
- * @param {string}   [props.docId]        render this doc instead of the route's `:docId` — a
+ * @param {string}   [props.docId]        render this doc instead of the route's `:docId`: a
  *                                        HOME renders its markdown at the space's own URL
  *                                        (2026-09-30, the names audit: every level has a home).
  * @param {boolean}  [props.showFrontmatter=true]  the frontmatter panel; a home hides it by
@@ -68,9 +68,9 @@ const DocReaderSidebar = ({ toc, allTags, related, docId, docsIndexHref, compone
  * @param {node}     [props.actions]      the page's own actions (a button to the live app),
  *                                        rendered under the title and before the intro; absent,
  *                                        nothing (2026-10-05, kol-website /workshop)
- * @param {Object}   [props.blocks]       a consumer's own drawing for a block type — `{ [type]: (block, ctx) => node | null }`,
+ * @param {Object}   [props.blocks]       a consumer's own drawing for a block type, `{ [type]: (block, ctx) => node | null }`,
  *                                        `ctx` `{ docId, file, metadata, key }`. Asked first; a missing entry or `null` falls
- *                                        through to the reader's own (ReaderBlockRenderers, kol-hq 2026-10-29 — a ref card's
+ *                                        through to the reader's own (ReaderBlockRenderers, kol-hq 2026-10-29: a ref card's
  *                                        keys table drawn as keycaps). The views are the consumer's; the reader adds none
  */
 const DocumentationReader = ({

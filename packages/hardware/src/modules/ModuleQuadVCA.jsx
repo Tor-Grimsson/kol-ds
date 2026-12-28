@@ -119,7 +119,7 @@ function Channel({ ch, level, atten, curve, boost,
 }
 
 /**
- * ModuleQuadVCA — The body of the QuadVCA module. 4-channel polymorphic voltage-controlled amplifier 14HP 3U. Modelled on Intellijel Quad VCA — per-channel CV attenuverter, response curve knob, boost switch, level knob. Handles scalar + points + color + pen signals: gain scales the value / opacity / alpha as appropriate. Output normalling: unpatched OUT N sums into OUT N+1 (patch only OUT 4 for a 4-channel mix). CV chain: CV1 normalises to CV2/3/4 when those are unpatched. Design doc: .kol/llm-plan/04-quad-vca-dev.md
+ * ModuleQuadVCA: The body of the QuadVCA module. 4-channel polymorphic voltage-controlled amplifier 14HP 3U. Modelled on Intellijel Quad VCA: per-channel CV attenuverter, response curve knob, boost switch, level knob. Handles scalar + points + color + pen signals: gain scales the value / opacity / alpha as appropriate. Output normalling: unpatched OUT N sums into OUT N+1 (patch only OUT 4 for a 4-channel mix). CV chain: CV1 normalises to CV2/3/4 when those are unpatched. Design doc: .kol/llm-plan/04-quad-vca-dev.md
  *
  * @param {*}        levels
  * @param {*}        attens

@@ -1,16 +1,16 @@
 /**
- * Vite plugins for KOL apps — Node-side, no React (import from `@kolkrabbi/kol-framework/vite` in vite.config).
+ * Vite plugins for KOL apps: Node-side, no React (import from `@kolkrabbi/kol-framework/vite` in vite.config).
  *
- * devFavicon — THE DEV TAB IS TELLABLE AT A GLANCE (2026-10-17 — user: "I need to be able to tell which tabs
+ * devFavicon: THE DEV TAB IS TELLABLE AT A GLANCE (2026-10-17, user: "I need to be able to tell which tabs
  * are localhost dev and which are production"). On the dev server the favicon becomes a solid tile with the
  * app's letters; a build never sees it (`apply: 'serve'`). It REPLACES the page's icon link: fxr appended a
  * second one and browsers pick their own (Firefox kept prod's), mirror swapped it at runtime after load.
- * Each app picks its letters and ground once — the table lives in 16-app-anatomy.md § Dev favicon.
+ * Each app picks its letters and ground once: the table lives in 16-app-anatomy.md § Dev favicon.
  *
  * @param {Object} [opts]
- * @param {string} [opts.label='K']   ONE letter (user 2026-10-18: *"dev favicon should only use letter like M for monitor"*) —
+ * @param {string} [opts.label='K']   ONE letter (user 2026-10-18: *"dev favicon should only use letter like M for monitor"*),
  *                                     a longer label is cut to its first letter
- * @param {string} [opts.ground='#7C5CFF']  the tile's colour — unique per app
+ * @param {string} [opts.ground='#7C5CFF']  the tile's colour: unique per app
  * @param {string} [opts.ink='#FFFFFF']
  */
 export function devFavicon({ label = 'K', ground = '#7C5CFF', ink = '#FFFFFF' } = {}) {
@@ -30,22 +30,22 @@ export function devFavicon({ label = 'K', ground = '#7C5CFF', ink = '#FFFFFF' } 
 }
 
 /**
- * loaderApp — THE APP LOADER, OWNED ONCE (AppLoader, kol-monitor 2026-10-17 — user: *"shouldnt that loader just be
+ * loaderApp: THE APP LOADER, OWNED ONCE (AppLoader, kol-monitor 2026-10-17, user: *"shouldnt that loader just be
  * owned in DS and consumed by the fxr monitor and mirror? with custom graphic input as prop?"*). The app's mark
- * centred on the theme's ground, pulsing while the bundle downloads. It has to be static HTML in `index.html` —
- * a React component would only appear after the wait it covers — so this plugin writes it there: fxr's loader,
- * once, with the graphic as an option. Call `hideLoaderApp()` (kol-framework) after the first commit — it holds the loader 600 ms from navigation start (`minMs`).
+ * centred on the theme's ground, pulsing while the bundle downloads. It has to be static HTML in `index.html`,
+ * a React component would only appear after the wait it covers, so this plugin writes it there: fxr's loader,
+ * once, with the graphic as an option. Call `hideLoaderApp()` (kol-framework) after the first commit: it holds the loader 600 ms from navigation start (`minMs`).
  *
  * Ground and ink follow the stored `data-theme`, else the system (run `THEME_BOOT_SCRIPT` before it, as every
  * KOL app does). Reduced motion: no pulse, no fade.
  *
  * @param {Object} opts
- * @param {string} opts.graphic   an SVG — the markup itself, or a path (relative to the app root) to an .svg file;
+ * @param {string} opts.graphic   an SVG: the markup itself, or a path (relative to the app root) to an .svg file;
  *                                draw it in `currentColor` so it takes the ground's ink
  * @param {number} [opts.size=64] the mark's edge in px
  * @param {boolean|string|string[]} [opts.intro] THE LOADER IS THE LINE (LoaderAppIntro, kol-fxr 2026-11-01): on these
  *                                paths (`true` = `/`) with motion allowed, a pre-paint script stamps `kol-intro` on <html>
- *                                and the loader shows its ground only — a stage that claims the intro (GrowthLineStage
+ *                                and the loader shows its ground only: a stage that claims the intro (GrowthLineStage
  *                                `intro`) draws over it and hides it on its first frame; unclaimed, `hideLoaderApp()`
  *                                lets it go after 600 ms. Off (default), the HTML is byte-identical to the plain loader
  */

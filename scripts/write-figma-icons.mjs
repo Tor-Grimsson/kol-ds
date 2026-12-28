@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * write-figma-icons.mjs — every icon's Code Connect file, written from the icon set and `figma/masters.json`
+ * write-figma-icons.mjs: every icon's Code Connect file, written from the icon set and `figma/masters.json`
  * (plan-2026-12-25-library-code-sync 3.1). No icon file is written by hand.
  *
  * An icon gets a file when it has a drawing in the icon set and a master in the library. An app or brand mark (a

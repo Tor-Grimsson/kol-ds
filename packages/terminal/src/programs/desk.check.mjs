@@ -6,11 +6,12 @@ import { DESK, deskMount, render } from './desk.js'
 
 const dot = `${homedir()}/.dotfiles`
 const files = {}
+const DASH = String.fromCharCode(0x2014)
 if (existsSync(`${dot}/ref`)) {
   for (const k of ['ref', 'note']) for (const f of readdirSync(`${dot}/${k}`).filter((n) => n.endsWith('.md'))) files[`${k}/${f}`] = readFileSync(`${dot}/${k}/${f}`, 'utf8')
 } else {
-  files['ref/tmux.md'] = '# tmux — quick reference\n\n## bookmark\n\n| keys | does |\n|---|---|\n| pfx b | bookmark picker |\n\n## pane\n\nx\n'
-  files['note/shell.md'] = '# shell — what it means\n\n## history\n\ntext\n'
+  files['ref/tmux.md'] = '# tmux ' + DASH + ' quick reference\n\n## bookmark\n\n| keys | does |\n|---|---|\n| pfx b | bookmark picker |\n\n## pane\n\nx\n'
+  files['note/shell.md'] = '# shell ' + DASH + ' what it means\n\n## history\n\ntext\n'
 }
 const fs = createFs({ desk: deskMount(files) })
 const run = async (prog, argv) => { const out = []; const code = await DESK[prog](argv, { out: (l) => out.push(l), err: (l) => out.push(`E:${l}`), fs, env: { cwd: '/' } }); return { code, out } }

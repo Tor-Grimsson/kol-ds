@@ -3,9 +3,9 @@ import Button from '../atoms/Button.jsx'
 import { MenuTrigger } from '../molecules/Menu.jsx'
 import { Tooltip } from '../utilities/Popover.jsx'
 
-/* taxonomy-ok: organism — a full-window layer: the stage, its top bar, the frame counter and Restart */
+/* taxonomy-ok: organism, a full-window layer: the stage, its top bar, the frame counter and Restart */
 /**
- * PresentFrame — An editor's frame presented on black. an editor's played frame presented on black, from kol-fxr's `editor/play/Present.jsx` (kol-ds-ui
+ * PresentFrame: An editor's frame presented on black. an editor's played frame presented on black, from kol-fxr's `editor/play/Present.jsx` (kol-ds-ui
  * plan-2026-12-09-fxr-forks-home 3.17). Not `PresentChrome`, which pages a deck's slides. The frame is
  * centred on a #000 stage the size of the viewport at `size` ({ width, height }, the host fits it); `children` is what
  * plays. A bar along the top: `name` as a menu at the centre; the account chip, Settings and Fullscreen at the right.

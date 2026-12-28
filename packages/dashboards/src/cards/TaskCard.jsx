@@ -1,10 +1,10 @@
-/** TaskCard — A task as a row with a date. a task as a row: a checkbox, the title, its group under it, a date pill at the right (float-everything W7
+/** TaskCard: A task as a row with a date. a task as a row: a checkbox, the title, its group under it, a date pill at the right (float-everything W7
  * row 112, 2026-11-04; the exploration's "Design the Tasks tab · Brief · 2026-07-01"). Redrawn on KOL's tokens 2026-12-13,
  * plan-2026-12-13-component-families 6.1.
  *
  * `size="lg"` (default) is the card: title in `kol-mono-16` medium, `group` under it, the `date` a kol-component `Tag`,
  * radius 4 (`--kol-radius-4`); `selected` lifts it to fg-16. `size="sm"` is the row inside a group card (rows 98 ·
- * 99 · 101): title in `kol-mono-14`, `date` or a `chip` ("S" — a size, a `Tag`) at the right. `done` + `onToggle` drive the checkbox;
+ * 99 · 101): title in `kol-mono-14`, `date` or a `chip` ("S", a size, a `Tag`) at the right. `done` + `onToggle` drive the checkbox;
  * `onClick` makes the row itself pressable. */
 import { Checkbox, Tag as Chip } from '@kolkrabbi/kol-component'
 import { PRESS } from './_shared/card.js'

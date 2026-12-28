@@ -1,7 +1,7 @@
 # Plan — Lighter apps: the workbench, the old showcase, tools and layouts
 
 **Raised:** 2026-12-25, him. Points verbatim: P1 "is all of this neccessary? what about the old showcase at root? and workbench? how do these things tie into the report and usage" P2 "we cant retire chess yet at least it was put on ds and the other repo hasnt taken anything back." P3 "why do you want to keep layout and tools" P4 "put it in a seperate plan, so we can finish this plan".
-**Status:** TALK — 2026-12-25. Not approved: every phase below is my proposal, none ruled by him ("i ddint approve what you wrote ... its just planned TALK"). Only ruled: chess stays. Nothing built.
+**Status:** SUPERSEDED 2026-12-27 by `plan-2026-12-27-next-chess-move-side-rail-folders.md` W3, with `apps/media` and `apps/layouts` kept.
 **Shape:** W › phase › list.
 **In one line:** `apps/` becomes showcase, chess, folio and metric with their fixtures; the workbench, the media app, tools, layouts and the old root showcase's pages leave.
 **How it ties to usage:** a file in `apps/` counts as a user of a part. 24 parts are alive only through a demo app: 9 charts through metric, 10 through chess, 4 through layouts, 2 through tools.

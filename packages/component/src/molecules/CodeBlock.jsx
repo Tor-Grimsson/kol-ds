@@ -1,5 +1,5 @@
 import { copyText } from '../utilities/clipboard.js'
-import { useRef, useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter'
 import { oneDark } from 'react-syntax-highlighter/dist/esm/styles/prism'
 import { IconLoader } from '@kolkrabbi/kol-icons'
@@ -8,7 +8,7 @@ import Button from '../atoms/Button.jsx'
 import useScrollFade from '../hooks/useScrollFade.js'
 
 /**
- * CodeBlock — Code in color. Code in color (One Dark). With a `filename` it has a header: the file's icon and name, and wrap, download
+ * CodeBlock: Code in color. Code in color (One Dark). With a `filename` it has a header: the file's icon and name, and wrap, download
  * and copy at the right. Without one, the same buttons float at the top right on hover and on focus. Long lines scroll
  * until Wrap turns them. Line numbers and the + and − of a diff are never copied.
  *
@@ -23,7 +23,8 @@ import useScrollFade from '../hooks/useScrollFade.js'
  * @param {Object}                          [lines]            marks by line number: `{ 3: 'highlighted', 5: 'added', 6: 'removed' }`
  * @param {boolean}                         [wrap=false]       long lines turn at the edge; Wrap in the buttons toggles it
  * @param {number}                          [maxHeight]        a cap in px; the code scrolls inside it and fades at the cut edges
- * @param {boolean}                         [fold=true]        over 12 lines, shows the first 12 and Show more in a footer
+ * @param {boolean|number}                  [fold=true]        over 12 lines, or the number given, the code fades out under Show more; a press slides it open. A number folds beside `maxHeight` too, which is then the height it opens to
+ * @param {string}                          [foldLabel]        names the button in place of Show more; the code then opens once and stays open
  * @param {boolean}                         [copy=true]        the copy button
  * @param {boolean}                         [actions=true]     wrap and download beside copy
  * @param {boolean}                         [bare=false]       no box; the page around it draws one
@@ -42,6 +43,7 @@ const syntaxTheme = (whiteSpace) => ({
     textDecoration: 'none', display: 'block', borderRadius: 0, border: 'none', whiteSpace, color: 'var(--kol-codeblock-ink, var(--kol-fg-80))',
   },
   comment: { ...oneDark.comment, fontStyle: 'normal' },
+  linenumber: { color: 'var(--kol-fg-meta)' },
 })
 
 const PRISM_NAME = { zsh: 'bash', sh: 'bash', shell: 'bash', 'c++': 'cpp', js: 'javascript', ts: 'typescript', md: 'markdown' }
@@ -80,20 +82,38 @@ function Btn({ label, icon, pressed, onClick }) {
   )
 }
 
-function CodeBlockDefault({ children, code: codeProp, language: languageProp, filename: filenameProp, value, bare = false, size = 'md', variant = 'default', copy = true, actions = true, fold = true, numbers = false, startLine = 1, lines: marks, wrap: wrapProp = false, maxHeight }) {
+function CodeBlockDefault({ children, code: codeProp, language: languageProp, filename: filenameProp, value, bare = false, size = 'md', variant = 'default', copy = true, actions = true, fold = true, foldLabel, numbers = false, startLine = 1, lines: marks, wrap: wrapProp = false, maxHeight }) {
   const raw = String(value?.code ?? codeProp ?? children ?? '')
   const terminal = variant === 'terminal'
   const code = terminal ? stripAnsi(raw) : raw
   const language = value?.language ?? languageProp ?? 'text'
   const filename = value?.filename ?? filenameProp
   const all = raw.split('\n')
-  const long = fold && !maxHeight && all.length > FOLD
+  const rows = typeof fold === 'number' ? fold : FOLD
+  const long = Boolean(fold) && (!maxHeight || typeof fold === 'number') && all.length > rows
+  const once = long && Boolean(foldLabel)
   const [open, setOpen] = useState(false)
+  const [full, setFull] = useState(null)
   const [wrap, setWrap] = useState(wrapProp)
   const scroller = useRef(null)
-  useScrollFade(scroller, Boolean(maxHeight))
+  useScrollFade(scroller, Boolean(maxHeight) && !long)
   const whiteSpace = wrap ? 'pre-wrap' : 'pre'
-  const shown = long && !open ? all.slice(0, FOLD).join('\n') : raw
+  const shown = long && !open && full == null ? all.slice(0, rows + 2).join('\n') : raw
+  useLayoutEffect(() => {
+    if (long) scroller.current.scrollTo(0, 0)
+  }, [raw, open, long])
+  useLayoutEffect(() => {
+    const el = scroller.current
+    if (!long || !open) return undefined
+    const read = () => {
+      const { paddingTop, paddingBottom } = getComputedStyle(el)
+      setFull(Math.ceil(el.firstElementChild.getBoundingClientRect().height + parseFloat(paddingTop) + parseFloat(paddingBottom)))
+    }
+    read()
+    const ro = new ResizeObserver(read)
+    ro.observe(el.firstElementChild)
+    return () => ro.disconnect()
+  }, [long, open])
 
   const download = () => {
     const name = filename || `code.${ENDING[language] ?? 'txt'}`
@@ -138,6 +158,11 @@ function CodeBlockDefault({ children, code: codeProp, language: languageProp, fi
     </SyntaxHighlighter>
   )
 
+  const slide = 'duration-300 ease-(--kol-ease-house) motion-reduce:transition-none'
+  const folded = `calc(var(--kol-codeblock-pad) + ${rows * (terminal ? 1.6 : 1.5)}em + 28px)`
+  const height = open && full != null ? Math.min(full, maxHeight ?? full) : folded
+  const foldClass = !long ? '' : ` transition-[height,mask-position] ${slide} [mask-image:linear-gradient(black_calc(100%_-_100px),transparent_calc(100%_-_40px))] [mask-size:100%_200%] ${open ? '[mask-position:top]' : '[mask-position:bottom]'} ${open && maxHeight ? 'overflow-y-auto' : 'overflow-y-hidden'}${once ? '' : ' pb-[calc(var(--kol-codeblock-pad)*2_+_24px)]'}`
+
   return (
     <div className={bare ? '' : 'kol-codeblock-wrapper'}>
       <div className={`kol-codeblock kol-codeblock--${size}${bare ? ' kol-codeblock--bare' : ''}${variant !== 'default' ? ` kol-codeblock--${variant}` : ''}`}>
@@ -150,15 +175,15 @@ function CodeBlockDefault({ children, code: codeProp, language: languageProp, fi
             {buttons}
           </div>
         )}
-        <div ref={scroller} className={`kol-codeblock-body scrollbar-none${maxHeight ? ' kol-scroll-fade overflow-y-auto' : ''}`} style={maxHeight ? { maxHeight } : undefined} tabIndex={maxHeight || !wrap ? 0 : undefined}>
+        <div ref={scroller} className={`kol-codeblock-body scrollbar-none${maxHeight && !long ? ' kol-scroll-fade overflow-y-auto' : ''}${foldClass}`} style={long ? { height } : maxHeight ? { maxHeight } : undefined} tabIndex={maxHeight || !wrap ? 0 : undefined}>
           {body}
         </div>
         {long && (
-          <div className="kol-codeblock-footer">
-            <Button variant="text" iconLeft="chevron-down" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? 'Show less' : 'Show more'}</Button>
+          <div className={`kol-codeblock-footer pointer-events-none absolute inset-x-0 bottom-0 pb-(--kol-codeblock-pad) transition-[opacity,visibility] ${slide} ${once && open ? 'invisible opacity-0' : ''}`}>
+            <Button variant="text" iconLeft="chevron-down" aria-expanded={open} className="pointer-events-auto [--kol-btn-tone-fg:var(--kol-surface-on-primary)]" onClick={() => setOpen(!open)}>{foldLabel ?? (open ? 'Show less' : 'Show more')}</Button>
           </div>
         )}
-        {!filename && buttons && <div className="kol-codeblock-float">{buttons}</div>}
+        {!filename && buttons && <div className={`kol-codeblock-float${once ? ` transition-[opacity,visibility] ${slide} ${open ? 'opacity-100' : 'invisible opacity-0'}` : ''}`}>{buttons}</div>}
       </div>
     </div>
   )

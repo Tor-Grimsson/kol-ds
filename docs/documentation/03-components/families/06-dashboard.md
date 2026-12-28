@@ -11,8 +11,7 @@ covers:
   - where each is drawn in the showcase
 sources:
   - scripts/extract-families.mjs
-  - scripts/picture-families.mjs
-  - showcase/src/nav/families.js
+  - scripts/data/nav/families.js
 tags:
   - domain/components
   - domain/taxonomy
@@ -29,40 +28,38 @@ Metrics only: charts, live cards, legends (kol-dashboards). Alias: `metrics`.
 
 How the family works together: [[../../04-compositions/09-dashboards-system|Dashboards system]].
 
-30 components, 29 pictured. Default on the left, Kolbox on the right.
+28 components, 28 pictured. Default on the left, Kolbox on the right.
 
 | Component | Drawn |
 |---|---|
-| Behaviours | its own preview |
-| CalendarHeatmap | its own preview |
-| CalendarScale | its own preview |
-| Card | its own preview |
-| ChartHead | its own preview |
-| ChessHero | its own preview |
-| DashChartCard | its own preview |
-| DashMetricCard | its own preview |
-| DashStackedBarCard | its own preview |
-| DashTooltip | its own preview |
-| DashboardGrid | its own preview |
-| DeltaBadge | its own preview |
-| DetailsOverlay | its own preview |
-| DonutChart | its own preview |
-| FunnelChart | its own preview |
-| GridCard | drawn in DashboardGrid's preview |
-| Heatmap | its own preview |
-| Histogram | its own preview |
-| JourneyExplorer | its own preview |
-| Legend | its own preview |
-| LineChart | its own preview |
-| ProportionBar | its own preview |
-| RankedList | its own preview |
-| ScatterPlot | its own preview |
-| SegmentBar | no preview: none yet |
-| Sparkline | its own preview |
-| StatTiles | its own preview |
-| TopStats | its own preview |
-| TrendChart | its own preview |
-| WorldMap | its own preview |
+| Behaviours | not on the showcase: kol-dashboards: a dashboard's cards and frame; apps/metric draws them, the Chart page shows the charts |
+| CalendarHeatmap | the chart page |
+| CalendarScale | inside another part on the showcase |
+| Card | the card page |
+| ChartHead | the chart page |
+| DashChartCard | not on the showcase: kol-dashboards: a dashboard's cards and frame; apps/metric draws them, the Chart page shows the charts |
+| DashMetricCard | not on the showcase: kol-dashboards: a dashboard's cards and frame; apps/metric draws them, the Chart page shows the charts |
+| DashStackedBarCard | not on the showcase: kol-dashboards: a dashboard's cards and frame; apps/metric draws them, the Chart page shows the charts |
+| DashboardGrid | not on the showcase: kol-dashboards: a dashboard's cards and frame; apps/metric draws them, the Chart page shows the charts |
+| DeltaBadge | not on the showcase: kol-dashboards: a dashboard's cards and frame; apps/metric draws them, the Chart page shows the charts |
+| DetailsOverlay | not on the showcase: kol-dashboards: a dashboard's cards and frame; apps/metric draws them, the Chart page shows the charts |
+| DonutChart | the chart page |
+| FunnelChart | the chart page |
+| GridCard | not on the showcase: kol-dashboards: a dashboard's cards and frame; apps/metric draws them, the Chart page shows the charts |
+| Heatmap | the chart page |
+| Histogram | the chart page |
+| JourneyExplorer | the chart page |
+| Legend | the chart page |
+| LineChart | the chart page |
+| ProportionBar | the chart page |
+| RankedList | not on the showcase: kol-dashboards: a dashboard's cards and frame; apps/metric draws them, the Chart page shows the charts |
+| ScatterPlot | the chart page |
+| SegmentBar | not on the showcase: no package exports it |
+| Sparkline | the chart page |
+| StatTiles | inside another part on the showcase |
+| TopStats | the chart page |
+| TrendChart | the chart page |
+| WorldMap | the chart page |
 
 ---
 
@@ -96,12 +93,6 @@ A title and a body on one fill.
 
 ![[../_assets/families/dashboard/chart-head--default.png|320]] ![[../_assets/families/dashboard/chart-head--kolbox.png|320]]
 
-## ChessHero
-
-
-
-![[../_assets/families/dashboard/chess-hero--default.png|320]] ![[../_assets/families/dashboard/chess-hero--kolbox.png|320]]
-
 ## DashChartCard
 
 A dashboard card.
@@ -119,12 +110,6 @@ A dashboard card.
 
 
 ![[../_assets/families/dashboard/dash-stacked-bar-card--default.png|320]] ![[../_assets/families/dashboard/dash-stacked-bar-card--kolbox.png|320]]
-
-## DashTooltip
-
-
-
-![[../_assets/families/dashboard/dash-tooltip--default.png|320]] ![[../_assets/families/dashboard/dash-tooltip--kolbox.png|320]]
 
 ## DashboardGrid
 
@@ -160,7 +145,7 @@ How far a number has moved.
 
 
 
-Drawn in DashboardGrid's preview.
+Pictured in DashboardGrid.
 
 ![[../_assets/families/dashboard/dashboard-grid--default.png|320]] ![[../_assets/families/dashboard/dashboard-grid--kolbox.png|320]]
 
@@ -216,7 +201,7 @@ Rows with a bar behind each name.
 
 
 
-No preview: none yet.
+![[../_assets/families/dashboard/segment-bar--default.png|320]] ![[../_assets/families/dashboard/segment-bar--kolbox.png|320]]
 
 ## Sparkline
 
@@ -232,7 +217,7 @@ Numbers side by side.
 
 ## TopStats
 
-
+The figures over a chart.
 
 ![[../_assets/families/dashboard/top-stats--default.png|320]] ![[../_assets/families/dashboard/top-stats--kolbox.png|320]]
 

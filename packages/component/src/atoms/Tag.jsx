@@ -6,7 +6,7 @@ const PALETTE = new Set(['blue', 'teal', 'green', 'yellow', 'red', 'orange', 'pu
 let warned = false
 
 /**
- * Tag — A label. It has no on state and no hover fill; with `href` or `onClick` it underlines on hover, as a link does. A filter that stays on is a Toggle.
+ * Tag: A label. It has no on state and no hover fill; with `href` or `onClick` it underlines on hover, as a link does. A filter that stays on is a Toggle.
  *
  * @param {ReactNode}                                              children             the label
  * @param {string}                                                 [text]               the label, when there are no children

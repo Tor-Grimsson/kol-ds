@@ -116,7 +116,7 @@ export const ScreenRow = ({ icon, label, variant = 'primary', leads = false, onC
 )
 const Rows = ({ children }) => <div className="flex flex-col gap-2">{children}</div>
 
-/** EntryScreen — The randomiser's opening card. the opening card: "Randomiser", Generate, Effects. */
+/** EntryScreen: The randomiser's opening card. the opening card: "Randomiser", Generate, Effects. */
 export function EntryScreen({ onGenerate, onEffects, onDismiss, onLeave, onSheet, cap }) {
   return (
     <ScreenCard title="Randomiser" onClose={onDismiss} onLeave={onLeave} onSheet={onSheet} cap={cap}>
@@ -129,7 +129,7 @@ export function EntryScreen({ onGenerate, onEffects, onDismiss, onLeave, onSheet
 }
 
 /**
- * CategoryScreen — The randomiser's generator list. the generator list: `generators` (the host's entries, each `{ label }`), each drawn with `iconOf(entry)`
+ * CategoryScreen: The randomiser's generator list. the generator list: `generators` (the host's entries, each `{ label }`), each drawn with `iconOf(entry)`
  * (else the square), then Generate (`onPick({ label: 'Generate', generate: true })`), then Insert image or video when
  * `onInsert` is given.
  */
@@ -147,7 +147,7 @@ export function CategoryScreen({ generators = [], iconOf, onPick, onInsert, onBa
 }
 
 /**
- * EffectScreen — The randomiser's effect picker. Add effect: the `categories` (`[{ id, label, filters: [{ id, label }] }]`), then a category's effects;
+ * EffectScreen: The randomiser's effect picker. Add effect: the `categories` (`[{ id, label, filters: [{ id, label }] }]`), then a category's effects;
  * Back unwinds one level, then closes. `onPick(effectId)`.
  */
 export function EffectScreen({ categories = [], onPick, onBack, onLeave, cap, transport }) {
@@ -166,7 +166,7 @@ export function EffectScreen({ categories = [], onPick, onBack, onLeave, cap, tr
 }
 
 /**
- * SourceScreen — The media an effect works on. Effects' first step, the media it works on: From library (`onLibrary`), Upload (`onFile(file)`, the
+ * SourceScreen: The media an effect works on. Effects' first step, the media it works on: From library (`onLibrary`), Upload (`onFile(file)`, the
  * picked image or video), Camera (`onCamera()`, a promise; refused or missing, the browser's words show under the rows and
  * the step stays), then Back.
  */

@@ -11,8 +11,7 @@ covers:
   - where each is drawn in the showcase
 sources:
   - scripts/extract-families.mjs
-  - scripts/picture-families.mjs
-  - showcase/src/nav/families.js
+  - scripts/data/nav/families.js
 tags:
   - domain/components
   - domain/taxonomy
@@ -33,25 +32,25 @@ How the family works together: [[../../04-compositions/04-workshop-system|Worksh
 
 | Component | Drawn |
 |---|---|
-| DocFrontmatter | drawn in DocPage's preview |
-| DocHeader | its own preview |
-| DocSection | its own preview |
-| DocsCards | its own preview |
-| DocsRail | its own preview |
-| DocsSearchField | no preview: shown inside the DocsHome preview |
-| DocsToc | its own preview |
-| DocsTopRail | no preview: a docs site's fixed top rail over the whole window; seen in kol-fxr's /docs |
-| DocumentEditor | its own preview |
-| DocumentHeader | its own preview |
-| DocumentIndex | its own preview |
-| DocumentationReader | its own preview |
-| MarkdownBody | its own preview |
-| ProsePreview | its own preview |
-| RightRail | its own preview |
-| ShellHeader | its own preview |
-| TagGraph | no preview: the tag graph opens over the whole shell (the T key or the rail's Tag graph); drawn live on the site, not in a card (2026-12-13) |
-| TagModeOverlay | no preview: the tag mode overlay covers the whole shell (the T key); drawn live on the site, not in a card (2026-12-13) |
-| TagPath | its own preview |
+| DocFrontmatter | inside another part on the showcase |
+| DocHeader | inside another part on the showcase |
+| DocSection | inside another part on the showcase |
+| DocsCards | not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them |
+| DocsRail | not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them |
+| DocsSearchField | not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them |
+| DocsToc | the progress page |
+| DocsTopRail | not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them |
+| DocumentEditor | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| DocumentHeader | not on the showcase: kol-framework: a website's frame and pages; kol-website and apps/layouts draw them |
+| DocumentIndex | not on the showcase: kol-framework: a website's frame and pages; kol-website and apps/layouts draw them |
+| DocumentationReader | not on the showcase: kol-workshop: the docs viewer, its shell and tag system; a docs site draws them |
+| MarkdownBody | inside another part on the showcase |
+| ProsePreview | not on the showcase: a website or content part (kol-website and the site layouts); Blocks shows whole layouts, not these (plan 3.2) |
+| RightRail | inside another part on the showcase |
+| ShellHeader | inside another part on the showcase |
+| TagGraph | not on the showcase: kol-workshop: the docs viewer, its shell and tag system; a docs site draws them |
+| TagModeOverlay | not on the showcase: kol-workshop: the docs viewer, its shell and tag system; a docs site draws them |
+| TagPath | not on the showcase: kol-workshop: the docs viewer, its shell and tag system; a docs site draws them |
 
 ---
 
@@ -59,7 +58,7 @@ How the family works together: [[../../04-compositions/04-workshop-system|Worksh
 
 A document's frontmatter block.
 
-Drawn in DocPage's preview.
+Pictured in DocPage.
 
 ![[../_assets/families/docs/doc-page--default.png|320]] ![[../_assets/families/docs/doc-page--kolbox.png|320]]
 
@@ -89,9 +88,9 @@ A docs site's left rail.
 
 ## DocsSearchField
 
+The docs search field.
 
-
-No preview: shown inside the DocsHome preview.
+Not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them.
 
 ## DocsToc
 
@@ -101,9 +100,9 @@ The headings of a page.
 
 ## DocsTopRail
 
+The docs site's top bar.
 
-
-No preview: a docs site's fixed top rail over the whole window; seen in kol-fxr's /docs.
+Not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them.
 
 ## DocumentEditor
 
@@ -131,7 +130,7 @@ The docs render surface, decoupled from Vite.
 
 ## MarkdownBody
 
-
+A markdown text drawn as its blocks.
 
 ![[../_assets/families/docs/markdown-body--default.png|320]] ![[../_assets/families/docs/markdown-body--kolbox.png|320]]
 
@@ -157,13 +156,13 @@ The shell's sticky two-row top chrome.
 
 
 
-No preview: the tag graph opens over the whole shell (the T key or the rail's Tag graph); drawn live on the site, not in a card (2026-12-13).
+Not on the showcase: kol-workshop: the docs viewer, its shell and tag system; a docs site draws them.
 
 ## TagModeOverlay
 
 
 
-No preview: the tag mode overlay covers the whole shell (the T key); drawn live on the site, not in a card (2026-12-13).
+Not on the showcase: kol-workshop: the docs viewer, its shell and tag system; a docs site draws them.
 
 ## TagPath
 

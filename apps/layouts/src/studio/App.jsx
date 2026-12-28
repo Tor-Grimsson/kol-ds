@@ -12,7 +12,7 @@ const APP = {
   subtitle: 'The workstation shape around a studio',
   logomark,
   defaultTheme: 'dark',
-  about: 'The reference for the Studio hub — the pages every studio app has around its canvas: Home, Library, Create, the studio itself, Media, Sign in and Settings. The parts and the files are placeholders; the shape is the product.',
+  about: 'The reference for the Studio hub: the pages every studio app has around its canvas: Home, Library, Create, the studio itself, Media, Sign in and Settings. The parts and the files are placeholders; the shape is the product.',
   links: [
     { label: 'Design system', url: 'https://ui.kolkrabbi.io' },
     { label: 'Reference', url: 'https://monitor.kolkrabbi.io', text: 'monitor.kolkrabbi.io' },
@@ -45,7 +45,7 @@ const SHIPPED_NAMES = ['mesh', 'orbit', 'pulse', 'quad', 'ribbon', 'scan', 'slit
 const SHIPPED = SHIPPED_NAMES.map((slug, i) => ({
   id: slug, kind: 'patch', name: title(slug), updatedAt: SHIP_DATE - i * DAY, bytes: 1200 + i * 910, cover: cover(i + 40), images: [{ id: 'cover', src: cover(i + 40), label: 'Cover' }],
   tags: [TAGS[(i + 1) % TAGS.length]], note: '', details: [{ label: 'Modules', value: 3 + (i % 7) }, { label: 'Connections', value: 2 + (i % 5) }],
-  description: `A shipped patch — ${title(slug)} runs ${3 + (i % 7)} modules into the output. The shape is the product; the patch is a placeholder.`,
+  description: `A shipped patch: ${title(slug)} runs ${3 + (i % 7)} modules into the output. The shape is the product; the patch is a placeholder.`,
 }))
 const CATEGORIES = ['control', 'generators', 'display', 'utility', 'math']
 const MODULE_TYPES = ['attenuator', 'channel', 'clock', 'clockDiv', 'colorize', 'comparator', 'console', 'constant', 'delay', 'dither', 'envelope', 'expression', 'filter', 'generator', 'input', 'joystick', 'kaleidoscope', 'lfo', 'life', 'logic', 'magneto', 'master', 'maths', 'mixer', 'monitor', 'mult', 'noise', 'oscilloscope', 'output', 'patch', 'pen', 'perf', 'playback', 'power', 'quantizer', 'ramp', 'raster', 'recorder', 'reverb', 'rgb', 'routing', 'scope', 'sequencer', 'switch', 'transform', 'vca', 'waveform', 'window']
@@ -54,7 +54,7 @@ const PARTS = MODULE_TYPES.map((type, i) => ({
   category: CATEGORIES[i % CATEGORIES.length], u_label: i % 4 === 0 ? '1U' : '3U', hp: 4 + (i % 5) * 2,
   updatedAt: SHIP_DATE - i * DAY, bytes: 400 + i * 37, cover: `/previews/modules/${type}.png`, images: [{ id: 'front', src: `/previews/modules/${type}.png`, label: 'Front' }], tags: [CATEGORIES[i % CATEGORIES.length]], note: '',
   details: [{ label: 'Category', value: title(CATEGORIES[i % CATEGORIES.length]) }, { label: 'Width', value: `${4 + (i % 5) * 2}HP` }, { label: 'Height', value: i % 4 === 0 ? '1U' : '3U' }],
-  description: `${title(type)} — a module of the ${CATEGORIES[i % CATEGORIES.length]} category, ${4 + (i % 5) * 2}HP wide. A placeholder definition; the page's shape is the product.`,
+  description: `${title(type)}, a module of the ${CATEGORIES[i % CATEGORIES.length]} category, ${4 + (i % 5) * 2}HP wide. A placeholder definition; the page's shape is the product.`,
 }))
 const PART_GROUPS = [
   { label: 'Category', key: 'category', values: CATEGORIES, exclusive: true },
@@ -214,7 +214,7 @@ export default function App() {
       <StudioDetail
         back={{ onClick: () => (window.history.length > 1 ? window.history.back() : navigate('/library')) }}
         title={item.name}
-        subtitle={kind === 'part' ? `${item.hp}HP — ${item.u_label} — ${title(item.category)}` : `${item.details[0].value} modules, ${item.details[1].value} connections`}
+        subtitle={kind === 'part' ? `${item.hp}HP, ${item.u_label}, ${title(item.category)}` : `${item.details[0].value} modules, ${item.details[1].value} connections`}
         description={item.description}
         sections={[
           ...(kind === 'part' ? [{ label: 'Controls', rows: [{ kind: 'Knob', label: 'Rate', value: 'Oscillator frequency', hint: '0.1–20 Hz' }, { kind: 'Input', label: 'sync', value: 'Phase reset on rising edge', hint: 'scalar' }, { kind: 'Output', label: 'out', value: 'Value 0–100', hint: 'scalar' }] }] : []),

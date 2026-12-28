@@ -16,7 +16,7 @@ export default function ResumeSource() {
           <p className="kol-helper-12 text-meta uppercase mb-2">Resume</p>
           <h1 className="kol-sans-display-03 text-emphasis mb-2">Source</h1>
           <p className="kol-sans-body-02 text-body max-w-prose">
-            The application kit as plain text — every section on one page, in kit order. Treatments and exports live in the Library.
+            The application kit as plain text: every section on one page, in kit order. Treatments and exports live in the Library.
           </p>
         </div>
         <LangToggle className="print:hidden" />

@@ -3,7 +3,7 @@ import LabeledJack from '../indicators/LabeledJack.jsx'
 import { ModuleCvKnob } from './ModuleGeneratorsParts.jsx'
 
 /**
- * ModuleLife — The body of the Life module. The canvas the consumer's engine draws the grid into (a click seeds it), the rule's name, five CV knobs, the wrap, seed and show toggles, the clock, reset and colour inputs and the out jack.
+ * ModuleLife: The body of the Life module. The canvas the consumer's engine draws the grid into (a click seeds it), the rule's name, five CV knobs, the wrap, seed and show toggles, the clock, reset and colour inputs and the out jack.
  *
  * @param {ElementType} jack  the consumer's wired jack, laid by `LabeledJack`
  * @param {object} words  the face's words: zoom, dns, res, spd, rule, wrap, seda, sedb, show, clk, rst, clr, out

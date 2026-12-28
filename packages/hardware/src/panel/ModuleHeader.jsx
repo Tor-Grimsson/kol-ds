@@ -2,7 +2,7 @@ import { Tooltip } from '@kolkrabbi/kol-component'
 import LedToggle from '../switches/LedToggle.jsx'
 
 /**
- * ModuleHeader — A module's name and power dot. the enable dot + module name, left-aligned (kol-monitor's rack,
+ * ModuleHeader: A module's name and power dot. the enable dot + module name, left-aligned (kol-monitor's rack,
  * lifted 2026-09-01). In edit mode the yellow dot removes the module; otherwise
  * an optional bypass dot. The consumer's case-power context became `powered`:
  * when the case is off the dot shows off whatever `enabled` says.
@@ -30,7 +30,7 @@ export default function ModuleHeader({ label, enabled, onToggle, powered = true,
         />
         </Tooltip>
       ) : onBypass ? (
-        <Tooltip label={bypass ? 'Bypassed — click to re-engage' : 'Bypass'} asChild>
+        <Tooltip label={bypass ? 'Bypassed, click to re-engage' : 'Bypass'} asChild>
         <div
           onClick={(e) => { e.stopPropagation(); onBypass() }}
           style={{ width: 8, height: 8, borderRadius: '50%', backgroundColor: 'var(--kol-ctl-cv-attenuate)', opacity: bypass ? 0.25 : 1, cursor: 'pointer', flexShrink: 0 }}

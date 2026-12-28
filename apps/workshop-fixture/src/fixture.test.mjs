@@ -29,4 +29,4 @@ assert.equal(search(index, 'in:development').total, 6, 'four docs and two genera
 assert.ok(searchItems.filter((i) => i.space === 'development' && i.kind !== 'page').every((i) => i.href.startsWith('/development/')))
 assert.equal(search(index, 'publish').results[0].item.title, 'Publish')
 
-console.log(`workshop-fixture: OK — ${inventory.length} docs, ${searchItems.length} search items`)
+console.log(`workshop-fixture: OK, ${inventory.length} docs, ${searchItems.length} search items`)

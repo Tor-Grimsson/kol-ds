@@ -8,10 +8,10 @@
  * lose the load race under a bare --print-to-pdf) or drops a half-loaded image.
  *
  * Two modes:
- *   a4 (default) — honors the page's own @page CSS (A4 portrait, margin:0 — the
+ *   a4 (default): honors the page's own @page CSS (A4 portrait, margin:0, the
  *                  kit sets its own inner sheet margins) and prints backgrounds.
  *                  <out> is the PDF file.
- *   continuous   — one page per .kol-kit-page sheet, each sized to fit its own
+ *   continuous: one page per .kol-kit-page sheet, each sized to fit its own
  *                  content length (no A4 pagination). Renders the SCREEN layout
  *                  the /resume/t/kit-continuous treatment shows, isolating one sheet at a
  *                  time. <out> is a DIRECTORY of numbered per-section PDFs (merge

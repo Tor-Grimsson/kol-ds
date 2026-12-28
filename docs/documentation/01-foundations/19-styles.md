@@ -10,7 +10,7 @@ covers:
   - the corners, control sizes, UI type and rich text sets of each Style
 sources:
   - scripts/extract-styles.mjs
-  - showcase/src/usage/styles.json
+  - scripts/data/usage/styles.json
   - packages/theme/kol-theme.css
 tags:
   - domain/tokens
@@ -27,7 +27,7 @@ related:
 
 # The two Styles
 
-Default and Kolbox are the two Styles; Settings (⌘ + ,) puts a site in one, `data-theme-variant="kolbox"` on `<html>` is Kolbox, no attribute is Default. Both run light and dark. The live page is `/foundations/styles` in the showcase. Every value here is computed in Chrome from kol-theme.css.
+Default and Kolbox are the two Styles; Settings (⌘ + ,) puts a site in one, `data-theme-variant="kolbox"` on `<html>` is Kolbox, no attribute is Default. Both run light and dark. Every value here is computed in Chrome from kol-theme.css.
 
 ## Colour
 
@@ -109,30 +109,24 @@ The markdown sets, `data-markdown="<set>"` on a container. A set's type is the s
 
 | Set | Element | Default | Kolbox |
 | --- | --- | --- | --- |
-| article | h1 | TG Rot SemiCondensed 64px/64px 500 | TG Rot SemiCondensed 64px/64px 500 |
-| article | h2 | TG Rot 32px/36px 400 | TG Rot 32px/36px 400 |
-| article | h3 | TG Rot 24px/32px 400 | TG Rot 24px/32px 400 |
+| article | h1 | Inter 64px/64px 500 | Inter 64px/64px 500 |
+| article | h2 | Inter 32px/36px 400 | Inter 32px/36px 400 |
+| article | h3 | Inter 24px/32px 400 | Inter 24px/32px 400 |
 | article | p | Inter 16px/24px 300 | Inter 16px/24px 300 |
 | article | code | Inter 16px/normal 400 | Inter 16px/normal 400 |
 | article | blockquote | Inter 24px/32px 600 | Inter 24px/32px 600 |
-| docs | h1 | TG Rot 32px/36px 500 | TG Rot 32px/36px 500 |
-| docs | h2 | TG Rot 24px/34px 500 | TG Rot 24px/34px 500 |
-| docs | h3 | TG Rot 18px/27px 500 | TG Rot 18px/27px 500 |
+| docs | h1 | Inter 32px/36px 500 | Inter 32px/36px 500 |
+| docs | h2 | Inter 24px/34px 500 | Inter 24px/34px 500 |
+| docs | h3 | Inter 18px/27px 500 | Inter 18px/27px 500 |
 | docs | p | Inter 16px/24px 400 | Inter 16px/24px 400 |
 | docs | code | Inter 16px/normal 400 | Inter 16px/normal 400 |
 | docs | blockquote | Inter 16px/24px 400 | Inter 16px/24px 400 |
-| research | h1 | TG Rot SemiCondensed 36px/40px 700 | TG Rot SemiCondensed 36px/40px 700 |
-| research | h2 | TG Rot SemiCondensed 24px/32px 700 | TG Rot SemiCondensed 24px/32px 700 |
-| research | h3 | TG Rot SemiCondensed 18px/24px 700 | TG Rot SemiCondensed 18px/24px 700 |
+| research | h1 | Inter 36px/40px 700 | Inter 36px/40px 700 |
+| research | h2 | Inter 24px/32px 700 | Inter 24px/32px 700 |
+| research | h3 | Inter 18px/24px 700 | Inter 18px/24px 700 |
 | research | p | Inter 16px/24px 400 | Inter 16px/24px 400 |
 | research | code | Inter 16px/normal 400 | Inter 16px/normal 400 |
 | research | blockquote | Times 16px/normal 400 | Times 16px/normal 400 |
-| site | h1 | TG Rot SemiCondensed 64px/64px 500 | TG Rot SemiCondensed 64px/64px 500 |
-| site | h2 | TG Rot 32px/36px 400 | TG Rot 32px/36px 400 |
-| site | h3 | TG Rot 24px/32px 400 | TG Rot 24px/32px 400 |
-| site | p | Inter 16px/24px 300 | Inter 16px/24px 300 |
-| site | code | Inter 16px/normal 400 | Inter 16px/normal 400 |
-| site | blockquote | Inter 24px/32px 600 | Inter 24px/32px 600 |
 | folio | h1 | Times 16px/normal 400 | Times 16px/normal 400 |
 | folio | h2 | Times 16px/normal 400 | Times 16px/normal 400 |
 | folio | h3 | Times 16px/normal 400 | Times 16px/normal 400 |

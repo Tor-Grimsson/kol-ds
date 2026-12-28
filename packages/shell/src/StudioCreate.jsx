@@ -5,33 +5,33 @@ import PageShell from './PageShell.jsx'
 import CatalogGrid from './CatalogGrid.jsx'
 import { warnJsx } from './warnJsx.js'
 
-/* taxonomy-ok: organism — nests PageShell / CatalogGrid (relative) + kol-component's ContentFilters, ContentCard, ContentRow, CanvasStudio, SectionText, ZoomBar */
+/* taxonomy-ok: organism, nests PageShell / CatalogGrid (relative) + kol-component's ContentFilters, ContentCard, ContentRow, CanvasStudio, SectionText, ZoomBar */
 
 /**
- * StudioCreate — A catalog of parts beside a case. monitor's `CreatePage` made once
- * (plan-2026-10-23 § 3.4 — user: *"the create tab, which is a combination of catalog and studio, where monitor has rack
+ * StudioCreate: A catalog of parts beside a case. monitor's `CreatePage` made once
+ * (plan-2026-10-23 § 3.4: user: *"the create tab, which is a combination of catalog and studio, where monitor has rack
  * modules and mirror has mixer modules … reference monitor rather than mixer"*). The page is read off
  * `kol-monitor/src/pages/CreatePage.jsx`, structure for structure: a page that is FIXED on the case view and SCROLLS on
  * the parts view; the dot grid over the whole page, under the chrome; an editable masthead (the case's name and
- * description — the pencil in the filter row opens them); `ContentFilters` with the view strip CASE ⇄ PARTS, the parts
+ * description: the pencil in the filter row opens them); `ContentFilters` with the view strip CASE ⇄ PARTS, the parts
  * view a catalog of the parts (the consumer's groups, LIST and GRID), the case view the consumer's case on
  * `CanvasStudio`; a `ZoomBar` at the foot with the consumer's case actions. What a part is, what a row is,
- * and what Insert does are the consumer's — monitor's rows and HP, mirror's channel strips.
+ * and what Insert does are the consumer's: monitor's rows and HP, mirror's channel strips.
  *
- * @param {Object}   header        `{ title, subtitle, onTitleChange?, onSubtitleChange? }` — the masthead; with the
+ * @param {Object}   header        `{ title, subtitle, onTitleChange?, onSubtitleChange? }`: the masthead; with the
  *                                 handlers the pencil makes both editable (the consumer persists them), without them it
  *                                 is a plain masthead
  * @param {Array}    parts         the items of the parts catalog (ContentFilters filters and searches them; `name` /
  *                                 `title` are what the search reads)
  * @param {Array}    partGroups    ContentFilters' `[{ label, key, values, exclusive? }]` for the parts
- * @param {Function} toCard        `(part, { layout }) => card props` — spread onto a `catalog` card (grid) or row (list)
+ * @param {Function} toCard        `(part, { layout }) => card props`: spread onto a `catalog` card (grid) or row (list)
  *                                 on `CatalogGrid`, the Catalog's own grid; pass `zoom: false` to match a Library;
  *                                 `onClick` is the consumer's (monitor opens the part's page)
- * @param {Function} onPlace       `(part) => void` — the Insert action (`ActionButton` in the card's and the row's
+ * @param {Function} onPlace       `(part) => void`: the Insert action (`ActionButton` in the card's and the row's
  *                                 `actions` slot, the plate) on every part; a drag is the consumer's
  *                                 (`onPartPointerDown`), as monitor's is
- * @param {Function} onPartPointerDown  `(part, event) => void` — the seam for a consumer's own drag from the pool
- * @param {Object}   labels        `{ case: 'CASE', parts: 'PARTS', partsTitle: 'All Parts', caseTitle: 'Case' }` — the strip
+ * @param {Function} onPartPointerDown  `(part, event) => void`: the seam for a consumer's own drag from the pool
+ * @param {Object}   labels        `{ case: 'CASE', parts: 'PARTS', partsTitle: 'All Parts', caseTitle: 'Case' }`, the strip
  *                                 and the catalog titles (monitor: CASE, MODULES, All Modules)
  * @param {number}   caseCount     what the case holds, for the count beside the title (monitor: the placed modules)
  * @param {ReactNode} caseControls the consumer's controls ABOVE the case (monitor: the Add row and Set HP dialogs, each
@@ -42,9 +42,9 @@ import { warnJsx } from './warnJsx.js'
  * @param {boolean}  showCase      draw the case (default true; monitor's case-preview toggle)
  * @param {Object}   view · onViewChange · defaultView   the canvas view, the consumer's to persist (CanvasStudio's)
  * @param {'case'|'parts'} defaultPage  which view opens (default `case`)
- * @param {'case'|'parts'} page · {Function} onPageChange  the view, controlled — a consumer's Insert shows the case
+ * @param {'case'|'parts'} page · {Function} onPageChange  the view, controlled: a consumer's Insert shows the case
  *                                 (monitor's rule), a slot on the case opens the parts (mirror's)
- * @param {Function} canvas        `({ gridRef, view, onViewChange }) => node` — a consumer that already HAS a viewport on
+ * @param {Function} canvas        `({ gridRef, view, onViewChange }) => node`: a consumer that already HAS a viewport on
  *                                 `CanvasStudio` (monitor's `RackViewport`, with its snap keys and workbench) renders it
  *                                 here instead of `children`; it takes the page's gridRef and view so the whole-page grid
  *                                 and the zoom readout still follow it

@@ -3,7 +3,7 @@ import Button from '../atoms/Button.jsx'
 import Toggle from '../atoms/Toggle.jsx'
 
 /**
- * FindBar — A find and replace bar over a document. find and replace over a document, one bar across its top (Folio's FindBar, 2026-11-22). It holds no
+ * FindBar: A find and replace bar over a document. find and replace over a document, one bar across its top (Folio's FindBar, 2026-11-22). It holds no
  * document state: the host keeps the query, the replacement, the count and match case, and does the finding.
  *
  * The find field takes focus when the bar mounts. In either field Enter is the next match, Shift+Enter the previous;

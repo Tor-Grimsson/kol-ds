@@ -19,6 +19,8 @@ export { default as JackSocket } from './indicators/JackSocket.jsx'
 export { default as LabeledJack } from './indicators/LabeledJack.jsx'
 
 export { default as ModuleFrame } from './frames/ModuleFrame.jsx'
+export { default as ModuleBody } from './frames/ModuleBody.jsx'
+export { default as ModuleUnit } from './frames/ModuleUnit.jsx'
 export { useFloating, FLOATING_MIN_SCALE, FLOATING_MAX_SCALE } from './frames/useFloating.js'
 export { default as TimeStrip, Scrubber } from './panel/TimeStrip.jsx'
 export { useTransport, useTransportPlaying, useTransportNow } from './panel/useTransport.js'

@@ -10,7 +10,7 @@ const STACK = {
 }
 
 /**
- * SwatchStack — The fill and stroke chips, overlapping. The fill and stroke chips, one over the other.
+ * SwatchStack: The fill and stroke chips, overlapping. The fill and stroke chips, one over the other.
  *
  * @param {string}   [fillColor='#FFFFFF']   the fill chip's colour
  * @param {string}   [strokeColor='#000000'] the stroke chip's colour

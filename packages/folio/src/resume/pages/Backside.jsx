@@ -4,12 +4,12 @@ import { useResume } from '../data.jsx'
 const LABELS = {
   en: {
     kicker: 'Thank you', title: "Let's talk.",
-    blurb: "Thanks for reading. I'm open to design roles and meaningful collaboration — get in touch and let's make something.",
+    blurb: "Thanks for reading. I'm open to design roles and meaningful collaboration. Get in touch and let's make something.",
     current: '',
   },
   is: {
     kicker: 'Takk fyrir', title: 'Tölum saman.',
-    blurb: 'Takk fyrir lesturinn. Ég er opinn fyrir hönnunarstörfum og gefandi samstarfi — hafðu samband og búum eitthvað til saman.',
+    blurb: 'Takk fyrir lesturinn. Ég er opinn fyrir hönnunarstörfum og gefandi samstarfi. Hafðu samband og búum eitthvað til saman.',
     current: '',
   },
 }

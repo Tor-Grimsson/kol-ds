@@ -1,7 +1,8 @@
-import { Children, cloneElement, isValidElement } from 'react'
-import Markdown from 'react-markdown'
+import { Children, cloneElement, isValidElement, useMemo, useRef } from 'react'
+import Markdown, { defaultUrlTransform } from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { markdownSet } from './markdownVariants.js'
+import { remarkForms } from './markdownForms.js'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import { CodeBlock, Figure, KindPreview, MediaPlayer, Table } from '@kolkrabbi/kol-component'
 
@@ -42,7 +43,7 @@ function Player({ href, children }) {
 const markFences = () => (tree, file) => {
   const src = String(file)
   const walk = (n) => {
-    if (n.type === 'code' && n.position && /^(`{3,}|~{3,})/.test(src.slice(n.position.start.offset, n.position.start.offset + 4))) (n.data ??= {}).hProperties = { 'data-fence': '' }
+    if (n.type === 'code' && n.position && /^(`{3,}|~{3,})/.test(src.slice(n.position.start.offset, n.position.start.offset + 4))) ((n.data ??= {}).hProperties ??= {})['data-fence'] = ''
     n.children?.forEach(walk)
   }
   walk(tree)
@@ -76,7 +77,7 @@ function Quote({ children }) {
 const LINK = 'text-[color:var(--kol-md-link-ink,var(--kol-accent-primary))] decoration-[color:var(--kol-md-link-rule,currentColor)] underline decoration-1 underline-offset-2 hover:decoration-2'
 const HEAD = 'scroll-mt-6 [&_a]:text-inherit [&_a]:no-underline'
 const WIDE = 'w-full max-w-panel justify-self-center'
-const mapOf = ({ renderLink, codeDark, featureOf }) => ({
+const mapOf = (host) => ({
   h1: ({ children }) => <h2 id={headingId(textOf(children))} className={HEAD}>{children}</h2>,
   h2: ({ children }) => <h2 id={headingId(textOf(children))} className={HEAD}>{children}</h2>,
   h3: ({ children }) => <h3 id={headingId(textOf(children))} className={HEAD}>{children}</h3>,
@@ -86,8 +87,9 @@ const mapOf = ({ renderLink, codeDark, featureOf }) => ({
   li: ({ node, children, className }) => <li className={onlyPlayer(node) ? 'list-none' : /task-list-item/.test(className ?? '') ? 'list-none [&>input]:mr-2' : 'ml-4.5'}>{children}</li>,
   blockquote: Quote,
   a: ({ href = '', children }) => mediaKind(href) ? <Player href={href}>{children}</Player>
-    : renderLink?.({ href, children }) ?? (/^[/#]/.test(href) ? <a href={href} className={LINK}>{children}</a>
+    : host.current.renderLink?.({ href, children }) ?? (/^[/#]/.test(href) ? <a href={href} className={LINK}>{children}</a>
       : <a href={href} target="_blank" rel="noreferrer" className={LINK}>{children}</a>),
+  mark: ({ node, children, ...rest }) => <mark className="rounded-xs bg-accent-tint text-inherit" {...rest}>{children}</mark>,
   strong: ({ children }) => <b className="font-bold">{children}</b>,
   hr: () => <hr className="border-[color:var(--kol-ui-line)]" />,
   img: (props) => <Figure {...figureOf(props)} />,
@@ -95,7 +97,9 @@ const mapOf = ({ renderLink, codeDark, featureOf }) => ({
     : node?.children?.some(isMedia) ? <div className="flex flex-col">{children}</div> : <p>{children}</p>),
   table: MarkdownTable,
   pre: ({ children }) => {
+    const { featureOf, blocks } = host.current
     const code = Array.isArray(children) ? children[0] : children
+    if (blocks && code?.props?.['data-block'] !== undefined) return <Block name={code.props['data-block']} source={[].concat(code.props.children ?? '').join('').replace(/\n$/, '')} blocks={blocks} />
     if (featureOf && /language-feature\b/.test(code?.props?.className ?? '')) return <Feature f={featureOf([].concat(code.props.children ?? '').join('').trim())} />
     if (code?.props?.['data-fence'] === undefined) return <div data-wide className={`${WIDE} whitespace-pre-wrap break-words bg-[color:var(--kol-ui-field)] p-5`}>{children}</div>
     return <CodeBlock language={/language-([\w-]+)/.exec(code.props.className ?? '')?.[1] ?? 'text'} code={[].concat(code.props.children ?? '').join('').replace(/\n$/, '')} />
@@ -111,10 +115,32 @@ function Feature({ f }) {
   )
 }
 
-export default function MarkdownBody({ source = '', variant = 'article', renderLink, featureOf, codeDark = false, className = '', ...rest }) {
+function Block({ name, source, blocks }) {
+  if (!Object.hasOwn(blocks, name)) return <p><mark data-unresolved={name} className="rounded-xs bg-accent-tint text-inherit">{`block ${name}`}</mark></p>
+  const Part = blocks[name]
+  return <Part source={source} />
+}
+
+const keepResolved = (url, key, node) => (node.properties['data-resolved'] === undefined ? defaultUrlTransform(url) : url)
+
+/**
+ * MarkdownBody: A markdown text drawn as its blocks. There is no page head or contents around it.
+ *
+ * @param {string}   [source='']          the markdown, without its frontmatter
+ * @param {string}   [variant='article']  the reading style: `article`, `research`, `docs` or `workshop`
+ * @param {Function} [renderLink]         `({ href, children }) => node`, for links that stay in the app; nothing leaves the link as it is
+ * @param {Function} [resolve]            `({ name, heading, embed }) => address`, for `[[page#heading|label]]` and `![[picture.png|caption]]`; an answer of nothing draws the form as marked text with `data-unresolved`. Without `resolve` both stay plain text
+ * @param {Object}   [blocks]             `{ name: Component }`; a fence opened with `block name` draws that component in its place, with the fence's lines as `source`. A name that is not here draws as marked text with `data-unresolved`
+ * @param {Function} [featureOf]          `(address) => ({ icon, label, address })`, for a `feature` fence
+ * @param {string}   [className]          extra classes
+ */
+export default function MarkdownBody({ source = '', variant = 'article', renderLink, resolve, blocks, featureOf, codeDark = false, className = '', ...rest }) {
+  const host = useRef(null)
+  host.current = { renderLink, codeDark, featureOf, blocks }
+  const components = useMemo(() => mapOf(host), [])
   return (
     <div data-markdown={markdownSet(variant)} className={`flex flex-col break-words ${className}`} {...rest}>
-      <Markdown remarkPlugins={[remarkGfm, markFences]} components={mapOf({ renderLink, codeDark, featureOf })}>{source}</Markdown>
+      <Markdown remarkPlugins={[remarkGfm, markFences, [remarkForms, { resolve, blocks }]]} urlTransform={keepResolved} components={components}>{source}</Markdown>
     </div>
   )
 }

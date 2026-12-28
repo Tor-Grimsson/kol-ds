@@ -4,7 +4,7 @@ import { createPortal } from 'react-dom'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import Button from '../atoms/Button.jsx'
 import Checkbox from '../atoms/Checkbox.jsx'
-import Rail from './Rail.jsx'
+import { ModalDialog } from '../molecules/Modal.jsx'
 import FieldRow, { StatusChip } from '../molecules/FieldRow.jsx'
 import { Tooltip } from '../utilities/Popover.jsx'
 import Table from './Table.jsx'
@@ -26,14 +26,14 @@ const ToolbarIcon = ({ name, scale, label, onClick, active = false, triggerClass
 )
 
 /**
- * CollectionTable — A full-screen CMS record editor. full-screen CMS record surface (lobby: RecordManager,
+ * CollectionTable: A full-screen CMS record editor. full-screen CMS record surface (lobby: RecordManager,
  * reference: Framer CMS). A reorderable record table plus a slide-over detail
  * panel of FieldRows. Named `CollectionTable` 2026-12-13 (plan-2026-12-13-component-families 6.2: Framer's CMS calls
  * these collections); `RecordManager` stays an alias on the retirement ledger.
  *
  * Composes existing DS only: Table (with rowClassName), ShellDrawer as the
  * slide-over, FieldRow/StatusChip for the panel, MediaLibrary variant="modal"
- * as the media picker (client INJECTED via `mediaClient`, never imported —
+ * as the media picker (client INJECTED via `mediaClient`, never imported:
  * ARCHITECTURE §3), Checkbox for row selection, SearchInput/Button for
  * the toolbar.
  *
@@ -53,10 +53,10 @@ const ToolbarIcon = ({ name, scale, label, onClick, active = false, triggerClass
  * Fields follow FieldRow's contract: {key, label, type, options?, accept?,
  * placeholder?, hint? (value or fn(record))}. The open record's values come
  * from `value` (falling back to the row object); edits bubble through
- * onChange(key, next) — data is consumer-owned, this surface never fetches.
+ * onChange(key, next): data is consumer-owned, this surface never fetches.
  *
  * Without `onChange` the surface is read-only (plan-2026-12-13-chess-ui-match 5.1): a click on a row opens its
- * record, and the Rail shows each field's value as text, no inputs.
+ * record, and the window shows each field's value as text, no inputs.
  */
 export default function CollectionTable({
   columns = [],
@@ -161,7 +161,7 @@ export default function CollectionTable({
             return media ? (
               <img src={media.thumb ?? media.url} alt={media.name ?? ''} className="h-6 w-12 rounded object-cover bg-ui-field" />
             ) : (
-              <span className="kol-helper-10 text-meta">—</span>
+              <span className="kol-helper-10 text-meta">None</span>
             )
           },
         }
@@ -255,14 +255,12 @@ export default function CollectionTable({
           document.body,
         )}
 
-      <Rail
+      <ModalDialog
         open={!!active}
         onClose={() => setActive(null)}
-        side="right"
-        width={panelW ? `${panelW}px` : '50vw'}
-        closeSide="start"
-        backdrop={false}
-        header={
+        width={panelW ? `${panelW}px` : undefined}
+        blocking={false}
+        actions={
           <div className="flex items-center justify-end gap-2 min-w-0">
             {onOverflow && (
               <ToolbarIcon name="more" label="More" onClick={() => onOverflow(record)} />
@@ -280,7 +278,7 @@ export default function CollectionTable({
         }
       >
         {record && (
-          <div className="flex flex-col border-t border-ui-line">
+          <div className="flex flex-col border-t border-ui-line px-4">
             {fields.map((f) => (
               <FieldRow
                 key={f.key}
@@ -299,7 +297,7 @@ export default function CollectionTable({
             ))}
           </div>
         )}
-      </Rail>
+      </ModalDialog>
 
       {picker && mediaClient && (
         <MediaLibrary

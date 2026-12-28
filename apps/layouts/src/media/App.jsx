@@ -49,7 +49,7 @@ function App() {
         name: 'Media',
         subtitle: media.bucket.label,
         logomark,
-        about: 'The media product on the KOL design system — a bucket, the database beside it, and the pages every KOL app has around the work.',
+        about: 'The media product on the KOL design system: a bucket, the database beside it, and the pages every KOL app has around the work.',
         links: [
           { label: 'Design system', url: 'https://ui.kolkrabbi.io' },
           { label: 'Tool alone', url: 'https://ui.kolkrabbi.io/apps/media/', text: 'apps/media' },

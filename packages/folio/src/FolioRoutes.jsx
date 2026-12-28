@@ -8,7 +8,7 @@ import FolioLibrary from './FolioLibrary.jsx'
 import { Frame } from './Chrome.jsx'
 import FolioBrowser from './Browser.jsx'
 import { routedPlaces, trailOf } from './features.js'
-import Shell, { useIsDocument } from './Shell.jsx'
+import Shell, { useIsDocument, useNarrow } from './Shell.jsx'
 
 const Sheet = lazy(() => import('./FolioSheet.jsx'))
 
@@ -18,11 +18,14 @@ function PlacePage({ place: p }) {
   const trail = trailOf(pathname)
   const scroller = useRef(null)
   useLayoutEffect(() => { scroller.current?.scrollTo(0, 0) }, [pathname])
+  const narrow = useNarrow()
   const El = p.element
+  const page = isValidElement(El) ? El : <El />
+  if (p.frame === false && !narrow) return <div className="h-dvh overflow-hidden" data-folio-browser>{page}</div>
   return (
     <FolioBrowser crumbs={trail.map((t, i) => (i < trail.length - 1 && t.element ? { label: t.label, onPress: () => navigate(t.path) } : t.label))}>
       <div ref={scroller} className="flex min-h-0 flex-1 flex-col overflow-y-auto max-md:flex-none max-md:overflow-visible" data-folio-page>
-        {isValidElement(El) ? El : <El />}
+        {page}
       </div>
     </FolioBrowser>
   )

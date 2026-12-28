@@ -1,5 +1,5 @@
 /**
- * Switch — Turns a setting on or off right away.
+ * Switch: Turns a setting on or off right away.
  *
  * @param {boolean}                     [checked=false]   on or off
  * @param {Function}                    onChange          `(next) => void`

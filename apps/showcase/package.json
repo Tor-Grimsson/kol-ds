@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "description": "The public KOL showcase: Get Started, Core, Tools and Blocks. The old one, with every component, is ../../showcase.",
+  "description": "The public KOL showcase: Get Started, Core, Tools and Blocks.",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
@@ -13,6 +13,7 @@
     "@kolkrabbi/kol-component": "workspace:*",
     "@kolkrabbi/kol-content": "workspace:*",
     "@kolkrabbi/kol-dashboards": "workspace:*",
+    "@kolkrabbi/kol-database": "workspace:*",
     "@kolkrabbi/kol-framework": "workspace:*",
     "@kolkrabbi/kol-hardware": "workspace:*",
     "@kolkrabbi/kol-icons": "workspace:*",

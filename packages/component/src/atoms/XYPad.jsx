@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 
 /**
- * XYPad — Drag one point to set two values.
+ * XYPad: Drag one point to set two values.
  *
  * It fills its column and stays square. Top is the high end of y.
  *

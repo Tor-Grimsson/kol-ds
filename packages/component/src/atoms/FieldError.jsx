@@ -1,5 +1,5 @@
 /**
- * FieldError — What is wrong with a field, under it. A Field ties it to its control, so it is read out with it.
+ * FieldError: What is wrong with a field, under it. A Field ties it to its control, so it is read out with it.
  *
  * @param {ReactNode}           children     the words
  * @param {string}              [id]         set by Field; yours when it stands alone

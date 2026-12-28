@@ -4,13 +4,13 @@ import { IconFrame, Input, Tooltip, glyphSize } from '@kolkrabbi/kol-component'
 import ThemeToggle from './ThemeToggle.jsx'
 
 /**
- * ShellHeader — the shell's sticky two-row top chrome.
+ * ShellHeader: the shell's sticky two-row top chrome.
  *
- * Row 1 is the brand block (consumer-supplied `brand` node — logo, wordmark,
+ * Row 1 is the brand block (consumer-supplied `brand` node: logo, wordmark,
  * link element, whatever the app wants) plus right-side controls: an `actions`
  * slot, the framework ThemeToggle, and an optional hamburger. Row 2 is a
  * horizontal section-tab strip plus an optional inline search and the
- * dock-left / dock-right rail toggles. The bar is stateless — every action is
+ * dock-left / dock-right rail toggles. The bar is stateless: every action is
  * delegated up via callbacks; only ThemeToggle owns state (its own).
  *
  * Router-agnostic: tabs are plain anchors built from `nav` items
@@ -23,26 +23,26 @@ import ThemeToggle from './ThemeToggle.jsx'
  * viewport bumps) lives in kol-framework.css under kol-shell-header-*.
  *
  * Every icon-only control is Tooltip-wrapped and aria-labelled, the bar is a
- * real `<header>` landmark, and the theme toggle steps up a step at lg+ —
+ * real `<header>` landmark, and the theme toggle steps up a step at lg+:
  * folded in from the kol-website workshop fork (2026-07-30), which existed
  * only to add these. Consumers get ONE header; the fork is retired.
  *
- * @param {ReactNode} brand          Row-1 left slot — logo/wordmark + link, consumer-supplied
+ * @param {ReactNode} brand          Row-1 left slot: logo/wordmark + link, consumer-supplied
  * @param {Array}     nav            section tabs: [{ label, href, icon? }]
- * @param {Function}  isActive       (href) => boolean — marks the active tab
- * @param {Function}  onNavigate     (event, item) => void — tab click seam for client routing
+ * @param {Function}  isActive       (href) => boolean: marks the active tab
+ * @param {Function}  onNavigate     (event, item) => void: tab click seam for client routing
  * @param {boolean|Object} search    Row-2 inline search; object spreads onto SearchInput
  *                                   ({ value, onChange, onFocus, placeholder, shortcutHint, onClear, … })
  * @param {ReactNode} actions        Row-1 trailing slot before the theme toggle (e.g. a search-overlay trigger)
  * @param {boolean}   showThemeToggle render the framework ThemeToggle (default true)
  * @param {Function}  onMenuClick    hamburger click; button renders only when set
- * @param {boolean}   menuBelowLg     the hamburger shows only below `lg` (2026-09-30, the names audit — on a desktop the tab row's own
+ * @param {boolean}   menuBelowLg     the hamburger shows only below `lg` (2026-09-30, the names audit, on a desktop the tab row's own
  *                                    rail toggles do its job, so it read as a duplicate; default false keeps every consumer as it was)
  * @param {Function}  onNavToggle    dock-left click → toggle left nav; button renders only when set (lg+)
  * @param {Function}  onTocToggle    dock-right click → toggle TOC rail; button renders only when set (lg+)
  * @param {boolean}   navCollapsed   tints the dock-left button
  * @param {boolean}   tocCollapsed   tints the dock-right button
- * @param {boolean}   hideTop        drop Row 1 (WorkshopSettingsRailAndBars, kol-hq 2026-10-29 — the workshop's `<` key)
+ * @param {boolean}   hideTop        drop Row 1 (WorkshopSettingsRailAndBars, kol-hq 2026-10-29: the workshop's `<` key)
  * @param {boolean}   hideTabs       drop Row 2 (the workshop's `>` key); both hidden, the header is not drawn and the
  *                                   content takes its height
  * @param {string}    className      extra classes on the outer bar
@@ -50,18 +50,18 @@ import ThemeToggle from './ThemeToggle.jsx'
 
 /* ONE header-action glyph size (user 2026-08-01: "icon in navbar is small and
  * wrong"). The row mixed sizes: the ThemeToggle draws its solo glyph at 24 on
- * the `lg` step while search, GitHub and the hamburger sat at 18 — four
+ * the `lg` step while search, GitHub and the hamburger sat at 18: four
  * controls, two scales, in a row eight inches wide.
  *
  * It is NOT an independent number. Every header control is a `lg` step, and
- * `SOLO.lg` (hooks/glyphLadders.js) is 24 — this constant is that ladder step
+ * `SOLO.lg` (hooks/glyphLadders.js) is 24: this constant is that ladder step
  * under a name the chrome can import. Naming it once was not enough on its own:
  * it shipped exported and the two rail toggles still hardcoded 18 three rows
  * below it, which is the whole reason the row looked wrong after the fix. The
- * durable answer is that no header control writes a glyph size at all — it
+ * durable answer is that no header control writes a glyph size at all: it
  * writes `size="lg"` and the ladder resolves it.
  *
- * @deprecated 2026-08-01 — **zero consumers as of this change.** Every header
+ * @deprecated 2026-08-01: **zero consumers as of this change.** Every header
  * control now names its step and takes the glyph from `SOLO`. Kept exported
  * because it is public API of a published package (breaking an export needs a
  * changeset + major bump); a consumer still importing it gets the right number,

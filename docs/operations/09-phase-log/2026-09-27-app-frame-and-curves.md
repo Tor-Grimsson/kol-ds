@@ -15,15 +15,15 @@ related:
 
 # App frame + curves
 
-**Run:** 2026-09-27 · **Plan:** [[_files/plan-2026-09-27-app-frame-and-curves|plan-2026-09-27-app-frame-and-curves]] · **State:** built and published (kol-hardware 0.3.0 · kol-component 0.226.0 · kol-deck 0.1.1)
+**Run:** 2026-09-27, **Plan:** [[_files/plan-2026-09-27-app-frame-and-curves|plan-2026-09-27-app-frame-and-curves]], **State:** built and published (kol-hardware 0.3.0, kol-component 0.226.0, kol-deck 0.1.1)
 
 ## Phases
 
 | Phase | Docs | What was done |
 |---|---|---|
-| Wave A | [[../../documentation/04-compositions/16-app-anatomy\|app anatomy § Tool frame]] · [[../07-apps-tier/01-tier-rules\|tier rules]] | the tool frame written: PageShell fixed · one geometry alone or in the shell · masthead is the title only · nothing below the fold · no explanatory copy · space between units |
+| Wave A | [[../../documentation/04-compositions/16-app-anatomy\|app anatomy § Tool frame]], [[../07-apps-tier/01-tier-rules\|tier rules]] | the tool frame written: PageShell fixed, one geometry alone or in the shell, masthead is the title only, nothing below the fold, no explanatory copy, space between units |
 | Wave B | [[../../documentation/04-compositions/13-controls-system\|controls system]] | curves rebuilt: one control height, mirror's reference carried class for class, scope uses the height, BPM + timer, ADSR sustain grabber and release fixed |
-| Wave C | — | the other apps conformed to the frame; `PageHeader` actions sit on the title's row |
+| Wave C | none | the other apps conformed to the frame; `PageHeader` actions sit on the title's row |
 
 ## Decisions
 
@@ -36,4 +36,4 @@ related:
 
 ## Open
 
-- The deck editor's toolbar overlaps itself at 390 — the responsive pass over the non-brand apps.
+- The deck editor's toolbar overlaps itself at 390: the responsive pass over the non-brand apps.

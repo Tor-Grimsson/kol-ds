@@ -31,8 +31,6 @@ export { default as ProportionBar } from './charts/ProportionBar.jsx'
 export { default as DashboardGrid } from './layout/DashboardGrid.jsx'
 export { default as GridCard } from './layout/GridCard.jsx'
 
-export { default as DashTooltip } from './shared/DashTooltip.jsx'
-export { default as useChartTooltip } from './shared/useChartTooltip.js'
 export { default as useCountUp } from './shared/useCountUp.js'
 export { default as REGION_NAMES } from './shared/regions.js'
 export { formatCount, formatDuration, formatRange, formatBucket, formatTick } from './shared/formatSeries.js'

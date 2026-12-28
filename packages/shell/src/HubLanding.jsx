@@ -6,10 +6,10 @@ import FloatActionMenu from './FloatActionMenu.jsx'
 import AccountForm from './AccountForm.jsx'
 import { useHubTour } from './hubTour.js'
 
-/* taxonomy-ok: organism — a whole page: the stage, the sign-in form and the actions over it */
+/* taxonomy-ok: organism, a whole page: the stage, the sign-in form and the actions over it */
 
 /**
- * HubLanding — A hub's front page when nobody is signed in.
+ * HubLanding: A hub's front page when nobody is signed in.
  *
  * The app's stage fills the window, with its mark at the top left and a round button of actions at the top right. The
  * sign-in form slides in at the left, and on a phone stands in a box over the stage. AppHub draws it in place of HubHome.

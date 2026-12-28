@@ -1,8 +1,9 @@
 import { useState } from 'react'
+import { Button } from '@kolkrabbi/kol-component'
 import Icon from '@kolkrabbi/kol-component/utilities/kolboxGlyph'
 
 /**
- * PhoneCatalog — A two-level list for a phone. The sections, then one section's items. It stands in a PhoneRail's
+ * PhoneCatalog: A two-level list for a phone. The sections, then one section's items. It stands in a PhoneRail's
  * `catalog`, and opens on the section that holds the active item. Its head stays while the list scrolls, and a swipe
  * down on it closes the catalog from any scroll.
  *
@@ -19,18 +20,18 @@ export default function PhoneCatalog({ rows, title, onPicked, onClose, backLabel
   const list = section ? section.sub ?? [] : rows
   const row = (r, onClick, back = false) => (
     <button key={r.key} type="button" onClick={onClick} data-catalog-row={r.key}
-      className={`flex h-12 w-full shrink-0 items-center gap-3 rounded-[12px] px-3 text-left text-(length:--kol-ui-text) leading-(--kol-ui-text-lh) outline-none active:bg-(--kol-fg-08) ${r.active ? 'bg-(--kol-fg-08) text-accent-primary' : 'text-surface-on-primary'}`}>
+      className={`flex min-h-(--kol-phone-row) w-full shrink-0 items-center gap-3 text-left text-(length:--kol-phone-text-1) leading-(--kol-phone-text-1-lh) outline-none active:opacity-70 ${r.active ? '[font-weight:var(--kol-phone-weight-strong)] text-accent-primary' : '[font-weight:var(--kol-phone-weight)] text-surface-on-primary'}`}>
       {r.icon && <Icon name={r.icon} size={20} />}
       <span className="min-w-0 flex-1 truncate">{r.label}</span>
       {!back && !section && (r.sub?.length > 0 || r.page) && <Icon name="chevron-right" />}
     </button>
   )
   return (
-    <div data-density="phone" className="flex flex-col gap-1 px-2" data-phone-catalog>
+    <div data-density="phone" className="flex flex-col px-(--kol-phone-margin)" data-phone-catalog>
       <div className="sticky top-0 z-1 flex touch-none flex-col gap-1 bg-surface-secondary pt-1" data-catalog-head>
-        <div className="flex h-(--kol-ctl) items-center justify-between pl-3">
-          <span className="text-(length:--kol-ui-text) leading-(--kol-ui-text-lh) font-medium text-surface-on-primary">{section ? section.label : title}</span>
-          {onClose && <button type="button" onClick={onClose} className="flex h-(--kol-ctl) items-center rounded-full px-3 text-(length:--kol-ui-text) leading-(--kol-ui-text-lh) text-surface-on-primary outline-none active:bg-(--kol-fg-08)">{closeLabel}</button>}
+        <div className="flex h-(--kol-ctl) items-center justify-between">
+          <span className="text-(length:--kol-phone-title) leading-(--kol-phone-title-lh) [font-weight:var(--kol-phone-weight-strong)] text-surface-on-primary">{section ? section.label : title}</span>
+          {onClose && <Button variant="ghost" onClick={onClose}>{closeLabel}</Button>}
         </div>
         {section && row({ key: 'back', icon: 'arrow-left', label: backLabel }, () => setOpen(null), true)}
       </div>
@@ -39,7 +40,7 @@ export default function PhoneCatalog({ rows, title, onPicked, onClose, backLabel
         r.run?.()
         onPicked?.(r)
       }))}
-      {section?.page && <div className="-mx-2">{section.page(() => onPicked?.(section))}</div>}
+      {section?.page && <div className="-mx-(--kol-phone-margin)">{section.page(() => onPicked?.(section))}</div>}
     </div>
   )
 }

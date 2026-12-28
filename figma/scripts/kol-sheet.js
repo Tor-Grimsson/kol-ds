@@ -1,6 +1,5 @@
 /* kol-sheet.js — the Foundations sheets (plan-2026-11-03-figma-mirrors-showcase W4). Paste into a use_figma call after
- * defining SHEETS = [{ name, eyebrow, lede, sections: [{ title, kind, items }] }]. Section titles mirror the showcase
- * page's (showcase/src/nav/page-sections.json). Every swatch, radius, bar and sample is BOUND to its variable or style,
+ * defining SHEETS = [{ name, eyebrow, lede, sections: [{ title, kind, items }] }]. Every swatch, radius, bar and sample is BOUND to its variable or style,
  * never a hex. kind: swatch (color var names) · radius · shadow (effect style names) · styles (text style names) ·
  * prefix (every text style under a family) · bar (size/spacing var names) · tones (tone collection modes) ·
  * ink (ink-roles modes) · note (one line). Runs under the type→Schibsted swap; radius 4; fg/* ink. */

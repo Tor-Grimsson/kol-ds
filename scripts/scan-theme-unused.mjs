@@ -1,5 +1,5 @@
 /**
- * scan-theme-unused.mjs — what kol-theme defines that nothing uses.
+ * scan-theme-unused.mjs: what kol-theme defines that nothing uses.
  *
  *   node scripts/scan-theme-unused.mjs                    the list, every repo in ~/dev/projects read
  *   node scripts/scan-theme-unused.mjs --out <dir>        write unused.json and unused.md there
@@ -10,7 +10,7 @@
  * template): kol-theme's own selectors styling it are not a use. A property is used when any file,
  * the theme included, reads it with var() or names it in code. A name built from a template
  * (`kol-icon-frame-${size}`, `'--kol-size-' + step`) counts as read by every name it can make. A
- * `data-theme-variant` selector is used when some code file names its Style. A property in a Tailwind
+ * `data-theme-variant` or `data-theme-colors` selector is used when some code file names its Style or set. A property in a Tailwind
  * `@theme` block is Tailwind's scale and is not listed. KEEP names what is unread on purpose: aliases
  * in their window, ladder steps, and the documented type roles.
  *
@@ -66,7 +66,7 @@ for (const f of themeFiles) {
   const root = postcss.parse(readFileSync(f, 'utf8'))
   const file = f.split('/').pop()
   root.walkRules((r) => {
-    const sel = r.selector.replace(/\[[^\]]*\]/g, (m) => { const v = m.match(/data-theme-variant="([a-z-]+)"/); if (v && !variants.has(v[1])) variants.set(v[1], `${file}:${r.source.start.line}`); return '' })
+    const sel = r.selector.replace(/\[[^\]]*\]/g, (m) => { const v = m.match(/data-theme-(?:variant|colors)="([a-z-]+)"/); if (v && !variants.has(v[1])) variants.set(v[1], `${file}:${r.source.start.line}`); return '' })
     for (const m of sel.matchAll(/\.(-?[a-zA-Z_][\w-]*(?:\\:[\w-]+)*)/g)) {
       const c = m[1].replace(/\\/g, '')
       if (!classes.has(c)) classes.set(c, `${file}:${r.source.start.line}`)
@@ -103,17 +103,17 @@ for (const root of ROOTS) for (const f of walk(root, [])) {
   const src = readFileSync(f, 'utf8')
   const rel = relative(REPO, f)
   const isTheme = themeReal.has(rel) || f.startsWith(THEME + '/')
-  for (const m of src.matchAll(/(?:var\(\s*|[\w\]]-\(|\[)(--[\w-]+)/g)) varReads.add(m[1])
+  for (const m of src.matchAll(/(?:var\(\s*|[\w\]]-\((?:[\w-]+:)?|\[)(--[\w-]+)/g)) varReads.add(m[1])
   if (isTheme) continue
   const outside = !f.startsWith(REPO + '/')
   if (outside) outsideFiles++
-  for (const m of src.matchAll(/(?:var\(\s*|[\w\]]-\(|\[|['"`])(--[\w-]+)/g)) { codeReads.add(m[1]); if (outside) outsideReads.add(m[1]) }
+  for (const m of src.matchAll(/(?:var\(\s*|[\w\]]-\((?:[\w-]+:)?|\[|['"`])(--[\w-]+)/g)) { codeReads.add(m[1]); if (outside) outsideReads.add(m[1]) }
   for (const m of src.matchAll(/(?:^|[\s;{\['"`])(--[\w-]+)['"`]?\s*:/gm)) codeSets.add(m[1])
   for (const m of src.matchAll(/var\(\s*(--[\w-]+)\s*,([^()]*(?:\([^()]*(?:\([^()]*\))*[^()]*\))*[^()]*)\)/g)) codeFallbacks.push([m[1], m[2].replace(/\s|_/g, '')])
   const code = f.endsWith('.css') ? '' : src
   for (const m of code.matchAll(/['"`](--[a-zA-Z][\w-]*)['"`]/g)) varReads.add(m[1])
   for (const m of code.matchAll(/[A-Za-z_][\w-]*(?::[\w-]+)*/g)) words.add(m[0])
-  for (const m of code.matchAll(/theme-?variant['"\]]?\s*(?:=|,|:|===|==)\s*\{?\s*['"`]([a-z][\w-]*)/gi)) styleWords.add(m[1])
+  for (const m of code.matchAll(/theme-?(?:variant|colors)['"\]]?\s*(?:=|,|:|===|==)\s*\{?\s*['"`]([a-z][\w-]*)/gi)) styleWords.add(m[1])
   for (const m of code.matchAll(/([A-Za-z_-][\w-]*-)\$\{/g)) prefixes.add(m[1])
   for (const m of code.matchAll(/['"`]([A-Za-z_-][\w-]*-)['"`]\s*\+/g)) prefixes.add(m[1])
   for (const m of src.matchAll(/(--[\w-]+-)\$\{|['"`](--[\w-]+-)['"`]\s*\+/g)) prefixes.add(m[1] ?? m[2])
@@ -136,6 +136,8 @@ const KEEP = [
   ['an alias in its window (04-retirements.md)', (n, f) => f === 'kol-inverse-aliases.css' || /kolbox|folio/.test(n) || onLedger(n)],
   ['a ladder step or a state form of a utility', (n, f) => /^\.(hover:|focus:|active:|focus-visible:)?(bg|text|border)-(fg|oq|ui-)/.test(n) || /^--kol-(tracking|ramp)-/.test(n) || f === 'kol-opaque.css' || f === 'kol-opacity.css'],
   ['a type role of a documented set (markdown, reader)', (n) => /^\.kol-(md|reader)-/.test(n)],
+  ['used by kol-website: apps/metric/src/terminal.css sets it to 0 for the terminal skin', (n) => /^--kol-radius-(5|14)$/.test(n)],
+  ['used by kol-website under its old name: SectionText.jsx in apps/web and apps/foundry writes kol-float-sheet and kol-float-body, whose replacements these are', (n) => /^\.kol-app-(sheet|body)$/.test(n)],
   ['a step of the font width ladder', (n) => /^--kol-font-family-sans-(semi)?(condensed|expanded)$/.test(n)],
 ]
 const keptBy = (x) => KEEP.find(([, t]) => t(x.name, x.at.split(':')[0]))?.[0] ?? null
@@ -172,7 +174,7 @@ const repeatOf = (p) => { const vs = defs.get(p).map(({ value }) => value.match(
 const bare = new Set()
 for (const r of drawRules) for (const m of r.value.matchAll(/var\(\s*(--[\w-]+)\s*\)/g)) bare.add(m[1])
 const rootLevel = (sel) => sel.replace(/@[a-z]+ \([^)]*\)/g, '').replace(/:is\([^)]*\)|:not\([^)]*\)|\[data-theme[^\]]*\]|:root|\bhtml\b|\.dark\b|\.light\b|[\s,]/g, '') === ''
-const hook = (p, x) => defs.get(p).every(({ sel }) => /data-theme-variant/.test(sel)) || [...themeFallbacks, ...codeFallbacks].some(([n, fb]) => n === p && fb !== `var(${x})`) || (bare.has(p) && !defs.get(p).some(({ sel }) => rootLevel(sel)))
+const hook = (p, x) => defs.get(p).every(({ sel }) => /data-theme-(variant|colors)/.test(sel)) || [...themeFallbacks, ...codeFallbacks].some(([n, fb]) => n === p && fb !== `var(${x})`) || (bare.has(p) && !defs.get(p).some(({ sel }) => rootLevel(sel)))
 const colourDead = colours.filter((p) => !reached.has(p)).map((p) => ({ kind: 'colour', name: p, at: props.get(p), kept: outsideFiles ? null : 'no sibling repo found to read it' }))
 const repeats = colours.flatMap((p) => { const x = repeatOf(p)
   if (!x || LADDER.test(x) || BASE.test(x) || /^--(kol-status-|ui-(error|warning|info|success)$|color-)/.test(p) || codeSets.has(p) || hook(p, x)) return []
@@ -195,7 +197,7 @@ if (OUT) {
 const summary = `theme-unused: ${dead.length} nothing uses or only repeat another, ${list.length - dead.length} kept on purpose (${unusedVariants.length} Styles, ${unusedClasses.length} of ${classes.size} classes, ${unusedProps.length} of ${props.size} properties unread; ${colours.length} colour names, ${colourDead.length} undrawn, ${repeats.length} repeats; ${files} files read)`
 if (CHECK && dead.length) {
   for (const x of dead.slice(0, 40)) console.log(`  ${x.at}  ${x.name}${x.of ? ` only repeats ${x.of}` : ''}`)
-  console.log(`\n${summary} — use it or move it to _local/retired/`)
+  console.log(`\n${summary}: use it or move it to _local/retired/`)
   process.exit(1)
 }
 console.log(summary)

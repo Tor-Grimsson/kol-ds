@@ -1,11 +1,9 @@
 #!/usr/bin/env node
 /**
- * validate-roster.mjs — the roster completeness gate (pnpm validate:roster).
+ * validate-roster.mjs: the roster completeness gate (pnpm validate:roster).
  *
  * THE invariant (showcase deep audit 2026-07-15): every component a package barrel exports has a home.
- * Since plan-2026-12-16-small-kol-code 3.3 the home is the new showcase, apps/showcase; the old
- * `showcase/` folder and its registries (classification.js, families.js, kinds.js, the usage index)
- * are not read. Every export must be
+ * The home is the showcase, apps/showcase; the lists in scripts/data are not read. Every export must be
  *   (a) shown: a page lists it in `parts:`, or an example imports it, or drawn inside a part that is, or
  *   (b) off the showcase on purpose: OFF_SHOWCASE in lib/new-showcase.mjs names it with a reason, or it
  *       is an alias with a row on the retirement ledger.

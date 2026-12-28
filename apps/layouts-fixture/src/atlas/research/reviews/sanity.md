@@ -26,7 +26,7 @@ Reviewed 2026-10-22. Scope: the seven `strategy` answers (brand-idea, audience, 
 | 14 | Keynote: "Sanity spent years on developer experience, then on content operators…"; "Now agents act as developers" | sanity.io/everything-2026-keynote | Confirmed. "Context is content and content is context" is **narration** summarising Hillestad's theme, not a quoted line. |
 | 15 | "We had the pleasure of hosting 450 developers, content people, and technical leaders…"; "the renowned Japanese laser artist Shohei Fujimoto" | sanity.io blog (everything-we-shipped…) | Confirmed verbatim |
 | 16 | Fujimoto installation "ran through the building all day" | blog, recap, event site, X post | **Not found.** Absent from the blog, /everything-2026-recap and everything.sanity.io; the cited X post returns 402. |
-| 17 | Everything 2026: sold out, 19 speakers, "$ everything.sh —track=NYC" | everything.sanity.io | Confirmed ("SOLD OUT!", 19 speakers). Site lists Fujimoto as "Artist in Residence" with a "live AI installation". |
+| 17 | Everything 2026: sold out, 19 speakers, "$ everything.sh, track=NYC" | everything.sanity.io | Confirmed ("SOLD OUT!", 19 speakers). Site lists Fujimoto as "Artist in Residence" with a "live AI installation". |
 | 18 | Rebrand Gallery: "had to earn credibility with both marketing executives and demanding developers…"; "lifts Sanity from headless CMS to content operating system" | rebrand.gallery/rebrand/sanity | Confirmed verbatim. No date on the page ("June 2026" unverifiable); no critique. |
 | 19 | Gullblyanten gold: "Gull i Design gikk til «Sanity – identity design» av Bleed for Sanity" | kom24.no (13 Mar 2026) | Quote confirmed. **The article is "Gullblyanten 2025"**, not 2026. |
 | 20 | ADC Merit | bleed.com/work, papier.work | Confirmed on both ("Merit in ADC for Sanity"; "2026 Art Directors Club, Merit"). Not on One Club; bleed.com/work/sanity itself lists only Gullblyanten. |
@@ -87,10 +87,10 @@ Sampled 20+ sources across the file.
 
 | Source | Typed | Should be | Why |
 |---|---|---|---|
-| CMSWire — Sanity raises $85 million (`cmswire.com/the-wire/…`; positioning, brand-idea, brief) | press | **owned** | "The Wire" item is Sanity's press release (label, press contact, boilerplate) |
-| PR Newswire — AI Content Operating System (audience, campaigns) | press | **owned** | "News provided by Sanity.io" |
-| Fonts In Use — Sanity (origin, design-rationale, perception) | press | **reference** | Database entry contributed by Kimera, the foundry: not independent coverage |
-| Working Nomads — Creative Director job ad (off-screen) | owned | **reference**, or replace with Sanity's own careers/Ashby URL | Third-party job board repost |
+| CMSWire: Sanity raises $85 million (`cmswire.com/the-wire/…`; positioning, brand-idea, brief) | press | **owned** | "The Wire" item is Sanity's press release (label, press contact, boilerplate) |
+| PR Newswire: AI Content Operating System (audience, campaigns) | press | **owned** | "News provided by Sanity.io" |
+| Fonts In Use: Sanity (origin, design-rationale, perception) | press | **reference** | Database entry contributed by Kimera, the foundry: not independent coverage |
+| Working Nomads: Creative Director job ad (off-screen) | owned | **reference**, or replace with Sanity's own careers/Ashby URL | Third-party job board repost |
 | Andy Fitzgerald consulting blog (campaigns) | press | press (ok) | Independent commentary; acceptable |
 | Jana Papiernikova portfolio, Bleed LinkedIn, Svein Haakon Lia LinkedIn | agency | ok | Designers/agency |
 | unpkg / npm registry / Brand Archive | reference | ok | |

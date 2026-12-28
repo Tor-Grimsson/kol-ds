@@ -5,15 +5,15 @@ import { SectionText } from '@kolkrabbi/kol-component'
 import { headerText } from './headerText.js'
 
 /**
- * SettingsScaffold — The settings page scaffold. the settings-page idiom both shells re-implemented inline:
+ * SettingsScaffold: The settings page scaffold. the settings-page idiom both shells re-implemented inline:
  * fixed PageShell, a PageHeader masthead, one header row, then a scrolling body.
- * Content is consumer-authored via `renderContent` — sections/rows are content,
+ * Content is consumer-authored via `renderContent`: sections/rows are content,
  * not markup.
  *
  * THE HEADER ROW IS `ContentFilters`, THE ACTUAL ORGANISM (user ruling
  * 2026-08-30, taken from kol-fxr's approved `/settings`). It was a local
  * TabStrip + Divider, which made this a THIRD header shape in the estate beside
- * PageHeader and ContentFilters — on the one page type every app has. fxr hand-
+ * PageHeader and ContentFilters: on the one page type every app has. fxr hand-
  * wrote a lookalike to the organism's grammar and it drifted inside the hour:
  * the organism's search is `size="md" iconSize={16} fieldHeight={28}`, and a
  * copy passing none of those renders a different pill in the same row one page
@@ -23,19 +23,19 @@ import { headerText } from './headerText.js'
  * A row that looks like ContentFilters must BE ContentFilters.
  *
  * What that buys over the tab strip it replaces: search across the settings rows
- * (`searchKeys` — a row's own label matches, so `loop`, `aspect`, `undo` all
+ * (`searchKeys`: a row's own label matches, so `loop`, `aspect`, `undo` all
  * land), filter groups, the view strip, and `trailingActions` for a page's own
  * controls. A TabStrip could carry none of it.
  *
  * Body building blocks live in **kol-component**, not here:
  * `LabeledControlSection` (the eyebrow-headed section) and `LabeledControl` (the
  * 160px label column). This file used to export its own `SettingsSection` +
- * `LabelRow` — a second implementation of that pair, and the DS does not ship
+ * `LabelRow`: a second implementation of that pair, and the DS does not ship
  * two of one thing (user ruling 2026-08-30: "dont ship duplicate components").
  * Both retired to `_tmp/2026-08-30-shell-settings-duplicates/`.
  *
  * The DRAWER is the page's other half and is also kol-component's:
- * `SettingsPanel` (ShellDrawer underneath — scrim, Escape, focus trap, scroll
+ * `SettingsPanel` (ShellDrawer underneath: scrim, Escape, focus trap, scroll
  * lock). Render page and drawer from ONE definition; that is what stops the two
  * surfaces drifting. Put its opener in `header.actions`.
  *
@@ -43,28 +43,28 @@ import { headerText } from './headerText.js'
  * (settings + overlay) and both pairs drifted. Feed ONE array to both your
  * `ShortcutsOverlay` and `SettingsShortcuts`.
  *
- * @param {Array}     props.tabs            `[{ value, label, title, subtitle, row }]` — title/subtitle feed the masthead, label the strip. `row: 'layout'` puts an entry on the SECOND row (fxr's ABOUT / REPO); default is the view strip
+ * @param {Array}     props.tabs            `[{ value, label, title, subtitle, row }]`: title/subtitle feed the masthead, label the strip. `row: 'layout'` puts an entry on the SECOND row (fxr's ABOUT / REPO); default is the view strip
  * @param {string}    props.defaultTab
- * @param {Function}  props.renderContent   `(tabValue, filteredItems) => node` — the scrolling body
+ * @param {Function}  props.renderContent   `(tabValue, filteredItems) => node`: the scrolling body
  * @param {Object}    props.header          PageHeader props spread onto the masthead (`voice`, `size`, `titleClass`, `eyebrow`, `actions`)
  * @param {string}    props.title           the filter row's own title (default `Preferences`)
  * @param {Array}     props.items           rows to search/filter over; omit and the row is chrome only
  * @param {Array}     props.filterGroups    ContentFilters groups
  * @param {Array}     props.searchKeys      which keys `items` are searched on
  * @param {ReactNode|Function} props.trailingActions the page's own controls, right of the row.
- *                                  A FUNCTION receives `(tab, setTab)` — for a control that has to
+ *                                  A FUNCTION receives `(tab, setTab)`, for a control that has to
  *                                  move the page, e.g. an icon pair that jumps back to Settings
  * @param {string}    props.tone            forwarded to ContentFilters (`sunken` is fxr's approved page)
- * @param {ReactNode} props.picker         the app's own picker for the masthead cluster —
+ * @param {ReactNode} props.picker         the app's own picker for the masthead cluster:
  *                                          fxr opens a chrome, kol-r2b2 a bucket. Optional
  * @param {ReactNode} props.themeToggle     the app's ThemeToggle node. A NODE, not rendered
  *                                          here, because it lives in kol-framework and shell
  *                                          dropped that peer in 0.16.0
- * @param {Function}  props.onOpenSettings  the gear's handler — opens the app's settings
+ * @param {Function}  props.onOpenSettings  the gear's handler: opens the app's settings
  *                                          drawer. The scaffold draws the control
- * @param {Object}    props.filtersProps    escape hatch — anything else the organism takes
+ * @param {Object}    props.filtersProps    escape hatch: anything else the organism takes
  * @param {boolean}   props.filters         the filter bar (default true); `false` renders the content alone under the
- *                                          masthead — no tabs, no search (HubSettings' page tier, 2026-10-23)
+ *                                          masthead: no tabs, no search (HubSettings' page tier, 2026-10-23)
  */
 export default function SettingsScaffold({
   tabs = [],

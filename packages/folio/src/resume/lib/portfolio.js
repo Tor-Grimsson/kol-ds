@@ -1,7 +1,7 @@
 import { parse as parseYaml } from 'yaml'
 
 /**
- * Portfolio loader — reads ../../data/portfolio/NN-<id>.md (frontmatter + body).
+ * Portfolio loader: reads ../../data/portfolio/NN-<id>.md (frontmatter + body).
  *
  * Files are globbed eagerly as raw strings and sorted by filename, so the `NN-`
  * prefix sets the editorial order. Frontmatter (title, year, role, summary, tags,
@@ -12,7 +12,7 @@ import { parse as parseYaml } from 'yaml'
  * local files load instantly and, crucially, render in the headless PDF export
  * (remote images don't reliably resolve before Chrome prints).
  *
- * THE SEAM (ResumeKit, 2026-10-28): the files, the media index and where the shots load from are the app's —
+ * THE SEAM (ResumeKit, 2026-10-28): the files, the media index and where the shots load from are the app's,
  * `parsePortfolio(files, { media, workBase, workUrl })`; record's R2 `work/<id>/` and kolkrabbi.io/work/<id> were baked in.
  */
 function splitFrontmatter(raw) {

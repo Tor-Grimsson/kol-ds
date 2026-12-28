@@ -1,26 +1,26 @@
 #!/usr/bin/env node
 /**
- * extract-families.mjs — one generated page per family (plan-2026-12-13-family-pages 2.2).
+ * extract-families.mjs: one generated page per family (plan-2026-12-13-family-pages 2.2).
  *
  *   node scripts/extract-families.mjs            write docs/documentation/03-components/families/
  *   node scripts/extract-families.mjs --check    exit 1 when a page on disk differs (pnpm validate:families)
  *
- * Each page lists its family's components with their description, their pictures in both Styles (written by
- * scripts/picture-families.mjs, by hand) and where each is drawn: its own preview, its host's, or the reason it has none.
+ * Each page lists its family's components with their description, their pictures in both Styles (files in
+ * _assets/families, taken on the old showcase) and where apps/showcase draws each, or the reason it does not.
  */
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { FAMILIES, FAMILY_BY_NAME, FAMILY_ALIASES, APP_ONLY } from '../showcase/src/nav/families.js'
-import { kindOf } from '../showcase/src/nav/kinds.js'
-import { SHOWN_IN, NO_PREVIEW } from '../showcase/src/nav/classification.js'
+import { FAMILIES, FAMILY_BY_NAME, FAMILY_ALIASES, APP_ONLY } from './data/nav/families.js'
+import { kindOf } from './data/nav/kinds.js'
+import { SHOWN_IN } from './data/nav/classification.js'
+import { barrelExports, drawnParts, readShowcase, OFF_SHOWCASE } from './lib/new-showcase.mjs'
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..')
 const CHECK = process.argv.includes('--check')
 const DIR = join(REPO, 'docs/documentation/03-components/families')
 const ASSETS = join(REPO, 'docs/documentation/03-components/_assets/families')
-const PREVIEWS = join(REPO, 'showcase/src/previews')
-const DESC = JSON.parse(readFileSync(join(REPO, 'showcase/src/usage/descriptions.json'), 'utf8'))
+const DESC = JSON.parse(readFileSync(join(REPO, 'scripts/data/usage/descriptions.json'), 'utf8'))
 const BELONGS = Object.fromEntries([...readFileSync(join(REPO, 'docs/documentation/03-components/00-taxonomy.md'), 'utf8')
   .matchAll(/^\| \*\*([^*]+)\*\* \| ([^|]+) \|/gm)].map((m) => [m[1], m[2].trim()]))
 const ALIAS = Object.fromEntries(Object.entries(FAMILY_ALIASES).map(([a, f]) => [f, a]))
@@ -28,10 +28,16 @@ const ALIAS = Object.fromEntries(Object.entries(FAMILY_ALIASES).map(([a, f]) => 
 export const slugify = (name) => name.replace(/_/g, '-').replace(/([a-z0-9])([A-Z])/g, '$1-$2').replace(/([A-Z]+)([A-Z][a-z])/g, '$1-$2').toLowerCase()
 export const familySlug = (f) => f.toLowerCase().replace(/\s+/g, '-')
 export const pageName = (f) => `${String(FAMILIES.indexOf(f) + 1).padStart(2, '0')}-${familySlug(f)}`
-const hasPreview = (n) => existsSync(join(PREVIEWS, `${n}.jsx`))
-export const picturedBy = (n) => (hasPreview(n) ? n : SHOWN_IN[n] && hasPreview(SHOWN_IN[n]) ? SHOWN_IN[n] : null)
+const pictures = (fs, n) => ['default', 'kolbox'].filter((s) => existsSync(join(ASSETS, fs, `${slugify(n)}--${s}.png`)))
+const picturedBy = (fs, n) => [n, SHOWN_IN[n]].find((x) => x && pictures(fs, x).length) ?? null
+const { pages: SITE, imported } = readShowcase()
+const exported = barrelExports()
+const barrel = new Set(exported.map((e) => e.name))
+const drawn = drawnParts(exported, imported)
+const siteSlug = (n) => SITE.find((p) => p.parts.includes(n))?.slug
+const whereOf = (n) => (siteSlug(n) ? `the ${siteSlug(n)} page` : drawn.has(n) ? 'inside another part on the showcase' : `not on the showcase: ${OFF_SHOWCASE[n] ?? (barrel.has(n) ? 'no reason written' : 'no package exports it')}`)
 
-const SYSTEM_DOC = { Store: ['06-store-system', 'Store system'], Chess: ['08-chess-system', 'Chess system'], Dashboard: ['09-dashboards-system', 'Dashboards system'],
+const SYSTEM_DOC = { Store: ['06-store-system', 'Store system'], Dashboard: ['09-dashboards-system', 'Dashboards system'],
   Docs: ['04-workshop-system', 'Workshop system'], Website: ['07-content-system', 'Content system'], Media: ['15-media-uploads', 'Media uploads'], Editor: ['29-chassis', 'Chassis'] }
 const FRONT = (f, count) => `---
 title: ${f} family
@@ -46,8 +52,7 @@ covers:
   - where each is drawn in the showcase
 sources:
   - scripts/extract-families.mjs
-  - scripts/picture-families.mjs
-  - showcase/src/nav/families.js
+  - scripts/data/nav/families.js
 tags:
   - domain/components
   - domain/taxonomy
@@ -65,10 +70,8 @@ for (const f of FAMILIES) {
   const names = Object.keys(FAMILY_BY_NAME).filter((n) => FAMILY_BY_NAME[n][0] === f && kindOf(n) === 'component').sort()
   const fs = familySlug(f)
   const rows = names.map((n) => {
-    const by = picturedBy(n)
-    const where = hasPreview(n) ? `its own preview` : by ? `drawn in ${by}'s preview` : `no preview: ${NO_PREVIEW[n] ?? 'none yet'}`
-    const pics = by && ['default', 'kolbox'].filter((s) => existsSync(join(ASSETS, fs, `${slugify(by)}--${s}.png`)))
-    return { n, by, where, pics }
+    const by = picturedBy(fs, n)
+    return { n, by, where: whereOf(n), pics: by ? pictures(fs, by) : [] }
   })
   const pictured = rows.filter((r) => r.pics?.length).length
   let md = FRONT(f, names.length)
@@ -78,7 +81,7 @@ for (const f of FAMILIES) {
   md += `| Component | Drawn |\n|---|---|\n` + rows.map((r) => `| ${r.n} | ${r.where.replace(/\|/g, '\\|')} |`).join('\n') + '\n\n---\n'
   for (const r of rows) {
     md += `\n## ${r.n}\n\n${DESC[r.n] ?? ''}\n\n`
-    if (r.by && r.by !== r.n) md += `Drawn in ${r.by}'s preview.\n\n`
+    if (r.by && r.by !== r.n) md += `Pictured in ${r.by}.\n\n`
     if (r.pics?.length) md += r.pics.map((s) => `![[../_assets/families/${fs}/${slugify(r.by)}--${s}.png|320]]`).join(' ') + '\n'
     else if (!r.by) md += `${r.where[0].toUpperCase()}${r.where.slice(1)}.\n`
   }
@@ -92,7 +95,7 @@ type: index
 status: active
 created: 2026-12-13
 updated: 2026-12-13
-description: The fourteen component families, one generated page each
+description: The component families, one generated page each
 sources:
   - scripts/extract-families.mjs
 tags:
@@ -110,13 +113,13 @@ related:
 |---|---|---|---|
 ${index.join('\n')}
 
-Regenerate with \`pnpm extract:families\`; take the pictures with \`pnpm picture:families\` (by hand, it starts the showcase on a task port).
+Regenerate with \`pnpm extract:families\`. The pictures were taken on the old showcase, retired 2026-12-28; nothing retakes them.
 `
 
 if (!CHECK) mkdirSync(DIR, { recursive: true })
 const stale = Object.entries(pages).filter(([file, md]) => (existsSync(join(DIR, file)) ? readFileSync(join(DIR, file), 'utf8') : '') !== md).map(([f]) => f)
 if (CHECK) {
-  if (stale.length) { console.error(`families: ${stale.length} page(s) stale (${stale.join(', ')}) — run pnpm extract:families`); process.exit(1) }
+  if (stale.length) { console.error(`families: ${stale.length} page(s) stale (${stale.join(', ')}), run pnpm extract:families`); process.exit(1) }
   console.log(`families: clean (${FAMILIES.length} pages)`)
 } else {
   for (const f of stale) writeFileSync(join(DIR, f), pages[f])

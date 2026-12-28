@@ -3,7 +3,7 @@ title: Reference-graph pipeline
 type: reference
 status: active
 created: 2026-08-01
-updated: 2026-08-01
+updated: 2026-12-28
 description: How the reference graph is built
 aliases:
   - reference-pipeline
@@ -13,7 +13,7 @@ tags:
   - audience/agency-internal
 related:
   - "[[INDEX|reference graph]]"
-  - "[[../04-content-pipeline/01-sources|content pipeline — sources]]"
+  - "[[../04-content-pipeline/01-sources|content pipeline: sources]]"
   - "[[../../documentation/03-components/01-inventory|component inventory]]"
 ---
 
@@ -28,10 +28,10 @@ instead of an opinion.
 | Reading, 2026-08-01 | |
 |---|---|
 | referenced nodes | **663** |
-| canon bar | **60★** — derived as 3× the median of 20, never a constant |
+| canon bar | **60★**: derived as 3× the median of 20, never a constant |
 | nodes at or above it | **81** |
 | most load-bearing | `Icon` 2113★ across 577 edges, then `Button` 1281★ across 319 |
-| defined but referenced by nothing | tokens with no inbound — dead weight the graph names |
+| defined but referenced by nothing | tokens with no inbound: dead weight the graph names |
 
 ## Derivation
 
@@ -55,13 +55,13 @@ than a filter to tune:
 
 | # | Stage | Here | File |
 |---|---|---|---|
-| 1 | **discover** | this repo's vocabulary is known, so the probe is skipped — `--kol-*` and `packages/*/src` are stated, not guessed | — |
+| 1 | **discover** | this repo's vocabulary is known, so the probe is skipped: `--kol-*` and `packages/*/src` are stated, not guessed | none |
 | 2 | **define** | every declared custom property, class and exported component becomes a node | `scripts/extract-tokens.mjs` |
-| 3 | **extract** | edges from what a file uses; **only a component's own source may author its edges** | `scripts/extract-usage.mjs` · `sync-mdx-frontmatter.mjs:75` |
-| 4 | **weight** | computed, never declared; a hand-set star is reported as a disagreement, never overwritten | `sync-mdx-frontmatter.mjs:280-287` |
-| 5 | **consume** | canon bar · deletion guard · lineage | `scripts/validate-references.mjs` · `/references` |
+| 3 | **extract** | edges from what a file uses; **only a component's own source may author its edges** | `scripts/extract-usage.mjs` |
+| 4 | **weight** | computed, never declared; a hand-set star is reported as a disagreement, never overwritten | retired with the old showcase 2026-12-28 |
+| 5 | **consume** | canon bar, deletion guard, lineage | `scripts/validate-references.mjs`, `/references` |
 
-**Stage 3's restriction is load-bearing.** `showcase/src/previews/` holds a same-named
+**Stage 3's restriction is load-bearing.** The old showcase's `previews/` holds a same-named
 file per component, and a preview rendering `<Accordion>` once made the AccordionPanel
 page claim it reused Accordion. `isSource()` restricts authorship to
 `packages/<pkg>/src/`.

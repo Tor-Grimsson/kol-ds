@@ -1,5 +1,4 @@
-[data-markdown="article"],
-[data-markdown="site"]{
+[data-markdown="article"]{
   --kol-md-display-font:var(--kol-font-family-sans-semicondensed);--kol-md-display-weight:500;--kol-md-display-size:var(--kol-ramp-h1);--kol-md-display-lh:var(--kol-ramp-h1-lh);--kol-md-display-ls:-0.01em;--kol-md-display-tt:none;
   --kol-md-display-md-font:var(--kol-font-family-sans-semicondensed);--kol-md-display-md-weight:500;--kol-md-display-md-size:var(--kol-ramp-h2);--kol-md-display-md-lh:var(--kol-ramp-h2-lh);--kol-md-display-md-ls:-0.01em;--kol-md-display-md-tt:none;
   --kol-md-title-font:var(--kol-font-family-sans-semicondensed);--kol-md-title-weight:500;--kol-md-title-size:var(--kol-ramp-h2);--kol-md-title-lh:var(--kol-ramp-h2-lh);--kol-md-title-ls:-0.01em;--kol-md-title-tt:none;
@@ -23,17 +22,6 @@
   --kol-md-label-font:var(--kol-font-family-mono);--kol-md-label-weight:500;--kol-md-label-size:var(--kol-ramp-l6);--kol-md-label-lh:var(--kol-ramp-l6-lh);--kol-md-label-ls:0.1em;--kol-md-label-tt:uppercase;
   --kol-md-tagline-font:var(--kol-font-family-sans-semicondensed);--kol-md-tagline-weight:500;--kol-md-tagline-size:var(--kol-ramp-l5);--kol-md-tagline-lh:var(--kol-ramp-l5-lh);--kol-md-tagline-ls:1.96px;--kol-md-tagline-tt:uppercase;
   --kol-md-display-upper-font:var(--kol-font-family-sans-semicondensed);--kol-md-display-upper-weight:500;--kol-md-display-upper-size:var(--kol-ramp-h1);--kol-md-display-upper-lh:var(--kol-ramp-h1-lh);--kol-md-display-upper-ls:-0.8px;--kol-md-display-upper-tt:uppercase;
-}
-
-[data-markdown="site"]{
-  --kol-md-hero-title-font:var(--kol-font-family-sans-semicondensed);--kol-md-hero-title-weight:500;--kol-md-hero-title-size:var(--kol-ramp-h1);--kol-md-hero-title-lh:var(--kol-ramp-h1-lh);--kol-md-hero-title-ls:-0.01em;--kol-md-hero-title-tt:none;
-  --kol-md-hero-label-font:var(--kol-font-family-mono);--kol-md-hero-label-weight:500;--kol-md-hero-label-size:var(--kol-ramp-u6);--kol-md-hero-label-lh:var(--kol-ramp-u6-lh);--kol-md-hero-label-ls:0.06em;--kol-md-hero-label-tt:none;
-  --kol-md-section-label-font:var(--kol-font-family-mono);--kol-md-section-label-weight:500;--kol-md-section-label-size:var(--kol-ramp-l6);--kol-md-section-label-lh:var(--kol-ramp-l6-lh);--kol-md-section-label-ls:0.1em;--kol-md-section-label-tt:uppercase;
-  --kol-md-section-title-font:var(--kol-font-family-sans-semicondensed);--kol-md-section-title-weight:500;--kol-md-section-title-size:var(--kol-ramp-h2);--kol-md-section-title-lh:var(--kol-ramp-h2-lh);--kol-md-section-title-ls:-0.01em;--kol-md-section-title-tt:none;
-  --kol-md-section-lede-font:var(--kol-font-family-sans-set);--kol-md-section-lede-weight:400;--kol-md-section-lede-size:var(--kol-ramp-t1);--kol-md-section-lede-lh:var(--kol-ramp-t1-lh);--kol-md-section-lede-ls:0.02em;--kol-md-section-lede-tt:none;
-  --kol-md-chapter-card-14-font:var(--kol-font-family-mono);--kol-md-chapter-card-14-weight:400;--kol-md-chapter-card-14-size:var(--kol-ramp-l5);--kol-md-chapter-card-14-lh:var(--kol-ramp-l5-lh);--kol-md-chapter-card-14-ls:0em;--kol-md-chapter-card-14-tt:none;
-  --kol-md-chapter-card-12-font:var(--kol-font-family-mono);--kol-md-chapter-card-12-weight:400;--kol-md-chapter-card-12-size:var(--kol-ramp-l6);--kol-md-chapter-card-12-lh:var(--kol-ramp-l6-lh);--kol-md-chapter-card-12-ls:0em;--kol-md-chapter-card-12-tt:none;
-  --kol-md-chapter-card-10-font:var(--kol-font-family-mono);--kol-md-chapter-card-10-weight:400;--kol-md-chapter-card-10-size:var(--kol-ramp-l8);--kol-md-chapter-card-10-lh:var(--kol-ramp-l8-lh);--kol-md-chapter-card-10-ls:0em;--kol-md-chapter-card-10-tt:none;
 }
 
 [data-markdown="research"]{
@@ -90,11 +78,11 @@
   --kol-md-li-font:var(--kol-md-body-font);--kol-md-li-weight:var(--kol-md-body-weight);--kol-md-li-size:var(--kol-md-body-size);--kol-md-li-lh:var(--kol-md-body-lh);--kol-md-li-ls:var(--kol-md-body-ls);--kol-md-li-tt:var(--kol-md-body-tt);
   --kol-md-link-deco:underline;
   --kol-md-link-ink:var(--kol-surface-on-primary);--kol-md-link-rule:var(--kol-accent-primary);--kol-md-marker:var(--kol-oq-64);--kol-md-quote-rule:var(--kol-ui-line);
+  --kol-spec-text:var(--kol-md-td-size);--kol-spec-text-lh:var(--kol-md-td-lh);
 }
 
-@media (min-width:768px){[data-markdown="article"],[data-markdown="site"]{--kol-md-display-size:var(--kol-ramp-d4);--kol-md-display-lh:var(--kol-ramp-d4-lh);--kol-md-display-md-size:var(--kol-ramp-d6);--kol-md-display-md-lh:var(--kol-ramp-d6-lh);--kol-md-title-size:var(--kol-ramp-h1);--kol-md-title-lh:var(--kol-ramp-h1-lh);--kol-md-h1-size:var(--kol-ramp-h1);--kol-md-h1-lh:var(--kol-ramp-h1-lh);--kol-md-display-upper-size:var(--kol-ramp-d4);--kol-md-display-upper-lh:var(--kol-ramp-d4-lh);}}
-@media (min-width:1280px){[data-markdown="article"],[data-markdown="site"]{--kol-md-h1-size:var(--kol-ramp-d6);--kol-md-h1-lh:var(--kol-ramp-d6-lh);}}
-@media (min-width:768px){[data-markdown="site"]{--kol-md-hero-title-size:var(--kol-ramp-d4);--kol-md-hero-title-lh:var(--kol-ramp-d4-lh);--kol-md-section-title-size:var(--kol-ramp-h1);--kol-md-section-title-lh:var(--kol-ramp-h1-lh);}}
+@media (min-width:768px){[data-markdown="article"]{--kol-md-display-size:var(--kol-ramp-d4);--kol-md-display-lh:var(--kol-ramp-d4-lh);--kol-md-display-md-size:var(--kol-ramp-d6);--kol-md-display-md-lh:var(--kol-ramp-d6-lh);--kol-md-title-size:var(--kol-ramp-h1);--kol-md-title-lh:var(--kol-ramp-h1-lh);--kol-md-h1-size:var(--kol-ramp-h1);--kol-md-h1-lh:var(--kol-ramp-h1-lh);--kol-md-display-upper-size:var(--kol-ramp-d4);--kol-md-display-upper-lh:var(--kol-ramp-d4-lh);}}
+@media (min-width:1280px){[data-markdown="article"]{--kol-md-h1-size:var(--kol-ramp-d6);--kol-md-h1-lh:var(--kol-ramp-d6-lh);}}
 
 [data-markdown] .kol-md-display{font-family:var(--kol-md-display-font);font-weight:var(--kol-md-display-weight);font-size:var(--kol-md-display-size);line-height:var(--kol-md-display-lh);letter-spacing:var(--kol-md-display-ls);text-transform:var(--kol-md-display-tt)}
 [data-markdown] .kol-md-display-md{font-family:var(--kol-md-display-md-font);font-weight:var(--kol-md-display-md-weight);font-size:var(--kol-md-display-md-size);line-height:var(--kol-md-display-md-lh);letter-spacing:var(--kol-md-display-md-ls);text-transform:var(--kol-md-display-md-tt)}
@@ -137,9 +125,6 @@
 [data-markdown] .kol-md-body-interface-strong{font-family:var(--kol-md-body-interface-strong-font);font-weight:var(--kol-md-body-interface-strong-weight);font-size:var(--kol-md-body-interface-strong-size);line-height:var(--kol-md-body-interface-strong-lh);letter-spacing:var(--kol-md-body-interface-strong-ls);text-transform:var(--kol-md-body-interface-strong-tt)}
 [data-markdown] .kol-md-book{font-family:var(--kol-md-book-font);font-weight:var(--kol-md-book-weight);font-size:var(--kol-md-book-size);line-height:var(--kol-md-book-lh);letter-spacing:var(--kol-md-book-ls);text-transform:var(--kol-md-book-tt)}
 [data-markdown] .kol-md-chapter{font-family:var(--kol-md-chapter-font);font-weight:var(--kol-md-chapter-weight);font-size:var(--kol-md-chapter-size);line-height:var(--kol-md-chapter-lh);letter-spacing:var(--kol-md-chapter-ls);text-transform:var(--kol-md-chapter-tt)}
-[data-markdown] .kol-md-chapter-card-10{font-family:var(--kol-md-chapter-card-10-font);font-weight:var(--kol-md-chapter-card-10-weight);font-size:var(--kol-md-chapter-card-10-size);line-height:var(--kol-md-chapter-card-10-lh);letter-spacing:var(--kol-md-chapter-card-10-ls);text-transform:var(--kol-md-chapter-card-10-tt)}
-[data-markdown] .kol-md-chapter-card-12{font-family:var(--kol-md-chapter-card-12-font);font-weight:var(--kol-md-chapter-card-12-weight);font-size:var(--kol-md-chapter-card-12-size);line-height:var(--kol-md-chapter-card-12-lh);letter-spacing:var(--kol-md-chapter-card-12-ls);text-transform:var(--kol-md-chapter-card-12-tt)}
-[data-markdown] .kol-md-chapter-card-14{font-family:var(--kol-md-chapter-card-14-font);font-weight:var(--kol-md-chapter-card-14-weight);font-size:var(--kol-md-chapter-card-14-size);line-height:var(--kol-md-chapter-card-14-lh);letter-spacing:var(--kol-md-chapter-card-14-ls);text-transform:var(--kol-md-chapter-card-14-tt)}
 [data-markdown] .kol-md-control{font-family:var(--kol-md-control-font);font-weight:var(--kol-md-control-weight);font-size:var(--kol-md-control-size);line-height:var(--kol-md-control-lh);letter-spacing:var(--kol-md-control-ls);text-transform:var(--kol-md-control-tt)}
 [data-markdown] .kol-md-date{font-family:var(--kol-md-date-font);font-weight:var(--kol-md-date-weight);font-size:var(--kol-md-date-size);line-height:var(--kol-md-date-lh);letter-spacing:var(--kol-md-date-ls);text-transform:var(--kol-md-date-tt)}
 [data-markdown] .kol-md-eyebrow{font-family:var(--kol-md-eyebrow-font);font-weight:var(--kol-md-eyebrow-weight);font-size:var(--kol-md-eyebrow-size);line-height:var(--kol-md-eyebrow-lh);letter-spacing:var(--kol-md-eyebrow-ls);text-transform:var(--kol-md-eyebrow-tt)}
@@ -147,8 +132,6 @@
 [data-markdown] .kol-md-file-name-on-media{font-family:var(--kol-md-file-name-on-media-font);font-weight:var(--kol-md-file-name-on-media-weight);font-size:var(--kol-md-file-name-on-media-size);line-height:var(--kol-md-file-name-on-media-lh);letter-spacing:var(--kol-md-file-name-on-media-ls);text-transform:var(--kol-md-file-name-on-media-tt)}
 [data-markdown] .kol-md-footnote-strong{font-family:var(--kol-md-footnote-strong-font);font-weight:var(--kol-md-footnote-strong-weight);font-size:var(--kol-md-footnote-strong-size);line-height:var(--kol-md-footnote-strong-lh);letter-spacing:var(--kol-md-footnote-strong-ls);text-transform:var(--kol-md-footnote-strong-tt)}
 [data-markdown] .kol-md-glyph{font-family:var(--kol-md-glyph-font);font-weight:var(--kol-md-glyph-weight);font-size:var(--kol-md-glyph-size);line-height:var(--kol-md-glyph-lh);letter-spacing:var(--kol-md-glyph-ls);text-transform:var(--kol-md-glyph-tt)}
-[data-markdown] .kol-md-hero-label{font-family:var(--kol-md-hero-label-font);font-weight:var(--kol-md-hero-label-weight);font-size:var(--kol-md-hero-label-size);line-height:var(--kol-md-hero-label-lh);letter-spacing:var(--kol-md-hero-label-ls);text-transform:var(--kol-md-hero-label-tt)}
-[data-markdown] .kol-md-hero-title{font-family:var(--kol-md-hero-title-font);font-weight:var(--kol-md-hero-title-weight);font-size:var(--kol-md-hero-title-size);line-height:var(--kol-md-hero-title-lh);letter-spacing:var(--kol-md-hero-title-ls);text-transform:var(--kol-md-hero-title-tt)}
 [data-markdown] .kol-md-key-cell{font-family:var(--kol-md-key-cell-font);font-weight:var(--kol-md-key-cell-weight);font-size:var(--kol-md-key-cell-size);line-height:var(--kol-md-key-cell-lh);letter-spacing:var(--kol-md-key-cell-ls);text-transform:var(--kol-md-key-cell-tt)}
 [data-markdown] .kol-md-label{font-family:var(--kol-md-label-font);font-weight:var(--kol-md-label-weight);font-size:var(--kol-md-label-size);line-height:var(--kol-md-label-lh);letter-spacing:var(--kol-md-label-ls);text-transform:var(--kol-md-label-tt)}
 [data-markdown] .kol-md-link{font-family:var(--kol-md-link-font);font-weight:var(--kol-md-link-weight);font-size:var(--kol-md-link-size);line-height:var(--kol-md-link-lh);letter-spacing:var(--kol-md-link-ls);text-transform:var(--kol-md-link-tt);text-decoration:var(--kol-md-link-deco)}
@@ -169,9 +152,6 @@
 [data-markdown] .kol-md-reason{font-family:var(--kol-md-reason-font);font-weight:var(--kol-md-reason-weight);font-size:var(--kol-md-reason-size);line-height:var(--kol-md-reason-lh);letter-spacing:var(--kol-md-reason-ls);text-transform:var(--kol-md-reason-tt)}
 [data-markdown] .kol-md-row{font-family:var(--kol-md-row-font);font-weight:var(--kol-md-row-weight);font-size:var(--kol-md-row-size);line-height:var(--kol-md-row-lh);letter-spacing:var(--kol-md-row-ls);text-transform:var(--kol-md-row-tt)}
 [data-markdown] .kol-md-section{font-family:var(--kol-md-section-font);font-weight:var(--kol-md-section-weight);font-size:var(--kol-md-section-size);line-height:var(--kol-md-section-lh);letter-spacing:var(--kol-md-section-ls);text-transform:var(--kol-md-section-tt)}
-[data-markdown] .kol-md-section-label{font-family:var(--kol-md-section-label-font);font-weight:var(--kol-md-section-label-weight);font-size:var(--kol-md-section-label-size);line-height:var(--kol-md-section-label-lh);letter-spacing:var(--kol-md-section-label-ls);text-transform:var(--kol-md-section-label-tt)}
-[data-markdown] .kol-md-section-lede{font-family:var(--kol-md-section-lede-font);font-weight:var(--kol-md-section-lede-weight);font-size:var(--kol-md-section-lede-size);line-height:var(--kol-md-section-lede-lh);letter-spacing:var(--kol-md-section-lede-ls);text-transform:var(--kol-md-section-lede-tt)}
-[data-markdown] .kol-md-section-title{font-family:var(--kol-md-section-title-font);font-weight:var(--kol-md-section-title-weight);font-size:var(--kol-md-section-title-size);line-height:var(--kol-md-section-title-lh);letter-spacing:var(--kol-md-section-title-ls);text-transform:var(--kol-md-section-title-tt)}
 [data-markdown] .kol-md-shelf{font-family:var(--kol-md-shelf-font);font-weight:var(--kol-md-shelf-weight);font-size:var(--kol-md-shelf-size);line-height:var(--kol-md-shelf-lh);letter-spacing:var(--kol-md-shelf-ls);text-transform:var(--kol-md-shelf-tt)}
 [data-markdown] .kol-md-source-note{font-family:var(--kol-md-source-note-font);font-weight:var(--kol-md-source-note-weight);font-size:var(--kol-md-source-note-size);line-height:var(--kol-md-source-note-lh);letter-spacing:var(--kol-md-source-note-ls);text-transform:var(--kol-md-source-note-tt)}
 [data-markdown] .kol-md-strong{font-family:var(--kol-md-strong-font);font-weight:var(--kol-md-strong-weight);font-size:var(--kol-md-strong-size);line-height:var(--kol-md-strong-lh);letter-spacing:var(--kol-md-strong-ls);text-transform:var(--kol-md-strong-tt)}
@@ -233,6 +213,7 @@
   --kol-md-body-size:var(--kol-text-body-02);--kol-md-body-lh:160%;--kol-md-body-ls:0.04em;
   --kol-md-quote-size:var(--kol-text-body-02);--kol-md-quote-lh:160%;--kol-md-quote-ls:0.04em;
 }
+:is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) [data-markdown]{--kol-md-eyebrow-font:var(--kol-font-family-sans)}
 :is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) [data-markdown="workshop"]{
   --kol-md-h1-font:var(--kol-font-family-sans);--kol-md-h1-lh:36px;
   --kol-md-h2-font:var(--kol-font-family-sans);--kol-md-h2-lh:34px;

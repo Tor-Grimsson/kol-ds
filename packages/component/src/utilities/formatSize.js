@@ -1,5 +1,5 @@
 /**
- * formatSize — bytes → the weight a file reads as in the media admin
+ * formatSize: bytes → the weight a file reads as in the media admin
  * (`1.2 MB`). Lived inside MediaLibraryPages; exported since 0.178.0
  * (slide-variant-and-shelf-preset, 2026-09-03) because kol-shell's shelf preset
  * and olina's deck page were restating it byte for byte. Duplicated from the

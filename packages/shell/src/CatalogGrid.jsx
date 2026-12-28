@@ -1,25 +1,26 @@
 import { useCallback, useRef, useState } from 'react'
 
 /**
- * CatalogGrid — The catalog's measured card grid. the grid every catalog draws its cards and rows on, lifted out of
- * `CatalogPage` so a second page draws the same one (studio-hub review 2, § 3.1 — user, on Create's parts: *"a new
+ * CatalogGrid: The catalog's measured card grid. the grid every catalog draws its cards and rows on, lifted out of
+ * `CatalogPage` so a second page draws the same one (studio-hub review 2, § 3.1, user, on Create's parts: *"a new
  * set of card and row … different card, layout, padding, text … there are 8 columns per row"*: StudioCreate had drawn
  * its own `auto-fill minmax(160px)` grid and its own list).
  *
- * GRID: `.kol-catalog-grid` over a MEASURED track count (CatalogFilterFirstGroupTrackCount, 2026-09-03) — up to
+ * GRID: `.kol-catalog-grid` over a MEASURED track count (CatalogFilterFirstGroupTrackCount, 2026-09-03), up to
  * `maxColumns` (6, the ruling) tracks, none narrower than `minColumn` (160), gap 24:
  * `min(maxColumns, floor((W + 24) / (minColumn + 24)))`, in JS because the CSS form is Chromium-only. The count is set
  * as `--kol-catalog-n` on the grid and reported through `onColumns`, so a page can set it where its filter row's
- * `.kol-filters-first` reads it too. LIST: rows `listColumns` across (never under 240, gap 8), or `stack` — one per line.
+ * `.kol-filters-first` reads it too. LIST: rows `listColumns` across (never under 240, gap 8), or `stack`, one per line.
  *
  * @param {'grid'|'list'} layout   which of the two (default `grid`)
  * @param {number}   minColumn      the grid track's floor in px (default 160)
  * @param {number}   maxColumns     the grid's ceiling (default 6)
  * @param {number}   listColumns    the list's column ceiling (default 4)
  * @param {'grid'|'stack'} listLayout  the list's container (default `grid`)
- * @param {Function} onColumns      `(n) => void` — the measured track count, whenever it changes
+ * @param {Function} onColumns      `(n) => void`: the measured track count, whenever it changes
  * @param {ReactNode} children      the cards (grid) or rows (list)
  * @param {boolean}  browser        the file browser's grid below (no measuring: auto-fill tracks of 240 at least, its own scroller)
+ * @param {boolean}  stacked        `browser`: one card a line, 8 apart
  */
 function CatalogGridDefault({ layout = 'grid', minColumn = 160, maxColumns = 6, listColumns = 4, listLayout = 'grid', onColumns, children, className, style }) {
   const [cols, setCols] = useState(null)
@@ -55,10 +56,10 @@ function CatalogGridDefault({ layout = 'grid', minColumn = 160, maxColumns = 6, 
   )
 }
 
-function CatalogGridBrowser({ children, className }) {
+function CatalogGridBrowser({ children, className, stacked = false }) {
     return (
       <div className={`min-h-0 flex-1 overflow-y-auto max-md:flex-none max-md:overflow-visible ${className ?? ''}`.trim()} data-file-grid>
-        <div role="list" className="grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-x-8 gap-y-8 px-[34px] pt-[22px] pb-8 max-md:grid-cols-1 max-md:px-4 max-md:pb-28">{children}</div>
+        <div role="list" className={`grid ${stacked ? 'grid-cols-1 gap-2' : 'grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-x-8 gap-y-8'} px-[34px] pt-[22px] pb-8 max-md:grid-cols-1 max-md:px-4 max-md:pb-28`}>{children}</div>
       </div>
     )
 }

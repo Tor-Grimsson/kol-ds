@@ -1,5 +1,5 @@
 
-## burger-king — 2026-10-22
+## burger-king: 2026-10-22
 
 | Item | Description | Status | Evidence |
 |---|---|---|---|
@@ -20,11 +20,11 @@
 | G1 | `audience` point 1 cited "the Cannes insight" unmarked | FIXED BY GATE | Added "(agency submission; not publicly viewable)", same rule as item 10. |
 | G2 | Mood word "squishy" | KEPT | BN podcast PDF line 639: host Bryony Gomez-Palacio, "words like juicy, squishy, and mouthwatering to describe your identity"; Smith (maker) says Hobo had "a level of squishiness". |
 
-Validator: `✓ burger-king — {"found":14,"partial":6}, 24 sources, 6 colours, 3 typefaces`
+Validator: `✓ burger-king, {"found":14,"partial":6}, 24 sources, 6 colours, 3 typefaces`
 
 Still open: none from the MUST-FIX list. Not closable: official hex/Pantone, the Cannes campaign entry body (LIONS login).
 
-## mastercard — 2026-10-22
+## mastercard: 2026-10-22
 
 | # | Item | Status | Evidence |
 |---|---|---|---|
@@ -48,11 +48,11 @@ Still open: none from the MUST-FIX list. Not closable: official hex/Pantone, the
 
 Assets opened: guide-2016-p6.png (new; min sizes 45/24/34 labelled horizontal, vertical, Acceptance Mark: matches), guide-2016-p5.png (colour specs, Orange RGB 255/90/0 as stated), dezeen-2019-symbol.jpg (symbol alone on black). All fine.
 
-Validator: `✓ mastercard — {"found":10,"partial":10}, 28 sources, 5 colours, 1 typefaces`
+Validator: `✓ mastercard, {"found":10,"partial":10}, 28 sources, 5 colours, 1 typefaces`
 
 Still open: D&AD, One Show and Cannes Lions award level; how the recognition research was run; sonic composer and lead agency; no staff-launch account. All are recorded as gaps, and none is a MUST-FIX.
 
-## mother — 2026-10-22
+## mother: 2026-10-22
 
 | Item | Description | Status | Evidence |
 |---|---|---|---|
@@ -77,13 +77,13 @@ Still open: D&AD, One Show and Cannes Lions award level; how the recognition res
 | G1 | `reception` takeaway stated Ad Age 2021 as fact | FIXED BY GATE | Takeaway now "Ad Age International Agency of the Year 2019, Adweek 2024"; 2021 stays in points/gap as unverified. |
 | G2 | `reception` gap said Ad Age 2019 body "did not render" | FIXED BY GATE | Contradicted by the Wayback copy (body quotes above); gap now says it was read in full. |
 
-Assets opened: `site-icon-2019.png` (new), `logo-widget.png`, `duke-of-york-card.jpg` — all match their descriptions.
+Assets opened: `site-icon-2019.png` (new), `logo-widget.png`, `duke-of-york-card.jpg`, all match their descriptions.
 
-Validator: `✓ mother — {"partial":11,"found":7,"not-found":2}, 34 sources, 6 colours, 2 typefaces`
+Validator: `✓ mother, {"partial":11,"found":7,"not-found":2}, 34 sources, 6 colours, 2 typefaces`
 
 Still open: none from the MUST-FIX list. Not closable: Ad Age 2021 (MAA 404, no archive), Design Week Jan 2006, Campaign "Mother at 25", tartan designer.
 
-## airbnb — 2026-10-22
+## airbnb: 2026-10-22
 
 | # | Item | Status | Evidence |
 |---|---|---|---|
@@ -98,11 +98,11 @@ Still open: none from the MUST-FIX list. Not closable: Ad Age 2021 (MAA 404, no 
 | 9 | DS Brand URL pinned | LANDED | No loose `/web/2015/…airbnb-brand/` left; all use 20150313042256. |
 | 10 | reception: Fortune + Effie | LANDED | Fortune 21 Jul 2014 "aren't exactly thrilled" in summary, point, example; 2017 Effie Silver (TBWA\Chiat\Day, Starcom) as award with WARC source. |
 
-Assets opened: bn-stationery.jpg (Rausch cards, letterhead on teal — label matches), dezeen-logo-variations.jpg (teal Bélo on green — label matches), further-typography.gif (BALI over beach photo — now used under imagery only). Validator: `✓ airbnb — {"found":11,"partial":9}, 29 sources, 11 colours, 3 typefaces`.
+Assets opened: bn-stationery.jpg (Rausch cards, letterhead on teal, label matches), dezeen-logo-variations.jpg (teal Bélo on green, label matches), further-typography.gif (BALI over beach photo, now used under imagery only). Validator: `✓ airbnb, {"found":11,"partial":9}, 29 sources, 11 colours, 3 typefaces`.
 
 Still open: none.
 
-## the-guardian — 2026-10-22
+## the-guardian: 2026-10-22
 
 | # | Item | Status | Evidence |
 |---|---|---|---|
@@ -120,13 +120,13 @@ Still open: none.
 | 12 | Commercial Type / theguardian.design gaps | LANDED | type.points[7] (custom face, no catalogue page); guide.gap records JS shell, no Wayback |
 | 13 | B&T / letters page | LANDED | B&T gone (0 hits); letters page typed `press` |
 
-Assets opened: `print-front-page-in-hand-15-jan-2018.jpg`, `digital-mobile-desktop-pillars.jpg`, `titlepiece-brand-signifiers.jpg` — all match their labels.
+Assets opened: `print-front-page-in-hand-15-jan-2018.jpg`, `digital-mobile-desktop-pillars.jpg`, `titlepiece-brand-signifiers.jpg`, all match their labels.
 
-Validator: `✓ the-guardian — {"found":15,"partial":5}, 33 sources, 11 colours, 4 typefaces`
+Validator: `✓ the-guardian, {"found":15,"partial":5}, 33 sources, 11 colours, 4 typefaces`
 
 Still open: none.
 
-## mailchimp — 2026-10-22
+## mailchimp: 2026-10-22
 
 | # | Item | Status | Evidence |
 |---|---|---|---|
@@ -138,7 +138,7 @@ Still open: none.
 | 6 | "never taken venture money" | LANDED | "venture" absent. |
 | 7 | Split brief point 2 (R/GA → The Drum) | LANDED | brief point 2 COLLINS only; point 3 The Drum quote; The Drum in brief sources. |
 | 8 | "weren't selling" takeaway | LANDED | Takeaway now "revenue from 35 new products barely moved because its email credibility didn't carry over". |
-| 9 | "purposeful, playful surrealism" attribution | FIXED BY GATE | personality, pitch, mood points relabelled; mood summary still said "The makers' words are 'purposeful, playful surrealism'…" — now "launch press called it…" in JSON and build.py. |
+| 9 | "purposeful, playful surrealism" attribution | FIXED BY GATE | personality, pitch, mood points relabelled; mood summary still said "The makers' words are 'purposeful, playful surrealism'…", now "launch press called it…" in JSON and build.py. |
 | 10 | "brand guidelines from COLLINS" | LANDED | Phrase absent; guide point 4 is about what's left out of public material. |
 | 11 | Fonts In Use as COLLINS quote; no-endline claim | LANDED | Point reads "COLLINS, as reported by Fonts In Use ('As Collins put it')"; summary now "…was found". |
 | 12 | Launch 26 Sep 2018 | LANDED | launch takeaway/summary/point 5; Brand New "Yesterday" confirmed in raw; no "26–27" left. |
@@ -147,11 +147,11 @@ Still open: none.
 | 15 | "anchor on a single color" → design.mailchimp.com | LANDED | colour point + example cite the 2019 Wayback capture; Truly Deeply not in colour sources. |
 | 16 | Canny Creative retype | LANDED | Typed `reference`. |
 
-Validator: `✓ mailchimp — {"found":16,"partial":4}, 27 sources, 15 colours, 4 typefaces`. build.py rerun produces JSON identical to the dossier.
+Validator: `✓ mailchimp, {"found":16,"partial":4}, 27 sources, 15 colours, 4 typefaces`. build.py rerun produces JSON identical to the dossier.
 
 Still open: none.
 
-## whitney — 2026-10-22
+## whitney: 2026-10-22
 
 | Item | Description | Status | Evidence |
 |---|---|---|---|
@@ -164,18 +164,18 @@ Still open: none.
 | 7 | guide: Whitney Graphic Manual | LANDED | 220 pages, Lulu, five sentences verbatim, upper-left lock, all-caps one weight, Crouwel (checked in tapes.txt); `found` |
 | 8 | personality: EJ terms = signage | LANDED | Signage scope stated, essay cited, spaciousness/flexibility/openness added; `partial` |
 | 9 | colour: black-on-white rule, reason, Zwart; drop grey hex | LANDED | All three quoted; palette is black + white only; grey tints noted in points |
-| 10 | reception: PRINT/SEGD, D&AD restated, Design Museum, "polarized" | DISPUTED | PRINT now the Whitney's entry, SEGD Merit separate, transfer quote, shortlist and "delightfully polarized" present. "Integrated Graphics" kept with dispute in gap + URL. Gate confirmed via curl (live page and Wayback 20260510): `awardType":"YELLOW"`, `entryCategory.name":"Graphic Design / Integrated Graphics"`, year 2014 — researcher is right |
+| 10 | reception: PRINT/SEGD, D&AD restated, Design Museum, "polarized" | DISPUTED | PRINT now the Whitney's entry, SEGD Merit separate, transfer quote, shortlist and "delightfully polarized" present. "Integrated Graphics" kept with dispute in gap + URL. Gate confirmed via curl (live page and Wayback 20260510): `awardType":"YELLOW"`, `entryCategory.name":"Graphic Design / Integrated Graphics"`, year 2014, researcher is right |
 | 11 | Hyperallergic date → 21 May 2013 | LANDED | No Hyperallergic "22 May" left (only Brand New's own 22 May date); launch says both published 21 May |
 | 12 | voice: membership copy, dezeen-8 note, all-caps rationale | LANDED | Copy and source note present; naming rationale quoted |
 | 13 | assets | LANDED | dezeen-1-anim, entro-hero, int-hero moved to dropped-assets; one W lockup left; ej-chart, ej-manual2, ej-signage opened and match their captions |
 | 14 | type: uppercase one weight + reasons; Miedinger/Hoffmann 1957–61 | LANDED | All present ("Hofmann" inside the quote is the essay's spelling) |
-| — | reception gap cited "review item 5" | FIXED BY GATE | Changed to "review item 10" in JSON and build.py |
+| none | reception gap cited "review item 5" | FIXED BY GATE | Changed to "review item 10" in JSON and build.py |
 
-Validator: `✓ whitney — {"found":14,"partial":6}, 24 sources, 2 colours, 1 typefaces`
+Validator: `✓ whitney, {"found":14,"partial":6}, 24 sources, 2 colours, 1 typefaces`
 
 Still open: none.
 
-## radiohead — 2026-10-22
+## radiohead: 2026-10-22
 
 | # | Item | Status | Evidence |
 |---|---|---|---|
@@ -199,14 +199,14 @@ Still open: none.
 | 18 | colour: "bold seven colours" | LANDED | point + example verbatim against g25i.txt |
 | 19 | Rolling Stone / Far Out titles | LANDED | all 4 Rolling Stone entries and both Far Out bear entries carry the real titles |
 | 20 | LSD-blotter attribution; 207,000 to Wikipedia | LANDED | "Donwood told Creative Review, as quoted by Flavorwire"; 207,000 cited to Wikipedia (Kid A) |
-| — | launch: duplicated "managers proposed the model in April 2007" point | FIXED BY GATE | second copy trimmed to "The band added a regular CD…" |
+| none | launch: duplicated "managers proposed the model in April 2007" point | FIXED BY GATE | second copy trimmed to "The band added a regular CD…" |
 
-Assets opened: the-bends-cover.png, ok-computer-booklet.png, hail-to-the-thief-cover.png — all show what they claim.
-Validator: `✓ radiohead — {"found":8,"partial":12}, 43 sources, 10 colours, 2 typefaces`
+Assets opened: the-bends-cover.png, ok-computer-booklet.png, hail-to-the-thief-cover.png, all show what they claim.
+Validator: `✓ radiohead, {"found":8,"partial":12}, 43 sources, 10 colours, 2 typefaces`
 
 **Still open:** none.
 
-## liquid-death — 2026-10-22
+## liquid-death: 2026-10-22
 
 | # | Item | Status | Evidence |
 |---|---|---|---|
@@ -226,7 +226,7 @@ Validator: `✓ radiohead — {"found":8,"partial":12}, 43 sources, 10 colours, 
 | 14 | reception: Cannes/D&AD/Clio claim | LANDED | points[4] softened to "No other award was found in the sources checked… Clio untested"; gap says archives not searched |
 | 15 | reception: Eater date | DISPUTED (upheld) + FIXED BY GATE | review's eater.html carries `datePublished 2021-12-06` and `dateModified 2024-01-19`: both dates are real. Gate set the source title to "6 Dec 2021; updated 19 Jan 2024" and rewrote the gap line to cite the page metadata |
 
-Assets opened: can-mango-chainsaw.png, launch-2019-alps-tallboy.jpg, launch-2019-12pack.jpg — all show what they claim.
-Validator: `✓ liquid-death — {"found":10,"partial":9,"not-found":1}, 31 sources, 6 colours, 3 typefaces`
+Assets opened: can-mango-chainsaw.png, launch-2019-alps-tallboy.jpg, launch-2019-12pack.jpg, all show what they claim.
+Validator: `✓ liquid-death, {"found":10,"partial":9,"not-found":1}, 31 sources, 6 colours, 3 typefaces`
 
 **Still open:** none. (Minor, left: `launch.takeaway` "Facebook render and $1,500 ad" is loose but not the wrong "$1,500 Facebook ad" claim.)

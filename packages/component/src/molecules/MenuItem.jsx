@@ -5,7 +5,7 @@ import ButtonBase from '../atoms/ButtonBase.jsx'
 import { indicatorSize } from '../hooks/glyphLadders.js'
 
 /**
- * MenuItem — A button that opens a menu. A button with a chevron that opens a menu of any rows.
+ * MenuItem: A button that opens a menu. A button with a chevron that opens a menu of any rows.
  *
  * @param {ReactNode} label the button's text
  * @param {ReactNode} children the rows: MenuRow, Divider, MenuFlyout
@@ -63,7 +63,7 @@ export function MenuItem({
 }
 
 /**
- * MenuRow — One row in a menu.
+ * MenuRow: One row in a menu.
  *
  * @param {Function} [onClick] on a press; the menu closes after it
  * @param {string} [href] makes the row a link
@@ -139,31 +139,31 @@ function MenuKbd({ keys, plain = false }) {
 }
 
 /**
- * MenuFlyout — a menu row that holds a submenu. Was `MenuDropdownNest` (alias kept, 2026-10-31).
+ * MenuFlyout: a menu row that holds a submenu. Was `MenuDropdownNest` (alias kept, 2026-10-31).
  *
- * Default — ACCORDION: click the row to expand/collapse its children inline
+ * Default: ACCORDION: click the row to expand/collapse its children inline
  * (below the row, in the same panel); the trailing chevron rotates 90°.
  *
- * `flyout` — the submenu opens BESIDE the row, the way a desktop menu bar does
- * (MenuDropdownNestFlyout, kol-fxr 2026-10-13 — the editor's Affinity-style
+ * `flyout`: the submenu opens BESIDE the row, the way a desktop menu bar does
+ * (MenuDropdownNestFlyout, kol-fxr 2026-10-13: the editor's Affinity-style
  * bar: Tools › Generative › Loops › Field › preset). Hover opens, leaving the
  * row and its panel closes, a click toggles (touch), → opens and ← closes from
  * the keyboard. The panel is a DOM CHILD of the row, never a portal: MenuItem
  * closes on a click bubbling from `[data-menu-item]` and dismisses on an outside
  * press, so a portalled panel would read as "outside" and close the menu under
- * the pointer. One measure on open keeps it on screen — lifted to end above the
+ * the pointer. One measure on open keeps it on screen: lifted to end above the
  * window's foot (never past its head), flipped to the row's left when it would
  * cross the right edge. Flyouts nest to any depth.
  *
- * `scroll` (flyout only) — caps the panel at 60vh and scrolls it, for long leaf
+ * `scroll` (flyout only): caps the panel at 60vh and scrolls it, for long leaf
  * lists. A scrolling panel clips its own flyouts, so give it to a panel with no
  * flyouts inside.
  *
- * `rowClass` (flyout) — the nest row's type, padding, height and fill, whole, as `MenuDropdownItem rowClass`.
- * `panelClassName` / `panelStyle` (flyout) — the panel's surface and its place beside the row; a `marginLeft` gap
+ * `rowClass` (flyout): the nest row's type, padding, height and fill, whole, as `MenuRow rowClass`.
+ * `panelClassName` / `panelStyle` (flyout): the panel's surface and its place beside the row; a `marginLeft` gap
  * mirrors to `marginRight` when the panel flips (MetricDashboardUpstream, kol-website 2026-10-31).
  *
- * Either way, a leaf MenuDropdownItem inside still closes the whole menu via the
+ * Either way, a leaf MenuRow inside still closes the whole menu via the
  * standard data-menu-item bubble; the nest row itself only toggles.
  */
 export function MenuFlyout({ prefix, iconLeft, label, disabled, flyout = false, scroll = false, rowClass, panelClassName, panelStyle, children }) {

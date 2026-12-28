@@ -4,11 +4,11 @@ import { useResume } from '../data.jsx'
 const LABELS = {
   en: {
     kicker: 'Portfolio', title: 'Selected Work',
-    intro: 'Brand identities, design systems, and digital products — a selection of work across studio, SaaS, and culture.',
+    intro: 'Brand identities, design systems, and digital products: a selection of work across studio, SaaS, and culture.',
   },
   is: {
     kicker: 'Verkmappa', title: 'Valin verk',
-    intro: 'Vörumerki, hönnunarkerfi og stafrænar vörur — úrval verkefna úr stofurekstri, SaaS og menningu.',
+    intro: 'Vörumerki, hönnunarkerfi og stafrænar vörur: úrval verkefna úr stofurekstri, SaaS og menningu.',
   },
 }
 

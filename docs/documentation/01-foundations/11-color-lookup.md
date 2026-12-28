@@ -3,7 +3,7 @@ title: Color lookup
 type: reference
 status: canonical
 created: 2026-09-03
-updated: 2026-12-20
+updated: 2026-12-27
 verified: 2026-09-03
 description: Every color value in the system
 aliases:
@@ -23,12 +23,12 @@ related:
   - "[[01-tokens|tokens]]"
 ---
 
-> **Generated** by `pnpm lookups` from the theme CSS — every value below is
+> **Generated** by `pnpm lookups` from the theme CSS: every value below is
 > parsed, never typed. Edit the token, re-run, do not hand-edit this file.
 
 # Color lookup
 
-Hue and surface values. **Ink weight is not here** — the `fg-*` / `oq-*`
+Hue and surface values. **Ink weight is not here**: the `fg-*` / `oq-*`
 ladders and the eight ink roles live in [[10-opacity|opacity]], because they are
 neutral ink at a strength rather than colour.
 
@@ -102,7 +102,7 @@ Every theme colour names one of these (`kol-color-bases.css`).
 | `--kol-base-kolbox-grey-961` | `#f2f2f2` |
 | `--kol-base-kolbox-grey-949` | `#eeeeee` |
 | `--kol-base-kolbox-grey-925` | `#e6e6e6` |
-| `--kol-base-kolbox-grey-894` | `#ebdbb2` |
+| `--kol-base-kolbox-grey-894` | `#e6e6e6` |
 | `--kol-base-kolbox-grey-876` | `#d6d6d6` |
 | `--kol-base-kolbox-grey-814` | `#c2c2c2` |
 | `--kol-base-kolbox-grey-764` | `#b2b2b2` |
@@ -160,14 +160,14 @@ The default theme's one accent, in `kol-color.css`.
 
 | Token | Dark | Light |
 |---|---|---|
-| `--ui-error` | `—` | `#dc2626` |
-| `--ui-warning` | `—` | `#b88003` |
-| `--ui-info` | `—` | `#2563eb` |
-| `--ui-success` | `—` | `#16a34a` |
+| `--ui-error` | `none` | `#dc2626` |
+| `--ui-warning` | `none` | `#b88003` |
+| `--ui-info` | `none` | `#2563eb` |
+| `--ui-success` | `none` | `#16a34a` |
 
 ## Control fills
 
-What a Button's looks come out as in kolbox, measured on the running page (2026-12-20); MenuDropdown, Input and Textarea take the same fills. A grey fill is the ink laid over the ground, `#282828` dark and `#FAFAFA` light; the hover is a layer over the rest, never stored as a solid, and the table gives what it comes out as. Outline and ghost hover over the canvas, `#212121` dark.
+What a Button's looks come out as in kolbox, measured on the running page (2026-12-20); Dropdown, Input and Textarea take the same fills. A grey fill is the ink laid over the ground, `#282828` dark and `#FAFAFA` light; the hover is a layer over the rest, never stored as a solid, and the table gives what it comes out as. Outline and ghost hover over the canvas, `#212121` dark.
 
 | Look | Dark rest | Dark hover | Light rest | Light hover | Hover layer |
 |---|---|---|---|---|---|

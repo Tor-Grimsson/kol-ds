@@ -4,7 +4,7 @@ type: reference
 status: active
 created: 2026-12-09
 updated: 2026-12-09
-description: How to put an image in a markdown doc or a Folio document — the four embed forms, how a name is found, and where the files live.
+description: How to put an image in a markdown doc or a Folio document, the four embed forms, how a name is found, and where the files live.
 aliases:
   - embeds
   - wikilink-images
@@ -35,7 +35,7 @@ Every image renders as a figure with its caption. An option that is all digits (
 |---|---|---|
 | 1 | The private bucket's index (`data/records/bucket.json` in record) | The full key, then the file name |
 | 2 | The first public bucket, listed live the first time a document holds an embed | The full key, then the file name |
-| — | Nothing found | The embed stays as written, so a missing file shows |
+| none | Nothing found | The embed stays as written, so a missing file shows |
 
 In dev the private files come through record's dev server; in a build they come from the bucket through the sign-in.
 

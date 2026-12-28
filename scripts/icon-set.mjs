@@ -1,5 +1,5 @@
 /**
- * icon-set.mjs — the icon set as the loader sees it, for the scripts (W19, 2026-11-20).
+ * icon-set.mjs: the icon set as the loader sees it, for the scripts (W19, 2026-11-20).
  *
  * `drawings()` → Map name → { name, set, group, path, svg }: every SVG file in the sets. One flat drawing file per icon (W21.1, 2026-11-21: bases live in the Figma workshop, never in code).
  */

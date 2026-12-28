@@ -1,9 +1,9 @@
 import { useContext } from 'react'
 import { CanvasZoomContext } from '../hooks/canvasZoom.js'
 
-/* taxonomy-ok: canvas chrome beside SelectionOverlay — one inline svg of outline, frame and handles, no KOL part nested */
+/* taxonomy-ok: canvas chrome beside SelectionOverlay, one inline svg of outline, frame and handles, no KOL part nested */
 /**
- * OverlaySoftforms — Edit chrome over a Soft Forms layer. form-edit chrome over a 2D Soft Forms layer, from kol-fxr's
+ * OverlaySoftforms: Edit chrome over a Soft Forms layer. form-edit chrome over a 2D Soft Forms layer, from kol-fxr's
  * `editor/compose/SoftformsHandleOverlay.jsx` (kol-ds-ui plan-2026-12-09-fxr-forks-home 3.14): a dashed accent outline
  * at half strength round the layer (the press surface: pick a form, drag to move it), and the selected form's frame, a
  * 1.5 px accent polygon, a stem from its top edge to an accent rotate knob, and four 10 px white corner squares. Lines

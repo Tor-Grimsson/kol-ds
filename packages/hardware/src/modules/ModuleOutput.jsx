@@ -5,7 +5,7 @@ import { ModuleKnob } from './ModuleGeneratorsParts.jsx'
 const CHANNELS = ['a', 'b', 'c', 'd']
 
 /**
- * ModuleOutput — The body of the Output module. The screen, then the background CV and knob, trails, the four layer
+ * ModuleOutput: The body of the Output module. The screen, then the background CV and knob, trails, the four layer
  * inputs and the pen input.
  *
  * @param {ElementType} jack  the consumer's wired jack (default the presentational `JackSocket`)

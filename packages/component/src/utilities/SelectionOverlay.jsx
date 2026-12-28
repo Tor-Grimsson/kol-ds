@@ -4,20 +4,20 @@ import { Tooltip } from '../utilities/Popover.jsx'
 
 /* taxonomy-ok: presentational transform-chrome overlay. It nests no KOL
  * component (pure inline-styled squares + label), so by the letter of the
- * molecule test it reads as an atom — but the lobby spec places it as a
+ * molecule test it reads as an atom, but the lobby spec places it as a
  * molecule: a reusable compound bounding-box/handles primitive that pairs with
  * the Canvas scale layer, not a base atom. Kept here per that spec. */
 
 /**
- * SelectionOverlay — pure transform chrome for a selected box.
+ * SelectionOverlay: pure transform chrome for a selected box.
  *
  * Renders a dashed outline, 8 named resize handles, a rotate handle and a
  * `W × H` dimension label, all positioned in the **same 1080-virtual
- * coordinate space** the target lives in (pairs with Canvas's scale layer —
+ * coordinate space** the target lives in (pairs with Canvas's scale layer:
  * place it as a sibling of the box inside the same scale layer). Each handle
  * carries a `data-handle="NW|N|NE|E|SE|S|SW|W|ROT"` attribute so a parent's
  * pointer router can start the right drag mode. No interaction logic of its
- * own — the drag math lives in the consumer, which reads
+ * own: the drag math lives in the consumer, which reads
  * `e.target.dataset.handle`.
  *
  * Ported from kol-fxr's editor with the `layer` model reduced to a flat `box`
@@ -25,8 +25,8 @@ import { Tooltip } from '../utilities/Popover.jsx'
  *
  * ZOOM COMPENSATION IS THE POINT (restored 2026-09-03,
  * `editor-set-is-behind-its-source`). The chrome renders in virtual px INSIDE
- * the canvas's zoomed transform, so every screen-constant dimension — handle
- * size, outline width, the rotate handle's offset, the label — divides by the
+ * the canvas's zoomed transform, so every screen-constant dimension: handle
+ * size, outline width, the rotate handle's offset, the label: divides by the
  * live zoom from `CanvasZoomContext`. The first port hardcoded `1px` / `10px`
  * / `marginTop: 6`, so at 3× the handles drew 30px and the label ballooned;
  * kol-fxr measured it and reverted the adoption. Outside a `PanZoomViewport`
@@ -37,7 +37,7 @@ import { Tooltip } from '../utilities/Popover.jsx'
  * keeps its padding, radius and letter-spacing screen-constant too, which a
  * font-size alone does not.
  *
- * THE LABEL DOES NOT ROTATE (SelectionOverlayLabelUpright, kol-fxr 2026-10-13 —
+ * THE LABEL DOES NOT ROTATE (SelectionOverlayLabelUpright, kol-fxr 2026-10-13,
  * user: *"the size here glued to the side is so small it can't be read"*). It
  * sits outside the rotated chrome, upright and centred under the rotated box's
  * BOUNDS, so at −90° it reads below the box instead of standing
@@ -45,11 +45,11 @@ import { Tooltip } from '../utilities/Popover.jsx'
  *
  * @param {{x:number,y:number,w:number,h:number,rotation?:number}} box  virtual-coord position + size; null/x==null → renders nothing. `rotation` in degrees turns the chrome with the box about its centre
  * @param {boolean}  showHandles  render the 8 resize handles (default true)
- * @param {boolean}  showRotate   render the rotate handle (default: follows `showHandles`) — independent because a path hides the resize handles, node-edit owning their geometry, and still rotates
+ * @param {boolean}  showRotate   render the rotate handle (default: follows `showHandles`), independent because a path hides the resize handles, node-edit owning their geometry, and still rotates
  * @param {boolean}  showLabel    render the `W × H` dimension label (default true)
  * @param {number}   handleSize   handle square size in virtual px BEFORE zoom compensation (default 10)
  * @param {string}   accentColor  outline + handle + label color (default var(--kol-accent-primary))
- * @param {Function} labelFormatter (box) => string — dimension readout (default `${round(w)} × ${round(h)}`)
+ * @param {Function} labelFormatter (box) => string: dimension readout (default `${round(w)} × ${round(h)}`)
  * @param {string}   rotateTitle  tooltip on the rotate handle (default 'Rotate')
  * @param {'corners'} variant  the corner build (see CORNERS below); unset, the default build.
  * @param {number}   scale        screen px per virtual px (default: the zoom); a host whose stage is also fitted passes

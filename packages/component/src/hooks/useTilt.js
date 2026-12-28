@@ -3,23 +3,23 @@ import { useMotionValue, useSpring, useTransform } from 'framer-motion'
 import { SPRING } from '../utilities/motion.js'
 
 /**
- * Pointer-driven 3D tilt (framer-motion springs) — the ONE tilt hook.
- * Ported from the monorepo's useBentoTiltMotion; the Tilt family — TiltCard,
- * TiltBento — composes this instead of forking their own.
+ * Pointer-driven 3D tilt (framer-motion springs): the ONE tilt hook.
+ * Ported from the monorepo's useBentoTiltMotion; the Tilt family: TiltCard,
+ * TiltBento: composes this instead of forking their own.
  *
- * Returns `{ ref, style, onMouseMove, onMouseLeave, motionValues }` —
+ * Returns `{ ref, style, onMouseMove, onMouseLeave, motionValues }`:
  * spread `ref`/handlers on a `motion.div` and pass `style` to it.
  * `motionValues` exposes the raw springs for derived variants
  * (e.g. TiltCard's `grounded` zone-snapping).
  *
  * Defaults are the design: tilt ±4°, spring 350/35, perspective 700,
  * rest position center (0.5/0.5). The two spring sets are `SPRING.tilt` and
- * `SPRING.lazy` in `utilities/motion.js` — the JS mirror of kol-animation.css,
+ * `SPRING.lazy` in `utilities/motion.js`: the JS mirror of kol-animation.css,
  * so a tween elsewhere in the estate cannot drift from this feel (2026-08-28).
  *
- * `grounded` (ShelfCardTiltWrapsCard, kol-website 2026-08-27 — lifted out of
+ * `grounded` (ShelfCardTiltWrapsCard, kol-website 2026-08-27: lifted out of
  * TiltCardInner so the shelf and the card share ONE feel, no new component):
- * the "planted at the bottom" tilt — targets snapped to 3 zones, rescaled to
+ * the "planted at the bottom" tilt: targets snapped to 3 zones, rescaled to
  * ±2.5°, chased by a lazy spring (250/25/0.6), rotateX clamped to min(0, …) so
  * it only ever tilts back, pivoting about `center bottom`.
  */

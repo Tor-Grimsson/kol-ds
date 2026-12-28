@@ -1,5 +1,5 @@
 /**
- * Metrics dashboard — view-level constants + formatters.
+ * Metrics dashboard: view-level constants + formatters.
  *
  * These are presentation tokens a metrics dashboard needs (ranges, deploy
  * state colors/labels, the categorical palette, byte + relative-time

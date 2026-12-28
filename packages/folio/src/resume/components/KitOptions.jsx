@@ -5,18 +5,18 @@ import { KIT_PAGES, KIT_PAGE_IDS, readKitOptions } from '../lib/kitOptions.js'
 import LangToggle from './LangToggle.jsx'
 
 /**
- * The export options — language, which numbered sections compile into the
+ * The export options: language, which numbered sections compile into the
  * kit, and the Role / Company the cover letter is addressed to.
  *
  * Everything writes straight to the URL query (lib/kitOptions.js, `?lang`):
  * the preview re-renders live, the Library's Open links carry the same query,
- * and the headless export reloads the very same URL — so what is set here is
+ * and the headless export reloads the very same URL, so what is set here is
  * exactly what compiles. `kit` = false (a layout treatment) shows language only.
  *
  * Two shells: `KitOptionsFields` is the bare form (the Library renders it
  * inline); the default export is its button and popover, in a treatment's toolbar.
  *
- * ON THE SYSTEM'S PARTS (LayoutsAppPages, 2026-10-29 — user: *"nothing here is DS, all inline"*): record had hand-built
+ * ON THE SYSTEM'S PARTS (LayoutsAppPages, 2026-10-29, user: *"nothing here is DS, all inline"*): record had hand-built
  * the checkboxes, inputs and the floating panel; they are `Checkbox`, `Input`, `Button` and the `PopoverPanel` now.
  * The logic (everything in the URL) is record's, unchanged.
  */

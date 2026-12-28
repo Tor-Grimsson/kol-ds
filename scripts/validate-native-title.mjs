@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
- * validate-native-title.mjs — DS chrome shows the DS `Tooltip`, never the browser's (pnpm validate:native-title).
+ * validate-native-title.mjs: DS chrome shows the DS `Tooltip`, never the browser's (pnpm validate:native-title).
  *
- * The law (native-title-tooltips-in-ds-components, kol-client-olina 2026-09-22; widened 2026-09-26 —
+ * The law (native-title-tooltips-in-ds-components, kol-client-olina 2026-09-22; widened 2026-09-26,
  * user, on kol-shell's settings gear: "looks like every tooltip popover are browser generated?").
  * A native `title` draws the OS tooltip, after the OS delay, in the OS font, a few pixels from a
  * control that shows the DS one. The 0.217.0 sweep fixed the media pages' controls and stopped
@@ -15,18 +15,18 @@
  *
  *   T1b The same `title`, SPREAD: an object carrying a `title:` key that is spread onto an intrinsic
  *       element (`<button {...shared}>`). ThemeToggle shipped its native tip this way beside the DS
- *       one for months — T1 read `title=` attributes only, so the gate passed a blind spot
+ *       one for months: T1 read `title=` attributes only, so the gate passed a blind spot
  *       (showcase refinement 2026-09-28).
  *
  *   T2  In packages/workshop and packages/framework (widened 2026-09-28), an
- *       icon-only control shows a `Tooltip` — an `IconFrame` is icon-only by definition (editor inspector rebuild,
- *       2026-09-27 — user: "wrong icons … but i cant say what they are called because missing
+ *       icon-only control shows a `Tooltip`: an `IconFrame` is icon-only by definition (editor inspector rebuild,
+ *       2026-09-27: user: "wrong icons … but i cant say what they are called because missing
  *       tooltips"). Flags a `Button iconOnly`, or a `<button>` whose only content is glyphs, that no
- *       `<Tooltip>` encloses — and `data-kol-tip`, an attribute nothing reads. A `SegmentedToggle`
+ *       `<Tooltip>` encloses: and `data-kol-tip`, an attribute nothing reads. A `SegmentedToggle`
  *       cell is covered by the component itself (a glyph label shows its `ariaLabel`).
  *
  * NOT a violation: a `title` PROP on a component that renders it as text (`PageHeader title`,
- * `SettingsPanel title`, …) — those are headings, not hints. `<iframe title>` is the frame's
+ * `SettingsPanel title`, …): those are headings, not hints. `<iframe title>` is the frame's
  * accessible name and is required. A line may carry `title-ok: <reason>` for a genuine exception.
  */
 import { readFileSync, readdirSync, statSync } from 'node:fs'
@@ -63,7 +63,7 @@ for (const pkg of ['component', 'framework', 'shell', 'workshop']) {
       seen++
       const line = before.split('\n').length
       if (/title-ok:/.test(lines[line - 1]) || /title-ok:/.test(lines[line - 2] ?? '')) continue
-      errors.push(`${relative(ROOT, f)}:${line}  <${tag} title=…> draws the browser tooltip — wrap it in \`Tooltip\` (T1)`)
+      errors.push(`${relative(ROOT, f)}:${line}  <${tag} title=…> draws the browser tooltip: wrap it in \`Tooltip\` (T1)`)
     }
   }
 }
@@ -90,7 +90,7 @@ for (const pkg of ['component', 'framework', 'shell', 'workshop']) {
       if (!/(^|[\s,{])['"]?title['"]?\s*:/.test(body)) continue
       const line = before.split('\n').length
       if (/title-ok:/.test(lines[line - 1]) || /title-ok:/.test(lines[line - 2] ?? '')) continue
-      errors.push(`${relative(ROOT, f)}:${line}  <${tag} {...${m[1]}}> spreads a \`title\` — the browser tooltip again (T1b)`)
+      errors.push(`${relative(ROOT, f)}:${line}  <${tag} {...${m[1]}}> spreads a \`title\`: the browser tooltip again (T1b)`)
     }
   }
 }
@@ -115,7 +115,7 @@ for (const f of ['workshop', 'framework'].flatMap((pkg) => walk(join(ROOT, 'pack
   const at = (i) => src.slice(0, i).split('\n').length
   for (const m of src.matchAll(/data-kol-tip=/g)) {
     const line = at(m.index)
-    if (!tipOk(lines, line)) errors.push(`${relative(ROOT, f)}:${line}  data-kol-tip draws nothing — wrap the control in \`Tooltip\` (T2)`)
+    if (!tipOk(lines, line)) errors.push(`${relative(ROOT, f)}:${line}  data-kol-tip draws nothing: wrap the control in \`Tooltip\` (T2)`)
   }
   for (const m of src.matchAll(/<(Button|button|IconFrame)(?=[\s>])/g)) {
     const end = tagEnd(src, m.index + 1)

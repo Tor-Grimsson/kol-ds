@@ -1,10 +1,10 @@
 /**
- * tagGraph — the index's tags as a network: a node per tag (its item count), an edge between two tags
+ * tagGraph: the index's tags as a network: a node per tag (its item count), an edge between two tags
  * that share an item (weighted by how many). The node graph is a VIEW OF THE SEARCH INDEX (apps
  * review 2026-09-29, ruling D4: *"network nodes/keyword indexing and visualisation"* belong together),
  * so the data lives in the engine; the drawing (kol-workshop's d3 `TagGraph`) stays UI.
  *
- * Takes engine items — anything with `id` and `tags[]`, the shape `createIndex` takes. Tag ids are
+ * Takes engine items: anything with `id` and `tags[]`, the shape `createIndex` takes. Tag ids are
  * lower-cased. Moved here from kol-markdown's `buildTagCooccurrence`, which now adapts onto this.
  *
  * @returns {{ nodes: [{ id, count, type: 'tag' }], edges: [{ source, target, weight }] }}
@@ -34,14 +34,14 @@ export function tagGraph(items = []) {
 }
 
 /**
- * indexGraph — the index as a network of tags AND the items that carry them (2026-10-01 — user
+ * indexGraph: the index as a network of tags AND the items that carry them (2026-10-01, user
  * ruling on the graph: files and orphans beside tags, with a filter). With nothing switched on it is
  * `tagGraph`.
  *
  *   files    a node per tagged item, joined to each of its tags. The tag-to-tag edges go: with the
  *            items drawn, two tags are joined THROUGH the items they share, which is what the
  *            co-occurrence edge was standing in for.
- *   orphans  a node per item with no tags — joined to nothing, which is the point of seeing them.
+ *   orphans  a node per item with no tags: joined to nothing, which is the point of seeing them.
  *   filter   keeps the nodes whose id or label holds the text, and the edges between two kept nodes.
  *
  * Item nodes are `{ id: 'file:<item id>', label, href, count: 1, type: 'file', orphan }`.

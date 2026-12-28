@@ -22,7 +22,7 @@ function SettingsHeader({ title, kind, actions, onClose, className = '' }) {
 }
 
 /**
- * ModalHeader — The top row of a menu or window. The top row of a menu or a window: a picture or an icon and a title, or a window's name, its facts and the close.
+ * ModalHeader: The top row of a menu or window. The top row of a menu or a window: a picture or an icon and a title, or a window's name, its facts and the close.
  *
  * @param {'settings'}       [variant]     a settings window's header: 60 high over a rule, the title, its `kind`, the actions and the close
  * @param {ReactNode}        title         the title

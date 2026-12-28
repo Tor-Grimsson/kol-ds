@@ -1,6 +1,7 @@
 import { parseFrontmatter } from '@kolkrabbi/kol-markdown'
 import props, { links } from 'virtual:props'
-import { SECTIONS, hrefOf, pagesIn, slugOf } from './catalog.js'
+import sources from 'virtual:sources'
+import { SECTIONS, hrefOf, hrefOfName, pagesIn, slugOf } from './catalog.js'
 
 const PAGES = import.meta.glob('./content/*.md', { query: '?raw', import: 'default', eager: true })
 const DEMOS = import.meta.glob('./examples/*/*.jsx', { eager: true })
@@ -15,7 +16,7 @@ export function pageOf(name) {
   const demo = (id) => {
     const path = `./examples/${slug}/${id}.jsx`
     if (!DEMOS[path]) return null
-    return { id, title: DEMOS[path].title, text: DEMOS[path].text, fill: DEMOS[path].fill, height: DEMOS[path].height, Demo: DEMOS[path].default, code: CODE[path].replace(/^export const (title|text|fill|height) = .*\n+/gm, '').trim() }
+    return { id, title: DEMOS[path].title, text: DEMOS[path].text, fill: DEMOS[path].fill, height: DEMOS[path].height, Demo: DEMOS[path].default, source: sources[`${slug}/${id}`], code: CODE[path].replace(/^export const (title|text|fill|height) = .*\n+/gm, '').trim() }
   }
   return {
     name,
@@ -31,6 +32,9 @@ export function pageOf(name) {
     props: parts.map((part) => ({ part, rows: props[part] ?? [] })).filter((p) => p.rows.length),
   }
 }
+
+/** The parts a file draws that have a page here, without the page it is shown on. */
+export const drawnIn = (code, title) => [...new Set([...code.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/<([A-Z]\w*)/g)].map((m) => m[1]))].filter((n) => n !== title && hrefOfName(n)).sort()
 
 /** A frontmatter list, written as `[a, b]` or as lines. */
 const listOf = (v) => (typeof v === 'string' && /^\[.*\]$/.test(v.trim()) ? v.trim().slice(1, -1).split(',').map((x) => x.trim()).filter(Boolean) : [].concat(v || []))
@@ -54,11 +58,10 @@ export function tiesOf(name, group) {
   ].filter(([, names]) => names.length)
 }
 
-/** Everything the site's search finds: the sections, the pages and every example on them. */
 const listed = new Set()
-export const SEARCH = SECTIONS.flatMap((s) => [
+const FOUND = SECTIONS.flatMap((s) => [
   { id: s.id, title: s.label, space: s.id, category: 'Section', href: s.path },
-  ...pagesIn(s).filter(({ name }) => !listed.has(name) && listed.add(name)).flatMap(({ name, group }) => {
+  ...pagesIn(s).filter(({ name }) => !s.components || (!listed.has(name) && listed.add(name))).flatMap(({ name, group }) => {
     const href = hrefOf(s, name)
     const base = { id: `${s.id}-${slugOf(name)}`, title: name, space: s.id, category: group, href }
     if (!s.components) return [base]
@@ -70,6 +73,9 @@ export const SEARCH = SECTIONS.flatMap((s) => [
     ]
   }),
 ])
+
+/** Everything the site's search finds: the sections and the pages, then every example, so of two equal titles the page comes first. */
+export const SEARCH = [...FOUND.filter((r) => r.category !== 'Examples'), ...FOUND.filter((r) => r.category === 'Examples')]
 
 const cell = (text) => String(text ?? '').replace(/\|/g, '\\|')
 const fence = (lang, code) => `\`\`\`${lang}\n${code}\n\`\`\``

@@ -21,13 +21,13 @@ What a star means, and where the canon threshold comes from.
 
 | ★ | Rule |
 |---|---|
-| **5** | the file's only KOL component import, used 3+ times — a near-copy or thin wrapper |
+| **5** | the file's only KOL component import, used 3+ times: a near-copy or thin wrapper |
 | **4** | imported and used 3+ times |
 | **3** | imported, used once or twice |
 | **2** | a namespaced class or token used 3+ times |
 | **1** | used once |
 
-Five 1★ dependents are not one 5★ dependent — a bare count cannot tell a near-copy
+Five 1★ dependents are not one 5★ dependent: a bare count cannot tell a near-copy
 that breaks from a page that loses one element.
 
 **Hand-rated 2026-08-01: 9 of 9 sampled edges agreed with the rule** (four 5★, three
@@ -43,10 +43,10 @@ const median = weights[Math.floor(weights.length / 2)]
 const threshold = Math.max(median * 3, 2)
 ```
 
-**A multiple of the median, not a constant** — so the bar moves with the repo instead
+**A multiple of the median, not a constant**, so the bar moves with the repo instead
 of ageing into a lie.
 
-> ⚠ This is transcribed in **two** places — `scripts/validate-references.mjs:57-59`
-> and `showcase/src/pages/References.jsx:60-62`. They agree today. Two
+> ⚠ This is transcribed in **two** places: `scripts/validate-references.mjs:57-59`
+> and the old showcase's `pages/References.jsx:60-62`. They agree today. Two
 > hand-maintained sources always drift, which is this repo's own standing rule and
 > the documented cause of the `.text-fg-*` vs `--kol-fg-*` duplication.

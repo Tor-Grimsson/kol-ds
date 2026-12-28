@@ -51,19 +51,19 @@ export function TabsTrack({ tabs = [], value, onChange, size = 'xs', className =
 }
 
 /**
- * TabsRow — Tabs that switch what a page shows. A row of tabs that switches what a page shows, with the one you are on lit.
+ * TabsRow: Tabs that switch what a page shows. A row of tabs that switches what a page shows, with the one you are on lit.
  *
  * @param {Array}                                        tabs                     `{ id, label, icon }` for each; `value` works in place of `id`
  * @param {string}                                       value                    the tab you are on
  * @param {Function}                                     onChange                 `(id) => void`, on a press or an arrow key
- * @param {'underline'|'chip'|'text'|'track'}            [variant='underline']    a line under the lit tab, a fill on it, bright text, or a track with the lit tab inside
+ * @param {'underline'|'chip'|'text'|'track'|'cell'}     [variant='underline']    a line under the lit tab, a fill on it, bright text, a track with the lit tab inside, or `cell`: filled cells sharing the width, each an icon over its word, the lit one on the ground behind the row
  * @param {string|number}                                [size]                   `chip` the control height, `text` the text size, `track` `sm` or `md`; `md` on `underline` and `text` sets the words at the control's text step
  * @param {'mono'|'sans'|'mono-light'}                   [type='mono']            `underline`: the tabs' type
  * @param {boolean}                                      [filled=false]           `chip`: every chip shows its fill at rest
  * @param {boolean}                                      [tracked=false]          `text`: wider letter spacing
  * @param {'scroll'|'wrap'}                              [overflow='scroll']      a row too wide scrolls sideways, or breaks onto a second line
  * @param {boolean}                                      [choice=false]           `track`: a choice between options, not tabs
- * @param {boolean}                                      [fill]                   `track`: the tabs share the width
+ * @param {boolean}                                      [fill]                   `track` and `underline`: the tabs share the width
  * @param {ElementType}                                  [iconComponent]          your own icon in place of KOL's, given `{ name, size, className }`
  * @param {string}                                       [ariaLabel]              the name of the row
  * @param {string}                                       [className]              extra classes
@@ -73,9 +73,10 @@ export default function TabsRow({ tabs: raw = [], value, onChange, variant, look
   const tabs = raw.map((t) => ({ ...t, id: t.id ?? t.value }))
   const look = variant ?? lookLegacy ?? 'underline'
   const wrap = overflow === 'wrap'
+  if (look === 'cell') return <CellTabs tabs={tabs} value={value} onChange={onChange} ariaLabel={ariaLabel} iconComponent={iconComponent} className={className} />
   if (look === 'chip') return <Overflow mode={overflow} value={value}><ChipTabs tabs={tabs} value={value} onChange={onChange} size={size ?? 'xs'} filled={filled} ariaLabel={ariaLabel} className={`${wrap ? 'flex-wrap ' : ''}${className ?? ''}`} /></Overflow>
   if (look === 'text') return <Overflow mode={overflow} value={value}><TextTabs tabs={tabs} value={value} onChange={onChange} size={size ?? 14} tracked={tracked} className={`${wrap ? 'flex-wrap gap-y-2 ' : ''}${className ?? 'gap-6'}`} style={style} /></Overflow>
-  return <Overflow mode={overflow} value={value}><UnderlineTabs tabs={tabs} value={value} onChange={onChange} wrap={wrap} type={type ?? 'mono'} size={size} iconComponent={iconComponent} /></Overflow>
+  return <Overflow mode={overflow} value={value}><UnderlineTabs tabs={tabs} value={value} onChange={onChange} wrap={wrap} type={type ?? 'mono'} size={size} fill={fill} iconComponent={iconComponent} /></Overflow>
 }
 
 function Overflow({ mode, value, children }) {
@@ -130,7 +131,34 @@ function TextTabs({ tabs, value, onChange, size, tracked, className, style }) {
   )
 }
 
-function UnderlineTabs({ tabs, value, onChange, wrap, type, size, iconComponent: Glyph = IconLoader }) {
+function CellTabs({ tabs, value, onChange, ariaLabel, className = '', iconComponent: Glyph = IconLoader }) {
+  const listRef = useRef(null)
+  const at = tabs.findIndex((t) => t.id === value)
+  const onKeyDown = (e) => {
+    if ((e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') || !tabs.length) return
+    e.preventDefault()
+    const next = ((at === -1 ? 0 : at) + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length
+    onChange?.(tabs[next].id)
+    listRef.current?.querySelectorAll('[role="tab"]')[next]?.focus()
+  }
+  return (
+    <div ref={listRef} role="tablist" aria-label={ariaLabel} onKeyDown={onKeyDown} className={`kol-tabs-cell flex w-full items-stretch ${className}`.trim()}>
+      {tabs.map((t, i) => {
+        const on = t.id === value
+        return (
+          <ButtonBase key={t.id} role="tab" aria-selected={on} data-active={on || undefined} tabIndex={on || (at === -1 && i === 0) ? 0 : -1} hover={!on}
+            onClick={() => onChange?.(t.id)}
+            className={`kol-tabs-cell-tab kol-tab--md group flex min-w-0 flex-1 cursor-pointer flex-col items-center justify-center gap-1 px-2 py-2.5 whitespace-nowrap ${on ? 'bg-transparent text-oq-96' : 'bg-surface-primary text-oq-64 [--kol-press-hover-fg:var(--kol-oq-96)]'}`}>
+            {t.icon && <Glyph name={t.icon} size={24} className={on ? 'text-oq-96' : 'text-oq-64 kol-press-icon'} />}
+            <span className="min-w-0 max-w-full truncate">{t.label}</span>
+          </ButtonBase>
+        )
+      })}
+    </div>
+  )
+}
+
+function UnderlineTabs({ tabs, value, onChange, wrap, type, size, fill = false, iconComponent: Glyph = IconLoader }) {
   const md = type === 'sans' || type === 'mono-light'
   const listRef = useRef(null)
   const activeIdx = tabs.findIndex((t) => t.id === value)
@@ -146,7 +174,7 @@ function UnderlineTabs({ tabs, value, onChange, wrap, type, size, iconComponent:
 
   return (
     <div className={`flex items-stretch gap-4 ${wrap ? 'min-h-10' : 'h-10'}`}>
-      <div ref={listRef} role="tablist" onKeyDown={onKeyDown} className={`flex items-stretch ${md ? 'gap-6' : 'gap-4'}${wrap ? ' flex-wrap gap-y-1' : ''}`}>
+      <div ref={listRef} role="tablist" onKeyDown={onKeyDown} className={`flex items-stretch ${fill ? 'w-full' : md ? 'gap-6' : 'gap-4'}${wrap ? ' flex-wrap gap-y-1' : ''}`}>
         {tabs.map((t, i) => {
           const isActive = t.id === value
           return (
@@ -159,7 +187,7 @@ function UnderlineTabs({ tabs, value, onChange, wrap, type, size, iconComponent:
               hover={!isActive}
               onClick={() => onChange?.(t.id)}
               className={[
-                `group ${md ? `${type === 'sans' ? 'kol-tab-sans' : 'kol-tab-mono-light'} kol-sans-body-02 font-light gap-2.5 border-b` : `${size === 'md' ? 'kol-tab--md' : 'kol-mono-12'} gap-2 border-b-2`} flex items-center cursor-pointer`,
+                `group ${md ? `${type === 'sans' ? 'kol-tab-sans' : 'kol-tab-mono-light'} kol-sans-body-02 font-light gap-2.5 border-b` : `${size === 'md' ? 'kol-tab--md' : 'kol-mono-12'} gap-2 border-b-2`} flex items-center cursor-pointer${fill ? ' min-w-0 flex-1 justify-center px-2 whitespace-nowrap' : ''}`,
                 isActive
                   ? 'text-oq-96 border-fg'
                   : 'text-oq-48 [--kol-press-hover-fg:var(--kol-oq-80)] border-transparent',

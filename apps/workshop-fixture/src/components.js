@@ -13,7 +13,7 @@ const size = { name: 'size', type: "'xs' | 'sm' | 'md' | 'lg'", default: "'md'",
 
 export const COMPONENTS = [
   c('Button', 'Atoms', 'action', 'The one button: primary, outline, ghost.', ['pattern/action'], [size, { name: 'variant', type: "'primary' | 'outline' | 'ghost'", default: "'primary'", description: 'Fill' }]),
-  c('IconButton', 'Atoms', 'action', 'A button that is only a glyph — always carries a tooltip.', ['pattern/action', 'domain/icons'], [size, { name: 'label', type: 'string', default: '—', description: 'The tooltip and the aria-label' }]),
+  c('IconButton', 'Atoms', 'action', 'A button that is only a glyph. It always carries a tooltip.', ['pattern/action', 'domain/icons'], [size, { name: 'label', type: 'string', default: 'none', description: 'The tooltip and the aria-label' }]),
   c('Input', 'Atoms', 'input', 'Single-line text input on the control shell.', ['pattern/input'], [size, { name: 'placeholder', type: 'string', default: "''", description: 'Hint text' }]),
   c('Textarea', 'Atoms', 'input', 'Multi-line input that grows with its content.', ['pattern/input']),
   c('Label', 'Atoms', 'input', 'The name above a field.', ['pattern/input']),
@@ -22,7 +22,7 @@ export const COMPONENTS = [
   c('Icon', 'Atoms', 'display', 'Renders a glyph from the one set by name.', ['domain/icons']),
   c('Avatar', 'Atoms', 'display', 'A person as an image or initials.', ['pattern/display']),
   c('Toggle', 'Atoms', 'input', 'An on/off switch.', ['pattern/input']),
-  c('Tooltip', 'Molecules', 'overlay', 'The design-system tooltip — never the browser title.', ['pattern/overlay']),
+  c('Tooltip', 'Molecules', 'overlay', 'The design-system tooltip, never the browser title.', ['pattern/overlay']),
   c('SearchInput', 'Molecules', 'input', 'Input with a search glyph and a clear button.', ['pattern/input', 'domain/search']),
   c('LabeledField', 'Molecules', 'input', 'A label, a control and a hint, aligned.', ['pattern/input']),
   c('SegmentedToggle', 'Molecules', 'input', 'Two to five exclusive options in one strip.', ['pattern/input']),

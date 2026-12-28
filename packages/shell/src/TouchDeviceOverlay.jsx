@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 
 const STORAGE_KEY = 'kol-touch-warning-dismissed'
 
-/** useTouchPrimary — true on a coarse-pointer device (live). */
+/** useTouchPrimary: true on a coarse-pointer device (live). */
 export function useTouchPrimary() {
   const [coarse, setCoarse] = useState(false)
   useEffect(() => {
@@ -17,13 +17,13 @@ export function useTouchPrimary() {
 }
 
 /**
- * TouchDeviceOverlay — A desktop-recommended note on touch devices. "Desktop recommended", once, on a touch-primary device
- * (kol-monitor's overlay, promoted 2026-08-27 — ShellHomeSystem; `AppShell
+ * TouchDeviceOverlay: A desktop-recommended note on touch devices. "Desktop recommended", once, on a touch-primary device
+ * (kol-monitor's overlay, promoted 2026-08-27: ShellHomeSystem; `AppShell
  * touch="overlay"` mounts it). Dismissal is remembered in localStorage.
  *
  * @param {string} appName   the sentence's subject ("Monitor is built for mouse and keyboard…")
  * @param {string} message   override the sentence whole
- * @param {boolean} force    show it whatever the pointer and whatever was dismissed — for a preview
+ * @param {boolean} force    show it whatever the pointer and whatever was dismissed, for a preview
  *                           or a settings "show it again"; dismissing a forced note stores nothing
  */
 export default function TouchDeviceOverlay({ appName = 'This app', message, force = false }) {
@@ -43,7 +43,7 @@ export default function TouchDeviceOverlay({ appName = 'This app', message, forc
       <div className="bg-surface-primary border border-oq-08" style={{ width: 360, borderRadius: 4, padding: '20px 20px 16px', display: 'flex', flexDirection: 'column', gap: 12 }}>
         <div className="kol-helper-14 text-fg-96">Desktop recommended</div>
         <div className="kol-mono-12 text-fg-64">
-          {message ?? `${appName} is built for mouse and keyboard — drag, tweak and use keyboard shortcuts. Touch input isn't supported yet.`}
+          {message ?? `${appName} is built for mouse and keyboard: drag, tweak and use keyboard shortcuts. Touch input isn't supported yet.`}
         </div>
         <button type="button" onClick={dismiss} className="kol-helper-12 text-fg-96 bg-fg-08 border border-oq-08 cursor-pointer" style={{ padding: '8px 12px', borderRadius: 4, marginTop: 4, alignSelf: 'flex-end' }}>
           Continue anyway

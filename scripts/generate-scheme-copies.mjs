@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * generate-scheme-copies.mjs — each theme block is written once; its copy for the system's setting is generated.
+ * generate-scheme-copies.mjs: each theme block is written once; its copy for the system's setting is generated.
  *
  *   node scripts/generate-scheme-copies.mjs           rewrite every copy in kol-theme from its source (pnpm scheme-copies)
  *   node scripts/generate-scheme-copies.mjs --check   exit 1 when a copy is not what its source gives (pnpm validate:scheme-copies)
@@ -80,7 +80,7 @@ const stale = all.filter((c) => c.stale)
 const total = all.reduce((n, c) => n + c.count, 0)
 if (CHECK) {
   for (const c of stale) console.log(`  packages/theme/${c.name}`)
-  if (stale.length) { console.log(`\nscheme copies: ${stale.length} file(s) out of date — run pnpm scheme-copies`); process.exit(1) }
+  if (stale.length) { console.log(`\nscheme copies: ${stale.length} file(s) out of date, run pnpm scheme-copies`); process.exit(1) }
   console.log(`scheme copies: ${total} in ${all.length} files, all current`)
 } else {
   for (const c of stale) writeFileSync(c.file, c.next)

@@ -1,8 +1,8 @@
 import { Button } from '@kolkrabbi/kol-component'
 
-/* taxonomy-ok: organism — a whole page: the head (Back, the name, its line), the sections, the actions and the preview */
+/* taxonomy-ok: organism, a whole page: the head (Back, the name, its line), the sections, the actions and the preview */
 /**
- * CatalogFile — One file's own page in a catalog. one file's own page in a catalog, the page a `CatalogPage` card opens, from kol-fxr's
+ * CatalogFile: One file's own page in a catalog. one file's own page in a catalog, the page a `CatalogPage` card opens, from kol-fxr's
  * `editor/library/LibraryFile.jsx` (kol-ds-ui plan-2026-12-09-fxr-forks-home 3.6): Back, the `title`, the `subtitle`;
  * the `actions` beside the name; then a rule, the `sections` down the left and the `preview` in a well beside them.
  * Without `sections` the page is the head alone (a file not found). Every word is the host's. Other props (a data

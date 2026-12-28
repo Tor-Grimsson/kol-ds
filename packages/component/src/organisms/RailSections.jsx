@@ -14,9 +14,9 @@ import { Tooltip } from '../utilities/Popover.jsx'
 import { onSum } from '../hooks/sum.js'
 import {LabeledControlSection } from './SettingsPanel.jsx'
 
-/* taxonomy-ok: organism — an editor right rail's sections (Position, Layout, Appearance) and their small parts */
+/* taxonomy-ok: organism, an editor right rail's sections (Position, Layout, Appearance) and their small parts */
 /**
- * RailSections — the sections an editor's right rail draws for a selection, and the small parts they share, from
+ * RailSections: the sections an editor's right rail draws for a selection, and the small parts they share, from
  * kol-fxr's `editor/shell/properties/Sections.jsx` and `parts.jsx` (kol-ds-ui plan-2026-12-09-fxr-forks-home 3.17), word
  * for word. Design 149:26890: Position, Layout, Appearance, the selection head's actions, a paint row that is
  * not a solid, and the stroke's line. The host hands in every value and every write; a control whose write is left out

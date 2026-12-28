@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /**
- * generate-lookups.mjs — the lookup pages, read out of the CSS.
+ * generate-lookups.mjs: the lookup pages, read out of the CSS.
  *
  * WHY THIS IS GENERATED. kol-website carries three hand-written cheat sheets
  * (`02-colors-cheat-sheet.md` et al). They were last touched 2025-11-08 and are
- * still tagged `project/kol-monorepo` — they describe a design system from
+ * still tagged `project/kol-monorepo`: they describe a design system from
  * before this repo existed, and the user reads them as current. A hand-written
  * table of 200 values has exactly one failure mode and it is guaranteed.
  *
@@ -12,7 +12,7 @@
  * CSS at build time; the prose around them is hand-written and lives in the
  * PREAMBLE map below. Re-run after any token change:  pnpm lookups
  *
- * A parse that finds nothing throws rather than emitting an empty table — a
+ * A parse that finds nothing throws rather than emitting an empty table: a
  * silently short lookup is worse than none.
  */
 import { readFileSync, writeFileSync, existsSync } from 'node:fs'
@@ -31,7 +31,7 @@ const datesOf = (f, fallback) => {
 }
 
 const need = (arr, what) => {
-  if (!arr.length) throw new Error(`generate-lookups: parsed 0 ${what} — the CSS shape changed`)
+  if (!arr.length) throw new Error(`generate-lookups: parsed 0 ${what}: the CSS shape changed`)
   return arr
 }
 
@@ -87,7 +87,7 @@ related:
 ${related.map((r) => `  - "${r}"`).join('\n')}
 ---
 
-> **Generated** by \`pnpm lookups\` from the theme CSS — every value below is
+> **Generated** by \`pnpm lookups\` from the theme CSS: every value below is
 > parsed, never typed. Edit the token, re-run, do not hand-edit this file.
 ` }
 
@@ -119,7 +119,7 @@ const uiDark = blockVars(base, ':root[data-theme="dark"],\n:root.dark,\n.dark')
 const uiState = need(
   Object.keys(uiRoot).filter((k) => k.startsWith('--ui-')),
   'ui-state tokens',
-).map((k) => [`\`${k}\``, `\`${uiDark[k] ?? '—'}\``, `\`${resolveColour(uiRoot[k])}\``])
+).map((k) => [`\`${k}\``, `\`${uiDark[k] ?? 'none'}\``, `\`${resolveColour(uiRoot[k])}\``])
 
 const accents = need(
   Object.entries(blockVars(color, ':root {')).filter(([k]) => k.startsWith('--kol-accent-')),
@@ -137,7 +137,7 @@ out('11-color-lookup.md', fm('11-color-lookup.md',
 ) + `
 # Color lookup
 
-Hue and surface values. **Ink weight is not here** — the \`fg-*\` / \`oq-*\`
+Hue and surface values. **Ink weight is not here**: the \`fg-*\` / \`oq-*\`
 ladders and the eight ink roles live in [[10-opacity|opacity]], because they are
 neutral ink at a strength rather than colour.
 
@@ -190,17 +190,17 @@ const roles = theme('kol-type-roles.css')
 const rampTok = {}
 for (const m of typo.matchAll(/(--kol-ramp-[\w-]+):\s*([\d.]+px)/g)) rampTok[m[1]] = m[2]
 const ramp = (v) => v?.replace(/var\((--kol-ramp-[\w-]+)\)/g, (all, k) => rampTok[k] ?? all)
-const leading = (p) => { const lh = ramp(p['line-height']); return lh && lh === ramp(p['font-size']) ? '1' : lh ?? '—' }
-const tracking = (v) => v?.replace(/^calc\((\S+) \+ var\(--kol-tracking-\d+, 0px\)\)$/, '$1') ?? '—'
+const leading = (p) => { const lh = ramp(p['line-height']); return lh && lh === ramp(p['font-size']) ? '1' : lh ?? 'none' }
+const tracking = (v) => v?.replace(/^calc\((\S+) \+ var\(--kol-tracking-\d+, 0px\)\)$/, '$1') ?? 'none'
 const steps = (o) => bySize(o).map(([s, p]) => `${s.match(/\d+/)[0]} ${p['font-size'].match(/ramp-size-(\w+)/)[1].toUpperCase()}`).join(', ')
 const typeRow = (sel, p) => [
   `\`${sel}\``,
   `\`${(p['font-family'] || 'inherit').replace(/var\(--kol-font-family-([\w-]+)\)/, '$1')}\``,
-  p['font-size'] ? `\`${ramp(p['font-size']).replace(/var\(--kol-text-([\w-]+)\)/, '$1')}\`` : '—',
+  p['font-size'] ? `\`${ramp(p['font-size']).replace(/var\(--kol-text-([\w-]+)\)/, '$1')}\`` : 'none',
   leading(p),
-  p['font-weight'] ?? '—',
+  p['font-weight'] ?? 'none',
   tracking(p['letter-spacing']),
-  p['text-transform'] ?? '—',
+  p['text-transform'] ?? 'none',
 ]
 const cols = ['Class', 'Family', 'Size', 'Line height', 'Weight', 'Tracking', 'Transform']
 
@@ -254,16 +254,16 @@ ${table(cols, need(Object.entries(sans), 'sans classes').map(([s, p]) => typeRow
 ## Roles
 
 ${table(cols, need(Object.entries(roleCls), 'role classes').map(([s, p]) => typeRow(s, p)))}
-| \`.kol-hw-label\` | \`mono\` (kolbox: the ui label font) | \`8px\` (kolbox 11) | 1 | 500 | — | — |
-| \`.kol-hw-tip\` | \`mono\` (kolbox: the ui label font) | \`10px\` (kolbox 11) | 1 | 500 | — | — |
-| \`.kol-hw-head\` | \`mono\` (kolbox: the ui section font) | \`12px\` (kolbox 11) | 1 | 500 | — | — |
-| \`.kol-hw-read\` | \`mono\` (kolbox: the ui value font) | \`10px\` | the mono step's | 400 | — | — |
+| \`.kol-hw-label\` | \`mono\` (kolbox: the ui label font) | \`8px\` (kolbox 11) | 1 | 500 | none | none |
+| \`.kol-hw-tip\` | \`mono\` (kolbox: the ui label font) | \`10px\` (kolbox 11) | 1 | 500 | none | none |
+| \`.kol-hw-head\` | \`mono\` (kolbox: the ui section font) | \`12px\` (kolbox 11) | 1 | 500 | none | none |
+| \`.kol-hw-read\` | \`mono\` (kolbox: the ui value font) | \`10px\` | the mono step's | 400 | none | none |
 
 The \`.kol-doc-*\` values above are the doc half only. Their \`.kol-prose\` twins (code block, inline code, table, table head, caption, footer), every \`.kol-prose\` and \`.kol-prose-*\` class and the \`.kol-sheet\` rules take size and line height from the [[15-type-ramp|type ramp]], one step per role as listed in [[17-type-sets|type sets]] (since 2026-11-14).
 
 ## Size tokens
 
-Mobile values. Display and \`heading-01\` step up at 768 and 1280 — see
+Mobile values. Display and \`heading-01\` step up at 768 and 1280, see
 \`kol-typography.css\`.
 
 ${table(['Token', 'Mobile'], need(Object.entries(scaleTok), 'type tokens').map(([k, v]) => [`\`${k}\``, `\`${v}\``]))}
@@ -295,7 +295,7 @@ const FLIP = {
 }
 const famRows = need(Object.keys(famStops).sort(), 'ladder families').map((f) => {
   const st = [...famStops[f]].sort((a, b) => a - b)
-  return [`\`${f}-*\`${retiredFams.has(f) ? RETIRED : ''}`, st.length, FLIP[f] ?? '—', f.startsWith('--kol-oq') ? 'opaque' : 'translucent',
+  return [`\`${f}-*\`${retiredFams.has(f) ? RETIRED : ''}`, st.length, FLIP[f] ?? 'none', f.startsWith('--kol-oq') ? 'opaque' : 'translucent',
           `\`${String(st[0]).padStart(2, '0')}\`…\`${st.at(-1)}\``]
 })
 
@@ -337,10 +337,10 @@ ${table(['Family', 'Stops', 'Flips toward', 'Kind', 'Range'], famRows)}
 
 ## Utilities
 
-\`bg-\` · \`text-\` · \`border-\` on every family and stop, plus \`hover:\`
+\`bg-\`, \`text-\`, \`border-\` on every family and stop, plus \`hover:\`
 variants on the standard and inverse tiers:
 
-${utilFams.map((f) => `\`${f}-*\``).join(' · ')}
+${utilFams.map((f) => `\`${f}-*\``).join(', ')}
 `)
 
 const atoms = theme('kol-components-atoms.css')
@@ -384,12 +384,12 @@ const segH = Object.fromEntries(SIZES.map((s) => {
   return [s, m ? px(m[1]) : null]
 }))
 
-const row = (name, o) => [name, ...SIZES.map((s) => (o[s] == null ? '—' : `**${o[s]}**`))]
+const row = (name, o) => [name, ...SIZES.map((s) => (o[s] == null ? 'none' : `**${o[s]}**`))]
 const ladders = readFileSync(join(root, 'packages/component/src/hooks/glyphLadders.js'), 'utf8')
 const glyph = (n) => {
   const m = ladders.match(new RegExp(`export const ${n} = \\{([^}]*)\\}`))
   const o = Object.fromEntries([...m[1].matchAll(/(\w+):\s*(\d+)/g)].map((x) => [x[1], x[2]]))
-  return [n, ...SIZES.map((s) => o[s] ?? '—')]
+  return [n, ...SIZES.map((s) => o[s] ?? 'none')]
 }
 
 const mismatched = SIZES.filter((s) =>
@@ -405,7 +405,7 @@ out('09-size-lookup.md', fm('09-size-lookup.md',
 # Size lookup
 
 **A size is a HEIGHT**, and every control family hits the same number at the
-same size — so a Button, a Dropdown and an Input in one row are one box (user
+same size, so a Button, a Dropdown and an Input in one row are one box (user
 ruling 2026-09-03: *"xs sm md and lg all have height in pixels that has to
 match"*).
 
@@ -422,7 +422,7 @@ ${table(['Family', ...SIZES], [
 ])}
 
 ${mismatched.length
-  ? `> ⚠️ **MISMATCH at ${mismatched.join(', ')}** — the families disagree. One height per size is the law; see the control chrome page.`
+  ? `> ⚠️ **MISMATCH at ${mismatched.join(', ')}**: the families disagree. One height per size is the law; see the control chrome page.`
   : '> ✅ All families agree at all four sizes.'}
 
 ## Derivation
@@ -436,7 +436,7 @@ ${table(['Size', 'Padding', 'Type', 'Line height', '+ ring', '= height'],
 ## Glyphs
 
 Glyphs are their own scale and never follow the box. \`iconSize\` overrides
-either ladder and is almost always a mistake — change the size, not the glyph.
+either ladder and is almost always a mistake: change the size, not the glyph.
 
 ${table(['Ladder', ...SIZES], [glyph('SOLO'), glyph('ADJACENT'), glyph('INDICATOR'), glyph('INSET')])}
 `)
@@ -449,23 +449,23 @@ const toneVars = (name) => {
 }
 const neutralTok = {}
 for (const m of base.matchAll(/(--kol-neutral-\d+):\s*(#[0-9A-Fa-f]{3,8})/g)) neutralTok[m[1]] = m[2]
-const FILLED = ['sunken', 'secondary', 'primary', 'grey', 'inverted']
+const FILLED = ['sunken', 'secondary', 'primary', 'inverted']
 const UNFILLED = ['outline', 'ghost']
 const resolve = (v, map) => {
   const tok = /^var\((--kol-surface-[\w-]+)\)$/.exec(v)?.[1]
   const hex = (x) => x?.replace(/^var\((--kol-neutral-\d+)\)$/, (all, k) => neutralTok[k] ?? all)
-  return tok && map[tok] ? `\`${hex(map[tok])}\`` : '—'
+  return tok && map[tok] ? `\`${hex(map[tok])}\`` : 'none'
 }
 const toneRow = (name) => {
   const v = toneVars(name)
   if (!v['--kol-tone-bg']) throw new Error(`generate-lookups: no --kol-tone-bg for .kol-tone-${name}`)
   const bg = v['--kol-tone-bg']
-  return [`\`kol-tone-${name}\``, `\`${bg}\``, resolve(bg, dark), resolve(bg, light), `\`${v['--kol-tone-fg'] ?? '—'}\``]
+  return [`\`kol-tone-${name}\``, `\`${bg}\``, resolve(bg, dark), resolve(bg, light), `\`${v['--kol-tone-fg'] ?? 'none'}\``]
 }
 const TONE_COLS = ['Tone', 'Fill', 'Dark', 'Light', 'Ink']
 
 out('13-tone-lookup.md', fm('13-tone-lookup.md',
-  'Tone lookup', 'The seven control tones, ordered by depth',
+  'Tone lookup', 'The six control tones, ordered by depth',
   ['tone-lookup', 'tones-lookup', 'tone-values'],
   ['[[../03-components/05-control-chrome|control chrome]]', '[[11-color-lookup|color lookup]]', '[[10-opacity-lookup|opacity lookup]]'],
   ['packages/theme/kol-components-molecules.css', 'packages/theme/kol-base-tokens.css'],
@@ -474,10 +474,9 @@ out('13-tone-lookup.md', fm('13-tone-lookup.md',
 ) + `
 # Tone lookup
 
-A tone is the ground a control sits on — one \`kol-tone-*\` class on a wrapper tones
+A tone is the ground a control sits on: one \`kol-tone-*\` class on a wrapper tones
 every control inside it that passes no tone of its own. The rules are in
-[[../03-components/05-control-chrome|control chrome]] § Tone; the live visualiser is
-the showcase's \`/foundations/tones\`.
+[[../03-components/05-control-chrome|control chrome]] § Tone.
 
 ## Filled
 
@@ -491,7 +490,7 @@ ${table(TONE_COLS, FILLED.map(toneRow))}
 
 ## Unfilled
 
-No fill of their own — the control shows the ground through it.
+No fill of their own: the control shows the ground through it.
 
 ${table(TONE_COLS, UNFILLED.map(toneRow))}
 `)

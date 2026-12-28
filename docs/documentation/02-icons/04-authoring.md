@@ -3,7 +3,7 @@ title: Authoring an icon
 type: reference
 status: active
 created: 2026-08-01
-updated: 2026-12-06
+updated: 2026-12-28
 description: How to draw an icon
 tags:
   - domain/iconography
@@ -34,6 +34,10 @@ The rules for the iconset file (`iconset--kol-ds-ui`), set 2026-11-28; code take
 
 Every meaning a drawing stands for is a tag on its one icon in `packages/icons/src/tags.json`: the slash is `line`, tagged slash, divide, ascii slash; undo is a tag on `corner-down-left`. An old or second name becomes an alias and hands its tags to the icon. Every icon carries at least three tags (gate `icon-tags` checks that none is untagged).
 
+An icon drawn for an app carries that app's name as a tag, the day it is drawn: the solids drawn for chess carry `chess`, so a search for the app finds its icons.
+
 ## Keyline guide
 
-The gallery's GRID toggle overlays the icon **keyline** (Material-style paint-by-numbers): dashed diagonals + three keyline rounded-rects + center circle on the 24×24 grid — yellow on dark, magenta on light. Shared component: `showcase/src/lib/icon-controls.jsx` (`KeylineBg` + the `SegGroup` BG · SIZE · GRID toggles) — consumed by the `/icons` v1 gallery.
+The Keylines switch on the showcase's Icons page (`pnpm showcase`, `/icons`) draws the keylines behind every tile, with the icon at 96. The drawing is `KeylineGuide` in kol-component (`packages/component/src/atoms/IconPlate.jsx`): the 24 grid's diagonals, the three keyline shapes (16 by 20, 18 by 18, 20 by 16) and the centre circle. Yellow on dark, magenta on light.
+
+The old showcase draws the same guide. Its gallery's GRID toggle overlays the icon **keyline** (Material-style paint-by-numbers): dashed diagonals + three keyline rounded-rects + center circle on the 24×24 grid, yellow on dark, magenta on light. Shared component: the old showcase's `lib/icon-controls.jsx` (`KeylineBg` + the `SegGroup` BG, SIZE, GRID toggles), consumed by the `/icons` v1 gallery.

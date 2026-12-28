@@ -4,10 +4,10 @@ import { kitSections } from '../lib/kitSections.jsx'
 import { KIT_PAGES, readKitOptions } from '../lib/kitOptions.js'
 
 /**
- * Whole-kit preview — stacks the application kit (Cover → Resume → Cover Letter
+ * Whole-kit preview: stacks the application kit (Cover → Resume → Cover Letter
  * → Portfolio → Let's talk) in the plain ink-on-white look the PDF export
  * produces (`scripts/export-kit.sh --v2`). The section components are reused
- * verbatim — data drives them — so this preview never drifts from the source.
+ * verbatim: data drives them, so this preview never drifts from the source.
  *
  * Two modes, the two `kit` treatments (/resume/t/kit-continuous, /resume/t/kit-a4):
  *   - 'continuous': each section on an A4-width sheet that grows for its content.

@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "description": "The media product, run as a real app over a fake mutable tree. Never published — apps/* proves function before anything consumes it.",
+  "description": "The media product, run as a real app over a fake mutable tree. Never published, apps/* proves function before anything consumes it.",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

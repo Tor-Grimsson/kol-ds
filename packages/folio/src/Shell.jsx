@@ -20,7 +20,7 @@ export function useIsDocument() {
 }
 
 /**
- * Shell — Folio's frame around every route: the switcher on every screen but Home, the main menu its mark opens, and
+ * Shell: Folio's frame around every route: the switcher on every screen but Home, the main menu its mark opens, and
  * search, settings and the shortcuts, once. A screen puts its own menus in the main menu through `useShell().menus`.
  */
 export default function Shell() {

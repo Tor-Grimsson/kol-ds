@@ -3,8 +3,8 @@ title: Apps
 type: index
 status: active
 created: 2026-12-15
-updated: 2026-12-15
-description: A page for every app and feature
+updated: 2026-12-28
+description: The stations, and a page for every feature
 tags:
   - domain/compositions
   - domain/app-shell
@@ -12,9 +12,30 @@ related:
   - "[[../INDEX|KOL documentation]]"
   - "[[../04-compositions/29-chassis|Chassis]]"
   - "[[../04-compositions/30-search-system|Search system]]"
+  - "[[../10-products/02-chassis/INDEX|Chassis product]]"
+  - "[[../10-products/02-chassis/01-overview|Chassis overview]]"
+  - "[[06-monitor/INDEX|Monitor]]"
+  - "[[07-showcase/INDEX|Showcase]]"
+  - "[[../10-products/08-docs/01-overview|Docs overview]]"
+  - "[[../../operations/07-apps-tier/01-tier-rules|Tier rules]]"
 ---
 
 # Apps
+
+An app here is a local dev station: the place where a part is tested as it is really used, and where other repos look to see where a thing lives. A part many repos use has a station here. A part one repo uses lives in that repo.
+
+## Stations
+
+| Station | What is tested there | Command | Port | Repos that use it |
+|---|---|---|---|---|
+| `apps/showcase` | Every part, with its code: [[07-showcase/01-showcase\|Showcase app]] | `pnpm showcase` | 5171 | Every KOL repo |
+| `apps/media` | The media library: [[04-media/01-media-library\|Media library]] | `pnpm media` | 5218 | kol-website, kol-branding, kol-fxr, kol-monitor |
+| `apps/layouts` | The app and site frames, `AppShell`, `AppHub`, `AppStudio`, `SiteLayout`, `ShellLayout` and `WebsiteLayout`, and the [[05-tools/01-tool-pages\|tool pages]] | `pnpm layouts` | 5212 | kol-branding, kol-mirror, kol-website |
+| `apps/folio` | The [[../04-compositions/29-chassis\|Chassis]], through [[01-folio/INDEX\|Folio]], with Docs as one of its places | `pnpm folio` | 5217 | Folio: kol-website, kol-fxr (the writer). The Chassis: kol-fxr, kol-chess, kol-monitor. Docs in it: kol-chess |
+| `apps/metric` | The dashboards: [[03-dashboard/01-building-one\|Building one]] | `pnpm metric` | 5173 | kol-website, kol-chess |
+| `apps/docs` | Docs by itself, `ReaderPage` with `DocsRail`: [[../04-compositions/27-docs-set\|Docs set]] | `pnpm docs:dev` | 5220 | None yet |
+
+A port that is taken moves to the next free one; the command prints it. The folders ending in `-fixture` hold made-up data for the stations and do not run. How an app is wired is on [[../../operations/07-apps-tier/01-tier-rules|Tier rules]].
 
 Every app that stands in the [[../04-compositions/29-chassis|Chassis]], a page for each feature. A page has the same parts in the same order, so a new one is filled in and not designed: the shape is `app page` in `.kol/docs-framework/02-archetypes.md`.
 
@@ -30,19 +51,13 @@ Every app that stands in the [[../04-compositions/29-chassis|Chassis]], a page f
 | Folio | Print | [[01-folio/06-print\|Print]] |
 | Folio | Workbox | [[01-folio/07-workbox-place\|Workbox]] |
 | Folio | Settings | [[01-folio/08-settings\|Settings]] |
-| Folio | Dashboard, Studio, Prints, Records, Tools | [[01-folio/09-host-pages\|Host pages]] |
+| Folio | Dashboard, Studio, Prints, Records, Tools, Docs | [[01-folio/09-host-pages\|Host pages]] |
 | Folio | none | [[01-folio/10-design-reference\|Design reference]] |
-| Chess | Home | [[02-chess/01-chess-home\|Chess home]] |
-| Chess | Games | [[02-chess/02-games\|Games]] |
-| Chess | Board | [[02-chess/03-board\|Board]] |
-| Chess | Play | [[02-chess/04-play\|Play]] |
-| Chess | Database | [[02-chess/05-database\|Database]] |
-| Chess | Statistics | [[02-chess/06-statistics\|Statistics]] |
-| Chess | Insights | [[02-chess/07-insights\|Insights]] |
-| Chess | The bot | [[02-chess/08-the-bot\|The bot]] |
 | Dashboard | none | [[03-dashboard/01-building-one\|Building one]] |
 | Media | none | [[04-media/01-media-library\|Media library]] |
 | Tools | none | [[05-tools/01-tool-pages\|Tool pages]] |
+| Showcase | none | [[07-showcase/01-showcase\|Showcase app]] |
+| Monitor | Home, Library, Create, Rack, Stage, Field, Media, Settings | [[06-monitor/01-monitor\|Monitor app]] |
 
 Places are the tiles of the app's switcher, as it writes them. `pnpm validate` reads the switchers and fails on a tile with no row here.
 
@@ -50,6 +65,15 @@ Places are the tiles of the app's switcher, as it writes them. `pnpm validate` r
 
 | App | What | Page in its own repo |
 |---|---|---|
+| chess | Home | `kol-chess/docs/documentation/05-app/01-chess-home.md` |
+| chess | Games | `kol-chess/docs/documentation/05-app/02-games.md` |
+| chess | Board | `kol-chess/docs/documentation/05-app/03-board.md` |
+| chess | Play | `kol-chess/docs/documentation/05-app/04-play.md` |
+| chess | Database | `kol-chess/docs/documentation/05-app/05-database.md` |
+| chess | Statistics | `kol-chess/docs/documentation/05-app/06-statistics.md` |
+| chess | Docs, Insights | `kol-chess/docs/documentation/05-app/07-insights.md` |
+| chess | Docs, The bot | `kol-chess/docs/documentation/05-app/08-the-bot.md` |
+| chess | The board and the parts round it | `kol-chess/docs/documentation/06-parts/INDEX.md` |
 | fxr | Home, folders, the library | `kol-fxr/docs/documentation/02-home-and-library/INDEX.md` |
 | fxr | The frame: rails, dock, menus, search, windows | `kol-fxr/docs/documentation/01-frame/INDEX.md` |
 | fxr | The editor | `kol-fxr/docs/documentation/04-editor/INDEX.md` |

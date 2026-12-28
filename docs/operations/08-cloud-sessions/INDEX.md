@@ -18,7 +18,7 @@ related:
 
 A cloud session is an agent running in a throwaway container on claude.ai, not on the iMac or
 the MBP. The repo is cloned fresh from GitHub when the container starts. Nothing on the local
-machines reaches it — no `~/.dotfiles`, no local skills, no `_tmp/`, no uncommitted work — and
+machines reaches it (no `~/.dotfiles`, no local skills, no `_tmp/`, no uncommitted work) and
 nothing it leaves outside git survives it.
 
 `LLM_RULES.md` is written for the local machines. Where it and this shelf disagree, **this shelf
@@ -35,8 +35,8 @@ agent commits and pushes to its own branch).
 
 - **Context:** `/agent-init` lives in `~/.dotfiles`, which the container does not have. Clone the
   public `Tor-Grimsson/.dotfiles` and run `claude/skills/agent-init/SKILL.md` by hand.
-- **Machine:** the container reports `x86_64`. That is not the iMac — say "cloud container".
-- **The report:** one line, "Context loaded." Nothing after it — no receipts, no flags, no summary.
+- **Machine:** the container reports `x86_64`. That is not the iMac: say "cloud container".
+- **The report:** one line, "Context loaded." Nothing after it, no receipts, no flags, no summary.
 - **Replies:** short. A yes/no question gets a yes or no.
 
 ## Ending

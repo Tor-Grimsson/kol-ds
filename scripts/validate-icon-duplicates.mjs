@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * validate-icon-duplicates.mjs — one drawing per idea (pnpm validate:icon-duplicates).
+ * validate-icon-duplicates.mjs: one drawing per idea (pnpm validate:icon-duplicates).
  *
  * The rule (docs/documentation/02-icons/02-loader.md § Rules): the same drawing is not in the set twice. Since W21.1
  * (2026-11-21) every icon is one flat file; bases and their settings live in the Figma workshop file

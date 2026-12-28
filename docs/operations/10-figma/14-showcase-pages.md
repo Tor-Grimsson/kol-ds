@@ -3,7 +3,7 @@ title: Showcase pages
 type: reference
 status: draft
 created: 2026-12-24
-updated: 2026-12-25
+updated: 2026-12-26
 description: Showcase page frames in the rebuilt library
 aliases:
   - figma showcase pages
@@ -175,7 +175,17 @@ Alignment to Phone. 34 pages of 34 in the catalog's order, 102 examples of 102. 
 | Foundry `163:8275` | TypeTester | `492:3027` | `51:63033` | 2 | 2 | under 1.2 |  |
 | Foundry `163:8275` | VariableLoader | `492:4874` | `51:63066` | 2 | 2 | under 1.2 |  |
 | Foundry `163:8275` | VariablePlayer | `492:5273` | `51:63102` | 2 | 2 | 2 | the width of the large word: Figma has no optical size axis for it |
-| Phone `126:4335` | PhoneRail | `492:6577` | `51:48773` | 1 | 1 | 1.3 | text widths |
+| Phone `126:4335` | PhoneRail | `492:6577` | `51:48773` | 2 | 3 | 1.3 | text widths; the list screen added 2026-12-26, its frame not measured; `phone-nav` is not drawn |
+| Phone `126:4335` | PhoneScreen | `674:2828` | `665:1089` | 4 | 2 | not measured | the masters are within 1; each example is drawn twice, its second tab and its open window |
+
+Added 2026-12-26 with the masters for them. The masters are within 1 of the browser; the frames were compared by eye.
+
+| Group | Page | Frame | Section | Placed | In the `.md` |
+|---|---|---|---|---|---|
+| Atoms `25:11` | Text | `672:25617` | `672:25367` | 2 | 2 |
+| Molecules `60:2961` | CardSection | `672:26566` | `672:25368` | 1 | 1 |
+| Molecules `60:2961` | NavGroup | `672:27055` | `672:25369` | 1 | 1 |
+| Layouts `126:4336` | OutputFrame | `672:27506` | `672:25370` | 1 | 1 |
 
 What keeps the master's own drawing:
 

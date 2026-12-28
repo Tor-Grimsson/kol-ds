@@ -3,8 +3,9 @@ import { IconLoader } from '@kolkrabbi/kol-icons'
 import { Avatar, Button, ButtonBase, ButtonGroup, Divider, EmptyState, Input, LabeledControl, MenuList, MenuPanel, MobileAnnouncementCard, MobileFileRow, MobileLargeTitle, MobileNotification, MobileSectionHeader, MobileTitlePill, OptionRow, Rail, TabsRow } from '@kolkrabbi/kol-component'
 import { menuRows } from './menuRows.js'
 import MobileScreen, { MobileNavBar } from './MobileScreen.jsx'
+import { PhoneListRow, PhoneWindowRail } from './PhoneScreen.jsx'
 
-/* taxonomy-ok: organism — whole phone screens, each a layout over the kit */
+/* taxonomy-ok: organism, whole phone screens, each a layout over the kit */
 
 function PhoneMenu({ open, onClose, label, title = false, groups = [], className = '', style }) {
   if (!open) return null
@@ -20,7 +21,7 @@ function PhoneMenu({ open, onClose, label, title = false, groups = [], className
 }
 
 /**
- * HomePhone — Recents on a phone. kol-fxr's HomePhone's Recents (plan 63 W3): the avatar top right (Settings, or Log in
+ * HomePhone: Recents on a phone. kol-fxr's HomePhone's Recents (plan 63 W3): the avatar top right (Settings, or Log in
  * signed out), the large title, the files newest first as MobileFileRow (or "No files found"), the Got it card over the
  * screen while `card`, the round Create button above the tab bar and its menu, and a row's long press: the file's verbs.
  *
@@ -81,7 +82,7 @@ export function HomePhone({ files = [], user, onOpen, onAvatar, createRows = [],
 }
 
 /**
- * ScreenActivity — The Activity tab. kol-fxr's ScreenActivity (plan 63 5.1, frame 3148): the title, the filter (All,
+ * ScreenActivity: The Activity tab. kol-fxr's ScreenActivity (plan 63 5.1, frame 3148): the title, the filter (All,
  * Unread), the rule, then a MobileNotification a notification.
  *
  * @param {Array} [notifications]  `[{ id, initial, picture, who, when, what, unread }]`
@@ -102,7 +103,7 @@ export function ScreenActivity({ notifications = [] }) {
 }
 
 /**
- * ScreenMirror — The Mirror tab. kol-fxr's ScreenMirror (plan 63 5.2, frame 3149): the title and the empty state, 382 down
+ * ScreenMirror: The Mirror tab. kol-fxr's ScreenMirror (plan 63 5.2, frame 3149): the title and the empty state, 382 down
  * the body, centred on the screen.
  */
 export function ScreenMirror() {
@@ -116,7 +117,7 @@ export function ScreenMirror() {
 }
 
 /**
- * ScreenSearch — The Search tab. kol-fxr's ScreenSearch (plan 63 4.1, frame 3152): the field, then Drafts and Starred as
+ * ScreenSearch: The Search tab. kol-fxr's ScreenSearch (plan 63 4.1, frame 3152): the field, then Drafts and Starred as
  * sideways rows of cards and Your folders as rows with their stars. Typing lists the files and folders whose names hold
  * the words, in place of the groups; a group's title opens it as a list (its large title its name), as does a folder's row.
  *
@@ -176,20 +177,21 @@ export function ScreenSearch({ files = [], folders = [], starredIds = [], onOpen
 const ROW_TONE = { text: 'text-surface-on-primary', muted: 'text-oq-64', error: 'text-ui-error' }
 export function MobileSettingsRow({ label, tone = 'text', children }) {
   return (
-    <LabeledControl horizontal labelWidth="fit-content" label={label} labelClass={`text-[15px] leading-[18px] ${ROW_TONE[tone]}`} className="min-h-11 justify-between gap-4 py-1">
-      <span className="flex min-w-0 justify-end">{children}</span>
-    </LabeledControl>
+    <div className="flex min-h-[45px] w-full items-center justify-between gap-4 border-b border-(--kol-ui-line) last:border-b-0" data-settings-row>
+      <span className={`min-w-0 truncate text-(length:--kol-phone-text-1) leading-(--kol-phone-text-1-lh) [font-weight:var(--kol-phone-weight)] ${ROW_TONE[tone]}`}>{label}</span>
+      <span className="flex shrink-0 items-center justify-end">{children}</span>
+    </div>
   )
 }
 
 /**
- * ScreenSettings — Settings on a phone. kol-fxr's ScreenSettings (plan 63 6.1, frame 3150): a full screen over the tab bar:
+ * ScreenSettings: Settings on a phone. kol-fxr's ScreenSettings (plan 63 6.1, frame 3150): a full screen over the tab bar:
  * MobileNavBar (Settings, Done), the account (OptionRow, or Not signed in), then the app's sections in its order, each a
- * large MobileSectionHeader over its rows (MobileSettingsRow, the control at the right), then the account's rows, signed
+ * caption in capitals over its rows (MobileSettingsRow, the control at the right), then the account's rows, signed
  * in only. Controls on a phone are KOL's at the finger's size: `Switch size="touch"`, `MenuDropdown`.
  *
- * @param {Object}   [account]       `{ name, email, avatar }`
- * @param {Array}    sections        `[[title, [[label, control], …]], …]`
+ * @param {Object|false} [account]   `{ name, email, avatar }`; `false`, the app has no accounts and the row is not drawn
+ * @param {Array}    sections        `[[title, [row, …]], …]`; a row is `[label, control]` (the control at the right), or `{ label, choice: { value, options, onChange } }`, a choice: its value at the right, a press opens the list
  * @param {ReactNode} [accountRows]  the account's rows (MobileSettingsRow), signed in
  * @param {Function} onClose         Done
  * @param {Function} [onProfile]     the account row's press (fxr: to the account's rows, or sign in)
@@ -197,41 +199,58 @@ export function MobileSettingsRow({ label, tone = 'text', children }) {
  */
 export function ScreenSettings({ account, sections = [], accountRows, onClose, onProfile, toAccount = false }) {
   const accountRef = useRef(null)
+  const [picking, setPicking] = useState(null)
+  const optionsOf = (choice) => choice.options.map((o) => (typeof o === 'object' ? o : { value: o, label: String(o) }))
+  const row = (r) => {
+    if (Array.isArray(r)) return <MobileSettingsRow key={r[0]} label={r[0]}>{r[1]}</MobileSettingsRow>
+    const now = optionsOf(r.choice).find((o) => String(o.value) === String(r.choice.value))
+    return (
+      <button key={r.label} type="button" className="w-full text-left outline-none active:opacity-70" data-settings-choice onClick={() => setPicking(r)}>
+        <MobileSettingsRow label={r.label}>
+          <span className="flex items-center gap-1 text-(length:--kol-phone-text-1) leading-(--kol-phone-text-1-lh) [font-weight:var(--kol-phone-weight)] text-oq-64">{now?.label ?? r.choice.value}<IconLoader name="chevron-right" size={14} /></span>
+        </MobileSettingsRow>
+      </button>
+    )
+  }
+  const caption = 'text-(length:--kol-phone-text-2) leading-(--kol-phone-text-2-lh) [font-weight:var(--kol-phone-weight-strong)] text-oq-64 uppercase'
   useEffect(() => { if (toAccount) accountRef.current?.scrollIntoView() }, [toAccount])
   const initial = (account?.name || account?.email)?.[0]?.toUpperCase()
   return (
-    <MobileScreen className="z-50" data-screen="settings">
+    <MobileScreen className="z-50" data-screen="settings" data-density="phone">
       <div className="absolute inset-0 flex flex-col">
         <div className="mt-px shrink-0"><MobileNavBar title="Settings" onDone={onClose} /></div>
         <div className="min-h-0 flex-1 overflow-y-auto pb-8" data-mobile-scroll>
-          <div className="mt-[27px] pr-[17px] pl-5">
-            <OptionRow as="button" height={44} type="text-[15px] leading-[18px] font-medium text-surface-on-primary" onClick={() => onProfile?.(accountRef.current)}
+          {account !== false && <div className="mt-[27px] px-(--kol-phone-margin)">
+            <OptionRow as="button" height={44} type="text-(length:--kol-phone-text-1) leading-(--kol-phone-text-1-lh) [font-weight:var(--kol-phone-weight)] text-surface-on-primary" onClick={() => onProfile?.(accountRef.current)}
               leading={initial || account?.avatar ? <Avatar size="xs" initial={initial} src={account?.avatar ?? undefined} /> : <IconLoader name="user" size={20} />}
               label={account ? account.name || account.email : 'Not signed in'} description={account?.email}
               trailing={<IconLoader name="chevron-right" size={14} />} />
-          </div>
+          </div>}
           {sections.map(([title, rows]) => (
-            <section key={title} className="mt-[37px] flex flex-col gap-4" data-settings-section={title}>
-              <div className="pl-4"><MobileSectionHeader large>{title}</MobileSectionHeader></div>
-              <div className="flex flex-col gap-4 pr-[17px] pl-[33px]">
-                {rows.map(([label, control]) => <MobileSettingsRow key={label} label={label}>{control}</MobileSettingsRow>)}
-              </div>
+            <section key={title} className="mt-6 flex flex-col gap-1 px-(--kol-phone-margin)" data-settings-section={title}>
+              <span className={caption} data-settings-caption>{title}</span>
+              <div className="flex flex-col">{rows.map(row)}</div>
             </section>
           ))}
           {account && accountRows && (
-            <section ref={accountRef} className="mt-[37px] flex flex-col gap-4" data-settings-section="Account">
-              <div className="pl-4"><MobileSectionHeader large>Account</MobileSectionHeader></div>
-              <div className="flex flex-col gap-4 pr-[17px] pl-[33px]">{accountRows}</div>
+            <section ref={accountRef} className="mt-6 flex flex-col gap-1 px-(--kol-phone-margin)" data-settings-section="Account">
+              <span className={caption} data-settings-caption>Account</span>
+              <div className="flex flex-col gap-2">{accountRows}</div>
             </section>
           )}
         </div>
       </div>
+      {picking && (
+        <PhoneWindowRail title={picking.label} onClose={() => setPicking(null)} flush>
+          {optionsOf(picking.choice).map((o) => <PhoneListRow key={o.value} label={o.label} lit={String(o.value) === String(picking.choice.value)} onClick={() => { picking.choice.onChange(o.value); setPicking(null) }} />)}
+        </PhoneWindowRail>
+      )}
     </MobileScreen>
   )
 }
 
 /**
- * ScreenLogIn — Log in on a phone. kol-fxr's ScreenLogIn (plan 63 6.2, frame 3143): the round button top right (back),
+ * ScreenLogIn: Log in on a phone. kol-fxr's ScreenLogIn (plan 63 6.2, frame 3143): the round button top right (back),
  * the picture box (312 by 330, radius 12), the caption (20 / 24, centred, a line an entry), the filled button (sign in),
  * the plain one (sign up) and the link. Over the tab bar.
  *
@@ -259,7 +278,7 @@ export function ScreenLogIn({ onClose, picture, lines = [], onSignIn, onSignUp, 
 }
 
 /**
- * ScreenFile — A design opened on a phone. kol-fxr's ScreenFile (plan 63 W7, frames 3154 to 3157): the open page (`canvas`,
+ * ScreenFile: A design opened on a phone. kol-fxr's ScreenFile (plan 63 W7, frames 3154 to 3157): the open page (`canvas`,
  * the app's renderer) under the drawn controls: Back, the title pill (the file's name over the page's; it opens the page
  * picker), the Comments button (the bottom Rail of comments) and the More button (its menu), the round Device button bottom right.
  *

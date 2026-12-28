@@ -22,7 +22,7 @@ function PlayDisc({ playing, onClick }) {
 }
 
 /**
- * AudioTile — A square that plays a sound or video. A square of a sound's cover art, or of a video, with a play button on hover.
+ * AudioTile: A square that plays a sound or video. A square of a sound's cover art, or of a video, with a play button on hover.
  *
  * @param {string}    src         the file's address
  * @param {'audio'|'video'} [media='audio']  what the file is

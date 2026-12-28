@@ -1,5 +1,5 @@
 /**
- * matchSearchItems — the pure substring-match predicate extracted from
+ * matchSearchItems: the pure substring-match predicate extracted from
  * ShellSearchOverlay. Case-insensitive `includes` across each item's
  * label / tags / headings / keywords, returning the matched items annotated
  * with `matchedHeading` and `matchedKeyword` for the overlay's subtext rows.

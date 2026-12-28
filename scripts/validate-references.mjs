@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 /**
- * validate-references.mjs — the deletion guard and the lineage trace.
+ * validate-references.mjs: the deletion guard and the lineage trace.
  *
  *   node scripts/validate-references.mjs            guard: every canon node still exists
  *   node scripts/validate-references.mjs --trace X  lineage: who depends on X, and how badly
  *
  * THE GUARD. A node above the canon bar is load-bearing by measurement, not by
  * opinion. If one disappears from the tree while the index still records
- * dependents, this fails and names every one of them with its star rating — a
+ * dependents, this fails and names every one of them with its star rating: a
  * 5★ dependent is a near-copy and will break, a 1★ dependent loses one element.
  * That is the "it will leave a gap in the DS" warning, made mechanical.
  *
@@ -16,7 +16,7 @@
  *
  * Stale-index safety: the guard only fires when the index is NEWER than the
  * deletion would be. Re-run `pnpm extract:usage && pnpm extract:tokens` after
- * removing something deliberately — the index is the evidence, and a guard that
+ * removing something deliberately: the index is the evidence, and a guard that
  * fires on stale evidence teaches people to ignore it.
  */
 import { readFileSync, existsSync } from 'node:fs'
@@ -34,10 +34,10 @@ const readJson = (p) => {
   try { return JSON.parse(readFileSync(join(REPO, p), 'utf8')) } catch { return null }
 }
 
-const usage = readJson('showcase/src/usage/usage-index.json')
-const tokens = readJson('showcase/src/usage/token-index.json')
+const usage = readJson('scripts/data/usage/usage-index.json')
+const tokens = readJson('scripts/data/usage/token-index.json')
 if (!usage || !tokens) {
-  console.error('validate-references: index missing — run `pnpm extract:usage && pnpm extract:tokens` first.')
+  console.error('validate-references: index missing, run `pnpm extract:usage && pnpm extract:tokens` first.')
   process.exit(1)
 }
 
@@ -63,14 +63,14 @@ if (TRACE) {
   const node = nodes.find((n) => n.name === TRACE)
   if (!node) {
     console.log(`No inbound edges recorded for "${TRACE}".`)
-    console.log('Nothing derives from it on this evidence — safe to remove, but the graph')
+    console.log('Nothing derives from it on this evidence, safe to remove, but the graph')
     console.log('sees usage, not intent: check for dynamic references before acting.')
     process.exit(0)
   }
   const byStar = node.edges.reduce((a, e) => ((a[e.stars] = (a[e.stars] || 0) + 1), a), {})
   console.log(`${node.name}  (${node.kind}, defined in ${node.where})`)
   console.log(`weighted inbound ${node.weighted}★ across ${node.edgeCount} edges`
-    + (node.weighted >= threshold ? '  — ABOVE the canon bar' : ''))
+    + (node.weighted >= threshold ? ', ABOVE the canon bar' : ''))
   console.log(Object.keys(byStar).sort((a, b) => b - a).map((s) => `${byStar[s]}×${s}★`).join(' · '))
   console.log('')
   for (const e of node.edges) console.log(`  ${e.stars}★  ${String(e.uses).padStart(3)}×  ${e.file}`)
@@ -90,7 +90,7 @@ console.log(`references: ${nodes.length} referenced nodes | median ${median}★ 
 if (missing.length) {
   console.error(`\nvalidate-references: ${missing.length} CANON node(s) no longer exist:\n`)
   for (const n of missing) {
-    console.error(`  ${n.name}  (${n.weighted}★, ${n.edgeCount} dependents) — expected in ${n.where}`)
+    console.error(`  ${n.name}  (${n.weighted}★, ${n.edgeCount} dependents): expected in ${n.where}`)
     for (const e of n.edges.slice(0, 8)) console.error(`      ${e.stars}★  ${e.file}`)
     if (n.edgeCount > 8) console.error(`      … ${n.edgeCount - 8} more`)
   }
@@ -99,4 +99,4 @@ if (missing.length) {
   process.exit(1)
 }
 
-console.log('references: OK — every canon node still exists.')
+console.log('references: OK, every canon node still exists.')

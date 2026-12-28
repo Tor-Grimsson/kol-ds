@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 /**
- * selftest.mjs — the package's own check: `node src/selftest.mjs`.
+ * selftest.mjs: the package's own check: `node src/selftest.mjs`.
  *
  * IT LIVES IN ITS OWN FILE, and that is the whole lesson (kol-mirror,
  * 2026-08-28). 0.3.0 and 0.3.1 carried this block at the bottom of `index.js`
  * behind `if (import.meta.url === `file://${process.argv[1]}`)`. A top-level
  * `if` EVALUATES on every import, `process` does not exist in a browser, and so
  * the module threw `ReferenceError: process is not defined` before a single
- * export was reachable — a white screen in any consumer that imported the
+ * export was reachable: a white screen in any consumer that imported the
  * package at all. mirror's studio took it on adoption.
  *
  * A `typeof process !== 'undefined' &&` guard would have fixed that instance.
@@ -15,7 +15,7 @@
  * Node-only term in it anywhere, so the next person adding a check cannot
  * reintroduce this by writing a slightly different guard.
  *
- * The bug was also invisible to the check itself — `node index.js` is the one
+ * The bug was also invisible to the check itself: `node index.js` is the one
  * environment where that line works, and it was the only one it ran in. Hence
  * the browser-shaped case at the end here.
  */

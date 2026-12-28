@@ -69,17 +69,6 @@
   max-width: 24rem;
 }
 
-.kol-table-cell-meta-strong {
-  padding: 12px 16px;
-  font-family: var(--kol-type-text-font, var(--kol-font-family-mono));
-  font-size: 0.625rem;
-  font-weight: 400;
-  line-height: 1.3;
-  color: var(--kol-surface-on-primary);
-  white-space: normal;
-  min-width: 10rem;
-}
-
 .kol-table-pill {
   display: inline-flex;
   align-items: center;
@@ -93,7 +82,6 @@
 }
 
 .kol-table-pill-light { background-color: var(--kol-surface-secondary); color: var(--kol-surface-on-secondary); }
-.kol-table-pill-muted { background-color: var(--kol-ui-field-strong); color: var(--kol-surface-on-primary); }
 .kol-table-pill-dark  { background-color: var(--kol-surface-on-primary); color: var(--kol-surface-primary); }
 
 .kol-table-token {
@@ -120,7 +108,7 @@
 .kol-table-tfoot .kol-table-cell-text { color: var(--kol-surface-on-primary); font-weight: var(--kol-ui-title-weight, 500); }
 
 .kol-table th,
-/* oq, not fg — alpha verticals brightened over the thead's fg-04 tint while
+/* oq, not fg: alpha verticals brightened over the thead's fg-04 tint while
  * the (already-converted) horizontals stayed flat. The fourth seam of the
  * 2026-07-15 chess-audit finding 4; the first three were converted then. */
 .kol-table td { border-right: 1px solid var(--kol-ui-line); }
@@ -139,15 +127,13 @@
 @media (max-width: 768px) {
   .kol-table-cell-title,
   .kol-table-cell-text,
-  .kol-table-cell-meta,
-  .kol-table-cell-meta-strong { padding: 8px 12px; }
+  .kol-table-cell-meta { padding: 8px 12px; }
 }
 
 @media (max-width: 480px) {
   .kol-table-cell-title,
   .kol-table-cell-text,
-  .kol-table-cell-meta,
-  .kol-table-cell-meta-strong {
+  .kol-table-cell-meta {
     font-size: 0.65rem;
     padding: 6px 10px;
   }
@@ -160,7 +146,7 @@
 }
 
 .kol-section-text-eyebrow,
-/* the caps role for a HEADLINE — the split hero's title card (2026-08-26) */
+/* the caps role for a HEADLINE: the split hero's title card (2026-08-26) */
 .kol-section-text-caps {
   text-transform: uppercase;
 }
@@ -174,7 +160,7 @@
 }
 
 .kol-feature-split-pull,
-/* headlines BALANCE (WorkListingRowsAndFilters, 2026-08-27 — user: "don't leave
+/* headlines BALANCE (WorkListingRowsAndFilters, 2026-08-27, user: "don't leave
  * one word, it's tacky"): no orphaned last word on any SectionText headline. */
 .kol-section-text-headline {
   text-wrap: balance;
@@ -359,7 +345,7 @@
 }
 
 
-:root[data-theme-variant="classic"] .kol-btn.kol-media-picker-use {
+:root:is([data-theme-colors="classic"], :where([data-theme-variant="classic"]):not(:where([data-theme-colors], [data-theme-colors] *))) .kol-btn.kol-media-picker-use {
   --kol-tone-bg: var(--kol-surface-on-primary);
   --kol-tone-fg: var(--kol-surface-primary);
   --kol-tone-hover-bg: color-mix(in srgb, var(--kol-surface-on-inverse) 40%, var(--kol-surface-inverse));
@@ -446,13 +432,15 @@
 }
 :root[data-theme-variant="classic"] .kol-panel-shell:has([data-window="media-picker"]) {
   font-family: var(--kol-type-text-font, var(--kol-font-family-mono));
-  --kol-ui-line: var(--kol-oq-08);
   --kol-region-line-w: 1px;
   --kol-ui-text: 12px;
   --kol-ui-text-lh: 16px;
   --kol-ui-meta-font: var(--kol-font-family-mono);
   --kol-ui-meta-text-lh: 16px;
   --kol-ui-meta-weight: 400;
+}
+:root:is([data-theme-colors="classic"], :where([data-theme-variant="classic"]):not(:where([data-theme-colors], [data-theme-colors] *))) .kol-panel-shell:has([data-window="media-picker"]) {
+  --kol-ui-line: var(--kol-oq-08);
   --kol-breadcrumb-root-ink: var(--kol-oq-48);
   --kol-breadcrumb-page-ink: var(--kol-fg-emphasis);
 }
@@ -489,31 +477,37 @@
 :root { --kol-media-picker-well: transparent; }
 :root { --kol-rail-line: var(--kol-ui-line); }
 :is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) {
-  --kol-rail-fill: var(--kol-surface-secondary);
-  
   --kol-rail-line-w: 1px;
+}
+:is([data-theme-colors="kolbox"], :where([data-theme-variant="kolbox"], html:not([data-theme-variant])):not(:where([data-theme-colors], [data-theme-colors] *))) {
+  --kol-rail-fill: var(--kol-surface-secondary);
   --kol-rail-scrim: transparent;
   --kol-rail-rule: var(--kol-ui-line);
 }
 :root { --kol-page-ground: var(--kol-surface-primary); }
-:is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) { --kol-page-ground: var(--kol-surface-secondary); }
+:is([data-theme-colors="kolbox"], :where([data-theme-variant="kolbox"], html:not([data-theme-variant])):not(:where([data-theme-colors], [data-theme-colors] *))) { --kol-page-ground: var(--kol-surface-secondary); }
 .kol-media-library { --kol-media-crumb-gap: 12px; --kol-option-row-px: 7px; --kol-option-row-py-md: 3px; --kol-column-browser-edge-w: 1px; --kol-column-browser-col-w: 224px; --kol-column-browser-col-pad: 8px; --kol-column-browser-row-mx: 0px; --kol-column-browser-row-gap: 4px; }
 .kol-media-library { --kol-option-row-selected-bg: var(--kol-ui-selected); --kol-option-row-selected-fg: var(--kol-surface-on-primary); }
 .kol-media-library { --kol-option-row-lead-ink: var(--kol-surface-on-primary); }
 .kol-media-library.kol-files { --kol-option-row-lead-ink: var(--kol-oq-48); }
 .kol-media-library { --kol-option-row-h-md: var(--kol-size-xs); }
 .kol-media-library { --kol-media-title-ink: var(--kol-fg-emphasis); --kol-media-crumb-ink: var(--kol-fg-body); }
-:is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) .kol-media-library {  
-  
+:is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) .kol-media-library {
   --kol-media-crumb-case: none;
+  --kol-item-name-weight: var(--kol-ui-list-row-weight, 400);
+  --kol-column-browser-line-w: 1px;
   
+  
+  
+  
+  
+}
+:is([data-theme-colors="kolbox"], :where([data-theme-variant="kolbox"], html:not([data-theme-variant])):not(:where([data-theme-colors], [data-theme-colors] *))) .kol-media-library {
   --kol-media-crumb-slash: var(--kol-fg-body);
   --kol-media-crumb-page: var(--kol-surface-on-primary);
-  --kol-item-name-weight: var(--kol-ui-list-row-weight, 400);
   
   --kol-column-browser-edge: var(--kol-ui-line);
   --kol-column-browser-ground: transparent;
-  --kol-column-browser-line-w: 1px;
   --kol-column-browser-line: var(--kol-ui-line);
   
   
@@ -530,8 +524,9 @@
 [data-media-listing] .kol-media-library { --kol-column-browser-edge-w: 0px; }
 [data-media-listing] .kol-column-browser { border-radius: 0 !important; }
 .kol-media-library .kol-btn-group--icons-sunken { --kol-btn-icon: 12px; }
-:is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) .kol-media-library .kol-media-head .kol-icon-frame-primary { --kol-tone-bg: var(--kol-ui-field); --kol-tone-fg: var(--kol-oq-64); border-radius: var(--kol-radius-4); }
-:is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) .kol-media-library .kol-media-head .kol-icon-frame-primary.kol-ink-step:hover { --kol-tone-fg: var(--kol-oq-96); }
+:is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) .kol-media-library .kol-media-head .kol-icon-frame-primary { border-radius: var(--kol-radius-4); }
+:is([data-theme-colors="kolbox"], :where([data-theme-variant="kolbox"], html:not([data-theme-variant])):not(:where([data-theme-colors], [data-theme-colors] *))) .kol-media-library .kol-media-head .kol-icon-frame-primary { --kol-tone-bg: var(--kol-ui-field); --kol-tone-fg: var(--kol-oq-64); }
+:is([data-theme-colors="kolbox"], :where([data-theme-variant="kolbox"], html:not([data-theme-variant])):not(:where([data-theme-colors], [data-theme-colors] *))) .kol-media-library .kol-media-head .kol-icon-frame-primary.kol-ink-step:hover { --kol-tone-fg: var(--kol-oq-96); }
 :is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) .kol-media-library .kol-media-crumbs {
   --kol-item-name-font: var(--kol-ui-meta-font);
   --kol-item-name-size: 10px;
@@ -815,16 +810,15 @@
   --kol-spectrum-checker: repeating-conic-gradient(var(--kol-ui-field-strong) 0 25%, var(--kol-ui-field) 0 50%) 0 0 / 8px 8px;
 }
 :is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) .kol-hue-strip { --kol-spectrum-hue-fill: var(--kol-spectrum-hue); }
-:is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) .kol-wheel-triangle {
-  --kol-wheel-halo: var(--kol-surface-primary); --kol-wheel-ring: var(--kol-surface-on-primary); --kol-wheel-r: 9999px;
-  --kol-wheel-focus-style: solid; --kol-wheel-focus-w: 1px; --kol-wheel-focus-color: var(--kol-focus-ring); --kol-wheel-focus-offset: 2px;
+:is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) .kol-wheel-triangle { --kol-wheel-r: 9999px;
+  --kol-wheel-focus-style: solid; --kol-wheel-focus-w: 1px; --kol-wheel-focus-offset: 2px;
+}
+:is([data-theme-colors="kolbox"], :where([data-theme-variant="kolbox"], html:not([data-theme-variant])):not(:where([data-theme-colors], [data-theme-colors] *))) .kol-wheel-triangle {
+  --kol-wheel-halo: var(--kol-surface-primary); --kol-wheel-ring: var(--kol-surface-on-primary); --kol-wheel-focus-color: var(--kol-focus-ring);
 }
 
 :is(.kol-rail--docked, .kol-rail-switcher, .kol-section--rail, .kol-section--kolbox, .kol-status-bar, .kol-timeline--layers) { --kol-rail-line: var(--kol-ui-line); }
 :is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) :is(.kol-rail--docked, .kol-rail-switcher, .kol-section--rail, /* alias */ .kol-section--kolbox, .kol-status-bar, .kol-timeline--layers) {
-  
-  
-  
     --kol-rail-text: var(--kol-ui-text);
         --kol-rail-ctl: var(--kol-ctl);
 }
@@ -834,6 +828,7 @@
 .kol-rail--docked::before { background-color: var(--kol-rail-line); }
 @media (max-width: 767px) { .kol-rail--docked, .kol-rail--docked.is-collapsed { width: 100%; } }
 
+.kol-section--rail { --kol-rail-row-out: var(--kol-spacing-2); }
 :is(.kol-section--rail, /* alias */ .kol-section--kolbox)::before { background-color: var(--kol-rail-line); }
 [data-rail] .kol-section--rail [data-property-row] > .col-start-3 { justify-content: center !important; gap: var(--kol-spacing-3) !important; }
 [data-rail] .kol-section--rail [data-property-row]:has(> .col-start-3 > :nth-child(2)) { --kol-field-pair-cols: minmax(0, 1fr) minmax(0, 1fr) 52px; }
@@ -887,13 +882,15 @@
   --kol-command-row-text: 13px; --kol-command-row-lh: 22px; --kol-command-row-weight: 450;
 }
 :is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) .kol-command-panel.kol-command-panel--md { --kol-command-label-lh: 16px; --kol-command-label-weight: 450; }
-:is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) .kol-command-panel .kol-command-group { font-family: var(--kol-command-font); font-size: var(--kol-command-label-text); line-height: var(--kol-command-label-lh); font-weight: var(--kol-command-label-weight); letter-spacing: 0.05em; color: var(--kol-oq-64); }
+:is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) .kol-command-panel .kol-command-group { font-family: var(--kol-command-font); font-size: var(--kol-command-label-text); line-height: var(--kol-command-label-lh); font-weight: var(--kol-command-label-weight); letter-spacing: 0.05em; }
+:is([data-theme-colors="kolbox"], :where([data-theme-variant="kolbox"], html:not([data-theme-variant])):not(:where([data-theme-colors], [data-theme-colors] *))) .kol-command-panel .kol-command-group { color: var(--kol-oq-64); }
 .kol-command-panel .kol-command-rule { background-color: var(--kol-ui-line); }
 .kol-command-panel .kol-command-foot { font-family: var(--kol-command-font, var(--kol-ctl-font)); font-size: var(--kol-command-label-text, var(--kol-ramp-size-l6)); line-height: var(--kol-command-foot-lh, var(--kol-ramp-line-height-l6)); font-weight: var(--kol-command-foot-weight, var(--kol-ctl-weight)); color: var(--kol-fg-meta); }
-:is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) .kol-command-panel :is(.kol-command-foot, .kol-command-body) { color: var(--kol-oq-64); }
+:is([data-theme-colors="kolbox"], :where([data-theme-variant="kolbox"], html:not([data-theme-variant])):not(:where([data-theme-colors], [data-theme-colors] *))) .kol-command-panel :is(.kol-command-foot, .kol-command-body) { color: var(--kol-oq-64); }
 .kol-command-panel .kol-command-foot button:hover { color: var(--kol-surface-on-primary); }
 .kol-command-panel .kol-command-hint { font-family: var(--kol-type-text-font, var(--kol-font-family-mono)); font-size: var(--kol-ramp-size-l6); line-height: var(--kol-ramp-line-height-l6); color: var(--kol-fg-meta); }
-:is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) .kol-command-panel .kol-command-hint { font-size: 10px; line-height: 14px; color: var(--kol-oq-64); }
+:is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) .kol-command-panel .kol-command-hint { font-size: 10px; line-height: 14px; }
+:is([data-theme-colors="kolbox"], :where([data-theme-variant="kolbox"], html:not([data-theme-variant])):not(:where([data-theme-colors], [data-theme-colors] *))) .kol-command-panel .kol-command-hint { color: var(--kol-oq-64); }
 .kol-command-panel .kol-command-hint--words { font-family: inherit; }
 .kol-command-panel .kol-command-body { font-family: var(--kol-command-font, var(--kol-ctl-font)); font-size: var(--kol-command-label-text, var(--kol-ramp-size-l6)); font-weight: 400; line-height: var(--kol-command-foot-lh, var(--kol-ramp-line-height-l6)); color: var(--kol-fg-meta); }
 :is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) .kol-command-panel .kol-command-body { font-family: var(--kol-font-family-sans); }
@@ -915,7 +912,7 @@
 
 .kol-table--list .kol-table-head { font-size: 11px; line-height: 16px; font-weight: 450; letter-spacing: 0.005em; color: var(--kol-oq-64); }
 .kol-table--list .kol-table-head .is-sorted { color: var(--kol-surface-on-primary); }
-.kol-table--list .kol-table-row { border-bottom: none; font-size: 11px; line-height: 16px; font-weight: 450; letter-spacing: 0.005em; color: var(--kol-surface-on-primary); }
+.kol-table--list .kol-table-row { border-bottom: none; border-radius: var(--kol-radius-8); font-size: 11px; line-height: 16px; font-weight: 450; letter-spacing: 0.005em; color: var(--kol-surface-on-primary); }
 .kol-table--list .kol-table-row:hover,
 .kol-table--list .kol-table-row:focus-visible { background-color: var(--kol-ui-field); }
 .kol-table--list .kol-table-name { font-weight: 550; }
@@ -1014,16 +1011,16 @@
     opacity: 1;
   }
 }
-:root:is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) .kol-design-editor {
+:root:is([data-theme-colors="kolbox"], :where([data-theme-variant="kolbox"], html:not([data-theme-variant])):not(:where([data-theme-colors], [data-theme-colors] *))) .kol-design-editor {
   --kol-canvas-guide: #D3869B;
 }
-:root:is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) {
+:root:is([data-theme-colors="kolbox"], :where([data-theme-variant="kolbox"], html:not([data-theme-variant])):not(:where([data-theme-colors], [data-theme-colors] *))) {
   --kol-canvas-accent: var(--kol-accent-primary);
   --kol-canvas-on-accent: var(--kol-accent-on-primary);
   --kol-canvas-label: var(--kol-oq-64);
   --kol-canvas-line: var(--kol-oq-16);
 }
-:root:is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) .kol-design-editor [data-canvas-frame] {
+:root:is([data-theme-colors="kolbox"], :where([data-theme-variant="kolbox"], html:not([data-theme-variant])):not(:where([data-theme-colors], [data-theme-colors] *))) .kol-design-editor [data-canvas-frame] {
   --kol-accent-primary: var(--kol-canvas-accent);
   --kol-accent-on-primary: var(--kol-canvas-on-accent);
   --kol-accent-primary-strong: var(--kol-canvas-accent);

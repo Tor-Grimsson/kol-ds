@@ -44,7 +44,7 @@ export default function TrendChart({ metric, series, loading, unit, period, onPi
   const ticks = [0, 1, 2, 3, 4].map((k) => (max / 4) * k)
   const xEvery = Math.max(1, Math.ceil(n / Math.max(2, Math.floor(plotW / 110))))
   const shown = pinned ?? hover
-  const clickable = unit === 'day' || unit === 'week' || unit === 'month'
+  const clickable = !!onPick && (unit === 'day' || unit === 'week' || unit === 'month')
   const fmt = metric.fmt
   const tickFmt = metric.key === 'duration' ? formatDuration : metric.key === 'bounce' ? (v) => `${Math.round(v)}%` : formatCount
 
@@ -109,13 +109,13 @@ export default function TrendChart({ metric, series, loading, unit, period, onPi
             </div>
           ))}
           {!multi && <div className="flex items-center gap-3 kol-helper-12">
-            <span className="w-2 h-2 rounded-full" style={{ background: 'var(--kol-palette-blue)' }} />
+            <span className="w-2 h-2 rounded-full" style={{ background: color }} />
             <span className="flex-1 text-fg-80">{formatBucket(cur.buckets[shown], unit)}</span>
             <span className="text-fg-96">{fmt(cur.values[shown])}</span>
           </div>}
           {prev && prev.buckets[shown] != null && (
             <div className="flex items-center gap-3 kol-helper-12 mt-1">
-              <span className="w-2 h-2 rounded-full opacity-40" style={{ background: 'var(--kol-palette-blue)' }} />
+              <span className="w-2 h-2 rounded-full opacity-40" style={{ background: color }} />
               <span className="flex-1 text-fg-56">{formatBucket(prev.buckets[shown], unit)}</span>
               <span className="text-fg-64">{fmt(prev.values[shown])}</span>
             </div>

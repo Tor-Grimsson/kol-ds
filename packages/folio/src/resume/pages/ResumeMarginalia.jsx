@@ -57,7 +57,7 @@ export default function ResumeMarginalia({ lang = 'en' }) {
               <ul className="mt-2 flex flex-col gap-1">
                 {(f(w, 'bullets', lang) ?? []).map((b, i) => (
                   <li key={i} className="kol-sans-body-03 text-body flex gap-2">
-                    <span className="kol-mono-12 text-subtle select-none" aria-hidden="true">—</span>
+                    <span className="kol-mono-12 text-subtle select-none" aria-hidden="true">+</span>
                     <span>{b}</span>
                   </li>
                 ))}
@@ -71,8 +71,8 @@ export default function ResumeMarginalia({ lang = 'en' }) {
                 {earlier.map((w) => (
                   <li key={`${w.org}-${w.year}`} className="flex items-baseline justify-between gap-4 py-[7px] border-t border-fg-08">
                     <span className="kol-sans-body-03">
-                      <span className="text-emphasis">{w.org}</span>{' '}
-                      <span className="text-meta">— {f(w, 'title', lang)}</span>
+                      <span className="text-emphasis">{w.org}</span>
+                      <span className="text-meta">, {f(w, 'title', lang)}</span>
                     </span>
                     <span className="kol-mono-12 text-meta whitespace-nowrap">{yearLabel(w, lang)}</span>
                   </li>
@@ -88,8 +88,8 @@ export default function ResumeMarginalia({ lang = 'en' }) {
           {edu.map((e) => (
             <li key={`${e.title}-${e.year}`} className="flex items-baseline justify-between gap-4">
               <span className="kol-sans-body-03">
-                <span className="text-emphasis">{f(e, 'title', lang)}</span>{' '}
-                <span className="text-meta">— {f(e, 'org', lang)}</span>
+                <span className="text-emphasis">{f(e, 'title', lang)}</span>
+                <span className="text-meta">, {f(e, 'org', lang)}</span>
               </span>
               <span className="kol-mono-12 text-meta whitespace-nowrap">{yearLabel(e, lang)}</span>
             </li>
@@ -112,8 +112,8 @@ export default function ResumeMarginalia({ lang = 'en' }) {
         <div className="flex flex-wrap gap-x-10 gap-y-1">
           {LANGUAGES.map((l) => (
             <span key={l.language} className="kol-sans-body-03">
-              <span className="text-emphasis">{f(l, 'language', lang)}</span>{' '}
-              <span className="text-meta">— {f(l, 'level', lang)}</span>
+              <span className="text-emphasis">{f(l, 'language', lang)}</span>
+              <span className="text-meta">: {f(l, 'level', lang)}</span>
             </span>
           ))}
         </div>

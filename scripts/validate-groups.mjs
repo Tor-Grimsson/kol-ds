@@ -1,21 +1,21 @@
 #!/usr/bin/env node
 /**
- * validate-groups — keeps the showcase sub-part overlay honest.
+ * validate-groups: keeps the sub-part list honest.
  *
- * The overlay (showcase/src/lib/component-groups.js) collapses a component's
+ * The overlay (scripts/data/lib/component-groups.js) collapses a component's
  * compositional members into one roster row (docs → 00-taxonomy). This checks
  * the overlay doesn't rot: every parent AND every member it names must be a
  * real export of @kolkrabbi/kol-component.
  *
  * ponytail: integrity check only. Deciding *whether* a new export SHOULD be a
- * member is a judgment call (taxonomy "one page per component") left to review
- * — a lint can't read intent. This just catches a renamed/removed export the
+ * member is a judgment call (taxonomy "one page per component") left to review:
+ * a lint can't read intent. This just catches a renamed/removed export the
  * overlay still points at.
  */
 import { readFileSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { COMPONENT_GROUPS } from '../showcase/src/lib/component-groups.js'
+import { COMPONENT_GROUPS } from './data/lib/component-groups.js'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const barrel = readFileSync(join(ROOT, 'packages/component/src/index.js'), 'utf8')

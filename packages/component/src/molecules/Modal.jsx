@@ -10,7 +10,7 @@ import { openLayer } from '../utilities/layerStack.js'
 import { Steps } from './Steps.jsx'
 
 /**
- * Modal — promise-based prompt + confirm + alert dialogs.
+ * Modal: promise-based prompt + confirm + alert dialogs.
  *
  *   const { prompt, confirm, alert } = useModal()
  *   const name    = await prompt('Name this frame:', 'Untitled')
@@ -19,20 +19,20 @@ import { Steps } from './Steps.jsx'
  *                                 { okLabel: 'Restore', cancelLabel: 'New file' })
  *   await alert('Upload failed: quota exceeded')
  *
- * Both take an options object — `{ okLabel, cancelLabel }` (prompt: third
- * arg, after defaultValue) — so the buttons can SAY the outcome; defaults
+ * Both take an options object: `{ okLabel, cancelLabel }` (prompt: third
+ * arg, after defaultValue), so the buttons can SAY the outcome; defaults
  * stay OK / Cancel, existing callers untouched (ModalConfirmLabels,
  * 2026-08-12). Enter/Escape keep their meanings regardless of labels.
  *
  * PASSWORD (ModalPromptPassword, kol-atlas 2026-10-19): `prompt(title, '', { type: 'password' })`
  * masks the field (`autoComplete="current-password"`) for the family's sign-in prompts. The
- * native fallback cannot mask — mount a ModalProvider. `placeholder` sits in the same options.
+ * native fallback cannot mask: mount a ModalProvider. `placeholder` sits in the same options.
  *
- * FORM (HubAccountRow, kol-fxr 2026-10-28 — sign-in asks Email AND Password): `form(title, fields, { okLabel, cancelLabel })`
+ * FORM (HubAccountRow, kol-fxr 2026-10-28, sign-in asks Email AND Password): `form(title, fields, { okLabel, cancelLabel })`
  * draws one field per `{ id, placeholder, type?, autoComplete?, defaultValue? }` and resolves `{ [id]: value }` on submit,
  * `null` on cancel. The first field takes the focus; Enter in any field submits.
  *
- * THE PAGE HOLDS STILL UNDER THE KEYBOARD (PromptHoldsWithKeyboard, kol-fxr 2026-10-28 — user: *"does the UI have to move
+ * THE PAGE HOLDS STILL UNDER THE KEYBOARD (PromptHoldsWithKeyboard, kol-fxr 2026-10-28, user: *"does the UI have to move
  * upp to show keyboard?"*): every dialog sits in the VISUAL viewport (`visualViewport` resize/scroll), so on an iPhone it
  * rides above the keyboard; a field takes its focus without scrolling (`preventScroll`), and the document's scroll is put
  * back when the keyboard closes and when the dialog does.
@@ -61,12 +61,12 @@ import { Steps } from './Steps.jsx'
  *   })
  *
  * `values` comes back on cancel too (the toggles as left), so a consumer can remember them either
- * way. Without `options`, confirm still resolves a plain boolean — existing callers untouched.
+ * way. Without `options`, confirm still resolves a plain boolean: existing callers untouched.
  *
  * Mounted once at the app root (BrandLayout). Renders into `document.body`
  * via portal, so it floats above any rail / scroll-context.
  *
- * CONTAINER (float-operational W2, 2026-11-04 — a specimen page shows the confirm open inside its box): `container`
+ * CONTAINER (float-operational W2, 2026-11-04, a specimen page shows the confirm open inside its box): `container`
  * (an Element) is the portal target instead of `<body>`; the scrim turns `absolute` and fills that element (give it
  * `position: relative` and a height), the visual-viewport fit is skipped, the focus does not scroll the page and the
  * keys (Tab, Enter, Esc) are heard inside the box only.
@@ -267,7 +267,7 @@ export function useModal() {
   if (ctx) return ctx
   if (!warnedNoProvider && typeof console !== 'undefined') {
     warnedNoProvider = true
-    console.warn('[kol] useModal(): no <ModalProvider> mounted — falling back to native window.prompt/confirm/alert. Custom labels are ignored on the fallback.')
+    console.warn('[kol] useModal(): no <ModalProvider> mounted, falling back to native window.prompt/confirm/alert. Custom labels are ignored on the fallback.')
   }
   return {
     prompt:  async (title, def = '') => {
@@ -286,25 +286,25 @@ export function useModal() {
 }
 
 /**
- * ModalDialog (was `Dialog`, renamed 2026-11-12; `Dialog` stays a deprecated alias) — Modal's shell holding any content (MetricDashboardUpstream, kol-website 2026-10-31 — metric's filter and
- * segment dialogs). ONE WINDOW (plan-2026-11-29-one-set-fold 1.3): kolbox's Modal for everyone — `ModalShell` centred
+ * ModalDialog (was `Dialog`, renamed 2026-11-12; `Dialog` stays a deprecated alias) (Modal's shell holding any content (MetricDashboardUpstream, kol-website 2026-10-31) metric's filter and
+ * segment dialogs). ONE WINDOW (plan-2026-11-29-one-set-fold 1.3): kolbox's Modal for everyone, `ModalShell` centred
  * in `PopoverLayer` on the theme's dim: its header holds the `title` and the close, then `children`, then `footer` (a
  * row of buttons). `width` any CSS length or a number of px (unset: the theme's `--kol-modal-w`). The stacking is the
- * theme's (`--kol-modal-z`, 150 by default so KOL's portalled floats, z 300+, open ABOVE it — a MenuDropdown or InputSuggest
+ * theme's (`--kol-modal-z`, 150 by default so KOL's portalled floats, z 300+, open ABOVE it: a MenuDropdown or InputSuggest
  * inside a dialog has to show its list; a native `<dialog>` cannot). Escape (the last layer's, left to an open float
  * first) and a click on the dim close it. Focus moves into the dialog on open and back to whatever held it on close. The
  * shell's `title`, `leading`, `actions`, `footer` and `aria-label` pass through; `className` reaches the dialog.
  *
  *   <ModalDialog open={open} onClose={() => setOpen(false)} title="Filter by page" width={560}>…</ModalDialog>
  *
- * `blocking` (default true) keeps the dim: a blocking task dims the scene, a utility window does not —
+ * `blocking` (default true) keeps the dim: a blocking task dims the scene, a utility window does not,
  * `blocking={false}`: no dim, a press, scroll or pinch outside reaches what is under it and never closes it.
  * @param {'settings'} [variant]  `settings` is the generator's settings window, below. `lift`, `bordered`, `kolbox` and
  *   `folio` are accepted and do nothing (2026-11-29): the look is the theme's; the folio dialog and its own dim went to
  *   `_tmp/2026-11-29-one-set-fold/`.
  * @param {boolean}  [blocking=true]
  * @param {Element}  [container]  the portal target instead of `<body>` (float-operational W2, 2026-11-04): the layer turns
- *   `absolute` and fills it — a specimen box (`position: relative`, a height) shows the window open in place. Unset, unchanged.
+ *   `absolute` and fills it: a specimen box (`position: relative`, a height) shows the window open in place. Unset, unchanged.
  */
 const SPOTS = new Map()
 const NO_DRAG = 'button, input, select, textarea, a, [role="button"], [role="combobox"], [role="tab"], [role="switch"], [contenteditable="true"], [data-no-drag]'

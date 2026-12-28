@@ -11,6 +11,7 @@ import BlockPage from './blocks/BlockPage.jsx'
 import BlockView from './blocks/BlockView.jsx'
 import DarkMode from './pages/DarkMode.jsx'
 import Figma from './pages/Figma.jsx'
+import IconsPage from './pages/IconsPage.jsx'
 import Installation from './pages/Installation.jsx'
 import Skills from './pages/Skills.jsx'
 import ThemePage from './pages/ThemePage.jsx'
@@ -18,7 +19,7 @@ import TypePage from './pages/TypePage.jsx'
 
 const DEMOS = import.meta.env.DEV ? Object.entries(import.meta.glob('../../../_local/reference/*.jsx')).map(([file, load]) => ({ path: `/demo/${file.split('/').pop().replace('.jsx', '')}`, Page: lazy(load) })) : []
 const OWN = { States: StatesPage, Installation, 'Dark mode': DarkMode, Skills, Figma }
-const LANDING = { theme: ThemePage, type: TypePage }
+const LANDING = { theme: ThemePage, type: TypePage, icons: IconsPage }
 
 export default function App() {
   return (

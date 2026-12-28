@@ -3,7 +3,7 @@ title: Branch and handoff
 type: playbook
 status: active
 created: 2026-09-28
-updated: 2026-09-28
+updated: 2026-12-27
 audience: internal
 description: The session branch, fast-forwarded into main
 providers:
@@ -16,6 +16,7 @@ related:
   - "[[INDEX|Cloud sessions]]"
   - "[[01-authorship|Authorship]]"
   - "[[03-publishing|Publishing]]"
+  - "[[../../documentation/00-overview/09-what-checks-see|what checks see]]"
 ---
 
 # Branch and handoff
@@ -32,7 +33,7 @@ The handoff is a **fast-forward**: `main` moves up to the branch's last commit, 
 made, so the branch name never lands in history.
 
 That only works while the branch sits on top of `main`. If the user has pushed to `main` since the
-session started, the agent **rebases** its branch onto `origin/main` (its own branch — safe) and
+session started, the agent **rebases** its branch onto `origin/main` (its own branch: safe) and
 force-pushes the branch. It never merges `main` into the branch: that merge commit would read
 *"Merge … into claude/…"* and carry the name into history.
 
@@ -47,11 +48,13 @@ git pull
 git fetch origin claude/<words>
 git merge --ff-only origin/claude/<words>
 pnpm install
-pnpm validate            # every gate clean
+pnpm validate            # once, before the publish wave
 git push origin main
 ```
 
-`--ff-only` refuses to merge when a fast-forward is impossible — if it fails, stop and ask the
+How often the checks run: [[../../documentation/00-overview/09-what-checks-see|What checks see]], Running them.
+
+`--ff-only` refuses to merge when a fast-forward is impossible, if it fails, stop and ask the
 agent to rebase (§ 1), never drop the flag.
 
 Then publish ([[03-publishing|Publishing]]), then delete the branch:

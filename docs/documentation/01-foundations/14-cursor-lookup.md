@@ -19,14 +19,14 @@ related:
 
 # Cursor lookup
 
-Every cursor and pointer the design system uses — the browser's own and ours. A new one is added
+Every cursor and pointer the design system uses: the browser's own and ours. A new one is added
 here when it is found or made.
 
 ## Browser cursors
 
 | Cursor | Means | Used by |
 |---|---|---|
-| `pointer` | it can be clicked | every clickable control — buttons, rows, chips, tabs |
+| `pointer` | it can be clicked | every clickable control: buttons, rows, chips, tabs |
 | `default` | nothing to do here | static chrome that sits inside a clickable area |
 | `text` | it can be typed in | `Input` |
 | `move` | drag it to move it | editor canvas layers, `PathNodeOverlay` |

@@ -1,5 +1,5 @@
 /**
- * MobileLargeTitle — A phone screen's title. kol-fxr's MobileLargeTitle (lifted 2026-12-09, plan-2026-12-08-ds-owns-the-ui
+ * MobileLargeTitle: A phone screen's title. kol-fxr's MobileLargeTitle (lifted 2026-12-09, plan-2026-12-08-ds-owns-the-ui
  * 3.2): Inter 34 / 41 bold, 41 tall. `muted` while a card stands over the screen.
  *
  * @param {ReactNode} children

@@ -3,15 +3,15 @@ import { Link, useLocation } from 'react-router-dom'
 import TakeoverMenu from './TakeoverMenu.jsx'
 
 /**
- * Navbar — ONE top bar, one structure, every route and every breakpoint.
+ * Navbar: ONE top bar, one structure, every route and every breakpoint.
  *
  * Wordmark left; tools slot, theme toggle and menu button right. All nav lives
  * behind the menu button, so there is no desktop link row and no mega-dropdown
- * (2026-08-12: the site was serving four different top bars — a link row, a
+ * (2026-08-12: the site was serving four different top bars, a link row, a
  * work-only 8-column grid with no links at all, the workshop shell header, and
  * nothing on four orphan routes).
  *
- * The tools slot is opt-in per route via TOOLS_ROUTES — page-local controls sit
+ * The tools slot is opt-in per route via TOOLS_ROUTES: page-local controls sit
  * next to the theme toggle instead of replacing the navigation.
  */
 

@@ -1,7 +1,7 @@
 import Button from '../atoms/Button.jsx'
 
 /**
- * MobileAnnouncementCard — A phone's what's-new card. kol-fxr's MobileAnnouncementCard (lifted 2026-12-09): 344 wide on
+ * MobileAnnouncementCard: A phone's what's-new card. kol-fxr's MobileAnnouncementCard (lifted 2026-12-09): 344 wide on
  * the panel, radius 16, 16 in: the square picture box (oq-08, or `picture`), the title (17 / 21 medium) and its line
  * (15 / 29, muted) 20 under it and 10 over the button (the accent Button at lg, 44 high, radius 16). With no
  * `line` and no `action` it is the picture and the title alone. `compact`: the app carousel's card, 200 wide on the

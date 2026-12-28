@@ -26,7 +26,7 @@ How a KOL app opens from the iPhone home screen like an app: no Safari chrome, i
 |---|---|---|
 | Head tags | the app, `index.html` | manifest link, Apple meta, `viewport-fit=cover`, `theme-color` |
 | Manifest | the app, `public/manifest.webmanifest` | `display: standalone`, name, colours, icons |
-| Icons | **`@kolkrabbi/kol-identity` ≥ 0.1.0** (kol-branding's), `<id>/` — the app copies its set into `public/` (step 3) | kol-branding's app icons page; reviewed as a family on kol-branding's `apps/identity` |
+| Icons | **`@kolkrabbi/kol-identity` ≥ 0.1.0** (kol-branding's), `<id>/`: the app copies its set into `public/` (step 3) | kol-branding's app icons page; reviewed as a family on kol-branding's `apps/identity` |
 | Ground and top inset | **kol-theme ≥ 0.191.0**, `kol-base-tokens.css` | `html` on `--kol-surface-primary`; standalone `body` padded by the top inset |
 
 ## 0. Prerequisites
@@ -71,12 +71,12 @@ How a KOL app opens from the iPhone home screen like an app: no Safari chrome, i
 
 The in-repo tool apps carry theirs at `public/identity/manifests/<name>.webmanifest`, their icons in `public/identity/apps/`, both copied from the installed `@kolkrabbi/kol-identity` by `pnpm identity:copy` (kol-branding renders the set, `pnpm identity:render` there, since 2026-12-05) (plan-2026-12-03-public-folder W1).
 
-## 3. Icons — copy the set out of the package
+## 3. Icons: copy the set out of the package
 
 The app draws nothing and renders nothing: no `sharp`, no `generate-icons.mjs`. Its `pnpm icons` copies its folder out of kol-identity; run it after every `/bump` of `@kolkrabbi/kol-identity`.
 
 ```js
-// scripts/icons.mjs — package.json: "icons": "node scripts/icons.mjs"
+// scripts/icons.mjs: package.json: "icons": "node scripts/icons.mjs"
 import { cpSync, mkdirSync } from 'node:fs'
 const ID = 'mirror' // the app's identity folder
 const SET = `node_modules/@kolkrabbi/kol-identity/src/kol-icon-set-identity/${ID}`

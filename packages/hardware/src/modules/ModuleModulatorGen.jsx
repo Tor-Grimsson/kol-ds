@@ -4,7 +4,7 @@ import LabeledJack from '../indicators/LabeledJack.jsx'
 import { ModuleCvSlider } from './ModuleGeneratorsParts.jsx'
 
 /**
- * ModuleModulatorGen — The body of the Mod module. Shape: six CV sliders and two toggles; Breath: three CV sliders and freeze; then the stroke, clock and out jacks.
+ * ModuleModulatorGen: The body of the Mod module. Shape: six CV sliders and two toggles; Breath: three CV sliders and freeze; then the stroke, clock and out jacks.
  *
  * @param {ElementType} jack  the consumer's wired jack, laid by `LabeledJack`
  * @param {object} words  the face's words: Int, Frq, Sep, Scl, Cir, Res, IntAB, Quantize, Brt, Bam, Spd, Freeze, str, clk, out, Shape, Breath

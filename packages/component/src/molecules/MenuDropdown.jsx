@@ -14,11 +14,11 @@ const ROW = { xs: `kol-control-xs ${ROW_PAD.xs} ${ROW_H.xs}`, sm: `kol-control-s
 const LEGACY_VARIANTS = { default: 'primary', subtle: 'primary', minimal: 'outline' }
 
 function DropdownField({ size, tone, value, options = [], onChange, menu, ariaLabel, align = 'left', className = '', variant, ...rest }) {
-  if (['primary', 'grey'].includes(tone)) warnOnce('Dropdown:tone', 'MenuDropdown: with fused={false}, tone="primary" is now variant="primary"')
+  if (tone === 'primary') warnOnce('Dropdown:tone', 'MenuDropdown: with fused={false}, tone="primary" is now variant="primary"')
   const ref = useRef(null)
   const [open, setOpen] = useState(false)
   const look = LEGACY_VARIANTS[variant] ?? variant
-  const outlined = !['primary', 'grey', 'raised'].includes(look ?? tone)
+  const outlined = look == null ? tone !== 'primary' : !['primary', 'grey', 'raised'].includes(look)
   const xs = false
   const all = options.map((o) => (typeof o === 'string' ? { value: o, label: o } : o)).filter((o) => !o?.heading)
   const opts = all.filter((o) => !o?.divider)
@@ -67,7 +67,7 @@ function DropdownField({ size, tone, value, options = [], onChange, menu, ariaLa
 }
 
 /**
- * MenuDropdown — Pick one value from a list.
+ * MenuDropdown: Pick one value from a list.
  *
  * @param {Array} [options=[]] `{ value, label, icon?, shortcut?, disabled? }`, a word or a number, or `{ heading }` and `{ divider: true }` to group them
  * @param {*} [value] the picked value
@@ -87,7 +87,7 @@ function DropdownField({ size, tone, value, options = [], onChange, menu, ariaLa
  * @param {boolean} [stayOpen=false] an outside press does not close it, and the page still scrolls
  * @param {boolean} [fused=true] the list hangs from the trigger; `false` draws the field and a free list
  * @param {string} [ariaLabel] names it for a screen reader
- * @param {'tertiary'|'sunken'|'primary'|'secondary'} [ground=tertiary] the menu's ground, one of four surfaces, for its list
+ * @param {'tertiary'|'sunken'|'primary'|'secondary'} [ground] the menu's ground, one of four surfaces; unset, the trigger's fill, for its list
  * @param {string} [className] on the trigger's root
  */
 const MenuDropdown = ({ fused, ...props }) => ((fused ?? true) ? <DropdownOn {...props} /> : <DropdownField {...props} />)

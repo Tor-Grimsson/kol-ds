@@ -3,7 +3,7 @@ title: Sizes
 type: reference
 status: canonical
 created: 2026-09-03
-updated: 2026-12-25
+updated: 2026-12-28
 verified: 2026-09-03
 description: One height per size, every family
 aliases:
@@ -26,6 +26,7 @@ tags:
   - domain/tokens
   - domain/components
 related:
+  - "[[../10-products/02-chassis/04-phone|Chassis on a phone]]"
   - "[[19-styles|The two Styles]]"
   - "[[01-tokens|tokens]]"
   - "[[03-typography|type classes]]"
@@ -33,20 +34,20 @@ related:
   - "[[../04-compositions/26-kolbox-system|Kolbox style]]"
 ---
 
-# Sizes — the lookup
+# Sizes: the lookup
 
 Both Styles side by side, every value computed: [[19-styles|The two Styles]].
 
-> **Values live in [[09-size-lookup|the lookup]]** — the heights, the glyph ladders, generated from the CSS by
+> **Values live in [[09-size-lookup|the lookup]]**: the heights, the glyph ladders, generated from the CSS by
 > `pnpm lookups`. This page is the reasoning.
 
-**A size is a HEIGHT.** `xs` · `sm` · `md` · `lg` name four pixel heights, and
-every control family hits the same number at the same size — that is the whole
+**A size is a HEIGHT.** `xs`, `sm`, `md`, `lg` name four pixel heights, and
+every control family hits the same number at the same size: that is the whole
 point of the scale. A Button, a MenuDropdown and an Input dropped into one row are
 one box.
 
 > **The rule, in the user's words (2026-09-03):** *"xs sm md and lg all have
-> height in pixels that has to match"* · *"so button and dropdown can align and
+> height in pixels that has to match"*, *"so button and dropdown can align and
 > input and whatever else"*.
 
 ## The table
@@ -94,13 +95,13 @@ is the same on every pointer; the size names are what move to the touch step.
 
 | Token | px | Size name |
 |---|---|---|
-| `--kol-ctl-22` | 22 | — (the hardware panel; `xs` until 2026-12-17) |
+| `--kol-ctl-22` | 22 | (the hardware panel; `xs` until 2026-12-17) |
 | `--kol-ctl-24` | 24 | `xs` (`sm` until 2026-12-17) |
-| `--kol-ctl-26` | 26 | — (`sm` until 2026-12-08) |
+| `--kol-ctl-26` | 26 | (`sm` until 2026-12-08) |
 | `--kol-ctl-28` | 28 | `sm` |
 | `--kol-ctl-32` | 32 | `md` |
 | `--kol-ctl-40` | 40 | `lg` |
-| `--kol-ctl-44` | 44 | — (the touch size) |
+| `--kol-ctl-44` | 44 | (the touch size) |
 
 `--kol-ctl-xs`, `-sm`, `-md` and `-lg` read the number they equal (`var(--kol-ctl-22)` …), so a size's px is unchanged.
 
@@ -148,11 +149,11 @@ size in kolbox: the top rail (56), the tab windows (320), the Layer Effects wind
 | `--kol-glyph-adj-*` | 16 at every step | 16 at every step | a Button's glyph beside a label |
 | `--kol-ctl-px-*` | 10, 12, 14, 16 | 10, 12, 14, 16 | a Button's inset at the sides |
 
-**Phone density** (Unreleased, PhoneControlSizes, kol-fxr 2026-12-17): `data-density="phone"` on any container, beside the root's `comfortable`, sizes the controls inside it and the windows (`[role=dialog]`, `.kol-panel-shell`) opened while one is on the page: a control 44 (button, field, dropdown, icon button), a menu row 44 with an icon of 20 (kol-theme 0.305.0), a list row 48, type 16 / 20, a small label and a tab 14 / 20, an icon 20, a chevron and a caret 16 (`--kol-chevron`, `--kol-chevron-glyph`, `--kol-dd-caret`, `--kol-btn-chevron`), a button fully round, a field's and a dropdown's corner 8 on `--kol-ui-field` with no line and 12 in, the label column 96 and wrapping. It sits in `kol-design-tokens.css` beside `comfortable`, with no `!important`. PhoneRail sets it on its head and body.
+**Phone density** (Unreleased, PhoneControlSizes, kol-fxr 2026-12-17): `data-density="phone"` on any container, beside the root's `comfortable`, sizes the controls inside it and the windows (`[role=dialog]`, `.kol-panel-shell`) opened while one is on the page: a control 44 (button, field, dropdown, icon button), a menu row 44 with an icon of 20 (kol-theme 0.305.0), a list row 48, type 16 / 20, a small label 14 / 20, a track tab 16 / 20, an icon 20, a chevron and a caret 16 (`--kol-chevron`, `--kol-chevron-glyph`, `--kol-dd-caret`, `--kol-btn-chevron`), a button's corner `--kol-phone-ctl-radius` (8, round only with `radius="full"`), a field's and a dropdown's corner 8 on `--kol-ui-field` with no line and 12 in, the label column 96 and wrapping. It sits in `kol-design-tokens.css` beside `comfortable`, with no `!important`. PhoneRail sets it on its head, tabs and body; PhonePage, PhoneRailPage, PhoneCatalog, PhoneTopBar and ChessPhoneSet set it on themselves. The shared text classes take the phone scale and its weights (450 and 600) under it; the tokens are on [[../10-products/02-chassis/04-phone|Chassis on a phone]].
 
 `--kol-ctl-*` stays the fixed ladder for everything else, the same in both skins. The one named exception is Tag: Kolbox's is fxr's control-height chip and Default's a four-size pill, so its box stays the skin's.
 
-Two tools hold it. `pnpm measure:skins <showcase url>` opens every control's preview in both skins and lists where the geometry differs (0 today; `--all` for every preview). The `skin-geometry` gate in `pnpm validate` fails on a geometry value inside a skin's rule.
+One tool holds it: the `skin-geometry` gate in `pnpm validate` fails on a geometry value inside a skin's rule.
 
 ## Sweep
 
@@ -188,9 +189,9 @@ Two mechanisms reach the same number. **Neither is free to drift from it.**
 
 | Family | Class | How it gets there |
 |---|---|---|
-| Input · SearchInput · Stepper · Combobox | `.kol-control-*` | **pinned** at every step since 2026-12-13, no padding above or below at md and lg; a Textarea takes the step as a floor and grows |
+| Input, SearchInput, Stepper, Combobox | `.kol-control-*` | **pinned** at every step since 2026-12-13, no padding above or below at md and lg; a Textarea takes the step as a floor and grows |
 | Button, with a label | `.kol-btn-*` | **pinned** height since 2026-12-08, no padding above or below |
-| Switch (`primary` / `outline` shells) | `.toggle-switch--*` | **derived** — same padding |
+| Switch (`primary` / `outline` shells) | `.toggle-switch--*` | **derived**, same padding |
 | Button `iconOnly` | `.kol-btn-icon.kol-btn-*` | **pinned** square |
 | IconFrame | `.kol-icon-frame-*` | **pinned** square |
 | MenuDropdown trigger | `.kol-dd-trigger.kol-btn-*` | **pinned** height |
@@ -207,20 +208,20 @@ lg   8 + 8 + 22 + 2 = 40
 ```
 
 **Pinned** means a literal in the theme, because the box must not move with its
-contents — an icon-only control has no line box to size from, and a strip of
+contents: an icon-only control has no line box to size from, and a strip of
 cells must not grow with the tallest cell. A pinned number is only ever a copy
 of the derived one. **If you change a padding or a mono line-height, the pinned
 numbers move with it or the scale breaks.**
 
 ## Touch step
 
-**On a coarse pointer the ladder is 32 · 32 · 36 · 40** (ruling D5, 2026-09-29). Every text field on a
+**On a coarse pointer the ladder is 32, 32, 36, 40** (ruling D5, 2026-09-29). Every text field on a
 touch device must type at 16px or iOS zooms the page into it, and 16px text in a 26px `sm` box beside
-12px buttons was the defect. So on touch **every** control types 16 / 22 and every box grows with it —
+12px buttons was the defect. So on touch **every** control types 16 / 22 and every box grows with it:
 the derived math becomes `4 + 4 + 22 + 2 = 32` (xs, sm), `6 + 6 + 22 + 2 = 36` (md), `40` (lg).
 
-The pinned numbers are tokens — `--kol-ctl-xs · -sm · -md · -lg` in `kol-base-tokens.css`, redefined
-under `@media (pointer: coarse)` — and every pinned family reads them (icon-only squares, IconFrame,
+The pinned numbers are tokens: `--kol-ctl-xs · -sm · -md · -lg` in `kol-base-tokens.css`, redefined
+under `@media (pointer: coarse)`, and every pinned family reads them (icon-only squares, IconFrame,
 dropdown triggers, segmented strips, `MenuItem`'s trigger, `SearchInput`'s square). **A new pinned
 height is a token read, never a pixel literal.** `pnpm validate:render` measures rows at 390 on a
 touch pointer, so a control left off the step fails R1.
@@ -228,14 +229,14 @@ touch pointer, so a control left off the step fails R1.
 ## Glyphs
 
 **Glyphs do not follow the box.** The two glyph ladders are their own scale and are read from
-`packages/component/src/hooks/glyphLadders.js` — never transcribed at a call
+`packages/component/src/hooks/glyphLadders.js`, never transcribed at a call
 site. The split is whether a label sits beside the glyph, not which component
 you are in:
 
-| Ladder | xs · sm · md · lg | For |
+| Ladder | xs, sm, md, lg | For |
 |---|---|---|
-| `SOLO` | 12 · 16 · 20 · 24 | an icon alone in a pinned square |
-| `ADJACENT` | 10 · 14 · 16 · 18 | an icon in a line box beside a label or value |
+| `SOLO` | 12, 16, 20, 24 | an icon alone in a pinned square |
+| `ADJACENT` | 10, 14, 16, 18 | an icon in a line box beside a label or value |
 | `INSET` | 12, 14, 18, 22 | an icon alone in a cell that wants air round it (opt-in) |
 
 `INSET` is about 56% of the pinned square, to the nearest even number, read through `insetGlyph(size)`. It is opt-in and
@@ -245,7 +246,7 @@ sunken group's 20 cell); those are literals in kol-theme, as CSS cannot read the
 
 **`iconSize` overrides either, and is almost always a mistake.** It pins the
 glyph and leaves the box on whatever size the call site asked for, which is how
-a 32px square ends up around a 14px `x` — the exact defect found in
+a 32px square ends up around a 14px `x`: the exact defect found in
 `ShellDrawer`'s close on 2026-09-03. Change the size, not the glyph.
 
 ## Exemptions
@@ -253,47 +254,47 @@ a 32px square ends up around a 14px `x` — the exact defect found in
 | | Why |
 |---|---|
 | **Tag** (`ICON_SIZES` 10/12/14) | Chip scale is a smaller family than the control sizes, not a third opinion about them. |
-| **ControlSlider** | A bare range row, not a pressable surface — one look, no variants. |
+| **ControlSlider** | A bare range row, not a pressable surface: one look, no variants. |
 | **`.kol-icon-frame-plate`** | An affordance on a photo needs its own opaque plate; the box still takes a size. |
 
 ## Touch floor
 
 **It starts at `sm`.** [[../03-components/05-control-chrome|The control chrome law]] puts a **24×24**
 hit floor under every pressable control (WCAG 2.5.8 AA, 2026-08-26). `sm` (26),
-`md` and `lg` clear it on their drawn size. **`xs` is 22 and does not** — it was
+`md` and `lg` clear it on their drawn size. **`xs` is 22 and does not**: it was
 minted for instrument panels (the `kol-controls` rack, 2026-09-01), a pointer
 surface, and the law's "the size scale already clears it" line simply predates
 it.
 
 So: `xs` is a fine-pointer size. If it is ever wanted on a touch surface the
-remedy is the established one — a `::before` extent that lifts the hit box
+remedy is the established one (a `::before` extent that lifts the hit box
 without moving the drawn size, as `Switch` and the slider got in theme
-0.51.0 — but nothing ships that today and no consumer needs it.
+0.51.0) but nothing ships that today and no consumer needs it.
 
 ## History
 
-- **2026-11-18** — the kolbox variant's popover (240) and window (480) widths written as tokens (W31.2 batch 4).
-- **2026-11-18** — the kolbox variant's rail (240, collapsed 49), search (576) and timeline (200, expanded 480) sizes written as tokens (W31.2 batch 5).
-- **2026-11-19** — `--kol-ctl`, the kolbox control height, 28 to 24 in one token; every kolbox control reads it.
-- **2026-11-29** — `--kol-timeline-h` and `-expanded` (200, 480), the layer timeline's heights for every theme (one-set fold W4 run 2).
-- **2026-12-13** — every control on the ladder at every step, its text Button's (the sweep above): Input, SearchInput, Stepper and ViewToggle md 24 (were 32), their lg 32; IconFrame, IconToggle lg and the playback bar read the step; the per-size `kol-mono-*` stamps and Kolbox's 16px large Input went (plan-2026-12-13-one-size-one-height). The tables corrected to the 2026-12-09 ladder.
-- **2026-12-12** — Input lg reads the step (`--kol-size-lg`, 32), so a large Input and a large Button are one height; it read the fixed `--kol-ctl-lg`, 40 (SizeNamesAcrossComponents, kol-website; plan-2026-12-12-two-simple-tickets W2).
+- **2026-11-18**: the kolbox variant's popover (240) and window (480) widths written as tokens (W31.2 batch 4).
+- **2026-11-18**: the kolbox variant's rail (240, collapsed 49), search (576) and timeline (200, expanded 480) sizes written as tokens (W31.2 batch 5).
+- **2026-11-19**: `--kol-ctl`, the kolbox control height, 28 to 24 in one token; every kolbox control reads it.
+- **2026-11-29**: `--kol-timeline-h` and `-expanded` (200, 480), the layer timeline's heights for every theme (one-set fold W4 run 2).
+- **2026-12-13**: every control on the ladder at every step, its text Button's (the sweep above): Input, SearchInput, Stepper and ViewToggle md 24 (were 32), their lg 32; IconFrame, IconToggle lg and the playback bar read the step; the per-size `kol-mono-*` stamps and Kolbox's 16px large Input went (plan-2026-12-13-one-size-one-height). The tables corrected to the 2026-12-09 ladder.
+- **2026-12-12**: Input lg reads the step (`--kol-size-lg`, 32), so a large Input and a large Button are one height; it read the fixed `--kol-ctl-lg`, 40 (SizeNamesAcrossComponents, kol-website; plan-2026-12-12-two-simple-tickets W2).
 
-- **2026-11-18** — the ladder named by number: `--kol-ctl-22` to `-44`, with 24 and 28 added and 44 the touch size
+- **2026-11-18**: the ladder named by number: `--kol-ctl-22` to `-44`, with 24 and 28 added and 44 the touch size
   (plan-2026-11-18-kolbox-system W1.3). xs, sm, md and lg keep their px. The radius row reads the numbered radius
   (`--kol-radius-2`, `-4`), the same 2 and 4.
 
-- **2026-09-03** — the ladder conformed. Only `md` had lined up: icon squares
+- **2026-09-03**: the ladder conformed. Only `md` had lined up: icon squares
   and `IconFrame` read 20/28/32/36 and the MenuDropdown trigger 28/32/36, against
   22/24/32/40 for every padding-driven family. An icon button stood 2px *taller*
   than the Input beside it at `sm`, 4px *shorter* at `lg`. The pinned numbers
-  were conformed to the derived ones — three families against two, and the
+  were conformed to the derived ones: three families against two, and the
   derived height is the one that follows from the type scale rather than being
   chosen. Glyph ladders untouched. The MenuDropdown trigger also gained the `xs` pin
   it never had; it had been falling through to the button padding, which landed
   on 22 by accident.
-- **2026-09-01** — `xs` added across every family (`kol-controls`).
-- **2026-08-30** — the MenuDropdown trigger put on the icon squares (28/32/36)
+- **2026-09-01**: `xs` added across every family (`kol-controls`).
+- **2026-08-30**: the MenuDropdown trigger put on the icon squares (28/32/36)
   because it sat 4px short of the `IconFrame` beside it. That fixed one row and
-  moved the disagreement to `sm` and `lg` everywhere else — the reason this page
+  moved the disagreement to `sm` and `lg` everywhere else: the reason this page
   now states one number per size rather than one number per family.

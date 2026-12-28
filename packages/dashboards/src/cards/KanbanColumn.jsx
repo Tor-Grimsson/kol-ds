@@ -1,4 +1,4 @@
-/** KanbanColumn — A board column with its stacked cards. a board column: the lane's title with its count, then its cards stacked (float-everything W7 row 104,
+/** KanbanColumn: A board column with its stacked cards. a board column: the lane's title with its count, then its cards stacked (float-everything W7 row 104,
  * 2026-11-04; the exploration's "Lobby · 1" holding a CaptureCard). Redrawn on KOL's tokens 2026-12-13, plan-2026-12-13-component-families 6.1.
  *
  * The column sits on the field fill (`bg-ui-field`) so the sheets inside it read as cards on a lane; radius 4, 12 inset.

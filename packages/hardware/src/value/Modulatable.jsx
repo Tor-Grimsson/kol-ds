@@ -3,29 +3,29 @@ import { createPortal } from 'react-dom'
 import useExpressionValue from './useExpressionValue.js'
 
 /**
- * Modulatable — Any value control made patchable. any value control, made patchable: an EXPRESSION in its readout and a MODULATION SOURCE on right-click.
- * kol-mirror's `RotaryDial` adapter and its `ModulationAssign` menu, carried (ModulatableControls, 2026-10-28 — user:
+ * Modulatable: Any value control made patchable. any value control, made patchable: an EXPRESSION in its readout and a MODULATION SOURCE on right-click.
+ * kol-mirror's `RotaryDial` adapter and its `ModulationAssign` menu, carried (ModulatableControls, 2026-10-28, user:
  * *"expression generator engine lives in DS, rotary dial lives in DS. nothing here is unique to mirror except that it homes
  * modulation source"*). The app passes its sources and its clock; the behaviour is the DS's.
  *
- * A WRAPPER, NOT A PROP ON THE KNOB: the expression compiler is kol-hardware's (`./signal`), and kol-component — where the
- * panel knob and slider live (`ControlKnob`, and kol-component's `ControlSlider`, at `variant="panel"`) — cannot import kol-hardware; `Knob` and `Fader` here
+ * A WRAPPER, NOT A PROP ON THE KNOB: the expression compiler is kol-hardware's (`./signal`), and kol-component, where the
+ * panel knob and slider live (`ControlKnob`, and kol-component's `ControlSlider`, at `variant="panel"`): cannot import kol-hardware; `Knob` and `Fader` here
  * are aliases on the retirement ledger, which may not gain behaviour. So the seam wraps the control:
  *
  *   <Modulatable label="Gain" value={v} onChange={setV} min={0} max={100} bus={busRef} clock={transport}>
  *     <ControlKnob variant="panel" size="md" />
  *   </Modulatable>
  *
- * The child gets `value` · `onChange` · `min` · `max` handed in. Under it, the readout: the label, then the value — click it
+ * The child gets `value` · `onChange` · `min` · `max` handed in. Under it, the readout: the label, then the value, click it
  * and type a number or an expression (`wave(t)`, `A * 0.5`), Enter commits, Escape cancels; alt-click clears a running one,
  * which reads in the accent. Right-click the control: None, then each source on the bus (`A`–`D` read as Expression A–D);
  * picking one runs it (the source's name IS the expression) and lights the `--kol-ctl-led-red` dot.
  *
  * @param {number}   value · {Function} onChange · {number} min · {number} max   the control's own
  * @param {string}   label        the readout's label
- * @param {Object}   bus          the modulation bus — a ref (`{ current: { A, B, … } }`) or the object; its keys are the sources
+ * @param {Object}   bus          the modulation bus: a ref (`{ current: { A, B, … } }`) or the object; its keys are the sources
  * @param {string[]} sources      the sources to offer, when not every bus key (defaults to the bus's keys)
- * @param {Object|Function} clock a transport (`createTransport()`) or `() => seconds` — what `t` is
+ * @param {Object|Function} clock a transport (`createTransport()`) or `() => seconds`: what `t` is
  * @param {string|null} source    the assigned source, controlled; with `onSourceChange`. Uncontrolled, the wrapper keeps it
  * @param {'default'|'dense'} density  the readout's type: mirror's read role, or `dense` at the label role
  */
@@ -98,7 +98,7 @@ export default function Modulatable({ children, value = 0, onChange, min = 0, ma
             <input
               type="text"
               value={draft}
-              aria-label={`${label ?? 'Value'} — a number or an expression`}
+              aria-label={`${label ?? 'Value'}, a number or an expression`}
               onChange={(e) => setDraft(e.target.value)}
               onBlur={done}
               onKeyDown={(e) => { if (e.key === 'Enter') done(); if (e.key === 'Escape') setEditing(false) }}

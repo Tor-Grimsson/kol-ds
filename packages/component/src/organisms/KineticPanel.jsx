@@ -15,7 +15,7 @@ import TabsRow from '../molecules/TabsRow.jsx'
 import {LabeledControlSection } from './SettingsPanel.jsx'
 
 /**
- * KineticPanel — A kinetic type layer's controls. A kinetic type layer's controls, from kol-fxr's `src/editor/labs/Kinetic.jsx` (kol-ds-ui
+ * KineticPanel: A kinetic type layer's controls. A kinetic type layer's controls, from kol-fxr's `src/editor/labs/Kinetic.jsx` (kol-ds-ui
  * plan-2026-12-09-fxr-forks-home 3.11): the panel Labs and the editor's rail show, drawn once. Replaces the panel lifted
  * from fxr's `editor/compose/inspectors/KineticPanel.jsx` (plan-2026-12-08-ds-owns-the-ui 3.2), which no screen drew.
  * The comp, its presets, knobs, rolls, groups and motion stack stay the app's and arrive as props, every write a callback.
@@ -121,7 +121,7 @@ export default function KineticPanel({
           </LabeledControlSection>
         </>
       ) : elements.length > 1 && (
-        <p className={`truncate px-4 pb-2 ${HELP} text-oq-64`}>{`Element ${idx + 1}: ${selInst?.text || '—'}`}</p>
+        <p className={`truncate px-4 pb-2 ${HELP} text-oq-64`}>{`Element ${idx + 1}: ${selInst?.text || 'Empty'}`}</p>
       )}
 
       {tab === 'anim' && (
@@ -190,7 +190,7 @@ function ElementList({ insts, idx, onSelect, marked, onMark, onGroup, onUngroup,
               className={`flex h-(--kol-kolbox-ctl) cursor-pointer items-center gap-1 rounded-[var(--kol-radius-4)] pr-1 ${LABEL} ${i === idx ? 'bg-ui-field text-surface-on-primary' : 'text-oq-64 hover:bg-(--kol-fg-04) hover:text-surface-on-primary'}`}>
               <span onClick={(e) => e.stopPropagation()} className="contents"><Checkbox aria-label={`Mark element ${i + 1}`} checked={marked.includes(ins.id)} onChange={() => onMark?.(ins.id)} /></span>
               <span className={`w-4 shrink-0 ${META} text-oq-64`}>{i + 1}</span>
-              <span className="min-w-0 flex-1 truncate">{ins.text || '—'}</span>
+              <span className="min-w-0 flex-1 truncate">{ins.text || 'Empty'}</span>
               {tag && <span className={`shrink-0 ${META} text-oq-64`}>grp {tag}</span>}
               <Button iconOnly="copy" aria-label="Duplicate element" onClick={(e) => { e.stopPropagation(); onDuplicate?.(i) }} />
               <span className={insts.length <= 1 ? 'invisible pointer-events-none' : 'contents'} aria-hidden={insts.length <= 1 || undefined}>

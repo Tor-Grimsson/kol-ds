@@ -5,7 +5,7 @@ import { Input, ToggleGroup, useScrollSpy } from '@kolkrabbi/kol-component'
 import { AppShell, ShellLayout } from '@kolkrabbi/kol-shell'
 
 import { VOYAGER } from 'layouts-fixture'
-import { PAGE_INFO } from '../../../showcase/src/nav/placements.js'
+import { PAGE_INFO } from '../../../scripts/data/nav/placements.js'
 import { loadPage, peekPage } from './pages.jsx'
 import VariantRows from './VariantRows.jsx'
 import { FRAMES, frameOf, first, groupOf, siteTree, appItems, shellRoutes } from './nav.js'
@@ -16,6 +16,11 @@ const MediaHub = lazy(() => import('./media/App.jsx'))
 const NoteHub = lazy(() => import('./notes/App.jsx'))
 const SearchCases = lazy(() => import('./search/App.jsx'))
 const Rails = lazy(() => import('./rails/App.jsx'))
+const Views = lazy(() => import('./views/App.jsx'))
+const MarkdownTool = lazy(() => import('./tools/markdown/App.jsx'))
+const SearchTool = lazy(() => import('./tools/search/App.jsx'))
+const GrowthTool = lazy(() => import('./tools/growth/App.jsx'))
+const CatalogTool = lazy(() => import('./tools/catalog/App.jsx'))
 const folded = (C) => <Suspense fallback={<div className="min-h-dvh" />}><C /></Suspense>
 
 function PageInfo({ frame, page }) {
@@ -189,6 +194,11 @@ export default function App() {
         <Route path="/app/notes/*" element={folded(NoteHub)} />
         <Route path="/app/search" element={folded(SearchCases)} />
         <Route path="/rails/*" element={folded(Rails)} />
+        <Route path="/views/*" element={folded(Views)} />
+        <Route path="/tools/markdown" element={folded(MarkdownTool)} />
+        <Route path="/tools/search" element={folded(SearchTool)} />
+        <Route path="/tools/growth/*" element={folded(GrowthTool)} />
+        <Route path="/tools/catalog" element={folded(CatalogTool)} />
         <Route path="/:frame" element={<Root />}>
           <Route path=":page" element={<Page />} />
           <Route index element={<Page />} />

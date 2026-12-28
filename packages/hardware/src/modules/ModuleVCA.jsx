@@ -4,7 +4,7 @@ import JackSocket from '../indicators/JackSocket.jsx'
 import LabeledJack from '../indicators/LabeledJack.jsx'
 
 /**
- * ModuleVCA — The body of the VCA module. Dual voltage-controlled amplifier 8HP 1U. Two independent VCAs.
+ * ModuleVCA: The body of the VCA module. Dual voltage-controlled amplifier 8HP 1U. Two independent VCAs.
  *
  * @param {string}   id
  * @param {boolean}  in1Conn

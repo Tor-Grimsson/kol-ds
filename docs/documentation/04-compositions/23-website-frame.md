@@ -14,7 +14,7 @@ sources:
   - packages/framework/src/website/Navbar.jsx
   - packages/framework/src/website/TakeoverMenu.jsx
   - packages/framework/src/website/Footer.jsx
-  - showcase/src/nav/placements.js
+  - scripts/data/nav/placements.js
   - apps/layouts/src/App.jsx
 tags:
   - domain/compositions
@@ -40,18 +40,18 @@ kolkrabbi.io's frame, carried verbatim into the design system (LayoutsAndWebsite
 | `WebsiteFooter` | kol-framework | `© <year> <owner>` and back to top |
 | `WebsiteIntroLoader` | kol-website (`apps/web/src/components/foundry/`; kol-foundry, which carried it here, retired 2026-12-05) | the intro curtain: the word in a variable font (TextPressure), the arrow, scroll, swipe or a key slides it away |
 | `RouteLoader` | kol-framework | a no-op, kept so the site's mount needs no diff |
-| `CursorProvider` · `useCursor` · `CursorOverlay` · `CursorTrail` | kol-framework | the cursor layer: the pointer's position, the ring a page lights, the intro's spring trail |
+| `CursorProvider`, `useCursor`, `CursorOverlay`, `CursorTrail` | kol-framework | the cursor layer: the pointer's position, the ring a page lights, the intro's spring trail |
 | `AsciiCursor` | kol-component | the ASCII cursor the frame mounts with `cursor` (the evolved twin of the site's copy) |
-| `WorkViewProvider` · `useWorkView` | kol-framework | the work page's view and search, shared by the bar's tools slot and the page |
+| `WorkViewProvider`, `useWorkView` | kol-framework | the work page's view and search, shared by the bar's tools slot and the page |
 | `--kol-nav-h` | kol-framework.css | the bar's height, 68px; a full-bleed hero reserves it |
 
 ## The props
 
 | Prop | What it carries | kolkrabbi.io passes |
 |---|---|---|
-| `wordmark` · `logomark` | raw SVG strings, inked with `currentColor` | kol-icons' `kolkrabbi-wordmark` and `kolkrabbi-logomark` |
+| `wordmark`, `logomark` | raw SVG strings, inked with `currentColor` | kol-icons' `kolkrabbi-wordmark` and `kolkrabbi-logomark` |
 | `name` | the marks' labels | `Kolkrabbi` |
-| `navItems` | `[{ to, label }]`, the takeover's links | Studio · Work · Foundry · Stack · Prints · Workshop |
+| `navItems` | `[{ to, label }]`, the takeover's links | Studio, Work, Foundry, Stack, Prints, Workshop |
 | `takeover` | `{ lines, blurb, social: { href, label, icon } }` | the studio block and the Instagram link |
 | `owner` | the footer's line | `Kolkrabbi` |
 | `hideChrome` | path prefixes or `(pathname) => bool` | `['/workshop', '/docs']` |
@@ -61,7 +61,7 @@ kolkrabbi.io's frame, carried verbatim into the design system (LayoutsAndWebsite
 ## Pages
 
 <!-- placements: website -->
-Every page that fits WebsiteLayout, from `showcase/src/nav/placements.js` (the list apps/layouts and `validate-placements` read).
+Every page that fits WebsiteLayout, from `scripts/data/nav/placements.js` (the list apps/layouts and `validate-placements` read).
 
 | Page | Placement |
 |---|---|

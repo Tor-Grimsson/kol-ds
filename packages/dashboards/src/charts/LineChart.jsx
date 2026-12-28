@@ -1,6 +1,5 @@
-import { useMemo } from 'react'
-import useChartTooltip from '../shared/useChartTooltip.js'
-import DashTooltip from '../shared/DashTooltip.jsx'
+import { useMemo, useState } from 'react'
+import useChartLabel from '../shared/useChartLabel.jsx'
 
 const SVG_HEIGHT = 100
 
@@ -44,8 +43,16 @@ const LineChart = ({
 
   const normalizedSeries = useMemo(() => normalizeAll(resolvedSeries), [resolvedSeries])
 
-  const tooltip = useChartTooltip()
-  const { activeIndex, handlers, containerHandlers, containerRef } = tooltip
+  const [lit, setLit] = useState(null)
+  const valuesAt = (pi) => (
+    <span className="flex flex-col gap-0.5">
+      {normalizedSeries.map((s, si) => {
+        const pt = s.points[pi]
+        return pt && <span key={si}>{pt.raw.x != null ? `${pt.raw.x}: ` : ''}{pt.raw.y}</span>
+      })}
+    </span>
+  )
+  const { markProps, chartLabel } = useChartLabel()
 
   const gradientIds = normalizedSeries.map((_, i) => `line-area-grad-${i}`)
 
@@ -59,7 +66,7 @@ const LineChart = ({
         </div>
       )}
 
-      <div className="flex-1 flex flex-col gap-2 min-w-0" ref={containerRef} {...containerHandlers}>
+      <div className="flex-1 flex flex-col gap-2 min-w-0">
         <div className={`relative${fill ? ' flex-1' : ''}`} style={fill ? undefined : { height }}>
           <svg
             className="absolute inset-0 w-full h-full"
@@ -102,19 +109,24 @@ const LineChart = ({
           </svg>
 
           {showDots && normalizedSeries.map((s, si) =>
-            s.points.map((p, pi) => (
-              <span
-                key={`${si}-${pi}`}
-                className={`absolute block w-2 h-2 rounded-full ${activeIndex === pi ? 'dash-chart-element--active' : ''}`}
-                style={{
-                  backgroundColor: s.color,
-                  left: `${p.x}%`,
-                  top: `${p.y}%`,
-                  transform: 'translate(-50%, -50%)'
-                }}
-                {...handlers(pi)}
-              />
-            ))
+            s.points.map((p, pi) => {
+              const mark = markProps(valuesAt(pi))
+              return (
+                <span
+                  key={`${si}-${pi}`}
+                  className={`absolute block w-2 h-2 rounded-full ${lit === pi ? 'brightness-120' : ''}`}
+                  style={{
+                    backgroundColor: s.color,
+                    left: `${p.x}%`,
+                    top: `${p.y}%`,
+                    transform: 'translate(-50%, -50%)'
+                  }}
+                  {...mark}
+                  onPointerEnter={(e) => { setLit(pi); mark.onPointerEnter(e) }}
+                  onPointerLeave={(e) => { setLit(null); mark.onPointerLeave(e) }}
+                />
+              )
+            })
           )}
 
           {!showDots && normalizedSeries[0]?.points.map((p, pi) => (
@@ -122,25 +134,10 @@ const LineChart = ({
               key={pi}
               className="absolute top-0 bottom-0"
               style={{ left: `${p.x}%`, width: `${100 / Math.max(normalizedSeries[0].points.length - 1, 1)}%`, transform: 'translateX(-50%)' }}
-              {...handlers(pi)}
+              {...markProps(valuesAt(pi))}
             />
           ))}
-
-          <DashTooltip visible={activeIndex !== null}>
-            {activeIndex !== null && (
-              <div className="flex flex-col gap-0.5">
-                {normalizedSeries.map((s, si) => {
-                  const pt = s.points[activeIndex]
-                  if (!pt) return null
-                  return (
-                    <span key={si} className="dash-caption">
-                      {pt.raw.x != null ? `${pt.raw.x}: ` : ''}{pt.raw.y}
-                    </span>
-                  )
-                })}
-              </div>
-            )}
-          </DashTooltip>
+          {chartLabel}
         </div>
 
         {xLabels && (

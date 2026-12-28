@@ -1,5 +1,5 @@
 /**
- * TransparentX — A slash marking an empty slot. diagonal stroke indicator for transparent / disabled / unused
+ * TransparentX: A slash marking an empty slot. diagonal stroke indicator for transparent / disabled / unused
  * slots. Universal "no value" affordance.
  *
  * Renders absolute-positioned to fill its parent. Parent must be `position:
@@ -8,7 +8,7 @@
  * regardless of container size.
  *
  * Props:
- *   tone — 'error' (default, red) | 'warning' (yellow) | 'info' (blue) |
+ *   tone: 'error' (default, red) | 'warning' (yellow) | 'info' (blue) |
  *          'success' (green). Maps to `var(--ui-{tone})`.
  */
 const TONE_VAR = {

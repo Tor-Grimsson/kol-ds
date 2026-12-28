@@ -22,7 +22,7 @@ What the graph answers, how to regenerate it, and what it deliberately cannot te
 | Query | Mechanism |
 |---|---|
 | **canon** | anything above the bar is de-facto canon whether or not it was declared |
-| **deletion guard** | `/references/:name` names every dependent with its star rating — "it will leave a gap" made mechanical |
+| **deletion guard** | `/references/:name` names every dependent with its star rating: "it will leave a gap" made mechanical |
 | **lineage** | inbound edges are the family tree; altering a node enumerates what must be traced |
 
 ## Commands
@@ -31,11 +31,11 @@ What the graph answers, how to regenerate it, and what it deliberately cannot te
 |---|---|
 | `pnpm extract:graph` | regenerate usage + tokens + styling + frontmatter |
 | `pnpm extract:tokens` | token/class nodes only |
-| `pnpm validate:references` | the gate — fails if a canon node no longer exists |
+| `pnpm validate:references` | the gate: fails if a canon node no longer exists |
 | `node scripts/validate-references.mjs --trace <node>` | lineage for one node |
 
 > **`--regen-reuses` must never be wired into a pnpm script.** Author-wins is right
-> in steady state and wrong exactly once — when a generator bug has already written
+> in steady state and wrong exactly once, when a generator bug has already written
 > values, the rule freezes the bug forever. It is the named escape hatch for that
 > case only. Verified unwired 2026-08-01.
 
@@ -55,7 +55,7 @@ uncommitted and unrequested, on 2026-07-30. It was filed here as
 `.kol/llm-context/lobby-history/done/ReferenceGraphPipeline.md` for this repo to judge, and adopted
 2026-08-01 on the user's ruling.
 
-**humpty owns the blueprint** — the portable contract and a zero-config
+**humpty owns the blueprint**: the portable contract and a zero-config
 `bin/humpty-graph`. **A repo owns its implementation**, and whether to have one.
 Their blueprint's own rule decided the shape here: *"implement the contract natively
 when the repo already mines its own usage."*

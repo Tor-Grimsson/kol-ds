@@ -34,7 +34,7 @@ function NumberField({ value, onCommit, ...rest }) {
 function ExprField({ label, value, args, validate, onCommit }) {
   const bad = validate && String(value ?? '').trim() !== '' && !validate(value, args)
   return (
-    <LabeledControl label={label} hint={bad ? 'doesn’t compile — last good kept' : undefined}>
+    <LabeledControl label={label} hint={bad ? 'doesn’t compile, last good kept' : undefined}>
       <Input
         variant="primary" size="xs" className="w-full"
         style={{ fontFamily: 'var(--kol-type-text-font, var(--kol-font-family-mono))', fontVariantLigatures: 'none' }}
@@ -98,7 +98,7 @@ function TermRow({ term, onSet, onRemove, canRemove }) {
 }
 
 /**
- * CurveEditor — Write a curve by its formulas. Write a curve as a kind and its formulas: polar, parametric, a sum of circles, points or a Maurer rose.
+ * CurveEditor: Write a curve by its formulas. Write a curve as a kind and its formulas: polar, parametric, a sum of circles, points or a Maurer rose.
  *
  * It is a ControlsCard: the kind is its menu, the formulas its fields, and `preview` the drawing beside them.
  *

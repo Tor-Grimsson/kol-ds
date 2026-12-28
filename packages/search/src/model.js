@@ -83,7 +83,7 @@ export function createSearch({ types = [], filters = [], sorts = [], scopes = []
     const next = { ...EMPTY, ...state, filters: { ...state.filters } }
     const words = []
     for (const t of parseQuery(next.q).tokens) {
-      const m = /^([a-z][a-z-]*):(?:"([^"]*)"|(.+))$/i.exec(t.raw.replace(/^#(?=.)/, 'tag:'))
+      const m = /^([a-z][a-z0-9_-]*):(?:"([^"]*)"|(.+))$/i.exec(t.raw.replace(/^#(?=.)/, 'tag:'))
       const key = m?.[1].toLowerCase(), said = m?.[2] ?? m?.[3]
       const type = key === 'type' && typesOf(next).find((x) => norm(x.id) === norm(said) || norm(x.label) === norm(said))
       const f = key && filters.find((x) => x.id === key)

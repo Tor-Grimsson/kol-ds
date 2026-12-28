@@ -12,6 +12,8 @@ tags:
 related:
   - "[[../INDEX|Apps]]"
   - "[[../../04-compositions/29-chassis|Chassis]]"
+  - "[[../../10-products/03-media/INDEX|Media product]]"
+  - "[[../../10-products/03-media/01-overview|Media overview]]"
 ---
 
 # Media

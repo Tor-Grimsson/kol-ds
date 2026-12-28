@@ -19,7 +19,7 @@ The left rail measured 320px against a 256px rule at 1536 and wider.
 | Shell | Left | Right |
 |---|---|---|
 | docs | 320 | 256 |
-| brand | 264 | — |
+| brand | 264 | none |
 
 ## Cause
 

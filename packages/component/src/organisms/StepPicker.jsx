@@ -4,7 +4,7 @@ import NavRow from '../molecules/NavRow.jsx'
 import { ModalDialog } from '../molecules/Modal.jsx'
 
 /**
- * StepPicker — Morph's add-step picker. Morph's add-step picker (from kol-fxr's `morphScreen/StepPicker.jsx`, plan-2026-12-08-ds-owns-the-ui 3.2): a
+ * StepPicker: Morph's add-step picker. Morph's add-step picker (from kol-fxr's `morphScreen/StepPicker.jsx`, plan-2026-12-08-ds-owns-the-ui 3.2): a
  * window titled "Add step", a search field, the rows under their group's heading. The empty field lists the rows that are
  * not in a category, then one row per category (its count at the right); a category opens its rows, All categories goes
  * back; a query searches every row. Up, Down and Enter move and pick. The query and the open category reset on close.

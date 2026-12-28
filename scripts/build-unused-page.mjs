@@ -14,10 +14,10 @@ import { fileURLToPath } from 'node:url'
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..')
 const PAGE = join(REPO, 'docs/documentation/00-overview/07-unused-components.md')
 const ASSETS = join(dirname(PAGE), '_assets/unused-components')
-const { FAMILIES, FAMILY_BY_NAME } = await import(join(REPO, 'showcase/src/nav/families.js'))
-const idx = JSON.parse(readFileSync(join(REPO, 'showcase/src/usage/usage-index.json'), 'utf8'))
+const { FAMILIES, FAMILY_BY_NAME } = await import(join(REPO, 'scripts/data/nav/families.js'))
+const idx = JSON.parse(readFileSync(join(REPO, 'scripts/data/usage/usage-index.json'), 'utf8'))
 
-const KEEP = 'Histogram Legend ProportionBar ScatterPlot ChessHero KanbanColumn TaskCard TaskRow SizeChip ValueField ChessBoardWithSidebar VariationTree FunctionPlot SelectionMeasure MediaLibraryProvider DocsSearchField WebsiteNavbar Toast TimeStrip WebsiteFooter SectionFooter PasswordInput CollectionTable ProsePreview SpecimenDisplay SpecimenFontCard SpecimenFontSheet SpecimenFooterGroup SpecimenHeader SpecimenRamp SpecimenRampRow SpecimenRampSection SpecimenSample SpecimenSheet'
+const KEEP = 'Histogram Legend ProportionBar ScatterPlot KanbanColumn TaskCard TaskRow SizeChip ValueField FunctionPlot SelectionMeasure MediaLibraryProvider DocsSearchField WebsiteNavbar Toast TimeStrip WebsiteFooter SectionFooter PasswordInput CollectionTable ProsePreview'
 const RETIRE = ''
 const ruling = {}
 for (const n of KEEP.split(' ').filter(Boolean)) ruling[n] = 'Keep'
@@ -34,7 +34,7 @@ const head = old.slice(0, old.indexOf('# Unused components'))
 
 const out = [head.replace(/updated: .*/, 'updated: 2026-12-13').replace(/description: .*/, 'description: Components no app uses, by family'), '# Unused components', '']
 const nUnused = idx.filter(unused).length
-out.push(`Built by \`node scripts/build-unused-page.mjs\` from \`showcase/src/usage/usage-index.json\` and \`showcase/src/nav/families.js\`. Unused means no app writes it and no app reaches it through a component that draws it: **${nUnused} of ${idx.length}** components. Every component you ruled on is listed with your decision, used or not; the rest are unused and not yet ruled. Pictures are the local showcase, Default and Kolbox, where one was taken.`)
+out.push(`Built by \`node scripts/build-unused-page.mjs\` from \`scripts/data/usage/usage-index.json\` and \`scripts/data/nav/families.js\`. Unused means no app writes it and no app reaches it through a component that draws it: **${nUnused} of ${idx.length}** components. Every component you ruled on is listed with your decision, used or not; the rest are unused and not yet ruled. Pictures are the old showcase, Default and Kolbox, where one was taken.`)
 out.push('')
 out.push('| Family | Keep | Retire | Not ruled |')
 out.push('|---|---|---|---|')

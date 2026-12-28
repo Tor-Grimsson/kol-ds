@@ -3,7 +3,7 @@ import LabeledJack from '../indicators/LabeledJack.jsx'
 import { ModuleKnob, ModuleIconSelect } from './ModuleGeneratorsParts.jsx'
 
 /**
- * ModulePen — The body of the Pen module. The three caps, the thickness, dash, gap and opacity knobs each with its CV
+ * ModulePen: The body of the Pen module. The three caps, the thickness, dash, gap and opacity knobs each with its CV
  * jack, lofi and fill, the colour input and the output.
  *
  * @param {ElementType} jack  the consumer's wired jack (default the presentational `JackSocket`)

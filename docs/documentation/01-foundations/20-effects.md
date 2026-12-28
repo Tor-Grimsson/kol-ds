@@ -12,7 +12,7 @@ covers:
 sources:
   - scripts/extract-styles.mjs
   - scripts/validate-shadows.mjs
-  - showcase/src/usage/styles.json
+  - scripts/data/usage/styles.json
 tags:
   - domain/tokens
   - domain/color
@@ -24,7 +24,7 @@ related:
 
 # Effects
 
-The live page is `/foundations/effects` in the showcase: the shadows and the glass in the Style and mode the site is set to, hover a tile for its value, press it to copy. This doc holds all four. Every value here is computed in Chrome from kol-theme.css.
+Every value here is computed in Chrome from kol-theme.css.
 
 ## Shadows
 
@@ -69,5 +69,5 @@ Shadows a part writes itself instead of reading the set (`pnpm validate:shadows`
 | `packages/folio/src/resume/pages/Cover.jsx:16` | `<div className="w-full max-w-[560px] aspect-[1/1.4142] bg-surface-secondary border border-` | the resume's cover, a sheet of paper on the desk, as .kol-a4-sheet (moved from kol-resume 2026-12-21) |
 | `packages/folio/src/resume/styles/kol-kit-preview.css:17` | `box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);` | the kit preview's continuous sheet, paper on the desk, as .kol-a4-sheet (moved from kol-resume 2026-12-21) |
 | `packages/print/src/PrintStudio.jsx:59` | `const preview = printable.replace('html{zoom:0.6665}body{margin:0}', `html{zoom:${ZOOM}}bo` | CSS written into the print preview frame, which loads no theme |
-| `packages/theme/kol-components-atoms.css:1007` | `box-shadow: 0 0 4px 3.5px rgba(0, 0, 0, 0.4);` | the play disc sits on media, so its halo is black on any page |
-| `packages/theme/kol-components-organisms.css:1163` | `box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);` | a sheet of paper on the desk, white with a black shadow in either mode, as kol-styleguide drew it |
+| `packages/theme/kol-components-atoms.css:975` | `box-shadow: 0 0 4px 3.5px rgba(0, 0, 0, 0.4);` | the play disc sits on media, so its halo is black on any page |
+| `packages/theme/kol-components-organisms.css:1160` | `box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);` | a sheet of paper on the desk, white with a black shadow in either mode, as kol-styleguide drew it |

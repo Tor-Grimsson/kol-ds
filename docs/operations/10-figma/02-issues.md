@@ -25,7 +25,7 @@ Raised by the user on 2026-11-07 after the Atoms page was built (`.kol/llm-conte
 
 | # | Component | His point (verbatim) |
 |---|---|---|
-| 1 | Tooltip · ProsePreview | Went to a new ↳ Utilities page — he questions the decision. → plan 2.14 |
+| 1 | Tooltip, ProsePreview | Went to a new ↳ Utilities page: he questions the decision. → plan 2.14 |
 | 2 | MoodTile | *"what is this? where is it used?"* → plan 2.11 |
 | 3 | TypeSpecCard | *"where is it used?"* → plan 2.11 |
 | 4 | TypeSample | *"where is this used?"* → plan 2.11 |
@@ -36,7 +36,7 @@ Raised by the user on 2026-11-07 after the Atoms page was built (`.kol/llm-conte
 | 9 | IconFrame | ColorPickerPopover is listed as In use, but the IconFrame in the example is hidden. → plan 2.10 |
 | 10 | IconPlate | Has no use. → plan 2.11 |
 | 11 | ValueField | Has no use. → plan 2.11 |
-| 12 | ThemeTile | In use is ReadingSettings — where is that? The example clips the component (the Night tile's edge is cut). → plan 2.10 |
+| 12 | ThemeTile | In use is ReadingSettings, where is that? The example clips the component (the Night tile's edge is cut). → plan 2.10 |
 | 13 | ProgressBar | *"doesnt use slider base?"* → plan 2.12 |
 | 14 | SizeChip | *"seems like we are re-inventing things?"* → plan 2.12 |
 | 15 | SectionLabel | *"isnt this outdated?"* → plan 2.11 |
@@ -64,8 +64,8 @@ His read: *"I could go through every single instance, but I think the point rema
 | 21 | Slider base | Missing from Atoms. Slider *"tries to be everything"*, with no nested parts: no slider base and no input. Its frame is a long list of opacity values. → plan 2.12 |
 | 22 | Slider range | No range (two-thumb) slider, unlike v4's Sliders page. → plan 2.12 |
 | 23 | QuantityInput | Off: it doesn't hug its width. Is it the float variant, and if so where is the regular one? → plan 3.1 |
-| 24 | SearchInput · PasswordInput | Neither nests the basic Input atom. The 13/18 type sits vertically off-balance. SearchInput has no sm or lg style. → plan 3.1 |
-| 25 | FieldPair · InlineAddRow · LinkAddRow | None of them use Input. → plan 3.1 |
+| 24 | SearchInput, PasswordInput | Neither nests the basic Input atom. The 13/18 type sits vertically off-balance. SearchInput has no sm or lg style. → plan 3.1 |
+| 25 | FieldPair, InlineAddRow, LinkAddRow | None of them use Input. → plan 3.1 |
 | 26 | AccountForm | Doesn't use Input or the Button component. → plan 3.1 |
 | 27 | Rail | Uses no components: no SettingsRow, no LabeledControl. → plan 3.2 |
 | 28 | DocsToc | Uses only TocRow. The float variant uses no components at all. → plan 3.2 |
@@ -103,7 +103,7 @@ His read: *"I could go on, but I think you can just log this for now."* The comm
 | 51 | PageHeader | Why does it exist if SectionText already ships a Page variant? |
 | 52 | Modal family | There is common ground across modal overlays: Modal (bordered, lift, float), QuickLookFrame, Card (20 radius), the other card instances. Headers are not components so they don't read as headers; SectionHead is in only 2 of 5 Card variants; radii 28, 20 and 4 coexist. Figma's own modal header is the model. ProjectCard's "header" is not a component either. |
 | 53 | Modal prompt | The wrong input in the grey (lift) variant. |
-| 54 | BlockSwatch · Swatch · labelled tiles | Their text labels are disconnected divs instead of a text component. |
+| 54 | BlockSwatch, Swatch, labelled tiles | Their text labels are disconnected divs instead of a text component. |
 | 55 | LiveCard | Needs fixing: the badge row is offset outside the card, and its parts are loose frames, not components. |
 | 56 | Print kit | Does it belong in the library? Why not in brand? |
 | 57 | Tier | How are Timecode, ZoomReadout, SceneBreadcrumb, FooterStrip, Breadcrumb, CanvasHint, DataStatus, SummaryLine, NoticeBanner, EmptyState (and more) not atoms? |
@@ -111,7 +111,7 @@ His read: *"I could go on, but I think you can just log this for now."* The comm
 | 59 | ModalDialog (settings) | The header is not a component; there's a weird border and a new 16 radius. The main content is weird: inputs with sliders broken. The primary button is primary on primary, so invisible. It should be float but uses regular buttons. "Live preview" toggle with text is a LabeledControl. Needs work. |
 | 60 | SettingsGroup | Should use LabeledControl and doesn't. All SettingsSliders are broken; no Input shown, just raw text. |
 | 61 | SettingsGrid | Broken. Its SettingsToggle is a component here and should have been used in the Dialog. None use LabeledControl. The outline style is wrong. |
-| 62 | SettingsSlider · SettingsToggle · SettingsCell | Same problems as SettingsGrid. |
+| 62 | SettingsSlider, SettingsToggle, SettingsCell | Same problems as SettingsGrid. |
 | 63 | SettingsSegmented | Labelled float but doesn't use float. |
 | 64 | SettingsSelect | Just a Dropdown wrapped, with no change. |
 | 65 | SettingsRange | Broken, and the border is wrong. |
@@ -135,12 +135,12 @@ His read: *"I could go on, but I think you can just log this for now."* The comm
 
 2026-11-07.
 
-His read: *"blabla bla. you get what im saying"* — the same causes as Molecules (drawn parts, no shared bases, wrong tier, modals not built on one modal).
+His read: *"blabla bla. you get what im saying"*: the same causes as Molecules (drawn parts, no shared bases, wrong tier, modals not built on one modal).
 
 | # | Component | His point |
 |---|---|---|
 | 81 | CanvasStudio | Should it be an atom? → plan 4.2 |
-| 82 | DeckFile · DeckSettings | Primed to sit in a modal; they are drawn as loose panels. → plan 4.3 |
+| 82 | DeckFile, DeckSettings | Primed to sit in a modal; they are drawn as loose panels. → plan 4.3 |
 | 83 | AppHub/header-actions | Makes no sense: two IconLoaders in drawn boxes. → plan 4.3 |
 | 84 | MediaLibrary/modal | The wrong modal (not the shared modal shell). → plan 4.1 |
 | 85 | MediaLibrary/browser | Broken: nested `clip` frames all the way down, no entries. → plan 4.1 |
@@ -153,7 +153,7 @@ His read: *"blabla bla. you get what im saying"* — the same causes as Molecule
 | 92 | Float calendar + reader | Are these all organisms? Many overlap with molecules. → plan 4.2 |
 | 93 | FloatActionMenu | Broken: invisible glyphs on the white tiles, the open card's rows misaligned. → plan 4.4 |
 | 94 | ProgressDock | Doesn't use the slider base. → plan 4.3 |
-| 95 | Decks + media | He asks why the deck frames would move to the presentation file at all — answered 2026-11-07: by the rule (only the deck tool uses them); his call whether to move. → plan 4.6 |
+| 95 | Decks + media | He asks why the deck frames would move to the presentation file at all, answered 2026-11-07: by the rule (only the deck tool uses them); his call whether to move. → plan 4.6 |
 
 ## Round 4
 
@@ -162,7 +162,7 @@ His read: *"blabla bla. you get what im saying"* — the same causes as Molecule
 | # | Component | His point |
 |---|---|---|
 | 96 | LabeledControl | Fundamentally wrong: it should be just the label (+ hint) and a slot, with `inline` false/true and the label width. Today the set bakes controls in as variants (slider, colour field, radio dots, input, dropdown), and the value box beside the slider is a drawn frame named "control", not an Input. Code: LabeledControl renders only label + children; the value box is Slider's own `<Input>`. |
-| 97 | LabeledControlSection | Needed: it is how the Labs rails, the settings rail and SlideInspector are built in code (`SettingsPanel.jsx` — an uppercase header over LabeledControls; also exported as `RailSection`, with `SettingsRow` as `RailRow`). Figma has frames *named* LabeledControlSection, not a component. Build it; its rows are LabeledControl instances; settle the clash with the Figma RailSection/RailRow, which were built from the workshop nav under the code's alias names. |
+| 97 | LabeledControlSection | Needed: it is how the Labs rails, the settings rail and SlideInspector are built in code (`SettingsPanel.jsx`, an uppercase header over LabeledControls; also exported as `RailSection`, with `SettingsRow` as `RailRow`). Figma has frames *named* LabeledControlSection, not a component. Build it; its rows are LabeledControl instances; settle the clash with the Figma RailSection/RailRow, which were built from the workshop nav under the code's alias names. |
 | 98 | Dropdown | The chevron draws ~6 × 6 while the layer says 12: a frame named "icon", not an IconLoader instance. Code: IconLoader at the indicator ladder (xs 8, sm 12, md 14, lg 16). Dropdown also doesn't nest Button (issue 80). |
 | 99 | The nesting check | Cause of 96–98: the check matched layers by NAME, so frames named after a component passed as instances. It must check component keys; re-run over Atoms, Molecules and Organisms. |
 
@@ -187,19 +187,19 @@ Where his expectation needs a code change first.
 
 Figma mirrors the code, so these stay as they are in Figma until the code changes (found while building W3–W4, 2026-11-07):
 - SearchInput and QuantityInput don't render Input; QuantityInput's arrows are inline SVG, not Icon.
-- Rail renders no SettingsRow or LabeledControl — its rows are the host's children.
+- Rail renders no SettingsRow or LabeledControl: its rows are the host's children.
 - RightRail and ShellSidebar are two components, no shared `side`.
 - PageHeader doesn't pass SectionText's `meta`, so PageHeader/float has no meta row.
 - DocsToc's list look writes `.shell-nav-item` anchors by hand instead of a row component.
-- NavRail has three different row implementations (site sidenav row, the Button-nav row, NavRailFloat's 44 item) and none uses the workshop RailRow — the "no shared base between the rails" (issue 88) is in code.
+- NavRail has three different row implementations (site sidenav row, the Button-nav row, NavRailFloat's 44 item) and none uses the workshop RailRow: the "no shared base between the rails" (issue 88) is in code.
 - No shared modal component in code: ModalShell exists in Figma only (QuickLookFrame, Dialog float and Modal float nest it there).
 - `Tag` in the dashboard cards and TreeRow is a local `const Tag = 'button' | 'div'`, not the Tag atom.
 - MenuPanel `sheet` only changes radius and inset (issue 41).
 
 
 - **SourcesReferences (2026-11-07):** the link arrow is a text character `↗` (`packages/content/src/SourcesReferences.jsx:28`), not an IconLoader arrow; Figma mirrors the code.
-- **Home (W5.3, 2026-11-07):** phone sign-in box is 340 in a 358 container, left-aligned — 18px off-centre; HubHome and HubSettings say `taxonomy-ok: organism` while the taxonomy calls page arrangements Modules (Figma puts them on Modules); SettingsShortcuts truncates "EXPAND / COLLAPSE THE RAIL" on desktop; studio-hub's Filters switch does nothing until the settings page is on, and its tier state resets on reload. Figma sample text "Wrong email or password." is the agent's — no caller passes an error string.
-- **Tone `accent` (W5.2, 2026-11-07):** Figma's tone collection gained an `accent` mode for PropertyRail's Generate button; the code has no such tone — it reaches the look with `tone="primary"` plus an accent override. Either the code gains `tone="accent"` or the Figma mode goes.
+- **Home (W5.3, 2026-11-07):** phone sign-in box is 340 in a 358 container, left-aligned: 18px off-centre; HubHome and HubSettings say `taxonomy-ok: organism` while the taxonomy calls page arrangements Modules (Figma puts them on Modules); SettingsShortcuts truncates "EXPAND / COLLAPSE THE RAIL" on desktop; studio-hub's Filters switch does nothing until the settings page is on, and its tier state resets on reload. Figma sample text "Wrong email or password." is the agent's, no caller passes an error string.
+- **Tone `accent` (W5.2, 2026-11-07):** Figma's tone collection gained an `accent` mode for PropertyRail's Generate button; the code has no such tone: it reaches the look with `tone="primary"` plus an accent override. Either the code gains `tone="accent"` or the Figma mode goes.
 - **Rails (W5.2, 2026-11-07):** `RailSection` / `RailRow` name two different components (kol-component aliases of LabeledControlSection / SettingsRow, and kol-workshop's own); `InspectorRail` renders no rows and FloatCompose imports design-editor's own copy (the kol-component one is showcase-only); the inventory files Rail and the rail kit under Molecules while the taxonomy and RailKit.jsx say organism; Figma `AppItemRail` has no code export.
 
 ## References
@@ -208,7 +208,7 @@ The modal.
 
 Figma's own modals, his model for the shared modal shell (plan 4.1):
 - Figma's account modal (row 52's reference): a header row of tabs + close, its own padding, a rule, then the body.
-- Figma's "Move file" modal: `_files/ref-figma-modal-move-file.png` — header (title + close) with its own padding and a rule under it; a search field band; a tab row (Suggested · Starred · All); the list body; a footer band with Cancel and the primary action, separated by a rule. Each band has its own padding; the bands stack.
+- Figma's "Move file" modal: `_files/ref-figma-modal-move-file.png`, header (title + close) with its own padding and a rule under it; a search field band; a tab row (Suggested, Starred, All); the list body; a footer band with Cancel and the primary action, separated by a rule. Each band has its own padding; the bands stack.
 
 
 ## Known before

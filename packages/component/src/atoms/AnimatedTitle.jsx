@@ -6,19 +6,19 @@ import usePrefersReducedMotion from '../hooks/usePrefersReducedMotion.js'
 gsap.registerPlugin(ScrollTrigger)
 
 /**
- * AnimatedTitle — A heading whose words fly in on scroll. scroll-triggered heading that reveals its words one by
+ * AnimatedTitle: A heading whose words fly in on scroll. scroll-triggered heading that reveals its words one by
  * one as it scrolls into view: each word starts far off-screen right,
  * rotated in 3D, and flies into place with a fast stagger (GSAP +
  * ScrollTrigger; plays entering the viewport, reverses scrolling back
  * out). `title` is an HTML-bearing string: the literal '<br />' splits
  * lines, spaces split words, and each word renders via
  * dangerouslySetInnerHTML so it can carry inline markup (<b>,
- * <span class>) — pass trusted strings only.
+ * <span class>): pass trusted strings only.
  *
  * Typography and color are inherited from the consumer via
- * `containerClass` — the component owns only the split and the motion.
+ * `containerClass`: the component owns only the split and the motion.
  * The word's REST STATE (off-screen right, rotated in 3D) is
- * `.kol-animated-word` in kol-theme's kol-animation.css — promoted there
+ * `.kol-animated-word` in kol-theme's kol-animation.css: promoted there
  * 2026-08-28 from kol-website, which had carried it since this component
  * shipped: outside that one app the title rendered static and visible, with no
  * error, because GSAP was animating from a state nothing declared.

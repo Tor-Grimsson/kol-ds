@@ -1,36 +1,36 @@
 #!/usr/bin/env node
 /**
- * validate-rails.mjs — the one-rail lock (pnpm validate:rails).
+ * validate-rails.mjs: the one-rail lock (pnpm validate:rails).
  *
  * The law is already written, in docs/documentation/04-compositions/02-shells.md:
  *
- *     "the right TOC rail wears the LEFT tree's exact idiom — shell-nav-item
- *      kol-mono-14 rows — and EVERY rail section label is the kol-doc-eyebrow
+ *     "the right TOC rail wears the LEFT tree's exact idiom: shell-nav-item
+ *      kol-mono-14 rows: and EVERY rail section label is the kol-doc-eyebrow
  *      voice."
  *
- * It had no gate, so it drifted into three row idioms inside a single rail —
+ * It had no gate, so it drifted into three row idioms inside a single rail:
  * one of them directly beneath a comment that reads `ONE rail voice (user law)`.
  *
- * Four mechanical checks over the six files that render rail chrome:
+ * Four mechanical checks over the package files that render rail chrome:
  *
- *   R1  rows wear ONE type class      — kol-mono-14, nothing else
- *   R2  labels wear ONE voice         — kol-doc-eyebrow, nothing else
- *   R3  eyebrows wear ONE box         — shell-sidebar-toggle, and no second
+ *   R1  rows wear ONE type class: kol-mono-14, nothing else
+ *   R2  labels wear ONE voice: kol-doc-eyebrow, nothing else
+ *   R3  eyebrows wear ONE box: shell-sidebar-toggle, and no second
  *                                       spacing owner stacked on top of it
- *   R4  headers come from RailSection — no hand-written step class, no
- *                                       hand-placed count, order is the law
+ *   R4  headers come from RailSection: no hand-written step class, no
+ *                                       hand-placed count
  *
  * R4 was added 2026-08-01 for the same reason R3 was, one level up. R3 made
- * the eyebrow's BOX have one owner; the user then pointed at the COUNT — (7)
+ * the eyebrow's BOX have one owner; the user then pointed at the COUNT: (7)
  * on the right rail's L1, (8) on the left rail's L2, two rails printing the
  * same affordance on different rows. The classes were never the problem: the
  * three steps already had a class each. What was missing is that nothing
- * declared them a LADDER, and every affordance hanging off a step — count,
- * collapse, chevron — was hand-typed at each call site.
+ * declared them a LADDER, and every affordance hanging off a step: count,
+ * collapse, chevron: was hand-typed at each call site.
  *
  * So the fix is a component, not a class: `RailSection` owns the step and
  * therefore owns where the count goes. R4 asserts nobody bypasses it. The
- * proof this works was already in the repo — L3 is the one step a component
+ * proof this works was already in the repo: L3 is the one step a component
  * (`DocsToc`) already owned, and the one step that never drifted.
  *
  * R3 was added 2026-08-01 after the user measured the two rails against each
@@ -38,7 +38,7 @@
  * on the wrapper AND `shell-sidebar-label` again on the inner label plus an
  * inline height, the right borrowed `shell-nav-group-header` + one
  * `shell-sidebar-label`. Same row, two boxes. R1 and R2 both passed the whole
- * time — they lock the VOICE, and nothing locked the BOX. The failure mode is
+ * time: they lock the VOICE, and nothing locked the BOX. The failure mode is
  * not a wrong value, it is spacing owned in more than one place at once, so
  * the gate counts owners rather than measuring pixels.
  *
@@ -61,7 +61,6 @@ const RAIL_FILES = [
   'packages/shell/src/ShellRail.jsx',
   'packages/workshop/src/docs/DocumentationReader.jsx',
   'packages/component/src/molecules/DocsToc.jsx',
-  'showcase/src/lib/ShellChrome.jsx',
 ]
 
 const ROW_CLASS = 'kol-mono-14'
@@ -86,10 +85,6 @@ const ROW_CLASS_RE = /\bshell-nav-item\b/
 const STEP_CLASSES = /\b(shell-sidebar-toggle|shell-nav-group-header)\b/
 const HAND_COUNT = />\(\{[^}]*\}\)</
 
-const SECTION_ORDER = ['Documentation', 'Operations']
-const VAULT_MARKER = null
-const ORDER_FILE = 'showcase/src/lib/ShellChrome.jsx'
-
 const isComment = (l) => {
   const t = l.trim()
   return t.startsWith('*') || t.startsWith('//') || t.startsWith('/*') || t.startsWith('{/*')
@@ -111,14 +106,14 @@ for (const relPath of RAIL_FILES) {
     const type = RULER_MARK.test(line) ? null : line.match(FOREIGN_TYPE)
     if (type) {
       errors.push(
-        `${relPath}:${i + 1}  '${type[0]}' in rail chrome — rows are ` +
+        `${relPath}:${i + 1}  '${type[0]}' in rail chrome: rows are ` +
         `'${ROW_CLASS}', labels are '${LABEL_CLASS}'`
       )
     }
     const row = line.match(FOREIGN_ROW)
     if (row) {
       errors.push(
-        `${relPath}:${i + 1}  '${row[0]}' is a second row geometry — ` +
+        `${relPath}:${i + 1}  '${row[0]}' is a second row geometry: ` +
         `the rails have one ('shell-nav-item')`
       )
     }
@@ -128,26 +123,26 @@ for (const relPath of RAIL_FILES) {
       if (owners.length > 1) {
         errors.push(
           `${relPath}:${i + 1}  ${owners.length} box owners on one eyebrow ` +
-          `(${owners.join(' + ')}) — padding and margin belong to exactly one`
+          `(${owners.join(' + ')}): padding and margin belong to exactly one`
         )
       }
       if (owners.includes('shell-nav-group-header')) {
         errors.push(
-          `${relPath}:${i + 1}  an eyebrow wearing 'shell-nav-group-header' — ` +
+          `${relPath}:${i + 1}  an eyebrow wearing 'shell-nav-group-header': ` +
           `that is the NAV row's box; eyebrows use 'shell-sidebar-toggle' or 'shell-sidebar-label'`
         )
       }
     }
     if (INLINE_Y.test(line) && EYEBROW_BOXES.some((c) => new RegExp(`\\b${c}\\b`).test(line))) {
       errors.push(
-        `${relPath}:${i + 1}  y-spacing set inline on a rail row — ` +
+        `${relPath}:${i + 1}  y-spacing set inline on a rail row: ` +
         `it belongs in the shared box rule, where both rails can read it`
       )
     }
 
     if (!ROW_OWNERS.includes(relPath) && ROW_CLASS_RE.test(line) && /class(Name)?\s*=/.test(line)) {
       errors.push(
-        `${relPath}:${i + 1}  'shell-nav-item' written by hand — rail rows come ` +
+        `${relPath}:${i + 1}  'shell-nav-item' written by hand: rail rows come ` +
         `from <RailRow>, which owns the one row string`
       )
     }
@@ -155,40 +150,17 @@ for (const relPath of RAIL_FILES) {
       const step = line.match(STEP_CLASSES)
       if (step && /class(Name)?\s*=/.test(line)) {
         errors.push(
-          `${relPath}:${i + 1}  '${step[0]}' written by hand — rail headers come ` +
+          `${relPath}:${i + 1}  '${step[0]}' written by hand: rail headers come ` +
           `from <RailSection level={1|2}>, which owns the step's class AND its count`
         )
       }
       if (HAND_COUNT.test(line)) {
         errors.push(
-          `${relPath}:${i + 1}  a count span placed by hand — pass \`count\` to ` +
+          `${relPath}:${i + 1}  a count span placed by hand: pass \`count\` to ` +
           `RailSection so both rails put it on the same step`
         )
       }
     }
-  }
-}
-
-{
-  const src = readFileSync(join(REPO, ORDER_FILE), 'utf8')
-  const seen = SECTION_ORDER
-    .map((label) => ({ label, at: src.indexOf(`label="${label}"`) }))
-    .filter((s) => s.at !== -1)
-  const actual = [...seen].sort((a, b) => a.at - b.at).map((s) => s.label)
-  const expected = SECTION_ORDER.filter((l) => actual.includes(l))
-  if (actual.join(' > ') !== expected.join(' > ')) {
-    errors.push(
-      `${ORDER_FILE}  the Docs rail renders '${actual.join(' > ')}' but ` +
-      `02-shells.md § Rails per space states '${expected.join(' > ')}'`
-    )
-  }
-  const vaultAt = VAULT_MARKER ? src.indexOf(VAULT_MARKER, src.indexOf('shell-rail-stack')) : -1
-  const lastLiteral = Math.max(...seen.map((s) => s.at))
-  if (vaultAt !== -1 && seen.length && vaultAt < lastLiteral) {
-    errors.push(
-      `${ORDER_FILE}  the vault eyebrows render above the showcase sections — ` +
-      `02-shells.md:138 puts Documentation/Operations last (user ruling 2026-08-09)`
-    )
   }
 }
 

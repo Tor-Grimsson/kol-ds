@@ -17,7 +17,7 @@ related:
 
 # The composition layer
 
-Tailwind gives you classes. A *component* needs two more things on top: **behavior + accessibility**, and **a way to manage variant classes**. This is where hand-rolled Tailwind systems most often differ from team setups — they hand-build both. There's a standard layer for each.
+Tailwind gives you classes. A *component* needs two more things on top: **behavior + accessibility**, and **a way to manage variant classes**. This is where hand-rolled Tailwind systems most often differ from team setups: they hand-build both. There's a standard layer for each.
 
 A workbench surfaces this layer: you end up writing a story per variant and per interaction state, which makes visible **how much behavior you're hand-rolling**.
 
@@ -55,13 +55,13 @@ Conditional class concatenation:
 className={`btn ${variant === 'primary' ? 'bg-blue-600 text-white' : 'bg-gray-100'} ${size === 'lg' ? 'px-6 py-3' : 'px-4 py-2'} ${disabled ? 'opacity-50' : ''}`}
 ```
 
-Works, but gets unreadable fast and **silently conflicts** — pass two classes that set the same property and the cascade, not your intent, decides.
+Works, but gets unreadable fast and **silently conflicts**: pass two classes that set the same property and the cascade, not your intent, decides.
 
 ### The standard tooling
 
-- **clsx** (or `classnames`) — conditional concatenation, cleaned up. `clsx('btn', isActive && 'btn-active')`.
-- **tailwind-merge** — **dedupes conflicting Tailwind classes**, last-wins. `twMerge('px-2 px-4')` → `'px-4'`. Solves the override problem above, essential when a base component takes a `className` prop from a consumer.
-- **CVA** (`class-variance-authority`) — declare a **variant → class map** once, get a typed function:
+- **clsx** (or `classnames`): conditional concatenation, cleaned up. `clsx('btn', isActive && 'btn-active')`.
+- **tailwind-merge**: **dedupes conflicting Tailwind classes**, last-wins. `twMerge('px-2 px-4')` → `'px-4'`. Solves the override problem above, essential when a base component takes a `className` prop from a consumer.
+- **CVA** (`class-variance-authority`): declare a **variant → class map** once, get a typed function:
 
 ```js
 const button = cva('inline-flex items-center rounded font-medium', {
@@ -74,7 +74,7 @@ const button = cva('inline-flex items-center rounded font-medium', {
 // button({ variant: 'secondary', size: 'lg' })
 ```
 
-- **`cn()`** — the shadcn convention: a one-liner wrapping **clsx + tailwind-merge** so every component merges classes safely.
+- **`cn()`**: the shadcn convention: a one-liner wrapping **clsx + tailwind-merge** so every component merges classes safely.
 
 ```js
 import { clsx } from 'clsx'
@@ -84,7 +84,7 @@ export const cn = (...args) => twMerge(clsx(args))
 
 ### `asChild` / slot merging
 
-A related pattern from Radix: `asChild` lets a component **render as its child element** instead of its own, merging props/classes onto it — so `<Button asChild><a href>` produces a styled anchor, not a button wrapping an anchor. Composition without wrapper-div soup.
+A related pattern from Radix: `asChild` lets a component **render as its child element** instead of its own, merging props/classes onto it, so `<Button asChild><a href>` produces a styled anchor, not a button wrapping an anchor. Composition without wrapper-div soup.
 
 ---
 

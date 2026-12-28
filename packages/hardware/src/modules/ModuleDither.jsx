@@ -5,7 +5,7 @@ import LabeledJack from '../indicators/LabeledJack.jsx'
 import { ModuleCvKnob, ModuleIconSelect } from './ModuleGeneratorsParts.jsx'
 
 /**
- * ModuleDither — The body of the Dither module. Engine or filter, the raycast LED and the mode keys; shape or ASCII and their keys; the CV knobs the mode uses; the invert, animate and fill toggles; four inputs and three outputs.
+ * ModuleDither: The body of the Dither module. Engine or filter, the raycast LED and the mode keys; shape or ASCII and their keys; the CV knobs the mode uses; the invert, animate and fill toggles; four inputs and three outputs.
  *
  * @param {ElementType} jack  the consumer's wired jack, laid by `LabeledJack`
  * @param {object} words  the face's words: size, gap, scl, ctr, ang, mix, rate, blr, inv, ani, fil, in, clr, clk, rst, col, dns, out, engine, filter, raycast, shape, ascii

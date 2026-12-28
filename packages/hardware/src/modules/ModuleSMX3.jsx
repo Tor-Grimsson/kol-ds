@@ -3,7 +3,7 @@ import LabeledJack from '../indicators/LabeledJack.jsx'
 import { ModuleKnob } from './ModuleGeneratorsParts.jsx'
 
 /**
- * ModuleSMX3 — The SMX-3 module's body. The body of the SMX-3 module: three inputs, the 3x3 knob matrix, the r, g, b and colour outputs.
+ * ModuleSMX3: The SMX-3 module's body. The body of the SMX-3 module: three inputs, the 3x3 knob matrix, the r, g, b and colour outputs.
  *
  * @param {ElementType} jack  the consumer's wired jack
  * @param {object} words  { a, b, c, ra, rb, rc, ga, gb, gc, ba, bb, bc, r, g, bOut, clr }

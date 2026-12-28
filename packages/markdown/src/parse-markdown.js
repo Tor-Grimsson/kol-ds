@@ -1,6 +1,6 @@
 /**
  * Handrolled markdown parser for documentation pages.
- * Block-level + inline tokenizer — no remark/markdown-it/marked/MDX.
+ * Block-level + inline tokenizer: no remark/markdown-it/marked/MDX.
  * Lifted verbatim from the monorepo, minus the React render layer
  * (`renderInlineTokens` lives with the docs viewer in Phase 2).
  *
@@ -11,7 +11,7 @@
  * `### 1.1 Title`, `####` items numbered `1.1.n`) → `num`; status marks ✋ 🅿️ (with their reason) 📍 ✓ →
  * `marks`; `Key: value` lines at the top of a section → one `meta` block; footnotes (`[^key]` inline,
  * `[^key]: text` → `footnote-def`); a `## Sources` / `## Heimildir` section → `sources: true`;
- * `> quote — who` → blockquote `cite`; `![[file|caption]]` → `media`; `\.` escapes; `%%` comment lines,
+ * `> quote: who` → blockquote `cite`; `![[file|caption]]` → `media`; `\.` escapes; `%%` comment lines,
  * a `:::tabs` filmstrip is a `media` block too, its `::tab` labels the captions; generated lines (`@name`, `::name`,
  * `{{name}}`) dropped, `%% thumb:` kept as `thumb`; `{ numbered }` lets a `###` carry a bare integer; a line that is only `![caption](src)` is `media` too (a web link card when
  * `src` is a URL); headings carry `tokens` too; table `align` and `kv`.
@@ -385,7 +385,7 @@ export const parseDocsMarkdown = (markdown, { numbered = false } = {}) => {
     if (line.startsWith('>')) {
       flushParagraph()
       const whole = line.replace(/^>\s?/, '')
-      const dash = whole.lastIndexOf(' — ')
+      const dash = whole.search(/ — (?!.* — )/)
       const content = dash > 0 ? whole.slice(0, dash).trim() : whole
       const cite = dash > 0 ? whole.slice(dash + 3).trim() : undefined
       getTargetBlocks().push({ type: 'blockquote', content, tokens: processInlineMarkdown(content), ...(cite ? { cite, citeTokens: processInlineMarkdown(cite) } : {}) })

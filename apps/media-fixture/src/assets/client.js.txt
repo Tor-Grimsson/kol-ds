@@ -1,5 +1,5 @@
 /* The fixture wearing kol-media-client's shape. This is what replaces
- * kol-r2b2's `src/lib/client.js` — same seams, same call signatures, no fetch
+ * kol-r2b2's `src/lib/client.js`: same seams, same call signatures, no fetch
  * behind any of them, so the DS pages cannot tell the difference.
  *
  * It also carries the verbs a real bucket cannot offer (`createFolder`,
@@ -17,7 +17,7 @@ export const fixtureClient = {
     return store.list(bucket ?? 'r2', prefix)
   },
 
-  /* Real bytes where a kind has a cheap honest fake — images, audio, and every
+  /* Real bytes where a kind has a cheap honest fake: images, audio, and every
    * text kind (markdown, json, yaml, code, plain). Video and PDF return the
    * fixture URL and fall through to the DS's kind glyph. */
   mediaUrl: (key, bucket) => store.urlOf(bucket ?? 'r2', key) ?? contentUrl(key) ?? `fixture:///${key}`,
@@ -32,7 +32,7 @@ export const fixtureClient = {
   async createFolder(path, bucket) { return store.createFolder(bucket ?? 'r2', path) },
   /* A NEW, EMPTY FILE. The store already had `put`; nothing called it with no bytes. A file
    * manager that can make a folder but not a text file is half a file manager. */
-  /* Typed by its EXTENSION (`notes.md` is markdown, `a.json` JSON) and truly empty — `data:,` is
+  /* Typed by its EXTENSION (`notes.md` is markdown, `a.json` JSON) and truly empty: `data:,` is
    * zero bytes, so it never previews the fixture's generated sample text as if it were its own. */
   async createFile(key, bucket) { return store.put(bucket ?? 'r2', key, { size: 0, url: 'data:,' }) },
   async uploadFile(file, key, bucket) {

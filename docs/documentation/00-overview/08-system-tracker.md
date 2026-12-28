@@ -3,7 +3,7 @@ title: System tracker
 type: reference
 status: active
 created: 2026-12-13
-updated: 2026-12-25
+updated: 2026-12-28
 description: Every component against the one-system test
 covers:
   - how many components are on the system, failing, or unknown
@@ -12,7 +12,7 @@ covers:
   - the totals over time
 sources:
   - scripts/extract-system.mjs
-  - showcase/src/nav/kinds.js
+  - scripts/data/nav/kinds.js
 tags:
   - domain/architecture
   - domain/conventions
@@ -30,25 +30,24 @@ control that takes `size`: height, text, geometry.
 
 ## Totals
 
-**455 of 487 components on the system (93%).** 1 failing, 31 unknown.
+**430 of 466 components on the system (92%).** 4 failing, 32 unknown.
 
-Not counted: 26 pages, 18 with no UI, 41 aliases, 10 showcase parts (`showcase/src/nav/kinds.js`).
+Not counted: 25 pages, 17 with no UI, 30 aliases (`scripts/data/nav/kinds.js`).
 
 ## Families
 
 | Family | Components | On | Failing | Unknown |
 |---|---|---|---|---|
-| Core | 190 | 165 | 1 | 24 |
-| Editor | 99 | 95 | 0 | 4 |
+| Core | 192 | 164 | 3 | 25 |
+| Editor | 99 | 94 | 1 | 4 |
 | Type lab | 10 | 10 | 0 | 0 |
 | Media | 14 | 14 | 0 | 0 |
 | Timeline | 6 | 6 | 0 | 0 |
-| Dashboard | 30 | 28 | 0 | 2 |
+| Dashboard | 28 | 26 | 0 | 2 |
 | Workbox | 3 | 3 | 0 | 0 |
 | Reader | 2 | 2 | 0 | 0 |
 | Website | 14 | 13 | 0 | 1 |
 | Docs | 19 | 19 | 0 | 0 |
-| Chess | 21 | 21 | 0 | 0 |
 | Hardware | 79 | 79 | 0 | 0 |
 
 ## Components
@@ -73,10 +72,10 @@ Not counted: 26 pages, 18 with no UI, 41 aliases, 10 showcase parts (`showcase/s
 | `ButtonGroup` | on |  |
 | `CanvasFrame` | on |  |
 | `CatalogGrid` | on |  |
-| `CodeBlock` | failing | face: the mono face typed in place (packages/component/src/molecules/CodeBlock.jsx:36) |
+| `CodeBlock` | failing | face: the mono face typed in place (packages/component/src/molecules/CodeBlock.jsx:37) |
 | `CodeCell` | on |  |
 | `CollectionTable` | on |  |
-| `ColorInputRow` | on |  |
+| `ColorInputRow` | failing | classes: writes the theme-era class kol-color-row--joined (packages/component/src/molecules/ColorInputRow.jsx:384) |
 | `ColorRamp` | on |  |
 | `ConstructionAnchor` | on |  |
 | `ConstructionDimension` | on |  |
@@ -106,6 +105,7 @@ Not counted: 26 pages, 18 with no UI, 41 aliases, 10 showcase parts (`showcase/s
 | `FpsChip` | on |  |
 | `HubSettingsRail` | on |  |
 | `HueStrip` | on |  |
+| `Icon` | failing | colour: a colour typed in place (packages/folio/src/parts.jsx:43); size: n/a, size is a pixel scale, not the ladder |
 | `IconLoader` | on |  |
 | `IconPlate` | on | size: n/a, size is a pixel scale, not the ladder |
 | `InTooltip` | on |  |
@@ -142,8 +142,9 @@ Not counted: 26 pages, 18 with no UI, 41 aliases, 10 showcase parts (`showcase/s
 | `ModalProvider` | on |  |
 | `ModalShell` | on |  |
 | `MultiSelect` | unknown | source: can't tell, no file defines it |
+| `NavGroup` | unknown | height: can't tell, takes size but reads no size step and renders no ladder control |
 | `NavRail` | on |  |
-| `NavRow` | unknown | height: can't tell, takes size but reads no size step and renders no ladder control; text: can't tell, takes size but reads no text step and renders no ladder control |
+| `NavRow` | unknown | height: can't tell, takes size but reads no size step and renders no ladder control |
 | `OriginPicker` | on | size: n/a, ruled not a ladder control, a 3 x 3 grid of cells: its size is the cell, like a glyph ladder |
 | `OverlayCropChip` | on |  |
 | `OverlayGlassPanel` | on |  |
@@ -336,7 +337,7 @@ Not counted: 26 pages, 18 with no UI, 41 aliases, 10 showcase parts (`showcase/s
 | `StepList` | on |  |
 | `StepPicker` | on |  |
 | `SwatchStack` | on |  |
-| `TabsDocument` | on |  |
+| `TabsDocument` | failing | classes: writes the theme-era class kol-tabs-document-label (packages/component/src/molecules/TabsDocument.jsx:70) |
 | `TabsRow` | on | size: ruled its own scale, a bar, `size` is not its height (09-sizes § Sweep) |
 | `Tag` | on | size: ruled its own scale, the chip's sizes; Kolbox's one height is the named exception (09-sizes § Sweep) |
 | `TemplateWindow` | on |  |
@@ -406,11 +407,9 @@ Not counted: 26 pages, 18 with no UI, 41 aliases, 10 showcase parts (`showcase/s
 | `CalendarScale` | on |  |
 | `Card` | on |  |
 | `ChartHead` | on |  |
-| `ChessHero` | on |  |
 | `DashChartCard` | on |  |
 | `DashMetricCard` | on |  |
 | `DashStackedBarCard` | on |  |
-| `DashTooltip` | on |  |
 | `DashboardGrid` | on |  |
 | `DeltaBadge` | on |  |
 | `DetailsOverlay` | on |  |
@@ -489,32 +488,6 @@ Not counted: 26 pages, 18 with no UI, 41 aliases, 10 showcase parts (`showcase/s
 | `TagGraph` | on |  |
 | `TagModeOverlay` | on |  |
 | `TagPath` | on |  |
-
-### Chess
-
-| Component | State | Why |
-|---|---|---|
-| `AlternativeControlsMock` | on |  |
-| `ChessAutopsyRow` | on |  |
-| `ChessBoard` | on | size: n/a, size is not a ladder step ('desktop') |
-| `ChessBoardFullscreen` | on |  |
-| `ChessBoardWithControls` | on |  |
-| `ChessBoardWithSidebar` | on |  |
-| `ChessClock` | on |  |
-| `ChessEval` | on |  |
-| `ChessOpeningStrip` | on |  |
-| `ChessPiece` | on | size: n/a, size is a pixel scale, not the ladder |
-| `ChessReviewSummary` | on |  |
-| `ChessSidebar` | on | size: n/a, size is not a ladder step ('desktop') |
-| `GameArchiveTable` | on |  |
-| `GamePaste` | on |  |
-| `GamePicker` | on |  |
-| `MaterialSummary` | on |  |
-| `NotationPanel` | on |  |
-| `PiecePalette` | on |  |
-| `PlaybackControls` | on |  |
-| `SetupPanel` | on |  |
-| `VariationTree` | on |  |
 
 ### Hardware
 
@@ -611,4 +584,7 @@ Not counted: 26 pages, 18 with no UI, 41 aliases, 10 showcase parts (`showcase/s
 | 2026-12-19 | 613 | 604 | 1 | 8 | plan-2026-12-13-family-pages, plan-2026-12-13-tracker-to-green W3 |
 | 2026-12-20 | 612 | 578 | 13 | 21 | plan-2026-12-13-family-pages, plan-2026-12-13-tracker-to-green W3 |
 | 2026-12-21 | 612 | 588 | 1 | 23 | plan-2026-12-13-family-pages, plan-2026-12-13-tracker-to-green W3 |
-| 2026-12-25 | 487 | 455 | 1 | 31 | plan-2026-12-13-family-pages, plan-2026-12-13-tracker-to-green W3 |
+| 2026-12-25 | 486 | 453 | 2 | 31 | plan-2026-12-13-family-pages, plan-2026-12-13-tracker-to-green W3 |
+| 2026-12-26 | 487 | 453 | 2 | 32 | plan-2026-12-13-family-pages, plan-2026-12-13-tracker-to-green W3 |
+| 2026-12-27 | 488 | 455 | 1 | 32 | plan-2026-12-13-family-pages, plan-2026-12-13-tracker-to-green W3 |
+| 2026-12-28 | 466 | 430 | 4 | 32 | plan-2026-12-13-family-pages, plan-2026-12-13-tracker-to-green W3 |

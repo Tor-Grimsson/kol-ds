@@ -18,7 +18,7 @@ const buildColumns = (columns = []) => {
     })()
     const renderCell = (row) => {
       const rawValue = row?.[accessor]
-      const displayValue = rawValue !== undefined && rawValue !== null && rawValue !== '' ? rawValue : '—'
+      const displayValue = rawValue !== undefined && rawValue !== null && rawValue !== '' ? rawValue : 'None'
       return <span className="kol-mono-14 text-xs">{displayValue}</span>
     }
 

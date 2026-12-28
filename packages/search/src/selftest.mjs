@@ -2,7 +2,7 @@
  * Runnable self-check.  `pnpm --filter @kolkrabbi/kol-search test`
  */
 import assert from 'node:assert'
-import { createIndex, search, parseQuery, highlightRanges, singular, matchSearchItems, tagGraph, indexGraph, createSearch, readAddress, writeAddress, dateFilter } from './index.js'
+import { createIndex, search, parseQuery, compares, highlightRanges, singular, matchSearchItems, tagGraph, indexGraph, createSearch, readAddress, writeAddress, dateFilter } from './index.js'
 
 const items = [
   { id: 'button', title: 'Button', kind: 'component', space: 'components', category: 'Atoms', tags: ['pattern/action'], description: 'The one button.' },
@@ -19,7 +19,7 @@ assert.equal(singular('categories'), 'category')
 assert.equal(singular('class'), 'class')
 assert.deepEqual(highlightRanges('ColorAnatomy', ['atom']), [[7, 11]])
 assert.deepEqual(highlightRanges('…at kol writing/stack/article', ['stack']), [[16, 21]])
-assert.deepEqual(highlightRanges('Café — café', ['cafe']), [[0, 4], [7, 11]])
+assert.deepEqual(highlightRanges('Café / café', ['cafe']), [[0, 4], [7, 11]])
 
 const p = parseQuery('tag:domain/layout in:docs -legacy "atom" after:2026-09-01 #x http://a', index)
 assert.deepEqual(p.filters, { tags: ['domain/layout', 'x'], space: ['docs'] })
@@ -29,6 +29,35 @@ const smart = parseQuery('atom button', index)
 assert.deepEqual(smart.filters, { category: ['Atoms'] }, 'atom names the Atoms category')
 assert.deepEqual(smart.terms.map((t) => t.value), ['button'])
 assert.equal(smart.tokens[0].via, 'smart')
+
+const rated = { fields: { opponent_rating: 'opponent_rating', elo2: 'elo2', played: 'played' }, vocabulary: new Map() }
+const said = (q) => parseQuery(q, rated)
+assert.deepEqual(said('opponent_rating:1800 elo2:9').filters, { opponent_rating: ['1800'], elo2: ['9'] }, 'an underscore and a digit in a prefix')
+assert.deepEqual(said('opponent_rating:1800').compare, {})
+for (const op of ['>', '>=', '<', '<=']) {
+  const c = said(`opponent_rating:${op}1800`)
+  assert.deepEqual(c.compare, { opponent_rating: [{ op, value: '1800', negate: false }] })
+  assert.deepEqual([c.filters, c.terms], [{}, []])
+  assert.deepEqual(c.tokens, [{ raw: `opponent_rating:${op}1800`, kind: 'filter', field: 'opponent_rating', value: `${op}1800`, negate: false, via: 'prefix', compare: c.compare.opponent_rating[0] }])
+}
+assert.deepEqual(said('opponent_rating:1800..2000').compare, { opponent_rating: [{ op: '..', value: '1800', to: '2000', negate: false }] })
+assert.deepEqual(said('-elo2:>5 elo2:<=9').compare, { elo2: [{ op: '>', value: '5', negate: true }, { op: '<=', value: '9', negate: false }] })
+assert.deepEqual(said('elo2:">5" played:a..b').filters, { elo2: ['>5'], played: ['a..b'] }, 'quoted, or not a number or a date, it is a value')
+assert.deepEqual(said('nothing_here:>5').terms.map((t) => t.value), ['nothing_here:>5'], 'an unknown prefix is a word')
+const holds = (q, values) => values.filter((v) => Object.values(said(q).compare).flat().every((c) => compares(v, c)))
+assert.deepEqual(holds('elo2:>1800', [900, 1800, 1801n, '2000', null, '', 'x']), [1801n, '2000'])
+assert.deepEqual(holds('elo2:>=1800', [900, 1800, 1801]), [1800, 1801])
+assert.deepEqual(holds('elo2:<1800', [900, 1800, 1801, null]), [900])
+assert.deepEqual(holds('elo2:<=1800', [900, 1800, 1801]), [900, 1800])
+assert.deepEqual(holds('elo2:1800..2000', [1799, 1800, 1900, 2000, 2001]), [1800, 1900, 2000])
+assert.deepEqual(holds('played:<=2026-09-01', ['2026-08-31', '2026-09-01 14:00', '2026-09-02']), ['2026-08-31', '2026-09-01 14:00'], 'the whole day is in')
+assert.deepEqual(holds('played:2025..2026', ['2024-12-31', '2025-01-01', '2026-12-31', '2027-01-01']), ['2025-01-01', '2026-12-31'])
+const players = createIndex([{ id: 'a', title: 'A', elo_2: 1500 }, { id: 'b', title: 'B', elo_2: 1900 }, { id: 'c', title: 'C' }], { fields: { elo_2: 'elo_2' } })
+assert.deepEqual(search(players, 'elo_2:>1800').results.map((r) => r.item.id), ['b'])
+assert.deepEqual(search(players, '-elo_2:>1800').results.map((r) => r.item.id), ['a', 'c'])
+const rating = createSearch({ types: [{ id: 'p', label: 'P', items: [{ id: 'a', title: 'A', elo_2: 1500 }, { id: 'b', title: 'B', elo_2: 1900 }] }], filters: [{ id: 'elo_2', label: 'Elo', field: 'elo_2' }] })
+assert.deepEqual(rating.run(readAddress('q=elo_2:1500')).state.filters, { elo_2: ['1500'] }, 'typed with an underscore, it is the filter a press makes')
+assert.deepEqual(rating.top(readAddress(`q=${encodeURIComponent('elo_2:>1800')}`)).map((r) => r.item.id), ['b'])
 
 const r1 = search(index, 'button')
 assert.deepEqual(r1.results.map((r) => r.item.id), ['button', 'sizes'])

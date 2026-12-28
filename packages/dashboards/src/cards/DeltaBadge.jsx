@@ -2,7 +2,7 @@ import { IconLoader } from '@kolkrabbi/kol-icons'
 import { formatDuration } from '../shared/formatSeries.js'
 
 /**
- * DeltaBadge — How far a number has moved. How far a number moved since the last period: an arrow and the change, green when it is good.
+ * DeltaBadge: How far a number has moved. How far a number moved since the last period: an arrow and the change, green when it is good.
  *
  * @param {'count'|'rate'|'duration'} [kind='count']  the change in percent, in points, or in time
  * @param {number}   now               the number

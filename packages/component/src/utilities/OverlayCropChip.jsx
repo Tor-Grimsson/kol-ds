@@ -1,6 +1,6 @@
-/* taxonomy-ok: canvas chrome beside CropOverlay — one inline-styled chip, no KOL part nested */
+/* taxonomy-ok: canvas chrome beside CropOverlay, one inline-styled chip, no KOL part nested */
 /**
- * OverlayCropChip — The chip that names crop mode. the chip that names crop mode and its gestures, from kol-fxr's `editor/compose/CanvasArea.jsx`
+ * OverlayCropChip: The chip that names crop mode. the chip that names crop mode and its gestures, from kol-fxr's `editor/compose/CanvasArea.jsx`
  * (kol-ds-ui plan-2026-12-09-fxr-forks-home 3.14; fxr's audit B4: a cover-fit photo fills its frame, so crop is invisible
  * without it). Sits on the photo's top-left corner, above it, screen-constant under zoom. Draws only; mount it beside
  * CropOverlay in the same stage px.

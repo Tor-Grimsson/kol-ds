@@ -4,17 +4,17 @@ import { useEffect, useRef, useState } from 'react'
 export const RULER = 18
 
 /**
- * useCanvasViewport — the one engine under every canvas (the canvas family, 2026-10-23).
+ * useCanvasViewport: the one engine under every canvas (the canvas family, 2026-10-23).
  *
  * `CanvasEditor` (the artboard, a fixed 1080-virtual frame with rulers and guides) and
  * `CanvasStudio` (the infinite dotted surface the rack and the desk sit on) are two surfaces
  * with one set of gestures and one key table. Until this file the gestures lived three times:
- * kol-component's `PanZoomViewport`, kol-monitor's `RackViewport` and kol-mirror's desk — each
+ * kol-component's `PanZoomViewport`, kol-monitor's `RackViewport` and kol-mirror's desk: each
  * with its own modifier, its own clamp and its own touch code, drifting on every one (⌘-wheel
  * here, ⌥-scroll there; ⌘0, ⌥0 and a bare 0). The ruling (user, 2026-10-23): ⌘ is the canvas's
  * modifier, globally; ⌥ belongs to the Hub's page keys (⌥1 … ⌥9). Nothing on the canvas reads ⌥.
  *
- * The view is `{ zoom, x, y }` — one `translate(x, y) scale(zoom)` with origin 0 0 on the
+ * The view is `{ zoom, x, y }`: one `translate(x, y) scale(zoom)` with origin 0 0 on the
  * transform layer, so a consumer's screen → content math divides by the zoom and nothing else.
  * Controlled (`view` + `onViewChange`) or not (`defaultView`); either way `setView` takes a value
  * or an updater, as React's does.

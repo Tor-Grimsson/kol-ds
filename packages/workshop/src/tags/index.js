@@ -1,5 +1,5 @@
 /**
- * @kolkrabbi/kol-workshop — tag system.
+ * @kolkrabbi/kol-workshop: tag system.
  *
  * Route- and inventory-decoupled tag mode lifted from the monorepo. Wrap the
  * routed tree in <TagModeProvider inventory={...} docHref={...} tagHref={...}>,

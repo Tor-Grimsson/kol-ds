@@ -1,5 +1,4 @@
-import useChartTooltip from '../shared/useChartTooltip.js'
-import DashTooltip from '../shared/DashTooltip.jsx'
+import useChartLabel from '../shared/useChartLabel.jsx'
 
 const Heatmap = ({
   data = [],
@@ -11,7 +10,7 @@ const Heatmap = ({
   fill = false,
   variant = 'cells',
 }) => {
-  const { activeIndex, handlers, containerHandlers, containerRef } = useChartTooltip()
+  const { markProps, chartLabel } = useChartLabel()
   const dots = variant === 'dots'
   const label = dots ? 'kol-dash-text kol-dash-text--sm text-[var(--kol-ui-meta-ink,var(--kol-fg-48))]' : 'dash-caption text-fg-64'
 
@@ -23,7 +22,7 @@ const Heatmap = ({
   const colCount = cols.length || (Array.isArray(data[0]) ? data[0].length : Math.max(...cells.map(c => c.col)) + 1)
 
   return (
-    <div className={`flex gap-2 min-w-0${fill ? ' flex-1 min-h-0' : ''}`} ref={containerRef} {...containerHandlers}>
+    <div className={`flex gap-2 min-w-0${fill ? ' flex-1 min-h-0' : ''}`}>
       {rows.length > 0 && (
         <div
           className="grid shrink-0 items-center"
@@ -44,10 +43,11 @@ const Heatmap = ({
           }}
         >
           {cells.map((cell, idx) => {
+            const tip = `${rows[cell.row] ?? `R${cell.row}`}, ${cols[cell.col] || `C${cell.col}`}: ${cell.value}`
             if (dots) {
               const d = cell.value ? 4 + Math.sqrt(cell.value / maxValue) * 7 : 2
               return (
-                <div key={idx} className="flex items-center justify-center" {...handlers(idx)}>
+                <div key={idx} className="flex items-center justify-center" {...markProps(tip)}>
                   <span className="rounded-full" style={{ width: d, height: d, background: cell.value ? colorScale[0] : 'var(--kol-fg-24)' }} />
                 </div>
               )
@@ -56,14 +56,15 @@ const Heatmap = ({
             return (
               <div
                 key={idx}
-                className={`dash-heatmap-cell rounded-sm ${activeIndex === idx ? 'dash-chart-element--active' : ''}`}
+                className="dash-heatmap-cell rounded-sm hover:brightness-120"
                 style={{
                   backgroundColor: `color-mix(in srgb, ${colorScale[1]} ${pct}%, ${colorScale[0]})`
                 }}
-                {...handlers(idx)}
+                {...markProps(tip)}
               />
             )
           })}
+          {chartLabel}
         </div>
 
         {cols.length > 0 && (dots ? (
@@ -79,16 +80,6 @@ const Heatmap = ({
             ))}
           </div>
         ))}
-
-        <DashTooltip visible={activeIndex !== null}>
-          {activeIndex !== null && cells[activeIndex] && (
-            <span className="dash-caption">
-              {rows[cells[activeIndex].row] ?? `R${cells[activeIndex].row}`},{' '}
-              {cols[cells[activeIndex].col] || `C${cells[activeIndex].col}`}:{' '}
-              {cells[activeIndex].value}
-            </span>
-          )}
-        </DashTooltip>
       </div>
     </div>
   )
@@ -108,7 +99,7 @@ export function CalendarScale({ color = 'var(--kol-palette-blue)' }) {
 }
 
 export function CalendarHeatmap({ days = new Map(), end = new Date(), weeks = 53, color = 'var(--kol-palette-blue)', label = 'deploys' }) {
-  const { activeIndex, handlers, containerHandlers, containerRef } = useChartTooltip()
+  const { markProps, chartLabel } = useChartLabel()
   const last = new Date(end.getFullYear(), end.getMonth(), end.getDate())
   const start = new Date(last); start.setDate(start.getDate() - (weeks - 1) * 7 - ((last.getDay() + 6) % 7))
   const cols = []
@@ -124,9 +115,8 @@ export function CalendarHeatmap({ days = new Map(), end = new Date(), weeks = 53
     const prev = cols[i - 1]?.find(Boolean)
     return first && (!prev || first.date.getMonth() !== prev.date.getMonth()) ? [i] : []
   })
-  const active = activeIndex !== null ? cols[Math.floor(activeIndex / 7)]?.[activeIndex % 7] : null
   return (
-    <div className="relative flex gap-2 min-w-0" ref={containerRef} {...containerHandlers}>
+    <div className="flex gap-2 min-w-0">
       <div className="grid shrink-0 pt-5" style={{ gridTemplateRows: 'repeat(7, 1fr)', gap: 3 }}>
         {['Mon', '', 'Wed', '', 'Fri', '', ''].map((d, i) => <span key={i} className="kol-dash-text kol-dash-text--sm text-[var(--kol-ui-meta-ink,var(--kol-fg-48))] leading-none flex items-center">{d}</span>)}
       </div>
@@ -140,13 +130,11 @@ export function CalendarHeatmap({ days = new Map(), end = new Date(), weeks = 53
         <div className="grid mt-1" style={{ gridTemplateColumns: `repeat(${cols.length}, 1fr)`, gridTemplateRows: 'repeat(7, auto)', gridAutoFlow: 'column', gap: 3 }}>
           {cols.flatMap((w, i) => Array.from({ length: 7 }, (_, r) => {
             const c = w[r]
-            return <span key={`${i}-${r}`} {...(c ? handlers(i * 7 + r) : {})} className="aspect-square rounded-[2px]" style={{ background: c ? STEP_BG(STEP(c.value, max), color) : 'transparent' }} />
+            return <span key={`${i}-${r}`} className="aspect-square rounded-[2px]" style={{ background: c ? STEP_BG(STEP(c.value, max), color) : 'transparent' }} {...(c && markProps(`${c.key}: ${c.value} ${label}`))} />
           }))}
+          {chartLabel}
         </div>
       </div>
-      <DashTooltip visible={!!active}>
-        {active && <span className="dash-caption">{active.key}: {active.value} {label}</span>}
-      </DashTooltip>
     </div>
   )
 }

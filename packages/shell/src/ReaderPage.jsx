@@ -3,10 +3,10 @@ import { DocsToc, NavRow, Rail } from '@kolkrabbi/kol-component'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import { MarkdownBody } from '@kolkrabbi/kol-framework'
 
-/* taxonomy-ok: organism — the reading page: a left rail slot, the reading column, the right rail */
+/* taxonomy-ok: organism, the reading page: a left rail slot, the reading column, the right rail */
 
 /**
- * ReaderPage — A document as a reading page. THE reading page (plan-2026-12-08-ds-owns-the-ui 3.1, his rulings 2026-12-09):
+ * ReaderPage: A document as a reading page. THE reading page (plan-2026-12-08-ds-owns-the-ui 3.1, his rulings 2026-12-09):
  * three apps had built the same page three times (fxr's docs, folio's reader, the showcase's), each its own left rail, text
  * and right rail. This is the one: an app hands it what to read and it draws the page; the style's name (`variant`, a
  * `data-markdown` set: docs | article | workshop) chooses the look. Lifted from kol-fxr's docs page (`src/docs/`, read
@@ -24,6 +24,10 @@ import { MarkdownBody } from '@kolkrabbi/kol-framework'
  * @param {Function}  [onLeftClose]  the Overlay asks to shut: a press on the scrim, or Escape
  * @param {boolean}   [bare]      no reading column: `children` are drawn as they are in the scrolling column, with no
  *                                article, title or 760 measure (a docs home of cards); the rails stay around it
+ * @param {boolean}   [ground]    the page stands on the Chassis's canvas ground, and its cards, fields and code blocks on the
+ *                                rails' ground. On for `docs`, off for `article`; `false` when the app paints its own (Folio)
+ * @param {ReactNode} [top]       a bar over the text column only (BrowserTopBar): it ends where the right rail begins, and stays
+ *                                while the text scrolls
  * @param {ReactNode} [crumbs]    over the title, drawn as given: a breadcrumb `<nav>` of links (fxr's docs head)
  * @param {ReactNode} [eyebrow]   the small label over the title (the book and chapter number, a section's name)
  * @param {ReactNode} title       the page's h1
@@ -35,6 +39,7 @@ import { MarkdownBody } from '@kolkrabbi/kol-framework'
  * @param {'list'|'rail'} [tocMode]  `list` (default) in the right rail; `rail` the tick rail at the page's edge
  * @param {ReactNode} [aside]     more of the right rail, under On this page (tags, related, a Copy page key); under 1024
  *                                it is in the opened On this page bar, under the headings
+ * @param {ReactNode} [railHeader]  the right rail's head, over what scrolls in it; drawn only with the rail (`toc` or `aside`, from 1024)
  * @param {{label, title, href, onClick}} [prev] · [next]  the foot's two links
  * @param {Function}  [linkComponent]  a router's Link for prev and next (given `to`); else an anchor
  * @param {Function}  [onHeading] (id) => void, a press on a heading in On this page; default scrolls it into view
@@ -42,7 +47,7 @@ import { MarkdownBody } from '@kolkrabbi/kol-framework'
  * @param {string}    [className]
  */
 export default function ReaderPage({
-  variant = 'docs', left, leftOpen, onLeftClose, bare = false, crumbs, eyebrow, title, lede, meta, source, renderLink, children, toc = [], tocMode = 'list', aside,
+  variant = 'docs', left, leftOpen, onLeftClose, bare = false, ground = variant !== 'article', top, crumbs, eyebrow, title, lede, meta, source, renderLink, children, toc = [], tocMode = 'list', aside, railHeader,
   prev, next, linkComponent: LinkComponent, onHeading, scrollRef, articleRef, className = '', ...rest
 }) {
   const go = onHeading ?? ((id) => document.getElementById(id)?.scrollIntoView({ block: 'start' }))
@@ -56,6 +61,8 @@ export default function ReaderPage({
     addEventListener('keydown', f)
     return () => removeEventListener('keydown', f)
   }, [leftOpen])
+  const paint = ground ? 'bg-[color:var(--kol-ui-canvas)]' : ''
+  const onPaint = ground ? '[--kol-codeblock-bg:var(--kol-surface-secondary)] [--kol-ui-field:var(--kol-surface-secondary)]' : ''
   const hasRail = (tocMode === 'list' && toc.length > 0) || !!aside
   const foot = (p, end) => {
     const inner = (
@@ -74,16 +81,18 @@ export default function ReaderPage({
       : <a href={p.href} onClick={p.onClick} className={cls}>{inner}</a>
   }
   return (
-    <div className={`kol-reader-page relative flex min-h-0 flex-1 max-md:flex-col ${className}`.trim()} data-reader-page {...rest}>
+    <div className={`kol-reader-page relative flex min-h-0 flex-1 max-md:flex-col ${paint} ${className}`.trim()} data-reader-page {...rest}>
       {leftOpen === undefined ? left : (
         <>
           {leftOpen && <button type="button" aria-label="Close" onClick={onLeftClose} className="kol-overlay-scrim absolute inset-0 z-20 lg:hidden" />}
           <div className={`flex max-lg:absolute max-lg:inset-y-0 max-lg:left-0 max-lg:z-30 ${leftOpen ? '' : 'max-lg:hidden'}`} data-reader-left>{left}</div>
         </>
       )}
-      <div ref={scrollRef} className="min-h-0 min-w-0 flex-1 overflow-y-auto px-8 max-md:flex-none max-md:overflow-visible max-md:px-4" data-reader-text>
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col max-md:flex-none">
+      {top}
+      <div ref={scrollRef} className={`min-h-0 min-w-0 flex-1 overflow-y-auto px-8 max-md:flex-none max-md:overflow-visible max-md:px-4 max-lg:[&_:is(h1,h2,h3)]:scroll-mt-16 ${paint} ${onPaint}`.trim()} data-reader-text>
         {tocMode === 'list' && toc.length > 0 && (
-          <div className="sticky top-0 z-10 -mx-8 border-b border-[color:var(--kol-ui-line)] bg-[color:var(--kol-surface-primary)] px-6 py-2 max-md:-mx-4 max-md:px-2 lg:hidden">
+          <div className={`sticky top-0 z-10 -mx-8 border-b border-[color:var(--kol-ui-line)] ${paint || 'bg-[color:var(--kol-surface-primary)]'} px-6 py-2 max-md:-mx-4 max-md:px-2 lg:hidden`}>
             <NavRow icon="text-align-left" label="On this page" aria-expanded={bar} onClick={() => setBar(!bar)}
               trailing={<IconLoader name={bar ? 'chevron-down' : 'chevron-right'} size={16} />} />
             {bar && (
@@ -113,8 +122,9 @@ export default function ReaderPage({
         </article>
         )}
       </div>
+      </div>
       {hasRail && (
-        <Rail mode="docked" side="right" aria-label="On this page" className="max-lg:hidden">
+        <Rail mode="docked" side="right" aria-label="On this page" header={railHeader} className="max-lg:hidden">
           <div className="flex flex-col gap-1 px-2 pb-3">
             {tocMode === 'list' && toc.length > 0 && (
               <>

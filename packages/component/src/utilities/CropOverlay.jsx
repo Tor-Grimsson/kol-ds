@@ -2,8 +2,8 @@ import { useContext, useEffect, useState } from 'react'
 import { CanvasZoomContext } from '../hooks/canvasZoom.js'
 
 /**
- * CropOverlay — Crop handles over a photo layer. crop-mode chrome for a photo layer with an explicit crop
- * window ({imgX,imgY,imgW,imgH} — the image's draw rect in frame-local px).
+ * CropOverlay: Crop handles over a photo layer. crop-mode chrome for a photo layer with an explicit crop
+ * window ({imgX,imgY,imgW,imgH}: the image's draw rect in frame-local px).
  *
  *   • drag inside the frame  → pan the image within the frame (clamped)
  *   • drag a frame handle    → crop: the frame moves/resizes while the
@@ -20,12 +20,12 @@ import { CanvasZoomContext } from '../hooks/canvasZoom.js'
  * keeps its transaction-bracketed write path for the reason given on
  * `PathNodeOverlay`.
  *
- * @param {Object} layer - The photo layer: `{ id, x, y, w, h, rotation?, src, imgX, imgY, imgW, imgH }` — the crop window is the image's draw rect in frame-local px
+ * @param {Object} layer - The photo layer: `{ id, x, y, w, h, rotation?, src, imgX, imgY, imgW, imgH }`: the crop window is the image's draw rect in frame-local px
  * @param {Function} toVirtual - `(clientX, clientY) => { vx, vy }`
- * @param {Function} updateLayer - `(id, patch) => void` — the live write
+ * @param {Function} updateLayer - `(id, patch) => void`: the live write
  * @param {Function} beginTransaction - Pointer down: open one undo entry
  * @param {Function} commitTransaction - Pointer up: close it
- * @param {Function} onExit - Escape / Enter — leave crop mode
+ * @param {Function} onExit - Escape / Enter: leave crop mode
  */
 
 const HANDLE = 10

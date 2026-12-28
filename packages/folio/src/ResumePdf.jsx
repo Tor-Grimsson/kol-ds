@@ -38,7 +38,7 @@ function printWindow(path, name) {
 }
 
 /**
- * ResumePdf — The PDF button, and the check's faults under the toolbar when it stops the PDF.
+ * ResumePdf: The PDF button, and the check's faults under the toolbar when it stops the PDF.
  *
  * @param {string}   sheet     the bare sheet's address in Folio, `/sheet/t/<treatment>?…` or `/sheet/a/<application>`
  * @param {string}   name      the PDF's file name

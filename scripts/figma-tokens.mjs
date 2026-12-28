@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * figma-tokens.mjs — the KOL Figma library's input (plan-2026-10-31-figma-library W1).
+ * figma-tokens.mjs: the KOL Figma library's input (plan-2026-10-31-figma-library W1).
  *
  * Reads kol-theme in a headless browser and writes _local/tmp/450-figma-tokens/tokens.json:
  * every USED `--kol-*` token's computed value in light and dark, and every used
@@ -107,7 +107,7 @@ writeFileSync(join(OUT, 'unused.md'), [
   '',
   'Defined in kol-theme, read by nothing in packages/*/src or the component CSS (or z-index / transition / easing, which Figma cannot hold). Pull any back in during review.',
   '',
-  ...unused.map((n) => `- \`${n}\` — packages/theme/${defs.get(n).file}:${defs.get(n).line}`),
+  ...unused.map((n) => `- \`${n}\`: packages/theme/${defs.get(n).file}:${defs.get(n).line}`),
   '',
   '## Type classes not used in JSX',
   '',

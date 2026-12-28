@@ -8,10 +8,10 @@ import OverlayGlassPanel from '../utilities/OverlayGlassPanel.jsx'
 /**
  * Per-slide media layer: a `{ src, kind }` descriptor becomes a cover-fit
  * Image / BackgroundVideo / inert <video> pinned over the frame
- * (`.kol-featured-carousel-media` — absolute inset-0 object-cover, CSS in
+ * (`.kol-featured-carousel-media`: absolute inset-0 object-cover, CSS in
  * @kol/theme, out-cascades Image's baked `h-auto`). A ready ReactNode renders
  * as-is and must position itself (give it that same class). `onEnded` /
- * `onTimeUpdate` attach to video elements only — they drive the active slide's
+ * `onTimeUpdate` attach to video elements only: they drive the active slide's
  * auto-advance and the progress bar; images ignore them.
  */
 const ARROW = 'kol-embla-btn border border-ui-line hover:border-ui-line-strong text-auto'
@@ -76,11 +76,11 @@ function SlideMedia({ media, active = true, onEnded, onTimeUpdate }) {
 }
 
 /**
- * @deprecated 2026-08-26 as a consumer import — `SectionHero media={[…]}` is
+ * @deprecated 2026-08-26 as a consumer import: `SectionHero media={[…]}` is
  * the one hero (SectionHeroRound2); this stays as its engine and renders
  * unchanged. Removed from the barrel at the next major.
  *
- * FeaturedCarousel — A full-width carousel of featured media. a full-width carousel of featured media: each wide slide
+ * FeaturedCarousel: A full-width carousel of featured media. a full-width carousel of featured media: each wide slide
  * is a fixed-height frame with an image or HLS-video background and a centered
  * OverlayGlassPanel (title / description / CTA), plus prev/next and optional
  * autoplay with a progress bar.
@@ -89,28 +89,28 @@ function SlideMedia({ media, active = true, onEnded, onTimeUpdate }) {
  * chrome (`.is-slides` wide-slide mode, `kol-embla-controls` prev/next) rather
  * than the `Carousel` component, because the autoplay ring needs the embla api
  * that Carousel encapsulates and Carousel.jsx must not be modified. The
- * autoplay/progress behavior lives here, wrapped around that core — a timer
+ * autoplay/progress behavior lives here, wrapped around that core: a timer
  * for image slides, the video's `ended` event for video slides, and a progress
  * bar fed by the same clock (rAF for images, `timeupdate` for video).
  *
- * Presentational — no copy, no CDN paths, no routes. The monorepo source's
+ * Presentational: no copy, no CDN paths, no routes. The monorepo source's
  * foundry coupling (name-based title size ramp, per-typeface `fontFamily`, the
  * `'Explore Typeface'` default) is dropped: titles default to a plain KOL type
  * class and are fully overridable via `renderTitle` / `titleClassName`. The
  * CTA is a plain anchor styled with the DS button classes plus an `onNavigate`
- * seam (router-agnostic — call `preventDefault` inside it for SPA nav).
+ * seam (router-agnostic: call `preventDefault` inside it for SPA nav).
  *
  * RECONCILED 2026-08-15 against kol-website's fork (231L vs 259L, 458 diff
- * lines). They were never a fork — two different engines. The fork ran
+ * lines). They were never a fork: two different engines. The fork ran
  * framer-motion `AnimatePresence` over an index, which means **no drag at all**;
  * this one runs embla, so the canon call went to the engine here, and with it
  * the `{ media }` descriptor, OverlayGlassPanel, and the progress ring. Five
- * capabilities crossed the other way — `children`, `fullWidth`, `rounded`, the
- * `show*` visibility toggles and `subtitle` — plus the header nav placement.
+ * capabilities crossed the other way: `children`, `fullWidth`, `rounded`, the
+ * `show*` visibility toggles and `subtitle`: plus the header nav placement.
  * Deliberately NOT carried: the foundry title coupling (a size ramp keyed on
  * the literal strings 'Málrómur'/'Tröllatunga' and a per-typeface inline
  * `fontFamily`), `kol-label-mono-xs` (a deleted legacy family), and the hidden
- * block that eagerly preloaded every slide image — embla plus `loading="eager"`
+ * block that eagerly preloaded every slide image: embla plus `loading="eager"`
  * on the visible slide covers that without fetching a whole gallery up front.
  *
  * @param {Array}    items            slides: `{ media: { src, kind: 'image'|'video', poster, srcSet, alt }, title, subtitle, description, href, ctaLabel, titleClassName, descriptionClassName, showTitle, showDescription, showCta }`
@@ -135,7 +135,7 @@ function SlideMedia({ media, active = true, onEnded, onTimeUpdate }) {
  * @param {number}   autoPlayInterval image-slide timer in ms (default 5000)
  * @param {Function} onNavigate       `(href, event) => void` CTA click seam for SPA routing
  * @param {Object}   options          embla options passthrough (default `{ align: 'center', loop: true }`)
- * @param {node}     children         a STATIC overlay pinned over the stage — it does
+ * @param {node}     children         a STATIC overlay pinned over the stage: it does
  *                                    not travel with the slides (pointer-events pass
  *                                    through except on the child itself)
  * @param {string}   className        extra classes on the section

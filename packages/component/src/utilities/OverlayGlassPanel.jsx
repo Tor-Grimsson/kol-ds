@@ -1,9 +1,9 @@
 /**
- * OverlayGlassPanel — A frosted panel over media. the KOL frosted-glass content card that floats over
+ * OverlayGlassPanel: A frosted panel over media. the KOL frosted-glass content card that floats over
  * hero/carousel media: translucent surface-primary (color-mix) + a 1px
  * backdrop blur, children stacked vertically. Extracted from 4 identical
  * inline copies in the monorepo (StudioHero, StudioAboutCard,
- * FeaturedCarousel, TypefacePage). The 80% / 1px defaults ARE the design —
+ * FeaturedCarousel, TypefacePage). The 80% / 1px defaults ARE the design:
  * exposed as props, not tokenized away.
  *
  * @param {number} surfaceOpacity  % of surface-primary in the color-mix
@@ -11,7 +11,7 @@
  * @param {string} align           'center' | 'start' | 'end' (cross-axis + text)
  * @param {string} gap             vertical rhythm class between children
  * @param {string} maxWidth        optional max-w-* class (adds mx-auto)
- * @param {string} padding         padding classes (default 'px-6 py-8') — 2026-08-26,
+ * @param {string} padding         padding classes (default 'px-6 py-8'): 2026-08-26,
  *                                 the one knob the panel had no seam for
  */
 export default function OverlayGlassPanel({

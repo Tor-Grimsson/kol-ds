@@ -17,6 +17,8 @@
   --kol-hw-shadow-rack-hole: inset 0 1px 1px rgba(0,0,0,0.6);
   --kol-hw-led-glow: 0 0 4px;
   --kol-hw-title-ls: 0.5px;
+  --kol-hw-word-gap: 2px;
+  --kol-hw-word-gap-box: 4px;
   --kol-ctl-led-red:    #e74c3c;
   --kol-ctl-led-green:  #2ecc71;
   --kol-ctl-led-yellow: #f1c40f;
@@ -44,4 +46,30 @@
 .kol-hw-panel.bg-surface-secondary {
   --kol-tone-ground: var(--kol-surface-secondary);
 }
+
+.kol-hw-panel--outline {
+  --kol-ctl-hw-cap: transparent;
+  --kol-ctl-hw-well: transparent;
+  --kol-ctl-hw-shade: transparent;
+  --kol-ctl-hw-cap-edge: var(--kol-fg-48);
+  --kol-ctl-hw-on-cap: var(--kol-fg-88);
+  --kol-hw-shadow-well: none;
+  --kol-hw-shadow-thumb: none;
+  --kol-hw-shadow-rocker-well: none;
+}
+.kol-hw-panel--outline .kol-hw-lane { border: 1px solid var(--kol-ctl-hw-cap-edge); }
+.kol-hw-outline { border: 1px solid var(--kol-ui-line-strong); border-radius: var(--kol-radius-8); }
+.kol-hw-outline--unit { border-style: dashed; }
+.kol-hw-outline--unit.is-selected { border-color: var(--kol-fg-88); }
+.kol-hw-name { font-family: var(--kol-hw-tip-font); font-size: var(--kol-hw-tip-text); font-weight: var(--kol-hw-tip-weight); line-height: var(--kol-hw-tip-text-lh); letter-spacing: var(--kol-hw-title-ls); text-transform: uppercase; color: var(--kol-fg-meta); }
+.kol-hw-name--unit { color: var(--kol-fg-body); }
+.kol-hw-word { font-family: var(--kol-type-label-font, var(--kol-font-family-mono)); font-size: var(--kol-ramp-size-u10); font-weight: 500; line-height: var(--kol-ramp-line-height-u10); letter-spacing: var(--kol-hw-title-ls); text-transform: uppercase; white-space: nowrap; color: var(--kol-fg-meta); }
+.kol-hw-word--quiet { color: var(--kol-fg-subtle); }
+.kol-hw-word--value { color: var(--kol-fg-body); }
+.kol-hw-option { border: 1px solid var(--kol-ui-line-strong); border-radius: var(--kol-radius-4); }
+.kol-hw-option[aria-pressed="true"] { border-color: var(--kol-fg-88); color: var(--kol-fg-strong); }
+.kol-hw-mark { border: 1px solid var(--kol-ui-line-strong); border-radius: var(--kol-radius-full); }
+.kol-hw-mark[aria-pressed="true"] { border-color: var(--kol-fg-88); background: var(--kol-fg-88); }
+.kol-hw-bypass { border-radius: var(--kol-radius-full); background: var(--kol-ctl-cv-attenuate); }
+.kol-hw-screen { border: 1px solid var(--kol-ui-line); border-radius: var(--kol-radius-4); }
 

@@ -1,4 +1,4 @@
-# Review — Airbnb branding dossier
+# Review: Airbnb branding dossier
 
 Reviewed 2026-10-22 against `src/research/branding/brands/airbnb.json`. Pages were fetched live where possible and through the Wayback Machine otherwise. Fetched copies are in `_tmp/2026-10-22-review-branding-airbnb/pages/`. WebSearch ran out after one query, so gap-closing used direct fetches only.
 
@@ -43,7 +43,7 @@ Reviewed 2026-10-22 against `src/research/branding/brands/airbnb.json`. Pages we
 | 24 | DLS principles Unified / Universal / Iconic / Conversational | Design Principles FTW | Confirmed |
 | 25 | Rausch #FF5A5F | Uxcel | The value appears on Uxcel, which is a reference site and not official. A pixel sample of the LDL board's Rausch (≈ #F85A5C) is consistent. |
 | 26 | Secondary hexes (Hackberry…Hof) | Re-sampled from `ldl-brand-colors.jpg` | Consistent: Hackberry ≈ #900050, Kazan ≈ #007888, Babu ≈ #00D0C0, Beach ≈ #F8B000, Ebisu ≈ #F8A890, Tirol ≈ #B8A868, Foggy ≈ #98A098, Hof ≈ #505858. They are JPEG approximations, labelled as such. |
-| 27 | "Don't Go There. Live There." — TBWA\Chiat\Day; 17% awareness lift, within two points of Booking.com | WARC (paywalled) | Partly verified. The WARC stub shows a **2017 Effie Silver** to TBWA Chiat/Day and Starcom. The figures are behind the paywall and can't be checked. |
+| 27 | "Don't Go There. Live There.": TBWA\Chiat\Day; 17% awareness lift, within two points of Booking.com | WARC (paywalled) | Partly verified. The WARC stub shows a **2017 Effie Silver** to TBWA Chiat/Day and Starcom. The figures are behind the paywall and can't be checked. |
 | 28 | Lottie authors "Gabriel Peal, Leland Richardson", "2017", "Salih Abdul-Karim" | School of Motion | **Wrong / unsourced** (see Wrong facts) |
 | 29 | "The app design, user interface, 3D and illustrations were all done by an in-house team" as a Teo Connor quote | It's Nice That | **Wrong.** This is the writer's narration ("Teo tells us"), not a quote. |
 | 30 | "Automation Anywhere changed its mark" | Dezeen reactions | **Unverifiable from the cited source.** Dezeen only carries the joint "working cooperatively" statement. |
@@ -103,9 +103,9 @@ All 29 files open, all are indexed in `assetsIndex`, and all are used in at leas
 
 | Source | Typed | Should be |
 |---|---|---|
-| Fresh Consulting — Writing is a key ingredient in UX | press | `reference`. It's a UX agency's marketing blog relaying Business Insider; it isn't independent design press, and it isn't Airbnb's agency. |
-| Webdesignhot design.md — Airbnb | reference | Keep `reference`, but it is a website reconstruction. Drop it as the palette source (see Website-not-branding). |
-| Uxcel — Tech company color palettes | reference | Same as above. |
+| Fresh Consulting: Writing is a key ingredient in UX | press | `reference`. It's a UX agency's marketing blog relaying Business Insider; it isn't independent design press, and it isn't Airbnb's agency. |
+| Webdesignhot design.md: Airbnb | reference | Keep `reference`, but it is a website reconstruction. Drop it as the palette source (see Website-not-branding). |
+| Uxcel: Tech company color palettes | reference | Same as above. |
 | Dezeen `?p=498266` with an invented title | press | Merge into one Dezeen source with the canonical URL and real title. |
 | DS Brand `/web/2015/…` | agency | Type is correct; pin the URL to `/web/20150313042256/` because the loose timestamp can land on a 404 capture. |
 | Chesky post, Airbnb Design Cereal, Airbnb newsroom ×2 | owned | Correct |
@@ -122,7 +122,7 @@ All 29 files open, all are indexed in `assetsIndex`, and all are used in at leas
    - Delete the colour point claiming #FF385C is "documented only by unofficial design-system reconstructions".
    - For Rausch #FF5A5F, add a note that it is a reference value consistent with the launch board sample (≈ #F85A5C), with no first-party source found.
    - Remove webdesignhot from the colour sources, or keep it only as a corroborating reference.
-4. **Dezeen sources:** in brief, audience and logo, replace both `https://www.dezeen.com/?p=498266` and `?p=497898` with `https://www.dezeen.com/2014/07/16/airbnb-rebrand-designstudio-logo-belo/`, titled "Dezeen — DesignStudio creates new logo for Airbnb (16 Jul 2014)". Delete the invented "aims for visual consistency" title.
+4. **Dezeen sources:** in brief, audience and logo, replace both `https://www.dezeen.com/?p=498266` and `?p=497898` with `https://www.dezeen.com/2014/07/16/airbnb-rebrand-designstudio-logo-belo/`, titled "Dezeen: DesignStudio creates new logo for Airbnb (16 Jul 2014)". Delete the invented "aims for visual consistency" title.
 5. **brief:** re-attribute the "DesignStudio then worked in-house on iOS, Android and web" part of the Scope point to DS Digital, and add the DS Digital URL to the brief's sources.
 6. **voice:**
    - Change the Fresh Consulting source to `type: "reference"` and to the URL `https://web.archive.org/web/20160614053505/http://www.freshconsulting.com/uiux-principle-22-writing-is-a-key-ingredient-in-ux/`.

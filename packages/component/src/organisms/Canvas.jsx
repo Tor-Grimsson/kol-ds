@@ -5,9 +5,9 @@ import { Tooltip } from '../utilities/Popover.jsx'
 import Button from '../atoms/Button.jsx'
 
 /**
- * CanvasEditor — The editor's artboard. the editor's aspect-ratio stage, one of the two surfaces of the
+ * CanvasEditor: The editor's artboard. the editor's aspect-ratio stage, one of the two surfaces of the
  * canvas family (2026-10-23): a FIXED frame you pan and zoom around, with rulers and guides.
- * `CanvasStudio` is the other — an infinite dotted surface. Both read `useCanvasViewport`
+ * `CanvasStudio` is the other: an infinite dotted surface. Both read `useCanvasViewport`
  * (hooks/canvasViewport.js): one set of gestures, one key table (`CANVAS_KEYS`), ⌘ the
  * canvas's modifier. `Canvas` is this component's old name, an alias on the ledger.
  *
@@ -15,7 +15,7 @@ import Button from '../atoms/Button.jsx'
  * children in a **fixed 1080-virtual-pixel coordinate space** and scales the
  * whole layer to fit the viewport via a single CSS `transform`. Because
  * children always render at 1080px-wide logical coords, a `168px` element is
- * always `168/1080` of the frame regardless of zoom or viewport size — the
+ * always `168/1080` of the frame regardless of zoom or viewport size: the
  * scale seam is the only place real pixels enter. This 1080-virtual contract
  * is the whole point: anything placed inside (SelectionOverlay, boxes, guides)
  * shares it, so a consumer's drag math converts screen deltas to virtual by
@@ -23,7 +23,7 @@ import Button from '../atoms/Button.jsx'
  *
  * Ships from this file: `CanvasZoomContext`, `CanvasFrame` (the bare scale
  * layer), `CanvasEditor` (the letterbox, default export), `PanZoomViewport` (pan +
- * zoom + rulers + guides — deprecated, the engine is the hook) and `useFps`
+ * zoom + rulers + guides: deprecated, the engine is the hook) and `useFps`
  * (re-exported from the hook). `PanViewport` (pan only) dropped in 0.412.0.
  *
  * Ported from kol-fxr's editor with three app-couplings dropped (per lobby
@@ -33,7 +33,7 @@ import Button from '../atoms/Button.jsx'
  *
  * ZOOM CAME BACK 2026-09-03 (`editor-set-is-behind-its-source`, kol-fxr). The
  * first port took Space-and-drag pan only and left behind wheel zoom, the zoom
- * clamps, `zoomAt`, the rulers, the guides and — load-bearing —
+ * clamps, `zoomAt`, the rulers, the guides and, load-bearing,
  * `CanvasZoomContext`, which every piece of editing chrome reads to stay
  * screen-constant. fxr bumped to current, ran the adoption and reverted:
  * without the context its `SelectionOverlay` drew 30px handles at 3×. A
@@ -68,7 +68,7 @@ function resolveAspect(aspect, customRatio, aspects) {
 }
 
 /**
- * Bare aspect frame — dashed guide border + label + virtual-pixel scale layer.
+ * Bare aspect frame: dashed guide border + label + virtual-pixel scale layer.
  * No outer letterbox. Sizes to its parent (`width: 100%; aspect-ratio: ratio`)
  * so the parent decides the frame's width/height.
  *
@@ -165,7 +165,7 @@ export function CanvasFrame({
 }
 
 /**
- * CanvasEditor — letterboxed stage (default export).
+ * CanvasEditor: letterboxed stage (default export).
  *
  * The OUTER wrapper letterboxes the inner `<CanvasFrame>` (rect carries the
  * optional `bgColor`, dashed border, label, and virtual-pixel scale layer).
@@ -174,7 +174,7 @@ export function CanvasFrame({
  * flips to grab/grabbing and the frame translates with the cursor; pointer
  * events on the frame are suppressed while Space is held so layer handlers
  * don't fire mid-pan. Decorative chrome (grid bg / dark bg / inset borders)
- * is the consumer's responsibility — pass a `backdrop` node to fill the pan
+ * is the consumer's responsibility: pass a `backdrop` node to fill the pan
  * viewport behind the frame.
  *
  * @param {string}    aspect      aspect id (see aspects table)
@@ -183,15 +183,15 @@ export function CanvasFrame({
  * @param {string}    bgColor     frame background fill
  * @param {string}    guideColor  guide border + label color
  * @param {'center'|'start'} align vertical placement in the letterbox
- * @param {boolean}   panEnabled  wrap in a PanZoomViewport — Space+drag pan, wheel/pinch zoom, rulers, guides
+ * @param {boolean}   panEnabled  wrap in a PanZoomViewport: Space+drag pan, wheel/pinch zoom, rulers, guides
  * @param {ReactNode} backdrop    node placed behind the frame in the pan viewport (e.g. a grid)
  * @param {number}    gutter      px breathing room the letterbox leaves around the frame (default 48)
- * @param {'contain'|'cover'} fit  `cover` overflows the viewport instead of letterboxing — a display-side crop; the composition is untouched
+ * @param {'contain'|'cover'} fit  `cover` overflows the viewport instead of letterboxing: a display-side crop; the composition is untouched
  * @param {boolean}   rulers      draw the virtual-px rulers (default true, `panEnabled` only)
  * @param {{h: number[], v: number[]}} guides ruler-guide positions in VIRTUAL px; with `setGuides`, the guides layer renders and is draggable
- * @param {Function}  setGuides   updater for `guides` — the viewport owns no guide state, the consumer does
+ * @param {Function}  setGuides   updater for `guides`: the viewport owns no guide state, the consumer does
  * @param {boolean}   guidesInteractive  let guides be grabbed and created (default true)
- * @param {Function}  onSpaceTap  fires when Space was pressed and released WITHOUT panning — a tap, not a drag. fxr binds its transport play/pause here; unset, a tap does nothing
+ * @param {Function}  onSpaceTap  fires when Space was pressed and released WITHOUT panning: a tap, not a drag. fxr binds its transport play/pause here; unset, a tap does nothing
  * @param {{x: number, y: number}} offset the frame's X and Y in virtual px (CanvasFrame)
  * @param {{zoom: number, x: number, y: number}} view the pan and zoom, controlled (with `onViewChange`); unset, the viewport keeps its own
  * @param {Function}  onViewChange called with every next view, controlled or not (a host keeping a view per tab)
@@ -284,7 +284,7 @@ function fitOf(node) {
 
 /**
  * @deprecated 2026-10-23 → `CanvasEditor panEnabled`; the pan and zoom are `useCanvasViewport`'s, shared with `CanvasStudio`. Kept so an editor composing its own stage keeps resolving.
- * PanZoomViewport — An infinite canvas to pan and zoom. the editor's viewport (pan + zoom), and the one that
+ * PanZoomViewport: An infinite canvas to pan and zoom. the editor's viewport (pan + zoom), and the one that
  * publishes `CanvasZoomContext`.
  *
  * Pan: hold Space + drag (cursor grab/grabbing), middle-drag, ⌘-drag, or a plain two-finger
@@ -294,10 +294,10 @@ function fitOf(node) {
  * Pointer events on the transform layer disable while Space is held so layer mousedowns don't
  * fire mid-pan. `F` toggles an fps chip beside the zoom readout. From outside: `kol:zoom-at`
  * { clientX, clientY, factor } · `kol:zoom-to` { scale } (real, 1 = 100%) · `kol:zoom-fit` { to:
- * 'frame' | 'width' | { x, y, w, h } } — window events. Zoom is clamped at 2%–3200% real. Touch:
+ * 'frame' | 'width' | { x, y, w, h } }: window events. Zoom is clamped at 2%–3200% real. Touch:
  * two fingers pinch-zoom + pan; a one-finger tap fires `onSpaceTap`.
  *
- * @param {ReactNode} backdrop   placed behind the frame (grid / dark bg); the consumer owns its sizing — oversize it so panning never reveals an edge
+ * @param {ReactNode} backdrop   placed behind the frame (grid / dark bg); the consumer owns its sizing: oversize it so panning never reveals an edge
  * @param {boolean}   showRulers draw the virtual-px rulers (default true)
  * @param {{h: number[], v: number[]}} guides guide positions in VIRTUAL px
  * @param {Function}  setGuides  updater for `guides`; without both, no guides layer renders
@@ -443,7 +443,7 @@ export function PanZoomViewport({
           </Button>
           </Tooltip>
           {showFps && (
-            <Tooltip label={`Framerate — press ${fpsKey} to hide`} asChild>
+            <Tooltip label={`Framerate, press ${fpsKey} to hide`} asChild>
             <span
               className="px-2 py-1 rounded border border-ui-line bg-surface-secondary kol-mono-12 text-emphasis tabular-nums"
             >
@@ -474,7 +474,7 @@ export function ticksFor(originScreen, pxPer, spanScreen, step) {
 }
 
 /**
- * useFrameGeom — the geometry the rulers and the guides both read.
+ * useFrameGeom: the geometry the rulers and the guides both read.
  *
  * PUBLIC SINCE 2026-09-03 (`rulers-and-guides-are-private`, kol-fxr), with
  * `CanvasRuler`, `CanvasGuides`, `niceStep` and `ticksFor`. They were module
@@ -482,7 +482,7 @@ export function ticksFor(originScreen, pxPer, spanScreen, step) {
  * hook locates `[data-canvas-frame]` and reads its `getBoundingClientRect()`
  * against the container, so it measures the RENDERED RESULT and every
  * transform is already folded in. The filer measured it rather than asserting
- * it — CSS `zoom: 0.5` and `transform: scale(0.5)` on a 1920 element both
+ * it: CSS `zoom: 0.5` and `transform: scale(0.5)` on a 1920 element both
  * report a 960 rect, so `pxPer` is identical and no branch is needed. A
  * consumer with a CSS-zoomed stage and no pan-zoom viewport at all (a 1920×1080
  * slide editor, its second consumer on day one) gets rulers by rendering these
@@ -496,7 +496,7 @@ export function ticksFor(originScreen, pxPer, spanScreen, step) {
  * moved by style (`offset`, a host's own translate). `[data-ruler-origin]`
  * inside the frame, when present, is the zero and the guides' clamp.
  *
- * THE RULER IS A SIBLING OF THE FRAME, NOT ITS CHILD — and the container needs
+ * THE RULER IS A SIBLING OF THE FRAME, NOT ITS CHILD, and the container needs
  * a gutter for the bars to live in. Satisfying `position: relative` and
  * `[data-canvas-frame]` with the SAME element reads as the obvious move in a
  * single-canvas app and is wrong: the ruler then positions against the very box
@@ -509,7 +509,7 @@ export function ticksFor(originScreen, pxPer, spanScreen, step) {
  *   </div>
  *
  * @param {React.RefObject<HTMLElement>} containerRef - The POSITIONED box the layers are drawn in; it must CONTAIN a `[data-canvas-frame]` sibling and leave a gutter (18px) for the bars
- * @param {number} [virtualWidth=CANVAS_VIRTUAL_W] - The frame's width in VIRTUAL px — what `pxPer` divides by, and the vertical guide clamp
+ * @param {number} [virtualWidth=CANVAS_VIRTUAL_W] - The frame's width in VIRTUAL px: what `pxPer` divides by, and the vertical guide clamp
  * @param {{zoom: number, x: number, y: number}} [view] - The pan and zoom, so a pan or zoom re-measures
  * @returns {{left, top, pxPer, vh, vw, cw, ch}|null} the zero's offsets, screen-px per virtual px, the origin's virtual height and width, the container's size
  */
@@ -575,7 +575,7 @@ export function useFrameGeom(containerRef, virtualWidth = CANVAS_VIRTUAL_W, view
 }
 
 /**
- * CanvasRuler — Rulers along the edges of a canvas. Rulers along the top and left of a canvas, in the frame's own units.
+ * CanvasRuler: Rulers along the edges of a canvas. Rulers along the top and left of a canvas, in the frame's own units.
  *
  * The box it sits in holds a `[data-canvas-frame]` and leaves an 18 gutter for the bars. Dragging off a ruler starts a
  * guide that CanvasGuides draws; either can be used alone.
@@ -703,7 +703,7 @@ function GuideLine({ axis, screenPos, interactive, onGrab }) {
 }
 
 /**
- * CanvasGuides — Guide lines across the whole canvas. Dragged off the rulers.
+ * CanvasGuides: Guide lines across the whole canvas. Dragged off the rulers.
  *
  * Drag off a CanvasRuler to add a guide, grab a line to move it, and drop it back on its ruler to take it away.
  * The positions are yours, in the frame's own units.

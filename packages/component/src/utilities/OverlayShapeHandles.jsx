@@ -1,4 +1,4 @@
-/* taxonomy-ok: canvas chrome beside SelectionOverlay — inline-styled dots and their readout chips, no KOL part nested */
+/* taxonomy-ok: canvas chrome beside SelectionOverlay, inline-styled dots and their readout chips, no KOL part nested */
 const DOT = 10
 
 function LineDots({ dots, scale, layerId, onDotDown }) {
@@ -28,7 +28,7 @@ function LineDots({ dots, scale, layerId, onDotDown }) {
 }
 
 /**
- * OverlayShapeHandles — The handles on a selected shape. the dots a selected shape carries on the canvas, from kol-fxr's `editor/compose/ShapeHandles.jsx`
+ * OverlayShapeHandles: The handles on a selected shape. the dots a selected shape carries on the canvas, from kol-fxr's `editor/compose/ShapeHandles.jsx`
  * (kol-ds-ui plan-2026-12-09-fxr-forks-home 3.14): a star's corner radius, count and ratio, a polygon's
  * corner radius and count, an ellipse's arc. A dot is a 10 screen px white disc on a 1 px accent ring; a held or
  * hovered dot shows its tag beside it on the selection's size chip (SelectionOverlay `corners`). Draws only: the host

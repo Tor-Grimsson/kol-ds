@@ -1,15 +1,12 @@
 #!/usr/bin/env node
 /**
- * extract-api — generates the component API tables from SOURCE via
+ * extract-api: generates the component API tables from SOURCE via
  * react-docgen, killing the last hand-authored drift surface
  * (component-docs.js api arrays were maintained by hand).
  *
- * Emits showcase/src/usage/api-tables.json:
+ * Emits scripts/data/usage/api-tables.json:
  *   { ComponentName: [ { prop, type, def, desc } ] }
- *
- * The showcase merges these with DOC_DATA's authored rows — authored
- * descriptions win (docgen only sees per-prop JSDoc, which most KOL
- * components don't carry), generated rows win on existence + defaults.
+ * docgen only sees per-prop JSDoc, which most KOL components do not carry.
  */
 import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs'
 import { join, dirname } from 'node:path'
@@ -51,7 +48,7 @@ function parseExports(indexPath) {
 }
 
 const typeOf = (p) =>
-  p.tsType?.raw ?? p.tsType?.name ?? p.flowType?.name ?? p.type?.name ?? '—'
+  p.tsType?.raw ?? p.tsType?.name ?? p.flowType?.name ?? p.type?.name ?? 'none'
 
 const tables = {}
 const sources = {}
@@ -66,7 +63,6 @@ const roots = readdirSync(join(REPO, 'packages'), { withFileTypes: true })
     base: join(REPO, 'packages', d.name, 'src'),
   }))
   .filter((r) => existsSync(r.index))
-roots.push({ pkg: 'showcase', index: join(REPO, 'showcase/src/specimen/index.js'), base: join(REPO, 'showcase/src/specimen') })
 for (const { index, base } of roots) {
   const byFile = new Map()
   for (const e of parseExports(index)) {
@@ -94,16 +90,16 @@ for (const { index, base } of roots) {
       tables[name] ??= Object.entries(doc.props).map(([prop, p]) => ({
         prop,
         type: typeOf(p),
-        def: p.defaultValue?.value ?? '—',
+        def: p.defaultValue?.value ?? 'none',
         desc: (p.description || '').trim(),
       }))
     }
   }
 }
 
-const out = join(REPO, 'showcase/src/usage/api-tables.json')
+const out = join(REPO, 'scripts/data/usage/api-tables.json')
 writeFileSync(out, JSON.stringify(tables, null, 2) + '\n')
-const srcOut = join(REPO, 'showcase/src/usage/component-sources.json')
+const srcOut = join(REPO, 'scripts/data/usage/component-sources.json')
 writeFileSync(srcOut, JSON.stringify(sources, null, 2) + '\n')
 console.log(`api-tables: ${Object.keys(tables).length} components from ${filesParsed} files → ${out}`)
 console.log(`sources: ${Object.keys(sources).length} components → ${srcOut}`)

@@ -11,9 +11,9 @@ import ControlSlider from '../molecules/ControlSlider.jsx'
 import TabsRow from '../molecules/TabsRow.jsx'
 import { PopoverPanel, Tooltip } from '../utilities/Popover.jsx'
 
-/* taxonomy-ok: organism — composes PopoverPanel, TabsRow, LabeledControl, ButtonGroup, ControlSlider, MenuDropdown and ColorInputRow */
+/* taxonomy-ok: organism, composes PopoverPanel, TabsRow, LabeledControl, ButtonGroup, ControlSlider, MenuDropdown and ColorInputRow */
 /**
- * PopoverTypeSettings — A text layer's type settings. a text layer's Type settings beside a rail, from kol-fxr's
+ * PopoverTypeSettings: A text layer's type settings. a text layer's Type settings beside a rail, from kol-fxr's
  * `editor/shell/properties/Typography.jsx` (kol-ds-ui plan-2026-12-09-fxr-forks-home 3.12): the type settings. Three
  * tabs, Basics, Details and Variable, each under a preview of the layer's text; on Basics and Details each setting's
  * name beside it, on Variable over its slider. Basics' Decoration more opens the Underline view in its place, its back

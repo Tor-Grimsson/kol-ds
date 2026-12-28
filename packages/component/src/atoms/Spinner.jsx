@@ -1,5 +1,5 @@
 /**
- * Spinner — A ring that turns while something loads.
+ * Spinner: A ring that turns while something loads.
  *
  * @param {number}    [size=16]          its size
  * @param {ReactNode} [children]         your own mark in place of the ring, such as the app's logo; it pulses instead of turning

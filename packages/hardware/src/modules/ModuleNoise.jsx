@@ -5,7 +5,7 @@ import LabeledJack from '../indicators/LabeledJack.jsx'
 import { ModuleKnob } from './ModuleGeneratorsParts.jsx'
 
 /**
- * ModuleNoise — The Noise module's body. The body of the Noise module: the pulse rate knob; clock or random with its LED, the clock in and the
+ * ModuleNoise: The Noise module's body. The body of the Noise module: the pulse rate knob; clock or random with its LED, the clock in and the
  * pink, pulse and white outs; sample or track with its LED, trigger and input, the hold out; the slew in and out and
  * the slew time knob.
  *

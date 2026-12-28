@@ -16,37 +16,37 @@ import SettingsSections from './SettingsSections.jsx'
 import { MediaInspector } from './MediaLibraryPages.jsx'
 
 /**
- * AppItemMenuProvider — One menu and one file rail. the page's ONE right-click menu and ONE file
+ * AppItemMenuProvider: One menu and one file rail. the page's ONE right-click menu and ONE file
  * rail for every `app` card and row (AppItem.jsx). CatalogPage and HubHome mount it.
  *
- * THE FILE RAIL IS THE SETTINGS DRAWER (studio-hub review 2, § 2.1 — user: *"why is there border on the siderail? …
+ * THE FILE RAIL IS THE SETTINGS DRAWER (studio-hub review 2, § 2.1, user: *"why is there border on the siderail? …
  * rethink this entire siderail based on settings rail and based on labs rail, convention, standards, padding,
  * width"*). It was a bare `Rail` with `backdrop={false}` (hence the edge) and its own section labels and buttons;
- * it is now `SettingsPanel variant="rail" title="File"` — the drawer the settings gear opens, 380 wide, the scrim, no
- * edge, the header row with its × — holding `SettingsSections divided`: Name (an `Input` committing through
+ * it is now `SettingsPanel variant="rail" title="File"`: the drawer the settings gear opens, 380 wide, the scrim, no
+ * edge, the header row with its ×, holding `SettingsSections divided`: Name (an `Input` committing through
  * `verbs.rename` on Enter or blur), Tags (the chips with ×, then the add-a-tag `Input`, both through `onTags`),
- * Details (one row per `{ label, value }`). The foot is `SettingsFooter` with three icon buttons in reset's control —
+ * Details (one row per `{ label, value }`). The foot is `SettingsFooter` with three icon buttons in reset's control:
  * download, duplicate, delete; Delete confirms through `useModal`. It lives here, an organism, because the drawer is
  * one; the card and row keep reading the context from the molecule.
  *
- * READ AND EDIT (user 2026-10-23): the rail opens read-only — name, tags, note, details as text — and the pencil on its
+ * READ AND EDIT (user 2026-10-23): the rail opens read-only (name, tags, note, details as text) and the pencil on its
  * header line (Create's rename glyph, `IconFrame nav`) toggles edit mode. `note` / `onNote` arrived the same day: a plain
  * description on a file, HubHome's `note` and `onNote(file, text)`.
  *
  * DATE · SIZE · COVER (user 2026-10-24: *"why is date and size not included in file info? same with upload image?"* ·
  * *"why is edit 32px icon when others are 26px??"*): Details opens with the card's own Date and Size; in edit mode a
- * Cover row offers Upload image — the DS picker, a webp data URL, handed to the file's `onCover(src)` (HubHome's
+ * Cover row offers Upload image: the DS picker, a webp data URL, handed to the file's `onCover(src)` (HubHome's
  * `onCover(file, src)`); and the pencil is the rows' `sm` frame (24), as the × beside it.
  *
- * FILES (FileRailImages, kol-monitor 2026-10-24 — user: *"it should show images associated with file … literally the
+ * FILES (FileRailImages, kol-monitor 2026-10-24, user: *"it should show images associated with file … literally the
  * files that you could click and view with quicklook (like media) and you can remove them and upload new … You would
  * rather click/select which file or files go to thumbnail"*): a file that carries `images` `[{ id, src, label? }]` gets
- * a FILES section between the fields and Details — the images as square thumbnails, two across; a click opens them in
+ * a FILES section between the fields and Details: the images as square thumbnails, two across; a click opens them in
  * `MediaInspector`, the quicklook apps/media uses. Edit mode adds × on each and an Upload tile (the DS picker), both
- * writing `onImages(next)` — the WHOLE list, the rail naming a new image's id, so the consumer stores it and reads
+ * writing `onImages(next)`: the WHOLE list, the rail naming a new image's id, so the consumer stores it and reads
  * nothing back (the item is a snapshot; add / remove by id would have the consumer's handler closing over a stale
- * file) — and the cover is PICKED, not uploaded: Cover and Back on each caption (`onCover(src)` · `onBack(src)`, the
- * picked image's src — one argument type, the one `onCover` always took; `null` when the image that was it is removed),
+ * file): and the cover is PICKED, not uploaded: Cover and Back on each caption (`onCover(src)` · `onBack(src)`, the
+ * picked image's src: one argument type, the one `onCover` always took; `null` when the image that was it is removed),
  * the marks reading which image is which from the card's own `media` and `back`. With `images`, the Cover row's Upload
  * image goes (the tile is the upload); without `images`, the rail is as it was. Storage is the consumer's.
  * THE PENCIL IS A FOOT VERB (same ticket: *"the edit icon should move to the bottom row next to download duplicate and
@@ -61,7 +61,8 @@ const extOfSrc = (src = '') => {
 }
 const EMPTY_KEYS = new Set()
 
-function FileImages({ images, cover, back, editing, onImages, onCover, onBack }) {
+export function FileImages({ images, cover, back, editing, stacked = false, onImages, onCover, onBack }) {
+  const picks = stacked ? 'min-w-0 flex-1 px-1!' : ''
   const [look, setLook] = useState(null)
   const [draft, setDraft] = useState(images)
   const [dCover, setDCover] = useState(cover)
@@ -100,12 +101,12 @@ function FileImages({ images, cover, back, editing, onImages, onCover, onBack })
                   </div>
                 )}
               </div>
-              <figcaption className="kol-mono-12 flex items-center justify-between gap-2">
+              <figcaption className={`kol-mono-12 flex justify-between ${stacked && editing ? 'flex-col gap-1.5' : 'items-center gap-2'}`}>
                 <span className="truncate text-body">{label}</span>
                 {editing && (onCover || onBack) ? (
                   <span className="flex shrink-0 gap-1">
-                    {onCover && <Toggle variant="primary" pressed={isCover} onChange={() => pickCover(img.src)} label={`Use ${label} as cover`}>Cover</Toggle>}
-                    {onBack && <Toggle variant="primary" pressed={isBack} onChange={() => pickBack(img.src)} label={`Use ${label} as back`}>Back</Toggle>}
+                    {onCover && <Toggle variant="primary" className={picks} pressed={isCover} onChange={() => pickCover(img.src)} label={`Use ${label} as cover`}>Cover</Toggle>}
+                    {onBack && <Toggle variant="primary" className={picks} pressed={isBack} onChange={() => pickBack(img.src)} label={`Use ${label} as back`}>Back</Toggle>}
                   </span>
                 ) : role ? <span className="shrink-0 text-meta">{role}</span> : null}
               </figcaption>

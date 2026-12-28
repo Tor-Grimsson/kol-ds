@@ -11,8 +11,7 @@ covers:
   - where each is drawn in the showcase
 sources:
   - scripts/extract-families.mjs
-  - scripts/picture-families.mjs
-  - showcase/src/nav/families.js
+  - scripts/data/nav/families.js
 tags:
   - domain/components
   - domain/taxonomy
@@ -30,16 +29,16 @@ Font tools: glyph and kerning views, specimens drawn in a tool, the type tester.
 
 | Component | Drawn |
 |---|---|
-| FontBar | no preview: the type lab's left bar in the Font tab: a font engine's glyph set and its numbers; seen in kol-fxr's Type screen (2026-12-09) |
-| FontWindow | no preview: a window over the page whose rows are the app's parameter rows; seen in kol-fxr's Type screen, File, Font settings (2026-12-09) |
-| GlyphArt | no preview: GlyphCell's drawing, a font engine's path at a cap height; drawn inside GlyphCell and EditBar (2026-12-09) |
-| GlyphCell | no preview: draws a glyph's path from the app's font engine (`tile.d`); seen in kol-fxr's Type screen (2026-12-09) |
-| OverlayLetterTool | its own preview |
-| PopoverTypeSettings | its own preview |
-| TypeInfoLetter | its own preview |
-| TypeInfoSelection | its own preview |
-| TypeScreenChrome | no preview: the type lab's whole screen, its canvas, rails and timeline the app's engines; seen as kol-fxr's #/type (2026-12-09) |
-| TypeTester | its own preview |
+| FontBar | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| FontWindow | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| GlyphArt | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| GlyphCell | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| OverlayLetterTool | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| PopoverTypeSettings | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| TypeInfoLetter | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| TypeInfoSelection | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| TypeScreenChrome | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| TypeTester | the type-tester page |
 
 ---
 
@@ -47,25 +46,25 @@ Font tools: glyph and kerning views, specimens drawn in a tool, the type tester.
 
 
 
-No preview: the type lab's left bar in the Font tab: a font engine's glyph set and its numbers; seen in kol-fxr's Type screen (2026-12-09).
+Not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53).
 
 ## FontWindow
 
 
 
-No preview: a window over the page whose rows are the app's parameter rows; seen in kol-fxr's Type screen, File, Font settings (2026-12-09).
+Not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53).
 
 ## GlyphArt
 
 
 
-No preview: GlyphCell's drawing, a font engine's path at a cap height; drawn inside GlyphCell and EditBar (2026-12-09).
+Not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53).
 
 ## GlyphCell
 
 One glyph of a font in its grid.
 
-No preview: draws a glyph's path from the app's font engine (`tile.d`); seen in kol-fxr's Type screen (2026-12-09).
+Not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53).
 
 ## OverlayLetterTool
 
@@ -81,13 +80,13 @@ A text layer's type settings.
 
 ## TypeInfoLetter
 
-
+The glyph's info box.
 
 ![[../_assets/families/type-lab/type-info-letter--default.png|320]] ![[../_assets/families/type-lab/type-info-letter--kolbox.png|320]]
 
 ## TypeInfoSelection
 
-
+The selection's info box.
 
 ![[../_assets/families/type-lab/type-info-selection--default.png|320]] ![[../_assets/families/type-lab/type-info-selection--kolbox.png|320]]
 
@@ -95,7 +94,7 @@ A text layer's type settings.
 
 
 
-No preview: the type lab's whole screen, its canvas, rails and timeline the app's engines; seen as kol-fxr's #/type (2026-12-09).
+Not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53).
 
 ## TypeTester
 

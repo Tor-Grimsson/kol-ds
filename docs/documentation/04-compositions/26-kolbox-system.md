@@ -3,7 +3,7 @@ title: Kolbox style
 type: reference
 status: active
 created: 2026-11-18
-updated: 2026-12-25
+updated: 2026-12-27
 description: The Kolbox Style, its look part by part
 aliases:
   - kolbox
@@ -23,22 +23,31 @@ tags:
   - domain/compositions
   - domain/editor
 related:
+  - "[[../01-foundations/01-tokens|Tokens]]"
   - "[[../03-components/families/02-editor|Editor family]]"
   - "[[../01-foundations/09-sizes|sizes]]"
   - "[[../01-foundations/03-typography|typography]]"
   - "[[11-shell-system|shell system]]"
   - "[[29-chassis|Chassis]]"
+  - "[[../10-products/02-chassis/INDEX|Chassis product]]"
+  - "[[../10-products/02-chassis/01-overview|Chassis overview]]"
 ---
 
 # Kolbox style
 
 Kolbox is a Style: it changes values (colours, type, widths, radii) and never the layout. The frame fxr, Folio and chess stand in is the [[29-chassis|Chassis]]; start there to build a screen.
 
+Its colours can be taken without its type, and its type without its colours:
+
+The three attributes, their values and the hooks that set them are on [[29-chassis|Chassis]], Three switches.
+
+Kolbox's type on Classic's colours is `data-theme-variant="kolbox" data-theme-colors="classic"`.
+
 The parts, pictured in both Styles: [[../03-components/families/02-editor|Editor family]].
 
 | Look | Word | Theme | Widths | Type | App |
 |---|---|---|---|---|---|
-| kolbox | `variant="kolbox"` | `data-theme-variant="kolbox"` (colors only) | [[../01-foundations/09-sizes\|sizes § Kolbox widths]] | `kol-kolbox-*` roles, [[../01-foundations/03-typography\|typography § Kolbox roles]] | `pnpm editor` with Settings › Style Kolbox |
+| kolbox | `variant="kolbox"` | `data-theme-variant="kolbox"`; colours alone, `data-theme-colors="kolbox"` | [[../01-foundations/09-sizes\|sizes § Kolbox widths]] | `kol-kolbox-*` roles, [[../01-foundations/03-typography\|typography § Kolbox roles]] | `pnpm editor` with Settings › Style Kolbox |
 
 **Kolbox** is KOL's third look, after the default and float (out since 2026-11-27): the editor, Labs and Morph chrome in the
 groovebox style (Figma `SgfHBi22F7tYO7GHIorUbv`; his editor design is node 149:26890). Docked rails 240 wide on a

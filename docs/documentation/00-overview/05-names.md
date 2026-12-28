@@ -12,7 +12,7 @@ aliases:
   - rail levels
 tags:
   - domain/architecture
-  - domain/files
+  - domain/taxonomy
 related:
   - "[[INDEX|Overview]]"
   - "[[06-one-system|one system]]"
@@ -38,9 +38,9 @@ draws it at `/library`.
 KOL                                   the design system
 ├─ Styles                             what everything is painted with
 ├─ Library                            everything you build with
-│   ├─ Composition                    grouped by SIZE — each is made of the one before
+│   ├─ Composition                    grouped by SIZE, each is made of the one before
 │   │     Components → Modules → Apps
-│   └─ Collection                     grouped by BELONGING — the same things, cut another way
+│   └─ Collection                     grouped by BELONGING, the same things, cut another way
 │         Sets      by purpose
 │         Packages  by shipping
 └─ Reference                          about the system, not part of it
@@ -75,9 +75,9 @@ rail, and its children are that rail's categories.
 | Space | Holds |
 |---|---|
 | Styles | what everything is painted with: tokens, color, type, icons, guides |
-| Library | Composition (Components · Modules · Apps) and Collection (Sets, Cards first · Packages, each package's page carrying install, the apps that use it and its family, its changelog a page of its own) |
+| Library | Composition (Components, Modules, Apps) and Collection (Sets, Cards first, Packages, each package's page carrying install, the apps that use it and its family, its changelog a page of its own) |
 | Docs | the `docs/` vault: Documentation and Operations |
-| Search | the four views: Results · Tags · Graph · A–Z |
+| Search | the four views: Results, Tags, Graph, A–Z |
 | Development | the repo's instruments: tools (references, quarantine), records (phase log, open questions), the lobby |
 
 ## Plan shape
@@ -86,8 +86,8 @@ A plan is written **W › phase › list** (ruled 2026-10-01).
 
 | Level | Is | Example |
 |---|---|---|
-| W | a subject — one area of the work | `W1 — Search` |
-| Phase | one buildable piece of that subject, numbered under its W | `1.2 — Results page` |
+| W | a subject: one area of the work | `W1: Search` |
+| Phase | one buildable piece of that subject, numbered under its W | `1.2: Results page` |
 | List | what the phase does, one line each | `Enter opens the highlighted suggestion.` |
 
 A phase that needs the user's ruling before it is built is marked **TALK**; one set aside for its
@@ -101,9 +101,9 @@ The same four names in code comments, gate messages and conversation (ruled 2026
 | Level | Is | Example |
 |---|---|---|
 | Category | the eyebrow at the top of a rail block | `COMPONENTS`, `RECORDS` |
-| Chapter | the second level — a count and a chevron; its label opens the chapter's home, the chevron only folds. A chapter may hold chapters: the rail nests to any depth (Library › Composition › Components › Atoms) | `Atoms (61)` |
+| Chapter | the second level: a count and a chevron; its label opens the chapter's home, the chevron only folds. A chapter may hold chapters: the rail nests to any depth (Library › Composition › Components › Atoms) | `Atoms (61)` |
 | Page | a link | `Button` |
-| Section | a row in the right rail — a heading on the page | `Installation` |
+| Section | a row in the right rail: a heading on the page | `Installation` |
 
 ## Homes
 
@@ -112,7 +112,7 @@ searchable like any doc. The frontmatter is hidden on a home and shown on a page
 
 ## Component
 
-One export with a face — it paints and stands alone, or composes things that do. Placed on the
+One export with a face: it paints and stands alone, or composes things that do. Placed on the
 atomic ladder by what it **is**:
 
 | Tier | Is |
@@ -127,14 +127,14 @@ Law: [[../03-components/00-taxonomy|component taxonomy]].
 
 ## Utility
 
-One export with **no face of its own** — a layout wrapper, a mechanism other components wear, an
+One export with **no face of its own**: a layout wrapper, a mechanism other components wear, an
 overlay drawn onto a target, a guard or a fallback state. One group, beside the ladder.
 
 ## Module
 
-Called **Block** until 2026-10-01 — that is shadcn's word, and the user ruled ours. Not to be
-confused with a **hardware module** (kol-hardware's `ModuleFrame` · `ModuleHeader`: one unit in a
-rack) — that is a component family, this is a tier of the Library.
+Called **Block** until 2026-10-01: that is shadcn's word, and the user ruled ours. Not to be
+confused with a **hardware module** (kol-hardware's `ModuleFrame`, `ModuleHeader`: one unit in a
+rack). That is a component family, this is a tier of the Library.
 
 **The layer above organisms** (user ruling 2026-11-03): a page frame (AppShell, AppStudio, AppHub,
 SiteLayout) or a page arrangement (hero, footer, CTA band), shown at every width to show **how it
@@ -143,7 +143,7 @@ organism in a frame is that organism, not a module. Ladder: [[../03-components/0
 
 ## Card
 
-A **website card**: one section of a page — a hero, a text-and-image split (text left image right,
+A **website card**: one section of a page, a hero, a text-and-image split (text left image right,
 image left, centred, image above), a call to action, a signup, a set of feature cards, an FAQ, a
 content card. Made from the `Section*` components and the content cards, shown live at every width
 with its source to copy. **Cards is a set**, a purpose family drawn from two packages; a card is not
@@ -151,7 +151,7 @@ a module (shells and tools).
 
 ## Set
 
-**The parts that make a thing** (user ruling 2026-10-01 — *"I need to be able to find the
+**The parts that make a thing** (user ruling 2026-10-01: *"I need to be able to find the
 collection of parts that make up things like the rack, or the mixer or the blog, or the foundry"*;
 it is what a set was first meant to be). A set's page leads with its parts, by tier, then shows them
 working together, then the source. Rack and Mixer joined that day. It may cross
@@ -167,7 +167,7 @@ component it ships, on the atomic ladder, and the sets built from it), its chang
 ## Styles
 
 The reference lookup: pages that read their values straight off the installed packages
-(Foundations), the icon sets (Interface · Signal), and the guides.
+(Foundations), the icon sets (Interface, Signal), and the guides.
 
 ## Chassis
 
@@ -184,15 +184,15 @@ The words for how an app is built, from the bottom (law:
 
 | Layer | Is |
 |---|---|
-| Engine | plain JS, no UI — parse, index, rank |
+| Engine | plain JS, no UI: parse, index, rank |
 | Shell | the frame: the rail, the layout root, the nav keys, the phone bar |
-| Hub | the standard pages around the work — Home, Settings, the `S` sheet |
-| Studio | the Hub plus Library · Create · Use |
+| Hub | the standard pages around the work: Home, Settings, the `S` sheet |
+| Studio | the Hub plus Library, Create, Use |
 | Catalog | the filter-and-cards page |
 | Tool | the work itself |
 | Fixture | fake data the apps run on |
 
 ## Records
 
-What work leaves behind: the **phase log** (every run — phases, decisions, the plan) and **open
+What work leaves behind: the **phase log** (every run, phases, decisions, the plan) and **open
 questions** (visual calls laid out side by side, one round per page).

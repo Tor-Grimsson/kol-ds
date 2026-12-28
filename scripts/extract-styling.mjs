@@ -1,25 +1,25 @@
 #!/usr/bin/env node
 /**
- * extract-styling.mjs — the STYLING CONTRACT, read off the source.
+ * extract-styling.mjs: the STYLING CONTRACT, read off the source.
  *
  * THE GAP (user, 2026-08-01): every component page carried frontmatter, tags,
- * install, usage prose and a props table — and said nothing at all about the
+ * install, usage prose and a props table, and said nothing at all about the
  * thing a design system exists to define. No type class. No colour tokens. No
  * padding. No list of the classes the component actually emits. "Arguably much
  * more important information than much of the other."
  *
  * So this generates it. Per component:
  *
- *   classes  — every `kol-*` / component class the JSX emits
- *   type     — the type role it wears (kol-mono-*, kol-doc-*, kol-sans-*, …)
- *   tokens   — every `--kol-*` custom property its CSS rules read
+ *   classes: every `kol-*` / component class the JSX emits
+ *   type: the type role it wears (kol-mono-*, kol-doc-*, kol-sans-*, …)
+ *   tokens: every `--kol-*` custom property its CSS rules read
  *
  * GENERATED, never authored (the extract-origins pattern). An authored styling
  * block is a second copy of the stylesheet that drifts the first time someone
- * edits CSS without opening the doc — which is precisely how the props table
+ * edits CSS without opening the doc, which is precisely how the props table
  * came to advertise variants that had no hover.
  *
- * Emits showcase/src/usage/styling.json:
+ * Emits scripts/data/usage/styling.json:
  *   { ComponentName: { classes: [...], type: [...], tokens: [...] } }
  */
 import { readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs'
@@ -27,7 +27,7 @@ import { join, dirname, basename } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..')
-const OUT = join(REPO, 'showcase/src/usage/styling.json')
+const OUT = join(REPO, 'scripts/data/usage/styling.json')
 
 const walk = (dir, out = []) => {
   for (const name of readdirSync(dir)) {
@@ -92,4 +92,4 @@ for (const dir of SRC_DIRS) {
 writeFileSync(OUT, JSON.stringify(styling, null, 2) + '\n')
 const n = Object.keys(styling).length
 const withTokens = Object.values(styling).filter((s) => s.tokens.length).length
-console.log(`styling: ${n} components → showcase/src/usage/styling.json (${withTokens} with token references)`)
+console.log(`styling: ${n} components → scripts/data/usage/styling.json (${withTokens} with token references)`)

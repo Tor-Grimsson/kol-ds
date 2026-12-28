@@ -1,8 +1,8 @@
 import { Button, ButtonBase, Carousel, SectionSplit, useMediaQuery } from '@kolkrabbi/kol-component'
 
-/* taxonomy-ok: organism — a whole signed-out page: a header, the hero with its picture and action, the screens and a footer */
+/* taxonomy-ok: organism, a whole signed-out page: a header, the hero with its picture and action, the screens and a footer */
 /**
- * AppLanding — An app's signed-out page. an app's signed-out page on a desk and a phone, from kol-fxr's `landing/Landing.jsx` (kol-ds-ui
+ * AppLanding: An app's signed-out page. an app's signed-out page on a desk and a phone, from kol-fxr's `landing/Landing.jsx` (kol-ds-ui
  * plan-2026-12-09-fxr-forks-home 3.5; grown into the landing by plan-2026-12-15-browse-alignment W5, ticket SignedOutLanding):
  * the header (the `mark`, the `name`, the header's action), the hero as a `SectionSplit` (`title`, `lede`, one action, the
  * `note`, the `picture` beside the words, under them on a phone), the `stills` in a `Carousel` (one screen large with the

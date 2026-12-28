@@ -4,20 +4,20 @@
  * Export IconLoader component and icon registry.
  * Usage: <IconLoader name="arrow-up" size={16} />
  *
- * TWO SETS (2026-08-28). `kol-icon-set-interface` (named `kol-icon-set-v1` until 2026-09-30 — user:
- * "icons v1 is a terrible icon set name") is the general set — app chrome,
+ * TWO SETS (2026-08-28). `kol-icon-set-interface` (named `kol-icon-set-v1` until 2026-09-30, user:
+ * "icons v1 is a terrible icon set name") is the general set: app chrome,
  * navigation, files, media. `kol-icon-set-signal` is the signal-flow set:
  * waveforms, filters, logic gates, dither patterns, shapers, ramps, transport,
- * cables, color harmony — drawn for instrument surfaces (kol-mirror's rack,
+ * cables, color harmony: drawn for instrument surfaces (kol-mirror's rack,
  * kol-fxr's labs) rather than for chrome. Two sets rather than 101 more glyphs
  * in v1: a rack app takes both, a website takes v1 and carries none of it.
  *
- * The NAME MAP IS FLAT across both — one name, one glyph — so a set cannot
+ * The NAME MAP IS FLAT across both (one name, one glyph) so a set cannot
  * redraw a name another set already ships. Twelve rack drawings collided with
  * v1 (`chevron-*`, `nav-*`, `dith-flow`, `ptrn-checker`, `ptrn-dot`) and were
  * left out rather than shipped to win silently.
  *
- * The legacy stroke/solid/svg/svg-web trees were removed 0.8.0 (2026-07-28) —
+ * The legacy stroke/solid/svg/svg-web trees were removed 0.8.0 (2026-07-28):
  * consumers register their own SVGs via registerIcons() or promote a glyph.
  */
 

@@ -8,7 +8,7 @@ import { Menu, flatGroups } from './Menu.jsx'
 import { Tooltip } from '../utilities/Popover.jsx'
 
 /**
- * MenuList — The rows of a menu. Without the list around them.
+ * MenuList: The rows of a menu. Without the list around them.
  *
  * Menu draws it inside its list; put it in a `MenuPanel` to show rows that do not float.
  *

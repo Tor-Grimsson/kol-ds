@@ -2,24 +2,24 @@ import { useState } from 'react'
 import { Button, TabsRow, usePopover, PopoverPanel } from '@kolkrabbi/kol-component'
 
 /**
- * SignalReference — The reference for a signal tool. the reference an expression or envelope tool is explained with (signal
+ * SignalReference: The reference for a signal tool. the reference an expression or envelope tool is explained with (signal
  * engine, 2026-09-27). ONE component over the reference DATA in `@kolkrabbi/kol-hardware/signal`,
  * in the three shapes the estate already used:
  *
- *   variant="tabs"     the tabs and their sections, bare — for a host that draws its own box
+ *   variant="tabs"     the tabs and their sections, bare, for a host that draws its own box
  *   variant="panel"    kol-mirror's /expressions fold, class for class: a box the height of its
  *                      parent, TabsRow in its head (`px-4 border-b`), the body `p-4` scrolling
  *                      inside, sub-eyebrows only when a tab holds more than one section
- *   variant="popover"  kol-monitor's Scope+ face — an EX and a REF button, each a popover
- *   variant="sheet"    the design editor's labs shortcuts sheet — every section, in columns
+ *   variant="popover"  kol-monitor's Scope+ face: an EX and a REF button, each a popover
+ *   variant="sheet"    the design editor's labs shortcuts sheet: every section, in columns
  *
- * Clicking a code loads it (`onPick`); ⌘/Ctrl-click appends it (`onAppend`) — mirror's gestures.
+ * Clicking a code loads it (`onPick`); ⌘/Ctrl-click appends it (`onAppend`): mirror's gestures.
  *
  * @param {object} sections   `{ id: { title, rows | tips, grid } }` (EXPRESSION_SECTIONS, ADSR_SECTIONS)
  * @param {Array}  tabs       `[{ id, label, sections }]` (EXPRESSION_TABS, ADSR_TABS); a tab with
  *                            id `saved` renders the host's `saved` rows, and is hidden without them
  * @param {Array}  saved      `[code, label]` rows the host keeps (its library)
- * @param {'xs'|'sm'|'md'} size  the popover buttons' step (default sm) — match the row they sit in
+ * @param {'xs'|'sm'|'md'} size  the popover buttons' step (default sm): match the row they sit in
  */
 function Code({ text, onPick, onAppend }) {
   return (

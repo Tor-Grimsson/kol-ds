@@ -11,8 +11,7 @@ covers:
   - where each is drawn in the showcase
 sources:
   - scripts/extract-families.mjs
-  - scripts/picture-families.mjs
-  - showcase/src/nav/families.js
+  - scripts/data/nav/families.js
 tags:
   - domain/components
   - domain/taxonomy
@@ -29,109 +28,109 @@ kol-fxr's canvas editor: tools, layers, inspector, overlays, export. Alias: `fxr
 
 How the family works together: [[../../04-compositions/29-chassis|Chassis]].
 
-99 components, 57 pictured. Default on the left, Kolbox on the right.
+99 components, 59 pictured. Default on the left, Kolbox on the right.
 
 | Component | Drawn |
 |---|---|
-| AccountMenu | its own preview |
-| AlignmentGrid | its own preview |
-| AppLanding | its own preview |
-| Avatar | its own preview |
-| Bezier | its own preview |
-| Breadcrumb | its own preview |
-| BrowseBar | its own preview |
-| BrowseControls | its own preview |
-| BrowserTopBar | its own preview |
-| Button | its own preview |
-| ButtonGrip | its own preview |
-| ButtonSplit | its own preview |
-| CanvasEditor | its own preview |
-| CanvasGuides | drawn in CanvasEditor's preview |
-| CanvasRuler | drawn in CanvasEditor's preview |
-| CanvasStudio | its own preview |
-| CatalogFile | its own preview |
-| CatalogFrame | its own preview |
-| CatalogLibrary | its own preview |
-| CloseButton | no preview: none yet |
-| ColorSwatch | no preview: none yet |
-| CommandOverlay | its own preview |
-| DeckScreenChrome | no preview: a slide deck's whole screen, its slides, stage, history and saving the app's engines; seen as kol-fxr's #/deck (2026-12-09) |
-| DeckSections | no preview: a deck's right rail sections over the app's slide model and its colour and font helpers; seen in kol-fxr's #/deck (2026-12-09) |
-| DemoBar | its own preview |
-| EditBar | no preview: the type lab's left bar in an edit tab: a font engine's glyphs and tiles; seen in kol-fxr's Type screen (2026-12-09) |
-| EditorRightRail | its own preview |
-| EffectBody | no preview: an effect layer's settings, called on the app's labs engine and its schema renderers; seen in kol-fxr's #/labs (2026-12-09) |
-| EffectChips | no preview: the halftone family picker over the app's filter chain; seen in kol-fxr's #/labs (2026-12-09) |
-| EffectSourceCard | no preview: over the canvas of an effect with no media, writing the app's layer source; seen in kol-fxr's #/labs (2026-12-09) |
-| EndPointSelect | no preview: a member of PopoverStroke, shown in its preview (2026-12-09) |
-| EyedropPick | no preview: none yet |
-| FileTable | its own preview |
-| FullscreenOverlay | its own preview |
-| GrowthLineStage | its own preview |
-| HomePhone | its own preview |
-| HomeRail | its own preview |
-| IconFrame | its own preview |
-| Input | its own preview |
-| KineticPanel | its own preview |
-| LayerStack | its own preview |
-| LineSwellSettings | no preview: a Line Swell form's settings, its presets drawn by the app's board engine; seen in kol-fxr's editor rail (2026-12-09) |
-| MenuBar | its own preview |
-| MenuTrigger | drawn in Menu's preview |
-| MobileNavBar | its own preview |
-| MobileSettingsRow | its own preview |
-| ModalColorModes | no preview: the Color Modes modal over the app's palette generator, layers and library; its body is PaletteBody (2026-12-09) |
-| ModalRollScopes | no preview: the roll scopes of the app's generator schema; opened from Labs' and the randomiser's gear in kol-fxr (2026-12-09) |
-| MotionWindow | no preview: the Motion window over the app's loop registry, its loops drawn by the engine; opened from Effects, Generate, Motion in kol-fxr's editor (2026-12-09) |
-| OptionRow | its own preview |
-| PaletteBody | no preview: the Color Modes modal's body over the app's palette generator, layers and library; drawn inside ModalColorModes (2026-12-09) |
-| PathNodeOverlay | no preview: editing chrome over a consumer path layer — packages/design-editor runs it on real layers (2026-09-03 ruling) |
-| PopoverEffect | its own preview |
-| PopoverStyles | its own preview |
-| PresentChrome | no preview: takes the whole screen through the Fullscreen API over the app's slide renderer; seen from Present in kol-fxr's #/deck (2026-12-09) |
-| PresentFrame | its own preview |
-| RailCameraPoses | no preview: one of a labs rail's sections; drawn together on the RailLabs preview |
-| RailEffectRow | its own preview |
-| RailFile | its own preview |
-| RailFind | its own preview |
-| RailForms | no preview: one of a labs rail's sections; drawn together on the RailLabs preview |
-| RailModules | no preview: Monitor's module browser over the app's module registry and rack, its parked modules drawn by the app; seen in kol-fxr's Monitor (2026-12-09) |
-| RailPaintField | drawn in RailSections's preview |
-| RailPill | no preview: the collapsed rail's pill, over the editor's canvas at its top left; seen in kol-fxr's editor with the rail minimized (2026-12-09) |
-| RailPillRight | no preview: the undocked editor's right pill over a canvas, the same account, zoom and Preview as RightRailTop; seen in kol-fxr's Editor |
-| RailRack | no preview: Monitor's rack rail over the app's patch routing, module registry and saved patches; seen in kol-fxr's Monitor (2026-12-09) |
-| RailRandomiser | no preview: the randomiser's panel, every row a roll of the app's generator engine; seen in kol-fxr's #/randomiser (2026-12-09) |
-| RailSwitcher | its own preview |
-| RailTop | no preview: a context: what a screen puts over every EditorRightRail on it; shown inside EditorRightRail's preview |
-| RailTweaks | its own preview |
-| RightRailTop | no preview: the rail's top, handed to EditorRightRail through RailTop; shown inside EditorRightRail's preview |
-| ScreenActivity | its own preview |
-| ScreenFile | its own preview |
-| ScreenLanding | its own preview |
-| ScreenLogIn | its own preview |
-| ScreenMirror | its own preview |
-| ScreenSearch | its own preview |
-| ScreenSettings | its own preview |
-| SettingsAccount | its own preview |
-| SliderStops | its own preview |
-| StackCards | no preview: the added effects of the app's filter chain, drawn inside EffectBody; seen in kol-fxr's #/labs (2026-12-09) |
-| StepList | its own preview |
-| StepPicker | no preview: Morph's add-step window over the app's presets and saved files; opened from Steps in kol-fxr's #/morph (2026-12-09) |
-| SwatchStack | no preview: none yet |
-| TabsDocument | its own preview |
-| TabsRow | its own preview |
-| Tag | its own preview |
-| TemplateWindow | no preview: the deck's Template style window over the app's slide model; opened from DeckSections in kol-fxr's #/deck (2026-12-09) |
-| TransformationsPanel | its own preview |
-| WindowBaking | its own preview |
-| WindowColorModes | no preview: the Color Modes window over the app's palette generator, layers and library; opened from Window, Color Modes in kol-fxr's editor (2026-12-09) |
-| WindowExportFrame | no preview: the tuner's Export window over the app's export frame engine; opened from File, Export in kol-fxr's #/tune (2026-12-09) |
-| WindowGenerator | its own preview |
-| WindowLineSwell | no preview: the Line Swell picker, each tile drawn by the app's board engine; opened from Effects in kol-fxr's editor (2026-12-09) |
-| WindowNewSlide | no preview: the deck's New slide window over the app's set store and slide renderer; opened in kol-fxr's #/deck (2026-12-09) |
-| WindowSaveAs | no preview: the Save as window over the app's file places and save; opened from File, Save as in kol-fxr's editor (2026-12-09) |
-| WindowSignIn | its own preview |
-| WindowVersions | its own preview |
-| ZoomBar | its own preview |
+| AccountMenu | the avatar page |
+| AlignmentGrid | the alignment-grid page |
+| AppLanding | not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them |
+| Avatar | the avatar page |
+| Bezier | the bezier page |
+| Breadcrumb | the breadcrumb page |
+| BrowseBar | inside another part on the showcase |
+| BrowseControls | inside another part on the showcase |
+| BrowserTopBar | not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them |
+| Button | the button page |
+| ButtonGrip | inside another part on the showcase |
+| ButtonSplit | the button-group page |
+| CanvasEditor | the canvas page |
+| CanvasGuides | the canvas-guides page |
+| CanvasRuler | the canvas-ruler page |
+| CanvasStudio | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| CatalogFile | not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them |
+| CatalogFrame | not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them |
+| CatalogLibrary | not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them |
+| CloseButton | not on the showcase: no package exports it |
+| ColorSwatch | not on the showcase: no package exports it |
+| CommandOverlay | the command-overlay page |
+| DeckScreenChrome | not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them |
+| DeckSections | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| DemoBar | not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them |
+| EditBar | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| EditorRightRail | not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them |
+| EffectBody | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| EffectChips | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| EffectSourceCard | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| EndPointSelect | inside another part on the showcase |
+| EyedropPick | not on the showcase: no package exports it |
+| FileTable | the file-table page |
+| FullscreenOverlay | inside another part on the showcase |
+| GrowthLineStage | not on the showcase: a website or content part (kol-website and the site layouts); Blocks shows whole layouts, not these (plan 3.2) |
+| HomePhone | not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them |
+| HomeRail | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| IconFrame | the icon-loader page |
+| Input | the input page |
+| KineticPanel | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| LayerStack | the tree page |
+| LineSwellSettings | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| MenuBar | the menu-bar page |
+| MenuTrigger | the menu page |
+| MobileNavBar | not on the showcase: a phone app's own screen part; the phone apps draw it, PhoneRail shows the phone's rail |
+| MobileSettingsRow | not on the showcase: a phone app's own screen part; the phone apps draw it, PhoneRail shows the phone's rail |
+| ModalColorModes | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| ModalRollScopes | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| MotionWindow | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| OptionRow | inside another part on the showcase |
+| PaletteBody | not on the showcase: no package exports it |
+| PathNodeOverlay | the path-node-overlay page |
+| PopoverEffect | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| PopoverStyles | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| PresentChrome | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| PresentFrame | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| RailCameraPoses | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| RailEffectRow | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| RailFile | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| RailFind | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| RailForms | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| RailModules | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| RailPaintField | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| RailPill | inside another part on the showcase |
+| RailPillRight | not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them |
+| RailRack | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| RailRandomiser | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| RailSwitcher | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| RailTop | not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them |
+| RailTweaks | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| RightRailTop | not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them |
+| ScreenActivity | not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them |
+| ScreenFile | not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them |
+| ScreenLanding | not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them |
+| ScreenLogIn | not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them |
+| ScreenMirror | not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them |
+| ScreenSearch | not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them |
+| ScreenSettings | not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them |
+| SettingsAccount | not on the showcase: a layout's own part: Blocks drew it in its settings window and media grid until Blocks kept the two sidebars only (plan-2026-12-20-menu-parts 4.4); the apps draw it |
+| SliderStops | the picker-fill page |
+| StackCards | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| StepList | inside another part on the showcase |
+| StepPicker | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| SwatchStack | the swatch-stack page |
+| TabsDocument | the tabs-document page |
+| TabsRow | the tabs-row page |
+| Tag | the badge page |
+| TemplateWindow | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| TransformationsPanel | the transformations-panel page |
+| WindowBaking | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| WindowColorModes | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| WindowExportFrame | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| WindowGenerator | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| WindowLineSwell | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| WindowNewSlide | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| WindowSaveAs | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| WindowSignIn | inside another part on the showcase |
+| WindowVersions | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| ZoomBar | the zoom-bar page |
 
 ---
 
@@ -163,6 +162,7 @@ A person or team in a disc.
 
 Shape a curve by dragging its points.
 
+The bezier page.
 
 ## Breadcrumb
 
@@ -174,16 +174,19 @@ The path to the page you are on.
 
 A listing's 24 row.
 
+Inside another part on the showcase.
 
 ## BrowseControls
 
 A listing's filters, order and view.
 
+Inside another part on the showcase.
 
 ## BrowserTopBar
 
 A browser page's top bar.
 
+Not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them.
 
 ## Button
 
@@ -213,7 +216,7 @@ The editor's artboard.
 
 Guide lines across the whole canvas.
 
-Drawn in CanvasEditor's preview.
+Pictured in CanvasEditor.
 
 ![[../_assets/families/editor/canvas-editor--default.png|320]] ![[../_assets/families/editor/canvas-editor--kolbox.png|320]]
 
@@ -221,7 +224,7 @@ Drawn in CanvasEditor's preview.
 
 Rulers along the edges of a canvas.
 
-Drawn in CanvasEditor's preview.
+Pictured in CanvasEditor.
 
 ![[../_assets/families/editor/canvas-editor--default.png|320]] ![[../_assets/families/editor/canvas-editor--kolbox.png|320]]
 
@@ -241,6 +244,7 @@ One file's own page in a catalog.
 
 The frame a file browser stands in.
 
+Not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them.
 
 ## CatalogLibrary
 
@@ -252,13 +256,13 @@ A catalog's Library list.
 
 
 
-No preview: none yet.
+![[../_assets/families/editor/close-button--default.png|320]] ![[../_assets/families/editor/close-button--kolbox.png|320]]
 
 ## ColorSwatch
 
 
 
-No preview: none yet.
+![[../_assets/families/editor/color-swatch--default.png|320]] ![[../_assets/families/editor/color-swatch--kolbox.png|320]]
 
 ## CommandOverlay
 
@@ -270,24 +274,25 @@ The search window.
 
 
 
-No preview: a slide deck's whole screen, its slides, stage, history and saving the app's engines; seen as kol-fxr's #/deck (2026-12-09).
+Not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them.
 
 ## DeckSections
 
 
 
-No preview: a deck's right rail sections over the app's slide model and its colour and font helpers; seen in kol-fxr's #/deck (2026-12-09).
+Not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53).
 
 ## DemoBar
 
 
 
+Not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them.
 
 ## EditBar
 
 
 
-No preview: the type lab's left bar in an edit tab: a font engine's glyphs and tiles; seen in kol-fxr's Type screen (2026-12-09).
+Not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53).
 
 ## EditorRightRail
 
@@ -299,31 +304,31 @@ An editor's right rail.
 
 An effect's settings, Effect and Motion tabs.
 
-No preview: an effect layer's settings, called on the app's labs engine and its schema renderers; seen in kol-fxr's #/labs (2026-12-09).
+Not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53).
 
 ## EffectChips
 
 Pick a photo's halftone effect.
 
-No preview: the halftone family picker over the app's filter chain; seen in kol-fxr's #/labs (2026-12-09).
+Not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53).
 
 ## EffectSourceCard
 
 An effect asking for its media.
 
-No preview: over the canvas of an effect with no media, writing the app's layer source; seen in kol-fxr's #/labs (2026-12-09).
+Not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53).
 
 ## EndPointSelect
 
 One line end's dropdown.
 
-No preview: a member of PopoverStroke, shown in its preview (2026-12-09).
+Inside another part on the showcase.
 
 ## EyedropPick
 
 
 
-No preview: none yet.
+Not on the showcase: no package exports it.
 
 ## FileTable
 
@@ -383,7 +388,7 @@ The layers of a canvas as a tree.
 
 A Line Swell form's settings.
 
-No preview: a Line Swell form's settings, its presets drawn by the app's board engine; seen in kol-fxr's editor rail (2026-12-09).
+Not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53).
 
 ## MenuBar
 
@@ -395,7 +400,7 @@ The menus at the top of an app.
 
 The button that opens a menu.
 
-Drawn in Menu's preview.
+Pictured in Menu.
 
 ![[../_assets/families/editor/menu--default.png|320]] ![[../_assets/families/editor/menu--kolbox.png|320]]
 
@@ -415,19 +420,19 @@ A phone screen's bar.
 
 
 
-No preview: the Color Modes modal over the app's palette generator, layers and library; its body is PaletteBody (2026-12-09).
+Not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53).
 
 ## ModalRollScopes
 
 What Randomize all rolls.
 
-No preview: the roll scopes of the app's generator schema; opened from Labs' and the randomiser's gear in kol-fxr (2026-12-09).
+Not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53).
 
 ## MotionWindow
 
 
 
-No preview: the Motion window over the app's loop registry, its loops drawn by the engine; opened from Effects, Generate, Motion in kol-fxr's editor (2026-12-09).
+Not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53).
 
 ## OptionRow
 
@@ -439,13 +444,13 @@ One row in a list you move through.
 
 
 
-No preview: the Color Modes modal's body over the app's palette generator, layers and library; drawn inside ModalColorModes (2026-12-09).
+Not on the showcase: no package exports it.
 
 ## PathNodeOverlay
 
 The points and handles of a path.
 
-No preview: editing chrome over a consumer path layer — packages/design-editor runs it on real layers (2026-09-03 ruling).
+The path-node-overlay page.
 
 ## PopoverEffect
 
@@ -463,7 +468,7 @@ The style picker beside a rail.
 
 
 
-No preview: takes the whole screen through the Fullscreen API over the app's slide renderer; seen from Present in kol-fxr's #/deck (2026-12-09).
+Not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53).
 
 ## PresentFrame
 
@@ -475,7 +480,7 @@ An editor's frame presented on black.
 
 
 
-No preview: one of a labs rail's sections; drawn together on the RailLabs preview.
+Not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53).
 
 ## RailEffectRow
 
@@ -499,19 +504,19 @@ The editor's find and replace.
 
 
 
-No preview: one of a labs rail's sections; drawn together on the RailLabs preview.
+Not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53).
 
 ## RailModules
 
 A rack's module browser rail.
 
-No preview: Monitor's module browser over the app's module registry and rack, its parked modules drawn by the app; seen in kol-fxr's Monitor (2026-12-09).
+Not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53).
 
 ## RailPaintField
 
 
 
-Drawn in RailSections's preview.
+Pictured in RailSections.
 
 ![[../_assets/families/editor/rail-sections--default.png|320]] ![[../_assets/families/editor/rail-sections--kolbox.png|320]]
 
@@ -519,25 +524,25 @@ Drawn in RailSections's preview.
 
 The collapsed rail's pill.
 
-No preview: the collapsed rail's pill, over the editor's canvas at its top left; seen in kol-fxr's editor with the rail minimized (2026-12-09).
+Inside another part on the showcase.
 
 ## RailPillRight
 
 The minimized UI's right stack.
 
-No preview: the undocked editor's right pill over a canvas, the same account, zoom and Preview as RightRailTop; seen in kol-fxr's Editor.
+Not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them.
 
 ## RailRack
 
 A rack's settings rail.
 
-No preview: Monitor's rack rail over the app's patch routing, module registry and saved patches; seen in kol-fxr's Monitor (2026-12-09).
+Not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53).
 
 ## RailRandomiser
 
 The randomiser's control panel.
 
-No preview: the randomiser's panel, every row a roll of the app's generator engine; seen in kol-fxr's #/randomiser (2026-12-09).
+Not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53).
 
 ## RailSwitcher
 
@@ -549,7 +554,7 @@ The narrow left rail that switches spaces.
 
 
 
-No preview: a context: what a screen puts over every EditorRightRail on it; shown inside EditorRightRail's preview.
+Not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them.
 
 ## RailTweaks
 
@@ -561,7 +566,7 @@ A spec drawn as rail sections.
 
 The right rail's top rows.
 
-No preview: the rail's top, handed to EditorRightRail through RailTop; shown inside EditorRightRail's preview.
+Not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them.
 
 ## ScreenActivity
 
@@ -621,7 +626,7 @@ A gradient bar with flags for its stops.
 
 The added effects, a row each.
 
-No preview: the added effects of the app's filter chain, drawn inside EffectBody; seen in kol-fxr's #/labs (2026-12-09).
+Not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53).
 
 ## StepList
 
@@ -633,13 +638,13 @@ A numbered list put in order by hand.
 
 Morph's add-step picker.
 
-No preview: Morph's add-step window over the app's presets and saved files; opened from Steps in kol-fxr's #/morph (2026-12-09).
+Not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53).
 
 ## SwatchStack
 
 The fill and stroke chips, overlapping.
 
-No preview: none yet.
+The swatch-stack page.
 
 ## TabsDocument
 
@@ -663,7 +668,7 @@ A label.
 
 
 
-No preview: the deck's Template style window over the app's slide model; opened from DeckSections in kol-fxr's #/deck (2026-12-09).
+Not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53).
 
 ## TransformationsPanel
 
@@ -681,13 +686,13 @@ Transform shapes by set amounts.
 
 
 
-No preview: the Color Modes window over the app's palette generator, layers and library; opened from Window, Color Modes in kol-fxr's editor (2026-12-09).
+Not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53).
 
 ## WindowExportFrame
 
 
 
-No preview: the tuner's Export window over the app's export frame engine; opened from File, Export in kol-fxr's #/tune (2026-12-09).
+Not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53).
 
 ## WindowGenerator
 
@@ -699,19 +704,19 @@ The generator window.
 
 Effects' Line Swell picker.
 
-No preview: the Line Swell picker, each tile drawn by the app's board engine; opened from Effects in kol-fxr's editor (2026-12-09).
+Not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53).
 
 ## WindowNewSlide
 
 
 
-No preview: the deck's New slide window over the app's set store and slide renderer; opened in kol-fxr's #/deck (2026-12-09).
+Not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53).
 
 ## WindowSaveAs
 
 
 
-No preview: the Save as window over the app's file places and save; opened from File, Save as in kol-fxr's editor (2026-12-09).
+Not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53).
 
 ## WindowSignIn
 
@@ -729,3 +734,4 @@ A file's version history window.
 
 The canvas zoom, in steps or typed.
 
+The zoom-bar page.

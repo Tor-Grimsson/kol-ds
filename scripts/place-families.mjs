@@ -2,7 +2,7 @@
 /**
  * Places every roster component in one family, by the order in
  * docs/documentation/03-components/00-taxonomy.md § Family, and writes
- * showcase/src/nav/families.js (plan-2026-12-13-component-families 1.2).
+ * scripts/data/nav/families.js (plan-2026-12-13-component-families 1.2).
  *
  * Run once to seed; afterwards families.js is hand-edited like the rest of
  * classification, and `--check` lists components it has no entry for.
@@ -15,20 +15,18 @@ import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..')
-const { SHOWN_IN } = await import(join(REPO, 'showcase/src/nav/classification.js'))
-const idx = JSON.parse(readFileSync(join(REPO, 'showcase/src/usage/usage-index.json'), 'utf8'))
-const origins = JSON.parse(readFileSync(join(REPO, 'showcase/src/usage/component-origins.json'), 'utf8'))
+const { SHOWN_IN } = await import(join(REPO, 'scripts/data/nav/classification.js'))
+const idx = JSON.parse(readFileSync(join(REPO, 'scripts/data/usage/usage-index.json'), 'utf8'))
+const origins = JSON.parse(readFileSync(join(REPO, 'scripts/data/usage/component-origins.json'), 'utf8'))
 
 const RULED = {
-  Dashboard: 'Histogram Legend ProportionBar ScatterPlot ChessHero',
+  Dashboard: 'Histogram Legend ProportionBar ScatterPlot',
   Workbox: 'KanbanColumn TaskCard TaskRow SizeChip ValueField',
-  Chess: 'ChessBoardWithSidebar VariationTree',
   Timeline: 'FunctionPlot SelectionMeasure TimeStrip',
   Media: 'MediaLibraryProvider',
   Docs: 'DocsSearchField ProsePreview',
   Website: 'WebsiteNavbar WebsiteFooter SectionFooter',
   Core: 'Toast PasswordInput CollectionTable RecordManager',
-  Showcase: 'SpecimenDisplay SpecimenFontCard SpecimenFontSheet SpecimenFooterGroup SpecimenHeader SpecimenRamp SpecimenRampRow SpecimenRampSection SpecimenSample SpecimenSheet',
 }
 const BY_HAND = {
   Core: 'SettingsColophon SettingsLinks SettingsScaffold SettingsSwitch TabStrip NavRail SectionSplit CanvasFrame ShellSearchOverlay PageShell Resizable RouteLoader SettingsChoice ShortcutsOverlay SortableGrid',
@@ -41,14 +39,14 @@ const ruled = {}
 for (const [f, names] of Object.entries(RULED)) for (const n of names.split(' ')) ruled[n] = f
 
 const BY_PKG = {
-  '@kolkrabbi/kol-chess': 'Chess', '@kolkrabbi/kol-dashboards': 'Dashboard',
+  '@kolkrabbi/kol-dashboards': 'Dashboard',
   '@kolkrabbi/kol-hardware': 'Hardware', '@kolkrabbi/kol-workshop': 'Docs', '@kolkrabbi/kol-folio': 'Reader',
   '@kolkrabbi/kol-notes': 'Reader', '@kolkrabbi/kol-content': 'Website', '@kolkrabbi/kol-growth': 'Website',
-  '@kolkrabbi/kol-icons': 'Core', showcase: 'Showcase',
+  '@kolkrabbi/kol-icons': 'Core',
 }
 const BY_REPO = {
   'kol-fxr': 'Editor', 'kol-ds-fxr': 'Editor', 'kol-website': 'Website', 'kol-branding': 'Website',
-  'kol-mirror': 'Hardware', 'kol-monitor': 'Dashboard', 'kol-chess': 'Chess', 'kol-atlas': 'Workbox',
+  'kol-mirror': 'Hardware', 'kol-monitor': 'Dashboard', 'kol-atlas': 'Workbox',
   'kol-foundry': 'Type lab', 'kol-r2b2': 'Media',
 }
 const BY_NAME = [
@@ -57,7 +55,6 @@ const BY_NAME = [
   [/^(Glyph|Font|Type(Info|Tester|Screen|Settings)|PopoverTypeSettings|Kern|OverlayLetter)/, 'Type lab'],
   [/^(Curve|Keyframe|Timeline|Timecode|TimeStrip|Playhead)/, 'Timeline'],
   [/^(Calendar|Kanban|Task)/, 'Workbox'],
-  [/^Chess/, 'Chess'],
 ]
 const named = (n) => BY_NAME.find(([re]) => re.test(n))?.[1]
 const repoOf = (s) => (s || '').replace(/[,@].*$/, '')
@@ -74,7 +71,7 @@ const place = (n, depth = 0) => {
   const o = BY_REPO[repoOf(origins[n]?.repo)]
   if (o) return (placed[n] = [o, 4])
   if (SHOWN_IN[n] && byName[SHOWN_IN[n]] && depth < 4) return (placed[n] = [place(SHOWN_IN[n], depth + 1)[0], 5])
-  const fams = new Set([...(r?.apps || []).map((a) => BY_REPO[a]), ...(r?.via || []).filter((v) => v !== n && depth < 4 && byName[v]).map((v) => place(v, depth + 1)[0])].filter((x) => x && x !== 'Showcase'))
+  const fams = new Set([...(r?.apps || []).map((a) => BY_REPO[a]), ...(r?.via || []).filter((v) => v !== n && depth < 4 && byName[v]).map((v) => place(v, depth + 1)[0])].filter(Boolean))
   if (fams.size >= 2) return (placed[n] = ['Core', 6])
   const basic = r?.pkg === '@kolkrabbi/kol-component' && ['atoms', 'molecules', 'utilities', 'hooks'].includes(r.category)
   if (basic && fams.size) return (placed[n] = ['Core', 9])
@@ -83,7 +80,7 @@ const place = (n, depth = 0) => {
 }
 for (const r of idx) place(r.name)
 
-const out = join(REPO, 'showcase/src/nav/families.js')
+const out = join(REPO, 'scripts/data/nav/families.js')
 if (process.argv.includes('--check')) {
   const { FAMILY_BY_NAME } = await import(out)
   const miss = idx.map((r) => r.name).filter((n) => !FAMILY_BY_NAME[n])
@@ -92,7 +89,7 @@ if (process.argv.includes('--check')) {
 }
 if (existsSync(out) && !process.argv.includes('--seed')) { console.log('families.js exists; use --check, or --seed to overwrite'); process.exit(1) }
 
-const FAMILIES = ['Core', 'Editor', 'Type lab', 'Media', 'Timeline', 'Dashboard', 'Workbox', 'Reader', 'Website', 'Docs', 'Chess', 'Hardware', 'Showcase']
+const FAMILIES = ['Core', 'Editor', 'Type lab', 'Media', 'Timeline', 'Dashboard', 'Workbox', 'Reader', 'Website', 'Docs', 'Hardware']
 const lines = []
 for (const f of FAMILIES) {
   const names = Object.keys(placed).filter((n) => placed[n][0] === f).sort()

@@ -3,7 +3,7 @@ import LabeledJack from '../indicators/LabeledJack.jsx'
 import { ModuleCvKnob, ModuleIconSelect } from './ModuleGeneratorsParts.jsx'
 
 /**
- * ModuleWireframe — The body of the Gen 3D module. The shape keys, seven CV knobs (rotation x, y and z, speed, scale, resolution, field of view), the animate, axis and reset toggles, the colour, clock and reset inputs and the out jack.
+ * ModuleWireframe: The body of the Gen 3D module. The shape keys, seven CV knobs (rotation x, y and z, speed, scale, resolution, field of view), the animate, axis and reset toggles, the colour, clock and reset inputs and the out jack.
  *
  * @param {ElementType} jack  the consumer's wired jack, laid by `LabeledJack`
  * @param {object} words  the face's words: rx, ry, rz, spd, scl, res, fov, ani, xyz, rst, clr, clk, out

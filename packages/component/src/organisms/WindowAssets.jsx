@@ -5,7 +5,7 @@ import NavRow from '../molecules/NavRow.jsx'
 import { PopoverPanel } from '../utilities/Popover.jsx'
 
 /**
- * WindowAssets — The editor's Assets window. the editor's Assets window, from kol-fxr's `editor/shell/windows/WindowAssets.jsx` (kol-ds-ui
+ * WindowAssets: The editor's Assets window. the editor's Assets window, from kol-fxr's `editor/shell/windows/WindowAssets.jsx` (kol-ds-ui
  * plan-2026-12-09-fxr-forks-home 3.7): Logos with the list and grid views (list by default), a press hands the logo to
  * the host; then Images, the host's first images as tiles, a press hands the image to the host. Images is not drawn
  * while it loads empty or fails.

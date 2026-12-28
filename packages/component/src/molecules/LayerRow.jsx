@@ -6,10 +6,10 @@ import Input from '../atoms/Input.jsx'
 import IconGlyph from '../utilities/IconGlyph.jsx'
 import TreeRow from './TreeRow.jsx'
 
-/* taxonomy-ok: molecule — TreeRow (molecule) + Button, Toggle, Input (atoms) + kol-icons's Icon. */
+/* taxonomy-ok: molecule, TreeRow (molecule) + Button, Toggle, Input (atoms) + kol-icons's Icon. */
 
 /**
- * LayerRow — One layer in a layers list. Its icon, its name, and an eye and a lock that show on hover.
+ * LayerRow: One layer in a layers list. Its icon, its name, and an eye and a lock that show on hover.
  *
  * Double click the name to rename it when `onRename` is set. The drag is yours, started from `onPointerDown`.
  * `variant="head"` is the same layer as the line at the top of an inspector.

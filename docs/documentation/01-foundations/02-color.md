@@ -3,7 +3,7 @@ title: Color
 type: reference
 status: active
 created: 2026-07-09
-updated: 2026-12-16
+updated: 2026-12-28
 description: The theme's one accent and base colours
 aliases:
   - color
@@ -14,7 +14,6 @@ sources:
   - packages/brand/src/index.js
 tags:
   - domain/tokens
-  - domain/brand
   - domain/color
 related:
   - "[[19-styles|The two Styles]]"
@@ -23,11 +22,11 @@ related:
   - "[[20-effects|Effects]]"
 ---
 
-# Color — accent and bases
+# Color: accent and bases
 
-Both Styles side by side, every value computed: [[19-styles|The two Styles]].
+Both Styles side by side, every value computed: [[19-styles|The two Styles]]. An app can pick its colours apart from its Style (`data-theme-colors`): [[01-tokens|Tokens]], Colour sets.
 
-Two layers: **the theme's colours** (its one accent and its base colours below) and **UI chrome** — surfaces and state colors in [[01-tokens|tokens]], ink weight in [[10-opacity|opacity]]. This page is hue; that one is neutral ink at a strength. The CSS (`kol-color.css`, `kol-color-bases.css`) is the runtime source of truth. The brand colours live in kol-branding's `kol-brand` (Brand colours, below). The showcase renders the accent and the bases live at `/foundations/color`.
+Two layers: **the theme's colours** (its one accent and its base colours below) and **UI chrome**, surfaces and state colors in [[01-tokens|tokens]], ink weight in [[10-opacity|opacity]]. This page is hue; that one is neutral ink at a strength. The CSS (`kol-color.css`, `kol-color-bases.css`) is the runtime source of truth. The brand colours live in kol-branding's `kol-brand` (Brand colours, below). The showcase renders the accent and the bases live at `/foundations/color`.
 
 ## Accent
 
@@ -103,7 +102,7 @@ The brand ramps and the brand sheet left KOL on 2026-12-16 for kol-branding's `@
 
 ## Chart palette
 
-The dashboards + chess chart classes consume a categorical `--kol-palette-<hue>` scale (7 hues) plus `--kol-font-family-heading` and `--kol-status-danger` / `-muted`. Each theme sets the palette from its own bases; where the leaving `kol-brand-color.css` is loaded it repoints the seven at the brand ramps — chart-legible mid-stops, **not** the identity anchors (blue → `blue-200`, others → their `-300`, red → `-200`). `--kol-font-family-heading` → `--kol-font-family-sans-narrow`; `--kol-status-danger` → `--ui-error`. Before 2026-07-09 these resolved to nothing, collapsing every chart series onto the accent color.
+The dashboards chart classes consume a categorical `--kol-palette-<hue>` scale (7 hues) plus `--kol-font-family-heading` and `--kol-status-danger` / `-muted`. Each theme sets the palette from its own bases; where the leaving `kol-brand-color.css` is loaded it repoints the seven at the brand ramps: chart-legible mid-stops, **not** the identity anchors (blue → `blue-200`, others → their `-300`, red → `-200`). `--kol-font-family-heading` → `--kol-font-family-sans-narrow`; `--kol-status-danger` → `--ui-error`. Before 2026-07-09 these resolved to nothing, collapsing every chart series onto the accent color.
 
 ### Grey (10 stops)
 
@@ -131,7 +130,7 @@ A component's ground or line names a role. The skin sets the value in `packages/
 
 Each utility has `hover:` and `active:` forms. Text reads the ink roles in [[10-opacity|opacity]] (`text-meta`, `text-body` and on); an icon stays on the opaque ladder (`text-oq-*`).
 
-Every fill role is a wash of the ink, so a fill shows on the page and on a raised window alike. A ladder step typed as a ground, a line or a text ink (`bg-fg-08`, `border-oq-08`, `text-fg-64`, `var(--kol-oq-08)` in a base rule) fails `pnpm validate:colour-roles`; `pnpm measure:skins <showcase url> --colour` reads every part's fill against its ground, at rest and on hover, on both surfaces and in both skins. The script names the parts a skin still draws its own way.
+Every fill role is a wash of the ink, so a fill shows on the page and on a raised window alike. A ladder step typed as a ground, a line or a text ink (`bg-fg-08`, `border-oq-08`, `text-fg-64`, `var(--kol-oq-08)` in a base rule) fails `pnpm validate:colour-roles`.
 
 ## Status
 
@@ -139,10 +138,10 @@ One set for every Style and mode, set once on `:root` in `packages/theme/kol-col
 
 | Token | Utility | Value |
 |---|---|---|
-| `--ui-success` | — | `#16A34A` (`--kol-base-default-green-627`) |
-| `--ui-warning` | — | `#B88003` (`--kol-base-default-yellow-640`) |
+| `--ui-success` | none | `#16A34A` (`--kol-base-default-green-627`) |
+| `--ui-warning` | none | `#B88003` (`--kol-base-default-yellow-640`) |
 | `--ui-error` | `text-ui-error`, `bg-ui-error` | `#DC2626` (`--kol-base-default-red-577`) |
-| `--ui-info` | — | `#2563EB` (`--kol-base-default-blue-546`) |
+| `--ui-info` | none | `#2563EB` (`--kol-base-default-blue-546`) |
 
 `--kol-status-danger` reads `--ui-error`.
 
@@ -150,4 +149,4 @@ One set for every Style and mode, set once on `:root` in `packages/theme/kol-col
 
 ## Known gap
 
-KOL is **sRGB, not OKLCH** — flagged in the shadcn benchmark ([[../06-research/01-comparison|benchmark]], gap 4). A future ramp regeneration in OKLCH would keep perceptual lightness even across stops.
+KOL is **sRGB, not OKLCH**: flagged in the shadcn benchmark ([[../06-research/01-comparison|benchmark]], gap 4). A future ramp regeneration in OKLCH would keep perceptual lightness even across stops.

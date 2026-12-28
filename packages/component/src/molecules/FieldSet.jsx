@@ -1,5 +1,5 @@
 /**
- * FieldGroup — Fields stacked in a form. Fields stacked with 16 between them; sets inside it stand 24 apart.
+ * FieldGroup: Fields stacked in a form. Fields stacked with 16 between them; sets inside it stand 24 apart.
  *
  * @param {ReactNode} children     LabeledControls, FieldSets, FieldSeparators
  * @param {string}    [className]  extra classes
@@ -9,7 +9,7 @@ export function FieldGroup({ children, className = '' }) {
 }
 
 /**
- * FieldSet — Fields that belong together under one FieldLegend.
+ * FieldSet: Fields that belong together under one FieldLegend.
  *
  * @param {ReactNode} children     a FieldLegend, then LabeledControls or a FieldGroup
  * @param {string}    [className]  extra classes
@@ -19,7 +19,7 @@ export function FieldSet({ children, className = '' }) {
 }
 
 /**
- * FieldLegend — The name of a FieldSet.
+ * FieldLegend: The name of a FieldSet.
  *
  * @param {ReactNode} children     the name
  * @param {string}    [className]  extra classes
@@ -29,7 +29,7 @@ export function FieldLegend({ children, className = '' }) {
 }
 
 /**
- * FieldSeparator — A line between fields. With words on it if given.
+ * FieldSeparator: A line between fields. With words on it if given.
  *
  * @param {ReactNode} [children]   words on the line
  * @param {string}    [className]  extra classes

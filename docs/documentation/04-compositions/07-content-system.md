@@ -3,7 +3,7 @@ title: Content system
 type: reference
 status: canonical
 created: 2026-07-31
-updated: 2026-12-05
+updated: 2026-12-28
 verified: 2026-07-09
 description: The two Sanity CMS streams, stack and work
 aliases:
@@ -15,22 +15,20 @@ aliases:
 sources:
   - packages/content/src/index.js
   - packages/content/README.md
-  - showcase/src/sets/stack-blog.jsx
-  - showcase/src/sets/work-portfolio.jsx
 tags:
   - domain/compositions
-  - domain/data
+  - domain/content
 related:
   - "[[../03-components/families/09-website|Website family]]"
   - "[[../00-overview/01-package-topology|package topology]]"
   - "[[20-markdown-page|Markdown page]]"
 ---
 
-# Content system — `@kolkrabbi/kol-content`
+# Content system: `@kolkrabbi/kol-content`
 
 The parts, pictured in both Styles: [[../03-components/families/09-website|Website family]].
 
-The CMS content system — the two Sanity streams `/stack` (blog editorial) and `/work` (portfolio) — lifted out of `kol-component` into one package because they share a content model and version on their own cadence.
+The CMS content system: the two Sanity streams `/stack` (blog editorial) and `/work` (portfolio), lifted out of `kol-component` into one package because they share a content model and version on their own cadence.
 
 ```js
 import { portableTextComponents, createPortableTextComponents, StickyNavCard } from '@kolkrabbi/kol-content'
@@ -42,8 +40,8 @@ import { portableTextComponents, createPortableTextComponents, StickyNavCard } f
 
 | Component | What it is |
 |-----------|-----------|
-| `ArticleCard` | blog card family — `size` `hero` / `default` / `mini` |
-| `portableTextComponents` · `createPortableTextComponents({ imageUrl })` · `StickyNavCard` | kolkrabbi.io's /stack article renderer, carried verbatim (kol-content 0.15.0): the map for `@portabletext/react` over Sanity's real blocks, the image source a prop so no Sanity client lives in the package, and the scroll-spy card |
+| `ArticleCard` | blog card family: `size` `hero` / `default` / `mini` |
+| `portableTextComponents`, `createPortableTextComponents({ imageUrl })`, `StickyNavCard` | kolkrabbi.io's /stack article renderer, carried verbatim (kol-content 0.15.0): the map for `@portabletext/react` over Sanity's real blocks, the image source a prop so no Sanity client lives in the package, and the scroll-spy card |
 
 ### Work (portfolio / project)
 
@@ -55,12 +53,12 @@ import { portableTextComponents, createPortableTextComponents, StickyNavCard } f
 
 ## Data boundary
 
-**Presentation only.** Components take flat prop bags / injected portable text; they never fetch. The **Sanity collection layer** (client + GROQ + the `blog`/`project` collection queries) lives in **each consumer repo**, not this package — because every consumer has its own Sanity project (dataset, schema, project ID). This is the opposite of `kol-chess/data` (one canonical public dataset, so bundled). The only shared contract is the doc *shape* the components expect, documented in their props.
+**Presentation only.** Components take flat prop bags / injected portable text; they never fetch. The **Sanity collection layer** (client + GROQ + the `blog`/`project` collection queries) lives in **each consumer repo**, not this package, because every consumer has its own Sanity project (dataset, schema, project ID). The only shared contract is the doc *shape* the components expect, documented in their props.
 
 ## Consumer notes
 
-- Shared primitives stay in `kol-component` — `ContentFilters`, `DropdownTagFilter`, `ShellSearchOverlay`, `Avatar`, `Tag`. This package depends on them.
+- Shared primitives stay in `kol-component`: `ContentFilters`, `DropdownTagFilter`, `ShellSearchOverlay`, `Avatar`, `Tag`. This package depends on them.
 - **CSS** in `@kolkrabbi/kol-theme` (`.kol-prose` + component sheets). Peer: `gsap`.
-- Vite + Tailwind v4 consumer (`@source "…/node_modules/@kolkrabbi/kol-content/src"` — Tailwind skips `node_modules`, or the utilities never generate).
-- No auto text-transform — strings render in their authored case (KOL rule).
-- Live: `showcase/src/sets/stack-blog.jsx` · `work-portfolio.jsx`.
+- Vite + Tailwind v4 consumer (`@source "…/node_modules/@kolkrabbi/kol-content/src"`: Tailwind skips `node_modules`, or the utilities never generate).
+- No auto text-transform: strings render in their authored case (KOL rule).
+- Live: the old showcase's `sets/stack-blog.jsx`, `work-portfolio.jsx`.

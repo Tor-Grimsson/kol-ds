@@ -1,6 +1,6 @@
 # @kolkrabbi/kol-shell
 
-The KOL **application shell** — the fixed 48px NavRail, the AppShell layout
+The KOL **application shell**: the fixed 48px NavRail, the AppShell layout
 root, and the page scaffolds an app is built from. Lifted 2026-08-14 from the
 hand-copied twins in kol-monitor ("Monitor") and kol-mirror ("Hall of
 Mirrors").
@@ -11,13 +11,13 @@ with a two-level navTree, footer, heroes); this rail is deliberately flat
 
 ## Requirements
 
-Same consumer contract as every KOL package — raw `.jsx` source, so:
+Same consumer contract as every KOL package, raw `.jsx` source, so:
 
 - **Vite + Tailwind v4** consumer
 - `@source "../node_modules/@kolkrabbi/kol-shell/src"` in your CSS (Tailwind
   skips `node_modules`; see the kol-theme README for the full `@source` contract)
 - CSS cascade: `tailwindcss` → `@kolkrabbi/kol-theme` → brand color → framework
-  CSS `layer(components)` — the shell's chrome (`kol-components-shell.css`)
+  CSS `layer(components)`, the shell's chrome (`kol-components-shell.css`)
   ships inside kol-theme ≥0.41.0
 - Peers: `@kolkrabbi/kol-{theme,component,framework,icons}` + React
 
@@ -25,19 +25,23 @@ Same consumer contract as every KOL package — raw `.jsx` source, so:
 
 | Piece | What it is |
 |---|---|
-| `AppShell` | Layout root — rail + content offset by `--kol-shell-rail-width`. Router-agnostic: children + `currentPath`/`onNavigate` |
-| `NavRail` / `useNavHidden` | The fixed rail — logomark top, items, spacer, ThemeToggle, bottom items. Full-bleed routes flip `useNavHidden` |
-| `PageShell` / `PageBleed` | Page scaffold — `mode="scroll"` or `"fixed"`; gutter `--kol-shell-page-pad`, `PageBleed` breaks it |
+| `AppShell` | Layout root: rail + content offset by `--kol-shell-rail-width`. Router-agnostic: children + `currentPath`/`onNavigate` |
+| `NavRail` / `useNavHidden` | The fixed rail: logomark top, items, spacer, ThemeToggle, bottom items. Full-bleed routes flip `useNavHidden` |
+| `PageShell` / `PageBleed` | Page scaffold: `mode="scroll"` or `"fixed"`; gutter `--kol-shell-page-pad`, `PageBleed` breaks it |
 | `PageHeader` | Title + mono subtitle as values (kills the tab-driven inline fork) |
-| `ContentFilters` | The catalog organism — chips, expanding pill search, view/layout strips, render-prop |
+| `ContentFilters` | The catalog organism: chips, expanding pill search, view/layout strips, render-prop |
 | `TabStrip` | The flat text-tab idiom (view modes, settings tabs) |
 | `GridCard` | A4 card + `list` row + monitor's `expanded` 2×2; preview fits via `.kol-shell-card-preview--*` |
+| `ReaderPage` | A document as a reading page: a left rail slot, the reading column, the right rail. `top` is a bar over the text column only, so the right rail runs the page's full height beside it; `railHeader` is that rail's head |
+| `DocsArticle` | An app's written page, whole: the rail of pages and chapters, the breadcrumb, the text, On this page. A row of `pages` with `pages` of its own is a folder. `actions` stands at the right of On this page's head, and in the top bar with no chapters or under 1024 |
 | `CatalogSearch` | The results of a search: tabs, filters, order, grid or list. `{...useSearch(model).results}` from kol-component, inside a `CatalogFrame` |
-| `SettingsScaffold` / `SettingsSection` / `LabelRow` | The settings idiom — tabs feed the header; 160px label rows |
+| `SettingsScaffold` / `SettingsSection` / `LabelRow` | The settings idiom: tabs feed the header; 160px label rows |
 | `WalkthroughPanel` | Centred stepped intro card; steps/illustrations/actions are content |
-| `ShortcutsOverlay` | Blurred scrim + flat 2-col shortcut sheet at `--kol-z-modal` |
+| `ShortcutsOverlay` | Re-exported from kol-component. An app's keys open in `CommandOverlay mode="shortcuts"`, never this as a modal of its own |
+| `useStyle` / `useColors` | The app's style (`data-theme-variant`) and its colours apart from it (`data-theme-colors`); `useStyle` also switches on the rule that a focus ring shows only once Tab is pressed |
+| `OutputFrame` | The output's picture in the stage's corner: moves by a drag, resizes from any edge or corner, `corner`, `storageKey`, `resize`, `aspect` and `handles` |
 | `Logomark` | Fetch-and-inline SVG mark (currentColor-safe in dark mode) |
-| `AppStudio` | The workstation — the Hub plus Home · Library · Create · Use · opt-in pages · Settings, in that order, mono by default; each slot renames with `{ path, label, icon }` (reference app: `apps/studio`) |
+| `AppStudio` | The workstation, the Hub plus Home, Library, Create, Use, opt-in pages, Settings, in that order, mono by default; each slot renames with `{ path, label, icon }` (reference app: `apps/studio`) |
 
 ## Wiring (react-router example)
 
@@ -73,20 +77,20 @@ export default function Layout() {
   state; hover = the `--kol-oq-04` wash; active route = that wash **held on**,
   keyed off `aria-current="page"`. Never `selected`/`pressed`. Both source
   repos' overrides die on adoption.
-- **Rail stacking:** `--kol-z-sticky` — above content, below overlay/modal
+- **Rail stacking:** `--kol-z-sticky`: above content, below overlay/modal
   (monitor's raw `z-70` rail sat above its own `z-50` overlays).
 - **No auto-casing:** the source repos' `text-transform: uppercase` strips are
-  dropped — author labels in the case they should render.
+  dropped: author labels in the case they should render.
 - **Grid geometry (documented default):** catalog grid = `repeat(6, 1fr)`
-  gap 24 · list = `repeat(4, 1fr)` gap 8.
-- **Shortcuts single-source:** feed ONE array to both `ShortcutsOverlay` and
-  the settings page's `LabelRow` map — the twice-maintained lists drifted in
+  gap 24, list = `repeat(4, 1fr)` gap 8.
+- **Shortcuts single-source:** feed ONE array to both `CommandOverlay mode="shortcuts"` and
+  the settings page's `LabelRow` map: the twice-maintained lists drifted in
   both source repos.
 
 ## Theme boot
 
 Re-stamp the theme before first paint (both repos' `main.jsx`, the canonical
-snippet — a helper would be four lines of ceremony):
+snippet, a helper would be four lines of ceremony):
 
 ```js
 import { applyTheme, getInitialTheme } from '@kolkrabbi/kol-framework'

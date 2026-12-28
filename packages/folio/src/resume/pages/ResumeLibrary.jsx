@@ -45,7 +45,7 @@ export default function ResumeLibrary() {
         level="page"
         eyebrow="Resume"
         headline="Library"
-        body="Every treatment of the source. Open one to preview it, or export it straight from here — the options apply to every card."
+        body="Every treatment of the source. Open one to preview it, or export it straight from here. The options apply to every card."
       />
 
       <LabeledControlSection label="Export options" className="my-10 max-w-md">

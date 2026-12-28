@@ -172,23 +172,13 @@
 .kol-doc-caption { font-size: 12px; line-height: 16px; }
 .kol-prose figcaption { font-size: var(--kol-ramp-size-l6); line-height: var(--kol-ramp-line-height-l6); }
 
-.kol-prose footer,
-.kol-doc-footer {
+.kol-prose footer {
   font-family: var(--kol-type-text-font, var(--kol-font-family-mono));
   font-weight: 400;
   letter-spacing: 0.02em;
   color: var(--kol-fg-meta);
 }
-.kol-doc-footer { font-size: 10px; line-height: 14px; }
 .kol-prose footer { font-size: var(--kol-ramp-size-l8); line-height: var(--kol-ramp-line-height-l8); }
-
-.kol-card-title {
-  font-family: var(--kol-font-family-sans-set);
-  font-size: var(--kol-text-heading-05);
-  line-height: 125%;
-  font-weight: 500;
-  color: var(--kol-fg-emphasis);
-}
 
 .kol-eyebrow {
   font-family: var(--kol-type-text-font, var(--kol-font-family-mono));
@@ -197,56 +187,6 @@
   font-weight: 500;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-}
-
-/* @deprecated 2026-08-27 → kol-eyebrow */
-.kol-card-kicker {
-  font-family: var(--kol-type-text-font, var(--kol-font-family-mono));
-  font-size: 12px;
-  line-height: 1;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--kol-fg-64);
-}
-
-.kol-card-meta {
-  font-family: var(--kol-type-text-font, var(--kol-font-family-mono));
-  font-size: 12px;
-  line-height: 1;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  color: var(--kol-fg-48);
-}
-
-.kol-card-excerpt {
-  font-family: var(--kol-type-text-font, var(--kol-font-family-mono));
-  font-size: 14px;
-  line-height: 18px;
-  font-weight: 400;
-  color: var(--kol-fg-48);
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: var(--kol-card-excerpt-lines, 3);
-  overflow: hidden;
-}
-
-.kol-card-value {
-  font-family: var(--kol-type-text-font, var(--kol-font-family-mono));
-  font-size: 16px;
-  line-height: 22px;
-  font-weight: 500;
-  color: var(--kol-fg-emphasis);
-}
-
-.kol-card-tag {
-  font-family: var(--kol-type-text-font, var(--kol-font-family-mono));
-  font-size: 10px;
-  line-height: 1;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--kol-fg-48);
 }
 
 .kol-item-name {

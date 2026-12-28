@@ -1,21 +1,20 @@
 #!/usr/bin/env node
 /**
- * validate-vault-links.mjs — the wikilink gate (pnpm validate:vault-links).
+ * validate-vault-links.mjs: the wikilink gate (pnpm validate:vault-links).
  *
- * The vault is APP CONTENT: showcase/src/nav/vault.js globs docs/**\/*.md and
- * renders it by PATH. Obsidian resolves a bare `[[02-color|color]]` by scanning
- * the whole vault for that filename; the app cannot — it has a path or it has a
- * dead route. So a link can look perfect in the editor and be broken on the
- * site, which is precisely how fifteen of them survived unnoticed.
+ * A link names a PATH. Obsidian resolves a bare `[[02-color|color]]` by scanning
+ * the whole vault for that filename; a site, a script or a reader on disk cannot.
+ * So a link can look perfect in the editor and be dead everywhere else, which is
+ * precisely how fifteen of them survived unnoticed.
  *
  * The framework already states the rule (.kol/docs-framework/01-conventions.md,
  * "Wikilinks use the explicit-with-display form"). It had no gate, and on this
- * repo's own evidence an ungated rule is one that has already drifted — the
+ * repo's own evidence an ungated rule is one that has already drifted: the
  * first run of this script found 17 dead links.
  *
  * Checks every `[[target|display]]` in docs/ resolves to a real file, relative
  * to the linking document. `\|` inside a markdown table is an escaped pipe, not
- * a link separator — the pattern tolerates it rather than reporting the whole
+ * a link separator: the pattern tolerates it rather than reporting the whole
  * table as broken.
  */
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs'
@@ -50,7 +49,7 @@ for (const file of walk(DOCS)) {
       const abs = resolve(dirname(file), target)
       if (existsSync(`${abs}.md`) || existsSync(abs)) continue
       errors.push(
-        `${relative(REPO, file)}:${i + 1}  [[${target}|…]] resolves to nothing — ` +
+        `${relative(REPO, file)}:${i + 1}  [[${target}|…]] resolves to nothing: ` +
         `use the path from THIS file (Obsidian finds it by name; the app cannot)`
       )
     }

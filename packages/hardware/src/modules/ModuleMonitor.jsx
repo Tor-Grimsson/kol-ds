@@ -32,7 +32,7 @@ function Scope({ jack, id, canvasRef, overlay, onOverlayChange, bipolar, onBipol
 }
 
 /**
- * ModuleMonitor — The body of the Monitor module. The screen, then the A, B and pen inputs, overlay or split, and the
+ * ModuleMonitor: The body of the Monitor module. The screen, then the A, B and pen inputs, overlay or split, and the
  * A and B pass-through outputs.
  *
  * @param {'scope'} variant  the Scope module's body: the inputs over their outputs at the left, the screen, the switches at the right

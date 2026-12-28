@@ -18,7 +18,7 @@ const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
 
 /**
- * Rail — A surface along an edge of the screen. It slides over the page, pushes it aside, or stays docked.
+ * Rail: A surface along an edge of the screen. It slides over the page, pushes it aside, or stays docked.
  *
  * @param {boolean}       open                 shown or not
  * @param {Function}      [onClose]            called by the close button, Escape and a press on the scrim
@@ -59,7 +59,7 @@ export const RAIL_ROLES = {
 const CODES = { ',': 'Comma' }
 const typingIn = (t) => t instanceof HTMLElement && (t.isContentEditable || !!t.closest('input, textarea, select'))
 
-/** useRailKey — A role's key toggles its rail, never with a modifier, while typing or on a held key: `useRailKey('patch', () => setOpen((v) => !v))`. */
+/** useRailKey: A role's key toggles its rail, never with a modifier, while typing or on a held key: `useRailKey('patch', () => setOpen((v) => !v))`. */
 export function useRailKey(role, onToggle, enabled = true) {
   const ref = useRef(onToggle)
   ref.current = onToggle
@@ -96,7 +96,7 @@ export default function Rail({ role, ...props }) {
   const phone = useMediaQuery('(max-width: 767px)')
   if (props.mode === 'docked') return <RailDocked {...props} />
   const r = role ? RAIL_ROLES[role] : null
-  if (role && !r && import.meta.env?.DEV) console.warn(`Rail: no role "${role}" — patch · page · settings · bottom`)
+  if (role && !r && import.meta.env?.DEV) console.warn(`Rail: no role "${role}": patch · page · settings · bottom`)
   if (!r) return <RailShell {...props} />
   const { key: _k, phone: phoneRule, ...shell } = r
   const passed = Object.fromEntries(Object.entries(props).filter(([, v]) => v !== undefined))

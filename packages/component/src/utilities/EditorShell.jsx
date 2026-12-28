@@ -1,11 +1,12 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import Divider from '../atoms/Divider.jsx'
 import useDragResize from '../hooks/useDragResize.js'
 import useMediaQuery from '../hooks/useMediaQuery.js'
 import { RULER } from '../hooks/canvasViewport.js'
+import useRailKeys, { EDITOR_RAIL_KEYS } from '../hooks/useRailKeys.js'
 
 /**
- * EditorShell — the two-rail editor layout frame.
+ * EditorShell: the two-rail editor layout frame.
  *
  *   ┌──────────────── topbar ──────────────────────┐
  *   ├────────┬──────────────────────────┬──────────┤
@@ -34,10 +35,10 @@ import { RULER } from '../hooks/canvasViewport.js'
  *    straight onto the element, so a consumer stylesheet had nothing to target
  *    and the rail could not follow a breakpoint. Each rail's width now reads
  *    `var(--kol-editor-{side}-w, {railWidth}px)`, so the prop is the default
- *    and CSS — a media query, a consumer's own rule, a drag — wins over it.
+ *    and CSS: a media query, a consumer's own rule, a drag, wins over it.
  * 2. **`resizable` gives both rails the estate's grab gesture** through
  *    `useDragResize`, the same hook `SideNav` and kol-shell's `NavRail` wear
- *    (that hook moved from kol-framework to kol-component in this same pass —
+ *    (that hook moved from kol-framework to kol-component in this same pass:
  *    a component-tier shell cannot import framework, ARCHITECTURE §3). Each
  *    rail owns its own token, so the two never drag together.
  * 3. **The `.kol-editor-*` class hooks are emitted**, which is what a
@@ -45,7 +46,7 @@ import { RULER } from '../hooks/canvasViewport.js'
  *    name). They are HOOKS, not styling: the layout stays here in Tailwind, so
  *    a consumer without those rules renders identically.
  *
- * Footer slots (`leftFooter`, `rightFooter`, `canvasFooter`) also came back —
+ * Footer slots (`leftFooter`, `rightFooter`, `canvasFooter`) also came back:
  * the source fills all three and the port had none.
  *
  * @param {ReactNode} topbar       top bar spanning the full width (optional)
@@ -59,15 +60,48 @@ import { RULER } from '../hooks/canvasViewport.js'
  * @param {ReactNode} right        right rail body (scrolls independently)
  * @param {ReactNode} rightFooter  right rail footer (optional)
  * @param {ReactNode} overlays     floating overlays rendered above the frame (optional)
- * @param {number}    railWidth    DEFAULT rail width in px (default 320) — the fallback in `var(--kol-editor-{side}-w, …)`, so CSS and a drag both outrank it
+ * @param {number}    railWidth    DEFAULT rail width in px (default 320): the fallback in `var(--kol-editor-{side}-w, …)`, so CSS and a drag both outrank it
  * @param {boolean}   resizable    give both rails the drag-resize grab edge (default false)
- * @param {string}    canvasBg     canvas column background (default var(--kol-surface-primary))
+ * @param {string}    canvasBg     canvas column background (default var(--kol-surface-primary)); docked, the canvas is on `--kol-ui-canvas` and this replaces it, so an app paints no ground of its own
  * @param {string|number} height   shell height (default '100dvh'; pass a bounded value to embed)
  * @param {string}    className    extra classes merged onto the shell root
  * @param {boolean}   docked       the docked build below: whole Rails, a floating `toolbar` and `canvasFooter`, phone stacking
+ * @param {false|{ left?: string|false, right?: string|false }} [railKeys]  the frame's own keys: `[` hides or shows the left
+ *                                 rail, `]` the right (the Chassis law, 29-chassis.md § Rail keys). The frame owns the two hidden
+ *                                 states and remembers them (localStorage `kol-editor-rails`). `false` turns the keys off; an
+ *                                 object rebinds either. A key with no rail on its side does nothing.
+ * @param {boolean}   [leftHidden]   the left rail's hidden state, when the caller owns it (with `onLeftHidden`)
+ * @param {Function}  [onLeftHidden] `(hidden) => void`; given, the frame asks the caller and keeps no state for that side
+ * @param {boolean}   [rightHidden]  the same for the right rail
+ * @param {Function}  [onRightHidden]
  * @param {boolean}   rulers       docked: the canvas's rulers show, so the canvas sets `--kol-canvas-ruler` to their size (18) and
  *                                 the minimized UI (RailPill, RailPillRight) sits 12 inside them; unset, 12 from the canvas's edge
  */
+const RAILS_KEY = 'kol-editor-rails'
+const readRails = () => { try { return JSON.parse(localStorage.getItem(RAILS_KEY)) ?? {} } catch { return {} } }
+const writeRails = (v) => { try { localStorage.setItem(RAILS_KEY, JSON.stringify(v)) } catch { } }
+
+function useRailsHidden({ left, right, railKeys, leftHidden, onLeftHidden, rightHidden, onRightHidden }) {
+  const [own, setOwn] = useState(readRails)
+  const hidden = { left: onLeftHidden ? !!leftHidden : !!own.left, right: onRightHidden ? !!rightHidden : !!own.right }
+  const live = useRef(null)
+  live.current = { left: !!left, right: !!right, hidden, hands: { left: onLeftHidden, right: onRightHidden } }
+  const flip = (side) => () => {
+    const had = live.current[side]
+    if (!had) return
+    setTimeout(() => {
+      const now = live.current
+      if (now[side] !== had) return
+      const next = !now.hidden[side]
+      if (now.hands[side]) now.hands[side](next)
+      else setOwn((v) => { const all = { ...v, [side]: next }; writeRails(all); return all })
+    }, 0)
+  }
+  useRailKeys(railKeys === false ? false : { ...EDITOR_RAIL_KEYS, ...(railKeys && typeof railKeys === 'object' ? railKeys : null) },
+    { onLeft: flip('left'), onRight: flip('right') })
+  return hidden
+}
+
 function EditorShellDefault({
   topbar,
   leftHeader,
@@ -85,6 +119,7 @@ function EditorShellDefault({
   canvasBg = 'var(--kol-surface-primary)',
   height = '100dvh',
   className = '',
+  hidden = {},
 }) {
   return (
     <div
@@ -100,10 +135,14 @@ function EditorShellDefault({
       )}
 
       <div className="kol-editor-grid flex flex-1 min-h-0">
-        <Rail side="left" header={leftHeader} footer={leftFooter} width={railWidth} resizable={resizable}>
-          {left}
-        </Rail>
-        <Divider variant="vertical" />
+        {!hidden.left && (
+          <>
+            <Rail side="left" header={leftHeader} footer={leftFooter} width={railWidth} resizable={resizable}>
+              {left}
+            </Rail>
+            <Divider variant="vertical" />
+          </>
+        )}
 
         <div className="kol-editor-canvas-column flex flex-col flex-1 min-w-0 min-h-0">
           {canvasHeader && (
@@ -126,10 +165,14 @@ function EditorShellDefault({
           )}
         </div>
 
-        <Divider variant="vertical" />
-        <Rail side="right" header={rightHeader} footer={rightFooter} width={railWidth} resizable={resizable}>
-          {right}
-        </Rail>
+        {!hidden.right && (
+          <>
+            <Divider variant="vertical" />
+            <Rail side="right" header={rightHeader} footer={rightFooter} width={railWidth} resizable={resizable}>
+              {right}
+            </Rail>
+          </>
+        )}
       </div>
 
       {overlays}
@@ -168,10 +211,10 @@ function Rail({ side, header, footer, width, resizable, children }) {
   )
 }
 
-function EditorShellDocked({ topbar, left, right, canvasFooter, toolbar, rulers = false, children, className = '' }) {
+function EditorShellDocked({ topbar, left, right, canvasFooter, toolbar, rulers = false, canvasBg, children, className = '', hidden = {} }) {
   const phone = useMediaQuery('(max-width: 767px)')
   const canvas = (
-    <main className="kol-editor-canvas--docked relative min-w-0 flex-1 overflow-hidden" style={rulers ? { '--kol-canvas-ruler': `${RULER}px` } : undefined} data-canvas>
+    <main className="kol-editor-canvas--docked relative min-w-0 flex-1 overflow-hidden" style={{ ...(rulers && { '--kol-canvas-ruler': `${RULER}px` }), ...(canvasBg && { background: canvasBg }) }} data-canvas>
       {children}
       {toolbar && !phone && <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex justify-center pb-3 *:pointer-events-auto" data-toolbar>{toolbar}</div>}
       {canvasFooter && !phone && <div className="absolute inset-x-0 bottom-0 z-20" data-timeline>{canvasFooter}</div>}
@@ -189,9 +232,9 @@ function EditorShellDocked({ topbar, left, right, canvasFooter, toolbar, rulers 
         </>
       ) : (
         <div className="flex min-h-0 flex-1">
-          {left}
+          {!hidden.left && left}
           {canvas}
-          {right}
+          {!hidden.right && right}
         </div>
       )}
     </div>
@@ -199,5 +242,6 @@ function EditorShellDocked({ topbar, left, right, canvasFooter, toolbar, rulers 
 }
 
 export default function EditorShell(props) {
-  return props.docked ? <EditorShellDocked {...props} /> : <EditorShellDefault {...props} />
+  const hidden = useRailsHidden(props)
+  return props.docked ? <EditorShellDocked {...props} hidden={hidden} /> : <EditorShellDefault {...props} hidden={hidden} />
 }

@@ -4,7 +4,7 @@ import LabeledJack from '../indicators/LabeledJack.jsx'
 import PanelKnob from '../value/KnobPanel.jsx'
 
 /**
- * ModuleQuantizer — The body of the Quantizer module. Snap continuous signal to discrete steps 4HP
+ * ModuleQuantizer: The body of the Quantizer module. Snap continuous signal to discrete steps 4HP
  *
  * @param {*}        steps
  * @param {Function} onStepsChange

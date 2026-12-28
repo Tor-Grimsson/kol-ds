@@ -1,21 +1,21 @@
 import { useEffect, useRef, useState } from 'react'
 import { KindPreview } from '@kolkrabbi/kol-component'
 
-/* taxonomy-ok: molecule — KindPreview scaled into a card's media box */
+/* taxonomy-ok: molecule, KindPreview scaled into a card's media box */
 
 /**
- * NoteThumb — A note as a thumbnail. a note's own markdown, rendered by the DS previewer and scaled down to fit a card's
+ * NoteThumb: A note as a thumbnail. a note's own markdown, rendered by the DS previewer and scaled down to fit a card's
  * media box (kol-olina's brand Notes, verbatim).
  *
  * `KindPreview` renders a document at READING size; dropped into a 120px thumb you get one enormous
- * letter. `zoom`, not `transform: scale` — zoom affects layout, so the scaled page occupies the space
+ * letter. `zoom`, not `transform: scale`: zoom affects layout, so the scaled page occupies the space
  * it draws in and the box clips it honestly. THE SCALE IS MEASURED: a `ResizeObserver` on the frame
  * divides by the page width, correct in the grid and in a list row alike.
  *
  * 640 is the DS's own logical width for a scaled document (`.kol-doc-page` at `zoom: 0.5` in the
  * 320px column-browser frame).
  *
- * @param {{slug: string, preview: string}} note  `preview` is the body's head — the list never ships whole bodies
+ * @param {{slug: string, preview: string}} note  `preview` is the body's head, the list never ships whole bodies
  */
 const THUMB_PAGE = 640
 

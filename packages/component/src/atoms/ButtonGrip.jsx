@@ -1,6 +1,6 @@
 import { IconLoader } from '@kolkrabbi/kol-icons'
 
-/* taxonomy-ok: atom — one control, the grip glyph */
+/* taxonomy-ok: atom, one control, the grip glyph */
 
 const MIN_H = {
   xs: 'min-h-[var(--kol-size-xs)]',
@@ -10,7 +10,7 @@ const MIN_H = {
 }
 
 /**
- * ButtonGrip — The handle a row is dragged by. The handle a row is dragged by to put it in order.
+ * ButtonGrip: The handle a row is dragged by. The handle a row is dragged by to put it in order.
  *
  * Start the drag from `onPointerDown`, with `usePointerSort`. The arrow keys move the row one place.
  *

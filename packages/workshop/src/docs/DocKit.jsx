@@ -1,12 +1,12 @@
 /**
- * DocKit — the Doc* composer family over the kol-theme `.kol-doc-*` role set
+ * DocKit: the Doc* composer family over the kol-theme `.kol-doc-*` role set
  * (theme ≥ 0.11.9). The packaged successors of the showcase-local doc kit
- * (2026-07-28 doc+card sets epic): thin composers, zero styling of their own —
+ * (2026-07-28 doc+card sets epic): thin composers, zero styling of their own,
  * every text rule lives in kol-type-roles.css.
  *
- *   DocHeader  — eyebrow → h1 → lede page header
- *   DocSection — anchored section: rule + h2 + optional lede + content
- *   HeadingLink — the link inside an h2 or h3, with its # on hover
+ *   DocHeader: eyebrow → h1 → lede page header
+ *   DocSection: anchored section: rule + h2 + optional lede + content
+ *   HeadingLink: the link inside an h2 or h3, with its # on hover
  */
 
 export function DocHeader({ eyebrow, title, lede, children }) {

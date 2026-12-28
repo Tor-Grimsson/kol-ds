@@ -11,8 +11,7 @@ covers:
   - where each is drawn in the showcase
 sources:
   - scripts/extract-families.mjs
-  - scripts/picture-families.mjs
-  - showcase/src/nav/families.js
+  - scripts/data/nav/families.js
 tags:
   - domain/components
   - domain/taxonomy
@@ -30,9 +29,9 @@ Tasks, planning and the overview of them: kanban, task and project cards, calend
 
 | Component | Drawn |
 |---|---|
-| Kanban | its own preview |
-| KanbanColumn | its own preview |
-| TaskCard | its own preview |
+| Kanban | not on the showcase: an app's own panel or rail (media library, settings, boards, collections, the nav rail, the older calendar views); the apps draw it |
+| KanbanColumn | not on the showcase: kol-dashboards: a dashboard's cards and frame; apps/metric draws them, the Chart page shows the charts |
+| TaskCard | not on the showcase: kol-dashboards: a dashboard's cards and frame; apps/metric draws them, the Chart page shows the charts |
 
 ---
 

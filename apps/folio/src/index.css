@@ -5,9 +5,7 @@
 @source "../node_modules/@kolkrabbi/kol-icons/src";
 @source "../node_modules/@kolkrabbi/kol-folio/src";
 @source "../node_modules/@kolkrabbi/kol-dashboards/src";
-@source "../node_modules/@kolkrabbi/kol-shell/src/ToolRail.jsx";
-@source "../node_modules/@kolkrabbi/kol-shell/src/MenuBar.jsx";
-@source "../node_modules/@kolkrabbi/kol-shell/src/CatalogGrid.jsx";
+@source "../node_modules/@kolkrabbi/kol-shell/src";
 @import "@kolkrabbi/kol-theme";
 @import "@kolkrabbi/kol-framework/kol-framework.css" layer(components);
 

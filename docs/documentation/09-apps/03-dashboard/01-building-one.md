@@ -16,6 +16,8 @@ tags:
 related:
   - "[[INDEX|Dashboard]]"
   - "[[../../04-compositions/29-chassis|Chassis]]"
+  - "[[../../10-products/04-metric/INDEX|Metric product]]"
+  - "[[../../10-products/04-metric/01-overview|Metric overview]]"
 ---
 
 # Building one

@@ -1,11 +1,11 @@
 /**
- * svgExport — turn a finished SVG string into pixels, and embed the fonts it
+ * svgExport: turn a finished SVG string into pixels, and embed the fonts it
  * needs so the export reads like the screen.
  *
  * Packaged 2026-09-04 (`export-and-history-want-packaging`, kol-fxr for
  * kol-client-olina, who had copied ~180 lines of it). **The BUILDER is
  * deliberately not here.** Assembling an SVG welds to an app's own layer
- * schema — slides in one editor, compose layers in another — so it was never
+ * schema: slides in one editor, compose layers in another, so it was never
  * the reusable half. This takes a finished string and gives back a Blob.
  */
 
@@ -59,7 +59,7 @@ const formatFor = (url) => FORMAT[(url.split('?')[0].split('.').pop() || '').toL
  * (kol-client-olina, 2026-09-04): they harvested bare `url(...)` matches out
  * of Google's CSS and emitted their own `@font-face` without `unicode-range`.
  * Google splits ONE family into latin / latin-ext / cyrillic / greek subsets
- * that are distinguished by that range and nothing else — so the first subset
+ * that are distinguished by that range and nothing else, so the first subset
  * fetched got embedded, matched no glyph, and every family exported in a system
  * fallback while the screen looked perfect. Rewriting the whole block keeps
  * `unicode-range`, the weight and stretch ranges, and anything else the
@@ -106,7 +106,7 @@ export async function inlineFontFaces(cssText, fetchFont) {
 }
 
 /**
- * Build one `@font-face` block for a SELF-HOSTED, full-range file — the only
+ * Build one `@font-face` block for a SELF-HOSTED, full-range file: the only
  * case where synthesizing is safe, because there are no subsets to confuse.
  * Anything served as subsets (Google's families, any foundry CSS) must go
  * through `inlineFontFaces` instead.

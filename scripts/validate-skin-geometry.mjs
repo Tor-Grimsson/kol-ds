@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * validate-skin-geometry.mjs — a control has ONE build; a skin sets colour, font, radius and its density, nothing else.
+ * validate-skin-geometry.mjs: a control has ONE build; a skin sets colour, font, radius and its density, nothing else.
  *
  * THE LAW (2026-12-08, plan-2026-12-08-one-build-per-control; his "when I say built different thats what i mean, different
  * padding, different icon size", "we want things to match so theme changing isnt a problem"): height, padding, gap, icon
@@ -10,7 +10,7 @@
  * glyph on one skin and a pinned 24 with a 16 glyph on the other. Each was added one at a time, each looked harmless.
  *
  * THE RULE
- *   G1  a rule scoped to a skin (`[data-theme-variant…]`, `:root:not([data-theme-variant])`) may not declare a geometry
+ *   G1  a rule scoped to a skin (`[data-theme-variant…]`, `:root:not([data-theme-variant])`) or a colour set (`[data-theme-colors…]`) may not declare a geometry
  *       custom property or a layout property.
  *
  * WHAT A SKIN MAY SET: its density, in ONE place (`--kol-size-*`, `--kol-glyph-*`, `--kol-ctl-px-*`, kol-base-tokens.css),
@@ -54,7 +54,7 @@ for (const file of readdirSync(THEME).filter((f) => f.endsWith('.css'))) {
   const bare = src.replace(/\/\*[\s\S]*?\*\//g, (m) => m.replace(/[^\n]/g, ' '))
   for (const m of bare.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
     const selector = m[1].trim().split('\n').pop().trim()
-    if (!/data-theme-variant/.test(m[1])) continue
+    if (!/data-theme-(variant|colors)/.test(m[1])) continue
     for (const d of m[2].matchAll(/(?:^|[;\s])((?:--)?[a-z][a-z0-9-]*)\s*:\s*([^;]+)/g)) {
       const [prop, value] = [d[1], d[2].trim()]
       if (DENSITY.test(prop) || EXCEPT.some(([re]) => re.test(prop) || re.test(selector)) || !isGeometry(prop, value)) continue

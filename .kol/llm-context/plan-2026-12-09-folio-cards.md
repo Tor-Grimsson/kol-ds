@@ -1,7 +1,7 @@
 # Plan — Folio: home, settings, rail, reader
 
 **Raised:** 2026-12-09, his review of folio's home (localhost:5217). Points verbatim below each phase.
-**Status:** W1 to W5 built 2026-12-09, not published. Open: 2.1's paper rows (TALK), W6.
+**Status:** W1 to W5 built 2026-12-09, not published. 2.1's paper rows struck 2026-12-28 (plan-2026-12-27-next-chess-move-side-rail-folders W7: no control, no user; his to overturn). Left: W6.
 **Build order:** W1, W3, W4 (built) → W5, the reader first (his review of it then rules 2.1's paper rows) → 2.1 → W6.
 **Shape:** W › phase › list.
 **Laws carried:** the DS owns the UI (ARCHITECTURE §10): the card change lands in ContentCard's record card, folio only passes props. Never touch copy. Folio is `workspace:*`, so nothing here waits on a publish; kol-fxr's `src/writer` is a copy of folio's writer and changes only by ticket.
@@ -27,12 +27,12 @@ Found in scrutiny (built 2026-12-09 without them): a picked card never unpicks, 
 
 ## W2 — Folio's settings window
 
-### 2.1 — The window carries every folio setting — ✅ built 2026-12-09, paper rows still TALK
+### 2.1 — The window carries every folio setting — ✅ built 2026-12-09, paper rows struck 2026-12-28
 His point: *"are these the entire settings of folio? that cant possible be correct?"*
 Cause: 2.3 of ds-owns-the-ui moved only the old popover's rows (Text size, Typeface, Theme), and the popover showed the first two only inside a document. Folio keeps more in its settings store; some have no control anywhere since the 2026-12-06 move into Kolbox.
 
 - Display, everywhere: Mode, Style, Text size, Typeface (not only while reading).
-- Paper: palette, accent, light and dark paper (`palette`, `accent`, `kolLight`, `kolDark`) — TALK when he reviews the reader; not built before (2026-12-09: *"I didnt get past home"*).
+- Paper: palette, accent, light and dark paper (`palette`, `accent`, `kolLight`, `kolDark`) — struck 2026-12-28, was TALK (2026-12-09: *"I didnt get past home"*).
 - Editor: canvas, file tree, rail, code zoom, minimap (`canvas`, `editorTree`, `editorRail`, `codeZoom`, `codeMap`), the same values the editor's menus set.
 - Library: grid or list, sort (`libraryView`, `librarySort`).
 - Tabs: Shortcuts from folio's key list, About from the app's name and links, as media's window has.

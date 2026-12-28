@@ -2,15 +2,15 @@ import { useEffect, useRef, useState } from 'react'
 import ThemeToggle from '@kolkrabbi/kol-framework/src/ThemeToggle.jsx'
 import { useTheme } from '@kolkrabbi/kol-framework/src/theme.js'
 import { Button, LabeledControlSection, ModalDialog, RailFoot, SettingsFooter, SettingsPanel, SettingsSections, TabsRow, Tooltip } from '@kolkrabbi/kol-component'
-import { STYLE_OPTIONS, resetStyle, useStyle } from './style.js'
+import { COLORS_OPTIONS, STYLE_OPTIONS, resetColors, resetStyle, useColors, useStyle } from './style.js'
 import SettingsLinks, { SettingsColophon } from './SettingsLinks.jsx'
 import About from './About.jsx'
 
-/* taxonomy-ok: organism — nests SettingsLinks / About (relative) + kol-component's SettingsPanel / SettingsSections / TabsRow */
+/* taxonomy-ok: organism, nests SettingsLinks / About (relative) + kol-component's SettingsPanel / SettingsSections / TabsRow */
 
 /**
- * HubSettingsRail — The hub's settings rail. AppHub's rail tier, lifted out of AppHub as it was
- * (WorkshopSettingsRailAndBars, kol-hq 2026-10-29 — user: *"this should be implemented on workshop as well … I dont want
+ * HubSettingsRail: The hub's settings rail. AppHub's rail tier, lifted out of AppHub as it was
+ * (WorkshopSettingsRailAndBars, kol-hq 2026-10-29, user: *"this should be implemented on workshop as well … I dont want
  * any reinventions"*), so kol-workshop's `ShellLayout` opens the same rail: Settings · Shortcuts · About · Docs, the
  * theme toggle and a live reset in the footer.
  *
@@ -18,23 +18,26 @@ import About from './About.jsx'
  * @param {string}   title       default `Settings`
  * @param {Array}    sections    the Settings tab's rows (`SettingsSections` shape); omitted, there is no Settings tab and
  *                               no named tabs (AppHub's account-only rail)
- * @param {Object}   app         `{ name, about, links, docs }` — About draws from `about` + `links`, Docs from `docs`
- * @param {Array}    shortcuts   `[{ section, items: [{ id, label, combo }] }]` — the Shortcuts tab
- * @param {Object}   account     `{ content, sections, footer }` — the Account tab, first, while signed in; `footer: { label, onPress }`
- *                               is the rail's foot on that tab — a full-width md Button where the toggle and reset sit on the
+ * @param {string}   screen      the screen he is on. A section marked `screen: 'board'` (or a list of screens) shows only
+ *                               there; an unmarked section holds everywhere and shows always (Chassis law, Settings)
+ * @param {Object}   app         `{ name, about, links, docs }`: About draws from `about` + `links`, Docs from `docs`
+ * @param {Array}    shortcuts   `[{ section, items: [{ id, label, combo }] }]`: the Shortcuts tab
+ * @param {Object}   account     `{ content, sections, footer }`, the Account tab, first, while signed in; `footer: { label, onPress }`
+ *                               is the rail's foot on that tab: a full-width md Button where the toggle and reset sit on the
  *                               other tabs (frame D2, HubSignedOutGutterAndSeams 2026-10-29)
- * @param {string}   tab · onTabChange   controlled tab (optional — the rail keeps its own otherwise)
+ * @param {string}   tab · onTabChange   controlled tab (optional: the rail keeps its own otherwise)
  * @param {Function} onReset     the app's reset, after the theme goes back to the system
- * @param {Array}    extra       `[{ id, label, draw }]` — an app's own tabs after the Hub's named ones; `draw({ app, shortcuts })`
- *                               returns the tab's body (MetricDashboardUpstream, kol-website 2026-10-31 — metric's Deploys)
+ * @param {Array}    extra       `[{ id, label, draw }]`: an app's own tabs after the Hub's named ones; `draw({ app, shortcuts })`
+ *                               returns the tab's body (MetricDashboardUpstream, kol-website 2026-10-31: metric's Deploys)
  * @param {'rail'|'window'} frame  `rail` (default) the right rail; `window` kol-fxr's settings window, the same tabs and
  *                               rows in a centred `ModalDialog`: the tabs a full-width track under the title, one height
  *                               for every tab so a tab never moves the window, the reset a key in the foot
  *                               (plan-2026-12-08-ds-owns-the-ui 2.1)
  * @param {Object|false} display  the window's Display section, which the app does not build (2.2): Mode (dark, light,
- *                               system) and Style (Default, Kolbox). `{ style: false }` leaves Style out; `{ mode, onMode, modes }`
- *                               and `{ style, onStyle }` hand both to an app that keeps them itself (folio); `{ styleDefault }`
- *                               is the app's own default skin. Its rows go at the top of a section labelled Display, or
+ *                               system), Style (Classic, Kolbox) and Colours (As the style, Classic, Kolbox). `{ style: false }`
+ *                               leaves Style out and `{ colors: false }` Colours; `{ mode, onMode, modes }`, `{ style, onStyle }`
+ *                               and `{ colors, onColors }` hand them to an app that keeps them itself (folio); `{ styleDefault }`
+ *                               and `{ colorsDefault }` are the app's own defaults. Its rows go at the top of a section labelled Display, or
  *                               a Display section of their own first. `false`: none. The rail keeps its foot toggle.
  * @param {Function} [onOpen]   given, the part owns its key: ⌘, (Ctrl+, off a Mac) calls `onOpen` while closed and
  *                               `onClose` while open, in a text field too. An app passes it in place of a binding of its
@@ -72,7 +75,8 @@ const RAIL_TABS = {
 const WINDOW_H = 'h-[var(--kol-settings-window-h,656px)]'
 const MODE_OPTIONS = [{ value: 'dark', label: 'Dark' }, { value: 'light', label: 'Light' }, { value: 'system', label: 'System' }]
 
-export default function HubSettingsRail({ open, onClose, title = 'Settings', sections, app = {}, shortcuts = [], account, tab: tabProp, onTabChange, onReset, extra = [], frame = 'rail', display = {}, foot, onOpen }) {
+export default function HubSettingsRail({ open, onClose, title = 'Settings', sections, screen, app = {}, shortcuts = [], account, tab: tabProp, onTabChange, onReset, extra = [], frame = 'rail', display = {}, foot, onOpen }) {
+  if (sections) sections = sections.filter((sec) => sec.screen == null || [].concat(sec.screen).includes(screen))
   const live = useRef({})
   live.current = { open, onOpen, onClose }
   const owns = !!onOpen
@@ -91,9 +95,11 @@ export default function HubSettingsRail({ open, onClose, title = 'Settings', sec
   const [ownTab, setOwnTab] = useState('settings')
   const theme = useTheme()
   const [ownStyle, setOwnStyle] = useStyle(display?.styleDefault)
+  const [ownColors, setOwnColors] = useColors(display?.colorsDefault)
   const displayRows = window_ && display !== false ? [
     { id: 'mode', label: 'Mode', type: 'choice', options: display.modes ?? MODE_OPTIONS, value: display.mode ?? theme.mode, onChange: display.onMode ?? theme.setTheme },
     ...(display.style === false ? [] : [{ id: 'style', label: 'Style', type: 'choice', options: STYLE_OPTIONS, value: display.style ?? ownStyle, onChange: display.onStyle ?? setOwnStyle }]),
+    ...(display.colors === false ? [] : [{ id: 'colors', label: 'Colours', type: 'choice', options: COLORS_OPTIONS, value: display.colors ?? ownColors, onChange: display.onColors ?? setOwnColors }]),
   ] : []
   if (displayRows.length) {
     const own = (sections ?? []).find((sec) => sec.label === 'Display')
@@ -120,6 +126,7 @@ export default function HubSettingsRail({ open, onClose, title = 'Settings', sec
   const reset = () => {
     if (!(window_ && display?.onMode)) theme.clear()
     if (window_ && display !== false && display.style === undefined) resetStyle()
+    if (window_ && display !== false && display.colors === undefined) resetColors()
     onReset?.()
   }
 

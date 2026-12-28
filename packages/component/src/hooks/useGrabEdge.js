@@ -3,10 +3,10 @@ import { GRAB } from '../utilities/motion.js'
 import gsap from 'gsap'
 
 /**
- * useGrabEdge — the proximity-wake grab pill, for ANY resizable edge.
+ * useGrabEdge: the proximity-wake grab pill, for ANY resizable edge.
  *
  * Lifted out of kol-shell's `NavRail` 2026-08-30 (OneGrabGestureBothRails,
- * kol-fxr — user: *"why dont we use the grab animation and other sidenav
+ * kol-fxr: user: *"why dont we use the grab animation and other sidenav
  * settings to be consistent?"*). fxr's `/labs` renders two rails on one screen,
  * the shell's on the left and a params rail on the right, and only the left one
  * came alive as the cursor neared it. Two implementations of one gesture in two
@@ -20,7 +20,7 @@ import gsap from 'gsap'
  * WHAT IT DOES. Watches the pointer; within `GRAB.near` of the handle's centre
  * line it adds `is-near` (hysteresis out at `GRAB.sleep`, so the pill does not
  * flicker on the boundary) and travels the pill along the edge to meet the
- * cursor — bipolar from the middle across `GRAB.range` of the height, so it
+ * cursor: bipolar from the middle across `GRAB.range` of the height, so it
  * never rides up under a logomark. `GRAB.stick` is the dwell: a move smaller
  * than that leaves the pill where it is, which is what stops it twitching.
  *
@@ -31,7 +31,7 @@ import gsap from 'gsap'
  * vertical edge; `ColumnBrowser` has a vertical handle per column AND a
  * horizontal one along its foot, and the user's ruling is that they wear the
  * same gesture. `axis` says which way the pill TRAVELS, and the near test is
- * always the other one — a vertical line is approached across x, a horizontal
+ * always the other one: a vertical line is approached across x, a horizontal
  * line across y:
  *
  *   axis: 'y'  (default)  vertical edge  · near on x · travels on y · --kol-rail-grab-y
@@ -41,24 +41,24 @@ import gsap from 'gsap'
  * axis-neutral: it is a published token the rail's CSS reads, and the pair
  * `-x`/`-y` names two real axes rather than one concept twice.
  *
- * TUNING IS PER-EDGE (BrowsePageRulingsAndSeams, 2026-09-02 — user: *"its a bit
+ * TUNING IS PER-EDGE (BrowsePageRulingsAndSeams, 2026-09-02, user: *"its a bit
  * different, its not like the sidenav"*). The rail's dwell-and-throw is its own
  * ruling, not a house constant every edge inherits: `ColumnBrowser`'s handles
- * were ruled on their own feel in kol-r2b2 — a longer chase and a much smaller
+ * were ruled on their own feel in kol-r2b2: a longer chase and a much smaller
  * retarget threshold, so the pill tracks the pointer closely instead of landing
  * and holding. `GRAB` stays the default, so the rail does not move.
  *
  * @param {React.RefObject<HTMLElement>} ref  the grab handle
  * EVERY tuning key the constants carry is an option, so a whole set spreads in
- * (`useGrabEdge(ref, { axis, ...GRAB_COLUMN })`) with nothing silently dropped
- * — a key the hook did not read would be a seam wired to nothing.
+ * (`useGrabEdge(ref, { axis, ...GRAB_COLUMN })`) with nothing silently dropped:
+ * a key the hook did not read would be a seam wired to nothing.
  *
  * @param {{axis?: 'x'|'y', near?: number, sleep?: number, travel?: object, stick?: number, range?: number}} [options]
- *        `axis` — which way the pill travels (default 'y').
- *        `near` / `sleep` — wake and sleep distance from the line, the hysteresis pair.
- *        `travel` — the gsap chase (default `GRAB.travel`).
- *        `stick` — px the pointer must move before the pill re-targets (default `GRAB.stick`).
- *        `range` — the travel band as a fraction of the edge (default `GRAB.range`).
+ *        `axis`: which way the pill travels (default 'y').
+ *        `near` / `sleep`: wake and sleep distance from the line, the hysteresis pair.
+ *        `travel`: the gsap chase (default `GRAB.travel`).
+ *        `stick`: px the pointer must move before the pill re-targets (default `GRAB.stick`).
+ *        `range`: the travel band as a fraction of the edge (default `GRAB.range`).
  */
 export default function useGrabEdge(ref, {
   axis = 'y',

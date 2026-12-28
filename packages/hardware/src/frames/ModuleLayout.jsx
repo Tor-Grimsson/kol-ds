@@ -6,7 +6,7 @@ const LAYOUT = {
 }
 
 /**
- * ModuleLayout — The body of a module. The body of a module, laid for its row. 3U stacks its parts top to bottom, 1U sets them in a
+ * ModuleLayout: The body of a module. The body of a module, laid for its row. 3U stacks its parts top to bottom, 1U sets them in a
  * centred line, 1U stacked centres a column of rows.
  *
  * @param {'3u'|'1u'|'1u-stacked'} variant  the layout (default 3u)
@@ -17,7 +17,7 @@ export default function ModuleLayout({ variant = '3u', children }) {
 }
 
 /**
- * ModuleControls — A column of controls, left-aligned.
+ * ModuleControls: A column of controls, left-aligned.
  *
  * @param {ReactNode} children the controls
  */
@@ -30,7 +30,7 @@ export function ModuleControls({ children }) {
 }
 
 /**
- * ModuleRow — A centred row of controls.
+ * ModuleRow: A centred row of controls.
  *
  * @param {ReactNode} children the controls
  */
@@ -43,7 +43,7 @@ export function ModuleRow({ children }) {
 }
 
 /**
- * ModuleJacks — A module's jacks in a row or column. The module's jacks, in a row or a column, centred and never shrunk.
+ * ModuleJacks: A module's jacks in a row or column. The module's jacks, in a row or a column, centred and never shrunk.
  *
  * @param {'row'|'column'} variant  the direction (default row)
  * @param {ReactNode} children the jacks

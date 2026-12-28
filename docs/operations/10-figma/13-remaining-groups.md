@@ -3,7 +3,7 @@ title: Remaining groups
 type: reference
 status: draft
 created: 2026-12-23
-updated: 2026-12-25
+updated: 2026-12-26
 description: Remaining showcase groups, gathered for the cut
 aliases:
   - figma remaining groups
@@ -203,6 +203,7 @@ All 137 masters are in the rebuilt file (`pkH8n7uJB7rIZltD92GtFk`), pasted and g
 | ShortcutsOverlay | Layouts | none | 1 | new 2026-12-25, `625:70500`, built from the code |
 | TakeoverMenu | Layouts | none | 2 | new 2026-12-25, `621:76685`, built from the code |
 | WalkthroughPanel | Layouts | none | 1 | new 2026-12-25, `621:76565`, built from the code |
+| OutputFrame | Layouts | OutputFrame | 1 | new 2026-12-26, `672:25366`, built from the code |
 | MobileAnnouncementCard | Phone | none | 2 | new 2026-12-25, `618:33629`, built from the code |
 | MobileFileRow | Phone | none | 2 | new 2026-12-25, `618:33677`, built from the code |
 | MobileLargeTitle | Phone | none | 2 | new 2026-12-25, `618:33532`, built from the code |
@@ -210,6 +211,28 @@ All 137 masters are in the rebuilt file (`pkH8n7uJB7rIZltD92GtFk`), pasted and g
 | MobileSectionHeader | Phone | none | 3 | new 2026-12-25, `618:33471`, built from the code |
 | MobileThumbnail | Phone | none | 4 | new 2026-12-25, `618:33427`, built from the code |
 | MobileTitlePill | Phone | none | 1 | new 2026-12-25, `618:33503`, built from the code |
+| PhoneTitleBar | Phone | PhoneScreen | 1 | new 2026-12-26, `665:1102`, built from the code |
+| PhoneFootBar | Phone | PhoneScreen | 2 | new 2026-12-26, `665:1250`, built from the code |
+| _PhoneFootBar/press | Phone | PhoneScreen | 2 | new 2026-12-26, `665:1121`, built from the code; the part inside PhoneFootBar |
+| PhoneTabs | Phone | PhoneScreen | 2 | new 2026-12-26, `665:1270`, built from the code |
+| _PhoneTabs/tab | Phone | PhoneScreen | 2 | new 2026-12-26, `665:1255`, built from the code; the part inside PhoneTabs |
+| PhoneCard | Phone | PhoneScreen | 2 | new 2026-12-26, `668:1674`, built from the code |
+| PhoneFigures | Phone | PhoneScreen | 1 | new 2026-12-26, `668:1461`, built from the code |
+| _PhoneFigures/figure | Phone | PhoneScreen | 2 | new 2026-12-26, `668:1441`, built from the code; the part inside PhoneFigures |
+| PhoneTable | Phone | PhoneScreen | 1 | new 2026-12-26, `668:1557`, built from the code |
+| _PhoneTable/head | Phone | PhoneScreen | 1 | new 2026-12-26, `668:1489`, built from the code; the part inside PhoneTable |
+| _PhoneTable/row | Phone | PhoneScreen | 4 | new 2026-12-26, `668:1526`, built from the code; the part inside PhoneTable |
+| _PhoneTable/cell | Phone | PhoneScreen | 2 | new 2026-12-26, `668:1479`, built from the code; the part inside PhoneTable |
+| PhoneValueRow | Phone | PhoneScreen | 2 | new 2026-12-26, `668:1474`, built from the code |
+| PhoneChips | Phone | PhoneScreen | 2 | new 2026-12-26, `668:1613`, built from the code |
+| _PhoneChips/action | Phone | PhoneScreen | 2 | new 2026-12-26, `668:1565`, built from the code; the part inside PhoneChips |
+| _PhoneChips/chip | Phone | PhoneScreen | 2 | new 2026-12-26, `668:1570`, built from the code; the part inside PhoneChips |
+| PhoneStepper | Phone | PhoneScreen | 1 | new 2026-12-26, `668:1621`, built from the code |
+| PhonePress | Phone | PhoneScreen | 2 | new 2026-12-26, `669:1797`, built from the code; draws its own box, not a Button |
+| PhoneListRow | Phone | PhoneScreen | 2 | new 2026-12-26, `669:1807`, built from the code |
+| PhoneRow | Phone | PhoneRail | 2 | new 2026-12-26, `669:1820`, built from the code |
+| PhoneCaption | Phone | PhoneScreen | 1 | new 2026-12-26, `669:1822`, built from the code |
+| PhoneHero | Phone | PhoneScreen | 1 | new 2026-12-26, `669:1825`, built from the code |
 | TimeSet | Time | none | 4 | new 2026-12-25, `624:45430`, built from the code |
 | Kanban | Workbox | none | 1 | new 2026-12-25, `621:67105`, built from the code |
 | KanbanColumn | Workbox | none | 1 | new 2026-12-25, `621:67010`, built from the code |
@@ -272,7 +295,7 @@ Empty since 2026-12-25. The last eight are in `_trash` section `568:14168`, with
 
 ### Hub screens
 
-Page `Screens — hub` (`585:2840`), section `hub` (`585:2841`). Each is 1440 by 900, one instance of its frame with the slots filled by library parts.
+Page `Screens: hub` (`585:2840`), section `hub` (`585:2841`). Each is 1440 by 900, one instance of its frame with the slots filled by library parts.
 
 | Screen | Node | Frame |
 |---|---|---|

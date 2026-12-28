@@ -1,7 +1,7 @@
 
 :root {
   --kol-shell-rail-width: 48px;
-  --kol-shell-rail-open: 380px;
+  --kol-shell-rail-open: 256px;
   --kol-shell-page-pad: var(--kol-pad-section-x, clamp(20px, 5vw, 48px));
 }
 
@@ -46,10 +46,15 @@
 .kol-shell-rail .kol-btn:where(.kol-btn-nav, .kol-tone-ghost) {
   color: var(--kol-oq-96);
 }
-.kol-shell-rail .kol-btn:where(.kol-btn-nav, .kol-tone-ghost)[aria-current="page"] {
+.kol-shell-rail .kol-btn:where(.kol-btn-nav, .kol-tone-ghost)[aria-current="page"],
+.kol-shell-rail .kol-nav-row.is-selected {
   background-color: var(--kol-ui-field);
   color: var(--kol-oq-96);
 }
+.kol-shell-rail .shell-rail-label { --kol-ui-label-text: var(--kol-ramp-size-t6); --kol-ui-label-text-lh: 16px; height: 32px; padding-inline: 8px; color: var(--kol-oq-64); cursor: default; }
+.kol-shell-rail .kol-tree-row.kol-tree-row--list-md { border-radius: var(--kol-radius-8); }
+.kol-shell-rail .kol-tree-row.kol-tree-row--list-md,
+.kol-shell-rail .kol-tree-row--list-md .kol-tree-row-count--list { font-size: var(--kol-ctl-text-md); line-height: var(--kol-ctl-text-lh-md); }
 .kol-shell-card-preview--natural img {
   max-width: none;
   transform: scale(0.5);
@@ -175,11 +180,11 @@
 
 .kol-menubar-trigger:focus-visible { outline-color: var(--kol-accent-primary); }
 .kol-menubar--rail { --kol-menubar-trigger-h: var(--kol-ctl); }
-:is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))):is([data-theme="dark"], .dark) .kol-menubar-menu,
-:is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) :is([data-theme="dark"], .dark) .kol-menubar-menu { --kol-menu-bg: color-mix(in srgb, var(--kol-surface-secondary), var(--kol-surface-on-primary) 8%); }
+:is([data-theme-colors="kolbox"], :where([data-theme-variant="kolbox"], html:not([data-theme-variant])):not(:where([data-theme-colors], [data-theme-colors] *))):is([data-theme="dark"], .dark) .kol-menubar-menu,
+:is([data-theme-colors="kolbox"], :where([data-theme-variant="kolbox"], html:not([data-theme-variant])):not(:where([data-theme-colors], [data-theme-colors] *))) :is([data-theme="dark"], .dark) .kol-menubar-menu { --kol-menu-bg: color-mix(in srgb, var(--kol-surface-secondary), var(--kol-surface-on-primary) 8%); }
 @media (prefers-color-scheme: dark) {
   /* GENERATED from the rule above by scripts/generate-scheme-copies.mjs */
-  :root:not([data-theme]):is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) .kol-menubar-menu { --kol-menu-bg: color-mix(in srgb, var(--kol-surface-secondary), var(--kol-surface-on-primary) 8%); }
+  :root:not([data-theme]):is([data-theme-colors="kolbox"], :where([data-theme-variant="kolbox"], html:not([data-theme-variant])):not(:where([data-theme-colors], [data-theme-colors] *))) .kol-menubar-menu { --kol-menu-bg: color-mix(in srgb, var(--kol-surface-secondary), var(--kol-surface-on-primary) 8%); }
 }
 
 .kol-breadcrumb {
@@ -224,13 +229,15 @@
   --kol-breadcrumb-weight: var(--kol-ui-meta-weight);
   --kol-breadcrumb-ls: var(--kol-ui-text-ls);
   --kol-breadcrumb-case: none;
+  --kol-breadcrumb-lg-size: 13px;
+  --kol-breadcrumb-lg-lh: 22px;
+  --kol-breadcrumb-lg-weight: 450;
+}
+:is([data-theme-colors="kolbox"], :where([data-theme-variant="kolbox"], html:not([data-theme-variant])):not(:where([data-theme-colors], [data-theme-colors] *))) {
   --kol-breadcrumb-root-ink: var(--kol-oq-64);
   --kol-breadcrumb-slash-ink: var(--kol-oq-64);
   --kol-breadcrumb-page-ink: var(--kol-surface-on-primary);
   --kol-breadcrumb-hover-ink: var(--kol-surface-on-primary);
-  --kol-breadcrumb-lg-size: 13px;
-  --kol-breadcrumb-lg-lh: 22px;
-  --kol-breadcrumb-lg-weight: 450;
 }
 
 :is([data-settings-window="settings"], [data-settings-window="account"]) .kol-settings-sections > * { padding-inline: 16px; }

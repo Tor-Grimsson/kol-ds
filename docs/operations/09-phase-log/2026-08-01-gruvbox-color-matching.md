@@ -15,7 +15,7 @@ related:
 
 # Gruvbox color matching
 
-**Run:** none · **Plan:** [[_files/plan-2026-08-01-gruvbox-colour-matching|plan-2026-08-01-gruvbox-colour-matching]] · **State:** parked, waiting on the user
+**Run:** none, **Plan:** [[_files/plan-2026-08-01-gruvbox-colour-matching|plan-2026-08-01-gruvbox-colour-matching]], **State:** parked, waiting on the user
 
 ## Phases
 

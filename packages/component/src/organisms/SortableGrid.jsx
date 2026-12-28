@@ -1,18 +1,18 @@
 import { useState } from 'react'
 import Button from '../atoms/Button.jsx'
 
-/* taxonomy-ok: organism — nests Button (atom, the drag handle); the items are the consumer's (`renderItem`). */
+/* taxonomy-ok: organism, nests Button (atom, the drag handle); the items are the consumer's (`renderItem`). */
 
 /**
- * SortableGrid — A grid of cards reordered by drag. record's Projects grid (DocumentLibraryAndBoardParts, kol-website
+ * SortableGrid: A grid of cards reordered by drag. record's Projects grid (DocumentLibraryAndBoardParts, kol-website
  * 2026-10-29): `auto-fill` tracks at least `min` wide, each item dragged by its handle onto another to take its place.
- * The handle is a button, so a keyboard reorders too — ← ↑ one back, → ↓ one on. The item's wrapper wears
+ * The handle is a button, so a keyboard reorders too: ← ↑ one back, → ↓ one on. The item's wrapper wears
  * `is-dragging` and `is-drop-target` (kol-theme `.kol-sortable-item`).
  *
  * @param {Array}    items
  * @param {Function} getId       (item) => key (default `item.id`)
- * @param {Function} renderItem  (item, { handle, dragging, dropTarget, index }) => node — put `handle` where the grip goes
- * @param {Function} onReorder   (from, to) => void — indexes into `items`
+ * @param {Function} renderItem  (item, { handle, dragging, dropTarget, index }) => node: put `handle` where the grip goes
+ * @param {Function} onReorder   (from, to) => void: indexes into `items`
  * @param {number}   min         the smallest track, px (default 280, record's)
  */
 const TYPE = 'application/x-kol-sortable'

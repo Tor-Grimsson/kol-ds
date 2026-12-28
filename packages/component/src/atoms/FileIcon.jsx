@@ -1,12 +1,12 @@
 import { IconLoader } from '@kolkrabbi/kol-icons'
 
 /**
- * FileIcon — A file drawn as a page. the file as a page: folded corner, the kind's glyph, the extension under it.
+ * FileIcon: A file drawn as a page. the file as a page: folded corner, the kind's glyph, the extension under it.
  * Finder's generic document icon (user 2026-09-23: *"a generic preview for that like wav and
  * the type below that finder has"*). What a file shows when it has nothing of its own to draw:
  * audio without cover art, an empty file, a kind no renderer handles.
  *
- * Drawn in one SVG so the label scales with the page — the box sets the size, never the type.
+ * Drawn in one SVG so the label scales with the page: the box sets the size, never the type.
  *
  * @param {string} ext        the extension, shown as authored upper-case (`WAV`)
  * @param {string} glyph      a kol-icons name drawn on the page, or none

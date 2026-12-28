@@ -2,8 +2,8 @@ import { useEffect, useRef } from 'react'
 import { HARMONIES, harmonyById, harmonyColors, normHue, reHueSlots } from '../hooks/colorMath.js'
 
 /* taxonomy-ok: a pure-canvas hue + harmony picker in the SpectrumControls
- * color-picker family. It nests no KOL component — its only import is the
- * colorMath support module in hooks/ — but belongs beside its siblings
+ * color-picker family. It nests no KOL component: its only import is the
+ * colorMath support module in hooks/: but belongs beside its siblings
  * SpectrumControls / SwatchStack, not down in atoms. */
 
 const MARKER_STROKE = '#FFFFFF'

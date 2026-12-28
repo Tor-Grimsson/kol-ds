@@ -8,9 +8,9 @@ import { Menu } from '../molecules/Menu.jsx'
 import NavRow from '../molecules/NavRow.jsx'
 import TreeRow from '../molecules/TreeRow.jsx'
 
-/* taxonomy-ok: organism — a left rail's find and replace: fields, options Menu, the count row and the hits */
+/* taxonomy-ok: organism, a left rail's find and replace: fields, options Menu, the count row and the hits */
 /**
- * RailFind — The editor's find and replace. the editor's find and replace in the left rail, in the place of Pages and Layers, from kol-fxr's
+ * RailFind: The editor's find and replace. the editor's find and replace in the left rail, in the place of Pages and Layers, from kol-fxr's
  * `editor/ui/Find.jsx` (kol-ds-ui plan-2026-12-09-fxr-forks-home 3.17). The top row is the field, the options button
  * and the close; the options Menu is Find or Replace, the layer kinds with their counts, Match case and Whole words.
  * Replace adds the "Replace with…" field and Replace and Replace all. Then the count, the scope (This page or All
@@ -21,6 +21,9 @@ import TreeRow from '../molecules/TreeRow.jsx'
  * `all`) and takes every change as `onChange(patch)` with the same keys; `kinds` is `[{ value, label, count }]`; `hits`
  * is `[{ key, pageId, icon, label }]` in order, `lit` the index of the lit one, `mark` the RegExp whose first match is
  * drawn bold; `pages` is `[{ id, name }]` and `pageId` the current page. `onKeyDown` goes on both fields.
+ *
+ * A plain list with nothing to replace and no pages (a rail of names) gives no `kinds`, no `onReplace` and no `pages`:
+ * the options button, the scope picker and the other-pages line are not drawn.
  */
 function Marked({ text, re }) {
   if (!re) return text
@@ -38,6 +41,8 @@ export default function RailFind({
   canReplace = false, canReplaceAll = false, onReplace, onReplaceAll,
 }) {
   const optsRef = useRef(null)
+  const paged = pages.length > 0
+  const options = kinds.length > 0 || !!onReplace
   const [menu, setMenu] = useState(false)
   const [shut, setShut] = useState(() => new Set())
   const menuGroups = [
@@ -65,7 +70,7 @@ export default function RailFind({
       <LabeledControlSection variant="editor" className={`pt-3! ${replacing ? '' : 'pb-3!'}`}>
         <div className="flex items-center gap-2 pr-2">
           <Input type="search" autoFocus aria-label="Find" placeholder="Find" className="min-w-0 flex-1" value={query} onChange={(e) => onChange?.({ query: e.target.value })} onKeyDown={onKeyDown} />
-          <span ref={optsRef} className="ml-1 flex"><Button iconOnly="settings-sliders-vertical" aria-label="Find options" aria-expanded={menu} onClick={() => setMenu((o) => !o)} className="size-4!"/></span>
+          {options && <span ref={optsRef} className="ml-1 flex"><Button iconOnly="settings-sliders-vertical" aria-label="Find options" aria-expanded={menu} onClick={() => setMenu((o) => !o)} className="size-4!"/></span>}
           <Button iconOnly="x" aria-label="Close find" onClick={onClose} className="size-4!"/>
         </div>
         {replacing && (
@@ -84,8 +89,8 @@ export default function RailFind({
       {query.trim() && (
         <LabeledControlSection variant="editor">
           <div className={`flex items-center gap-1 ${ROW} text-oq-64`} data-find-count>
-            <span className="shrink-0">{hits.length} result{hits.length === 1 ? '' : 's'},</span>
-            <MenuDropdown fused={false} variant="primary" size="xs" ariaLabel="Find in" options={['This page', 'All pages']} value={all ? 'All pages' : 'This page'} onChange={(v) => { onChange?.({ all: v === 'All pages' }); setShut(new Set()) }} />
+            <span className="shrink-0">{hits.length} result{hits.length === 1 ? '' : 's'}{paged ? ',' : ''}</span>
+            {paged && <MenuDropdown fused={false} variant="primary" size="xs" ariaLabel="Find in" options={['This page', 'All pages']} value={all ? 'All pages' : 'This page'} onChange={(v) => { onChange?.({ all: v === 'All pages' }); setShut(new Set()) }} />}
             <span className="ml-auto flex items-center gap-2">
               <Button iconOnly="chevron-up" aria-label="Previous result" disabled={!hits.length} onClick={onPrevious} className="size-4!"/>
               <Button iconOnly="chevron-down" aria-label="Next result" disabled={!hits.length} onClick={onNext} className="size-4!"/>
@@ -97,7 +102,7 @@ export default function RailFind({
               ...(open(p.id) ? rows.map(row) : []),
             ])
             : hits.map(row)}
-          {!all && <Button variant="text" className="h-auto! self-start border-0! px-1.5! py-0!" onClick={() => onChange?.({ all: true })}>See results on other pages</Button>}
+          {paged && !all && <Button variant="text" className="h-auto! self-start border-0! px-1.5! py-0!" onClick={() => onChange?.({ all: true })}>See results on other pages</Button>}
         </LabeledControlSection>
       )}
     </>

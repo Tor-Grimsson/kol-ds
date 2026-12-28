@@ -2,13 +2,13 @@ import { useLayoutEffect, useRef, useState } from 'react'
 
 const HANDLE = 20
 const HEAD = 52
-const MIN = HANDLE + HEAD
+const TABS = 52
 const FLING = 0.6
 const CLOSE = 48
 const ORDER = ['min', 'half', 'full']
 
 /**
- * PhoneRail — A phone screen's one rail. It lies over the stage and never beside it, so the picture never moves when the
+ * PhoneRail: A phone screen's one rail. It lies over the stage and never beside it, so the picture never moves when the
  * rail does. Three rests: `min` (the handle and the head row, over the app's bottom bar), `half` (45% of the screen) and
  * `full` (up to `top`). A drag on the handle or the head row goes to the nearest rest, a fling to the end; a tap on the
  * handle steps min, half, full, min; a swipe down on the body at its top lowers it. While a ControlSlider in the body is dragged
@@ -16,33 +16,40 @@ const ORDER = ['min', 'half', 'full']
  *
  * @param {'min'|'half'|'full'} [rest='half']      the height
  * @param {Function}            [onRest]           `(rest) => void`, asked for by a drag, a fling, a swipe or the handle
- * @param {ReactNode}           [head]             the head row's controls, such as PhoneButton
+ * @param {ReactNode}           [head]             the head row's controls, such as PhoneButton; unset, no head row, and the tabs show at `min`
  * @param {ReactNode}           [tabs]             the row under the head, not drawn while a catalog is open
  * @param {ReactNode}           [catalog=null]     takes the body and the full height, such as PhoneCatalog
  * @param {Function}            [onCloseCatalog]   a swipe down closes the catalog
  * @param {number|Object}       [top]              where `full` ends: px from the screen's top, or a ref (PhoneTopBar's)
+ *                                                 `'safe'`, just under the status band, for a window over a list screen
+ * @param {number|Object}       [half]             where `half` begins: px from the screen's top, or a ref to the part it rests under; unset, 45% of the screen
  * @param {number}              [bottomClear=91]   what `min` leaves for the app's bottom bar
  * @param {string}              [label='Settings'] the rail's name
  * @param {ReactNode}           [children]         the body
  */
-export default function PhoneRail({ rest = 'half', onRest, head, tabs, catalog = null, onCloseCatalog, top, bottomClear = 91, label = 'Settings', children }) {
+export default function PhoneRail({ rest = 'half', onRest, head, tabs, catalog = null, onCloseCatalog, top, half, bottomClear = 91, label = 'Settings', children }) {
+  const MIN = HANDLE + (head != null ? HEAD : tabs ? TABS : 0)
   const at = catalog ? 'full' : rest
   const [drag, setDrag] = useState(null)
   const [, setSize] = useState(0)
   const ref = useRef(null)
   const frameRef = useRef(null)
   const bodyRef = useRef(null)
+  const safeRef = useRef(null)
+  const safeTopRef = useRef(null)
   const d = useRef(null)
 
   const frame = () => frameRef.current?.getBoundingClientRect() ?? { top: 0, bottom: window.innerHeight, height: window.innerHeight }
   const topEdge = () => {
     const f = frame()
+    if (top === 'safe') return f.top + (safeTopRef.current?.offsetHeight ?? 0)
     if (typeof top === 'number') return f.top + top
     return top?.current ? top.current.getBoundingClientRect().bottom : f.top + 64
   }
   const heightOf = (r) => {
     const f = frame()
-    return r === 'min' ? MIN + bottomClear : r === 'half' ? Math.round(f.height * 0.45) : Math.round(f.bottom - topEdge())
+    const halfTop = typeof half === 'number' ? f.top + half : half?.current ? half.current.getBoundingClientRect().bottom : null
+    return r === 'min' ? MIN + bottomClear + (safeRef.current?.offsetHeight ?? 0) : r === 'half' ? Math.round(halfTop != null ? f.bottom - halfTop : f.height * 0.45) : Math.round(f.bottom - topEdge())
   }
 
   useLayoutEffect(() => {
@@ -127,12 +134,14 @@ export default function PhoneRail({ rest = 'half', onRest, head, tabs, catalog =
   return (
     <>
       <span ref={frameRef} aria-hidden="true" className="pointer-events-none invisible fixed inset-0" />
+      <span ref={safeRef} aria-hidden="true" className="pointer-events-none invisible fixed bottom-0 left-0 h-(--kol-safe-bottom) w-px" />
+      <span ref={safeTopRef} aria-hidden="true" className="pointer-events-none invisible fixed top-0 left-0 h-[calc(var(--kol-safe-top)+8px)] w-px" />
       <section
         ref={ref}
         aria-label={label}
         data-phone-rail={at}
         data-dragging={drag != null ? '' : undefined}
-        className="fixed inset-x-0 bottom-0 z-30 flex flex-col overflow-hidden rounded-t-[16px] bg-surface-secondary shadow-(--kol-shadow-rail-up) has-[[data-slider-drag]]:bg-transparent has-[[data-slider-drag]]:shadow-none"
+        className={`fixed inset-x-0 bottom-0 flex flex-col overflow-hidden rounded-t-[16px] bg-surface-secondary shadow-(--kol-shadow-rail-up) has-[[data-slider-drag]]:bg-transparent has-[[data-slider-drag]]:shadow-none ${catalog ? 'z-50' : 'z-30'}`}
         style={{ height: drag ?? heightOf(at) }}
       >
         <div className="shrink-0 touch-none" {...grab} data-phone-grab>
@@ -140,11 +149,12 @@ export default function PhoneRail({ rest = 'half', onRest, head, tabs, catalog =
             className="flex h-5 w-full items-center justify-center outline-none">
             <span className="h-1 w-9 rounded-full bg-(--kol-fg-24)" />
           </button>
-          <div data-density="phone" className="flex h-[52px] items-center gap-1 px-2" data-phone-head>{head}</div>
+          {head != null && <div data-density="phone" className="flex h-[52px] items-center gap-1 px-2" data-phone-head>{head}</div>}
+          {head == null && tabs && !catalog && <div data-density="phone" className="px-(--kol-phone-margin) pb-2" data-phone-tabs>{tabs}</div>}
         </div>
         <div data-density="phone" className={`flex min-h-0 flex-1 flex-col ${shown ? '' : 'invisible'}`}>
-          {tabs && !catalog && <div className="shrink-0 px-3 pb-2" data-phone-tabs>{tabs}</div>}
-          <div ref={bodyRef} className="min-h-0 flex-1 overflow-y-auto overscroll-contain pb-[max(16px,env(safe-area-inset-bottom))]" data-phone-body>
+          {head != null && tabs && !catalog && <div className="shrink-0 px-3 pb-2" data-phone-tabs>{tabs}</div>}
+          <div ref={bodyRef} className="min-h-0 flex-1 overflow-y-auto overscroll-contain pb-[max(16px,var(--kol-safe-bottom))]" data-phone-body>
             {catalog || children}
           </div>
         </div>

@@ -30,7 +30,7 @@ The real errors from bringing this online, and the fix for each:
 | `ENEEDAUTH` | Token isn't reaching npm at all | Check the secret name is exactly `NPM_TOKEN` and `release.yml` wires `NODE_AUTH_TOKEN` |
 | `pnpm install --frozen-lockfile` fails on the merge run | Version bump didn't refresh `pnpm-lock.yaml` | The Version PR normally updates it; if not, run `pnpm install` locally and commit the lockfile |
 
-**Re-running:** after fixing a token/permission, you don't need a new commit — open the failed run → **Re-run jobs → Re-run failed jobs**. Versions are already bumped and unpublished, so the re-run's `changeset publish` finishes the job.
+**Re-running:** after fixing a token/permission, you don't need a new commit: open the failed run → **Re-run jobs → Re-run failed jobs**. Versions are already bumped and unpublished, so the re-run's `changeset publish` finishes the job.
 
 ## Manual fallback
 
@@ -48,5 +48,5 @@ Skip `version-packages` (and delete the changeset) if you want to publish the cu
 
 ## Maintenance notes
 
-- **The token expires.** Granular tokens have a mandatory expiry — the release will start failing when it lapses. Rotate it (regenerate, re-set the secret).
+- **The token expires.** Granular tokens have a mandatory expiry: the release will start failing when it lapses. Rotate it (regenerate, re-set the secret).
 - **Tighten the token on next rotation.** The current `NPM_TOKEN` also carries Organizations Read/Write (over-scoped). Least-privilege is Packages Read/Write on `@kolkrabbi` + Bypass 2FA, Organizations `No access`.

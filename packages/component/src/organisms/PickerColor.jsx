@@ -8,7 +8,7 @@ import { AlphaStrip, GreyStrip, HueStrip, SBSquare } from './SpectrumControls.js
 import { hexToHsva, hsvaToHex } from '../hooks/colorMath.js'
 import { colorText, parseColor } from '../hooks/colorText.js'
 
-/* taxonomy-ok: organism — composes the SpectrumControls family, MenuDropdown and InputGroup */
+/* taxonomy-ok: organism, composes the SpectrumControls family, MenuDropdown and InputGroup */
 const accent = () => getComputedStyle(document.documentElement).getPropertyValue('--kol-accent-primary').trim().toUpperCase()
 const toHsv = (hex) => hexToHsva(hex) ?? { hue: 0, sat: 0, val: 0 }
 const rgbOf = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16))
@@ -103,7 +103,7 @@ function readCss(text) {
 }
 
 /**
- * PickerColor — Picks one color. The square, the hue, the opacity and its value.
+ * PickerColor: Picks one color. The square, the hue, the opacity and its value.
  *
  * @param {string}    [color]             the hex; unset, the accent
  * @param {number}    [opacity=100]       0 to 100

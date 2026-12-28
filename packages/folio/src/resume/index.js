@@ -1,8 +1,8 @@
 /**
- * @kolkrabbi/kol-folio/resume — the blank resume builder (moved from kol-branding's kol-resume 0.3.0, 2026-12-21); the resume kit: a resume in three treatments, the cover, back, cover letter and portfolio pages,
+ * @kolkrabbi/kol-folio/resume: the blank resume builder (moved from kol-branding's kol-resume 0.3.0, 2026-12-21); the resume kit: a resume in three treatments, the cover, back, cover letter and portfolio pages,
  * the kit preview (A4 and continuous), its options and export. Carried from kol-website apps/record (ResumeKit,
- * 2026-10-28 — *"copy, don't redesign"*), verbatim apart from ONE SEAM: the person. Everything the pages read —
- * bio, jobs, skills, languages, education, contact, letters, portfolio, images — comes through `ResumeProvider`; nobody's
+ * 2026-10-28: *"copy, don't redesign"*), verbatim apart from ONE SEAM: the person. Everything the pages read
+ * (bio, jobs, skills, languages, education, contact, letters, portfolio, images) comes through `ResumeProvider`; nobody's
  * details ship here.
  *
  *   <ResumeProvider person={{ BIO, SKILLS, LANGUAGES }} records={{ WORK, EDUCATION }} contact={BRAND_INFO}
@@ -13,7 +13,7 @@
  *   </ResumeProvider>
  *
  * The pages read the URL (`?lang=` · `?pages=` · `?role=` · `?company=`), so they live under a react-router. The stylesheet
- * is `@kolkrabbi/kol-folio/resume.css` (opt-in — it styles the page for print). Export: `kitExportPlugin` from
+ * is `@kolkrabbi/kol-folio/resume.css` (opt-in: it styles the page for print). Export: `kitExportPlugin` from
  * `@kolkrabbi/kol-folio/resume/vite` (GET /api/export → build, headless Chrome, `pdfunite`); the URL-to-PDF renderer alone is the
  * `kol-resume-pdf` bin.
  */

@@ -13,9 +13,9 @@ import { EASE, DURATION, s } from '@kolkrabbi/kol-component/utilities/motion'
  * Draggable nodes, click to navigate
  *
  * `tagHref(tag)` builds the navigation target when no `onTagClick` is provided
- * (route-decoupled — no hardcoded workshop paths here).
+ * (route-decoupled: no hardcoded workshop paths here).
  *
- * REBUILT (the showcase review W14, 2026-09-30 — user: *"the node graph is fucked, it needs better
+ * REBUILT (the showcase review W14, 2026-09-30, user: *"the node graph is fucked, it needs better
  * gsap and physics. asap."*). What was wrong, and what replaced it:
  *
  *   - ONE SIMULATION. Every hover and every active-tag change wiped the SVG and restarted the
@@ -31,12 +31,12 @@ import { EASE, DURATION, s } from '@kolkrabbi/kol-component/utilities/motion'
  *   - LABELS WHERE THEY HELP. Every node printed its name; now the larger tags carry a label at rest
  *     and the rest show theirs when focused.
  *
- * FILES, ORPHANS AND SETTINGS (2026-10-01 — user ruling: files and orphans beside tags, with filter
+ * FILES, ORPHANS AND SETTINGS (2026-10-01, user ruling: files and orphans beside tags, with filter
  * and display settings; no force controls). The data is kol-search's `indexGraph`:
  *
  *   `files`      a node per tagged doc, joined to its tags (the tags then join through their docs)
  *   `orphans`    a node per doc with no tags
- *   `filter`     text — keeps the nodes it matches
+ *   `filter`     text: keeps the nodes it matches
  *   `labels`     'auto' (the eight biggest tags, the rest on focus) · 'all' · 'none'
  *   `nodeScale` · `linkScale`   multipliers on the drawn radius and the edge width (default 1)
  *

@@ -1,0 +1,18 @@
+.kol-database {
+  color: var(--kol-surface-on-primary);
+  font-family: var(--kol-font-family-sans);
+  font-size: var(--kol-ui-text);
+  line-height: var(--kol-ui-text-lh);
+}
+
+.kol-database-grid .kol-table-wrapper { overflow: visible; }
+.kol-database-grid .kol-table { font-variant-numeric: tabular-nums; }
+.kol-database-grid :is(th, td) { height: var(--kol-rail-row-h); padding: 0 var(--kol-spacing-3); font-family: var(--kol-font-family-sans); vertical-align: middle; white-space: nowrap; }
+.kol-database-grid th { position: sticky; top: 0; background-color: var(--kol-surface-secondary); cursor: pointer; }
+.kol-database-type { font-size: 10px; line-height: 14px; }
+.kol-database-grid td { cursor: default; scroll-margin-top: var(--kol-rail-row-h); }
+.kol-database-grid .kol-table-wrapper.kol-table--simple tbody .kol-table-row { border-bottom: 0; }
+.kol-database-grid tbody tr:nth-child(even) { background-color: var(--kol-ui-field); }
+.kol-database-grid tbody tr:hover { background-color: var(--kol-ui-field-hover); }
+.kol-database-grid tbody td:has([data-lit]) { background-color: var(--kol-accent-tint); }
+.kol-database-grid:focus-visible td:has([data-lit]) { outline: 1px solid var(--kol-accent-primary); outline-offset: -1px; }

@@ -3,17 +3,17 @@ import { IconLoader } from '@kolkrabbi/kol-icons'
 import ModalHeader from './ModalHeader.jsx'
 import ModalShell from './ModalShell.jsx'
 
-/* taxonomy-ok: molecule — ModalHeader (molecule) on ModalShell (molecule) + kol-icons's IconLoader. */
+/* taxonomy-ok: molecule, ModalHeader (molecule) on ModalShell (molecule) + kol-icons's IconLoader. */
 
 /**
- * QuickLookFrame — The preview window. the Finder Quick Look window (user 2026-09-23: *"put them in a container LIKE
+ * QuickLookFrame: The preview window. the Finder Quick Look window (user 2026-09-23: *"put them in a container LIKE
  * FINDER … it just makes everything in the design easier to manage if its wrapped together"*).
- * Every kind sat loose on the scrim with its own chrome — a caption line under a picture, a bar
- * floating over a video, a see-through page — so no two kinds looked like one feature. One
+ * Every kind sat loose on the scrim with its own chrome: a caption line under a picture, a bar
+ * floating over a video, a see-through page, so no two kinds looked like one feature. One
  * opaque window now holds all of them:
  *
  *   header  ‹ › n / N · the file's name · its facts · the kind's actions and the close, right-aligned
- *   body    the media at its own aspect ratio, capped to the viewport — the window hugs it
+ *   body    the media at its own aspect ratio, capped to the viewport: the window hugs it
  *   footer  the transport, when the kind has one (`PlaybackBar docked`)
  *
  * RESIZABLE (user 2026-09-23, Finder's corner): drag the bottom-right corner and the window takes
@@ -25,7 +25,7 @@ import ModalShell from './ModalShell.jsx'
  * @param {ReactNode} meta     facts after the name (size · dimensions · length)
  * @param {ReactNode} actions  the kind's controls, right-aligned in the header
  * @param {Function}  onClose  shows the close control when given
- * @param {Object}    nav      `{ index, total, onPrev, onNext }` — ‹ › and `1 / 2` beside the close,
+ * @param {Object}    nav      `{ index, total, onPrev, onNext }`: ‹ › and `1 / 2` beside the close,
  *                             Finder's, when the window pages through more than one file
  * @param {Object}    size     `{ w, h }` in px, or null for the automatic size
  * @param {Function}  onResize ({ w, h }) => void while the corner is dragged

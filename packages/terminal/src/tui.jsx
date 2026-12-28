@@ -157,6 +157,6 @@ export function Art({ text, label, className = '' }) {
   const lines = String(text).replace(/\s+$/, '').split('\n')
   const cols = Math.max(...lines.map((l) => [...l].length))
   return (
-    <div className="kol-tui-banner-fit"><pre className={`kol-tui-art ${className}`.trim()} role="img" aria-label={label} style={{ '--kol-tui-cols': cols }}>{lines.join('\n')}</pre></div>
+    <div className="kol-tui-banner-fit"><pre className={`kol-tui-art ${className}`.trim()} role="img" aria-label={label} style={{ '--kol-tui-cols': cols }}>{lines.map((l, i) => <span key={i}>{[...l].map((ch, n) => <i key={n}>{ch}</i>)}{'\n'}</span>)}</pre></div>
   )
 }

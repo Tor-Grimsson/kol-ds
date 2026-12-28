@@ -1,15 +1,15 @@
 import { SectionText, TabsRow, Menu, MenuTrigger } from '@kolkrabbi/kol-component'
 
 /**
- * DocumentHeader — A document page's title and navigation row. a document page's header (kol-atlas's tabs header, apps/document 2026-10-31): the title as SectionText
- * `variant="document"` (headline only — user: *"this without section header is how atlas does it"*), then ONE navigation
+ * DocumentHeader: A document page's title and navigation row. a document page's header (kol-atlas's tabs header, apps/document 2026-10-31): the title as SectionText
+ * `variant="document"` (headline only: user: *"this without section header is how atlas does it"*), then ONE navigation
  * row under a fg-12 rule: TabsRow for the plain tabs, the groups as Menus at its right end. Layout carried from the hand-
  * written header it replaced: `.kol-page` inset with no bottom pad, 16 between title and row, 24 between the row's parts.
  *
  * @param {ReactNode} title     the headline (the client's name)
  * @param {ReactNode} [eyebrow] · [lede]  passed through to SectionText; off by default
  * @param {Array}     tabs      TabsRow tabs `[{ id, label }]` · `value` · `onChange(id)`
- * @param {Array}     menus     `[{ label, items, current }]` — `items` are Menu rows; `current` holds the trigger pressed
+ * @param {Array}     menus     `[{ label, items, current }]`: `items` are Menu rows; `current` holds the trigger pressed
  *                              (one of its pages is open)
  * @param {string}    [className]  extra classes on the block
  */

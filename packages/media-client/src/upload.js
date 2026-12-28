@@ -1,5 +1,5 @@
 /**
- * prepareUpload — one dropped file → the objects to put (upload-dialog-optimise-and-keep-originals,
+ * prepareUpload: one dropped file → the objects to put (upload-dialog-optimise-and-keep-originals,
  * kol-website 2026-10-09). kol-client-olina's recipe (`apps/media/src/lib/upload.js`, studio16's
  * img-web-batch.sh on a canvas), lifted when a second consumer arrived, as
  * `docs/documentation/04-compositions/15-media-uploads.md` said it would be.
@@ -34,13 +34,13 @@ const splitName = (name) => {
   return i > 0 ? [name.slice(0, i), name.slice(i + 1)] : [name, '']
 }
 
-/** `*HERO.png` → `hero.png` — slugged, extension kept. */
+/** `*HERO.png` → `hero.png`: slugged, extension kept. */
 export const cleanName = (name) => {
   const [base, ext] = splitName(name)
   return (slug(base) || 'file') + (ext ? `.${slug(ext)}` : '')
 }
 
-/** Would `prepareUpload` re-encode this file? Cheap — the type only; ask the question when any file says yes. */
+/** Would `prepareUpload` re-encode this file? Cheap: the type only; ask the question when any file says yes. */
 export const isOptimisable = (file) => RASTER.test(file?.type ?? '')
 
 const hasAlpha = (ctx, w, h) => {
@@ -127,7 +127,7 @@ export async function videoThumb(file) {
  *   folder         '' or 'a/b' (slashes trimmed)
  *   optimise       re-encode a still to its web copy (default true); off = the file as is
  *   keepOriginals  with a web copy, also put the untouched file at `<folder>/original/<name>`
- * A file nothing is done to — not a still, already web-sized, undecodable, or `optimise` off — is
+ * A file nothing is done to (not a still, already web-sized, undecodable, or `optimise` off) is
  * one object under its clean name; a video carries `thumb`.
  */
 export async function prepareUpload(file, { folder = '', optimise = true, keepOriginals = true } = {}) {

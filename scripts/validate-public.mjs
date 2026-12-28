@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /**
- * validate-public.mjs — every file in the root `public/` is loaded by something (pnpm validate:public).
+ * validate-public.mjs: every file in the root `public/` is loaded by something (pnpm validate:public).
  *
  * plan-2026-12-03-public-folder W4.1: `public/` had grown to 41 MB of hand copies and pictures nothing loaded,
  * because nothing checked it. A file passes when its served path (`/samples/photos/tt-01.jpg`) or its repo path
- * (`public/samples/photos/tt-01.jpg`) appears in code under apps, packages, showcase or scripts, or in another
+ * (`public/samples/photos/tt-01.jpg`) appears in code under apps, packages or scripts, or in another
  * public text file (a manifest loads its icons). Template paths count: `/previews/modules/${id}.webp` loads
  * every file it can match.
  *
@@ -39,7 +39,7 @@ const walk = (dir, out = []) => {
   return out
 }
 
-const sources = ['apps', 'packages', 'showcase', 'scripts', 'public'].flatMap((d) => walk(join(ROOT, d)))
+const sources = ['apps', 'packages', 'scripts', 'public'].flatMap((d) => walk(join(ROOT, d)))
   .filter((p) => CODE_EXT.has(extname(p)) && relative(ROOT, p) !== SELF)
 const corpus = sources.map((p) => ({ p: relative(ROOT, p), text: readFileSync(p, 'utf8') }))
 

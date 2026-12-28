@@ -5,7 +5,7 @@ const today = () => new Date().toISOString().slice(0, 10)
 /** The body a new note starts from. */
 export const starterBody = (title) => joinFrontmatter([['title', title], ['date', today()], ['tags', []]], `\n# ${title}\n\n`)
 
-/** THE BLANK NOTE (apps review 2026-09-29 — the user: *"you open it and start writing, then you decide
+/** THE BLANK NOTE (apps review 2026-09-29, the user: *"you open it and start writing, then you decide
  * what you want to do with it"*). The `open` value that means "a new note, not saved yet", and the
  * body it starts from: the frontmatter fields, empty, and nothing else. */
 export const NEW_NOTE = '+new'

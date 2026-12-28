@@ -16,7 +16,7 @@ function PhoneEmpty({ small, icon, iconSize = 90, title, description, className 
 }
 
 /**
- * EmptyState — What a page shows when it is empty. What a page, list or rail shows when it has nothing yet.
+ * EmptyState: What a page shows when it is empty. What a page, list or rail shows when it has nothing yet.
  *
  * @param {'phone'|'phone-sm'} [size]  a phone screen's: a large icon with no tile over the title, 17 or 13, and a `description` that may be a list of lines
  * @param {string}    [icon]         one of your icons, drawn on a tile above the title

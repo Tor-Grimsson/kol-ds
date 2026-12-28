@@ -2,9 +2,10 @@ import ButtonBase from '../atoms/ButtonBase.jsx'
 import IconGlyph from '../utilities/IconGlyph.jsx'
 
 /**
- * TreeRow — One row of a tree. Its icon, its name, a count, and the arrow that opens its children.
+ * TreeRow: One row of a tree. Its icon, its name, a count, and the arrow that opens its children.
  *
  * The arrow stands beside the pressed area, so a row is picked without opening it. Tree draws these rows from a list.
+ * The arrow stands 8 before the icon at every depth. A Rail's groups that fold, two levels at most, are a NavGroup.
  *
  * @param {ReactNode}           label             the name
  * @param {string|ReactNode}    [icon]            an icon before the name, by name or your own at 16
@@ -31,6 +32,8 @@ export const TREE_ROW = {
   lg: { h: 'h-10', icon: 20, gap: 'gap-3', lead: 'var(--kol-spacing-3)' },
 }
 
+const OUT = 'ml-[calc(var(--kol-rail-row-out,0px)*-1)] w-[calc(100%+var(--kol-rail-row-out,0px)+var(--kol-rail-row-out-end,0px))]'
+
 export default function TreeRow({ size, icon, label, count, active = false, expanded, onToggle, depth = 0, tree = false, href, linkComponent, onClick, leading, trailing, dimmed = false, disabled = false, className = '', style, list, variant, open, ...rest }) {
   const branch = expanded !== undefined
   const slot = tree || branch
@@ -38,6 +41,10 @@ export default function TreeRow({ size, icon, label, count, active = false, expa
   const S = TREE_ROW[key] ?? TREE_ROW.xs
   const indent = style?.paddingLeft ?? `calc(${leading != null ? '28px' : S.lead} + ${depth} * var(--kol-spacing-6))`
   const arrow = branch && onToggle
+  const hangs = style?.paddingLeft == null
+  const width = hangs ? OUT : 'w-full'
+  const alone = !arrow && leading == null
+  const chevron = <IconGlyph name="chevron-right" className={`kol-tree-row-chevron ${expanded ? 'rotate-90' : ''}`} />
   const faded = dimmed ? 'opacity-40' : ''
   const row = (
     <ButtonBase
@@ -48,13 +55,13 @@ export default function TreeRow({ size, icon, label, count, active = false, expa
       aria-current={active || undefined}
       aria-expanded={branch && !arrow ? expanded : undefined}
       onClick={onClick ?? (branch ? onToggle : undefined)}
-      className={`kol-tree-row kol-tree-row--list kol-tree-row--list-${key} kol-tree-row--kolbox${active ? ' is-active' : ''} relative flex w-full min-w-0 shrink-0 items-center ${S.h} ${S.gap} pr-2 text-left ${className}`.trim()}
+      className={`kol-tree-row kol-tree-row--list kol-tree-row--list-${key} kol-tree-row--kolbox${active ? ' is-active' : ''} relative flex ${alone ? width : 'w-full'} min-w-0 shrink-0 items-center ${S.h} ${S.gap} pr-2 text-left ${className}`.trim()}
       style={{ ...style, paddingLeft: indent }}
       {...rest}
     >
       {slot ? (
-        <span className={`relative h-4 w-9 shrink-0 ${faded}`}>
-          {branch && !arrow && <IconGlyph name="chevron-right" className={`kol-tree-row-chevron absolute top-0.5 left-0 ${expanded ? 'rotate-90' : ''}`} />}
+        <span className={`relative h-4 w-9 shrink-0 ${hangs && !icon ? 'in-[.kol-section--rail]:w-3' : ''} ${faded}`}>
+          {branch && !arrow && <span className="absolute top-0.5 left-0 flex">{chevron}</span>}
           {typeof icon === 'string' ? <IconGlyph name={icon} className="kol-tree-row-type absolute top-0 right-0" /> : icon && <span className="absolute top-0 right-0 flex size-4 overflow-hidden rounded-(--kol-radius-4)">{icon}</span>}
         </span>
       ) : typeof icon === 'string' ? <IconGlyph name={icon} size={S.icon} className={`kol-tree-row-type ${faded}`} /> : icon}
@@ -63,9 +70,9 @@ export default function TreeRow({ size, icon, label, count, active = false, expa
       {trailing}
     </ButtonBase>
   )
-  if (!arrow && leading == null) return row
+  if (alone) return row
   return (
-    <div className="kol-tree-row-line relative flex w-full min-w-0 shrink-0">
+    <div className={`kol-tree-row-line relative flex ${width} min-w-0 shrink-0`}>
       {row}
       {arrow && (
         <span className={`pointer-events-none absolute inset-y-0 flex items-center ${faded}`} style={{ left: indent }}>
@@ -76,7 +83,7 @@ export default function TreeRow({ size, icon, label, count, active = false, expa
             onDoubleClick={(e) => e.stopPropagation()}
             className="kol-tree-row-toggle pointer-events-auto relative -left-1 flex size-5 items-center justify-center"
           >
-            <IconGlyph name="chevron-right" className={`kol-tree-row-chevron ${expanded ? 'rotate-90' : ''}`} />
+            {chevron}
           </ButtonBase>
         </span>
       )}

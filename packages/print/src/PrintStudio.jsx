@@ -3,25 +3,25 @@ import { Button, MenuDropdown, Input, Textarea } from '@kolkrabbi/kol-component'
 import { flow, frontmatter, paginateInDocument, printHtml, footLine, toDocxBlob, toMarkdown } from './index.js'
 
 /**
- * PrintStudio — markdown to print, in the page: pick a layout, write or paste the document, see the A4 sheets, and take it
- * away as PDF, DOCX or MD (PdfToolsFromStudio, 2026-10-28 — user: *"we have a bunch of stationery, we would like to connect
+ * PrintStudio: markdown to print, in the page: pick a layout, write or paste the document, see the A4 sheets, and take it
+ * away as PDF, DOCX or MD (PdfToolsFromStudio, 2026-10-28, user: *"we have a bunch of stationery, we would like to connect
  * those together with the package"*). A tool: drop it into an app's Hub page or a site's page.
  *
- * The engine is `@kolkrabbi/kol-print` — the same flow and pagination the `kol-print` CLI runs in headless Chrome, here run
+ * The engine is `@kolkrabbi/kol-print`: the same flow and pagination the `kol-print` CLI runs in headless Chrome, here run
  * in this browser, so a sheet on screen is the sheet the CLI prints. PDF is the browser's own print of the sheets (a hidden
  * frame, A4, no margins); DOCX is built in the page (`docx`); MD is the source under the export frontmatter.
  *
  * Two kinds of layout share the picker: **Document** (kol-print's: the studio's header, the parties block, numbered
- * sections, kv tables, footnotes, the ✋ 🅿️ 📍 marks — paginated from the markdown) and the app's **templates** — finished
+ * sections, kv tables, footnotes, the ✋ 🅿️ 📍 marks, paginated from the markdown) and the app's **templates**, finished
  * A4 boards (the stationery: letters, invoices, agreements), shown and printed as they are.
  *
- * @param {Object}   studio         `{ studio, designer, address, contacts }` — the sheet's header and the parties block (the
+ * @param {Object}   studio         `{ studio, designer, address, contacts }`: the sheet's header and the parties block (the
  *                                  caller's: the package ships no studio's details)
  * @param {string}   logoSvg        the header's logo markup (the sheets)
  * @param {string}   logoPngUrl     the header's logo as a PNG url (the DOCX)
- * @param {Object}   meta           the project — `{ project, slug, client, contact?, site?, dates }`, editable on the page
+ * @param {Object}   meta           the project: `{ project, slug, client, contact?, site?, dates }`, editable on the page
  * @param {string}   markdown       the starting document (kol-docs markdown, frontmatter `title`)
- * @param {Array}    templates      `[{ id, label, sheets: [html] }]` — finished A4 boards (1190 × 1684), printed as they are
+ * @param {Array}    templates      `[{ id, label, sheets: [html] }]`, finished A4 boards (1190 × 1684), printed as they are
  */
 const ZOOM = 0.42
 const sheetBody = (h) => {

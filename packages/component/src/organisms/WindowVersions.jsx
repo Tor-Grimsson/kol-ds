@@ -1,9 +1,9 @@
 import Button from '../atoms/Button.jsx'
 import { ModalDialog } from '../molecules/Modal.jsx'
 
-/* taxonomy-ok: organism — composes ModalDialog and Button rows */
+/* taxonomy-ok: organism, composes ModalDialog and Button rows */
 /**
- * WindowVersions — A file's version history window. a file's Version history window, from kol-fxr's `editor/files/Autosave.jsx` (kol-ds-ui
+ * WindowVersions: A file's version history window. a file's Version history window, from kol-fxr's `editor/files/Autosave.jsx` (kol-ds-ui
  * plan-2026-12-09-fxr-forks-home 3.16): the kept versions newest first, each its picture, name and age with Restore;
  * a line while the file was never saved, another while it has no versions yet; Close. The versions are the host's
  * (kol-fxr keeps them, one every few minutes, and puts a restored one back on its canvas, rack or page).

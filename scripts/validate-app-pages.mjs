@@ -1,14 +1,19 @@
 #!/usr/bin/env node
 /**
- * validate-app-pages.mjs — every place in an app has its page (pnpm validate:app-pages, plan-2026-12-15-one-search W6).
+ * validate-app-pages.mjs: every place in an app has its page (pnpm validate:app-pages, plan-2026-12-15-one-search W6).
  *
- * Reads the places an app's switcher lists (chess's SCREENS, Folio's own places and the demo's host pages) and fails on one
+ * Reads the places an app's switcher lists (Folio's own places and the demo's host pages) and fails on one
  * with no row in docs/documentation/09-apps/INDEX.md. Every page there has the app page's sections
  * (.kol/docs-framework/02-archetypes.md), and a page in another repo is there when that repo is on this machine.
+ *
+ * The written pages an app draws from the markdown in its own `src/docs` (plan-2026-12-27-chess-one-app 8.1): each has a title, and
+ * every link, picture and `block` in it resolves. Pages are the files by name without their number, pictures are
+ * `src/docs/_assets`, and the blocks are the names in the app's `src/docs/blocks.jsx`.
  */
 import { readFileSync, readdirSync, existsSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { unresolvedForms } from '../packages/framework/src/markdownForms.js'
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..')
 const DOCS = join(REPO, 'docs/documentation/09-apps')
@@ -18,7 +23,6 @@ const labels = (text, re) => [...text.matchAll(re)].map((m) => m[1])
 const PLACE = /\{ id: '[^']+', icon: '[^']+', label: '([^']+)'/g
 
 const places = {
-  Chess: labels(read('apps/chess/src/screens/Frame.jsx').match(/SCREENS = \[([\s\S]*?)\n\]/)[1], /label: '([^']+)'/g),
   Folio: ['Home', 'Settings', ...['packages/folio/src/features.js', 'packages/folio/src/Folio.jsx', 'apps/folio/src/fixture/pages.jsx'].flatMap((p) => labels(read(p), PLACE))],
 }
 
@@ -46,5 +50,22 @@ for (const path of labels(index, /`(kol-[a-z-]+\/docs\/[^`]+)`/g)) {
   if (existsSync(root) && !existsSync(join(REPO, '..', path))) errors.push(`${path}: not there`)
 }
 
+let written = 0
+for (const app of readdirSync(join(REPO, 'apps')).filter((a) => existsSync(join(REPO, 'apps', a, 'src/docs')))) {
+  const root = join(REPO, 'apps', app, 'src/docs')
+  const files = readdirSync(root, { recursive: true }).filter((f) => f.endsWith('.md'))
+  const names = new Set(files.map((f) => f.split('/').pop().slice(0, -3).replace(/^\d+-/, '')))
+  const pictures = new Set(existsSync(join(root, '_assets')) ? readdirSync(join(root, '_assets')) : [])
+  const map = existsSync(join(root, 'blocks.jsx')) ? readFileSync(join(root, 'blocks.jsx'), 'utf8').match(/BLOCKS = \{([\s\S]*?)\n\}/)[1] : ''
+  const blocks = Object.fromEntries(labels(map, /^  '?([\w-]+)'?:/gm).map((name) => [name, true]))
+  const resolve = ({ name, embed }) => (embed ? pictures.has(name) : !name || names.has(name))
+  for (const f of files) {
+    written += 1
+    const text = readFileSync(join(root, f), 'utf8')
+    if (!/^---\n[\s\S]*?^title: ./m.test(text)) errors.push(`apps/${app}/src/docs/${f}: no title in its head`)
+    for (const form of unresolvedForms(text.replace(/^---\n[\s\S]*?\n---\n/, ''), { resolve, blocks })) errors.push(`apps/${app}/src/docs/${f}: ${form.raw ?? `block ${form.name}`} resolves to nothing`)
+  }
+}
+
 if (errors.length) { console.error(`app-pages: ${errors.length} violations\n${errors.map((e) => `  ${e}`).join('\n')}`); process.exit(1) }
-console.log(`app-pages: ${pages} pages, every place has one`)
+console.log(`app-pages: ${pages} pages, every place has one; ${written} written pages, every link, picture and block resolves`)

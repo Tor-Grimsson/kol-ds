@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * validate-step-word.mjs — one word for a step of a scale (pnpm validate:step-word).
+ * validate-step-word.mjs: one word for a step of a scale (pnpm validate:step-word).
  *
  * The law (user, 2026-12-08: *"Ive raised this before, I hate when we dont agree on words and what
  * they mean."*). A position on a scale (a control's size, an ink, a corner) is a STEP. The other
@@ -10,7 +10,7 @@
  * THE RULE
  *
  *   S1  The word does not appear in code, comments or the living docs: packages, scripts,
- *       showcase/src, apps and docs/documentation. History keeps it (CHANGELOG.md, docs/operations,
+ *       apps and docs/documentation. History keeps it (CHANGELOG.md, docs/operations,
  *       .kol), and so do fixtures. The four retiring aliases (`--kol-` + word + `-xs|sm|md|lg`) pass
  *       while they are on the retirement ledger.
  *
@@ -46,7 +46,7 @@ function walk(dir, out = []) {
   return out
 }
 const errors = []
-const files = ['packages', 'scripts', 'showcase/src', 'apps', 'docs/documentation'].flatMap((d) => walk(join(ROOT, d)))
+const files = ['packages', 'scripts', 'apps', 'docs/documentation'].flatMap((d) => walk(join(ROOT, d)))
 for (const f of files) readFileSync(f, 'utf8').split('\n').forEach((line, i) => {
   if (bad(line)) errors.push(`  S1  ${relative(ROOT, f)}:${i + 1}  ${line.trim().slice(0, 110)}`)
 })

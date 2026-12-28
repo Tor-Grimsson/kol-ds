@@ -2,7 +2,7 @@ import { ToggleGroup, MenuDropdown, Menu } from '@kolkrabbi/kol-component'
 
 /* taxonomy-ok: molecule, a listing's controls: its filters, its order and grid or list, as data */
 /**
- * BrowseControls — A listing's filters, order and view. the one set of browse controls (plan-2026-12-15-browse-alignment
+ * BrowseControls: A listing's filters, order and view. the one set of browse controls (plan-2026-12-15-browse-alignment
  * 1.1): a filled MenuDropdown per filter, the sort MenuDropdown with its "Sort by" and "Order" groups, then the grid or list
  * switch as joined icons. Data only: the look is KOL's, the same on every page, so it takes no size, tone or variant.
  * An absent `filters`, `sort` or `onView` draws nothing in its place; with none of them it draws nothing.
@@ -44,7 +44,7 @@ export function BrowseControls({ filters = [], sort, view = 'grid', onView }) {
 }
 
 /**
- * BrowseBar — A listing's 24 row. the row over a listing (1.1): the `lead` (Trash's tabs) or the `count` at the left,
+ * BrowseBar: A listing's 24 row. the row over a listing (1.1): the `lead` (Trash's tabs) or the `count` at the left,
  * `BrowseControls` at the right. `children` come after the controls (a host's own, until it hands them as data).
  *
  *   <BrowseBar count="12 books" filters={…} sort={…} view={view} onView={setView} />

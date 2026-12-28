@@ -18,4 +18,4 @@ One set, drawn on a 24px grid, loaded by name.
 <IconLoader name="search" size={16} />
 ```
 
-A dead name renders nothing — the loader never guesses.
+A dead name renders nothing: the loader never guesses.

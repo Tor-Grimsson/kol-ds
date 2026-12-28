@@ -34,7 +34,7 @@ The [60-30-10 rule](https://www.livingetc.com/advice/is-the-60-30-10-rule-outdat
 
 Percentages break as soon as the format changes: on an app icon or a story the brand colour covers most of the area. Write the rule as an occasion instead. Uber uses its blue "sparingly", and Slack gives each core colour a job.
 
-> Use only one colour in any screenful. — Glasgow City Council's web guide
+> Use only one colour in any screenful. Glasgow City Council's web guide
 
 ![[fd-proportion.svg|The heuristic, and Uber's palette as measured]]
 ![[bg-uber-quickguide-p06.png|[Uber](https://brand.uber.com/): secondary colours and how much each gets]]
@@ -176,7 +176,7 @@ The breaks that worked were total, and the brand held them.
 | Liquid Death | Heavy-metal packaging against wellness water |
 | [PayPal](https://www.creativereview.co.uk/paypal-branding-identity-pentagram), 2024 | An incumbent demoting its own blue to an accent, with a black wordmark |
 
-> Our iconic Klarna Pink is going nowhere. — [Klarna, 2024](https://us.fashionnetwork.com/news/Klarna-reveals-evolved-brand-messaging,1602633.html)
+> Our iconic Klarna Pink is going nowhere. [Klarna, 2024](https://us.fashionnetwork.com/news/Klarna-reveals-evolved-brand-messaging,1602633.html)
 
 The winners changed colour and type together and held the change for years. The counter-case is Tropicana's 2009 packaging, which dropped every familiar cue, lost about a fifth of its sales in two months and was reverted.
 
@@ -198,7 +198,7 @@ The winners changed colour and type together and held the change for years. The 
 
 Luxury fashion stripped its wordmarks to plain sans between 2012 and 2018, a move [nicknamed "blanding"](https://www.theindustry.fashion/2018-farewell-to-the-year-of-the-rebland/). It is now reversing: Burberry returned to a serif and its knight in 2023.
 
-> A management mistake. — Peter Saville, on the replacement of his 2018 Burberry identity, [Dezeen](https://www.dezeen.com/2025/06/13/burberry-logo-redesign-irresponsible-peter-saville/)
+> A management mistake. Peter Saville, on the replacement of his 2018 Burberry identity, [Dezeen](https://www.dezeen.com/2025/06/13/burberry-logo-redesign-irresponsible-peter-saville/)
 
 Tech has its own version, the startup minimalism of the late 2010s, and its own reversal: serif companions now appear in about one tech brand in six, for editorial voice. The newest additions are pixel type, like Vercel's Geist Pixel, and identities built for motion first. A design studio paired with a type foundry now makes most custom typefaces: OpenAI with Dinamo, PayPal with Lineto, the Rijksmuseum with Bold Monday.
 

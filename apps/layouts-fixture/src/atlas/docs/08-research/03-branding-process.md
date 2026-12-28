@@ -24,15 +24,15 @@ Nine projects show it, from a payments network to a band, read across ten steps:
 
 Every brief started with something that changed in the business, and the old identity could not carry it. Airbnb had outgrown a logo a founder drew in a few hours. Mailchimp had launched dozens of new products that did not sell on its email reputation. Mastercard was turning from a card company into a digital payments company. The Guardian had to cut its printing costs. The Whitney was moving to a new building.
 
-> Credibility in email marketing wasn't translating elsewhere. — [COLLINS](https://www.wearecollins.com/work/mailchimp), on Mailchimp
+> Credibility in email marketing wasn't translating elsewhere. [COLLINS](https://www.wearecollins.com/work/mailchimp), on Mailchimp
 
 Briefs also grow once the work starts. Burger King's was about showing off the quality of its food, and the team was first asked to reuse the existing assets. The audit showed they could not, and it became a full rebrand. The Guardian's print-cost decision became a redesign of the paper, the site, the apps and the masthead.
 
-> It didn't start out as a rebrand brief. — Lisa Smith, [Jones Knowles Ritchie](https://www.underconsideration.com/brandnew/wp/wp-content/uploads/2021/02/BN_Podcast_Transcript_Ep_019.pdf), on Burger King
+> It didn't start out as a rebrand brief. Lisa Smith, [Jones Knowles Ritchie](https://www.underconsideration.com/brandnew/wp/wp-content/uploads/2021/02/BN_Podcast_Transcript_Ep_019.pdf), on Burger King
 
 Without a client, the brief is the founder's stance. Liquid Death's founder wrote his own after a client turned down his idea, and since there was no money for ads, the product itself had to be shareable. Radiohead's brief was one sentence from the singer to an art-school friend.
 
-> Our record sleeves are shit, do you want to come and have a go? — Thom Yorke to [Stanley Donwood](https://www.theguardian.com/artanddesign/2025/aug/07/stanley-donwood-interview-radiohead-thom-yorke-art-oxford)
+> Our record sleeves are shit, do you want to come and have a go? Thom Yorke to [Stanley Donwood](https://www.theguardian.com/artanddesign/2025/aug/07/stanley-donwood-interview-radiohead-thom-yorke-art-oxford)
 
 ![[bp-mastercard-logo-timeline.png|[Mastercard](https://www.mastercard.com/): fifty years of the logo, the starting point]]
 ![[bp-whitney-before-after.png|[Whitney](https://whitney.org/): the previous wordmark, and the W that replaced it]]
@@ -51,7 +51,7 @@ The insight that came out was always one sentence, and often it was already sitt
 | The Guardian | Readers find stories by topic, not by how the newsroom is organised |
 | Liquid Death | The funniest marketing belongs to junk food, while healthy brands lecture |
 
-> It would be much easier to present the history of art as a simplistic line, but that's not the Whitney. — Donna De Salvo, chief curator, in the [studio's essay](http://web.archive.org/web/20170217064852/http://www.jetset.nl/archive/whitney-museum-identity)
+> It would be much easier to present the history of art as a simplistic line, but that's not the Whitney. Donna De Salvo, chief curator, in the [studio's essay](http://web.archive.org/web/20170217064852/http://www.jetset.nl/archive/whitney-museum-identity)
 
 Two projects skipped research. Liquid Death tested a fake product instead: a can render and a cheap commercial, posted before the product existed, which built a following of tens of thousands. Radiohead's eras start from an image or an accident.
 
@@ -77,7 +77,7 @@ Nobody publishes a ranked list of audiences, but most name a second, practical a
 
 Personality is stated as a tension between two qualities. Mailchimp is "a precise balance between the sophisticated and the surreal". The Guardian is serious and also witty. Mother is serious about clients' work and never about itself. Burger King wrote four principles and judged every design against them: mouthwatering, big and bold, playfully irreverent, proudly true.
 
-> We don't actually take ourselves seriously. — [Liquid Death](https://liquiddeath.com/pages/faq)
+> We don't actually take ourselves seriously. [Liquid Death](https://liquiddeath.com/pages/faq)
 
 ![[bp-liquid-death-can-sparkling.png|[Liquid Death](https://liquiddeath.com/): water dressed as beer]]
 ![[bp-mailchimp-outsider-art.png|[Mailchimp](https://mailchimp.com/): the outsider-art board, sophisticated and surreal]]
@@ -117,7 +117,7 @@ Naming rules are the part of voice that does get written down. Mailchimp fixes i
 
 Existing equity was kept more often than it was thrown out. Burger King went back to its bun logos from 1969 and 1994. Mastercard kept its two circles and dropped everything around them, and in 2019 dropped the name too. Mailchimp simplified its chimp, Freddie, rather than replacing him. The Guardian kept its body typeface from 2005. Airbnb is the one clean break, and it could break because there was no designed brand to keep.
 
-> We didn't see these changes going backwards, but going inwards. — Rafael Abreu, [Burger King](https://www.underconsideration.com/brandnew/wp/wp-content/uploads/2021/02/BN_Podcast_Transcript_Ep_019.pdf)
+> We didn't see these changes going backwards, but going inwards. Rafael Abreu, [Burger King](https://www.underconsideration.com/brandnew/wp/wp-content/uploads/2021/02/BN_Podcast_Transcript_Ep_019.pdf)
 
 ![[bp-burger-king-logo-before-after.png|[Burger King](https://www.bk.com/): back to the bun]]
 ![[bp-mastercard-before-after.png|[Mastercard](https://www.mastercard.com/): the two circles, kept]]
@@ -171,7 +171,7 @@ Mood is described in the makers' own adjectives, and almost never in a published
 
 Mood is often built from a contradiction. Liquid Death's metal menace is undercut by the harmless subject. Mother crosses a warm family home with a raw warehouse. The Guardian lifts serious black and white with colour and wit. Burger King's makers push back on the reading that their look is 1970s nostalgia: it is the colours of the food.
 
-> Don't be scared, it's just water. — [Liquid Death](https://liquiddeath.com/)
+> Don't be scared, it's just water. [Liquid Death](https://liquiddeath.com/)
 
 ![[bp-mother-biscuit-building.jpg|[Mother](https://www.motherlondon.com/): a family home in a raw warehouse]]
 ![[bp-mailchimp-memory-marker.png|[Mailchimp](https://mailchimp.com/): a COLLINS sketch board]]
@@ -202,7 +202,7 @@ Seven of the nine have no public brand guide. The two that do, publish for outsi
 
 The rules that are quoted are few and short. The Whitney: the name in the upper left, in capitals, one weight, black on white. Mailchimp: always pair the name with Freddie, never alter the files. Radiohead's rules are about process: no undo on OK Computer, a new medium each album.
 
-> Very hard to do bad design out of. — Jones Knowles Ritchie, on the [Burger King system](https://www.underconsideration.com/brandnew/wp/wp-content/uploads/2021/02/BN_Podcast_Transcript_Ep_019.pdf)
+> Very hard to do bad design out of. Jones Knowles Ritchie, on the [Burger King system](https://www.underconsideration.com/brandnew/wp/wp-content/uploads/2021/02/BN_Podcast_Transcript_Ep_019.pdf)
 
 ![[bp-mastercard-guide-top-five.png|[Mastercard](https://brand.mastercard.com/content/dam/mccom/brandcenter/assets/mc_brandmark_guidelines_v8,1.pdf) guide: the top five things]]
 ![[bp-mastercard-guide-mistakes.png|[Mastercard](https://brand.mastercard.com/content/dam/mccom/brandcenter/assets/mc_brandmark_guidelines_v8,1.pdf) guide: twelve common mistakes]]
@@ -212,9 +212,9 @@ The rules that are quoted are few and short. The Whitney: the name in the upper 
 
 Most projects drew a hostile reading somewhere. Most recovered. Airbnb's Bélo was mocked within a day, and it is unchanged today. Liquid Death was called the stupidest branding of 2019, and then brand of the year. The Whitney won a [D&AD](https://www.dandad.org/) pencil and was called a logo that goes nowhere. Mastercard's was judged not groundbreaking, but done right.
 
-> Not groundbreaking, but it gets the job done, and done right. — [Brand New](https://www.underconsideration.com/brandnew/archives/new_logo_and_identity_for_mastercard_by_pentagram.php), on Mastercard
+> Not groundbreaking, but it gets the job done, and done right. [Brand New](https://www.underconsideration.com/brandnew/archives/new_logo_and_identity_for_mastercard_by_pentagram.php), on Mastercard
 
-> The Whitney Museum's new logo goes nowhere. — [Hyperallergic](https://hyperallergic.com/the-whitney-museums-new-logo-goes-nowhere/)
+> The Whitney Museum's new logo goes nowhere. [Hyperallergic](https://hyperallergic.com/the-whitney-museums-new-logo-goes-nowhere/)
 
 ![[bp-airbnb-reactions.png|[Airbnb](https://www.airbnb.com/): the first day's reactions]]
 ![[bp-whitney-buttons.jpg|[Whitney](https://whitney.org/): the W that "goes nowhere", on buttons]]

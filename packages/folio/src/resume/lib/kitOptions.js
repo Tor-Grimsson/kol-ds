@@ -1,10 +1,10 @@
 /**
- * Kit export options — which sections compile into the PDF, plus the Role /
+ * Kit export options: which sections compile into the PDF, plus the Role /
  * Company the cover letter is addressed to.
  *
  * They live in the URL (`?pages=…&role=…&company=…`) rather than React state
  * because the headless export loads the preview route in a fresh browser
- * (scripts/export-kit.sh) — anything not in the URL doesn't survive the trip.
+ * (scripts/export-kit.sh): anything not in the URL doesn't survive the trip.
  * This module is the single place the param names and defaults are spelled.
  */
 

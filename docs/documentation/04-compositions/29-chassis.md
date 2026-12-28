@@ -3,7 +3,7 @@ title: Chassis
 type: reference
 status: active
 created: 2026-12-15
-updated: 2026-12-25
+updated: 2026-12-28
 description: The app frame that began in fxr
 aliases:
   - chassis
@@ -18,11 +18,13 @@ sources:
   - packages/shell/src/CatalogHome.jsx
   - packages/shell/src/CatalogPage.jsx
   - packages/shell/src/ToolRail.jsx
+  - packages/shell/src/OutputFrame.jsx
   - packages/shell/src/HubSettingsRail.jsx
 tags:
   - domain/compositions
   - domain/app-shell
 related:
+  - "[[../01-foundations/01-tokens|Tokens]]"
   - "[[26-kolbox-system|Kolbox style]]"
   - "[[16-app-anatomy|App anatomy]]"
   - "[[19-rails|Rails]]"
@@ -31,14 +33,26 @@ related:
   - "[[../00-overview/05-names|names]]"
   - "[[30-search-system|Search system]]"
   - "[[../09-apps/INDEX|Apps]]"
+  - "[[../09-apps/06-monitor/INDEX|Monitor]]"
+  - "[[../09-apps/06-monitor/01-monitor|Monitor app]]"
   - "[[31-sign-in|Sign-in]]"
+  - "[[../10-products/02-chassis/INDEX|Chassis product]]"
+  - "[[../10-products/02-chassis/01-overview|Chassis overview]]"
+  - "[[../10-products/05-chess/INDEX|Chess product]]"
+  - "[[../10-products/05-chess/01-overview|Chess overview]]"
+  - "[[../10-products/02-chassis/04-phone|Chassis on a phone]]"
+  - "[[../10-products/02-chassis/05-the-middle|What the middle may hold]]"
+  - "[[../03-components/05-control-chrome|Control chrome]]"
+  - "[[20-markdown-page|Markdown page]]"
+  - "[[27-docs-set|Docs set]]"
+  - "[[../10-products/08-docs/INDEX|Docs, the product]]"
 ---
 
 # Chassis
 
-The Chassis is the frame kol-fxr, Folio, chess and record stand in: Home, the rails, the switcher, the dock and the windows. It decides where things go and how they move.
+The Chassis is the frame kol-fxr, Folio, chess, record and Monitor stand in: Home, the rails, the switcher, the dock and the windows. It decides where things go and how they move.
 
-Kolbox is not the Chassis. [[26-kolbox-system|Kolbox]] is a Style, values only. An app that takes Kolbox's colours and not this frame is built wrong.
+[[26-kolbox-system|Kolbox]] is a Style, not this frame: [[../10-products/02-chassis/01-overview|Chassis, Rules]].
 
 The name is for docs and speech. No component, class or package carries it.
 
@@ -54,14 +68,16 @@ fxr is the origin (ARCHITECTURE §12). Its files are under `kol-fxr/src/editor/`
 | List row | Narrowing and ordering what Home lists | The count or the tabs at the left; the app's filters, the sort, grid or list at the right | A search field, a create button | `BrowseBar`, `BrowseControls` (kol-shell), as `CatalogHome`'s `controls` | `pages/Home.jsx` |
 | Switcher | Moving between screens outside Home | The main menu's mark, File and Home or, in an app with pages, Home and those pages, the screen's own tools, Settings at the foot | Files, shelves, labels, anything on Home or under 768 | `RailSwitcher` (kol-component) | `KolboxView.jsx`, `nav/spaces.js` |
 | Left rail | Where you are in the file | The file's name and menu, its pages, layers or chapters | A setting for the selection | `LeftRail`, `Rail mode="docked"` (kol-component) | `ui/LeftRail.jsx` |
-| Canvas | The work itself | The document, the board, the player | Permanent controls; they go in a rail or the dock | `EditorShell`'s `children` (kol-component) | `pages/Editor.jsx` |
+| Canvas | The work itself. What may stand in it: [[../10-products/02-chassis/05-the-middle\|What the middle may hold]] | The document, the board, the player | Permanent controls; they go in a rail or the dock | `EditorShell`'s `children` (kol-component) | `pages/Editor.jsx` |
 | Right rail | Settings for the selection or the screen | Account, Preview and Export on top, then sections | Navigation, a list of files | `EditorRightRail` (kol-shell), `LabeledControlSection` | `ui/RightRail.jsx` |
+| Output | The picture the work makes, when what makes it is out of view | One frame in a corner of the canvas, moved by a drag and resized from any edge or corner, its shape kept unless `aspect` is `free`; `resize="grip"` draws a grip instead; a press goes to its source | Controls | `OutputFrame` (kol-shell) | `monitor/rack/OutputCorner.jsx` |
 | Dock | The tools in hand | Tools, or a transport's play and step buttons | Settings, menus of files | `ToolRail`, `Transport` (kol-shell) | `shell/tools/ToolDockEditor.jsx` |
 | Timeline | Time, at the canvas's foot | Tracks, keys, the playhead; it covers the dock | Anything with no time in it | `TimelineDock` (kol-component) | `pages/Morph.jsx` |
-| Search | Reaching anything by name | The field on Home's rail and its panel, the results in the canvas, a place's own field in the top bar, ⌘K | Two searches that answer differently, being the only way to a thing | `useSearch`, `SearchPopover`, `CommandOverlay` (kol-component), `CatalogSearch` (kol-shell) | `search/ModalSearchHost.jsx` |
-| Windows | Work that floats over a live canvas | Settings, shortcuts, one effect, one generator | An address; a window is never a page | `HubSettingsRail frame="window"`, `ShortcutsOverlay`, `PopoverPanel` | `shell/windows/WindowSettings.jsx` |
+| Search | Reaching anything by name | The field on Home's rail and its panel, the results in the canvas, a place's own field in the top bar, ⌘K, and the app's keys on `S` in the same window | Two searches that answer differently, being the only way to a thing | `useSearch`, `SearchPopover`, `CommandOverlay` (kol-component), `CatalogSearch` (kol-shell). The same field and panel serve Home's rail, the showcase's icon page and the database's Filter: [[30-search-system\|Search system]] | `search/ModalSearchHost.jsx` |
+| Docs | The app's written pages | One Docs slot in the switcher, the pages in `DocsArticle`, the right rail whole with the page's action in its head. The pages are markdown files ([[20-markdown-page\|the forms]]): [[../10-products/08-docs/01-overview\|Docs]] | A slot for each written page, a top bar over the right rail | `DocsArticle` (kol-shell), `MarkdownBody` (kol-framework) | `src/docs/`, outside `editor/` |
+| Windows | Work that floats over a live canvas | Settings, one effect, one generator | An address; a window is never a page | `HubSettingsRail frame="window"`, `PopoverPanel` | `shell/windows/WindowSettings.jsx` |
 | Main menu | Every command, from the mark | Home, Actions, the screen's own menus, Settings | A row that repeats the rail beside it | `Menu`, `MenuTrigger` (kol-component) | `ui/MenuMain.jsx` |
-| Phone | The same app under 768 | Home's rail over its list; a bottom bar in place of the switcher | The switcher, two rails side by side | `PhoneNav` (kol-shell) | `app/PhoneNav.jsx`, `app/GateNarrow.jsx` |
+| Phone | The same app under 768 | Home's rail over its list; a bottom bar in place of the switcher. Region by region: [[../10-products/02-chassis/04-phone\|Chassis on a phone]] | The switcher, two rails side by side | `PhoneNav` (kol-shell) | `app/PhoneNav.jsx`, `app/GateNarrow.jsx` |
 | Signed out | What an open app shows before sign-in | The app's mark and name, Sign in once, a hero with one picture and one action, the header and the hero filling the first screen, the app's screens to step through below | The app itself, a second Sign in | `AppLanding` and `DemoBar` (kol-shell) | `landing/Landing.jsx` |
 | Sign in | Getting in | A locked app's full page or an open app's window, over one account connection | A password in `modal.prompt` | `SignInPage`, `WindowSignIn`, `useSession` (kol-shell): [[31-sign-in\|Sign-in]] | `app/WindowSignIn.jsx` |
 
@@ -70,35 +86,57 @@ fxr is the origin (ARCHITECTURE §12). Its files are under `kol-fxr/src/editor/`
 1. An app opens on Home. Home has one rail, at the window's edge, and no switcher.
 2. A place on Home (a list, a shelf) fills the space beside the rail. The rail stays where it is, and the row for the open place is the lit one. A page of the app opens beside the switcher, its tile lit, with a left rail of its own parts if it has any.
 3. A file opens in an editor: the switcher, the left rail, the canvas, the right rail.
-4. Left is where you are. Right is settings. They never swap and never mix.
+4. What each side holds is fixed: [[../10-products/02-chassis/01-overview|Chassis, Rules]].
 5. Settings is a window over the screen you are on. It has no address, so its row is never lit.
 6. Home is one press away from every screen, and Back retraces each hop. No hop reloads the page.
 
 ## House rules
 
-- One ground. Regions are parted by a 1px line, not by a gap, a card or a second fill.
-- Only what floats has a shadow: the dock, a menu, a window.
-- Nothing in a rail has a fill at rest. The open place is lit in `--kol-ui-selected`.
-- A menu opens under its button, 4 below.
-- A rail is 240 wide and the switcher 49. An editor's rails resize by their canvas edge; Home's does not.
+The house rules are on the product's page: [[../10-products/02-chassis/01-overview|Chassis, Rules]].
+
+## Three switches
+
+Three attributes, three separate choices. None of them moves a region.
+
+| Attribute on `<html>` | What it decides | Values | Set by |
+|---|---|---|---|
+| `data-theme-variant`, the style word | Type and shapes: faces, sizes, heights, radii | `classic`, `kolbox`, `folio`; none is kolbox | `useStyle` (kol-shell) |
+| `data-theme-colors`, the colour switch | Colours, whatever the style is | `classic`, `kolbox`, `folio`; none follows the style word | `useColors` (kol-shell) |
+| `data-theme` | Light or dark | `light`, `dark`; none follows the system | `useTheme` (kol-framework) |
+
+An app sets its own default for each once, at its root. The user's pick is saved apart (`kol-style`, `kol-colors`) and wins:
+
+```jsx
+import { useColors, useStyle } from '@kolkrabbi/kol-shell'
+
+useStyle('kolbox')
+useColors('classic')
+```
+
+The settings window's Display section holds Mode, Style and Colours. Colours offers As the style, Classic and Kolbox. `display={{ colors: false }}` hides the row, as `{ style: false }` hides Style.
+
+A colour set of an app's own: [[../01-foundations/01-tokens|Tokens]], Colour sets.
 
 ## The apps
 
-| Region | fxr | Folio | chess | record |
-|---|---|---|---|---|
-| Home | On it | On it: the library | On it | Off it: its own router beside Folio's |
-| Home rail | On it | On it since kol-folio 0.9.0 | On it | Off it: its own sidebar, until it passes Folio its `pages` |
-| Top bar | On it | On it: the path, no Back or Forward | On it | Off it |
-| Switcher | On it | On it: Home, the host's pages, Print | On it | Comes with Folio |
-| Left rail | On it | On it: chapters in the reader, the shelf in the writer | On it | Comes with Folio |
-| Canvas | On it | On it | On it | Comes with Folio |
-| Right rail | On it | On it: contents in the reader, the document in the writer | On it | Comes with Folio |
-| Dock | On it | Not needed: the writer's tools are its tool row | On it: the game's transport | Not needed: no canvas tools |
-| Timeline | On it | Not needed: nothing in time | Not needed: the move list is the time | Not needed: nothing in time |
-| Search | On it | On it | On it | Comes with Folio |
-| Windows | On it | On it | On it | Comes with Folio |
-| Main menu | On it | On it: the mark's, with the writer's own menus in it; on Home the title's | On it | Comes with Folio |
-| Phone | On it | Partly: Home's rail stacks over the page, no switcher, no bottom bar | Partly: the switcher goes, no bottom bar | Comes with Folio |
+| Region | fxr | Folio | chess | record | Monitor |
+|---|---|---|---|---|---|
+| Home | On it | On it: the library | On it | Off it: its own router beside Folio's | On it: the saved patches |
+| Home rail | On it | On it since kol-folio 0.9.0 | On it | Off it: its own sidebar, until it passes Folio its `pages` | On it |
+| Top bar | On it | On it: the path, no Back or Forward | On it | Off it | On it |
+| Switcher | On it | On it: Home, the host's pages, Print | On it | Comes with Folio | On it |
+| Left rail | On it | On it: chapters in the reader, the shelf in the writer | On it | Comes with Folio | On it: the modules; on Stage the stages |
+| Canvas | On it | On it | On it | Comes with Folio | On it |
+| Right rail | On it | On it: contents in the reader, the document in the writer | On it | Comes with Folio | On it: the case, the rack's settings or the stage's |
+| Dock | On it | Not needed: the writer's tools are its tool row | On it: the game's transport | Not needed: no canvas tools | On it |
+| Timeline | On it | Not needed: nothing in time | Not needed: the move list is the time | Not needed: nothing in time | Not needed: a patch runs, it has no length |
+| Search | On it | On it | On it | Comes with Folio | On it |
+| Windows | On it | On it | On it | Comes with Folio | On it |
+| Docs | Its own docs page, which `ReaderPage` was lifted from | No Docs slot: its reader draws documents on `ReaderPage` | On it: one Docs slot | Comes with Folio | Not needed: no written pages |
+| Main menu | On it | On it: the mark's, with the writer's own menus in it; on Home the title's | On it | Comes with Folio | On it |
+| Phone | On it | Partly: [[../10-products/02-chassis/04-phone\|what is missing]] | On it: a bottom bar of four places and More, and a phone form of Board and Play | Comes with Folio | Partly: a bottom bar; the working screens have no phone form |
+
+Monitor's Home and its four working screens are on [[../09-apps/06-monitor/01-monitor|Monitor app]].
 
 ## Pictures
 
@@ -148,7 +186,7 @@ chess, the same two:
    ```
 
 5. Put `RailSwitcher` left of every screen but Home, once, in the app's frame. Hide it under 768. Home's rail lists the same pages, because Home has no switcher to reach them by.
-6. Open Settings with `HubSettingsRail frame="window"`, search with one model: [[30-search-system|Search system]].
+6. Open Settings with `HubSettingsRail frame="window"`, search with one model: [[30-search-system|Search system]]. Open the keys on `S` with `<CommandOverlay mode="shortcuts" shortcuts={keys} />`, the list Settings takes.
 7. If the app is a library of documents, do not build a Home. Mount Folio and hand it the app's pages:
 
    ```jsx
@@ -165,7 +203,7 @@ chess, the same two:
 
 9. Give every place a page in [[../09-apps/INDEX|Apps]]. `pnpm validate` fails on a place with none.
 
-A part this page names and KOL lacks is a ticket here, never a copy in the app.
+A part KOL lacks: [[../10-products/02-chassis/01-overview|Chassis, Rules]].
 
 ## Wrong builds
 
@@ -176,6 +214,9 @@ A part this page names and KOL lacks is a ticket here, never a copy in the app.
 | record, 2026-12-14 | *"this should all be in folio not this view"* | One Home rail holds every place in the app |
 | record, 2026-12-14 | *"only studio brings you to a totally different view"* | Every page stands in the one frame, the switcher beside it |
 | record, 2026-12-14 | *"you jolt into"* Folio *"but cant get back to dashboard"* | No hop reloads, and Back retraces each one |
+| Monitor, 2026-12-27 | *"focus should never appear unless TAB is pressed, I keep saying the same thing to so many repos"* | A focus ring shows only once Tab is pressed |
+| chess, 2026-12-27 | *"chess still uses wrong shortcut modal it should be command overlay"* | The keys open in the command window, as ⌘K does |
+| Monitor, 2026-12-27 | *"DS own ui not content"* | The app sets which sections and rows its Rail holds |
 | Folio, 2026-12-15 | *"seems we are missing the railswitcher? which should hold the different features, like resume dashboard etc."* | The switcher is on every screen but Home; only Home shows the library's rail |
 
 ## Main menu
@@ -223,6 +264,8 @@ Where nothing was ruled, the reference editor was read.
 | Field | One click selects the whole value; a second places the caret | `Input variant="kolbox"`, `selectOnFirstPress` |
 | Field | Plain words: `md` with no glyph is 8 in, as `sm`; `sm` with `text` sets the sans 11 / 16, unset it keeps the mono for values (2026-11-28) | `Input variant="kolbox"` `text` |
 | Field | Enter or leaving commits a changed value | `useKolboxField` (Input's `onCommit`) |
+| Rail keys | `[` hides or shows the left rail, `]` the right. They are the frame's own: `EditorShell` binds them and remembers the two states, so an app writes nothing and lists nothing. Off while typing in a field, on key repeat and with a modifier held. A key on a side with no rail does nothing; no other part takes these keys. An app that owns the state hands it in (`leftHidden`, `onLeftHidden`); `railKeys={false}` turns them off | `EditorShell`, `useRailKeys` with `EDITOR_RAIL_KEYS` |
+| Settings | The settings window lists what holds everywhere first, then the sections of the screen he is on. A row that acts on another screen is not listed: the app marks a section with its screen (`screen: 'board'`, or a list) and hands the window the current one | `HubSettingsRail` (`screen`, and `screen` on a section) |
 | Field | Escape puts back the value from before the edit and leaves the field; the next Escape reaches the window or the editor | `useKolboxField` |
 | Field | ArrowUp and ArrowDown step a number by 1, with Shift by 10, and commit; a hex does not step | `useKolboxField`, `stepText`; `ColorInputRow variant="kolbox"`'s hex and opacity |
 | Field | Differing values read "Mixed"; an edit applies to all | the many-selected inspector |
@@ -242,7 +285,7 @@ Where nothing was ruled, the reference editor was read.
 | Layers keys | The arrange keys on the selected row, one undo step a press: ⌘] (⌘Ä) one row up, ⌘[ (⌘Ö) one row down, ] (Ä) to the top of its siblings, [ (Ö) to the bottom. One row is a row as drawn: past a frame's first or last layer the row leaves the frame, and a page row that meets a frame goes in at its near end. A group's child moves among the group's children | `ui/listMoves.js` (`rowStep`, `rowEnd`, on the engine's `placeLayer`) |
 | Touch drag | A finger held still 250 ms on a Layers or Pages row lifts it and the list stops scrolling under it; a finger that moves sooner scrolls | `ui/listMoves.js` (`useTouchHold`) |
 | Pages drag | A page row drags to a new place by mouse or touch, with the drop line Layers draws; one undo step through the engine's `movePage`; Escape cancels | `ui/LeftRail.jsx` (`Pages`) |
-| Find | ⌘F (or the Pages search icon) opens find in the place of Pages and Layers: the field, the options (Find or Replace; All, Text, Frame / Group, Image, Shape, Other with counts; Match case; Whole words) and the close; in Replace, "Replace with…" and Replace and Replace all; then "N results · This page" (or All pages, grouped under each page with its count) with the previous and next arrows, each hit its type icon and its name with the match in bold accent, and on This page "See results on other pages". Layer names and the words in text layers match. Enter selects the next hit (the first press the lit one), ⇧Enter the one before, opening its page and zooming to it. Replace and Replace all change the words in text layers only, each one undo step across pages; names are not touched. Escape or the close puts Pages and Layers back; the browser's find bar does not open | `ui/Find.jsx`, the engine's `replaceTexts` (`compose/state.jsx`) |
+| Find | ⌘F (or the Pages search icon) opens find in the place of Pages and Layers: the field, the options (Find or Replace; All, Text, Frame / Group, Image, Shape, Other with counts; Match case; Whole words) and the close; in Replace, "Replace with…" and Replace and Replace all; then `N results · This page` (or All pages, grouped under each page with its count) with the previous and next arrows, each hit its type icon and its name with the match in bold accent, and on This page "See results on other pages". Layer names and the words in text layers match. Enter selects the next hit (the first press the lit one), ⇧Enter the one before, opening its page and zooming to it. Replace and Replace all change the words in text layers only, each one undo step across pages; names are not touched. Escape or the close puts Pages and Layers back; the browser's find bar does not open | `ui/Find.jsx`, the engine's `replaceTexts` (`compose/state.jsx`) |
 | Export | The Export window writes the frame, the selection or every frame as PNG, JPG, SVG, PDF or Video; video bakes one loop per picture, several in one .zip, its progress at the window's foot | `editor/export/WindowExport.jsx`, `render.js` (`regionVideos`) |
 | Export | A rail export row is: scale (none for SVG), format PNG, JPG, SVG or PDF, a minus, and a suffix under them (empty, a scale over 1 writes `@2x`). JPG is the PNG on white; PDF is one page the picture's size in points holding that JPG, written by `pdfOf` with no library | `editor/properties/Export.jsx`, `render.js` |
 | Export | With nothing selected the section is the page's: its plus adds a row and Export writes one picture of the whole page, every frame and layer in their bounds | `editor/properties/Export.jsx` (`page`), `render.js` (`page`) |

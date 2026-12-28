@@ -9,7 +9,7 @@ const FIELDS = {
 const TITLES = { task: ['New task', 'Edit task'], event: ['New event', 'Edit event'], project: ['New project', 'Edit project'] }
 
 /**
- * WindowWallItem — DashboardWall's window for adding or editing one item: a task, an event or a project.
+ * WindowWallItem: DashboardWall's window for adding or editing one item: a task, an event or a project.
  *
  * @param {'task'|'event'|'project'} kind
  * @param {object}   item     the item as it is, or the new item's starting values

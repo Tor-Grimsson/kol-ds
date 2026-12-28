@@ -10,7 +10,7 @@ const Routes = lazy(() => import('./FolioRoutes.jsx'))
 const Resume = lazy(() => import('./FolioResume.jsx'))
 
 /**
- * Folio — The Folio app's routes. the library at `/`, a document at `/<collection>/<id>`, the writer at `/new` and `/edit/…`.
+ * Folio: The Folio app's routes. the library at `/`, a document at `/<collection>/<id>`, the writer at `/new` and `/edit/…`.
  *
  * @param {Object} client   the data seam, every read and write (client.js)
  * @param {Object} library  the host's own library: its books, documents and shelves (client.js names the shape)
@@ -23,7 +23,9 @@ const Resume = lazy(() => import('./FolioResume.jsx'))
  * @param {Array}  [pages]   the host's own pages, a list under Shelves on Home and the tiles of the switcher on every other screen, in the order given. A page is
  *                          `{ id, icon, label, path, element, children }`: `element` is drawn inside Folio's frame at
  *                          `${path}/*` and may hold its own nested `<Routes>`; `children` are pages under it, two levels
- *                          deep; a page with no `element` opens its first child. A string moves one of Folio's own
+ *                          deep; a page with no `element` opens its first child; `frame: false` on one that draws its own
+ *                          rails and top bar (kol-shell's DocsArticle): it stands beside the switcher with nothing of Folio's
+ *                          round it, and under 768 Folio's bar and library rail stay over it. A string moves one of Folio's own
  *                          places into the list (`'resume'`, `'print'`, `'workbox'`) or a shelf, by its id; `{ id, children }` with no
  *                          `path` moves one of Folio's places in with the host's pages after its own rows. A document's
  *                          address wins over a page's

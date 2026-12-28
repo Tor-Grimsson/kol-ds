@@ -9,7 +9,7 @@ import Rail from './Rail.jsx'
 import {LabeledControlSection } from './SettingsPanel.jsx'
 
 /**
- * RailModules — A rack's module browser rail. kol-fxr's Monitor left Rail (its plan 61 W6), lifted 2026-12-09
+ * RailModules: A rack's module browser rail. kol-fxr's Monitor left Rail (its plan 61 W6), lifted 2026-12-09
  * (plan-2026-12-08-ds-owns-the-ui 3.2). Three views as the Rail's tabs:
  *   EDIT     Case (the case width and the rows) and Parked (modules taken out of the rack, each drawn whole: a press
  *            returns it, the trash deletes it)
@@ -21,15 +21,21 @@ import {LabeledControlSection } from './SettingsPanel.jsx'
  * order), `hpToPx(hp)` (a module's drawn width at 1x), `totalHp` (the rack's full width, for a module's aspect),
  * `menu` ({ openAt(event, { mod, parked }), element }: the app's module menu), and the writes `onSetCaseHp`, `onReturn`,
  * `onDelete`, `onAddRow`, `onRemoveRow`, `onSetRowHeight`, `onAddModule(type, rowId)`.
+ *
+ * `tabs` is the views to show, in order (`['rack', 'library']` leaves Edit out); one view has no tabs. With `draggable` a
+ * Library row drags onto your canvas: the drop reads the module's type with `e.dataTransfer.getData(MODULE_DRAG)`.
+ * `children` are the Edit view's sections in your order, `RailModulesCase`, `RailModulesParked` or your own; with none it
+ * draws those two.
  */
 const VIEWS = [{ value: 'edit', label: 'Edit' }, { value: 'rack', label: 'Rack' }, { value: 'library', label: 'Library' }]
+export const MODULE_DRAG = 'application/x-kol-module'
 const title = (s) => s[0].toUpperCase() + s.slice(1)
 const used = (row) => row.modules.reduce((s, m) => s + m.hp, 0)
 
-export function RowAction({ action, space = 'w-6', active, ...row }) {
+export function RowAction({ action, space = 'w-6', active, onDragStart, ...row }) {
   return (
-    <div className="relative">
-      <NavRow size="xs" {...row} selected={!!active} trailing={<span className={`${space} shrink-0`} />} />
+    <div className={`relative ${onDragStart ? 'cursor-grab' : ''}`.trim()} draggable={onDragStart ? true : undefined} onDragStart={onDragStart}>
+      <NavRow size="xs" as={row.onClick ? undefined : 'div'} className={row.onClick || onDragStart ? '' : 'cursor-default'} {...row} selected={!!active} trailing={<span className={`${space} shrink-0`} />} />
       <span className="absolute inset-y-0 right-2 flex items-center">{action}</span>
     </div>
   )
@@ -37,14 +43,93 @@ export function RowAction({ action, space = 'w-6', active, ...row }) {
 
 const SHELF_H = 160
 
-export default function RailModules({ modules, rows, caseHp, totalHp, defs = {}, categories = [], hpToPx, menu, onSetCaseHp, onReturn, onDelete, onAddRow, onRemoveRow, onSetRowHeight, onAddModule }) {
-  const [view, setView] = useState('library')
-  const [searchText, setSearchText] = useState('')
-  caseHp ??= totalHp
+/**
+ * RailModulesCase: A rack's case settings. Its width and its rows; a section of `RailModules`' Edit view.
+ *
+ * @param {Array}    rows              the rack's rows, `[{ id, height, modules }]`
+ * @param {number}   caseHp            the case's width
+ * @param {Function} [onSetCaseHp]     `(hp) => void`
+ * @param {Function} [onAddRow]        `(height) => void`, '3u' or '1u'
+ * @param {Function} [onRemoveRow]     `(id) => void`
+ * @param {Function} [onSetRowHeight]  `(id, height) => void`
+ */
+export function RailModulesCase({ rows, caseHp, onSetCaseHp, onAddRow, onRemoveRow, onSetRowHeight }) {
+  return (
+    <LabeledControlSection variant="editor" label="Case">
+      <LabeledControl horizontal label="Case">
+        <Input size="xs" value={String(caseHp)} suffix="HP" inputMode="numeric" aria-label="Case width" onCommit={(v) => onSetCaseHp?.(v)} />
+      </LabeledControl>
+      {rows?.map((row, i) => (
+        <LabeledControl horizontal key={row.id} label={`Row ${i + 1}`}>
+          <Button onClick={() => onSetRowHeight?.(row.id, row.height === '1u' ? '3u' : '1u')}>{row.height.toUpperCase()}</Button>
+          <span className="font-[family-name:var(--kol-type-text-font,var(--kol-font-family-mono))] text-[12px] leading-4 text-surface-on-primary">{used(row)}hp</span>
+          {rows.length > 1 && <Button iconOnly="x" aria-label="Remove row" onClick={() => onRemoveRow?.(row.id)} />}
+        </LabeledControl>
+      ))}
+      <div className="flex gap-2">
+        <Button iconLeft="plus" onClick={() => onAddRow?.('3u')}>3U row</Button>
+        <Button iconLeft="plus" onClick={() => onAddRow?.('1u')}>1U row</Button>
+      </div>
+    </LabeledControlSection>
+  )
+}
+
+/**
+ * RailModulesParked: Modules taken out of the rack. A section of `RailModules`' Edit view: each is drawn whole, a press
+ * returns it and the trash deletes it.
+ *
+ * @param {Array}    modules     the parked modules, `[{ id, type, hp }]`
+ * @param {Object}   defs        type: { label, u, component }
+ * @param {Function} hpToPx      `(hp) => number`, a module's drawn width at 1x
+ * @param {number}   totalHp     the rack's full width, for a module's aspect
+ * @param {Object}   [menu]      `{ openAt(event, { mod, parked }) }`, the app's module menu
+ * @param {Function} onReturn    `(id) => void`
+ * @param {Function} [onDelete]  `(id) => void`
+ */
+export function RailModulesParked({ modules, defs = {}, hpToPx, totalHp, menu, onReturn, onDelete }) {
   const nativeSize = (hp, u) => {
     const w = hpToPx(hp)
     return { w, h: (w * totalHp) / (hp * (u === 1 ? 12 : 4)) }
   }
+  return (
+    <LabeledControlSection variant="editor" label="Parked">
+      {modules.length === 0 && <span className="font-[family-name:var(--kol-type-text-font,var(--kol-font-family-mono))] text-[12px] leading-4 text-surface-on-primary">Nothing parked</span>}
+      {modules.length > 0 && (
+        <div className="flex flex-wrap gap-1">
+          {modules.map((mod) => {
+            const def = defs[mod.type]
+            if (!def) return null
+            const Comp = def.component
+            const { w, h } = nativeSize(mod.hp, def.u || 3)
+            const k = SHELF_H / h
+            return (
+              <div
+                key={mod.id}
+                data-parked-id={mod.id}
+                onClick={() => onReturn(mod.id)}
+                onContextMenu={(e) => menu?.openAt(e, { mod, parked: true })}
+                className="group relative shrink-0 cursor-pointer opacity-80 transition-opacity hover:opacity-100"
+                style={{ width: w * k, height: SHELF_H }}
+              >
+                <div style={{ width: w, height: h, transform: `scale(${k})`, transformOrigin: 'top left' }}><Comp id={mod.id} /></div>
+                <div className="absolute top-0 right-0 opacity-0 transition-opacity group-hover:opacity-100">
+                  <Button iconOnly="trash" aria-label={`Delete ${def.label}`} onClick={(e) => { e.stopPropagation(); onDelete?.(mod.id) }} />
+                </div>
+              </div>
+            )
+          })}
+        </div>
+      )}
+    </LabeledControlSection>
+  )
+}
+
+export default function RailModules({ modules, rows, caseHp, totalHp, defs = {}, categories = [], hpToPx, menu, tabs = ['edit', 'rack', 'library'], draggable = false, onSetCaseHp, onReturn, onDelete, onAddRow, onRemoveRow, onSetRowHeight, onAddModule, children }) {
+  const views = tabs.map((t) => VIEWS.find((v) => v.value === t)).filter(Boolean)
+  const [picked, setView] = useState('library')
+  const view = views.some((v) => v.value === picked) ? picked : views[0]?.value
+  const [searchText, setSearchText] = useState('')
+  caseHp ??= totalHp
 
   const q = searchText.trim().toLowerCase()
   const matches = (type) => !q || defs[type]?.label?.toLowerCase().includes(q) || type.toLowerCase().includes(q)
@@ -60,9 +145,11 @@ export default function RailModules({ modules, rows, caseHp, totalHp, defs = {},
     <Rail mode="docked" side="left" aria-label="Modules"
       header={<>
         <RailHeader docked title={VIEWS.find((v) => v.value === view)?.label} />
-        <div className="flex px-4 pb-3">
-          <TabsRow variant="track" fill className="w-full" value={view} onChange={setView} tabs={VIEWS} />
-        </div>
+        {views.length > 1 && (
+          <div className="flex px-4 pb-3">
+            <TabsRow variant="track" fill className="w-full" value={view} onChange={setView} tabs={views} />
+          </div>
+        )}
       </>}
     >
       <div className="contents">
@@ -76,6 +163,7 @@ export default function RailModules({ modules, rows, caseHp, totalHp, defs = {},
                 {list.map(([type, def]) => {
                   const row = roomFor(def)
                   return <RowAction key={type} label={def.label} count={`${def.hp}HP ${def.u}U`} space={row ? 'w-12' : 'w-18'}
+                    onDragStart={draggable ? (e) => { e.dataTransfer.setData(MODULE_DRAG, type); e.dataTransfer.effectAllowed = 'copy' } : undefined}
                     action={<Button variant="ghost" disabled={!row} onClick={() => row && onAddModule?.(type, row.id)}>{row ? 'Add' : 'No room'}</Button>} />
                 })}
               </LabeledControlSection>
@@ -104,53 +192,10 @@ export default function RailModules({ modules, rows, caseHp, totalHp, defs = {},
           })}
         </>}
 
-        {view === 'edit' && <>
-          <LabeledControlSection variant="editor" label="Case">
-            <LabeledControl horizontal label="Case">
-              <Input size="xs" value={String(caseHp)} suffix="HP" inputMode="numeric" aria-label="Case width" onCommit={(v) => onSetCaseHp?.(v)} />
-            </LabeledControl>
-            {rows?.map((row, i) => (
-              <LabeledControl horizontal key={row.id} label={`Row ${i + 1}`}>
-                <Button onClick={() => onSetRowHeight?.(row.id, row.height === '1u' ? '3u' : '1u')}>{row.height.toUpperCase()}</Button>
-                <span className="font-[family-name:var(--kol-type-text-font,var(--kol-font-family-mono))] text-[12px] leading-4 text-surface-on-primary">{used(row)}hp</span>
-                {rows.length > 1 && <Button iconOnly="x" aria-label="Remove row" onClick={() => onRemoveRow?.(row.id)} />}
-              </LabeledControl>
-            ))}
-            <div className="flex gap-2">
-              <Button iconLeft="plus" onClick={() => onAddRow?.('3u')}>3U row</Button>
-              <Button iconLeft="plus" onClick={() => onAddRow?.('1u')}>1U row</Button>
-            </div>
-          </LabeledControlSection>
-          <LabeledControlSection variant="editor" label="Parked">
-            {modules.length === 0 && <span className="font-[family-name:var(--kol-type-text-font,var(--kol-font-family-mono))] text-[12px] leading-4 text-surface-on-primary">Nothing parked</span>}
-            {modules.length > 0 && (
-              <div className="flex flex-wrap gap-1">
-                {modules.map((mod) => {
-                  const def = defs[mod.type]
-                  if (!def) return null
-                  const Comp = def.component
-                  const { w, h } = nativeSize(mod.hp, def.u || 3)
-                  const k = SHELF_H / h
-                  return (
-                    <div
-                      key={mod.id}
-                      data-parked-id={mod.id}
-                      onClick={() => onReturn(mod.id)}
-                      onContextMenu={(e) => menu?.openAt(e, { mod, parked: true })}
-                      className="group relative shrink-0 cursor-pointer opacity-80 transition-opacity hover:opacity-100"
-                      style={{ width: w * k, height: SHELF_H }}
-                    >
-                      <div style={{ width: w, height: h, transform: `scale(${k})`, transformOrigin: 'top left' }}><Comp id={mod.id} /></div>
-                      <div className="absolute top-0 right-0 opacity-0 transition-opacity group-hover:opacity-100">
-                        <Button iconOnly="trash" aria-label={`Delete ${def.label}`} onClick={(e) => { e.stopPropagation(); onDelete?.(mod.id) }} />
-                      </div>
-                    </div>
-                  )
-                })}
-              </div>
-            )}
-          </LabeledControlSection>
-        </>}
+        {view === 'edit' && (children ?? <>
+          <RailModulesCase rows={rows} caseHp={caseHp} onSetCaseHp={onSetCaseHp} onAddRow={onAddRow} onRemoveRow={onRemoveRow} onSetRowHeight={onSetRowHeight} />
+          <RailModulesParked modules={modules} defs={defs} hpToPx={hpToPx} totalHp={totalHp} menu={menu} onReturn={onReturn} onDelete={onDelete} />
+        </>)}
       </div>
       {menu?.element}
     </Rail>

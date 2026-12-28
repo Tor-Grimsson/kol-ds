@@ -3,7 +3,7 @@ title: Molecules
 type: reference
 status: draft
 created: 2026-12-23
-updated: 2026-12-25
+updated: 2026-12-26
 description: Molecule masters cut into the rebuilt file
 aliases:
   - figma molecules
@@ -140,6 +140,8 @@ One row per master. Flags are what the next step corrects against the code: the 
 | ProfileCard | none | 8 | new 2026-12-25, `620:62692`, built from the code |
 | SectionCardItem | none | 2 | new 2026-12-25, `621:57016`, built from the code |
 | StatusChip | none | 1 | new 2026-12-25, `620:61558`, built from the code |
+| CardSection | CardSection | 1 | new 2026-12-26, `672:25118`, built from the code |
+| NavGroup | NavGroup | 6 | new 2026-12-26, `672:25364`, built from the code; `open` true/false at three sizes |
 
 Every master on the page is treated: 62 sections and 92 masters counted 2026-12-24, plus ContentRow and ContentCard from `_held` 2026-12-25. No library page still draws the old library's TabsRow, Tab, ToggleGroup, Slider or Image; an old Slider became ControlGroup with ControlSlider.
 

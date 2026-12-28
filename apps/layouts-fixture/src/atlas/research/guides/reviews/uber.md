@@ -37,8 +37,8 @@ Problems:
 | 10 | 2019 secondary HEX: 47B275, FFC043, F25138, 99644C, FF7D49, 7356BF | 2019 `/guide`; PDF p.6 image | confirmed |
 | 11 | 2021 changes: green 05A357, red E11900, orange FF6937 | 2021 color | confirmed |
 | 12 | 2021 green RGB 58 167 109 vs HEX 05A357 | 2021 color | confirmed (mismatch real) |
-| 13 | 2021 red "RBG — 212 67 51" vs HEX E11900 | 2021 color | confirmed (typo and mismatch real) |
-| 14 | 2021 brown "RGB — 153 00 77" vs 99644C; PDF 153 100 77 | 2021 color; PDF p.6 image | confirmed |
+| 13 | 2021 red "RBG: 212 67 51" vs HEX E11900 | 2021 color | confirmed (typo and mismatch real) |
+| 14 | 2021 brown "RGB: 153 00 77" vs 99644C; PDF 153 100 77 | 2021 color; PDF p.6 image | confirmed |
 | 15 | 38 specialty colours | 2019 `/guide` (38 HEX lines) | confirmed |
 | 16 | "Text should never be colored." and "Do not cover surfaces with safety blue." | 2021 color | confirmed |
 | 17 | Headline 5 words or less = Display Bold; 6 or more = Display Medium; cap height 1.5× base unit; 1.0 leading; 0 tracking | 2021 typography | confirmed |
@@ -87,7 +87,7 @@ Problems:
 6. **Launch claim unsupported.** `format` says the site "was launched with the September 2018 rebrand". The earliest capture in the cdx list for `/guide` is 2019-04-21, brand.uber.com existed in 2015, and nothing in the sources dates the 2018 site's launch. The earliest hard dates are the Dec 2018 Downloads uploads and the 12/05/2018 section stamp.
 7. **Quick guide provenance and edition.** `format` and `governance` call the quick guide "cut from" the site for partners. The PDF was created 3 Oct 2018, before the earliest section stamp. The 2019 Downloads page lists "Brand System Quick Guide (PDF)" created **Dec 4, 2018**, which is a different upload from the Shopify-hosted file the dossier cites. The edition line should say which one was read and that they may differ.
 8. **Figure counts do not reproduce.** `structure` says "our count of 2021 figures: Composition 122, Color 50, Brand architecture 43, Logo 37, Typography 31, Photography 0". Counting distinct `*-img-NN` names in `cdx_assets.txt` and `imgurls.txt` gives composition 118, color 42, brandArchitecture 21, logo 37, typography 30, photography 1. The saved 2021 pages contain only 2 `<img>` tags each (the footer app badges), so the numbers come from CDN file names. That is not "figures in the guide". Drop the numbers or restate them as "files on the 2021 CDN" with the new counts. "Composition is the longest section" is still supported by the text lengths (11.5 KB vs 4–5 KB for most).
-9. **Orange also mismatches in 2021.** The colour answer lists green, red and brown as internally inconsistent. The 2021 orange is "RGB — 237 110 51" against HEX FF6937 (255 105 55). Brown CMYK also drifts: 2021 "13 56 61 82", PDF "13 56 61 32". Both are additions to the drift list, not corrections.
+9. **Orange also mismatches in 2021.** The colour answer lists green, red and brown as internally inconsistent. The 2021 orange is "RGB: 237 110 51" against HEX FF6937 (255 105 55). Brown CMYK also drifts: 2021 "13 56 61 82", PDF "13 56 61 32". Both are additions to the drift list, not corrections.
 
 ## Status problems
 
@@ -115,7 +115,7 @@ None. The brand site here IS the guide, and CSS is not used. Two minor items:
 
 All 12 files exist, open and are indexed; none are used without an index entry or indexed without use. PDF page labels are right (p.2 Welcome, p.3 Logo, p.6 Color secondary + proportions, p.8 Typography hierarchy + CTA).
 
-- `toneOfVoice-img-01.jpg` is labelled "Tone of voice — application example (rider sign-up copy in a mobile layout)" and reused as evidence for `voice` and `applications`. It shows an email with an all-caps UBER wordmark and a teal button, which is the pre-2018 identity. In the 2021 page the images run `toneOfVoice-img-01…06` as three before/after pairs, so this is almost certainly a "Before" sample, not the guide's identity in use. Replace it or relabel it honestly. I could not fetch img-02 from the archive to confirm the pair.
+- `toneOfVoice-img-01.jpg` is labelled "Tone of voice: application example (rider sign-up copy in a mobile layout)" and reused as evidence for `voice` and `applications`. It shows an email with an all-caps UBER wordmark and a teal button, which is the pre-2018 identity. In the 2021 page the images run `toneOfVoice-img-01…06` as three before/after pairs, so this is almost certainly a "Before" sample, not the guide's identity in use. Replace it or relabel it honestly. I could not fetch img-02 from the archive to confirm the pair.
 - `composition-img-30.png` is labelled "layout with U-frame image block, text and logo". The image shows a grey block, headline, subhead and logo with no visible U-frame. Relabel as "layout with image block, text and logo".
 - `typography-img-24.png` and `color-img-33.png` are both ✕ images showing coloured text. Two near-identical ✕ images for one rule; fine but one could go.
 - Coverage: no image for brand story, motion, photography, illustration, the U-frame itself or the grid. Only four of the twelve are guide pages (all PDF). `assetsIndex` is adequate for the validator, thin for the content.

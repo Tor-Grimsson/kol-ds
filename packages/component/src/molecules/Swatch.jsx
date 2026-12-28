@@ -23,7 +23,7 @@ const HALO_SHADOW = '0 0 0 1px var(--kol-surface-primary), 0 0 0 2px var(--kol-o
 const cornerOf = (px) => (px < 16 ? '[--kol-swatch-r:var(--kol-radius-2)]' : px <= 24 ? '[--kol-swatch-r:var(--kol-radius-4)]' : '[--kol-swatch-r:var(--kol-radius-6)]')
 
 /**
- * Swatch — A square of one colour.
+ * Swatch: A square of one colour.
  *
  * @param {string}  [hex]                   the colour, any CSS colour
  * @param {boolean} [selected=false]        ringed as the current one

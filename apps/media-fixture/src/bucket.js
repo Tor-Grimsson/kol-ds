@@ -53,7 +53,7 @@ const bucketOf = (id) => tree[id] ?? tree[BUCKETS[0].id]
 
 export const buckets = () => BUCKETS.map((b) => ({ ...b }))
 
-/** Files under `prefix`, deepest included — the flat list the DS pages take. */
+/** Files under `prefix`, deepest included: the flat list the DS pages take. */
 export function list(bucketId, prefix = '') {
   const { files } = bucketOf(bucketId)
   const out = []
@@ -92,7 +92,7 @@ export function folderTree() {
 
 const assertWritable = (bucketId) => {
   const b = BUCKETS.find((x) => x.id === bucketId)
-  if (!b?.writable) throw new Error(`Not available on ${b?.label ?? bucketId} — read-only`)
+  if (!b?.writable) throw new Error(`Not available on ${b?.label ?? bucketId}: read-only`)
 }
 
 export function createFolder(bucketId, path) {
@@ -106,7 +106,7 @@ export function createFolder(bucketId, path) {
   return { ok: true, path: p }
 }
 
-/** Delete a file, or a folder and everything under it — into the trash, not out of existence. */
+/** Delete a file, or a folder and everything under it: into the trash, not out of existence. */
 export function remove(bucketId, path) {
   assertWritable(bucketId)
   const { folders, files } = bucketOf(bucketId)
@@ -145,7 +145,7 @@ export function restore(id) {
   if (!t) throw new Error('not in the trash')
   const { folders, files } = bucketOf(t.bucket)
   const clash = t.files.find((f) => files.has(f.key)) || t.folders.find((f) => folders.has(f))
-  if (clash) throw new Error(`${clash.key ?? clash} already exists — rename it first`)
+  if (clash) throw new Error(`${clash.key ?? clash} already exists. Rename it first`)
   for (const f of t.files) files.set(f.key, f)
   for (const f of t.folders) folders.add(f)
   for (const f of t.files) { let up = parentOf(f.key); while (up) { folders.add(up); up = parentOf(up) } }
@@ -165,7 +165,7 @@ export function emptyTrash(bucketId) {
   return { ok: true, fileIds: gone.flatMap((t) => t.files.map((f) => f.id)) }
 }
 
-/** Rename or move — one verb, because both are "this path becomes that path".
+/** Rename or move: one verb, because both are "this path becomes that path".
  *  On a folder it rewrites every descendant, which is the move a key-prefix
  *  bucket can only fake one object at a time. */
 export function rename(bucketId, from, to) {
@@ -205,7 +205,7 @@ export function rename(bucketId, from, to) {
   return { ok: true, from: src, to: dst }
 }
 
-/** Upload — the surface that exists twice in the estate and nowhere in a package.
+/** Upload: the surface that exists twice in the estate and nowhere in a package.
  *  `url` is the uploaded file's own bytes (an object URL), so a dropped photo
  *  previews as itself; it rides the record, so a rename or move keeps it. */
 export function put(bucketId, key, { size, contentType, url } = {}) {
@@ -227,7 +227,7 @@ export function put(bucketId, key, { size, contentType, url } = {}) {
   return { ok: true, key }
 }
 
-/** Copy one file to a new key — the fixture half of the consumer Duplicate verb. */
+/** Copy one file to a new key: the fixture half of the consumer Duplicate verb. */
 export function copy(bucketId, from, to) {
   assertWritable(bucketId)
   const { folders, files } = bucketOf(bucketId)
@@ -246,11 +246,11 @@ const fileRecord = (bucketId, key) => {
   return f
 }
 
-/** The text a save has written here, or undefined — the caller then reads the bytes at the URL. */
+/** The text a save has written here, or undefined: the caller then reads the bytes at the URL. */
 export const textOf = (bucketId, key) => fileRecord(bucketId, key).text
 
 /** Write the file: its bytes become `text`. The URL is rebuilt as a data URL
- *  so every preview — pane, tile, Quick Look — shows the saved text, as a re-upload would. */
+ *  so every preview: pane, tile, Quick Look, shows the saved text, as a re-upload would. */
 export function writeText(bucketId, key, text) {
   assertWritable(bucketId)
   const f = fileRecord(bucketId, key)
@@ -267,7 +267,7 @@ export function writeText(bucketId, key, text) {
 /** The uploaded bytes behind `key`, if it was uploaded this session. */
 export const urlOf = (bucketId, key) => bucketOf(bucketId).files.get(key)?.url ?? null
 export const fileOf = (bucketId, key) => bucketOf(bucketId).files.get(key)?.file ?? null
-/** key → permanent id, and back — how the client joins the D1 rows onto a listing */
+/** key → permanent id, and back: how the client joins the D1 rows onto a listing */
 export const idOf = (bucketId, key) => bucketOf(bucketId).files.get(key)?.id ?? null
 export const keyOfId = (bucketId, id) => { for (const f of bucketOf(bucketId).files.values()) if (f.id === id) return f.key; return null }
 

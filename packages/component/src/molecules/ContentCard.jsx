@@ -9,51 +9,51 @@ import { Tooltip } from '../utilities/Popover.jsx'
 import IconGlyph from '../utilities/IconGlyph.jsx'
 
 /**
- * ContentCard — the card form of the content-card system. Variants differ in
+ * ContentCard: the card form of the content-card system. Variants differ in
  * text composition, media ratio, and the RULED box structure, all defaulted
  * from the live review (06-content-card-system.md §2/§3):
  *
- *   stack      media (own ratio) on top, text plate below  — default · article · work
+ *   stack      media (own ratio) on top, text plate below: default · article · work
  *   fill-card  the CARD is the ratio frame; media fills the remainder above
- *              the plate — catalog · print (the A4 cards)
+ *              the plate: catalog · print (the A4 cards)
  *   canvas     the card is the ratio frame; media fills it absolutely and the
- *              text plate floats on top — typeface (details over specimen)
+ *              text plate floats on top: typeface (details over specimen)
  *
  * EXPANDED (2026-08-26, the GridCard retirement): a fill-card variant with
- * `expanded` grows to a 2×2 cell — `grid-column / grid-row: span 2`, no
- * ratio — and flips to a ROW: media on the right at 50%, `expandedContent`
+ * `expanded` grows to a 2×2 cell: `grid-column / grid-row: span 2`, no
+ * ratio: and flips to a ROW: media on the right at 50%, `expandedContent`
  * (the info field + button the consumer authors) on the left in a lg-padded,
  * space-between column. Verbatim the 2×2 GridCard shipped; without it the
  * three GridCard repos could not swap. Neighbour-hiding stays consumer-side.
  *
  * Padding spells the TOKENS (--kol-pad-card-{sm,md,lg} = 12/16/24), never a
  * literal. Passing `pad` overrides the plate padding with one token step
- * (named `pad`, not `size` — `size` is the ruled TEXT slot). Image-only cards
+ * (named `pad`, not `size`: `size` is the ruled TEXT slot). Image-only cards
  * (print) pass no text slots and render no plate. Exotic chrome (drawers,
  * keylines, specimens) is consumer content through `media`.
  *
  * APP (CatalogAppVariant, kol-fxr 2026-10-23): `variant="app"` is the `file` card with an app
  * library's parts slotted from `verbs` (`{ rename?, duplicate?, remove? }`), `download` and
- * `menuItems` — download on the cover, cog over trash in the plate, the page's one menu on
+ * `menuItems`: download on the cover, cog over trash in the plate, the page's one menu on
  * right-click. `date` takes ms, `size` bytes, `media` a src. See AppItem.jsx.
  *
- * THE BACK (AppCardBackCover, kol-monitor 2026-10-24): `back` is a SECOND cover — a src or a node,
- * passed as `media` is — revealed on hover and on keyboard focus, never on `selected` (the print
+ * THE BACK (AppCardBackCover, kol-monitor 2026-10-24): `back` is a SECOND cover, a src or a node,
+ * passed as `media` is: revealed on hover and on keyboard focus, never on `selected` (the print
  * flip rides `selected`, so a consumer could not put it on hover without the card reading as
  * selected). Monitor's case: the patch's OUTPUT in front, the rack it was built on behind. `backReveal`
- * is HOW it shows — `flip-image` (the media turns, the plate and the corner controls stay; default),
+ * is HOW it shows: `flip-image` (the media turns, the plate and the corner controls stay; default),
  * `flip-card` (the whole card turns, the back fills it, bare), `hover` (the back cuts in over the
- * front, no motion) — three treatments on the open-questions page (round 17) for the user's pick; the
+ * front, no motion): three treatments on the open-questions page (round 17) for the user's pick; the
  * losers go after his ruling. The choreography is kol-theme's (`[data-back]`, kol-animation.css);
  * reduced motion makes both flips the cut; touch has no hover and keeps the front. Absent `back` = the
  * card as it was. Not `reveal`: that name is the canvas card's overlay NODE.
  *
- * THE WHOLE CARD TURNS, ON A KEY, HOVER OPT-IN (AppCardWholeFlip, kol-monitor 2026-10-24 — user: *"it doesnt truly
+ * THE WHOLE CARD TURNS, ON A KEY, HOVER OPT-IN (AppCardWholeFlip, kol-monitor 2026-10-24, user: *"it doesnt truly
  * flip the card, there is still the background that remains"* · *"make the cards flip on a shortcut and disable the
- * hover"* · *"hover flips card? default off"*). `flip-card` is a 3D turner AROUND the card: the card root — plate, text,
- * controls, its own ground — is the front face, and the back is a second full face on the card's surface
+ * hover"* · *"hover flips card? default off"*). `flip-card` is a 3D turner AROUND the card: the card root, plate, text,
+ * controls, its own ground: is the front face, and the back is a second full face on the card's surface
  * (surface-secondary, the card's radius) holding the picture; nothing stays behind. `flipped` (controlled) turns the
- * card — `CatalogPage` and `HubHome` take a page-level one, so a page turns every card on a key — and `backHover`
+ * card: `CatalogPage` and `HubHome` take a page-level one, so a page turns every card on a key, and `backHover`
  * (default false) opts the hover (and keyboard focus) reveal in. The faces swap by backface, never a timed visibility.
  */
 

@@ -1,4 +1,4 @@
-# Review — Mailchimp (2018 rebrand, COLLINS)
+# Review: Mailchimp (2018 rebrand, COLLINS)
 
 Reviewed 2026-10-22 against `src/research/branding/brands/mailchimp.json`. Sources re-fetched fresh (Fast Company, Design Week and The Drum via Wayback because they return 403); raw copies in `_tmp/2026-10-22-review-branding-mailchimp/raw/`.
 
@@ -15,9 +15,9 @@ Reviewed 2026-10-22 against `src/research/branding/brands/mailchimp.json`. Sourc
 | 3 | "self-identity as a little guy fighting for the little guys"; "Promethean-themed"; "Fuel small and midsize businesses growth by democratizing…" (insight, purpose) | COLLINS | Confirmed |
 | 4 | 35 solutions into five categories; improved cross-selling, roadmap (purpose) | COLLINS | Confirmed |
 | 5 | "wry humor, modest celebration, and a dash of absurdity"; "sophisticated and the surreal"; "yellow-heavy color palette" (personality, mood, colour) | COLLINS | Confirmed |
-| 6 | Augments: Memory Marker, Outsider Art Inspiration, Language Bridge, Verbal System, High Expressive Ratio — definitions as quoted (elements, pitch) | COLLINS | Confirmed |
+| 6 | Augments: Memory Marker, Outsider Art Inspiration, Language Bridge, Verbal System, High Expressive Ratio, definitions as quoted (elements, pitch) | COLLINS | Confirmed |
 | 7 | "$12B … 10% of Intuit's market capitalization"; "Successfully Moved Upmarket"; Wink = Ad Age 2023 In-House Agency of the Year (reception) | COLLINS | Confirmed as COLLINS claims; correctly labelled as such |
-| 8 | Richard Ting (R/GA): "never quite sure if they're doing marketing right" (insight) | The Drum; Design Week | Confirmed — R/GA, not COLLINS |
+| 8 | Richard Ting (R/GA): "never quite sure if they're doing marketing right" (insight) | The Drum; Design Week | Confirmed: R/GA, not COLLINS |
 | 9 | Vanessa Reyes (R/GA): "spoken directly to the heart of the creative class" (audience) | Design Week; The Drum | Confirmed |
 | 10 | Angie Shih: "de facto way to look…", "austere, sterile", "beacon for its own customers", "erasing your peculiarities and idiosyncrasies" (insight, audience) | Fast Company 2018 | Confirmed |
 | 11 | Ben Crick: "He got a haircut"; "more of a right to it" (pitch, positioning) | Fast Company 2018 | Confirmed |
@@ -36,7 +36,7 @@ Reviewed 2026-10-22 against `src/research/branding/brands/mailchimp.json`. Sourc
 | 24 | DIA: "expressive but not scalable"; "Removed the illustration layer"; Means replaced Cooper Light "in parallel"; Felt Not Heard music (imagery, type, motion, reception) | dia.tv/project/mailchimp | Confirmed. Note DIA says Means was Commercial Type's work in parallel, not DIA's |
 | 25 | Widlic "only motion we ever had was Freddie's wink"; Paone "flexible framing device"; chimp-head outline; YouTube webinars; Shariat accessibility quote (motion, elements) | Fast Company, Elissaveta M. Brandon, 4 Nov 2021 | Confirmed |
 | 26 | Illustrators Franz Lang, Alice Meteignier, Barry Lee, Sarah Watts; lowercase c "no longer just an email service"; pastel + accent palette (imagery, positioning, colour) | Design Week (Alina Polianskaya, 1 Oct 2018, updated 5 Oct) | Confirmed |
-| 27 | "Purposeful, playful surrealism"; "chunky, slightly off-kilter wordmark"; Postcards "multi-channel marketing platform" (pitch, logo, touchpoints) | It's Nice That, Josh Baines, 27 Sep 2018 | Confirmed — but see attribution note below |
+| 27 | "Purposeful, playful surrealism"; "chunky, slightly off-kilter wordmark"; Postcards "multi-channel marketing platform" (pitch, logo, touchpoints) | It's Nice That, Josh Baines, 27 Sep 2018 | Confirmed, but see attribution note below |
 | 28 | Chestnut tweet "Later today, we're launching…" (launch) | PR Daily | Confirmed; tweet dated **26 Sep 2018** |
 | 29 | MediaPost touchpoint list incl. "internal communications" (touchpoints) | MediaPost, Larissa Faw, 27 Sep 2018 | Confirmed |
 | 30 | Intuit close 1 Nov 2021, ~$5.7B cash + ~$6.3B stock (reception) | Mailchimp newsroom | Confirmed |
@@ -45,7 +45,7 @@ Reviewed 2026-10-22 against `src/research/branding/brands/mailchimp.json`. Sourc
 
 ## Wrong facts
 
-1. **"Mailchimp had never taken venture money" — attributed to Fast Company (brief, point 5).** The Fast Company article contains no such statement; "venture" appears only in its footer. The fact is true but needs a source that says it (e.g. Wikipedia or the Intuit acquisition coverage).
+1. **"Mailchimp had never taken venture money": attributed to Fast Company (brief, point 5).** The Fast Company article contains no such statement; "venture" appears only in its footer. The fact is true but needs a source that says it (e.g. Wikipedia or the Intuit acquisition coverage).
 2. **"The Drum: R/GA brought the brand to life using brand guidelines from COLLINS" (guide, point 4).** The Drum's article contains no mention of guidelines. Unsupported.
 3. **"The Drum (from the COLLINS statement): … evolving early whimsy 'into more purposeful, playful surrealism'" (personality, point 4).** The Drum ties only "unconventionality" to Collins. The surrealism sentence is about the system "expertly expressed by the Mailchimp design team and its creative agency R/GA". This looks like launch press-release language, not a COLLINS statement.
 4. **"Fonts In Use summed it up: 'Mailchimp demonstrated to entrepreneurs that leveling up your business doesn't mean erasing your peculiarities'" (core-message, point 4).** Fonts In Use introduces this with "As Collins put it:". It is a COLLINS quote reported by Fonts In Use.
@@ -79,7 +79,7 @@ Otherwise the dossier is sourced from the agency, design.mailchimp.com, the guid
   - Criticism: illustrations "sometimes they feel TOO weird and ambiguous"; photography "starts to get too artsy and interpretative in a pretentious way"; he "would have liked to see the 'm' uppercased".
   - Logo history: Freddie and the wordmark were locked up together "way back in 2001 … by Mailchimp's co-founder, Ben Chestnut". Freddie lost fur and the "M" on the cap, with a "cleaner ear, simpler hairline".
   - Type: Cooper Light builds "on the rising trend of slightly ironic type choices in part made popular by the Chobani redesign".
-- **ADC Awards 2019 Silver Cube:** https://www.oneclub.org/awards/adcawards/-award/32433/ — "Mailchimp Customer Experience", Craft in Online / Mobile / Art Direction – Single. Agencies credited: R/GA (New York) and COLLINS (New York). Design firms: **Animade** and **Giant Ant**. This adds an award to reception and outside animation studios to motion.
+- **ADC Awards 2019 Silver Cube:** https://www.oneclub.org/awards/adcawards/-award/32433/: "Mailchimp Customer Experience", Craft in Online / Mobile / Art Direction – Single. Agencies credited: R/GA (New York) and COLLINS (New York). Design firms: **Animade** and **Giant Ant**. This adds an award to reception and outside animation studios to motion.
 - **Cannes Lions:** lovethework.com lists "Mailchimp Rebrand" (…/mailchimp-rebrand-599252) and "Mailchimp Customer Experience" (…/597733) entries, but the pages render no award level. Unverified; do not claim a Lion.
 - **design.mailchimp.com is the primary source** for "We anchor on a single color, used with purpose…" (and for "a devotion to craft"). Cite it directly instead of Truly Deeply.
 
@@ -104,7 +104,7 @@ Others:
 
 20 sampled. Two are off:
 - **Canny Creative "Brand Atlas"** is typed `press`. It is a branding agency's marketing blog that the dossier does not quote. Retype it as `reference` or drop it.
-- **Brand New — Intuit by JKR (28 Sep 2026)** is typed `press` and does not mention Mailchimp. It is irrelevant to this identity; remove it.
+- **Brand New: Intuit by JKR (28 Sep 2026)** is typed `press` and does not mention Mailchimp. It is irrelevant to this identity; remove it.
 
 Acceptable: Truly Deeply (an agency blog, used as commentary) as `press`. Jessica Hische as `agency` (designer of the prior logotype). Commercial Type and DIA as `agency`. design.mailchimp.com, brand assets, style guide and newsroom as `owned`.
 

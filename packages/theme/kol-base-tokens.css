@@ -130,13 +130,15 @@
   --kol-ctl-font: var(--kol-font-family-sans); --kol-ctl-weight: var(--kol-ui-label-weight, 500); --kol-ctl-ls: var(--kol-ui-text-ls);
   --kol-ui-row-font: var(--kol-font-family-sans);
   --kol-type-text-font: var(--kol-font-family-sans); --kol-type-label-font: var(--kol-font-family-sans); --kol-type-label-ls: var(--kol-ui-text-ls);
-  --kol-codeblock-bg: var(--kol-oq-08); --kol-codeblock-rule: var(--kol-ui-line);
   --kol-ui-title-font: var(--kol-font-family-sans); --kol-ui-section-font: var(--kol-font-family-sans); --kol-ui-label-font: var(--kol-font-family-sans);
   --kol-ui-help-font: var(--kol-font-family-sans); --kol-ui-body-font: var(--kol-font-family-sans); --kol-ui-document-font: var(--kol-font-family-sans);
   --kol-ctl-text-xs: var(--kol-ui-text); --kol-ctl-text-lh-xs: var(--kol-ui-text-lh);
   --kol-ctl-text-sm: var(--kol-ui-text); --kol-ctl-text-lh-sm: var(--kol-ui-text-lh);
   --kol-ctl-text-md: var(--kol-ui-text); --kol-ctl-text-lh-md: var(--kol-ui-text-lh);
   --kol-ctl-text-lg: var(--kol-ui-text); --kol-ctl-text-lh-lg: var(--kol-ui-text-lh);
+}
+:is([data-theme-colors="kolbox"], :where([data-theme-variant="kolbox"], html:not([data-theme-variant])):not(:where([data-theme-colors], [data-theme-colors] *))) {
+  --kol-codeblock-bg: var(--kol-oq-08); --kol-codeblock-rule: var(--kol-ui-line);
 }
 :root[data-density="comfortable"]:is([data-theme-variant="kolbox"], :not([data-theme-variant])) {
   --kol-ctl-text-sm: var(--kol-ramp-size-l6); --kol-ctl-text-lh-sm: var(--kol-ramp-line-height-l6);

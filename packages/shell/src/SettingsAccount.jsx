@@ -3,9 +3,9 @@ import { Avatar, Button, Input, LabeledControl, LabeledControlSection } from '@k
 import Icon from '@kolkrabbi/kol-component/utilities/kolboxGlyph'
 import { MobileSettingsRow } from './PhoneScreens.jsx'
 
-/* taxonomy-ok: organism — the account's rows, LabeledControlSections on the desk, MobileSettingsRows on a phone */
+/* taxonomy-ok: organism, the account's rows, LabeledControlSections on the desk, MobileSettingsRows on a phone */
 /**
- * SettingsAccount — The account's rows in Settings. the signed-in account's rows in Settings, from kol-fxr's `editor/shell/windows/Profile.jsx` and the
+ * SettingsAccount: The account's rows in Settings. the signed-in account's rows in Settings, from kol-fxr's `editor/shell/windows/Profile.jsx` and the
  * phone's `AccountRows` (`editor/mobile/screens/ScreenSettings.jsx`), one part for both (kol-ds-ui
  * plan-2026-12-09-fxr-forks-home 3.16). Profile: the picture (choose one; on the desk a hover × removes it, on a phone
  * Remove), the name (saved on Enter or leaving the field) and the email. Invites: a new invite link, and the open requests

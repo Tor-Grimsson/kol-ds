@@ -3,7 +3,7 @@ title: Terminal art
 type: reference
 status: active
 created: 2026-12-21
-updated: 2026-12-21
+updated: 2026-12-27
 description: Kolkrabbi pictures and shadows for the terminal
 aliases:
   - terminal art
@@ -14,6 +14,8 @@ tags:
   - domain/media
 related:
   - "[[INDEX|research]]"
+  - "[[../10-products/06-terminal/INDEX|Terminal product]]"
+  - "[[../10-products/06-terminal/01-overview|Terminal overview]]"
 ---
 
 # Terminal art
@@ -29,7 +31,7 @@ Pictures for kol-terminal's look, in three piles: how a block banner gets its sh
 
 ## Picked
 
-Kolkrabbi in TG Gullhamrar 16, white, with the hatch shadow, cut out of the blue-print octopus in braille. It is kol-terminal's home screen. The files, made by `node packages/terminal/scripts/export-home-art.mjs`:
+Kolkrabbi in TG Gullhamrar 16, white, with the hatch shadow, cut out of the blue-print octopus in braille. It was picked as kol-terminal's home screen; since 0.6.0 the screen draws no picture unless the app passes one (`OCTOPUS` stays exported). The files, made by `node packages/terminal/scripts/export-home-art.mjs`:
 
 | File | What it is |
 |---|---|

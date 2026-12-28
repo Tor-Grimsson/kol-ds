@@ -2,7 +2,7 @@ import { Input, Divider } from '@kolkrabbi/kol-component'
 import LabeledJack from '../indicators/LabeledJack.jsx'
 
 /**
- * ModuleExpression — The body of the Expression module. Two rows of an input jack and an expression field, then the
+ * ModuleExpression: The body of the Expression module. Two rows of an input jack and an expression field, then the
  * clock and reset inputs and the two outputs.
  *
  * @param {ElementType} jack  the consumer's wired jack (default the presentational `JackSocket`)

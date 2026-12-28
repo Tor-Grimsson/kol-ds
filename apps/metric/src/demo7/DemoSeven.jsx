@@ -137,7 +137,7 @@ export default function DemoSeven({ eight = false, nine = false, ten = false, el
           <a href="https://kolkrabbi.io" className={`kol-sans-display-03 text-auto no-underline hover:opacity-80 transition-opacity ${eleven ? 'block leading-none' : ''}`}>METRICS</a>
         </h1>
         {eleven && (
-          <div className="kol-tone-faint flex items-center gap-2 min-w-0">
+          <div className="kol-tone-primary flex items-center gap-2 min-w-0">
           <SitesPicker period={period} sites={sites} setSites={setSites} />
           <Tooltip label="Settings">
             <IconFrame name="settings-01" size="sm" onClick={() => setSettings(true)} aria-label="Settings" />
@@ -486,7 +486,7 @@ function RailTen({ eleven, timezone, setTimezone, open, onClose, period, sites, 
       { id: 'edit', label: 'Edit layout', type: 'switch', on: editing, onChange: setEditing },
     ] },
     ...(eleven ? [] : [{ label: 'Deploys', rows: [
-      { id: 'latest', label: 'Latest', value: latest ? `${DEPLOY_STATE_LABELS[latest.state] || latest.state} · ${timeAgo(latest.created)}` : '—' },
+      { id: 'latest', label: 'Latest', value: latest ? `${DEPLOY_STATE_LABELS[latest.state] || latest.state} · ${timeAgo(latest.created)}` : 'None' },
       ...MILESTONES.slice(0, 4).map((m, i) => ({ id: `m${i}`, label: m.date.slice(5), value: m.text })),
     ] }]),
   ]

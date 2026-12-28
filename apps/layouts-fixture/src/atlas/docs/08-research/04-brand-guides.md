@@ -69,7 +69,7 @@ The same chapter can be one sentence or a measured specification. Mailchimp's lo
 
 Either voice is the whole guide, or a few pages, or a link to somewhere else. [Mailchimp's content style guide](https://styleguide.mailchimp.com/) is the extreme: seventeen sections, almost all of it about writing. Wise's voice pages are the deepest part of its site. Uber has a full chapter with editing tips, Slack three pages, Dropbox one page with four pillars. GitHub's voice page links out to a private document that does not open. Mozilla and NASA have no voice chapter.
 
-> We break a number of grammar rules for clarity, practicality, or preference. — [Mailchimp content style guide](https://styleguide.mailchimp.com/)
+> We break a number of grammar rules for clarity, practicality, or preference. [Mailchimp content style guide](https://styleguide.mailchimp.com/)
 
 ![[bg-site-mailchimp-styleguide.png|[Mailchimp](https://mailchimp.com/about/brand-assets/): the whole guide is about writing]]
 ![[bg-uber-toneOfVoice-img-01.png|[Uber](https://brand.uber.com/): tone of voice, shown as a sample email]]
@@ -85,9 +85,9 @@ Strategy chapters are short everywhere but Slack, which spends eleven pages on m
 | [Uber](https://web.archive.org/web/20190722141102/https://brand.uber.com/brand-story) | Each system section opens by tying back to the brand story |
 | [Wise](https://web.archive.org/web/20250422202257/https://wise.design/foundations/mission) | Mission copy to reuse word for word; the strategy itself is behind a sign-in |
 
-> Embrace monospace fonts and code-inspired elements. — [GitHub](https://brand.github.com/brand-identity/attributes), on the attribute "Nerdy"
+> Embrace monospace fonts and code-inspired elements. [GitHub](https://brand.github.com/brand-identity/attributes), on the attribute "Nerdy"
 
-> Be playful, be weird, appeal to the imagination. — [Mozilla](https://web.archive.org/web/20190721162528/https://mozilla.design/mozilla/personality/), on "Optimistic"
+> Be playful, be weird, appeal to the imagination. [Mozilla](https://web.archive.org/web/20190721162528/https://mozilla.design/mozilla/personality/), on "Optimistic"
 
 ![[bg-site-github-attributes.png|[GitHub](https://brand.github.com/): each attribute as copy, design and event rules]]
 ![[bg-site-mozilla-personality-2019.png|[Mozilla](https://brand.mozilla.com/): a personality word, then what it means]]
@@ -151,9 +151,9 @@ GitHub's presentations page is a staff-only link and its web page says "Samples 
 
 The mark gets absolute rules with a wrong example beside each. Imagery and motion get principles.
 
-> The logotype should never be altered or distorted in any way. It must not be re-drawn. — [NASA](https://www.nasa.gov/wp-content/uploads/2015/01/nasa_graphics_manual_nhb_1430-2_jan_1976.pdf#page=10)
+> The logotype should never be altered or distorted in any way. It must not be re-drawn. [NASA](https://www.nasa.gov/wp-content/uploads/2015/01/nasa_graphics_manual_nhb_1430-2_jan_1976.pdf#page=10)
 
-> Always use the logo files provided. Do not re-create. — [Slack](https://cdn.shopify.com/s/files/1/0565/3423/7349/files/slack-2020.pdf#page=22)
+> Always use the logo files provided. Do not re-create. [Slack](https://cdn.shopify.com/s/files/1/0565/3423/7349/files/slack-2020.pdf#page=22)
 
 | Guide | How the mark is ruled | Where it loosens |
 |---|---|---|
@@ -173,7 +173,7 @@ The mark gets absolute rules with a wrong example beside each. Imagery and motio
 
 The best-specified guides state clear space in a part of the mark, so a designer needs no ruler. Uber's clear space is the cap height of the U. Wise's is one flag. Slack draws its logo on a grid and states clear space in parts of the mark. NASA builds its logotype so that three units equal one stroke, and measures clearance in strokes. Slack is also the weak case: its own wording for clear space changes across its editions.
 
-> One flag's worth of clear space in all directions. — [Wise](https://web.archive.org/web/20250603145203/https://wise.design/foundations/logo)
+> One flag's worth of clear space in all directions. [Wise](https://web.archive.org/web/20250603145203/https://wise.design/foundations/logo)
 
 ![[bg-uber-logo-img-03.png|[Uber](https://brand.uber.com/): the cap height of the U]]
 ![[bg-wise-logo-clear-space.png|[Wise](https://wise.design/): one flag]]
@@ -183,13 +183,13 @@ The best-specified guides state clear space in a part of the mark, so a designer
 
 The tone of a guide does not decide its precision. Wise and Mailchimp write in a chatty voice, Uber and NASA in a flat one, and the numbers are exact in both. Wise follows a joke with millimetres and pixels. Uber states its limits as counts: no more than two motion states, no more than three colours in a composition. GitHub is the odd one: some of its numbers exist only inside images, not in the text.
 
-> Money doesn't need borders. Logos do. — [Wise](https://web.archive.org/web/20250603145203/https://wise.design/foundations/logo)
+> Money doesn't need borders. Logos do. [Wise](https://web.archive.org/web/20250603145203/https://wise.design/foundations/logo)
 
 ### A reason with each rule
 
 Give a reason with each rule: the guides that do are the ones designers call usable. NASA explains its decisions in plain language, down to why one typeface needs compensating. Uber files its reasons as don'ts. Mailchimp explains its rules and follows them. Slack is the opposite pattern: full specifications, few explanations.
 
-> Restricting use to only black or white affords us the highest contrast ratio. — [Uber](https://web.archive.org/web/20210417060429/https://brand.uber.com/us/en/color/)
+> Restricting use to only black or white affords us the highest contrast ratio. [Uber](https://web.archive.org/web/20210417060429/https://brand.uber.com/us/en/color/)
 
 ![[bg-nasa-helvetica-crop.png|[NASA](https://www.nasa.gov/nasa-brand-center/brand-guidelines/): the typeface, with its reasons]]
 ![[bg-uber-color-img-33.png|[Uber](https://brand.uber.com/): black or white, for the highest contrast]]
@@ -210,7 +210,7 @@ The eight come in three forms: a PDF or binder, a website, or a site paired with
 
 Dropbox keeps the story and short chapters on its site and the exact values in its PDF. Uber does the same: the website for the people building the system, the PDF for partners and sponsors.
 
-> Uber has always relied on PDFs … they were cumbersome to revise. — [Red Dot](https://www.red-dot.org/), on the 2015 Uber guide
+> Uber has always relied on PDFs … they were cumbersome to revise. [Red Dot](https://www.red-dot.org/), on the 2015 Uber guide
 
 ![[bg-site-uber-2019.png|[Uber](https://brand.uber.com/), 2019: the system site, each page dated]]
 ![[bg-uber-quickguide-p03.png|[Uber](https://brand.uber.com/): the same rules in the partner PDF]]

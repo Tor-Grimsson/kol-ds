@@ -44,19 +44,19 @@ function TocRows({ rows, depth = 0, renderItem }) {
 }
 
 /**
- * CategoryPage — A category's overview, from the nav tree. the FOLDERNOTE: the page a rail category opens
- * on — its label and lede over its pages as cards — read from the same tree the rail reads, so nothing is
+ * CategoryPage: A category's overview, from the nav tree. the FOLDERNOTE: the page a rail category opens
+ * on: its label and lede over its pages as cards, read from the same tree the rail reads, so nothing is
  * listed by hand and a page added to the rail is on the overview the same moment (site-hub W4, user
  * 2026-10-24: kol-branding's three categories each hand-wrote this page).
  *
  * The tree is `SideNav`'s: `{ id, label, icon, lede?, pages: [{ to, label, card? }] }`. A page with a `card`
- * is on the overview — `{ eyebrow, body, media, meta }`, the article card's fields (`media` a node or an
+ * is on the overview: `{ eyebrow, body, media, meta }`, the article card's fields (`media` a node or an
  * image src); a page without one (the overview's own row, a plain link) is not. The card opens its page.
  *
- * THE TOC AND THE HEAD ARE PROPS (OverviewTocAndLibraryIcons, kol-website 2026-10-29 — user: *"I think they should
+ * THE TOC AND THE HEAD ARE PROPS (OverviewTocAndLibraryIcons, kol-website 2026-10-29, user: *"I think they should
  * just TOC the sub pages"* · *"the hero literally was designed to INTRO BRAND GUIDE, not to be a every goddamn page
  * standard"* · *"props are good. we use variants and presets to define how things ship, but props make things
- * flexible"*). The defaults are the overview as it was — cards under the hero — so a page passing nothing is unchanged.
+ * flexible"*). The defaults are the overview as it was, cards under the hero, so a page passing nothing is unchanged.
  * `toc` lists EVERY page of the category in the rail's order, card or not: its label, its `lede` (or `card.body`) and
  * its `trailing` (a count, a node); a `{ label, children }` group is a sub-heading over its rows, as deep as the rail
  * goes. The overview's own row (the category's `to`, or the page you are on) is not listed. `list` is the same rows
@@ -67,13 +67,13 @@ function TocRows({ rows, depth = 0, renderItem }) {
  * @param {string} [min]     the collection's column minimum (ContentCollection `min`, default 280px)
  * @param {string} [ratio]   the card media's ratio (default 16 / 9)
  * @param {'cards'|'toc'|'list'} [view='cards']  how the pages show
- * @param {'hero'|'section'|'none'|ReactNode} [head='hero']  the page's head — `hero` PageHero as today · `section`
+ * @param {'hero'|'section'|'none'|ReactNode} [head='hero']  the page's head: `hero` PageHero as today · `section`
  *                           PageSection's chapter head (label · title · lede) as the page's h1 (`level="page"`) · `none` ·
  *                           any node
  * @param {Array}    [pages]      an explicit page list; wins over the tree's
- * @param {Function} [filter]     (page) => boolean — drop rows (groups keep the rows that pass, and go when none do)
- * @param {Function} [renderItem] (page, defaultNode) => node — a card or a TOC row of your own
- * @param {Array|Function} [columns] `list` only — keys (`title · group · body · trailing`) and/or Table column objects,
+ * @param {Function} [filter]     (page) => boolean: drop rows (groups keep the rows that pass, and go when none do)
+ * @param {Function} [renderItem] (page, defaultNode) => node: a card or a TOC row of your own
+ * @param {Array|Function} [columns] `list` only: keys (`title · group · body · trailing`) and/or Table column objects,
  *                           or `(defaults) => columns`
  */
 export default function CategoryPage({ navTree = [], id, min = '280px', ratio = '16 / 9', view = 'cards', head = 'hero', pages: given, filter, renderItem, columns }) {

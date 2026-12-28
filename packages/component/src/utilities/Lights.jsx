@@ -1,7 +1,7 @@
 import { useId } from 'react'
 
 /**
- * Lights — the shared drawing of ControlSliderGroup and kol-hardware's ControlKnob: a row or a ring of lights,
+ * Lights: the shared drawing of ControlSliderGroup and kol-hardware's ControlKnob: a row or a ring of lights,
  * and the press, key and number helpers both drag with. Not exported from the index; kol-hardware reaches it
  * at `@kolkrabbi/kol-component/utilities/Lights`.
  */

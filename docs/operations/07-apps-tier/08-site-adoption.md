@@ -21,15 +21,15 @@ related:
 
 # Site adoption
 
-How a site on the site rail — kol-branding, kol-website's brand app, kol-acyr-website's styleguide, kol-olina — takes the frame as the DS ships it after 2026-10-24, so its rail, its phone mode and its page parts are site-hub's.
+How a site on the site rail (kol-branding, kol-website's brand app, kol-acyr-website's styleguide, kol-olina) takes the frame as the DS ships it after 2026-10-24, so its rail, its phone mode and its page parts are site-hub's.
 
 | Step | What it closes | The reference |
 |---|---|---|
-| 1 | the bump | — |
+| 1 | the bump | none |
 | 2 | the frame: `SiteLayout` replaces the repo's `BrandLayout.jsx` | `apps/layouts/src/site/App.jsx` Frame (the site hub, `/site/hub`) |
 | 3 | the tree: foldernotes, groups, anchor rows | `apps/layouts/src/site/App.jsx` NAV |
 | 4 | the pages on the parts | `apps/layouts/src/site/research/ResearchPages.jsx` |
-| 5 | what leaves | — |
+| 5 | what leaves | none |
 | 6 | verification | `kol-ds-ui-retired-001-122-2026-12-03.zip/retired/033-hub/site-hub-walk/` |
 
 ## 0. Prerequisites
@@ -47,14 +47,14 @@ Mount `<SiteLayout navTree={NAV} pageWash="var(--kol-fg-02)">` as the route elem
 
 ## 3. The tree
 
-- A category that is a page of its own gets `to` beside its `pages` — the foldernote; its Overview sub-row goes.
-- A page split into sections keeps one route with `#section` rows; a page split into sub-pages keeps routes. Either can be grouped with `{ label, children }` — within a category, every row grouped or none.
+- A category that is a page of its own gets `to` beside its `pages`: the foldernote; its Overview sub-row goes.
+- A page split into sections keeps one route with `#section` rows; a page split into sub-pages keeps routes. Either can be grouped with `{ label, children }`: within a category, every row grouped or none.
 - The page's opening section joins the scroll spy first so the bare row lights at the top (site-hub's `OPENERS`, which left with its Brand and Assets pages on 2026-12-05; the code is in `_local/retired/143-apps-folded-into-layouts/site-hub/src/App.jsx`).
 
 ## 4. The pages
 
 - A foldernote's overview is `CategoryPage` from the tree; a page row's `card` puts it there.
-- A page with its own controls carries `PageControls` (toggles · views · count · jump · legend), one order everywhere.
+- A page with its own controls carries `PageControls` (toggles, views, count, jump, legend), one order everywhere.
 - A document wears `.kol-sheet`; an article wears `.kol-prose`.
 - The brand pages are kol-styleguide's `BrandBook` and `BrandAssets`; every other page opens with `PageHeader`.
 

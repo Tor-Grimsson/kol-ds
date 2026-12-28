@@ -7,7 +7,7 @@ const GroupCtx = (globalThis[Symbol.for('@kolkrabbi/kol-component/ResizableGroup
 const SlotCtx = (globalThis[Symbol.for('@kolkrabbi/kol-component/ResizableSlot')] ??= createContext(null))
 
 /**
- * ResizableGroup — Panels with handles between them. Panels side by side, or stacked, with handles between them that move space from one to the next.
+ * ResizableGroup: Panels with handles between them. Panels side by side, or stacked, with handles between them that move space from one to the next.
  *
  * @param {'horizontal'|'vertical'} [direction='horizontal']  left to right, or top to bottom
  * @param {Function} [onLayout]  `(sizes) => void` with every panel's size in percent, after each change
@@ -38,7 +38,7 @@ export function ResizableGroup({ direction = 'horizontal', onLayout, className =
 }
 
 /**
- * ResizablePanel — One panel of a ResizableGroup. Sized in percent of the group.
+ * ResizablePanel: One panel of a ResizableGroup. Sized in percent of the group.
  *
  * @param {number} [defaultSize]  its starting size in percent; panels without one share what is left
  * @param {number} [minSize=0]    the smallest it can be dragged to, in percent
@@ -112,7 +112,7 @@ function SplitHandle({ group, index, withHandle, className }) {
 }
 
 /**
- * ResizableHandle — The line between two panels. The line between two panels of a ResizableGroup, dragged or keyed to move space; or, outside a
+ * ResizableHandle: The line between two panels. The line between two panels of a ResizableGroup, dragged or keyed to move space; or, outside a
  * group, a line on the edge of one thing that reports the drag in pixels.
  *
  * In a group: drag it, or focus it and use the arrows (1 %, Shift 10 %), Home and End.

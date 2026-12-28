@@ -1,7 +1,7 @@
 import { getEmbedUrl } from '../utilities/embedUrl.js'
 
 /**
- * Figure — A picture or video in a long text. A picture or a video in a long text, with a label over it and a caption under it.
+ * Figure: A picture or video in a long text. A picture or a video in a long text, with a label over it and a caption under it.
  *
  * @param {ReactNode} [children]       what fills the frame
  * @param {string}    [label]          a small line over the frame

@@ -11,32 +11,32 @@ import { parseFrontmatter } from '@kolkrabbi/kol-markdown'
 import DocPage from './DocPage.jsx'
 import { credentialsFor } from '../utilities/credentials.js'
 
-/* taxonomy-ok: molecule — nests the DS media atoms + CodeBlock (relative). */
+/* taxonomy-ok: molecule, nests the DS media atoms + CodeBlock (relative). */
 
 /**
- * KindPreview — A preview for any kind of file. a preview for any kind of file: kol-r2b2's `KindPreview.jsx`,
+ * KindPreview: A preview for any kind of file. a preview for any kind of file: kol-r2b2's `KindPreview.jsx`,
  * promoted 2026-08-27 (SettingsPanelChromeAndColumnPreview). Before it, anything
  * that was not an image or a video showed a grey box with the word "text".
- * HLS → `BackgroundVideo` (inert — the DS's background-video atom, preview only),
+ * HLS → `BackgroundVideo` (inert: the DS's background-video atom, preview only),
  * video and audio → `AudioTile` (ColumnBrowserMediaFacts
- * 2026-08-27 — the square column tile with one play/pause control; no Figure, no
- * border — Figure's border is why kol-r2b2 bypassed it; the overlay
+ * 2026-08-27: the square column tile with one play/pause control; no Figure, no
+ * border: Figure's border is why kol-r2b2 bypassed it; the overlay
  * player is `MediaPlayer`), markdown → rendered prose in `.kol-prose`
  * (markdownToHtml, KindPreviewMarkdown 2026-08-27), json / yaml / text / code →
- * `CodeBlock` (language by kind or extension) — every document on ONE plate,
+ * `CodeBlock` (language by kind or extension): every document on ONE plate,
  * `DocPage` (DocPageAndKindShowcase 2026-08-27: the overlay's A-series page, the
  * column's zoomed frame; markdown's frontmatter rendered above the prose from
  * the same fetch), the rest
  * → `FileIcon` (the generic document). Images are the caller's (ColumnBrowser keeps its own
  * `<img>` so it can read the dimensions). Text fetches cap at `textLimit`.
  *
- * @param {object}   o          the object — `{ key, contentType?, displayKey?, segmentCount? }`
- * @param {string}   text       content ALREADY IN HAND — skips the fetch and joins the same render
+ * @param {object}   o          the object: `{ key, contentType?, displayKey?, segmentCount? }`
+ * @param {string}   text       content ALREADY IN HAND: skips the fetch and joins the same render
  *                              path. For a source with no file behind it (a database row). Pass
  *                              `kind` with it: there is no extension to classify by
- * @param {string}   kind       classification override — `markdown` · `json` · `yaml` · `code` ·
+ * @param {string}   kind       classification override: `markdown` · `json` · `yaml` · `code` ·
  *                              `text` · `image` · `video` · `audio`. Wins over `kindOf(o)`
- * @param {Function} urlOf      (o) => string — the object's public URL (default: `o.url`)
+ * @param {Function} urlOf      (o) => string, the object's public URL (default: `o.url`)
  * @param {string}   poster     a poster URL for HLS (the sibling image)
  * @param {Function} kindOf · extOf   classification seams (defaults: the DS mediaKinds)
  * @param {Object}   kindLabel  kind → label

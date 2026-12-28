@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import { Button, Input } from '@kolkrabbi/kol-component'
 
-/* taxonomy-ok: molecule — Inputs + a Button */
+/* taxonomy-ok: molecule, Inputs + a Button */
 
 /**
- * AccountForm — A form to sign in or up. A form to sign in, sign up or ask for an invite, drawn from data.
+ * AccountForm: A form to sign in or up. A form to sign in, sign up or ask for an invite, drawn from data.
  *
  * The title, the fields, the line that links the other page, then the button, 360 wide. It has no ground of its own: put it
  * on a page, or on a floating box.

@@ -7,7 +7,7 @@ import PanelKnob from '../value/KnobPanel.jsx'
 import LedToggle from '../switches/LedToggle.jsx'
 
 /**
- * ModuleMaths — The body of the Maths module. Dual function generator + dual attenuverter + utility bus 8HP. Ch1+Ch4: rise/fall/cycle/vari-response with CV. Ch2+Ch3: attenuverters. SUM/OR/INV outputs.
+ * ModuleMaths: The body of the Maths module. Dual function generator + dual attenuverter + utility bus 8HP. Ch1+Ch4: rise/fall/cycle/vari-response with CV. Ch2+Ch3: attenuverters. SUM/OR/INV outputs.
  *
  * @param {*}        rise1
  * @param {*}        fall1

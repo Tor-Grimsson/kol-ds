@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { Button, Menu, Toggle, ToolSplit } from '@kolkrabbi/kol-component'
 
-/* taxonomy-ok: molecule — a bar of ToolSplits, or of Toggles with words */
+/* taxonomy-ok: molecule, a bar of ToolSplits, or of Toggles with words */
 
 const HOLD = 400
 const warned = new Set()
@@ -36,13 +36,13 @@ function HoldTool({ size, menuLabel, open, onOpen, ...tool }) {
 }
 
 /**
- * ToolRail — The editor's tools in one bar. Along the bottom or down the side.
+ * ToolRail: The editor's tools in one bar. Along the bottom or down the side.
  *
  * Each tool is named in a tooltip with its key. A tool with `more` has a chevron that opens the others of its group, and the
  * bar shows the one last picked. Down the side it has a small triangle instead: hold it, or press the right arrow key.
  * Labels are words with their icon, 24 high in a bar of 40; down the side they are the icon alone.
  *
- * @param {Array} [tools=[]]  `[{ id, icon, label, kbd, more, disabled }]` in order; `{ divider: true }` draws a line and a tool with `onClick` is an action
+ * @param {Array} [tools=[]]  `[{ id, icon, label, kbd, more, disabled }]` in order; `{ divider: true }` draws a line and a tool with `onClick` is an action, in grey with `lit` while what it switches is on
  * @param {string} [value]  the id of the tool in use; unset, none is lit
  * @param {Function} [onChange]  `(id) => void`
  * @param {'horizontal'|'vertical'} [orientation='horizontal']  along the bottom, or down the side
@@ -86,7 +86,7 @@ export default function ToolRail({ tools = [], value, onChange, orientation = 'h
   }
 
   const tool = (t) => {
-    if (t.onClick && !t.more?.length) return <ToolSplit key={t.id} size={size} icon={t.icon} label={t.label} shortcut={t.kbd} disabled={t.disabled} onClick={t.onClick} tooltipPlacement={vertical ? 'right' : undefined} />
+    if (t.onClick && !t.more?.length) return <ToolSplit key={t.id} size={size} icon={t.icon} label={t.label} shortcut={t.kbd} disabled={t.disabled} lit={!!t.lit} onClick={t.onClick} tooltipPlacement={vertical ? 'right' : undefined} />
     const shown = t.more?.find((m) => value != null && m.id === value) ?? (hosted ? undefined : t.more?.find((m) => m.id === last[t.id])) ?? (t.icon ? t : t.more?.[0] ?? t)
     const at = { size, icon: shown.icon ?? t.icon, label: shown.label ?? t.label, shortcut: shown.kbd, disabled: t.disabled, pressed: value != null && value === shown.id, onClick: () => press(shown, t.more && t) }
     if (!t.more?.length) return <ToolSplit key={t.id} {...at} tooltipPlacement={vertical ? 'right' : undefined} />

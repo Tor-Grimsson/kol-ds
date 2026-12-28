@@ -17,10 +17,10 @@ export const SHORTCUTS = [
   {
     section: 'Navigate',
     items: [
-      { id: 'arrows', label: 'Move the selection', combo: '↑ ↓ ← → — in every view' },
+      { id: 'arrows', label: 'Move the selection', combo: '↑ ↓ ← → in every view' },
       { id: 'expand', label: 'Rows: expand / collapse a folder', combo: '→ / ←' },
       { id: 'parent', label: 'Enclosing folder', combo: '⌘↑ or ⇧Enter' },
-      { id: 'open', label: 'Open — a folder, or Quick Look on a file', combo: '⌘↓ or double-click · Enter opens a folder' },
+      { id: 'open', label: 'Open: a folder, or Quick Look on a file', combo: '⌘↓ or double-click · Enter opens a folder' },
       { id: 'crumb', label: 'Copy the path', combo: 'Click the current crumb' },
     ],
   },
@@ -30,11 +30,11 @@ export const SHORTCUTS = [
       { id: 'click', label: 'Select one', combo: 'Click' },
       { id: 'add', label: 'Add to / remove from the selection', combo: '⌘-click' },
       { id: 'range', label: 'Select a run', combo: '⇧-click' },
-      { id: 'extend', label: 'Extend the selection', combo: '⇧ + arrows — ↑↓ in rows and columns, all four in the grid' },
+      { id: 'extend', label: 'Extend the selection', combo: '⇧ + arrows: ↑↓ in rows and columns, all four in the grid' },
       { id: 'band', label: 'Drag-select', combo: 'Drag from empty space (rows: beside the name)' },
       { id: 'clear', label: 'Clear the selection', combo: 'Click empty space' },
-      { id: 'quicklook', label: 'Quick Look', combo: 'Space — pages the selection when there is one' },
-      { id: 'info', label: 'Get Info — the pick, a file or a folder', combo: '⌘I' },
+      { id: 'quicklook', label: 'Quick Look', combo: 'Space: pages the selection when there is one' },
+      { id: 'info', label: 'Get Info: the pick, a file or a folder', combo: '⌘I' },
       { id: 'ql-step', label: 'Quick Look: next / previous', combo: '← → or ‹ › in the window' },
       { id: 'ql-size', label: 'Quick Look: resize the window', combo: 'Drag its bottom-right corner' },
     ],
@@ -49,18 +49,18 @@ export const SHORTCUTS = [
       { id: 'delete', label: 'Delete (a folder takes its contents)', combo: 'Right-click → Delete' },
       { id: 'upload', label: 'Upload into a folder', combo: 'Right-click → Upload…, or drag files onto a folder' },
       { id: 'copy', label: 'Copy URL · Download', combo: 'Right-click, or the Quick Look header' },
-      { id: 'trash', label: 'Trash — restore what you deleted', combo: 'Trash icon beside search' },
+      { id: 'trash', label: 'Trash: restore what you deleted', combo: 'Trash icon beside search' },
       { id: 'tile-size', label: 'Grid: tile size', combo: 'Slider at the end of the count line' },
     ],
   },
   {
     section: 'Fixture',
     items: [
-      { id: 'reset', label: 'Clear changes — back to the seed tree', combo: '⇧R', key: 'R' },
+      { id: 'reset', label: 'Clear changes, back to the seed tree', combo: '⇧R', key: 'R' },
       { id: 'nav', label: 'Walk folders', combo: 'Back / Forward' },
     ],
   },
 ]
 
-/** Every row that carries a real binding, flattened — what the handler matches against. */
+/** Every row that carries a real binding, flattened: what the handler matches against. */
 export const BINDINGS = SHORTCUTS.flatMap((s) => s.items).filter((i) => i.key)

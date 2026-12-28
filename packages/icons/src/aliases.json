@@ -45,6 +45,7 @@
   "blend-mode": "mask-solid",
   "block-storage": "blocks",
   "blog": "file-text",
+  "board-solid": "dither-checker",
   "bolt-02": "bolt",
   "bolt-slanted": "bolt",
   "bolt-slanted-solid": "bolt",

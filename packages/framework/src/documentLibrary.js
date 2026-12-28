@@ -27,7 +27,8 @@ export function kindAndTitle(stem, title, { kinds = KINDS, langs = LANGS } = {})
   let t = fromName
     ? words(stem.split('-').filter((x, i) => !(i === 0 && kind) && !(first === 'cover' && x === 'letter') && !langs.includes(x) && !/^\d{4}$/.test(x) && !/^\d{2}$/.test(x)).join('-'))
     : title.replace(/\s+—\s+\d{4}-\d{2}-\d{2}/, '').replace(/,\s*\d{4}(?=$|\s\()/, '').replace(/\s+—\s+\d{4}$/, '')
-  if (kind && !fromName) t = t.replace(new RegExp(`^${kind}\\s+—\\s+`, 'i'), '')
+  const lead = kind && !fromName && /^(.+?)\s+—\s+/.exec(t)
+  if (lead && lead[1].toLowerCase() === kind.toLowerCase()) t = t.slice(lead[0].length)
   if (fromName) t = t.replace(/^[a-z]/, (c) => c.toUpperCase())
   return { kind, title: t || kind }
 }

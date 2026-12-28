@@ -3,7 +3,7 @@ import LabeledJack from '../indicators/LabeledJack.jsx'
 import { ModuleKnob, ModuleCvKnob } from './ModuleGeneratorsParts.jsx'
 
 /**
- * ModuleRaster — The body of the Raster module. The screen, then the op stepper, the amount knob with its CV jack,
+ * ModuleRaster: The body of the Raster module. The screen, then the op stepper, the amount knob with its CV jack,
  * resolution and fade, the input and the pen input.
  *
  * @param {ElementType} jack  the consumer's wired jack (default the presentational `JackSocket`)

@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
 import { Button, Input, ModalDialog } from '@kolkrabbi/kol-component'
 
-/* taxonomy-ok: organism — a ModalDialog holding Inputs, a Link and the footer Buttons */
+/* taxonomy-ok: organism, a ModalDialog holding Inputs, a Link and the footer Buttons */
 /**
- * WindowSignIn — The sign-in window. the sign-in window over the screen, from kol-fxr's `editor/app/WindowSignIn.jsx` (kol-ds-ui
+ * WindowSignIn: The sign-in window. the sign-in window over the screen, from kol-fxr's `editor/app/WindowSignIn.jsx` (kol-ds-ui
  * plan-2026-12-09-fxr-forks-home 3.16). AccountForm's job in a window: the same data (a side's title, fields, button,
  * footer line, check and done line) in a movable dialog, the fields under its title, Cancel and the button in its
  * footer. The host switches sides by handing in another side; what was typed in a field of the same id stays. A
@@ -56,15 +56,12 @@ export default function WindowSignIn({ title, fields = [], okLabel, footer, onSu
         </>
       )}>
       <form id="kolbox-sign-in" onSubmit={submit} className="flex flex-col gap-2 px-4 pb-4" data-window="sign-in" data-side={side}>
-        {fields.map((f, i) => {
-          const Field = f.type === 'password' ? Input : Input
-          return (
-            <Field size="sm" preset="rail" key={`${side ?? title}-${f.id}`} aria-label={f.placeholder} placeholder={f.placeholder}
-              {...(f.type === 'password' ? {} : { type: f.type ?? 'text' })}
-              autoComplete={f.autoComplete} autoFocus={i === 0} value={vals[f.id] ?? ''}
-              onChange={(e) => setVals((o) => ({ ...o, [f.id]: e.target.value }))} />
-          )
-        })}
+        {fields.map((f, i) => (
+          <Input size="sm" preset="rail" key={`${side ?? title}-${f.id}`} aria-label={f.placeholder} placeholder={f.placeholder}
+            type={f.type ?? 'text'}
+            autoComplete={f.autoComplete} autoFocus={i === 0} value={vals[f.id] ?? ''}
+            onChange={(e) => setVals((o) => ({ ...o, [f.id]: e.target.value }))} />
+        ))}
         {error && <p className="text-[11px] leading-[15px] text-ui-error" role="alert">{error}</p>}
         {done && <p className="text-[11px] leading-[15px] text-oq-64">{done}</p>}
         {footer && (

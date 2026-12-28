@@ -33,7 +33,7 @@ export function useMediaTool({ client, media }) {
   const settingsFooter = (
     <>
       <ThemeChip />
-      <Tooltip label="Clear changes — the fixture's files back to the seed">
+      <Tooltip label="Clear changes: the fixture's files go back to the seed">
         <IconFrame name="folder" variant="primary" size="sm" onClick={media.clearChanges} aria-label="Clear changes" />
       </Tooltip>
       <Tooltip label="File formats">

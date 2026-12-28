@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "description": "kol-website metric's analytics dashboard (/demo-11) as the DS reference page, on static fixture data. Never published — apps/* proves function before anything consumes it.",
+  "description": "kol-website metric's analytics dashboard (/demo-11) as the DS reference page, on static fixture data. Never published, apps/* proves function before anything consumes it.",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

@@ -45,7 +45,7 @@ function sizePages() {
 }
 
 /**
- * FolioSheet — One resume sheet with nothing around it, the page both ways to a PDF read. When its fonts and pictures are
+ * FolioSheet: One resume sheet with nothing around it, the page both ways to a PDF read. When its fonts and pictures are
  * in and the check is done it sets `window.kolSheet = { faults, file }`.
  */
 export default function FolioSheet() {

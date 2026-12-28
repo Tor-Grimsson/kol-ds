@@ -1,12 +1,12 @@
 import { ButtonBase } from '@kolkrabbi/kol-component'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 
-/* taxonomy-ok: atom — readout lines on the canvas: a glyph and a float type role, no box */
+/* taxonomy-ok: atom, readout lines on the canvas: a glyph and a float type role, no box */
 
 const PRESS = 'inline-flex items-center border-0 bg-transparent p-0 text-oq-64 [--kol-press-hover-bg:transparent] [--kol-press-hover-fg:var(--kol-oq-96)]'
 
 /**
- * SelectionMeasure — The outline around a selected object. With its name above and its size below.
+ * SelectionMeasure: The outline around a selected object. With its name above and its size below.
  *
  * With a size it has eight handles; without one, four small corners, as on a selected row.
  *

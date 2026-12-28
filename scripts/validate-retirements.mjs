@@ -1,29 +1,29 @@
 #!/usr/bin/env node
 /**
- * validate-retirements.mjs — the retirement system (pnpm validate:retirements
+ * validate-retirements.mjs: the retirement system (pnpm validate:retirements
  * · pnpm retirements for the sweep alone).
  *
  * Until 2026-08-26 an alias had no lifetime. "Removed at the next major" was
  * written on every one and nothing scheduled a major, so the only list of
- * aliases the DS was carrying was the showcase's DEPRECATED array — and the
+ * aliases the DS was carrying was the showcase's DEPRECATED array, and the
  * older ones were not even on that. User: "just so we can forget it? whats the
- * lifetime there? … is there any system behind it" — there was none.
+ * lifetime there? … is there any system behind it": there was none.
  *
  * THE SYSTEM, three rules:
  *   R1  every alias the barrels ship has a row in the ledger
  *       (docs/operations/01-release/04-retirements.md), and every row names an
- *       alias the barrels still ship — no unlisted alias, no ghost row.
- *   R2  an alias is DROPPED when no repo in the estate imports it — decided by
+ *       alias the barrels still ship: no unlisted alias, no ghost row.
+ *   R2  an alias is DROPPED when no repo in the estate imports it: decided by
  *       grepping the estate, not by waiting for a major. This gate prints who
  *       still imports each alias on every run.
  *   R3  an alias older than 30 days with NO importers anywhere is drop-ready,
  *       and a drop-ready alias FAILS the gate until it is removed. Reinforced,
  *       not remembered.
- *   R4  an alias may NOT gain behaviour (2026-08-27 — three tickets shipped
+ *   R4  an alias may NOT gain behaviour (2026-08-27: three tickets shipped
  *       frame / zoom / a hero step on the retiring ListingCard and nothing
  *       connected "on the ledger" to "being worked on"): a CHANGELOG entry
  *       dated after the alias's `since` that names the alias and is not its
- *       drop fails the gate — features go on the replacement. Enforced for
+ *       drop fails the gate: features go on the replacement. Enforced for
  *       entries dated from R4_FROM; the 08-27 entries are the incident.
  *   R5  a kol-theme class is never removed without an alias (2026-12-04,
  *       ContentCardClassRenameAnnounced: the 11-29 rename took
@@ -33,17 +33,17 @@
  *       kol-theme fails, unless it was an alias there (its drop). `--write-classes`
  *       rewrites the baseline: after a release, or after an alias drops.
  *
- * What counts as an alias — detected from source, so nothing already shipped
+ * What counts as an alias: detected from source, so nothing already shipped
  * is missed: (a) a barrel line exporting one default under two names
- * (`default as SectionHero, default as FullBleedHero` — the second is the
+ * (`default as SectionHero, default as FullBleedHero`: the second is the
  * alias); (b) an exported component whose file opens with a `@deprecated`
  * note; (c) a kol-theme CSS class whose rule sits directly under a
- * `/* @deprecated YYYY-MM-DD → replacement *\/` line (2026-08-27 — type
+ * `/* @deprecated YYYY-MM-DD → replacement *\/` line (2026-08-27: type
  * classes retire too; `kol-display-lg` was the first). Read-only; `--check`
  * is the gate, without it the sweep is a report.
  */
 import { readFileSync, readdirSync, statSync, existsSync, writeFileSync } from 'node:fs'
-import { FROZEN } from './lib/consumer-roots.mjs'
+import { FROZEN_ON_PINNED_VERSIONS } from './lib/consumer-roots.mjs'
 import { join, dirname, basename } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -107,7 +107,7 @@ for (const pkg of PKGS) {
   }
 }
 
-/* (d) a value DECLARED in the barrel itself under @deprecated — the icon set's V1 exports, renamed to
+/* (d) a value DECLARED in the barrel itself under @deprecated: the icon set's V1 exports, renamed to
  * INTERFACE 2026-09-30 (W8): `/** @deprecated … *\/ export const OLD = NEW` */
 for (const pkg of PKGS) {
   const barrel = readFileSync(join(ROOT, 'packages', pkg, 'src/index.js'), 'utf8')
@@ -160,14 +160,14 @@ const addRepo = (repo, dir) => {
   return found
 }
 for (const repo of readdirSync(DEV)) {
-  if (!repo.startsWith('kol-') || repo === 'kol-ds-ui' || FROZEN.has(repo)) continue
+  if (!repo.startsWith('kol-') || repo === 'kol-ds-ui' || FROZEN_ON_PINNED_VERSIONS.has(repo)) continue
   if (!addRepo(repo, join(DEV, repo))) {
     let nested = []
     try { nested = readdirSync(join(DEV, repo)) } catch { nested = [] }
     for (const sub of nested) addRepo(`${repo}/${sub}`, join(DEV, repo, sub))
   }
 }
-roots.push({ repo: 'kol-ds-ui (showcase · workbench)', path: join(ROOT, 'showcase/src') }, { repo: 'kol-ds-ui (showcase · workbench)', path: join(ROOT, 'workbench/src') })
+roots.push({ repo: 'kol-ds-ui (apps)', path: join(ROOT, 'apps') })
 const files = roots.flatMap((r) => walk(r.path).map((f) => ({ repo: r.repo, f })))
 const usesOf = (name, pkg, css) => {
   const re = css
@@ -193,10 +193,10 @@ for (const [name, a] of [...aliases].sort()) {
   const age = row ? ageDays(row.since) : null
   const dropReady = row && uses.size === 0 && age >= DROP_AFTER_DAYS
   lines.push(`  ${dropReady ? '✂' : uses.size ? '·' : '○'} ${name.padEnd(22)} ${a.pkg.padEnd(10)} → ${(row?.replacement ?? a.canonical ?? '?').padEnd(36)} since ${row?.since ?? '????-??-??'}${age != null ? ` (${age}d)` : ''} · imports: ${who}`)
-  if (!row) errors.push(`R1  ${name} (kol-${a.pkg}) is an alias the barrel ships with NO ledger row — add it to 04-retirements.md`)
-  if (dropReady) errors.push(`R3  ${name} (kol-${a.pkg}) is DROP-READY — ${age} days old, nobody imports it. Remove the export (or the CSS rule), BREAKING-flag the changelog, delete the row.`)
+  if (!row) errors.push(`R1  ${name} (kol-${a.pkg}) is an alias the barrel ships with NO ledger row, add it to 04-retirements.md`)
+  if (dropReady) errors.push(`R3  ${name} (kol-${a.pkg}) is DROP-READY: ${age} days old, nobody imports it. Remove the export (or the CSS rule), BREAKING-flag the changelog, delete the row.`)
 }
-for (const [name] of rows) if (!aliases.has(name)) errors.push(`R1  ledger row \`${name}\` names nothing the barrels ship — delete the row (or the alias detection missed it)`)
+for (const [name] of rows) if (!aliases.has(name)) errors.push(`R1  ledger row \`${name}\` names nothing the barrels ship: delete the row (or the alias detection missed it)`)
 
 const CLASS_BASELINE = join(ROOT, 'scripts/theme-classes-baseline.json')
 const themeClasses = new Set(), themeAliases = new Set()
@@ -214,8 +214,8 @@ const classBase = existsSync(CLASS_BASELINE) ? JSON.parse(readFileSync(CLASS_BAS
 const wasAlias = new Set(classBase.aliases)
 for (const c of classBase.classes) {
   if (themeClasses.has(c)) continue
-  if (wasAlias.has(c)) lines.push(`  ✂ ${c} dropped (it was an alias) — rewrite the class baseline: --write-classes`)
-  else errors.push(`R5  .${c} is gone from kol-theme with no alias — keep it for the window as \`/* @deprecated ${TODAY} → <new> */\` over its own rule (or \`/* alias */\` beside the new selector) and add its ledger row`)
+  if (wasAlias.has(c)) lines.push(`  ✂ ${c} dropped (it was an alias): rewrite the class baseline: --write-classes`)
+  else errors.push(`R5  .${c} is gone from kol-theme with no alias: keep it for the window as \`/* @deprecated ${TODAY} → <new> */\` over its own rule (or \`/* alias */\` beside the new selector) and add its ledger row`)
 }
 
 const changelogs = new Map()
@@ -224,7 +224,7 @@ const sectionsOf = (pkg) => {
     const file = join(ROOT, 'packages', pkg, 'CHANGELOG.md')
     const text = existsSync(file) ? readFileSync(file, 'utf8') : ''
     const out = []
-    for (const m of text.matchAll(/^## (\S+) — (\d{4}-\d{2}-\d{2})\n([\s\S]*?)(?=^## |\Z)/gm)) out.push({ version: m[1], date: m[2], body: m[3] })
+    for (const m of text.matchAll(/^## ([^\s:]+): (\d{4}-\d{2}-\d{2})\n([\s\S]*?)(?=^## |\Z)/gm)) out.push({ version: m[1], date: m[2], body: m[3] })
     changelogs.set(pkg, out)
   }
   return changelogs.get(pkg)
@@ -238,13 +238,13 @@ for (const [name, row] of rows) {
     if (incidents.has(`${name}@${version}`)) continue
     const named = new RegExp(`(?<![\\w-])${name}(?![\\w-])`).test(body)
     const drop = /\b(dropped|removed|deleted|retired)\b/i.test(body)
-    if (named && !drop) errors.push(`R4  ${name} (kol-${row.pkg}) gained behaviour in ${version} (${date}) — an alias only drops; put the feature on ${row.replacement}`)
+    if (named && !drop) errors.push(`R4  ${name} (kol-${row.pkg}) gained behaviour in ${version} (${date}): an alias only drops; put the feature on ${row.replacement}`)
   }
 }
 
 console.log(`retirements: ${aliases.size} alias(es) shipped · ${rows.size} ledger row(s) · estate ${roots.length} root(s), ${files.length} files\n`)
 console.log(lines.join('\n'))
-console.log('\n  ○ nobody imports it (drops at 30 days)   · still imported   ✂ drop-ready — the gate fails on it')
+console.log('\n  ○ nobody imports it (drops at 30 days)   · still imported   ✂ drop-ready, the gate fails on it')
 if (errors.length) {
   console.log(`\nretirements: ${errors.length} violation(s)`)
   for (const e of errors) console.log(`  ${e}`)

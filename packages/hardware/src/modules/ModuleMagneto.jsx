@@ -1,4 +1,4 @@
-import { LabeledControl } from '@kolkrabbi/kol-component'
+import { LabeledControl, Tooltip } from '@kolkrabbi/kol-component'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import JackSocket from '../indicators/JackSocket.jsx'
 import LabeledJack from '../indicators/LabeledJack.jsx'
@@ -8,7 +8,7 @@ import FlipToggle from '../switches/FlipToggle.jsx'
 import LedKey from '../switches/LedKey.jsx'
 
 /**
- * ModuleMagneto — The body of the Magneto module. Four head tape echo processor 14HP 3U. Psychedelic analog video feedback. 4 delay heads with per-head rotation/scale/delay. Tape degradation (age/crinkle/wow/flutter/spring). Feedback transport. Inspired by Strymon Magneto.
+ * ModuleMagneto: The body of the Magneto module. Four head tape echo processor 14HP 3U. Psychedelic analog video feedback. 4 delay heads with per-head rotation/scale/delay. Tape degradation (age/crinkle/wow/flutter/spring). Feedback transport. Inspired by Strymon Magneto.
  *
  * @param {*}        mode
  * @param {*}        dry
@@ -123,6 +123,7 @@ export default function ModuleMagneto({ mode, dry, wet, speedPitch, recLvl, head
                     </div>
                   </div>
                 </div>
+                <Tooltip label="Palette: 70s / neon / mono" asChild>
                   <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8, paddingTop: 16 }}>
                     <span className="kol-hw-label text-fg-32" style={{ textTransform: 'uppercase', lineHeight: 1 }}>palette</span>
                     <div style={{ display: 'flex', gap: 4, alignItems: 'center' }}>
@@ -136,6 +137,7 @@ export default function ModuleMagneto({ mode, dry, wet, speedPitch, recLvl, head
                       </div>
                     </div>
                   </div>
+                </Tooltip>
                 <Knob value={speedPitch} onChange={onSpeedPitchChange} label="spd/pitch" size="lg" />
                 <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8, paddingTop: 16 }}>
                   <span className="kol-hw-label text-fg-32" style={{ textTransform: 'uppercase', lineHeight: 1 }}>tap</span>
@@ -171,6 +173,7 @@ export default function ModuleMagneto({ mode, dry, wet, speedPitch, recLvl, head
                     </div>
                   </div>
                 </div>
+                <Tooltip label="Head z-order: 1234 / 4321 / alternating" asChild>
                   <div style={{ paddingTop: 8, alignSelf: 'flex-start', display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 2 }}>
                     <span className="kol-hw-label text-fg-32" style={{ textTransform: 'uppercase', lineHeight: 1 }}>layer</span>
                     <div style={{ display: 'flex', gap: 4, alignItems: 'center' }}>
@@ -182,6 +185,7 @@ export default function ModuleMagneto({ mode, dry, wet, speedPitch, recLvl, head
                       </div>
                     </div>
                   </div>
+                </Tooltip>
               </div>
 
               <div style={{ display: 'flex', gap: 12, alignItems: 'flex-end', paddingTop: 24 }}>
@@ -236,6 +240,7 @@ export default function ModuleMagneto({ mode, dry, wet, speedPitch, recLvl, head
                     </div>
                   </div>
                 </div>
+                <Tooltip label="Layer order: wet on top / mix (tbd) / dry on top (disco)" asChild>
                   <div style={{ paddingTop: 8, display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 2 }}>
                     <span className="kol-hw-label text-fg-32" style={{ textTransform: 'uppercase', lineHeight: 1 }}>order</span>
                     <div style={{ display: 'flex', gap: 4, alignItems: 'center' }}>
@@ -247,6 +252,7 @@ export default function ModuleMagneto({ mode, dry, wet, speedPitch, recLvl, head
                       </div>
                     </div>
                   </div>
+                </Tooltip>
               </div>
             </div>
 

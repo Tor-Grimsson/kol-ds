@@ -1,4 +1,4 @@
-# Review — Liquid Death branding dossier
+# Review: Liquid Death branding dossier
 
 Reviewed 2026-10-22 against `src/research/branding/brands/liquid-death.json` (10 found / 9 partial / 1 not-found, 31 sources, validator passes).
 
@@ -69,7 +69,7 @@ Hex values: re-sampled from the dossier's own can PNGs. The renders are shaded, 
 5. **type points / typefaces[1]:** 1000logos compares "the uppercase tagline" to "Demosreg Next or Hawking" (sic). It does not say "the original 'Mountain Water' line", and the face is not "Demos Next". Quote what 1000logos says and keep the mapping to the product line as our reading.
 6. **audience example "Niche feel":** the quote "What makes this appealing for such a large group is that it feels like a niche thing" is Cessario to Business Insider. Stereogum only re-quotes it. Cite BI.
 7. **purpose point 4:** "5 cents per can in 2019" has no source in that answer. It is supported by The New Yorker ("donate five cents from each one purchased to ocean recovery") and Stereogum ($0.05). Add one of them.
-8. **logo example label:** "— Liquid Death statement". Loudwire attributes the words to Cessario in the brand's follow-up post. Relabel it "— Mike Cessario, Liquid Death post, via Loudwire".
+8. **logo example label:** ": Liquid Death statement". Loudwire attributes the words to Cessario in the brand's follow-up post. Relabel it ": Mike Cessario, Liquid Death post, via Loudwire".
 
 ## Status problems
 
@@ -94,8 +94,8 @@ Hex values: re-sampled from the dossier's own can PNGs. The renders are shaded, 
 | logo, type | CNBC says Cessario "took a 3D rendering of his can design". This supports crediting the can layout to Cessario (already in the gap note, but it can go in points). | https://www.cnbc.com/2022/11/26/liquid-death-ceo-mike-cessario-we-chose-the-dumbest-possible-name-for-water.html |
 | motion | OMR says the Greatest Hates vinyl sold 700 copies and the community paid for the marketing ("refinanzieren sich… häufig von selbst"). That is a result for the sonic output. | https://omr.com/de/daily/liquid-death/ |
 | type | Fonts In Use search for "liquid death" returns no entry. The gap note can say this was checked. | https://fontsinuse.com/search?terms=liquid+death |
-| insight, pitch | Masters of Scale transcript (live 403) and Fast Company (403): not testable. Internet Archive was "Temporarily Offline" and earlier calls hit 429. Retry Wayback next session. | — |
-| reception | The "No Cannes Lions, D&AD or Clio win was found" claim is untested here. One Show and LIONS search pages render client-side and returned nothing usable. Before keeping the claim, check Clio Sports 2021/22 (Tony Hawk "Hawk Blood" skateboard). | — |
+| insight, pitch | Masters of Scale transcript (live 403) and Fast Company (403): not testable. Internet Archive was "Temporarily Offline" and earlier calls hit 429. Retry Wayback next session. | none |
+| reception | The "No Cannes Lions, D&AD or Clio win was found" claim is untested here. One Show and LIONS search pages render client-side and returned nothing usable. Before keeping the claim, check Clio Sports 2021/22 (Tony Hawk "Hawk Blood" skateboard). | none |
 
 ## Asset problems
 
@@ -124,7 +124,7 @@ Sampled 22 sources. All are typed correctly.
 5. `answers.type.points[1]` and `typefaces[1].maker`: quote 1000logos exactly, as "the uppercase tagline… similar to Demosreg Next or Hawking". Mark the mapping to the product line as our reading.
 6. `answers.audience.examples[2]`: change the source to the Business Insider URL (`https://www.businessinsider.com/liquid-death-water-mike-cessario-2019-5`).
 7. `answers.purpose`: add The New Yorker (`https://www.newyorker.com/culture/cultural-comment/liquid-death-and-the-nonsense-of-packaged-water`, press) as the source for "5 cents per can in 2019". Relabel the Mission example "Manifesto, as quoted by The Drum (2024)".
-8. `answers.logo.examples[0]`: change the attribution to "— Mike Cessario, in Liquid Death's follow-up post (via Loudwire)". Add a point quoting "Will Carsola who did our logo and a lot of our art" (same Loudwire URL).
+8. `answers.logo.examples[0]`: change the attribution to ", Mike Cessario, in Liquid Death's follow-up post (via Loudwire)". Add a point quoting "Will Carsola who did our logo and a lot of our art" (same Loudwire URL).
 9. `answers.imagery`: add the Loudwire "a lot of our art" line to points, add Loudwire to sources, and rewrite the gap to remove "Carsola is credited only for the skull".
 10. `answers.type.points[4]`: date the drippy horror lettering: "in use from launch: 2019 ads and 12-pack tray". Cite `launch-2019-12pack.jpg`.
 11. `assetsIndex` entry for `can-mango-chainsaw.png` (and the `colour.points[2]` wording): use "black wordmark and skull, white product name".

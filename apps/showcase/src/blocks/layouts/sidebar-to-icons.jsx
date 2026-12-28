@@ -4,24 +4,38 @@ import { AppShell } from '@kolkrabbi/kol-shell'
 
 export const text = 'An app rail that rests as a column of icons, opens to show their names, and on a phone comes in from a button.'
 
-const ITEMS = [
-  { icon: 'home', path: '/', label: 'Home' },
-  { icon: 'inbox', path: '/inbox', label: 'Inbox' },
-  { icon: 'folder', path: '/files', label: 'Files' },
-  { icon: 'calendar', path: '/calendar', label: 'Calendar' },
-  { icon: 'users', path: '/people', label: 'People' },
+const FILES = [
+  { path: '/files/recent', label: 'Recent' },
+  { path: '/files/shared', label: 'Shared' },
+]
+
+const GROUPS = [
+  { label: 'Workspace', items: [
+    { icon: 'home', path: '/', label: 'Home' },
+    { icon: 'inbox', path: '/inbox', label: 'Inbox' },
+    { icon: 'folder', path: '/files', label: 'Files', sub: FILES },
+  ] },
+  { label: 'Team', items: [
+    { icon: 'calendar', path: '/calendar', label: 'Calendar' },
+    { icon: 'users', path: '/people', label: 'People' },
+  ] },
 ]
 
 const BOTTOM = [{ icon: 'nav-settings', path: '/settings', label: 'Settings' }]
 
+const ACCOUNT = { name: 'Ada Berg', detail: 'ada@acme.example', initial: 'A', items: [{ label: 'Profile', icon: 'user' }, { divider: true }, { label: 'Sign out', tone: 'danger' }] }
+
+const PAGES = [...GROUPS.flatMap((g) => g.items), ...FILES, ...BOTTOM]
+
 export default function SidebarToIcons() {
   const [path, setPath] = useState('/')
-  const page = [...ITEMS, ...BOTTOM].find((i) => i.path === path)
+  const page = PAGES.find((i) => i.path === path)
   return (
     <AppShell
       appName="Acme"
-      items={ITEMS}
+      groups={GROUPS}
       bottomItems={BOTTOM}
+      account={ACCOUNT}
       logomark={{ svgUrl: '/identity/kol-ds/kol-ds-logomark.svg', title: 'Acme' }}
       currentPath={path}
       onNavigate={setPath}

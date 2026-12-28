@@ -9,7 +9,7 @@ export const warnOnce = (key, text) => {
 }
 
 const LOOKS = { link: 'text', disclosure: 'text', destructive: 'danger', nav: 'ghost', control: 'ghost' }
-const TONES = { primary: 'primary', grey: 'primary', faint: 'primary', secondary: 'primary', sunken: 'primary', inverse: 'primary', inverted: 'inverse', outline: 'outline', ghost: 'ghost', danger: 'danger', accent: 'accent' }
+const TONES = { primary: 'primary', secondary: 'primary', sunken: 'primary', inverse: 'primary', inverted: 'inverse', outline: 'outline', ghost: 'ghost', danger: 'danger', accent: 'accent' }
 const TABS = { tab: 'kol-btn-tab', 'tab-filled': 'kol-btn-tab-filled' }
 const PARTS = { field: 'RailFieldButton', bare: 'ButtonBase', plain: 'ButtonBase' }
 

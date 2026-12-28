@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /**
- * kol-icons CLI — `npx kol-icons audit`
+ * kol-icons CLI: `npx kol-icons audit`
  *
  * Scans the current repo's `<IconLoader name>` / `iconLeft` / `icon:` usage and classifies
  * each name against the shipped sets: in kol-icon-set-interface (curated ✓), legacy-only
- * (breaks when legacy is dropped — migrate or registerIcons), or not-in-package
+ * (breaks when legacy is dropped: migrate or registerIcons), or not-in-package
  * (a locally-registered icon, or a typo). Dependency-free.
  */
 import { readdirSync, readFileSync } from 'node:fs'
@@ -12,7 +12,7 @@ import { join, dirname, extname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 if (process.argv[2] !== 'audit') {
-  console.log('kol-icons — usage:\n  npx kol-icons audit    scan this repo for icon usage vs kol-icon-set-interface\n')
+  console.log('kol-icons: usage:\n  npx kol-icons audit    scan this repo for icon usage vs kol-icon-set-interface\n')
   process.exit(0)
 }
 
@@ -72,15 +72,15 @@ for (const entry of [...usage].sort((a, b) => b[1] - a[1])) {
 const uses = (list) => list.reduce((s, [, c]) => s + c, 0)
 const print = (list) => list.forEach(([n, c]) => console.log(`    ${n.padEnd(26)} ${c}×`))
 
-console.log(`\nkol-icons audit — ${cwd}`)
+console.log(`\nkol-icons audit: ${cwd}`)
 console.log(`  package: ${v1.size} v1 names · ${legacy.size} legacy names\n`)
 console.log(`  in v1 ✓          ${String(inV1.length).padStart(3)} distinct  (${uses(inV1)} uses)`)
-console.log(`  legacy-only ⚠    ${String(legacyOnly.length).padStart(3)} distinct  (${uses(legacyOnly)} uses) — break when legacy is dropped`)
-console.log(`  not in package   ${String(unknown.length).padStart(3)} distinct  (${uses(unknown)} uses) — locally registered, or typos\n`)
+console.log(`  legacy-only ⚠    ${String(legacyOnly.length).padStart(3)} distinct  (${uses(legacyOnly)} uses), break when legacy is dropped`)
+console.log(`  not in package   ${String(unknown.length).padStart(3)} distinct  (${uses(unknown)} uses): locally registered, or typos\n`)
 
 if (legacyOnly.length) { console.log('  LEGACY-ONLY (migrate to a v1 name, or registerIcons locally):'); print(legacyOnly); console.log('') }
 if (unknown.length) { console.log('  NOT IN PACKAGE (registered locally, or check for typos):'); print(unknown); console.log('') }
 
 console.log(legacyOnly.length === 0
-  ? '  → slim-ready ✓ — no legacy-only icons in this repo\n'
+  ? '  → slim-ready ✓, no legacy-only icons in this repo\n'
   : `  → ${legacyOnly.length} legacy-only icon(s) to resolve before this repo is slim-ready\n`)

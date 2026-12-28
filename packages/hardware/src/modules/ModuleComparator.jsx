@@ -4,7 +4,7 @@ import { ModuleRow } from '../frames/ModuleLayout.jsx'
 import { ModuleKnob } from './ModuleGeneratorsParts.jsx'
 
 /**
- * ModuleComparator — The body of the Comparator module. The threshold knob with its CV jack, the input and the gate
+ * ModuleComparator: The body of the Comparator module. The threshold knob with its CV jack, the input and the gate
  * output.
  *
  * @param {ElementType} jack  the consumer's wired jack (default the presentational `JackSocket`)

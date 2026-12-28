@@ -20,7 +20,7 @@ import { useCallback, useEffect, useState } from 'react'
 const originOf = (u) => { try { return new URL(u).origin } catch { return null } }
 
 /**
- * safeNext — where a sign-in may send you. `next` comes back only when it is a same-origin path (`/x`, never `//x`)
+ * safeNext: where a sign-in may send you. `next` comes back only when it is a same-origin path (`/x`, never `//x`)
  * or a URL whose origin is this page's or one in `allow`; anything else is `fallback`.
  *
  * @param {string}   next      the `?next=` the page was opened with
@@ -38,7 +38,7 @@ export function safeNext(next, allow = [], fallback = '/') {
 }
 
 /**
- * useSession — the sign-in behaviour over an account connection, so no app wires its own. `session` is null until the
+ * useSession: the sign-in behaviour over an account connection, so no app wires its own. `session` is null until the
  * first read answers. `signIn(values)` throws for the form to show. `signOut()` awaits the server: on failure it sets
  * `error` for the UI to show, keeps the session and answers false, and the app does not reload. `lapse()` sends the
  * page through the app's sign-in and back here; call it when a request answers signed out.

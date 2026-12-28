@@ -4,46 +4,6 @@
   50% { opacity: 0.35; }
 }
 
-@keyframes kol-chess-pulse {
-  0%, 100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.4;
-  }
-}
-
-@keyframes kol-chess-fade-in {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes kol-chess-number-tick {
-  from {
-    transform: translateY(-2px);
-    opacity: 0.8;
-  }
-  to {
-    transform: translateY(0);
-    opacity: 1;
-  }
-}
-
-@keyframes kol-chess-line-draw {
-  from {
-    stroke-dashoffset: 100;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
 @keyframes kol-combo-fade {
   from { opacity: 0.2; transform: translateY(6px); }
   to   { opacity: 1;   transform: none; }
@@ -354,7 +314,7 @@
   transition: opacity 600ms var(--kol-ease-house), transform 600ms var(--kol-ease-house);
   transition-delay: var(--kol-reveal-delay, var(--reveal-delay, 0s));
 }
-.kol-reveal-group, .reveal-group {
+.reveal-group {
   opacity: 0;
   transform: translateY(16px);
   transition: opacity 600ms var(--kol-ease-house), transform 600ms var(--kol-ease-house);
@@ -373,7 +333,6 @@
   transition-delay: var(--kol-reveal-delay, var(--reveal-delay, 0s));
 }
 .reveal.is-visible,
-.kol-reveal-group.is-visible,
 .reveal-group.is-visible,
 .reveal-from-left.is-visible,
 .reveal-from-right.is-visible {
@@ -382,7 +341,6 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .reveal,
-.kol-reveal-group,
 .reveal-group,
 .reveal-from-left,
 .reveal-from-right {

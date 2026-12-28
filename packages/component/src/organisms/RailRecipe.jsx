@@ -2,9 +2,9 @@ import { useState } from 'react'
 import Rail from './Rail.jsx'
 import StatusBar from './StatusBar.jsx'
 
-/* taxonomy-ok: organism — a docked Rail with its header, body and StatusBar foot */
+/* taxonomy-ok: organism, a docked Rail with its header, body and StatusBar foot */
 /**
- * RailRecipe — The type lab's Code rail. the type lab's Code rail, from kol-fxr's `typelab/views/CodeEditor.jsx` (kol-ds-ui
+ * RailRecipe: The type lab's Code rail. the type lab's Code rail, from kol-fxr's `typelab/views/CodeEditor.jsx` (kol-ds-ui
  * plan-2026-12-09-fxr-forks-home 3.10): beside the canvas at its right edge, full height, the letter's recipe with its
  * line numbers. The header is Write's Code header (the file's name, Live or Edited at the right), the foot Write's status
  * bar. Edits are kept as a draft here and not parsed; a new `name` drops the draft. It holds no recipe: the app hands in

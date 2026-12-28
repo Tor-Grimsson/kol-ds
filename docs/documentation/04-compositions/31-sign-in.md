@@ -21,7 +21,6 @@ sources:
   - packages/shell/src/WindowSignIn.jsx
   - packages/shell/src/AccountForm.jsx
   - packages/media-client/src/index.js
-  - showcase/src/previews/SignInPage.jsx
 tags:
   - domain/compositions
   - domain/app-shell
@@ -63,7 +62,7 @@ Never `modal.prompt` for a password: it is a one-line box with no field type, no
 | Part | Package | What it does |
 |---|---|---|
 | `SignInPage` | kol-shell | The whole screen on the app's ground, `AccountForm` in its middle. Props: `connection`, `allow` (origins), `fallback` (default `/`), the form's `title`, `fields`, `okLabel`, `footer`; a password field by default. Reads `?next=`, signs in through `connection.signIn(values)`, shows errors in the form, then goes to `safeNext(next, allow, fallback)` |
-| `WindowSignIn` | kol-shell | The sign-in window: the same form data in a movable dialog |
+| `WindowSignIn` | kol-shell | The sign-in window: the same form data in a movable dialog. A field with `type: 'password'` is a password input, with the eye that shows what was typed |
 | `useSession(connection)` | kol-shell | `{ session, error, signIn, signOut, lapse, refresh }`. `session` is null until the first read answers |
 | `safeNext(next, allow, fallback)` | kol-shell | `next` when it is a same-origin path (`/x`, never `//x`) or a URL on this page's origin or one in `allow`; else `fallback` |
 

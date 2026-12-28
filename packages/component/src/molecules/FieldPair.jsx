@@ -3,9 +3,9 @@ import { InputBridge } from './InputGroup.jsx'
 import { warnOnce } from '../atoms/buttonOldNames.jsx'
 
 /**
- * FieldPair — Two fields on one line. `X 1471 · Y 516` (float-everything W3 row 38, 2026-11-04 — the exploration's
+ * FieldPair: Two fields on one line. `X 1471 · Y 516` (float-everything W3 row 38, 2026-11-04: the exploration's
  * two-up position fields). Two `Input`s 8 apart, each led by its letter (`prefix`), sharing one `variant` and `size`;
- * the pair fills its row, each field half. A position, a size, a range — any two values that are read together.
+ * the pair fills its row, each field half. A position, a size, a range: any two values that are read together.
  *
  * ONE PAIR (plan-2026-11-29-one-set-fold W2, slots adopted for everyone; kolbox's PropertyRow, Figma 70:12121): two slots,
  * `first` and `second`, then `trailing` (icons or a tag); `fields` fills the two slots with Inputs. THE RAIL'S ONE GRID

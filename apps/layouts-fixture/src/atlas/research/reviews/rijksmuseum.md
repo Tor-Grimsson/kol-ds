@@ -1,4 +1,4 @@
-# Review: Rijksmuseum dossier — strategy layer
+# Review: Rijksmuseum dossier, strategy layer
 
 Reviewed 2026-10-22 against `src/research/brands/rijksmuseum.json`. Scope: the seven `strategy` answers (brand-idea, audience, brief, design-rationale, campaigns, off-screen, perception), the assets under `public/research/rijksmuseum/strategy/`, and source types across the whole file. The expression layer was reviewed and gated earlier; that review is kept at `_tmp/2026-10-22-reviews-before-strategy/rijksmuseum.md`.
 
@@ -49,7 +49,7 @@ Needs fixes. The quotes are unusually solid: every Dutch quote checked is verbat
 1. **campaigns: the Vermeer tickets did not sell out "within weeks of opening".** IamExpat says 200,000 were sold before opening, and "By February 11 - or day two … all 450.000 tickets had been sold". The article is dated 13 Mar 2023, not Feb 2023.
 2. **brief: the Volume interview is dated "Feb 2012" in the answer.** It was published on 9 Mar 2012, and the example label and source title in the same answer already say Mar.
 3. **off-screen: "Both use paintings, not the house style" is contradicted by the dossier's own asset.** `strategy/shop-new-amsterdam-collab.jpg` shows a co-branded lockup, the NewAmsterdam mark over the RIJKS MUSEUM wordmark with the IJ and the space. The surf-brand collab does carry the logo. Only the POLSPOTTEN statement can stand.
-4. **campaigns: the flash-mob example value is a splice.** "De video verspreidde zich online in hoog tempo — over 1.5 million views" joins a Dutch sentence to an English paraphrase. The source has "ruim 1.500.000 views wereldwijd".
+4. **campaigns: the flash-mob example value is a splice.** "De video verspreidde zich online in hoog tempo: over 1.5 million views" joins a Dutch sentence to an English paraphrase. The source has "ruim 1.500.000 views wereldwijd".
 5. **brief: the 2025 annual-report quote in the answer prose is altered.** It reads "om de publiekscommunicatie beter stroomlijnen…". The source has "Met deze strategie wil het museum de publiekscommunicatie beter stroomlijnen alsmede het merk Rijksmuseum meer emotioneel laden". The word "om" was inserted inside the quotation marks.
 6. **audience: two claims have no source.** "Heineken events" (and the "Rijksmuseum NEXT garden party" in the points) is not in any cited source, and the Magnum release does not mention Heineken. "Under 18s enter free" is not in the cited press release.
 7. **design-rationale: "Fabrique/Q42's 'image first'" gives Q42 a credit it does not have.** The EDA entry credits Fabrique for creative direction, art direction, visual and UX design. Q42 built the CMS.
@@ -92,9 +92,9 @@ Not in scope this round.
 
 I checked every non-owned source in the file (about 45 entries) plus the owned ones outside rijksmuseum.nl.
 
-- **Dutch Type Library — DTL Documenta (typefaces) is typed `agency`.** DTL made the *previous* corporate typeface, not the current identity. Retype it `reference`.
+- **Dutch Type Library: DTL Documenta (typefaces) is typed `agency`.** DTL made the *previous* corporate typeface, not the current identity. Retype it `reference`.
 - **Thomas Eyck (t.e. 216 page and the DNA 20 swatch image) is typed `agency`.** Thomas Eyck produces and sells the Boom wallpaper; it did not make the identity. Retype both `reference`.
-- **NEXT architects — Holland Boulevard is typed `press`.** It is the architect's own project page, not independent coverage. NEXT made the Schiphol environment. Retype it `agency`.
+- **NEXT architects: Holland Boulevard is typed `press`.** It is the architect's own project page, not independent coverage. NEXT made the Schiphol environment. Retype it `agency`.
 - **Brand New, Wayback capture is typed `reference`, while the live Brand New URL is `press`.** It is the same article; an archive copy keeps the type of what it archives. Retype it `press`.
 - **Bold Monday as `agency`: correct.** It drew the logo lettering and the nine-font family under Boom's art direction, which is a core part of the identity.
 - **ATypI 2013 as `agency`: acceptable.** The abstract describes a talk by Paul van der Laan (Bold Monday), so it is the type designer's own account. Keep it.

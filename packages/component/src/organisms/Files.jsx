@@ -41,7 +41,7 @@ const level = (objects, prefix) => {
 const date = (v) => (v ? String(v).slice(0, 10) : '')
 
 /**
- * Files — Files and folders in three layouts. Files and folders as columns, rows or a grid, from one flat list of keys.
+ * Files: Files and folders in three layouts. Files and folders as columns, rows or a grid, from one flat list of keys.
  *
  * Every folder is solid. The rows are Tree's rows with a date and a size; the grid is MediaTile; the columns are ColumnBrowser.
  *
@@ -102,7 +102,7 @@ export default function Files({ objects = [], view = 'rows', urlOf = (o) => o.ur
           selected={row.active}
           onClick={row.onClick}
           onDoubleClick={item.o ? () => onOpen?.(item.o) : row.onToggle}
-          columns={[{ text: item.o ? date(item.o.uploaded) : '', width: 72 }, { text: item.o ? formatSize(item.o.size) : '—', width: 56 }]}
+          columns={[{ text: item.o ? date(item.o.uploaded) : '', width: 72 }, { text: item.o ? formatSize(item.o.size) : '', width: 56 }]}
         />
       )}
     />

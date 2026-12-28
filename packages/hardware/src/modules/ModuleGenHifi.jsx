@@ -6,7 +6,7 @@ import LabeledJack from '../indicators/LabeledJack.jsx'
 import { ModuleKnob, ModuleCvKnob } from './ModuleGeneratorsParts.jsx'
 
 /**
- * ModuleGenHifi — The body of the Gen Hifi module. The mode tabs, the sub-type keys, the mode's CV knobs (with duty, offset and amplitude in wave, the LFO rate and the animation rate when on), the animate, LFO and direction toggles, the clock input and the four outputs.
+ * ModuleGenHifi: The body of the Gen Hifi module. The mode tabs, the sub-type keys, the mode's CV knobs (with duty, offset and amplitude in wave, the LFO rate and the animation rate when on), the animate, LFO and direction toggles, the clock input and the four outputs.
  *
  * @param {ElementType} jack  the consumer's wired jack, laid by `LabeledJack`
  * @param {object} words  the face's words: h, s, l, dty, ofs, amp, frq, rate, ani, lfo, dir, clk, clr, val, out

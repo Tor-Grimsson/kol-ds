@@ -11,8 +11,7 @@ covers:
   - where each is drawn in the showcase
 sources:
   - scripts/extract-families.mjs
-  - scripts/picture-families.mjs
-  - showcase/src/nav/families.js
+  - scripts/data/nav/families.js
 tags:
   - domain/components
   - domain/taxonomy
@@ -30,12 +29,12 @@ Time-based parts: curves, keyframes, scrubbers, function plots, selection measur
 
 | Component | Drawn |
 |---|---|
-| CurveEditor | its own preview |
-| FunctionPlot | its own preview |
-| SelectionMeasure | its own preview |
-| TimeStrip | its own preview |
-| Timecode | its own preview |
-| TimelineDock | its own preview |
+| CurveEditor | inside another part on the showcase |
+| FunctionPlot | the function-plot page |
+| SelectionMeasure | the selection-measure page |
+| TimeStrip | the time-strip page |
+| Timecode | the timecode page |
+| TimelineDock | the timeline-dock page |
 
 ---
 

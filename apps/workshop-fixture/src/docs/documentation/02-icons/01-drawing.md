@@ -18,4 +18,4 @@ tags:
 
 ## Export
 
-SVG with `currentColor` only — no fills baked in, so ink follows the text.
+SVG with `currentColor` only: no fills baked in, so ink follows the text.

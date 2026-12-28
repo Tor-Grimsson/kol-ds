@@ -1,12 +1,12 @@
 /**
- * pathMath — bezier path geometry: the `d` string, bounds, normalisation,
+ * pathMath: bezier path geometry: the `d` string, bounds, normalisation,
  * scale/rotate, nearest-point-on-segment, split and smooth.
  *
  * Lifted verbatim from kol-fxr's engine (`compose/path-math.js`,
  * `editor-panels-the-held-specs` B2, 2026-09-03) because `PathNodeOverlay`
  * needs five of these and a second copy of pure geometry is a drift waiting
  * to happen. It lives in `src/hooks` for the reason `glyphLadders.js` and
- * `colorMath.js` do — the taxonomy's one non-component folder — and
+ * `colorMath.js` do: the taxonomy's one non-component folder, and
  * `@kolkrabbi/design-editor`'s own `path-math.js` is now a re-export of this
  * file, so the engine and the overlay compute the same curve.
  *
@@ -16,7 +16,7 @@
  * `nearestSegment` and `pointInPolygon`. The tool's cut, erase and bend stay fxr's and arrive in its `engine`.
  */
 /**
- * path-math — pure geometry for the vector `path` layer type.
+ * path-math: pure geometry for the vector `path` layer type.
  *
  * A path node: `{ x, y, in, out }` where `x,y` is the anchor and `in`/`out`
  * are the incoming/outgoing cubic-bezier control points (absolute, same
@@ -24,8 +24,8 @@
  * the anchor → that side renders as a straight segment).
  *
  * Node coords are LOCAL to the layer's `{x, y}` translation. Keeping them
- * layer-local means a whole-path move is just an `{x, y}` update — the same
- * gesture every other positioned layer already uses — with no per-node math.
+ * layer-local means a whole-path move is just an `{x, y}` update: the same
+ * gesture every other positioned layer already uses, with no per-node math.
  */
 
 export function pathD(nodes, closed = false) {

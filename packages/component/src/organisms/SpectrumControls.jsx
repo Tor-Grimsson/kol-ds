@@ -139,12 +139,12 @@ export function AlphaStrip({ alpha = 1, color = 'currentColor', onChange, classN
   return <UnitStrip value={alpha} label="Opacity" onChange={onChange} className={className} background={`linear-gradient(to right, transparent, ${color}), var(--kol-spectrum-checker, ${CHECKER})`} />
 }
 
-/** GreyStrip — Black to white, `value` 0 to 1: the grey at the right of a grey SBSquare. */
+/** GreyStrip: Black to white, `value` 0 to 1: the grey at the right of a grey SBSquare. */
 export function GreyStrip({ value = 1, onChange, className }) {
   return <UnitStrip value={value} label="Darkest grey" onChange={onChange} className={className} background="linear-gradient(to right, #000, #fff)" />
 }
 
-/** SBSquare — Saturation across and brightness up. With `lightness`, `val` is the lightness of HSL, white along the top; with `grey`, 0 to 100, white across to that grey and down to black. */
+/** SBSquare: Saturation across and brightness up. With `lightness`, `val` is the lightness of HSL, white along the top; with `grey`, 0 to 100, white across to that grey and down to black. */
 export function SBSquare({ hue = 0, sat = 100, val = 100, lightness = false, grey, onChange, className = '' }) {
   const ref = useRef(null)
   const dragging = useRef(false)
@@ -228,18 +228,18 @@ function vertexAt(angleRad) {
 }
 
 /**
- * WheelTriangle — A hue wheel with a value triangle. HSV color wheel: conic hue ring with an inscribed,
+ * WheelTriangle: A hue wheel with a value triangle. HSV color wheel: conic hue ring with an inscribed,
  * rotating HSV triangle for saturation/value. Ring press snaps hue to the
  * cursor angle and drags; triangle press grabs the SV handle with a
  * cursor↔handle offset so fine tuning never teleports it. Focus + arrow
  * keys nudge: Left/Right = hue ±1° (wrapping), Up/Down = value ±1
  * (role="slider"; saturation is pointer-only).
  *
- * @param {number}   hue         controlled hue, 0–360 — ring handle angle + triangle rotation
+ * @param {number}   hue         controlled hue, 0–360: ring handle angle + triangle rotation
  * @param {number}   sat         controlled saturation, 0–100
  * @param {number}   val         controlled value/brightness, 0–100
- * @param {Function} onChangeHue (hue: number) => void — ring drag / hue arrow keys
- * @param {Function} onChangeSV  (sat: number, val: number) => void — triangle drag / value arrow keys
+ * @param {Function} onChangeHue (hue: number) => void, ring drag / hue arrow keys
+ * @param {Function} onChangeSV  (sat: number, val: number) => void, triangle drag / value arrow keys
  * The handles' halo and ring and the wrapper's focus ring are the theme's (`--kol-wheel-*`, kol-theme Spectrum controls):
  * kolbox's ring in the ink over a hairline of the ground and a round accent focus ring 2 out. `variant` is accepted and
  * does nothing (W2 run 4).

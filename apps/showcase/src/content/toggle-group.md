@@ -10,6 +10,7 @@ parts:
 examples:
   - basic
   - outline
+  - segmented
   - multiple
   - text
   - vertical

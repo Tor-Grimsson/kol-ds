@@ -68,7 +68,7 @@ function AudioInput({ engine }) {
       if (!window.isSecureContext) { setErr('Mic needs https or localhost'); setKind('off'); return }
       const ok = await enableAudio()
       setKind(ok ? 'mic' : 'off')
-      if (!ok) setErr('Mic blocked — allow it for this site (check the address bar)')
+      if (!ok) setErr('Mic blocked. Allow it for this site (check the address bar)')
     } else fileRef.current?.click()
   }
   const onFile = async (e) => {

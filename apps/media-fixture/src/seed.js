@@ -89,20 +89,20 @@ export const SEED_D1 = {
 export const SEED_NOTES = [
   {
     slug: 'shoot-reykjavik-call-sheet', favourite: true, minutesAgo: 45,
-    title: 'Reykjavík shoot — call sheet',
+    title: 'Reykjavík shoot, call sheet',
     body: `---
-title: Reykjavík shoot — call sheet
+title: Reykjavík shoot, call sheet
 date: 2026-09-20
 tags: [shoot, reykjavik]
 ---
 
-# Reykjavík shoot — call sheet
+# Reykjavík shoot, call sheet
 
 **Call** 06:30 at the harbour, first light at 07:12.
 
 - Crew: director, DP, 1st AC, gaffer, producer
 - Kit: two bodies, the 35 and the 85, one light kit
-- Weather call at 05:30 — if the wind is above 12 m/s we move to the studio
+- Weather call at 05:30. If the wind is above 12 m/s we move to the studio
 
 ## Shot list
 

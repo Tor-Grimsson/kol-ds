@@ -4,12 +4,12 @@ import { useModal } from '../molecules/Modal.jsx'
 import useMediaQuery from '../hooks/useMediaQuery.js'
 
 /**
- * MediaLibraryExplorer — The media browser. the media surface, and since 2026-09-22 a thin name for it.
+ * MediaLibraryExplorer: The media browser. the media surface, and since 2026-09-22 a thin name for it.
  *
  * IT USED TO BE THE MERGE ITSELF: it held a BROWSE · FILES switch and mounted one of two pages,
  * each of which listed the bucket, drew its own header and printed its own count. The user's read
- * of that (2026-09-22) ended it — *"they both just display files … 4 views, not 2 modes each with
- * 2 views"* — so the surface is ONE page now with four views (columns · rows · grid · list), one
+ * of that (2026-09-22) ended it: *"they both just display files … 4 views, not 2 modes each with
+ * 2 views"*: so the surface is ONE page now with four views (columns · rows · grid · list), one
  * listing, one header, one count line and one filter bar, and this component only carries the
  * view state for a consumer that wants to own it.
  *
@@ -20,18 +20,18 @@ import useMediaQuery from '../hooks/useMediaQuery.js'
  * @param {Function} onViewChange  (view) => void
  * @param {'columns'|'rows'|'grid'|'list'} defaultView  first view when uncontrolled and nothing is stored
  *
- * THE TOOL'S OWN BEHAVIOUR, opt-in (media parity, 2026-09-26 — user: "media in shell is just media in
+ * THE TOOL'S OWN BEHAVIOUR, opt-in (media parity, 2026-09-26, user: "media in shell is just media in
  * shell.. so there shouldnt really be a reason to diff"). apps/media carried these in its App.jsx, so
  * the same tool one shell over had none of them. They are the product's, so they live with it:
  *
- * @param {boolean}  keys       the view keys — B browse · F files · R rows · C columns · G grid — and N
+ * @param {boolean}  keys       the view keys, B browse · F files · R rows · C columns · G grid, and N
  *                              (new folder, when `fileActions.createFolder` is given), plus K → `onKinds`.
  *                              Ignored while typing and with ⌘ / Ctrl / ⌥ held
- * @param {boolean}  phoneTabs  below 768 the surface is three tabs — Browse · Files · Kinds (Kinds only
+ * @param {boolean}  phoneTabs  below 768 the surface is three tabs: Browse · Files · Kinds (Kinds only
  *                              with `onKinds`); a tab picks the view, Kinds opens the overview and leaves
  *                              the surface where it was. OFF in the apps since 2026-09-29 (the `···` menu
  *                              carries view, sort and File formats, as the Files app does); KEPT for a
- *                              phone-first consumer whose browse surfaces are destinations of their own —
+ *                              phone-first consumer whose browse surfaces are destinations of their own:
  *                              a repo that routes Browse and Files as pages wants them one tap apart
  * @param {Function} onKinds    opens the app's file-formats overview (K, the Kinds tab)
  */

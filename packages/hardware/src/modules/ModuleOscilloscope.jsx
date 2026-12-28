@@ -38,7 +38,7 @@ function RefDropdown({ label, groups, onSelect }) {
           <div className="kol-hw-label text-fg-40" style={{ padding: '4px 8px 2px', textTransform: 'uppercase', letterSpacing: 'var(--kol-hw-title-ls)' }}>{group}</div>
           {items.map(([expr, desc], i) => (
             <MenuRow key={`${group}-${i}`} size="xs" disabled={expr == null} onClick={() => onSelect(expr)} shortcut={<span className="text-fg-40">{desc}</span>}>
-              {expr ?? '—'}
+              {expr ?? 'None'}
             </MenuRow>
           ))}
         </div>
@@ -52,7 +52,7 @@ function IconAction({ label, onClick }) {
 }
 
 /**
- * ModuleOscilloscope — The Oscilloscope module's body. The body of the Oscilloscope (Scope+) module. The expression field with its Ex and Ref menus,
+ * ModuleOscilloscope: The Oscilloscope module's body. The body of the Oscilloscope (Scope+) module. The expression field with its Ex and Ref menus,
  * the screen, Fit, polarity and Reset, the Min, Max, Sec and Ofs fields, then the A, B and reset inputs and the
  * output.
  *

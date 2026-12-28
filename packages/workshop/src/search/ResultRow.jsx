@@ -1,14 +1,14 @@
 import { Link } from 'react-router-dom'
 
 /**
- * ResultRow — One search result. one search result: a title, a meta line, an optional description, the whole row a
- * link (2026-09-30, open questions Round 2 — the user: *"I like both, is this a component? if it
+ * ResultRow: One search result. one search result: a title, a meta line, an optional description, the whole row a
+ * link (2026-09-30, open questions Round 2, the user: *"I like both, is this a component? if it
  * is I would just have it available as variants … underline is more appealing currently"*).
  *
- * Two variants, each a complete pair — the wash needs its x padding, the underline must not have
+ * Two variants, each a complete pair: the wash needs its x padding, the underline must not have
  * one (Round 1: x padding without a wash was drawn wrong):
- *   `underline` (default) — no ground; the title underlines and the row inks up on hover
- *   `wash`                — x padding and a ground wash on hover
+ *   `underline` (default): no ground; the title underlines and the row inks up on hover
+ *   `wash`: x padding and a ground wash on hover
  *
  * @param {string}    to           the route the row opens
  * @param {ReactNode} title        the result's name (a highlighted node is fine)

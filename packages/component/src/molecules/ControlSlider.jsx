@@ -7,7 +7,7 @@ import { warnOnce } from '../utilities/Lights.jsx'
 const HANDLE = { sm: 12, lg: 16 }
 
 /**
- * ControlSlider — A track to pick a number on. A track to pick a number, or a range, between two ends.
+ * ControlSlider: A track to pick a number on. A track to pick a number, or a range, between two ends.
  *
  * Only the track: a ControlGroup puts the value beside it, a LabeledControl the words. Arrow keys move it one step, and Alt and a
  * press put it back. A ControlSliderGroup is the same with marks beside the track.
@@ -24,7 +24,7 @@ const HANDLE = { sm: 12, lg: 16 }
  * @param {number}                              [defaultValue]             where an Alt-click puts it back; unset, `min`
  * @param {boolean}                             [disabled=false]           cannot be moved
  * @param {'horizontal'|'vertical'}             [direction='horizontal']   `vertical` stands it upright
- * @param {number}                              [length]                   the track's length in px; unset, it fills the row, and upright it is 96, 60 on `panel`, 128 on `fader`
+ * @param {number|string}                       [length]                   the track's length in px, or a CSS length on `panel`; unset, it fills the row, and upright it is 96, 60 on `panel`, 128 on `fader`
  * @param {number|null}                         [playhead=null]            two knobs only: a marker between the ends
  * @param {Function}                            [onPlayheadChange]         two knobs only: `(next) => void`; set, the marker can be dragged and a press on the track moves it
  * @param {string}                              [label]                    panel only: the words before the track

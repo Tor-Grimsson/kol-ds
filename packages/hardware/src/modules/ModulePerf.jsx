@@ -1,6 +1,6 @@
 
 /**
- * ModulePerf — The body of the Perf module. The budget bar fills from the bottom; beside it the frame time, the
+ * ModulePerf: The body of the Perf module. The budget bar fills from the bottom; beside it the frame time, the
  * framerate and the module count. Each ref's element is the consumer's to write (text, height, colour).
  *
  * @param {object} barRef  the bar's fill

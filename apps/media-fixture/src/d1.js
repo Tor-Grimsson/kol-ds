@@ -46,7 +46,7 @@ const folderRow = (bucket, path) => folderMeta.get(fk(bucket, path)) ?? { tags: 
 export function setFolderTags(bucket, path, tags) { const t = normalizeTags(tags); folderMeta.set(fk(bucket, path), { ...folderRow(bucket, path), tags: t }); return t }
 export function setFolderFavourite(bucket, path, on) { folderMeta.set(fk(bucket, path), { ...folderRow(bucket, path), favourite: !!on }); return !!on }
 
-/** A folder moved: its rows, and every sub-folder's, follow the path. File rows need nothing —
+/** A folder moved: its rows, and every sub-folder's, follow the path. File rows need nothing:
  *  they are keyed by id, which a move does not change. */
 export function movePath(bucket, from, to) {
   for (const [k, v] of [...folderMeta]) {

@@ -51,6 +51,7 @@
   --kol-border-default: color-mix(in srgb, var(--kol-surface-on-primary) 8%, transparent);
   --kol-focus-ring-quiet: var(--kol-fg-32);
   --kol-ui-field:        var(--kol-fg-04);
+  --kol-menu-bg:         color-mix(in srgb, var(--kol-surface-on-primary) 4%, var(--kol-tone-ground, var(--kol-surface-primary)));
   --kol-ui-field-strong: var(--kol-fg-12);
   --kol-ui-line:         var(--kol-oq-08);
   --kol-ui-field-hover:  var(--kol-fg-08);
@@ -76,15 +77,15 @@
 }
 
 :root,
-:is([data-theme], .light, .dark, [data-theme-variant]) {
+:is([data-theme], .light, .dark, [data-theme-variant], [data-theme-colors]) {
   /* @deprecated 2026-12-16 → --kol-accent-primary */
   --kol-accent-secondary:           var(--kol-accent-primary);
   /* @deprecated 2026-12-16 → --kol-accent-on-primary */
   --kol-accent-on-secondary:        var(--kol-accent-on-primary);
 }
 
-:is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))):is(:root, [data-theme="light"], .light),
-:is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) :is([data-theme="light"], .light) {
+:is([data-theme-colors="kolbox"], :where([data-theme-variant="kolbox"], html:not([data-theme-variant])):not(:where([data-theme-colors], [data-theme-colors] *))):is(:root, [data-theme="light"], .light),
+:is([data-theme-colors="kolbox"], :where([data-theme-variant="kolbox"], html:not([data-theme-variant])):not(:where([data-theme-colors], [data-theme-colors] *))) :is([data-theme="light"], .light) {
   --kol-surface-primary:      var(--kol-base-kolbox-grey-1000);
   --kol-surface-on-primary:   var(--kol-base-kolbox-grey-000);
   --kol-surface-on-flip:      var(--kol-base-kolbox-grey-1000);
@@ -102,6 +103,7 @@
   --kol-ui-track-active: var(--kol-surface-primary);
   --kol-ui-canvas:       var(--kol-base-kolbox-grey-961);
   --kol-ui-field:        var(--kol-base-kolbox-grey-961);
+  --kol-menu-bg:         var(--kol-ui-field);
   --kol-ui-field-strong: var(--kol-base-kolbox-grey-949);
   --kol-ui-field-lift:   var(--kol-base-kolbox-grey-949);
   --kol-ui-field-hover:  var(--kol-base-kolbox-grey-949);
@@ -145,6 +147,17 @@
 :is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))):is([data-theme="dark"], .dark),
 :is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) :is([data-theme="dark"], .dark) {
   --kol-ui-label-weight: 450; --kol-ui-list-row-weight: 450; --kol-ui-title-weight: 550;
+}
+
+@media (prefers-color-scheme: dark) {
+  /* GENERATED from the rule above by scripts/generate-scheme-copies.mjs */
+  :root:not([data-theme]):is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) {
+    --kol-ui-label-weight: 450; --kol-ui-list-row-weight: 450; --kol-ui-title-weight: 550;
+  }
+}
+
+:is([data-theme-colors="kolbox"], :where([data-theme-variant="kolbox"], html:not([data-theme-variant])):not(:where([data-theme-colors], [data-theme-colors] *))):is([data-theme="dark"], .dark),
+:is([data-theme-colors="kolbox"], :where([data-theme-variant="kolbox"], html:not([data-theme-variant])):not(:where([data-theme-colors], [data-theme-colors] *))) :is([data-theme="dark"], .dark) {
   --kol-ui-track: initial;
   --kol-ui-track-active: var(--kol-ui-field);
   --kol-surface-primary:      var(--kol-base-kolbox-grey-248);
@@ -180,6 +193,7 @@
   --kol-btn-danger-hover-bg: color-mix(in srgb, var(--ui-error) 15.4%, var(--kol-ui-base));
   --kol-btn-inverted-hover-fill: color-mix(in srgb, var(--kol-surface-on-flip) 16%, var(--kol-surface-on-primary));
   --kol-ui-field: color-mix(in srgb, var(--kol-surface-on-primary) 6%, var(--kol-ui-base));
+  --kol-menu-bg: var(--kol-ui-field);
   --kol-ui-field-strong: color-mix(in srgb, var(--kol-surface-on-primary) 16%, var(--kol-ui-base));
   --kol-ui-field-lift: color-mix(in srgb, var(--kol-surface-on-primary) 8%, var(--kol-ui-base));
   --kol-btn-strong-bg: var(--kol-ui-field-hover); --kol-btn-strong-hover-bg: var(--kol-ui-field-deep);
@@ -202,8 +216,7 @@
 
 @media (prefers-color-scheme: dark) {
   /* GENERATED from the rule above by scripts/generate-scheme-copies.mjs */
-  :root:not([data-theme]):is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) {
-    --kol-ui-label-weight: 450; --kol-ui-list-row-weight: 450; --kol-ui-title-weight: 550;
+  :root:not([data-theme]):is([data-theme-colors="kolbox"], :where([data-theme-variant="kolbox"], html:not([data-theme-variant])):not(:where([data-theme-colors], [data-theme-colors] *))) {
     --kol-ui-track: initial;
     --kol-ui-track-active: var(--kol-ui-field);
     --kol-surface-primary:      var(--kol-base-kolbox-grey-248);
@@ -239,6 +252,7 @@
     --kol-btn-danger-hover-bg: color-mix(in srgb, var(--ui-error) 15.4%, var(--kol-ui-base));
     --kol-btn-inverted-hover-fill: color-mix(in srgb, var(--kol-surface-on-flip) 16%, var(--kol-surface-on-primary));
     --kol-ui-field: color-mix(in srgb, var(--kol-surface-on-primary) 6%, var(--kol-ui-base));
+    --kol-menu-bg: var(--kol-ui-field);
     --kol-ui-field-strong: color-mix(in srgb, var(--kol-surface-on-primary) 16%, var(--kol-ui-base));
     --kol-ui-field-lift: color-mix(in srgb, var(--kol-surface-on-primary) 8%, var(--kol-ui-base));
     --kol-btn-strong-bg: var(--kol-ui-field-hover); --kol-btn-strong-hover-bg: var(--kol-ui-field-deep);
@@ -312,8 +326,8 @@
   --kol-reader-mint: color-mix(in oklab, var(--kol-reader-accent, #365f49) 32%, var(--kol-reader-paper));
 }
 
-[data-theme-variant="folio"]:is(:root, [data-theme="light"], .light),
-[data-theme-variant="folio"] :is([data-theme="light"], .light) {
+:is([data-theme-colors="folio"], :where([data-theme-variant="folio"]):not(:where([data-theme-colors], [data-theme-colors] *))):is(:root, [data-theme="light"], .light),
+:is([data-theme-colors="folio"], :where([data-theme-variant="folio"]):not(:where([data-theme-colors], [data-theme-colors] *))) :is([data-theme="light"], .light) {
   --kol-surface-primary:      var(--kol-base-folio-grey-982);
   --kol-surface-on-primary:   var(--kol-base-folio-grey-275);
   --kol-surface-secondary:    var(--kol-base-folio-grey-939);
@@ -327,8 +341,8 @@
   --kol-oq-64: var(--kol-base-folio-grey-560);
 }
 
-[data-theme-variant="folio"]:is([data-theme="dark"], .dark),
-[data-theme-variant="folio"] :is([data-theme="dark"], .dark) {
+:is([data-theme-colors="folio"], :where([data-theme-variant="folio"]):not(:where([data-theme-colors], [data-theme-colors] *))):is([data-theme="dark"], .dark),
+:is([data-theme-colors="folio"], :where([data-theme-variant="folio"]):not(:where([data-theme-colors], [data-theme-colors] *))) :is([data-theme="dark"], .dark) {
   --kol-surface-primary:      var(--kol-base-folio-grey-227);
   --kol-surface-on-primary:   var(--kol-base-folio-grey-939);
   --kol-surface-secondary:    var(--kol-base-folio-grey-275);
@@ -344,7 +358,7 @@
 
 @media (prefers-color-scheme: dark) {
   /* GENERATED from the rule above by scripts/generate-scheme-copies.mjs */
-  :root:not([data-theme])[data-theme-variant="folio"] {
+  :root:not([data-theme]):is([data-theme-colors="folio"], :where([data-theme-variant="folio"]):not(:where([data-theme-colors], [data-theme-colors] *))) {
     --kol-surface-primary:      var(--kol-base-folio-grey-227);
     --kol-surface-on-primary:   var(--kol-base-folio-grey-939);
     --kol-surface-secondary:    var(--kol-base-folio-grey-275);
@@ -360,13 +374,16 @@
 }
 
 :is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) {
+  --kol-kolbox-label-weight: var(--kol-ui-label-weight);
+  --kol-kolbox-row-weight: var(--kol-ui-list-row-weight);
+  --kol-kolbox-title-weight: var(--kol-ui-title-weight);
+}
+
+:is([data-theme-colors="kolbox"], :where([data-theme-variant="kolbox"], html:not([data-theme-variant])):not(:where([data-theme-colors], [data-theme-colors] *))) {
   --kol-kolbox-canvas: var(--kol-ui-canvas);
   --kol-kolbox-field: var(--kol-ui-field);
   --kol-kolbox-line: var(--kol-ui-line);
   --kol-kolbox-ruler-ink: var(--kol-ui-ruler-ink);
-  --kol-kolbox-label-weight: var(--kol-ui-label-weight);
-  --kol-kolbox-row-weight: var(--kol-ui-list-row-weight);
-  --kol-kolbox-title-weight: var(--kol-ui-title-weight);
 }
 
 :where(:root, [data-reader-theme], [data-reader-palette], [data-reader-accent]) {

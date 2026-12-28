@@ -31,24 +31,25 @@ const OVERLAP_MAP = {
 const CUT = 'ring-2 ring-[color:var(--kol-page-ground,var(--kol-surface-primary))]'
 
 /**
- * Avatar — A person or team in a disc. A person or a team as a photo or initials in a disc.
+ * Avatar: A person or team in a disc. A person or a team as a photo or initials in a disc.
  *
  * @param {string}                        initial                         the letters shown without a photo, or when it does not load
  * @param {string}                        [src]                           the photo
  * @param {string}                        [alt='']                        the photo in words
  * @param {'xs'|'24'|'sm'|'md'|'lg'|'xl'} [size='sm']                     20, 24, 32, 40, 56 or 96 across
+ * @param {boolean}                       [square=false]                  a square with the field's corners, where it stands beside a box of its height (a clock)
  * @param {boolean}                       [dot=false]                     a green dot at the corner, for someone who is online
  * @param {boolean}                       [ring=false]                    a thin line around the disc
  * @param {Function}                      [onRemove]                      makes it a button that removes the picture, with an x on hover
  * @param {string}                        [removeLabel='Remove picture']  the name of that button
  * @param {string}                        [className]                     extra classes
  */
-export default function Avatar({ initial, src, alt = '', size = 'sm', dot = false, ring = false, onRemove, removeLabel = 'Remove picture', className = '' }) {
+export default function Avatar({ initial, src, alt = '', size = 'sm', square = false, dot = false, ring = false, onRemove, removeLabel = 'Remove picture', className = '' }) {
   const sizeCls = SIZE_MAP[size] ?? SIZE_MAP.sm
   const [failed, setFailed] = useState(false)
   const ringCls = ring ? ' outline-1 -outline-offset-1 outline-[color:var(--kol-avatar-ring,var(--kol-ui-line,var(--kol-oq-08)))]' : ''
   const wrapped = onRemove || dot
-  const shell = `kol-avatar rounded-full bg-[var(--kol-avatar-bg,var(--kol-surface-secondary))] shrink-0 ${sizeCls}${ringCls} ${wrapped ? '' : className}`
+  const shell = `kol-avatar ${square ? 'rounded-[var(--kol-radius-4)]' : 'rounded-full'} bg-[var(--kol-avatar-bg,var(--kol-surface-secondary))] shrink-0 ${sizeCls}${ringCls} ${wrapped ? '' : className}`
 
   const disc = src && !failed ? (
     <img
@@ -95,7 +96,7 @@ export default function Avatar({ initial, src, alt = '', size = 'sm', dot = fals
 }
 
 /**
- * AvatarGroup — Avatars that overlap, ending in a count.
+ * AvatarGroup: Avatars that overlap, ending in a count.
  *
  * @param {ReactNode}                     children     the avatars
  * @param {number}                        [max]        how many to show; the rest become a `+3` disc

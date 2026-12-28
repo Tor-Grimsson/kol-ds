@@ -1,6 +1,6 @@
 # @kolkrabbi/kol-framework
 
-The KOL app shell — sidenav, layout, theme toggle, footer, and heroes, plus the brand color layer. Site chrome shared across KOL apps.
+The KOL app shell: sidenav, layout, theme toggle, footer, and heroes, plus the brand color layer. Site chrome shared across KOL apps.
 
 `SideNav` takes its nav data as props (`navTree` + `getActivePage`) so the navigation tree stays app-local.
 
@@ -34,9 +34,28 @@ import { NAV_TREE } from './sidebars.config'
 
 Exports: `PageLayout` (alias `AppShell`), `SideNav`, `ThemeToggle`, `PageHero` (aliases `BrandHero`, `SubPageHero`), `PageSection`.
 
+## Markdown
+
+`MarkdownBody` draws a markdown text. Two props let it reach the app around it.
+
+```jsx
+import { MarkdownBody, headingId } from '@kolkrabbi/kol-framework'
+
+const resolve = ({ name, heading, embed }) => (embed ? PICTURES[name] : PAGES[name] && `${PAGES[name]}${heading ? `#${headingId(heading)}` : ''}`)
+
+<MarkdownBody source={text} resolve={resolve} blocks={{ scoreboard: Scoreboard }} />
+```
+
+| Prop | What |
+|---|---|
+| `resolve` | A name in, an address out, for `[[page#heading\|label]]` and `![[picture.png\|caption]]`. Without it both stay text |
+| `blocks` | The components a fence opened with `block name` can draw. Each gets the fence's lines as `source` |
+
+A name with no answer is drawn as marked text with `data-unresolved`. `unresolvedForms(source, { resolve, blocks })` in `src/markdownForms.js` lists them in node. Test: `pnpm --filter @kolkrabbi/kol-framework test`.
+
 ## Tailwind v4 consumers
 
-Tailwind skips `node_modules` when scanning, so add this next to the imports above — otherwise the shell's layout utilities never generate and the PageLayout grid collapses:
+Tailwind skips `node_modules` when scanning, so add this next to the imports above, otherwise the shell's layout utilities never generate and the PageLayout grid collapses:
 
 ```css
 @source "../node_modules/@kolkrabbi/kol-framework/src";

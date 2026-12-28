@@ -1,6 +1,6 @@
 /**
  * StickyNavCard - Clickable summary card for scroll-spy article navigation.
- * App-local (moved from @kol/ui — no upstream equivalent in the design system).
+ * App-local (moved from @kol/ui: no upstream equivalent in the design system).
  */
 const StickyNavCard = ({
   heading,

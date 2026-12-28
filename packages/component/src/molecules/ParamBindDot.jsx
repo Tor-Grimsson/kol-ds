@@ -3,32 +3,32 @@ import { Menu } from './Menu.jsx'
 import { Tooltip } from '../utilities/Popover.jsx'
 
 /**
- * ParamBindDot — A dot showing a param is bound. Show a param is bound and open its menu. the small dot beside a param row: hollow at rest,
+ * ParamBindDot: A dot showing a param is bound. Show a param is bound and open its menu. the small dot beside a param row: hollow at rest,
  * filled in the accent once the param is bound (modulated); a click opens a menu of actions.
  *
  * Lobby ParamBindDot (kol-fxr, 2026-10-31): fxr's `params/BindDot.jsx` was a raw `<button>` dot and a
- * hand-wired PopoverPanel beside every animatable row. This is that dot on KOL's `Menu` — the menu panel,
+ * hand-wired PopoverPanel beside every animatable row. This is that dot on KOL's `Menu`: the menu panel,
  * rows and dismissal are the Menu family's, so `items` take every Menu row key (`checked`, `divider`,
  * `heading`, `icon`, `disabled`…), not just `{ label, onClick }`.
  *
  * ON THE CONTROL RAMP. The hit box is a field's height at the same `size` (xs 22 · sm 24 · md 32) and narrow,
  * so it sits in a `LabeledControl`'s trailing slot level with the control. The dot itself: xs 6 · sm 7 · md 8.
  *
- * STATES (the icon ink law — oq, never fg): at rest a hollow ring in oq-48, hover lifts it to oq-80, bound
+ * STATES (the icon ink law: oq, never fg): at rest a hollow ring in oq-48, hover lifts it to oq-80, bound
  * fills it and its ring in the accent. Open, the ring holds its hover ink. The `mode` names what it is bound
- * to — it rides the tooltip and the accessible name.
+ * to: it rides the tooltip and the accessible name.
  *
  *   <ParamBindDot bound={isBound} mode="LFO" label="Opacity" items={[
  *     { label: 'Constant', checked: !isBound, onClick: unbind },
  *     { label: 'LFO', checked: mode === 'lfo', onClick: () => bind('lfo') },
  *   ]} />
  *
- * @param {boolean} [bound=false] - The param is bound (modulated) — fills the dot in the accent
- * @param {string} [mode] - What it is bound to ("LFO", "Keyframes"…) — shown in the tooltip and the name while bound
- * @param {Array<Object>} [items=[]] - The menu rows — `{ label, onClick }` and every other Menu row key
+ * @param {boolean} [bound=false] - The param is bound (modulated): fills the dot in the accent
+ * @param {string} [mode] - What it is bound to ("LFO", "Keyframes"…): shown in the tooltip and the name while bound
+ * @param {Array<Object>} [items=[]] - The menu rows: `{ label, onClick }` and every other Menu row key
  * @param {string} [label] - The param's name, for the accessible name ("Modulate Opacity")
  * @param {string} [tooltip] - Overrides the tooltip (default "Modulate", or "Bound · <mode>" while bound)
- * @param {'xs'|'sm'|'md'} [size='sm'] - The control step — the hit box matches a field of this size
+ * @param {'xs'|'sm'|'md'} [size='sm'] - The control step: the hit box matches a field of this size
  * @param {'start'|'end'} [align='end'] - The menu's edge against the dot
  * @param {number} [minWidth=180] - The menu's minimum width
  * @param {string} [className] - Extra classes on the trigger

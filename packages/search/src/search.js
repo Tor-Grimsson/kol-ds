@@ -1,5 +1,5 @@
 /**
- * createIndex + search — the ranker.
+ * createIndex + search: the ranker.
  *
  * An item is any object with an `id` and a `title`; the rest is optional and passes through
  * untouched: `kind · space · category · tags[] · headings[] · keywords[] · description · body ·
@@ -10,7 +10,7 @@
  * result ranked where it did. Filters are AND across fields, OR within one field.
  */
 import { norm, singular, highlightRanges } from './text.js'
-import { parseQuery } from './query.js'
+import { parseQuery, compares } from './query.js'
 
 export const WEIGHTS = {
   titleExact: 100,
@@ -71,7 +71,7 @@ function scoreTerm(r, raw) {
   return reasons.map(([field, step, hit]) => ({ term: raw, field, step, weight: WEIGHTS[step], ...(hit ? { hit } : {}) }))
 }
 
-const passes = (r, filters, exclude, date, skip) => {
+const passes = (r, filters, { exclude, compare = {}, date }, skip) => {
   for (const [field, values] of Object.entries(filters)) {
     if (field === skip || !values?.length) continue
     const have = (r.facets[field] ?? list(r.item[field]).map(String)).map(norm)
@@ -80,6 +80,10 @@ const passes = (r, filters, exclude, date, skip) => {
   for (const [field, values] of Object.entries(exclude)) {
     const have = (r.facets[field] ?? list(r.item[field]).map(String)).map(norm)
     if (values.some((v) => have.includes(norm(v)))) return false
+  }
+  for (const [field, all] of Object.entries(compare)) {
+    const have = list(r.item[field])
+    if (!all.every((c) => have.some((v) => compares(v, { ...c, negate: false })) !== !!c.negate)) return false
   }
   const d = r.item.date
   if (date.after && !(d && d >= date.after)) return false
@@ -96,7 +100,7 @@ const merge = (...bags) => {
 /**
  * @param index   createIndex(...)
  * @param query   a string (parsed here, with smart terms) or a parseQuery() result
- * @param opts    { scope: { field: values } — the UI's hard scope, filters: { … } — chips, limit, given: no word typed keeps
+ * @param opts    { scope: { field: values } (the UI's hard scope, filters: { … }) chips, limit, given: no word typed keeps
  *                  the items' own order in place of their titles' }
  * @returns { query, results: [{ item, score, reasons, highlights }], facets: { field: [{ value, count, selected }] }, total }
  */
@@ -122,7 +126,7 @@ export function search(index, query = '', { scope = {}, filters = {}, limit = In
   }
 
   const results = textHits
-    .filter(({ r }) => passes(r, allFilters, q.exclude, q.date))
+    .filter(({ r }) => passes(r, allFilters, q))
     .sort((a, b) => (given && !positive.length ? 0 : b.score - a.score || order.compare(String(a.r.item.title), String(b.r.item.title))))
     .map(({ r, score, reasons }) => ({
       item: r.item,
@@ -135,7 +139,7 @@ export function search(index, query = '', { scope = {}, filters = {}, limit = In
   for (const field of index.facets) {
     const counts = new Map()
     for (const { r } of textHits) {
-      if (!passes(r, allFilters, q.exclude, q.date, field)) continue
+      if (!passes(r, allFilters, q, field)) continue
       for (const v of r.facets[field] ?? []) counts.set(v, (counts.get(v) ?? 0) + 1)
     }
     const selected = (allFilters[field] ?? []).map(norm)

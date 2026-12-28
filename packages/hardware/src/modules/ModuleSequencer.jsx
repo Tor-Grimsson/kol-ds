@@ -60,7 +60,7 @@ function StepGrid({ steps, gates, page, currentStep, onChange, onGateChange }) {
                   onPointerDown={(e) => handleDrag(i, e)}
                   style={{ width: 8, height: '100%', position: 'relative', cursor: 'ns-resize', touchAction: 'none' }}
                 >
-                  <div style={{
+                  <div className="kol-hw-lane" style={{
                     position: 'absolute', left: 0, right: 0, top: 0, bottom: 0,
                     backgroundColor: 'var(--kol-ctl-hw-well)', borderRadius: 4,
                     boxShadow: 'var(--kol-hw-shadow-well)', zIndex: 1,
@@ -95,7 +95,7 @@ function StepGrid({ steps, gates, page, currentStep, onChange, onGateChange }) {
 }
 
 /**
- * ModuleSequencer — The body of the Sequencer module. The four pages (A to D) and the length knob with its CV jack,
+ * ModuleSequencer: The body of the Sequencer module. The four pages (A to D) and the length knob with its CV jack,
  * eight step faders a page (ten stops, dragged), each with its three-way gate and LED, then the clock and reset inputs
  * and the gate and value outputs.
  *

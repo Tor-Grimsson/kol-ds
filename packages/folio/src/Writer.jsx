@@ -374,7 +374,7 @@ function WriterDocument({ routeKey }) {
       }
       dirty.current = false
       setSaved(Date.now()); setState('')
-    } catch (e) { setState(`Not saved — ${e.message}`) }
+    } catch (e) { setState(`Not saved: ${e.message}`) }
   }
   useEffect(() => {
     if (!dirty.current) return
@@ -590,7 +590,7 @@ function WriterDocument({ routeKey }) {
     try {
       const out = await post('upload', { bucket, name: file ? file.split('/').pop() : fileName, source: isRich ? withFonts(source) : source, type: isRich ? 'text/html' : isMd ? 'text/markdown' : 'text/plain' })
       setShared({ bucket, url: out.url }); setState('')
-    } catch (e) { setState(`Not in ${BUCKET_LABEL[bucket]} — ${e.message}`) }
+    } catch (e) { setState(`Not in ${BUCKET_LABEL[bucket]}: ${e.message}`) }
   }
 
   const done = async () => {
@@ -625,7 +625,7 @@ function WriterDocument({ routeKey }) {
         setFile(made.file); setWhere({ collection: made.collection, id: made.id })
         SESSION.set(path, { source: next, page, file: made.file, where: { collection: made.collection, id: made.id }, hist: hist.current, format: to, ext: nextExt, name, shelf })
         navigate(path, { replace: true })
-      } catch (e) { setState(`Not changed — ${e.message}`); return }
+      } catch (e) { setState(`Not changed: ${e.message}`); return }
     }
     dirty.current = false
     setSource(next); setFormat(to); setExt(nextExt)
@@ -635,7 +635,7 @@ function WriterDocument({ routeKey }) {
   const restore = async (v) => {
     const w = v.item?.write
     if (!w || !file || !where) return
-    try { await post('convert', { file, ext: w.ext, page: w.page ?? {}, source: w.source ?? '' }) } catch (e) { setState(`Not restored — ${e.message}`); return }
+    try { await post('convert', { file, ext: w.ext, page: w.page ?? {}, source: w.source ?? '' }) } catch (e) { setState(`Not restored: ${e.message}`); return }
     const doc = library.findDoc(where.collection, where.id)
     hist.current = { past: [], future: [], at: 0 }
     dirty.current = false
@@ -808,7 +808,7 @@ function WriterDocument({ routeKey }) {
       <Tool icon="image" onClick={() => setPicking(true)}>Image</Tool>
     </> : format === 'txt' ? <>
       <Tool onClick={switchText}>Make Rich Text</Tool>
-      <p className="ml-2 kol-ui-help text-oq-64">Plain text — no formatting, nothing to preview.</p>
+      <p className="ml-2 kol-ui-help text-oq-64">Plain text: no formatting, nothing to preview.</p>
     </> : <>
       {codeTools.map(([label, fn]) => <Button size="xs" key={label} onClick={fn}>{label}</Button>)}
       <span className="mx-1 h-5 w-px shrink-0 bg-(--kol-ui-line)" />

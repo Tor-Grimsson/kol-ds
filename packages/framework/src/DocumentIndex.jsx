@@ -3,7 +3,7 @@ import { MediaViewer, SectionText, KIND_LABEL, Table } from '@kolkrabbi/kol-comp
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import IndexCard from './IndexCard.jsx'
 
-/* taxonomy-ok: organism — a folder's index page: its header, the contents (cards or a table) and the Quick Look over its files */
+/* taxonomy-ok: organism, a folder's index page: its header, the contents (cards or a table) and the Quick Look over its files */
 
 const fileLabel = (r) => KIND_LABEL[r.kind] ?? (r.ext ? r.ext.toUpperCase() : 'File')
 

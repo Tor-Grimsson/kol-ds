@@ -1,9 +1,9 @@
 import { useRef } from 'react'
 
 /**
- * useLongPress — the touch half of right-click. iOS never fires `contextmenu` from a held press,
+ * useLongPress: the touch half of right-click. iOS never fires `contextmenu` from a held press,
  * so a container spreads these props and a held touch dispatches that event itself, at the finger,
- * on whatever was pressed. Every `onContextMenu` inside — and the payload it builds — works
+ * on whatever was pressed. Every `onContextMenu` inside, and the payload it builds, works
  * unchanged, with no per-row wiring.
  *
  *   const press = useLongPress()

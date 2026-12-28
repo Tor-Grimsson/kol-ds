@@ -1,26 +1,26 @@
 import { useEffect, useRef, useState } from 'react'
 
 /**
- * useSectionTheme — the `theme` prop of the section organisms (SectionThemeInverse,
+ * useSectionTheme: the `theme` prop of the section organisms (SectionThemeInverse,
  * kol-website 2026-08-27).
  *
- *   undefined  inherit — nothing stamped
- *   'light' | 'dark'  pinned — the section carries `data-theme`, and the theme's
+ *   undefined  inherit: nothing stamped
+ *   'light' | 'dark'  pinned: the section carries `data-theme`, and the theme's
  *              subtree scopes (kol-theme ≥0.52.0: surfaces, fg ramp, roles, oq,
  *              borders all re-resolve on a stamped element) do the rest
- *   'inverse'  the PAIRED theme of the nearest live one — a light page gets a
- *              dark section, a dark page a light one — and it follows the
+ *   'inverse'  the PAIRED theme of the nearest live one: a light page gets a
+ *              dark section, a dark page a light one, and it follows the
  *              toggle: an observer on <html> and the system-scheme query re-read
  *              the live theme, so the section flips with the page.
  *
  * Resolved in JS rather than CSS on purpose: the theme scopes already exist,
  * so stamping the RIGHT one is 20 lines; expressing "the other one" in CSS
  * means a twin of every surface token in every theme block and no nesting.
- * Here nesting works — an inverse inside an inverse reads the stamped
+ * Here nesting works: an inverse inside an inverse reads the stamped
  * ancestor and flips back.
  *
  * Every token resolves on the stamped element, so Buttons, Pills, the glass
- * panel — anything reading `--kol-*` — flip for free. No inverse classes.
+ * panel: anything reading `--kol-*`, flip for free. No inverse classes.
  *
  * @returns [ref, resolvedTheme]  put `ref` on the section root and stamp
  *   `data-theme={resolvedTheme}` (undefined stamps nothing)

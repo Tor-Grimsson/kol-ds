@@ -1,5 +1,5 @@
 /**
- * The reference — examples, the language and usage notes for the expression engine, and the
+ * The reference: examples, the language and usage notes for the expression engine, and the
  * presets and usage for ADSR (signal engine, 2026-09-27). DATA, one copy: before this the same
  * lists lived in kol-mirror's ExpressionReference, kol-monitor's Scope+ EX/REF popovers and the
  * design editor's labs shortcuts sheet, and had already drifted (mirror 20 examples, labs 9).
@@ -66,7 +66,7 @@ export const ADSR_PRESETS = [
 export const ADSR_SECTIONS = {
   presets: { title: 'Presets', rows: ADSR_PRESETS.map((p) => [p.id, p.label]) },
   stages: { title: 'Stages', rows: [
-    ['A', 'Attack — rise to full'], ['D', 'Decay — fall to sustain'], ['S', 'Sustain — held while the gate is open'], ['R', 'Release — fall to zero after the gate'],
+    ['A', 'Attack: rise to full'], ['D', 'Decay: fall to sustain'], ['S', 'Sustain: held while the gate is open'], ['R', 'Release: fall to zero after the gate'],
   ] },
   timing: { title: 'Timing', rows: [
     ['0', '5 ms'], ['50', '≈ 1 s'], ['100', '2 s'],

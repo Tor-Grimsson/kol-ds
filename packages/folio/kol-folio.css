@@ -1,8 +1,8 @@
 
 @import "@kolkrabbi/kol-theme/kol-type-reader-classes.css";
 
-:root:is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))),
-:root:is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) [data-reader-theme] {
+:root:is([data-theme-colors="kolbox"], :where([data-theme-variant="kolbox"], html:not([data-theme-variant])):not(:where([data-theme-colors], [data-theme-colors] *))),
+:root:is([data-theme-colors="kolbox"], :where([data-theme-variant="kolbox"], html:not([data-theme-variant])):not(:where([data-theme-colors], [data-theme-colors] *))) [data-reader-theme] {
   --kol-reader-paper: var(--kol-surface-secondary);
   --kol-reader-surface: var(--kol-ui-field);
   --kol-reader-ink: var(--kol-surface-on-primary);

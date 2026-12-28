@@ -2,7 +2,7 @@ import { useRef, useState } from 'react'
 import ButtonSplit from './ButtonSplit.jsx'
 import { Menu } from './Menu.jsx'
 
-/* taxonomy-ok: molecule — composes ButtonSplit and Menu. */
+/* taxonomy-ok: molecule, composes ButtonSplit and Menu. */
 export default function BucketSplit({ label, options, onChange, className = '' }) {
   const anchor = useRef(null)
   const [open, setOpen] = useState(false)

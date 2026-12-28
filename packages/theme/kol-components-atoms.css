@@ -23,7 +23,7 @@
 :where(.kol-control-md) { font-family: var(--kol-ctl-font); font-size: var(--kol-ctl-text-md); line-height: var(--kol-ctl-text-lh-md); }
 :where(.kol-control-lg) { font-family: var(--kol-ctl-font); font-size: var(--kol-ctl-text-lg); line-height: var(--kol-ctl-text-lh-lg); }
 :is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) .kol-control:not(.kol-control--bare):is(.kol-control-xs, .kol-control-sm) { border-radius: var(--kol-radius-4); }
-:is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) .kol-control.kol-control--outline { --kol-tone-border: var(--kol-ui-line); }
+:is([data-theme-colors="kolbox"], :where([data-theme-variant="kolbox"], html:not([data-theme-variant])):not(:where([data-theme-colors], [data-theme-colors] *))) .kol-control.kol-control--outline { --kol-tone-border: var(--kol-ui-line); }
 :is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) .kol-control:not(.kol-control--bare):is(.kol-control-xs, .kol-control-sm),
 :is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) .kol-control:not(.kol-control--bare):is(.kol-control-xs, .kol-control-sm) :is(input, .kol-input-value) { font-family: var(--kol-font-family-sans); font-size: var(--kol-ui-text); line-height: var(--kol-ui-text-lh); letter-spacing: var(--kol-ui-text-ls); font-weight: var(--kol-ui-list-row-weight, 450); }
 :is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) .kol-control:not(.kol-control--bare).kol-control-sm,
@@ -134,20 +134,20 @@
 }
 
 :root,
-:is([data-theme], .light, .dark, [data-theme-variant]) {
+:is([data-theme], .light, .dark, [data-theme-variant], [data-theme-colors]) {
   --kol-state-rest: var(--kol-ui-field);
   --kol-state-hover: var(--kol-ui-field-hover);
   --kol-state-down: var(--kol-ui-field-strong);
   --kol-state-on: var(--kol-ui-field-strong);
 }
-:is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))):is([data-theme="light"], .light),
-:is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) :is([data-theme="light"], .light) {
+:is([data-theme-colors="kolbox"], :where([data-theme-variant="kolbox"], html:not([data-theme-variant])):not(:where([data-theme-colors], [data-theme-colors] *))):is([data-theme="light"], .light),
+:is([data-theme-colors="kolbox"], :where([data-theme-variant="kolbox"], html:not([data-theme-variant])):not(:where([data-theme-colors], [data-theme-colors] *))) :is([data-theme="light"], .light) {
   --kol-state-down: var(--kol-ui-field-deep);
   --kol-state-on: var(--kol-ui-field-deep);
 }
 @media (prefers-color-scheme: light) {
   /* GENERATED from the rule above by scripts/generate-scheme-copies.mjs */
-  :root:is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))):not([data-theme]) {
+  :root:is([data-theme-colors="kolbox"], :where([data-theme-variant="kolbox"], html:not([data-theme-variant])):not(:where([data-theme-colors], [data-theme-colors] *))):not([data-theme]) {
     --kol-state-down: var(--kol-ui-field-deep);
     --kol-state-on: var(--kol-ui-field-deep);
   }
@@ -262,38 +262,6 @@
   }
 }
 
-.kol-icon-swap-container {
-  position: relative;
-  display: inline-flex;
-  overflow: hidden;
-}
-
-.kol-icon-default {
-  position: absolute;
-  transition: opacity var(--kol-transition-base),
-              transform var(--kol-transition-base);
-}
-
-.kol-icon-hover {
-  position: absolute;
-  opacity: 0;
-  transform: translateY(4px);
-  transition: opacity var(--kol-transition-base),
-              transform var(--kol-transition-base);
-}
-
-@media (hover: hover) {
-  .kol-btn:not(.kol-dd-trigger):hover .kol-icon-default {
-    opacity: 0;
-    transform: translateY(-4px);
-  }
-
-  .kol-btn:not(.kol-dd-trigger):hover .kol-icon-hover {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 .toggle-switch {
   display: inline-flex;
   align-items: center;
@@ -387,13 +355,13 @@
 .toggle-switch--lg[data-state='on'] .toggle-switch-indicator::after { transform: translateX(var(--kol-switch-travel, 10px)); }
 
 .toggle-switch { --kol-switch-h: 16px; --kol-switch-hit: var(--kol-ctl); --kol-switch-w: 28px; --kol-switch-knob: 12px; --kol-switch-inset: 2px; --kol-switch-travel: 12px; --kol-switch-px: 4px; --kol-switch-gap: 0px; --kol-switch-border-w: 0px; }
-:is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) .toggle-switch { 
-      
-   --kol-switch-track-on: var(--kol-surface-on-primary);
-  --kol-switch-knob-color: var(--kol-surface-on-primary); --kol-switch-knob-on: var(--kol-surface-primary);
-     
+:is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) .toggle-switch {
   --kol-switch-focus-w: 1px; --kol-switch-focus-offset: 0px;
   --kol-switch-disabled-opacity: 0.4;
+}
+:is([data-theme-colors="kolbox"], :where([data-theme-variant="kolbox"], html:not([data-theme-variant])):not(:where([data-theme-colors], [data-theme-colors] *))) .toggle-switch {
+  --kol-switch-track-on: var(--kol-surface-on-primary);
+  --kol-switch-knob-color: var(--kol-surface-on-primary); --kol-switch-knob-on: var(--kol-surface-primary);
 }
 
 .toggle-switch.toggle-switch--touch { --kol-switch-w: 51px; --kol-switch-h: 31px; --kol-switch-knob: 27px; --kol-switch-inset: 2px; --kol-switch-travel: 20px; --kol-switch-hit: 44px; --kol-switch-px: 0px; --kol-switch-knob-color: var(--kol-surface-on-primary); }
@@ -492,11 +460,13 @@
 }
 .toggle-checkbox { --kol-check-mark-h: 7.5px; --kol-check-hit: var(--kol-ctl); --kol-check-mark-w: 10px; --kol-check-bare-gap: 0px; }
 :is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) .toggle-checkbox {
-  --kol-check-r: var(--kol-radius-4);  
-  --kol-check-on-bg: var(--kol-surface-on-primary); --kol-check-on-line: var(--kol-surface-on-primary);
-  --kol-check-mark: var(--kol-surface-primary);
+  --kol-check-r: var(--kol-radius-4);
    
-  --kol-check-focus-w: 1px; --kol-check-focus-color: var(--kol-focus-ring); --kol-check-focus-offset: 4px;
+  --kol-check-focus-w: 1px; --kol-check-focus-offset: 4px;
+}
+:is([data-theme-colors="kolbox"], :where([data-theme-variant="kolbox"], html:not([data-theme-variant])):not(:where([data-theme-colors], [data-theme-colors] *))) .toggle-checkbox {
+  --kol-check-on-bg: var(--kol-surface-on-primary); --kol-check-on-line: var(--kol-surface-on-primary);
+  --kol-check-mark: var(--kol-surface-primary); --kol-check-focus-color: var(--kol-focus-ring);
 }
 
 .kol-radio { --kol-radio-on-line: transparent; position: relative; display: inline-flex; align-items: flex-start; gap: 8px; cursor: pointer; }
@@ -530,7 +500,7 @@
 .kol-radio.is-disabled { opacity: 0.4; cursor: default; }
 .kol-radio:has(input:focus-visible) .kol-radio-mark { outline: 1px solid var(--kol-focus-ring); outline-offset: 4px; }
 [data-pointer-focus] .kol-radio:has(input:focus-visible) .kol-radio-mark { outline: none; }
-:is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) .kol-radio { --kol-radio-on: var(--kol-surface-on-primary); --kol-radio-on-line: var(--kol-surface-on-primary); --kol-radio-dot: var(--kol-surface-primary); }
+:is([data-theme-colors="kolbox"], :where([data-theme-variant="kolbox"], html:not([data-theme-variant])):not(:where([data-theme-colors], [data-theme-colors] *))) .kol-radio { --kol-radio-on: var(--kol-surface-on-primary); --kol-radio-on-line: var(--kol-surface-on-primary); --kol-radio-dot: var(--kol-surface-primary); }
 @media (prefers-reduced-motion: reduce) { .kol-radio-mark, .kol-radio-mark::after { transition: none; } }
 
 .control-slider {
@@ -556,7 +526,7 @@
 }
 .slider-black { --kol-track-bg: var(--kol-slider-track, var(--kol-slider-bg, var(--kol-fg-64))); --kol-track-r: 9999px; }
 .kol-track { height: var(--kol-track-h); border-radius: var(--kol-track-r); background: var(--kol-track-bg); overflow: hidden; }
-:is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) .kol-track { --kol-track-bg: var(--kol-fg-40); }
+:is([data-theme-colors="kolbox"], :where([data-theme-variant="kolbox"], html:not([data-theme-variant])):not(:where([data-theme-colors], [data-theme-colors] *))) .kol-track { --kol-track-bg: var(--kol-fg-40); }
 .kol-track-run { height: 100%; border-radius: inherit; background: var(--kol-track-run); }
 
 .slider-black {
@@ -627,9 +597,11 @@
 .kol-slider-number .kol-input-value { text-align: var(--kol-slider-number-align, center); field-sizing: var(--kol-slider-number-sizing, fixed); }
 :is(.control-slider, .slider-black, .kol-slider-value) { --kol-slider-hit: 16px; --kol-slider-value-py: 0px; }
 :is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) :is(.control-slider, .slider-black, .kol-slider-value) {
-  --kol-slider-bg: var(--kol-ui-field-strong); --kol-slider-run: var(--kol-surface-on-primary); 
   --kol-slider-value-font: var(--kol-ui-value-font); --kol-slider-value-size: var(--kol-ui-value-text); --kol-slider-value-lh: var(--kol-ui-value-text-lh);
   --kol-slider-value-weight: var(--kol-ui-value-weight); --kol-slider-value-ls: var(--kol-ui-text-ls);
+}
+:is([data-theme-colors="kolbox"], :where([data-theme-variant="kolbox"], html:not([data-theme-variant])):not(:where([data-theme-colors], [data-theme-colors] *))) :is(.control-slider, .slider-black, .kol-slider-value) {
+  --kol-slider-bg: var(--kol-ui-field-strong); --kol-slider-run: var(--kol-surface-on-primary);
 }
 .slider-black:focus-visible { outline: none; }
 .slider-black:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px var(--kol-slider-ring, var(--kol-state-hover)), 0 0 0 5px var(--kol-focus-ring); }
@@ -877,15 +849,16 @@ a:hover .icon-hover,
   letter-spacing: var(--kol-figure-caption-ls, inherit);
 }
 :is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) :is(.kol-prose-figure, .kol-figure--image) {
-  
-  --kol-figure-rule: var(--kol-ui-line);
   --kol-figure-r: var(--kol-radius-4);
-  --kol-figure-muted: var(--kol-oq-64);
   --kol-figure-caption-font: var(--kol-ui-help-font, var(--kol-font-family-sans));
   --kol-figure-caption-size: var(--kol-ui-help-text);
   --kol-figure-caption-lh: var(--kol-ui-help-text-lh);
   --kol-figure-caption-weight: var(--kol-ui-help-weight);
   --kol-figure-caption-ls: var(--kol-ui-help-text-ls, normal);
+}
+:is([data-theme-colors="kolbox"], :where([data-theme-variant="kolbox"], html:not([data-theme-variant])):not(:where([data-theme-colors], [data-theme-colors] *))) :is(.kol-prose-figure, .kol-figure--image) {
+  --kol-figure-rule: var(--kol-ui-line);
+  --kol-figure-muted: var(--kol-oq-64);
 }
 
 .kol-btn-pressed {
@@ -955,11 +928,6 @@ a.kol-icon-frame {
   border: 0;
 }
 
-.kol-icon-frame-grey {
-  background: var(--kol-ui-field-strong);
-  color: var(--kol-surface-on-primary);
-  border: 1px solid transparent;
-}
 .kol-icon-frame-danger {
   background: var(--ui-error);
   color: var(--kol-color-ab-white);
@@ -1253,8 +1221,9 @@ a.kol-icon-frame {
 .kol-textarea > .kol-textarea-resize-icon { display: var(--kol-textarea-grip, inline-flex); }
 :is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) .kol-control.kol-textarea.kol-control--textarea { border-radius: var(--kol-radius-8); }
 .kol-textarea.kol-control--outline { --kol-textarea-border: var(--kol-ui-line); }
-:is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) .kol-textarea.kol-control--outline { --kol-textarea-bg: transparent; }
-:is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) .kol-textarea:focus-within { --kol-textarea-bg: transparent; outline: 1px solid var(--kol-accent-primary); outline-offset: -1px; }
+:is([data-theme-colors="kolbox"], :where([data-theme-variant="kolbox"], html:not([data-theme-variant])):not(:where([data-theme-colors], [data-theme-colors] *))) .kol-textarea.kol-control--outline { --kol-textarea-bg: transparent; }
+:is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) .kol-textarea:focus-within { outline: 1px solid var(--kol-accent-primary); outline-offset: -1px; }
+:is([data-theme-colors="kolbox"], :where([data-theme-variant="kolbox"], html:not([data-theme-variant])):not(:where([data-theme-colors], [data-theme-colors] *))) .kol-textarea:focus-within { --kol-textarea-bg: transparent; }
 .kol-control.kol-textarea.kol-control--textarea.kol-control-xs { --kol-textarea-px: var(--kol-ctl-px-xs); --kol-textarea-py: 4px; }
 :is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) .kol-control.kol-textarea.kol-control--textarea.kol-control-xs { --kol-textarea-size: var(--kol-ctl-text-xs); --kol-textarea-lh: 16px; border-radius: var(--kol-radius-4); }
 .kol-control.kol-textarea.kol-control--textarea.kol-control-sm { --kol-textarea-px: var(--kol-ctl-px-sm); --kol-textarea-py: 6px; }
@@ -1272,8 +1241,6 @@ a.kol-icon-frame {
 
 :root { --kol-textarea-py: 8px; --kol-textarea-px: 12px; --kol-kbd-gap: 0px; }
 :is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) {
-  --kol-textarea-bg: var(--kol-ui-field);
-  --kol-textarea-border: transparent;
   --kol-textarea-font: var(--kol-ctl-font);
   --kol-textarea-size: 14px;
   --kol-textarea-lh: 20px;
@@ -1290,6 +1257,10 @@ a.kol-icon-frame {
   --kol-kbd-md-ls: var(--kol-ui-text-ls);
   --kol-kbd-icon-stroke: 1px;
   --kol-kbd-icon-vector: non-scaling-stroke;
+}
+:is([data-theme-colors="kolbox"], :where([data-theme-variant="kolbox"], html:not([data-theme-variant])):not(:where([data-theme-colors], [data-theme-colors] *))) {
+  --kol-textarea-bg: var(--kol-ui-field);
+  --kol-textarea-border: transparent;
 }
 
 .kol-btn.kol-tone-primary,
@@ -1348,7 +1319,7 @@ a.kol-icon-frame {
 :is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) .kol-input:is(.kol-control-md, .kol-control-lg) { --kol-input-r: var(--kol-radius-8); --kol-input-affix-font: var(--kol-input-font, inherit); --kol-input-affix-size: var(--kol-input-size, var(--kol-ctl-text-md)); --kol-input-affix-lh: var(--kol-input-lh, var(--kol-ctl-text-lh-md)); }
 :root { --kol-button-grip-ink: var(--kol-oq-64); }
 :root { --kol-btn-icon-bg: transparent; --kol-btn-layer-hover-bg: var(--kol-ui-field); --kol-btn-layer-pressed-bg: var(--kol-ui-field); }
-:is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) { 
+:is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) {
   --kol-btn-r: var(--kol-radius-4);
   --kol-btn-ls: var(--kol-ui-text-ls);
   --kol-btn-size-touch: var(--kol-ctl-text-sm);
@@ -1357,11 +1328,16 @@ a.kol-icon-frame {
   --kol-btn-icon-vector: non-scaling-stroke;
   --kol-btn-focus-offset: 0px;
   --kol-btn-disabled-opacity: 0.4;
+  --kol-btn-inverted-weight: var(--kol-btn-weight, var(--kol-ctl-weight));
+  --kol-icon-toggle-focus-w: 1px;
+  --kol-icon-toggle-focus-offset: 0px;
+  
+}
+:is([data-theme-colors="kolbox"], :where([data-theme-variant="kolbox"], html:not([data-theme-variant])):not(:where([data-theme-colors], [data-theme-colors] *))) {
   --kol-btn-border: transparent;
   --kol-btn-hover-bg: var(--kol-ui-field-lift);
   --kol-btn-hover-border: transparent;
   --kol-btn-active-bg: var(--kol-ui-field-strong);
-  --kol-btn-inverted-weight: var(--kol-btn-weight, var(--kol-ctl-weight));
   --kol-btn-outline-bg: transparent;
   --kol-btn-outline-fg: var(--kol-surface-on-primary);
   --kol-btn-outline-border: var(--kol-ui-line);
@@ -1389,24 +1365,22 @@ a.kol-icon-frame {
   
   --kol-icon-toggle-off: var(--kol-oq-64);
   --kol-icon-toggle-off-hover: var(--kol-surface-on-primary);
-  --kol-icon-toggle-focus-w: 1px;
-  --kol-icon-toggle-focus-offset: 0px;
   
 }
-:is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) .kol-btn:is(.kol-tone-primary, .kol-tone-outline, .kol-tone-ghost:not(.kol-btn-icon), .kol-btn-danger):not(.kol-toggle, .kol-btn-pressed) {
+:is([data-theme-colors="kolbox"], :where([data-theme-variant="kolbox"], html:not([data-theme-variant])):not(:where([data-theme-colors], [data-theme-colors] *))) .kol-btn:is(.kol-tone-primary, .kol-tone-outline, .kol-tone-ghost:not(.kol-btn-icon), .kol-btn-danger):not(.kol-toggle, .kol-btn-pressed) {
   --kol-press-hover-bg: var(--kol-btn-tone-bg, var(--kol-tone-bg, var(--kol-ui-field)));
   --kol-press-hover-image: var(--kol-btn-hover-layer);
   --kol-btn-split-hover: var(--kol-btn-split-rest, var(--kol-ui-field));
 }
-:is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) .kol-btn-split--narrow .kol-btn.kol-tone-primary { --kol-btn-hover-layer: linear-gradient(var(--kol-fg-08), var(--kol-fg-08)); }
-:is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) .kol-btn.kol-btn-danger { --kol-btn-hover-layer: linear-gradient(color-mix(in srgb, var(--ui-error) 6%, transparent) 0 0); }
-:is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) .kol-btn.kol-tone-inverted { --kol-btn-hover-flip: 16%; }
-:is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) .kol-btn:is(.kol-tone-inverted, .kol-btn-accent):not(.kol-toggle, .kol-btn-pressed, .kol-btn-float) {
+:is([data-theme-colors="kolbox"], :where([data-theme-variant="kolbox"], html:not([data-theme-variant])):not(:where([data-theme-colors], [data-theme-colors] *))) .kol-btn-split--narrow .kol-btn.kol-tone-primary { --kol-btn-hover-layer: linear-gradient(var(--kol-fg-08), var(--kol-fg-08)); }
+:is([data-theme-colors="kolbox"], :where([data-theme-variant="kolbox"], html:not([data-theme-variant])):not(:where([data-theme-colors], [data-theme-colors] *))) .kol-btn.kol-btn-danger { --kol-btn-hover-layer: linear-gradient(color-mix(in srgb, var(--ui-error) 6%, transparent) 0 0); }
+:is([data-theme-colors="kolbox"], :where([data-theme-variant="kolbox"], html:not([data-theme-variant])):not(:where([data-theme-colors], [data-theme-colors] *))) .kol-btn.kol-tone-inverted { --kol-btn-hover-flip: 16%; }
+:is([data-theme-colors="kolbox"], :where([data-theme-variant="kolbox"], html:not([data-theme-variant])):not(:where([data-theme-colors], [data-theme-colors] *))) .kol-btn:is(.kol-tone-inverted, .kol-btn-accent):not(.kol-toggle, .kol-btn-pressed, .kol-btn-float) {
   --kol-btn-hover-layer: linear-gradient(color-mix(in srgb, var(--kol-surface-on-flip) var(--kol-btn-hover-flip, 24%), transparent) 0 0);
   --kol-press-hover-bg: var(--kol-btn-tone-bg, var(--kol-tone-bg));
   --kol-press-hover-image: var(--kol-btn-hover-layer);
 }
-:is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) .kol-btn-split--narrow .kol-btn.kol-tone-ghost { --kol-press-hover-image: var(--kol-btn-hover-layer); --kol-btn-split-hover: var(--kol-ui-field); --kol-btn-layer-hover-bg: transparent; }
+:is([data-theme-colors="kolbox"], :where([data-theme-variant="kolbox"], html:not([data-theme-variant])):not(:where([data-theme-colors], [data-theme-colors] *))) .kol-btn-split--narrow .kol-btn.kol-tone-ghost { --kol-press-hover-image: var(--kol-btn-hover-layer); --kol-btn-split-hover: var(--kol-ui-field); --kol-btn-layer-hover-bg: transparent; }
 .kol-btn.kol-btn-radius-full:not(.kol-btn-icon) { --kol-btn-px: 16px; }
 [data-pointer-focus] :focus-visible:not(input:not([type="checkbox"], [type="radio"], [type="range"]), textarea, select, [contenteditable]),
 [data-pointer-focus] .toggle-checkbox:has(input:focus-visible) .toggle-checkbox-indicator { outline: none !important; }
@@ -1458,10 +1432,6 @@ a.kol-icon-frame {
 
 :root { --kol-input-display: flex; --kol-input-min-w: 0px; --kol-input-border-w: 0px; --kol-input-py: 0px; --kol-input-slot-scale: 0; --kol-input-lead-w: 16px; }
 :is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) {
-  
-  
-  
-  --kol-input-bg: var(--kol-ui-field);
   --kol-input-r: var(--kol-radius-4);
   
   --kol-input-disabled-opacity: 0.4;
@@ -1472,11 +1442,14 @@ a.kol-icon-frame {
   --kol-input-affix-font: var(--kol-ui-value-font);
   --kol-input-affix-size: var(--kol-ui-value-text);
   --kol-input-affix-lh: var(--kol-ui-value-text-lh);
+  --kol-input-icon-stroke: 1px;
+  --kol-input-icon-vector: non-scaling-stroke;
+}
+:is([data-theme-colors="kolbox"], :where([data-theme-variant="kolbox"], html:not([data-theme-variant])):not(:where([data-theme-colors], [data-theme-colors] *))) {
+  --kol-input-bg: var(--kol-ui-field);
   
   
   --kol-input-icon-opacity: 1;
-  --kol-input-icon-stroke: 1px;
-  --kol-input-icon-vector: non-scaling-stroke;
 }
 .kol-input:is(.kol-control-xs, .kol-control-sm) { --kol-input-px: 8px; --kol-input-gap: 4px; --kol-input-icon: 16px; }
 :is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) .kol-input:is(.kol-control-xs, .kol-control-sm) {
@@ -1485,11 +1458,15 @@ a.kol-icon-frame {
 .kol-input.kol-control-md { --kol-input-px: 12px; --kol-input-gap: 12px; --kol-input-icon: 20px; }
 :is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) .kol-input.kol-control-md {
   --kol-input-font: var(--kol-font-family-sans); --kol-input-size: var(--kol-ctl-text-md); --kol-input-lh: var(--kol-ctl-text-lh-md); --kol-input-ls: var(--kol-ui-text-ls);
+}
+:is([data-theme-colors="kolbox"], :where([data-theme-variant="kolbox"], html:not([data-theme-variant])):not(:where([data-theme-colors], [data-theme-colors] *))) .kol-input.kol-control-md {
   --kol-input-placeholder: var(--kol-oq-64);
 }
 .kol-input.kol-control-lg { --kol-input-px: 16px; --kol-input-gap: 12px; --kol-input-icon: 20px; }
 :is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) .kol-input.kol-control-lg {
   --kol-input-font: var(--kol-font-family-sans);
+}
+:is([data-theme-colors="kolbox"], :where([data-theme-variant="kolbox"], html:not([data-theme-variant])):not(:where([data-theme-colors], [data-theme-colors] *))) .kol-input.kol-control-lg {
   --kol-input-placeholder: var(--kol-oq-64);
 }
 :is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) .kol-input { --kol-input-side: 4px; }
@@ -1505,12 +1482,13 @@ a.kol-icon-frame {
 :is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) .kol-input.kol-control--rail { --kol-input-side: 0px; }
 .kol-input:has(> .kol-input-icon:first-child) { padding-left: calc(var(--kol-input-px) - var(--kol-input-side, 0px)); }
 .kol-input:is(:has(> .kol-input-clear:last-child), :has(> .kol-input-step:last-child), :has(> .kol-control-error:last-child), :has(> .kol-input-trail:last-child > .kol-input-step)) { padding-right: calc(var(--kol-input-px) - var(--kol-input-side, 0px)); }
-:is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) .kol-input.kol-control--outline { --kol-input-bg: transparent; outline: 1px solid var(--kol-ui-line); outline-offset: -1px; }
+:is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) .kol-input.kol-control--outline { outline: 1px solid var(--kol-ui-line); outline-offset: -1px; }
+:is([data-theme-colors="kolbox"], :where([data-theme-variant="kolbox"], html:not([data-theme-variant])):not(:where([data-theme-colors], [data-theme-colors] *))) .kol-input.kol-control--outline { --kol-input-bg: transparent; }
 :is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) .kol-input:hover:not(:focus-within, [aria-disabled="true"], :has(:disabled)) { outline: var(--kol-input-focus-w, 0px) solid var(--kol-ui-line); outline-offset: calc(var(--kol-input-focus-w, 0px) * -1); }
 :is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) .kol-input.kol-control--outline:hover:not(:focus-within, [aria-disabled="true"], :has(:disabled)) { outline-color: var(--kol-ui-line-strong); }
 :is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) .kol-input.kol-control--outline:focus-within { outline-color: var(--kol-input-focus-color); }
-:is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) .kol-input:is(.kol-control--filled, .kol-control--outline, .kol-control--ghost):not(.kol-input-group *):focus-within { --kol-input-bg: transparent; }
-:is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) .kol-input.kol-control--ghost { --kol-input-bg: transparent; }
+:is([data-theme-colors="kolbox"], :where([data-theme-variant="kolbox"], html:not([data-theme-variant])):not(:where([data-theme-colors], [data-theme-colors] *))) .kol-input:is(.kol-control--filled, .kol-control--outline, .kol-control--ghost):not(.kol-input-group *):focus-within { --kol-input-bg: transparent; }
+:is([data-theme-colors="kolbox"], :where([data-theme-variant="kolbox"], html:not([data-theme-variant])):not(:where([data-theme-colors], [data-theme-colors] *))) .kol-input.kol-control--ghost { --kol-input-bg: transparent; }
 :is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) .kol-input.kol-control--ghost:not(:focus-within) { outline-color: transparent; }
 :is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) .kol-input.kol-input--text {
   --kol-input-font: var(--kol-font-family-sans); --kol-input-size: var(--kol-ui-text); --kol-input-lh: var(--kol-ui-text-lh); --kol-input-ls: var(--kol-ui-text-ls);

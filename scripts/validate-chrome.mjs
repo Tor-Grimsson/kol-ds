@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 /**
- * validate-chrome.mjs — the variant/state lock (pnpm validate:chrome).
+ * validate-chrome.mjs: the variant/state lock (pnpm validate:chrome).
  *
  * THE LAW (user ruling 2026-08-01): **a declared variant must have a state.**
  *
  * Tag declared four variants and carried exactly ONE `:hover` rule between
- * them. Three of its four paths rendered dead, and nothing said so — the
+ * them. Three of its four paths rendered dead, and nothing said so: the
  * component's own prop docs advertised looks that had no interaction. Worse,
  * `color` was a second axis that swapped the base class out from under
  * `variant`, so passing a colour silently cost the chip its hover. None of
@@ -21,24 +21,24 @@
  *       its `--modifier` cut, emitted as a literal beside it) carries one for
  *       every variant. Tag since plan-2026-12-16-small-kol-code 2.63: no hover
  *       fill, one underline on `.kol-tag:is(a, button):hover` for all four.
- *   C3  no ARBITRARY chrome values at a call site — radius, shadow, scrim and
+ *   C3  no ARBITRARY chrome values at a call site: radius, shadow, scrim and
  *       blur come from the scale, not from square brackets
  *
  * C3 was added 2026-08-01 after the search overlay shipped
  * `rounded-[var(--kol-radius-2xl)] shadow-[0_20px_60px_rgba(0,0,0,0.4)]
- * bg-black/60 backdrop-blur-[1px]` — four values, none referenced anywhere
+ * bg-black/60 backdrop-blur-[1px]`: four values, none referenced anywhere
  * else, and a 20px radius that appears NOWHERE in this repo's chrome (which
  * counts `sm` and `full`). It read as a foreign product because it was one.
  * The rule is the same one the width family already states: if no step fits,
- * say so and add the token — do not improvise it at the call site.
+ * say so and add the token: do not improvise it at the call site.
  *
  * C2 is scoped to interactive components on purpose. Pill is STATIC by
- * contract — "a label, category, or status word. Not clickable." — and a
+ * contract: "a label, category, or status word. Not clickable.", and a
  * static chip with no hover is correct, not broken. Requiring a state there
  * would be the gate inventing a law nobody wrote; interactivity is read from
  * the source (an onClick/onRemove prop or a rendered <button>), not guessed.
  *
- * Scope is the components whose variant map is a plain literal — the ones a
+ * Scope is the components whose variant map is a plain literal: the ones a
  * regex can read honestly. A component whose variants are computed is skipped
  * rather than guessed at, and `log`ged so the exemption is visible instead of
  * silent. This gate is deliberately narrow and TRUE over broad and hopeful.
@@ -106,7 +106,7 @@ for (const dir of componentDirs) {
 
       if (!definesClass(cls)) {
         errors.push(
-          `${rel}  variant '${name}' emits '.${cls}' — no such class in the theme`
+          `${rel}  variant '${name}' emits '.${cls}': no such class in the theme`
         )
         continue
       }
@@ -114,7 +114,7 @@ for (const dir of componentDirs) {
       const baseHover = base !== cls && code.includes(`'${base}'`) && hasHover(base)
       if (isInteractive && !hasHover(cls) && !baseHover) {
         errors.push(
-          `${rel}  variant '${name}' ('.${cls}') has NO :hover rule — ` +
+          `${rel}  variant '${name}' ('.${cls}') has NO :hover rule: ` +
           `a declared variant must carry its state, or it renders dead`
         )
       }
@@ -142,7 +142,7 @@ for (const pkgDir of ['packages/component/src', 'packages/framework/src', 'packa
         const m = re.exec(line)
         if (!m) continue
         if (/var\(--kol-/.test(m[0]) || /\[inherit\]/.test(m[0])) continue
-        errors.push(`${rel}:${i + 1}  arbitrary ${kind} '${m[0]}' — ${fix}`)
+        errors.push(`${rel}:${i + 1}  arbitrary ${kind} '${m[0]}': ${fix}`)
       }
     }
   }
@@ -167,7 +167,7 @@ for (const srcDir of [
       if (!ICON_BOX_SQUARE.test(line) || !ICON_BOX_HOVER.test(line)) continue
       if (ICON_BOX_PLATE.test(line) || ICON_BOX_PLATE.test(lines[i + 1] ?? '')) continue
       errors.push(
-        `${rel}:${i + 1}  hand-rolled icon-button box (square + hover wash) — ` +
+        `${rel}:${i + 1}  hand-rolled icon-button box (square + hover wash): ` +
           'use <Button variant="nav" size="lg" iconOnly="…" />; the box has an owner'
       )
     }

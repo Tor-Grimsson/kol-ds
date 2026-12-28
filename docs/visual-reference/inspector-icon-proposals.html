@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>kol-ds-ui — inspector icon batch proposals</title>
+<title>kol-ds-ui, inspector icon batch proposals</title>
 <style>
   body { margin: 0; font: 13px/1.5 "JetBrains Mono", monospace; display: flex; min-height: 100vh; }
   .pane { flex: 1; padding: 32px 40px; }
@@ -30,7 +30,7 @@
   .head .crefs { padding-left: 20px; margin-left: 8px; }
   .icel { position: relative; display: inline-block; line-height: 0; }
   .cell svg { display: block; }
-  /* visibility, not display — .cell svg { display:block } out-specifies .guide */
+  /* visibility, not display: .cell svg { display:block } out-specifies .guide */
   .guide { position: absolute; inset: 0; width: 100%; height: 100%;
            pointer-events: none; visibility: hidden; }
   body.guides-on .guide { visibility: visible; }
@@ -52,7 +52,7 @@
 <div class="pane light"><div id="mount-light"></div></div>
 <div class="pane dark"><div id="mount-dark"></div></div>
 <script>
-/* Proposed drawings — the .svg files beside this page, inlined. */
+/* Proposed drawings: the .svg files beside this page, inlined. */
 const P = {
   'resize-fixed': `<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 8V16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 8V16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 12H19" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
   'resize-auto-w': `<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M19 8V16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 12H15.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.5 9L15.5 12L12.5 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
@@ -66,7 +66,7 @@ const P = {
   'mask': `<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 4.5C16.1421 4.5 19.5 7.85786 19.5 12C19.5 16.1421 16.1421 19.5 12 19.5V4.5Z" fill="currentColor"/></svg>`,
 };
 
-/* Live set drawings — interim stand-ins and refs, copied verbatim from
+/* Live set drawings: interim stand-ins and refs, copied verbatim from
  * packages/icons/src/kol-icon-set-v1/. */
 const SET = {
   'maximize': `<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 4H4V9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 4H20V9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 15V20H9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 15V20H15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
@@ -110,11 +110,11 @@ const sz = (svg, n, bgLight) =>
 
 function render(mount, label) {
   const bgLight = label === 'light';
-  let html = `<h1>inspector icon batch proposals — ${label}</h1>`;
-  html += `<div class="sub">stroke 1.5u on the 24 grid → 1px @16 · 1.25px @20 · 1.5px @24 · 2px @32 · 3px @48 · 6px @96 — proposed files: _tmp/2026-08-12-inspector-icon-proposals/&lt;name&gt;.svg</div>`;
+  let html = `<h1>inspector icon batch proposals: ${label}</h1>`;
+  html += `<div class="sub">stroke 1.5u on the 24 grid → 1px @16 · 1.25px @20 · 1.5px @24 · 2px @32 · 3px @48 · 6px @96: proposed files: _tmp/2026-08-12-inspector-icon-proposals/&lt;name&gt;.svg</div>`;
   html += `<div class="head"><span class="c96">current · 96px</span><span class="c96">proposed · 96px · stroke 6px</span><span class="cramp">proposed ramp 16–48px</span><span class="crefs">set refs · 24px</span></div>`;
   for (const row of ROWS) {
-    html += `<div class="row"><div class="name">${row.name} <span class="cat">· ${row.group}</span> <span class="path">— packages/icons/src/kol-icon-set-v1/${row.group}/${row.name}.svg (proposed home)</span></div><div class="cells">`;
+    html += `<div class="row"><div class="name">${row.name} <span class="cat">· ${row.group}</span> <span class="path">: packages/icons/src/kol-icon-set-v1/${row.group}/${row.name}.svg (proposed home)</span></div><div class="cells">`;
     const cur = row.standin
       ? (row.standin.svg ? sz(SET[row.standin.svg], 96, bgLight) : `<span class="standin">${row.standin.text}</span>`)
       : `<span class="standin">absent</span>`;

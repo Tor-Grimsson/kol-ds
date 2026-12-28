@@ -34,9 +34,10 @@ export function getInitialTheme() {
   return resolveThemeState().theme
 }
 
-/** Stamp + persist an explicit theme choice — or 'system' to clear both and
+/** Stamp + persist an explicit theme choice, or 'system' to clear both and
  * hand the page back to prefers-color-scheme. */
 export function applyTheme(theme) {
+  installPointerFocus()
   if (theme === 'system') {
     delete document.documentElement.dataset.theme
     try { localStorage.removeItem(THEME_STORAGE_KEY) } catch {   }
@@ -49,21 +50,22 @@ export function applyTheme(theme) {
 }
 
 /**
- * useTheme — live theme state, synced across every consumer.
+ * useTheme: live theme state, synced across every consumer.
  *
  * All instances observe the html `data-theme` attribute, so any writer
  * (this hook's setTheme, ThemeToggle, an app boot script) updates every
  * reader. When the page has no explicit choice, the theme follows the
  * system (explicit > system > light).
  * Returns { theme, isDark, mode, setTheme, toggle, cycle }:
- *   theme  — resolved 'light' | 'dark' (what renders right now)
- *   mode   — 'light' | 'dark' | 'system' (what is chosen)
- *   setTheme(t) — stamp 'light'/'dark', or 'system' to follow the OS
- *   toggle — binary light↔dark (always an explicit choice; kept for compat)
- *   cycle  — light ↔ dark (two positions; see the ruling at the call site)
- *   clear  — hand the page back to the OS (what 'system' actually is)
+ *   theme: resolved 'light' | 'dark' (what renders right now)
+ *   mode: 'light' | 'dark' | 'system' (what is chosen)
+ *   setTheme(t): stamp 'light'/'dark', or 'system' to follow the OS
+ *   toggle: binary light↔dark (always an explicit choice; kept for compat)
+ *   cycle: light ↔ dark (two positions; see the ruling at the call site)
+ *   clear: hand the page back to the OS (what 'system' actually is)
  */
 export function useTheme() {
+  installPointerFocus()
   const [state, setState] = useState(() =>
     typeof document === 'undefined'
       ? { mode: 'light', theme: 'light' }
@@ -112,6 +114,7 @@ export function installPointerFocus() {
   if (pointerFocusOn || typeof document === 'undefined') return
   pointerFocusOn = true
   const root = document.documentElement
+  root.dataset.pointerFocus = ''
   addEventListener('pointerdown', () => { root.dataset.pointerFocus = '' }, true)
   addEventListener('keydown', (e) => { if (e.key === 'Tab') delete root.dataset.pointerFocus }, true)
 }

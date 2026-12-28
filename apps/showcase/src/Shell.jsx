@@ -5,6 +5,7 @@ import { IconLoader } from '@kolkrabbi/kol-icons'
 import { RightRail, ShellLayout, SHELL_SCROLL_ROOT } from '@kolkrabbi/kol-shell'
 import { SECTIONS, hrefOf } from './catalog.js'
 import { SEARCH, pageOf } from './content.js'
+import { ICONS_ALL, ICON_GROUPS } from './icons.js'
 
 const REPO = 'https://github.com/Tor-Grimsson/kol-ds'
 const DISPLAY = { style: false, styleDefault: 'kolbox' }
@@ -15,10 +16,20 @@ const RailList = ({ label, pages, onNavigate }) => {
   return (
   <NavRow heading fold={false} label={label}>
     <nav aria-label={label} className="shell-nav-items">
-      {pages.map(({ name, href, cleared }) => <NavRow key={href} href={href} linkComponent={Link} selected={pathname === href} onClick={onNavigate} label={name} trailing={cleared && <span role="img" aria-label="Cleared" className="size-1.5 rounded-full bg-(--ui-success)" />} />)}
+      {pages.map(({ name, href, cleared, count, selected = pathname === href }) => <NavRow key={href} href={href} linkComponent={Link} selected={selected} onClick={onNavigate} label={name} count={count} trailing={cleared && <span role="img" aria-label="Cleared" className="size-1.5 rounded-full bg-(--ui-success)" />} />)}
     </nav>
   </NavRow>
   )
+}
+
+/** The Icons page's index: All, then each group with its count. */
+function IconIndex({ onNavigate }) {
+  const { pathname, search } = useLocation()
+  const group = pathname === '/icons' ? new URLSearchParams(search).get('group') : undefined
+  return <RailList label="Groups" onNavigate={onNavigate} pages={[
+    { name: 'All', href: '/icons', count: ICONS_ALL.length, selected: group === null },
+    ...ICON_GROUPS.map(({ id, label, count }) => ({ name: label, href: `/icons?group=${id}`, count, selected: group === id })),
+  ]} />
 }
 
 /** The left column lists the section you are in, a label over each group that holds a page. The phone's menu (it passes
@@ -41,6 +52,7 @@ function Sidebar({ activeRoute, onNavigate }) {
   return (
     <div ref={stack} className="shell-rail-stack">
       {onNavigate && <RailList label="Menu" pages={ROUTES.map(({ label, path }) => ({ name: label, href: path }))} onNavigate={onNavigate} />}
+      {activeRoute?.id === 'icons' && <IconIndex onNavigate={onNavigate} />}
       {sections.flatMap((s) => Object.entries(s.groups).filter(([, names]) => names.length).map(([group, names]) => (
         <RailList key={s.id + group} label={group} pages={names.map((name) => ({ name, href: hrefOf(s, name), cleared: s.components && pageOf(name).meta.status === 'cleared' }))} onNavigate={onNavigate} />
       )))}
@@ -66,7 +78,7 @@ function useHeadings() {
 }
 
 /** The card at the foot of the right rail. */
-function SkillCard() {
+export function SkillCard() {
   const navigate = useNavigate()
   return (
     <div className="flex flex-col items-start gap-2 rounded-[var(--kol-radius-12)] bg-[var(--kol-ui-field)] p-6">

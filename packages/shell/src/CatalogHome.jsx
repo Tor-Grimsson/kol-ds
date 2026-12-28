@@ -7,7 +7,7 @@ import { BrowserMenuContext } from './browserMenu.js'
 let arriving = null
 
 /**
- * CatalogFrame — The frame a file browser stands in. A rail beside the page.
+ * CatalogFrame: The frame a file browser stands in. A rail beside the page.
  *
  * CatalogHome is drawn in it. Use it on its own for a page beside the same rail that is not a listing of files. Under 768
  * the page comes first and the rail opens from BrowserTopBar's Menu button; a tap on a row in it closes it and goes to the
@@ -55,9 +55,9 @@ export function CatalogFrame({ sidebar, home = false, children, className = '' }
   )
 }
 
-/* taxonomy-ok: organism — a whole page: the file browser beside its rail, its head, and the listing with its selection */
+/* taxonomy-ok: organism, a whole page: the file browser beside its rail, its head, and the listing with its selection */
 /**
- * CatalogHome — An app's Home file browser. an app's Home, the file browser, from kol-fxr's `editor/pages/Home.jsx` (kol-ds-ui
+ * CatalogHome: An app's Home file browser. an app's Home, the file browser, from kol-fxr's `editor/pages/Home.jsx` (kol-ds-ui
  * plan-2026-12-09-fxr-forks-home 3.13): a `CatalogFrame` with the host's `sidebar` and `topBar`; then the head,
  * a list's 24 row (`listTop`: the `lead` at its left, the `filters` at its right) or the title row (`title`, the host's
  * `glyph`, or the `mark` in its 40 square with a `tag` after the name; `titleMenu`; the `filters` at the right); then the

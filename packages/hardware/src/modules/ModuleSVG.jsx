@@ -3,7 +3,7 @@ import LabeledJack from '../indicators/LabeledJack.jsx'
 import { ModuleCvKnob } from './ModuleGeneratorsParts.jsx'
 
 /**
- * ModuleSVG — The body of the SVG module. The library picker with Load and Clr, the scale knob with its CV jack, the colour and pen inputs and the out jack; and the hidden file input Load opens.
+ * ModuleSVG: The body of the SVG module. The library picker with Load and Clr, the scale knob with its CV jack, the colour and pen inputs and the out jack; and the hidden file input Load opens.
  *
  * @param {ElementType} jack  the consumer's wired jack, laid by `LabeledJack`
  * @param {object} words  the face's words: library, scale, clr, pen, out, Load, Clr

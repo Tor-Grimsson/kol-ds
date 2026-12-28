@@ -1,4 +1,4 @@
-# Review — foundations/sector-patterns.json
+# Review: foundations/sector-patterns.json
 
 Reviewed 2026-10-21 against live CSS (curl, desktop Chrome UA, homepage + up to 8 linked stylesheets), official guides, brandcolorcode.com and the cited press. Probe output is in the session scratchpad; nothing in the research file was edited.
 
@@ -116,7 +116,7 @@ The arithmetic matches the tables everywhere I recounted: 122 brands, 41 tech/AI
 - **Summary "clear colour codes".** Pharma blue at 6/12 and food warm at 5/10 are 50%, called "clear codes" from 10–12-brand convenience samples. Every sector finding is correctly common-practice, but the summary sentence presents them as settled.
 - **Cooper Hewitt "passed 9,000 downloads".** The figure isn't checked against the cited page. Flag it or drop it.
 
-## Missing — for a design studio or type foundry direction
+## Missing: for a design studio or type foundry direction
 
 1. **Type foundries as their own sector (n=0 today).** I probed 10 foundry sites this session. The pattern: the house typeface *is* the identity, the UI is black or white, and the specimen is the hero.
    - Grilli Type: GT Walsheim + GT Corporate, theme #000. [grillitype.com](https://www.grillitype.com)

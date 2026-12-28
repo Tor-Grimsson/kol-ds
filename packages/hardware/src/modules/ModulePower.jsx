@@ -2,7 +2,7 @@ import LedToggle from '../switches/LedToggle.jsx'
 import RockerSwitch from '../switches/RockerSwitch.jsx'
 
 /**
- * ModulePower — The body of the Power module. A mute toggle over the I/O rocker that powers the case.
+ * ModulePower: The body of the Power module. A mute toggle over the I/O rocker that powers the case.
  *
  * @param {boolean}  on            the case's power
  * @param {Function} onToggle      flip the power

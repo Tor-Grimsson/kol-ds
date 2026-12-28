@@ -6,7 +6,7 @@ import LabeledJack from '../indicators/LabeledJack.jsx'
 import LedKey from '../switches/LedKey.jsx'
 
 /**
- * ModuleKnob — The panel ControlKnob; a touch hold opens `ParamSheet` for it (fxr's seam over the one ControlKnob).
+ * ModuleKnob: The panel ControlKnob; a touch hold opens `ParamSheet` for it (fxr's seam over the one ControlKnob).
  *
  * @param {string}   variant   the label placement (ControlKnob's `labelPlacement`)
  * @param {'xs'|'sm'|'md'|'lg'} size  24, 32, 40 or 64 (default xs)
@@ -22,7 +22,7 @@ export function ModuleKnob({ variant, size = 'xs', value, onChange, ...props }) 
 }
 
 /**
- * ModuleFader — The panel ControlSlider; a touch hold opens `ParamSheet` for it.
+ * ModuleFader: The panel ControlSlider; a touch hold opens `ParamSheet` for it.
  */
 export function ModuleFader({ value, onChange, ...props }) {
   const [held, setHeld] = useState(null)
@@ -35,7 +35,7 @@ export function ModuleFader({ value, onChange, ...props }) {
 }
 
 /**
- * ModuleCvKnob — A CV input jack and a knob, in a row or a column.
+ * ModuleCvKnob: A CV input jack and a knob, in a row or a column.
  *
  * @param {ElementType} jack  the consumer's wired jack
  * @param {'horizontal'|'vertical'} direction  (default horizontal)
@@ -51,7 +51,7 @@ export function ModuleCvKnob({ jack, port, moduleId, active, signalRef, value, o
 }
 
 /**
- * ModuleCvSlider — A CV input jack and a horizontal slider.
+ * ModuleCvSlider: A CV input jack and a horizontal slider.
  *
  * @param {ElementType} jack  the consumer's wired jack
  */
@@ -65,7 +65,7 @@ export function ModuleCvSlider({ jack, port, moduleId, active, signalRef, value,
 }
 
 /**
- * ModuleIconSelect — A grid of icon keys, one lit.
+ * ModuleIconSelect: A grid of icon keys, one lit.
  *
  * @param {Array<{value:string, icon:string, label?:string}>} items
  * @param {number} columns  (default 2)

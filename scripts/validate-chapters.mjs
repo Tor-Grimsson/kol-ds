@@ -1,20 +1,20 @@
 #!/usr/bin/env node
 /**
- * validate-chapters.mjs — three pages earns a folder (pnpm validate:chapters).
+ * validate-chapters.mjs: three pages earns a folder (pnpm validate:chapters).
  *
  * The law (user ruling 2026-08-01): *"every folder should minimum have 3
- * documents, thats the minimum requirement for a folder ownership"* — and,
+ * documents, thats the minimum requirement for a folder ownership"*, and,
  * asked whether the index counts: *"no index does not"*.
  *
- * So: a chapter needs **3 markdown files BESIDE its `INDEX.md`** — and it needs
+ * So: a chapter needs **3 markdown files BESIDE its `INDEX.md`**, and it needs
  * that `INDEX.md` (user ruling 2026-08-01: *"multiple folders are without
  * INDEX.md, its a rule, there needs to be one, and its always the first page,
  * obviously its a toc"*). Five chapters had none, including three of the
  * largest: a reader arriving at a folder of ten files got no door and no
  * ordering, and the rail had nothing to point its category row at.
  *
- * WHY IT EXISTS. Seven of thirteen chapters were short, and three of them
- * — `01-release`, `02-workbench`, `05-brand` — contained nothing at all except
+ * WHY IT EXISTS. Seven of thirteen chapters were short, and three of them:
+ * `01-release`, `02-workbench`, `05-brand`: contained nothing at all except
  * their own index. A folder holding one file is not a chapter; it is a document
  * that grew a directory, and the rail renders it as a group of one whose label
  * repeats its parent's. The vault's whole grammar is category → chapter → page,
@@ -23,7 +23,7 @@
  *
  * It also cuts the other way: a folder that cannot reach three pages is telling
  * you its subject belongs inside a sibling. That is a real answer, not a
- * failure — fold it rather than padding it.
+ * failure: fold it rather than padding it.
  *
  * Scope: `docs/<category>/<chapter>/`. A category root is not a chapter, and
  * `.kol/` is agent state that does not render.
@@ -61,13 +61,13 @@ for (const category of readdirSync(VAULT)) {
     const rel = relative(REPO, chPath)
 
     if (!readdirSync(chPath).some((f) => /^index\.md$/i.test(f))) {
-      errors.push(`${rel}  no INDEX.md — every folder needs one; it is the first page and the chapter's contents`)
+      errors.push(`${rel}  no INDEX.md: every folder needs one; it is the first page and the chapter's contents`)
     }
     for (const sub of readdirSync(chPath)) {
       const subPath = join(chPath, sub)
       if (sub.startsWith('.') || sub.startsWith('_') || !statSync(subPath).isDirectory()) continue
       if (!readdirSync(subPath).some((f) => /^index\.md$/i.test(f))) {
-        errors.push(`${relative(REPO, subPath)}  no INDEX.md — a subfolder a reader can open is a folder a reader can arrive at`)
+        errors.push(`${relative(REPO, subPath)}  no INDEX.md: a subfolder a reader can open is a folder a reader can arrive at`)
       }
     }
 
@@ -80,13 +80,13 @@ for (const category of readdirSync(VAULT)) {
     const chapterLabel = railLabel(chapter)
     for (const f of pages) {
       if (railLabel(f.split('/').pop()) === chapterLabel) {
-        errors.push(`${relative(REPO, f)}  renders as \`${chapterLabel} › ${chapterLabel}\` — a row must not repeat its chapter's name. Rename the file for what the page IS.`)
+        errors.push(`${relative(REPO, f)}  renders as \`${chapterLabel} › ${chapterLabel}\`: a row must not repeat its chapter's name. Rename the file for what the page IS.`)
       }
     }
     const LEDGER_CHAPTERS = new Set(['docs/operations/12-archive'])
     if (pages.length < MIN && !LEDGER_CHAPTERS.has(rel)) {
       errors.push(
-        `${rel}  ${pages.length} page(s) beside INDEX, needs ${MIN} — a folder holding fewer is a document that grew a directory. Split it if it has three subjects; fold it into a sibling if it does not.`
+        `${rel}  ${pages.length} page(s) beside INDEX, needs ${MIN}: a folder holding fewer is a document that grew a directory. Split it if it has three subjects; fold it into a sibling if it does not.`
       )
     }
   }

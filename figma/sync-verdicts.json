@@ -32,10 +32,6 @@
   "AlphaStrip": {
     "verdict": "keep"
   },
-  "AlternativeControlsMock": {
-    "verdict": "no-drawing",
-    "reason": "Chess, left as it is on his word"
-  },
   "AnimatedTitle": {
     "verdict": "no-drawing",
     "reason": "Motion and layout only"
@@ -171,6 +167,9 @@
   "Card": {
     "verdict": "keep"
   },
+  "CardSection": {
+    "verdict": "keep"
+  },
   "Carousel": {
     "verdict": "keep"
   },
@@ -214,62 +213,6 @@
   },
   "Checkbox": {
     "verdict": "keep"
-  },
-  "ChessAnalysisLayout": {
-    "verdict": "no-drawing",
-    "reason": "Chess, left as it is on his word"
-  },
-  "ChessAutopsyRow": {
-    "verdict": "no-drawing",
-    "reason": "Chess, left as it is on his word"
-  },
-  "ChessBoard": {
-    "verdict": "no-drawing",
-    "reason": "Chess, left as it is on his word"
-  },
-  "ChessBoardFullscreen": {
-    "verdict": "no-drawing",
-    "reason": "Chess, left as it is on his word"
-  },
-  "ChessBoardWithControls": {
-    "verdict": "no-drawing",
-    "reason": "Chess, left as it is on his word"
-  },
-  "ChessBoardWithSidebar": {
-    "verdict": "no-drawing",
-    "reason": "Chess, left as it is on his word"
-  },
-  "ChessClock": {
-    "verdict": "no-drawing",
-    "reason": "Chess, left as it is on his word"
-  },
-  "ChessControlsProvider": {
-    "verdict": "no-drawing",
-    "reason": "Chess, left as it is on his word"
-  },
-  "ChessEval": {
-    "verdict": "no-drawing",
-    "reason": "Chess, left as it is on his word"
-  },
-  "ChessHero": {
-    "verdict": "no-drawing",
-    "reason": "Chess, left as it is on his word"
-  },
-  "ChessOpeningStrip": {
-    "verdict": "no-drawing",
-    "reason": "Chess, left as it is on his word"
-  },
-  "ChessPiece": {
-    "verdict": "no-drawing",
-    "reason": "Chess, left as it is on his word"
-  },
-  "ChessReviewSummary": {
-    "verdict": "no-drawing",
-    "reason": "Chess, left as it is on his word"
-  },
-  "ChessSidebar": {
-    "verdict": "no-drawing",
-    "reason": "Chess, left as it is on his word"
   },
   "CodeBlock": {
     "verdict": "keep"
@@ -399,9 +342,45 @@
   "DashStackedBarCard": {
     "verdict": "keep"
   },
-  "DashTooltip": {
+  "DatabaseCanvas": {
     "verdict": "no-drawing",
-    "reason": "Motion and layout only"
+    "reason": "Whole screens and frames of an app"
+  },
+  "DatabaseEditor": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
+  "DatabaseGrid": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
+  "DatabaseHelp": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
+  "DatabasePeek": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
+  "DatabaseSchema": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
+  "DatabaseScreen": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
+  "DatabaseSearch": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
+  "DatabaseTabs": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
+  "DatabaseWindow": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
   },
   "DatePicker": {
     "verdict": "keep"
@@ -439,6 +418,10 @@
     "verdict": "keep"
   },
   "DocPage": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
+  "DocsArticle": {
     "verdict": "no-drawing",
     "reason": "Whole screens and frames of an app"
   },
@@ -587,6 +570,14 @@
     "verdict": "no-drawing",
     "reason": "Motion and layout only"
   },
+  "FloatingEdges": {
+    "verdict": "no-drawing",
+    "reason": "Draws nothing: the hit bands a floating frame resizes from"
+  },
+  "FloatingGrip": {
+    "verdict": "no-drawing",
+    "reason": "Handles and marks on a canvas"
+  },
   "FlipToggle": {
     "verdict": "keep"
   },
@@ -623,18 +614,6 @@
   },
   "FunnelChart": {
     "verdict": "keep"
-  },
-  "GameArchiveTable": {
-    "verdict": "no-drawing",
-    "reason": "Chess, left as it is on his word"
-  },
-  "GamePaste": {
-    "verdict": "no-drawing",
-    "reason": "Chess, left as it is on his word"
-  },
-  "GamePicker": {
-    "verdict": "no-drawing",
-    "reason": "Chess, left as it is on his word"
   },
   "GlyphArt": {
     "verdict": "no-drawing",
@@ -810,10 +789,6 @@
     "verdict": "no-drawing",
     "reason": "Contexts, providers and pure logic"
   },
-  "MaterialSummary": {
-    "verdict": "no-drawing",
-    "reason": "Chess, left as it is on his word"
-  },
   "MediaInspector": {
     "verdict": "no-drawing",
     "reason": "Editor windows, modals and popovers"
@@ -942,6 +917,10 @@
     "reason": "Contexts, providers and pure logic"
   },
   "ModuleAttenuator": {
+    "verdict": "no-drawing",
+    "reason": "Module bodies and the rack"
+  },
+  "ModuleBody": {
     "verdict": "no-drawing",
     "reason": "Module bodies and the rack"
   },
@@ -1157,6 +1136,10 @@
     "verdict": "no-drawing",
     "reason": "Module bodies and the rack"
   },
+  "ModuleUnit": {
+    "verdict": "no-drawing",
+    "reason": "Module bodies and the rack"
+  },
   "ModuleV2S": {
     "verdict": "no-drawing",
     "reason": "Module bodies and the rack"
@@ -1185,6 +1168,9 @@
     "verdict": "no-drawing",
     "reason": "Editor windows, modals and popovers"
   },
+  "NavGroup": {
+    "verdict": "keep"
+  },
   "NavHiddenContext": {
     "verdict": "no-drawing",
     "reason": "Contexts, providers and pure logic"
@@ -1194,10 +1180,6 @@
   },
   "NavRow": {
     "verdict": "keep"
-  },
-  "NotationPanel": {
-    "verdict": "no-drawing",
-    "reason": "Chess, left as it is on his word"
   },
   "Notes": {
     "verdict": "no-drawing",
@@ -1210,6 +1192,9 @@
     "verdict": "keep"
   },
   "OriginPicker": {
+    "verdict": "keep"
+  },
+  "OutputFrame": {
     "verdict": "keep"
   },
   "OverlayCropChip": {
@@ -1247,6 +1232,10 @@
   "PageControls": {
     "verdict": "keep"
   },
+  "PageDocked": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
   "PageHero": {
     "verdict": "keep"
   },
@@ -1276,26 +1265,108 @@
   "PatchCableOverlay": {
     "verdict": "keep"
   },
+  "PatchTable": {
+    "verdict": "no-drawing",
+    "reason": "One app's rail contents, as RailRack; proposed 2026-12-26, for his review"
+  },
   "PathNodeOverlay": {
     "verdict": "keep"
   },
   "PhoneButton": {
     "verdict": "keep"
   },
+  "PhoneCaption": {
+    "verdict": "keep"
+  },
+  "PhoneCard": {
+    "verdict": "keep"
+  },
   "PhoneCatalog": {
+    "verdict": "keep"
+  },
+  "PhoneChips": {
+    "verdict": "keep"
+  },
+  "PhoneDeskOnly": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
+  "PhoneFigures": {
+    "verdict": "keep"
+  },
+  "PhoneFootBar": {
+    "verdict": "keep"
+  },
+  "PhoneHero": {
     "verdict": "keep"
   },
   "PhoneHoldButton": {
     "verdict": "keep"
   },
+  "PhoneListRow": {
+    "verdict": "keep"
+  },
   "PhoneNav": {
+    "verdict": "keep"
+  },
+  "PhonePage": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
+  "PhonePress": {
     "verdict": "keep"
   },
   "PhoneRail": {
     "verdict": "keep"
   },
+  "PhoneRailPage": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
+  "PhoneRow": {
+    "verdict": "keep"
+  },
+  "PhoneScreen": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
+  "PhoneSection": {
+    "verdict": "no-drawing",
+    "reason": "Motion and layout only"
+  },
+  "PhoneStack": {
+    "verdict": "no-drawing",
+    "reason": "Motion and layout only"
+  },
+  "PhoneStepper": {
+    "verdict": "keep"
+  },
+  "PhoneStrip": {
+    "verdict": "no-drawing",
+    "reason": "Motion and layout only"
+  },
+  "PhoneTable": {
+    "verdict": "keep"
+  },
+  "PhoneTabs": {
+    "verdict": "keep"
+  },
+  "PhoneTitleBar": {
+    "verdict": "keep"
+  },
   "PhoneTopBar": {
     "verdict": "keep"
+  },
+  "PhoneValueRow": {
+    "verdict": "keep"
+  },
+  "PhoneWindow": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
+  "PhoneWindowRail": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
   },
   "PickerColor": {
     "verdict": "keep"
@@ -1303,16 +1374,8 @@
   "PickerFill": {
     "verdict": "keep"
   },
-  "PiecePalette": {
-    "verdict": "no-drawing",
-    "reason": "Chess, left as it is on his word"
-  },
   "PlaybackBar": {
     "verdict": "keep"
-  },
-  "PlaybackControls": {
-    "verdict": "no-drawing",
-    "reason": "Chess, left as it is on his word"
   },
   "PopoverEffect": {
     "verdict": "no-drawing",
@@ -1412,6 +1475,18 @@
     "verdict": "no-drawing",
     "reason": "One app's rail contents"
   },
+  "RailFileDetails": {
+    "verdict": "no-drawing",
+    "reason": "One app's rail contents"
+  },
+  "RailFileImages": {
+    "verdict": "no-drawing",
+    "reason": "One app's rail contents"
+  },
+  "RailFileInfo": {
+    "verdict": "no-drawing",
+    "reason": "One app's rail contents"
+  },
   "RailFind": {
     "verdict": "no-drawing",
     "reason": "One app's rail contents"
@@ -1450,6 +1525,14 @@
     "verdict": "no-drawing",
     "reason": "One app's rail contents"
   },
+  "RailModulesCase": {
+    "verdict": "no-drawing",
+    "reason": "One app's rail contents"
+  },
+  "RailModulesParked": {
+    "verdict": "no-drawing",
+    "reason": "One app's rail contents"
+  },
   "RailNav": {
     "verdict": "keep"
   },
@@ -1470,6 +1553,14 @@
     "reason": "One app's rail contents"
   },
   "RailRack": {
+    "verdict": "no-drawing",
+    "reason": "One app's rail contents"
+  },
+  "RailRackPresets": {
+    "verdict": "no-drawing",
+    "reason": "One app's rail contents"
+  },
+  "RailRackView": {
     "verdict": "no-drawing",
     "reason": "One app's rail contents"
   },
@@ -1649,10 +1740,6 @@
   "SettingsToggleContext": {
     "verdict": "no-drawing",
     "reason": "Contexts, providers and pure logic"
-  },
-  "SetupPanel": {
-    "verdict": "no-drawing",
-    "reason": "Chess, left as it is on his word"
   },
   "shell/ShellTocCollapsedContext": {
     "verdict": "no-drawing",
@@ -1878,6 +1965,9 @@
     "verdict": "no-drawing",
     "reason": "The terminal"
   },
+  "Text": {
+    "verdict": "keep"
+  },
   "Textarea": {
     "verdict": "keep"
   },
@@ -1967,10 +2057,6 @@
   },
   "VariablePlayer": {
     "verdict": "keep"
-  },
-  "VariationTree": {
-    "verdict": "no-drawing",
-    "reason": "Chess, left as it is on his word"
   },
   "VectorLoader": {
     "verdict": "keep"

@@ -3,11 +3,13 @@ title: Host pages
 type: reference
 status: active
 created: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-28
 description: The pages an app adds to Folio
 sources:
   - packages/folio/src/features.js
+  - packages/folio/src/FolioRoutes.jsx
   - apps/folio/src/fixture/pages.jsx
+  - apps/folio/src/docs/Docs.jsx
 tags:
   - domain/compositions
   - domain/app-shell
@@ -18,6 +20,7 @@ related:
   - "[[01-library|Library]]"
   - "[[02-landing|Landing]]"
   - "[[03-reader|Reader]]"
+  - "[[../../10-products/08-docs/01-overview|Docs overview]]"
 ---
 
 # Host pages
@@ -45,9 +48,11 @@ The frame's own rules are on [[../../04-compositions/29-chassis|Chassis]].
 
 `pages`: `{ id, icon, label, path, element, children }`, or the id of a place or a shelf. Dashboard is one element and no children. Records holds its own routes and one child per kind, so `/records/award` is a page. `apps/folio/src/fixture/pages.jsx` is the list to copy.
 
+`frame: false` is for a page that draws its own rails and top bar: it stands beside the switcher with nothing of Folio's round it. Docs is the worked example, at `/docs/corpus`, `/docs/reader` and `/docs/search`. It is a page of Docs ([[../../10-products/08-docs/01-overview|Docs overview]]), its files in `apps/folio/src/docs/`.
+
 ## Parts
 
-Whatever the page draws. For a Dashboard see [[../03-dashboard/01-building-one|Building one]].
+Whatever the page draws. For a Dashboard see [[../03-dashboard/01-building-one|Building one]]. Docs draws `DocsArticle` and `MarkdownBody`.
 
 ## Keys
 
@@ -59,7 +64,7 @@ None of its own. ⌘K searches the library from here, as on every Folio screen.
 
 ## Phone
 
-The library's rail stands over the page in place of the switcher, so every page is reached from every page.
+The library's rail stands over the page in place of the switcher, so every page is reached from every page. That holds for a page with `frame: false` too: Folio's bar and rail stay over it.
 
 ## States
 

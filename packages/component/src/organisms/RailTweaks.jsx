@@ -12,7 +12,7 @@ import TabsRow from '../molecules/TabsRow.jsx'
 import {LabeledControlSection } from './SettingsPanel.jsx'
 
 /**
- * RailTweaks — A spec drawn as rail sections. kol-fxr's board Tweaks panel (its plan-2026-11-19-kolbox-whats-left R9,
+ * RailTweaks: A spec drawn as rail sections. kol-fxr's board Tweaks panel (its plan-2026-11-19-kolbox-whats-left R9,
  * R8.2), lifted 2026-12-09 (plan-2026-12-08-ds-owns-the-ui 3.2): the one spec-drawing panel. `spec` is either a board's
  * `data-props` ({ key: { section, editor, ... } }) or a sections list ({ sections: [{ title, controls: [{ name, editor,
  * ... }] }] }). One section per section title, one row per control, the control's own name as its label, in the

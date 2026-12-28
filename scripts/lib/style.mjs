@@ -1,5 +1,5 @@
 /**
- * style.mjs — a page proves its Style and mode before anything is measured or pictured (plan-2026-12-13-checks-that-see W1).
+ * style.mjs: a page proves its Style and mode before anything is measured or pictured (plan-2026-12-13-checks-that-see W1).
  *
  * 40 Kolbox pictures were Classic: the capture wrote the Style, the app ignored it, and nothing read it back. So a check or
  * a capture script never trusts what it set:

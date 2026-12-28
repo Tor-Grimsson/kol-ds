@@ -4,15 +4,15 @@ import { IconLoader } from '@kolkrabbi/kol-icons'
 import NoteThumb from './NoteThumb.jsx'
 import { previewOf } from './notes.js'
 
-/* taxonomy-ok: organism — composes kol-shell's CatalogPage over note rows with NoteThumb as the card media */
+/* taxonomy-ok: organism, composes kol-shell's CatalogPage over note rows with NoteThumb as the card media */
 
 /**
- * NotesCatalog — The notes list. the notes list (kol-olina's brand `/notes`, ported; the prop shapes are that page's,
+ * NotesCatalog: The notes list. the notes list (kol-olina's brand `/notes`, ported; the prop shapes are that page's,
  * which were copied from its SlideDeckManager rather than invented).
  *
- * `CatalogPage preset="shelf"` with `article` cards and rows — `slide` is a 16:9 cover card built for
+ * `CatalogPage preset="shelf"` with `article` cards and rows: `slide` is a 16:9 cover card built for
  * decks, and a note has no cover. LIST is the default: a document listing reads as a list. The card's
- * media IS the note's first lines (`NoteThumb`); a note with no body passes `media: false` — omitted
+ * media IS the note's first lines (`NoteThumb`); a note with no body passes `media: false`: omitted
  * would draw the placeholder, which means an image that FAILED.
  *
  * FAVOURITES IS A FILTER GROUP, not a view: `views` belongs to the preset and overriding it broke the
@@ -20,7 +20,7 @@ import { previewOf } from './notes.js'
  *
  * @param {Array}    notes        rows `{ slug, title, preview, favourite, updated_at }`; `null` while loading
  * @param {Function} onOpen       (note) => void
- * @param {Function} onNew        () => void — the New note button
+ * @param {Function} onNew        () => void: the New note button
  * @param {Function} onFavourite  (note) => void
  * @param {Function} onDelete     (note) => void
  * @param {Object}   header       PageHeader props (default: Notes + olina's subtitle)

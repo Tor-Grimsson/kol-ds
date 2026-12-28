@@ -3,7 +3,7 @@ import Toggle from '../atoms/Toggle.jsx'
 import { fileAgo } from './ContentCard.jsx'
 
 /**
- * FolderCard — A folder with three covers. kol-fxr's folder card (its plan 94 1.2), lifted 2026-12-09
+ * FolderCard: A folder with three covers. kol-fxr's folder card (its plan 94 1.2), lifted 2026-12-09
  * (plan-2026-12-08-ds-owns-the-ui 3.2). A folder in a file browser's grid: a card 124 high, corners 12, one
  * line round it; three covers 16 in from the top and the sides, 10 apart, 16:9, corners 8, an empty one in the field
  * fill; under them a foot 12 down and 16 in: the folder's glyph at 24, 12 to the name at 550 with "Updated N ago" under

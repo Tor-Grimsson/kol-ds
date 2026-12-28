@@ -38,7 +38,7 @@ The standard map is the brand relationship spectrum, published by [David Aaker](
 | [House of brands](#brand-architecture--the-other-models--ba-embark-house-of-brands-pg) | Stand-alone brands, the owner barely visible | Procter & Gamble, Unilever, Johnson & Johnson |
 | [Hybrid](#brand-architecture--the-other-models--ba-embark-hybrid-amazon) | A mix, usually the result of acquisitions | Amazon, Disney, Alphabet |
 
-> One master brand spans multiple offerings or businesses. — [Umbrex](https://umbrex.com/?p=241666), defining the branded house
+> One master brand spans multiple offerings or businesses. [Umbrex](https://umbrex.com/?p=241666), defining the branded house
 
 [WARC](https://www.warc.com/content/article/warc-exclusive/the-brand-strategy-toolkit-branded-house-and-house-of-brands/en-gb/135102) makes the same point from the other side: in practice the spectrum gets flattened into a choice between two opposites, and the useful part is the middle.
 
@@ -46,7 +46,7 @@ The standard map is the brand relationship spectrum, published by [David Aaker](
 
 In a branded house the company name does the work. The customer chooses FedEx, then picks Express or Ground. Products have plain, descriptive names, and one visual identity flexes across them.
 
-> In a branded house architecture, the corporate brand is the protagonist in every interaction. — [Vivaldi](https://vivaldigroup.com/brand-architecture-types-models-strategic-frameworks/)
+> In a branded house architecture, the corporate brand is the protagonist in every interaction. [Vivaldi](https://vivaldigroup.com/brand-architecture-types-models-strategic-frameworks/)
 
 FedEx is the textbook case. Every division uses the same wordmark, and only the colour of "Ex" changes: red for Freight, green for Ground, blue for Office, yellow for Trade Networks. The colour does the naming, and the brand never splits. Apple does the same with its services: the apple stands in for the company name, and the product name follows.
 
@@ -62,7 +62,7 @@ The model stretches further than it looks. Virgin carries one name across wine, 
 
 The first reason is money. A company builds one brand once, and every campaign, event and launch adds to the same account. The second is trust: a customer who already trusts the company tries the next product with less doubt. The third is cross-selling, because a customer of one product already knows the name of the next.
 
-> The movement south from portfolios and towards corporate branding is one of the great marketing themes of our lifetime. — [Mark Ritson](https://brandingstrategyinsider.com/rise-brand-strategy/)
+> The movement south from portfolios and towards corporate branding is one of the great marketing themes of our lifetime. [Mark Ritson](https://brandingstrategyinsider.com/rise-brand-strategy/)
 
 Ritson points to Coca-Cola dropping separate sub-brand campaigns for one approach across its range, and to Unilever and P&G moving their corporate name forward on brands that once stood alone. He names three drivers: cost, digital channels that reward one strong name, and corporate responsibility, which customers now attach to the company rather than the product.
 
@@ -92,7 +92,7 @@ The developer brands in [1.0](#brand-comparison) sit at different points. Sanity
 
 Atlassian sells Jira, Confluence, Trello, Bitbucket, Loom and a long list of other apps. It keeps their coined names, which customers already know, and puts every one of them inside one Atlassian system. Since its [2017 identity](https://www.atlassian.com/blog/announcements/our-bold-new-brand), every product mark is drawn as part of one family.
 
-> Each logo is anchored in a core value or benefit, rendered to feel individually unique but also part of a family. — [Atlassian](https://www.atlassian.com/blog/announcements/our-bold-new-brand), 2017
+> Each logo is anchored in a core value or benefit, rendered to feel individually unique but also part of a family. [Atlassian](https://www.atlassian.com/blog/announcements/our-bold-new-brand), 2017
 
 The live rules on [Atlassian Design](https://atlassian.design/foundations/logos) set out how the parent and the apps relate. The company logo can carry a strapline of app names under it.
 
@@ -110,7 +110,7 @@ Every app has a glyph that says what it does, inside a tile whose colour marks t
 
 Where an app appears and Atlassian is not obvious, such as an advertisement or a video, it carries an attribution lockup with the Atlassian name above it. Inside Atlassian's own products and site the attribution is left out, because the context is already clear.
 
-> Only use attribution logos when the Atlassian context is not clear. — [Atlassian Design](https://atlassian.design/foundations/logos)
+> Only use attribution logos when the Atlassian context is not clear. [Atlassian Design](https://atlassian.design/foundations/logos)
 
 ![[ba-atlassian-jira-attribution.svg|[Jira](https://www.atlassian.com/software/jira), with Atlassian as attribution]]
 ![[ba-atlassian-confluence-attribution.svg|[Confluence](https://www.atlassian.com/software/confluence), the same lockup]]
@@ -146,7 +146,7 @@ Two sheets show how a product name is built: the logomark, the parent as a small
 ![[ba-embark-endorsed-3m.png|[3M](https://www.3m.com/): a small 3M beside each product brand]]
 ![[ba-embark-endorsed-kelloggs.png|[Kellogg's](https://www.kelloggs.com/): the script above every cereal]]
 
-> Endorsed brands maintain their own identity and market presence but carry a visible connection to the parent. — [Vivaldi](https://vivaldigroup.com/brand-architecture-types-models-strategic-frameworks/)
+> Endorsed brands maintain their own identity and market presence but carry a visible connection to the parent. [Vivaldi](https://vivaldigroup.com/brand-architecture-types-models-strategic-frameworks/)
 
 **House of brands.** Procter & Gamble owns Gillette, Oral-B, Pampers and Pantene, and none of them shows the P&G name. Each brand targets its own customer and takes its own risks, and a failure stays contained. The cost is building every brand from nothing.
 
@@ -167,7 +167,7 @@ Two sheets show how a product name is built: the logomark, the parent as a small
 | How much can be spent on brand building? | One budget, one account | Enough to build each brand separately |
 | What comes next? | New products fit the same promise | Acquisitions with their own loyal customers |
 
-> Use it when the company's core value proposition is category-transcendent. — [Vivaldi](https://vivaldigroup.com/brand-architecture-types-models-strategic-frameworks/), on the branded house
+> Use it when the company's core value proposition is category-transcendent. [Vivaldi](https://vivaldigroup.com/brand-architecture-types-models-strategic-frameworks/), on the branded house
 
 ## Sources
 

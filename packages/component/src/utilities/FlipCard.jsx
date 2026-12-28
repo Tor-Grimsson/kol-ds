@@ -1,12 +1,12 @@
 import { useState } from 'react'
 
 /**
- * FlipCard — A face that turns to show its back. A face that turns over in place to show its back. Born in kol-hardware's
+ * FlipCard: A face that turns to show its back. A face that turns over in place to show its back. Born in kol-hardware's
  * frames (2026-09-27, kol-mirror's channel flip); moved here for record's project cards (DocumentLibraryAndBoardParts,
- * kol-website 2026-10-29 — *"DASHBOARD NEEDS TO CONSUME DS COMPONENTS"*), and kol-hardware re-exports it. The body
+ * kol-website 2026-10-29: *"DASHBOARD NEEDS TO CONSUME DS COMPONENTS"*), and kol-hardware re-exports it. The body
  * turns; everything around it holds still, so the back is the same shaped object as the front.
  *
- * THE FACES SWAP BY BACKFACE, NOT BY A CLOCK (FlipCardFaceSwap, kol-monitor 2026-10-24 — user: *"the card flipps,
+ * THE FACES SWAP BY BACKFACE, NOT BY A CLOCK (FlipCardFaceSwap, kol-monitor 2026-10-24, user: *"the card flipps,
  * but the image snaps in once its landed. not believable."*). Both faces hide their backface and the back is pre-rotated
  * 180° in the preserve-3d turner, so the back shows exactly as the card passes edge-on, whatever the easing. The face
  * that is away is `inert` (and aria-hidden): out of tab order.
@@ -16,7 +16,7 @@ import { useState } from 'react'
  *
  * @param {boolean}   flipped         controlled; omit it and the card keeps its own (`defaultFlipped`)
  * @param {Function}  onFlippedChange (flipped) => void
- * @param {ReactNode|Function} front · back   a node, or `({ flipped, flip, setFlipped }) => node` — a face's own
+ * @param {ReactNode|Function} front · back   a node, or `({ flipped, flip, setFlipped }) => node`: a face's own
  *                                    button turns the card ("Details →", "‹ Back")
  * @param {number|string} width       the card's width
  * @param {number|string} height      a fixed height (record's 240); omitted, the front's height

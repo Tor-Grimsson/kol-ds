@@ -5,27 +5,27 @@ import CatalogPage from './CatalogPage.jsx'
 import { useHubTour } from './hubTour.js'
 import { useTouchPrimary } from './TouchDeviceOverlay.jsx'
 
-/* taxonomy-ok: organism — nests CatalogPage (relative) + kol-component's Button */
+/* taxonomy-ok: organism, nests CatalogPage (relative) + kol-component's Button */
 
 /**
- * HubHome — A hub's home page. the Hub's Home: a Catalog under the app's masthead (the Hub, 2026-09-26).
+ * HubHome: A hub's home page. the Hub's Home: a Catalog under the app's masthead (the Hub, 2026-09-26).
  * monitor, mirror and fxr each wrote this page on `CatalogPage` with the same five
- * decisions — the mono masthead, RECENT · SAVED, a walkthrough opened by a button,
- * that button's Close label, a "Get started" last step — and the case of the view
+ * decisions: the mono masthead, RECENT · SAVED, a walkthrough opened by a button,
+ * that button's Close label, a "Get started" last step, and the case of the view
  * labels had already drifted. They are made here once.
  *
- * HOME IS A DATA CONTRACT (HubHomeContract, kol-fxr 2026-10-23 — user: *"you 3 share THE SAME HUB
+ * HOME IS A DATA CONTRACT (HubHomeContract, kol-fxr 2026-10-23, user: *"you 3 share THE SAME HUB
  * it should not DIFFER, that's literally the reason I made the hub"*). Until then the Hub shared only
  * the FRAME: `...rest` reached `CatalogPage`, so every consumer still wrote its own `toCard`, picked
  * its own preset, row, list and filter label, and the three Homes drifted on every one. Now the
- * consumer hands DATA — `files` and the handlers — and the Hub draws every card itself:
- * `preset="app"` (the app card, the app row three across — his 2026-10-22 ruling), grid by default,
+ * consumer hands DATA: `files` and the handlers, and the Hub draws every card itself:
+ * `preset="app"` (the app card, the app row three across: his 2026-10-22 ruling), grid by default,
  * "All Files", RECENT = the twelve newest, SAVED = every file, `name → title`, `updatedAt → date`,
  * `bytes → size`, `cover → media`, and `tags`, `details`, `onTags` to the file's info rail. No prop
  * reaches `CatalogPage` that is not named below, so a consumer with no knob cannot drift. The Library
- * pages stay per app on `CatalogPage` — only Home closes.
+ * pages stay per app on `CatalogPage`, only Home closes.
  *
- * FILES ONLY (user ruling 2026-10-23: the blank start — New File, Empty Studio, Empty 7U — rode RECENT
+ * FILES ONLY (user ruling 2026-10-23: the blank start (New File, Empty Studio, Empty 7U) rode RECENT
  * as a card with no verbs and read as a file nobody can delete; *"yeah drop it"*). The blank start is
  * the `action` button at the foot. The card carries no summary line either (the `meta` of 0.292.0 was
  * never designed for and broke the plate): a file's counts and dimensions are `details`, shown in the
@@ -37,57 +37,57 @@ import { useTouchPrimary } from './TouchDeviceOverlay.jsx'
  * itself. The Walkthrough button at the end of the action row opens it; the X inside
  * the card and the same button close it.
  *
- * @param {Object}   app          `{ name, subtitle }` — the masthead, when Home is the app's front door
- * @param {string}   title · subtitle  Home's own masthead instead — for a Home that is not the front
+ * @param {Object}   app          `{ name, subtitle }`: the masthead, when Home is the app's front door
+ * @param {string}   title · subtitle  Home's own masthead instead, for a Home that is not the front
  *                                door (media-hub's Library at `/library`, 2026-09-26: it said "Media")
  * @param {Array}    files        the user's files, the ONLY source of cards:
  *                                `[{ id, name, updatedAt (ms), bytes?, cover? (src | node), back? (src | node), images?: [{ id, src, label? }],
- *                                tags?: string[], note?: string, mark?: { icon, label, of? }, details?: [{ label, value }] }]` — `back` is the card's
+ *                                tags?: string[], note?: string, mark?: { icon, label, of? }, details?: [{ label, value }] }]`: `back` is the card's
  *                                second cover, revealed on hover (AppCardBackCover, monitor: the rack behind the output); `images` are the
  *                                file's pictures, the rail's Files section (FileRailImages): quicklook, remove, upload, and the cover and back
  *                                picked from them; `mark` is a glyph
- *                                on the cover's other corner for what the file is (FXR: the chrome it was made with) — newest first wherever they come from; a
+ *                                on the cover's other corner for what the file is (FXR: the chrome it was made with), newest first wherever they come from; a
  *                                file may carry the keys its `filterGroups` read (monitor's `type`)
- * @param {Function} onOpen       `(file)` — the card and the row click; required with `files`
- * @param {Function} onDownload   `(file)` — the cover's download and the rail's button; absent → neither
- * @param {Function} onRename · onDuplicate · onRemove  `(file, name)` · `(file)` · `(file)` — the verbs
+ * @param {Function} onOpen       `(file)`: the card and the row click; required with `files`
+ * @param {Function} onDownload   `(file)`: the cover's download and the rail's button; absent → neither
+ * @param {Function} onRename · onDuplicate · onRemove  `(file, name)` · `(file)` · `(file)`: the verbs
  *                                behind Rename · Duplicate · Delete (the menu, the plate's trash, the rail's
  *                                buttons); a verb not passed is not drawn (CatalogAppVariant's rule); Rename
  *                                prompts and Delete confirms before the handler runs
- * @param {Function} onTags       `(file, tags)` — the rail's tag chips write through it; absent → tags read-only
- * @param {Function} onNote       `(file, text)` — the rail's note (a plain description, 2026-10-23) writes through it; absent → read-only
- * @param {Function} onCover      `(file, src)` — the rail's Upload image (2026-10-24): the DS picker's webp data URL for the
+ * @param {Function} onTags       `(file, tags)`: the rail's tag chips write through it; absent → tags read-only
+ * @param {Function} onNote       `(file, text)`: the rail's note (a plain description, 2026-10-23) writes through it; absent → read-only
+ * @param {Function} onCover      `(file, src)`, the rail's Upload image (2026-10-24): the DS picker's webp data URL for the
  *                                file's cover; the consumer stores it as the file's `cover`. Absent → no Cover row. With `images`
- *                                on the file it is the Cover PICK instead — `src` is the picked image's, or `null` when that image is removed (FileRailImages)
- * @param {Function} onBack       `(file, src)` — the rail's Back pick over the file's `images`; the consumer stores it as `back`
- * @param {boolean}  flipped · backHover  the cards' back (AppCardWholeFlip, 2026-10-24): `flipped` turns every card that has a `back` — the
+ *                                on the file it is the Cover PICK instead: `src` is the picked image's, or `null` when that image is removed (FileRailImages)
+ * @param {Function} onBack       `(file, src)`: the rail's Back pick over the file's `images`; the consumer stores it as `back`
+ * @param {boolean}  flipped · backHover  the cards' back (AppCardWholeFlip, 2026-10-24): `flipped` turns every card that has a `back`, the
  *                                page turns them on a key; `backHover` opts the hover reveal in (default off)
  * @param {string}   backReveal   the cards' back treatment (HubHomeBackReveal, 2026-10-24): `flip-image` (default) · `flip-card` ·
  *                                `hover`, for every card; a file's own `backReveal` wins
- * @param {Function} onImages     `(file, next)` — the rail's Upload tile and × write the WHOLE list back (`[{ id, src, label? }]`, the
+ * @param {Function} onImages     `(file, next)`: the rail's Upload tile and × write the WHOLE list back (`[{ id, src, label? }]`, the
  *                                rail names a new image's id); the consumer stores it as the file's `images`. Absent → no tile, no ×.
  *                                An image removed while it was the cover or the back clears it: `onCover(file, null)` · `onBack(file, null)`
- * @param {Object}   touch        QUICK LINKS ON A PHONE, opt-in (studio-hub review 2, § 7.2 — *"fxr would use the quicklinks
+ * @param {Object}   touch        QUICK LINKS ON A PHONE, opt-in (studio-hub review 2, § 7.2: *"fxr would use the quicklinks
  *                                for picking chrome right on mobile, while monitor and mirror wouldn't"*):
- *                                `{ label?, doors: [{ icon, label, onPress }] }` — on a coarse pointer or below `md`, ABOVE the
+ *                                `{ label?, doors: [{ icon, label, onPress }] }`: on a coarse pointer or below `md`, ABOVE the
  *                                catalog: the eyebrow (`label`, fxr's "Select chrome"), then one full-width large button per
- *                                door, stacked, the icon on BOTH ends and the label centred — fxr's original chooser, carried
- *                                class for class from its `EntryScreen` (HubHomePhoneChooser, kol-fxr 2026-10-28 — user: *"I
+ *                                door, stacked, the icon on BOTH ends and the label centred: fxr's original chooser, carried
+ *                                class for class from its `EntryScreen` (HubHomePhoneChooser, kol-fxr 2026-10-28, user: *"I
  *                                want taht instead of this 2x2 bullshit"* · *"not with the padded container"*): no card, no
  *                                scrim, straight on the page. Absent, a phone gets the rows alone
- * @param {Array}    filterGroups ContentFilters' `[{ label, key, values, exclusive? }]`, opt-in — declare them or
+ * @param {Array}    filterGroups ContentFilters' `[{ label, key, values, exclusive? }]`, opt-in: declare them or
  *                                Home is not a catalog for you (user, 2026-10-23). `exclusive` makes a group's
  *                                chips mutually exclusive. When files carry `tags` and no group claims the key,
  *                                the Hub derives a Tags group from them, so a tag added in the rail filters at once
- * @param {Object}   action       `{ label, onClick }` — the app's one action (New File), the first row of the masthead's round
+ * @param {Object}   action       `{ label, onClick }`: the app's one action (New File), the first row of the masthead's round
  *                                button's sheet (2026-10-23; it was a button at the foot); the Hub draws
  *                                the `Button tone="primary" size="md"`, the consumer writes no JSX (shelf's rule)
  * @param {Array}    views        the view strip (default RECENT · SAVED); rename a set by passing your own,
- *                                e.g. `[…, { value: 'saved', label: 'FAVOURITES' }]` — the VALUES are the
+ *                                e.g. `[…, { value: 'saved', label: 'FAVOURITES' }]`, the VALUES are the
  *                                Hub's (`recent` = the twelve newest · `saved` = every file)
  * @param {string}   defaultView  which view opens (default the first)
  * @param {Array}    walkthrough  steps (WalkthroughPanel's: `{ title, text, cover?, illustration?, actions? }`); the
- *                                "Get started" step's `actions` are DATA `[{ label, onClick, icon? }]` — the Hub draws the
+ *                                "Get started" step's `actions` are DATA `[{ label, onClick, icon? }]`: the Hub draws the
  *                                buttons and closes the walkthrough before each handler runs (2026-10-24)
  * @param {ElementType} iconComponent  icon renderer seam for ContentFilters
  *
@@ -109,7 +109,7 @@ function warnUnknown(unknown) {
     if (warned.has(key)) continue
     warned.add(key)
     console.warn(
-      `HubHome: "${key}" is not a Home prop and was ignored — Home is a data contract (HubHomeContract, 2026-10-23). `
+      `HubHome: "${key}" is not a Home prop and was ignored: Home is a data contract (HubHomeContract, 2026-10-23). `
       + 'Props: files · onOpen · onDownload · onRename · onDuplicate · onRemove · onTags · onNote · onCover · filterGroups · action, '
       + 'plus app · title · subtitle · views · defaultView · walkthrough · iconComponent. '
       + '`template` and `summary` left 2026-10-23: files only, and a file\'s information is `details` in the rail. This warning is dev-only.',

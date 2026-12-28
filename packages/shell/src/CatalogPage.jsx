@@ -6,47 +6,47 @@ import WalkthroughPanel from './WalkthroughPanel.jsx'
 import CatalogGrid from './CatalogGrid.jsx'
 import { headerText } from './headerText.js'
 
-/* taxonomy-ok: organism — nests PageShell / PageHeader / WalkthroughPanel / CatalogGrid (relative) + kol-component's ContentFilters + ContentCard / ContentRow */
+/* taxonomy-ok: organism, nests PageShell / PageHeader / WalkthroughPanel / CatalogGrid (relative) + kol-component's ContentFilters + ContentCard / ContentRow */
 
 /**
- * CatalogPage — An app's home or library page. the app tier's Home / Library page, shipped once (ShellHomeSystem,
- * kol-fxr 2026-08-27 — fxr's HomePage / LibraryPage and monitor's HomePage were
+ * CatalogPage: An app's home or library page. the app tier's Home / Library page, shipped once (ShellHomeSystem,
+ * kol-fxr 2026-08-27: fxr's HomePage / LibraryPage and monitor's HomePage were
  * the same page written three times): `PageHeader` → `ContentFilters` (title ·
  * filter · search, the view strip in the header, LIST / GRID below the divider)
- * → the catalog grid — cards `repeat(6, 1fr)` gap 24, rows `repeat(4, 1fr)` gap
- * 8, `ContentCard` / `ContentRow variant="catalog"` — → the bottom action row
+ * → the catalog grid: cards `repeat(6, 1fr)` gap 24, rows `repeat(4, 1fr)` gap
+ * 8, `ContentCard` / `ContentRow variant="catalog"`: → the bottom action row
  * (`marginTop: 48`, `alignSelf: flex-start`, gap 12). The walkthrough panel
  * sits over the catalog while `walkthrough.open`; the strip hides and the grid
  * yields, as both apps do.
  *
  * Semantics are the consumer's: what RECENT / SAVED mean, what an item is,
  * what a click does. `toCard(item, { view, layout })` → `{ key, title, detail,
- * …every prop ContentCard / ContentRow takes }` — `title`, `detail`, `media`,
+ * …every prop ContentCard / ContentRow takes }`: `title`, `detail`, `media`,
  * `actions`, `onClick`, `href`, `onNavigate`, `expanded`, `expandedContent`, `fit`,
- * `ratio`, `date`, `size`, `meta`, `tags`, `selected`, `variant`, … — is the whole
+ * `ratio`, `date`, `size`, `meta`, `tags`, `selected`, `variant`, …: is the whole
  * contract: the return is SPREAD onto the card or the row (user ruling 2026-09-03,
- * a composition forwards the whole contract of what it composes) — `expanded` / `expandedContent` reach `ContentCard catalog`'s
- * 2×2 cell (ShellHomeSystemMonitorGaps, kol-monitor 2026-08-27) — and the page
+ * a composition forwards the whole contract of what it composes): `expanded` / `expandedContent` reach `ContentCard catalog`'s
+ * 2×2 cell (ShellHomeSystemMonitorGaps, kol-monitor 2026-08-27), and the page
  * HIDES the cell's three neighbours itself (CatalogPageMonitorParity: the
  * consumer never sees the filtered row order, so it cannot; monitor's
- * `computeHiddenSet` for the 6-column grid, verbatim — the grid stays still
+ * `computeHiddenSet` for the 6-column grid, verbatim: the grid stays still
  * instead of reflowing around the expanded card); `fit` (`cover` default | `natural` | `compact`) is the
  * card's media fit, PER CARD because one catalog mixes photographs (cover) and
- * diagrams (natural) — CatalogPageCardFit, kol-monitor: a rack preview wider
+ * diagrams (natural): CatalogPageCardFit, kol-monitor: a rack preview wider
  * than the card lost its left rail to `cover`; `ratio` (catalogpage-card-ratio, kol-client-olina
- * 2026-09-03) is the card's aspect, PER CARD for the same reason — one page renders the same artwork
- * at 1:1, 4:5 and 9:16 side by side, and a deck is a 16:9 stage — unset falling through to the
+ * 2026-09-03) is the card's aspect, PER CARD for the same reason: one page renders the same artwork
+ * at 1:1, 4:5 and 9:16 side by side, and a deck is a 16:9 stage: unset falling through to the
  * variant's A4, so nothing existing moves. Anything `ContentFilters` takes that the page has no
- * prop for goes through `filtersProps` — `mutuallyExclusiveFilters` was the gap.
+ * prop for goes through `filtersProps`: `mutuallyExclusiveFilters` was the gap.
  *
  * @param {'catalog'|'app'|'shelf'} preset  the whole page as one word (default `catalog` = today's defaults). `app` = an
  *                                 app's saved files: the `app` card and row (`toCard` returns `verbs` · `download` ·
  *                                 `menuItems` · `date` ms · `size` bytes · `media` src) and one shared menu. `shelf` = a
  *                                 shelf of slide decks: capped · 3 tracks on a 280 floor · `slide` card and row · stacked
  *                                 list · `kol-tone-secondary` on the root · the All / Recent view strip; `toCard` returns
- *                                 the deck's fields and handlers — `title date bytes count cover href onNavigate onDownload
- *                                 onFavourite onDelete favourited` — and the page renders the slots. Explicit props win.
- * @param {Object}   header        PageHeader props — `{ title, subtitle, size, voice, eyebrow, masthead }`; inside a
+ *                                 the deck's fields and handlers: `title date bytes count cover href onNavigate onDownload
+ *                                 onFavourite onDelete favourited`: and the page renders the slots. Explicit props win.
+ * @param {Object}   header        PageHeader props: `{ title, subtitle, size, voice, eyebrow, masthead }`; inside a
  *                                 Shell the app's masthead wins, and a Catalog with NO Shell sets `masthead` here (2026-09-29)
  * @param {Array}    items         the objects `ContentFilters` filters and searches
  * @param {Function} toCard        (item, { view, layout }) => card props (see above)
@@ -66,19 +66,19 @@ import { headerText } from './headerText.js'
  *                                 place with one item or a hundred
  * @param {boolean}  actionsOnPhone  draw the action row below `md` (default true); false when the phone bar's More sheet carries it
  * @param {'bleed'|'capped'} width   the page's TIER, forwarded to PageShell (two-page-scaffolds-one-job, 2026-09-03):
- *                                 `bleed` (default) fills the window — the app tier; `capped` centres on the
- *                                 framework container — the site tier, so a brand book adopting this page keeps its geometry
- * @param {ReactNode} trailingActions  the header's RIGHT slot (ContentFilters' — MediaLibrary's SELECT / FLAT); never empty beside the divider
- * @param {number}    minColumn      the grid track's floor in px (default 160) — a minimum, never a count
+ *                                 `bleed` (default) fills the window: the app tier; `capped` centres on the
+ *                                 framework container: the site tier, so a brand book adopting this page keeps its geometry
+ * @param {ReactNode} trailingActions  the header's RIGHT slot (ContentFilters': MediaLibrary's SELECT / FLAT); never empty beside the divider
+ * @param {number}    minColumn      the grid track's floor in px (default 160): a minimum, never a count
  * @param {number}    maxColumns     the grid's ceiling (default 6, the ruling); a three-deck shelf passes 3 and the tracks share the width
  * @param {string}    cardVariant    the grid card's variant, per page (default `catalog`); `toCard` may return `variant` per card
- * @param {'catalog'|'file'|'app'} rowVariant  the list row (default `catalog`, the 36px no-thumb row); `file` = the 48px thumb row, for a catalog whose grid shows a cover —
+ * @param {'catalog'|'file'|'app'} rowVariant  the list row (default `catalog`, the 36px no-thumb row); `file` = the 48px thumb row, for a catalog whose grid shows a cover:
  *                                 its slots (`date` · `size` · `meta` · `selected`) come from `toCard` like everything else
  * @param {number}  listColumns  the list grid's column ceiling (default 3 for a file, app or slide row, else 4); tracks never go under 240
- * @param {'grid'|'stack'} listLayout   the list's container (default `grid`, rows four across — monitor's ruling); `stack` = one row per line
+ * @param {'grid'|'stack'} listLayout   the list's container (default `grid`, rows four across: monitor's ruling); `stack` = one row per line
  * @param {'list'|'grid'} phoneLayout  below `md` (768, the shell's `drawerBelow` step): `list` (default) draws the list with the
- *                                 preset's row and no LIST / GRID strip — a phone gets rows, the grid card breaks its
- *                                 layout (studio-hub review 2, § 7.2 — *"I do like just using row contentcard for mobile …
+ *                                 preset's row and no LIST / GRID strip: a phone gets rows, the grid card breaks its
+ *                                 layout (studio-hub review 2, § 7.2: *"I do like just using row contentcard for mobile …
  *                                 if we opt for just using row card on mobile, then we don't need to show it at all"*);
  *                                 `grid` keeps the desk's strip and layouts on a phone
  * @param {ReactNode} lead         a node between the masthead and the catalog (HubHome's quick links on a phone)
@@ -86,11 +86,11 @@ import { headerText } from './headerText.js'
  * @param {boolean}  showCountOnlyWhenFiltering  (default true)
  * @param {boolean}  flipped · backHover  the cards' back (AppCardWholeFlip, 2026-10-24): `flipped` turns every card that has a `back`
  *                                (a page turns them on a key), `backHover` opts the hover reveal in; a card's own from `toCard` wins
- * @param {Object}   filtersProps  spread onto ContentFilters last — e.g. `{ mutuallyExclusiveFilters: ['category', 'u_label'] }`
+ * @param {Object}   filtersProps  spread onto ContentFilters last, e.g. `{ mutuallyExclusiveFilters: ['category', 'u_label'] }`
  *
  * THE PAGE KEEPS ITS PLACE per history entry (CatalogPageKeepsPlaceOnBack, kol-mirror 2026-10-24): Back restores the
  * chips, the search, LIST / GRID, the page's own view and the fixed region's scroll; a fresh navigation starts clean.
- * Always on — see `usePlace` below.
+ * Always on: see `usePlace` below.
  */
 const LAYOUTS = [
   { value: 'list', label: 'LIST' },

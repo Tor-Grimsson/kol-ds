@@ -13,7 +13,7 @@ import { PopoverPanel } from '../utilities/Popover.jsx'
 import IconGlyph from '../utilities/IconGlyph.jsx'
 
 /**
- * PopoverEffect — An effect's settings beside the rail. an effect's settings beside the rail (from kol-fxr's `ui/PopoverEffect.jsx`, plan-2026-12-08-ds-owns-the-ui
+ * PopoverEffect: An effect's settings beside the rail. an effect's settings beside the rail (from kol-fxr's `ui/PopoverEffect.jsx`, plan-2026-12-08-ds-owns-the-ui
  * 3.2): icon, name and chevron, more and close; then one labelled row per parameter, drawn from its type: range a ControlSlider
  * field, select or segmented a MenuDropdown, toggle a switch, color the colour row, text an Input; a range pair named "… X" and
  * "… Y" shares one row as two Inputs. Generic: it knows no effect.

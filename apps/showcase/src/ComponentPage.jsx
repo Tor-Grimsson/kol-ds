@@ -1,10 +1,10 @@
 import { Fragment, useEffect, useRef, useState } from 'react'
-import { Button, ButtonSplit, CodeBlock, Menu, Table, copyText } from '@kolkrabbi/kol-component'
+import { Button, ButtonSplit, CodeBlock, Menu, Table, TabsRow } from '@kolkrabbi/kol-component'
 import { MarkdownBody } from '@kolkrabbi/kol-framework'
 import { Link as RouterLink, useLocation, useNavigate } from 'react-router-dom'
 import { HeadingLink } from '@kolkrabbi/kol-workshop'
 import { groupOf, hrefOfName, neighboursOf, slugOf } from './catalog.js'
-import { installOf, markdownOf, pageOf, tiesOf } from './content.js'
+import { drawnIn, installOf, markdownOf, pageOf, tiesOf } from './content.js'
 
 /** Words with `code` in them. */
 const inline = (text) => text.split('`').map((t, i) => (i % 2 ? <code key={i} className="kol-doc-code-inline">{t}</code> : t))
@@ -94,30 +94,41 @@ function PageActions({ page }) {
   )
 }
 
+const CODE_LINES = 4
 const CODE_MAX = 288
+const CODE_TABS = [{ id: 'usage', label: 'Usage' }, { id: 'source', label: 'Source' }]
 
 /** The part live, its code under it: the first lines fade out until View Code slides them open, then they scroll.
+ *  Usage is the example, Source the package file of the part it shows, with its path and the parts it draws over it.
  *  The preview is the example's `height`, 288, 384 or 480, and nothing that opens in it changes that; a part taller than 480 scrolls in it.
  *  Below 768 wide the height is a least height, and a part wider than the screen scrolls sideways. */
-function Example({ Demo, code, fill, height: preview = 288 }) {
-  const [height, setHeight] = useState(null)
-  const box = useRef(null)
-  const open = height != null
-  const move = 'duration-300 ease-(--kol-ease-house) motion-reduce:transition-none'
+function Example({ Demo, code: usage, source, page, fill, height: preview = 288 }) {
+  const [tab, setTab] = useState('usage')
+  const [own, setOwn] = useState('')
+  const code = tab === 'source' && own ? own : usage
+  const uses = drawnIn(own, page)
+  const pick = (id) => {
+    setTab(id)
+    if (id === 'source' && !own) source.load().then(setOwn)
+  }
   return (
     <div className="overflow-hidden rounded-[var(--kol-radius-12)] border border-fg-08">
       <div style={{ '--preview-h': `${preview}px` }} className={`flex min-h-(--preview-h) flex-col justify-center-safe overflow-x-auto md:h-(--preview-h) ${preview === 480 ? 'md:overflow-y-auto' : 'md:overflow-x-visible'} ${fill ? '' : 'p-8'}`}>
         <div className="flex w-full justify-center-safe"><Demo /></div>
       </div>
-      <div className="relative border-t border-fg-08 bg-(--kol-codeblock-bg) [&_.kol-codeblock]:w-max [&_.kol-codeblock]:min-w-full [&_.kol-codeblock]:overflow-visible [&_.kol-codeblock-filename]:hidden">
-        <div ref={box} inert={!open} style={{ height: height ?? 128 }}
-          className={`scrollbar-none transition-[height,mask-position] ${move} [mask-image:linear-gradient(black_calc(50%_+_28px),transparent_calc(50%_+_88px))] [mask-size:100%_200%] ${open ? 'overflow-auto [mask-position:top]' : 'overflow-hidden [mask-position:bottom]'}`}>
-          <CodeBlock bare numbers fold={false} copy={false} actions={false} language="jsx" code={code} />
+      {source && (
+        <div className="flex flex-col gap-3 border-t border-fg-08 bg-(--kol-codeblock-bg) px-4 pt-3">
+          <TabsRow variant="text" size="md" className="gap-4" tabs={CODE_TABS} value={tab} onChange={pick} />
+          {tab === 'source' && (
+            <dl className="m-0 grid grid-cols-[max-content_minmax(0,1fr)] gap-x-6 gap-y-1">
+              <TieRow label="File" names={[source.path]} />
+              {uses.length > 0 && <TieRow label="Drawn with" names={uses} />}
+            </dl>
+          )}
         </div>
-        <div className={`absolute inset-0 flex items-end justify-center pb-4 transition-[opacity,visibility] ${move} ${open ? 'invisible opacity-0' : ''}`}>
-          <Button variant="text" iconLeft="chevron-down" aria-expanded={open} className="[--kol-btn-tone-fg:var(--kol-surface-on-primary)]" onClick={() => setHeight(Math.min(box.current.scrollHeight, CODE_MAX))}>View Code</Button>
-        </div>
-        <div className={`transition-[opacity,visibility] ${move} ${open ? '' : 'invisible opacity-0'}`}><Button variant="ghost" iconOnly="copy" confirmIcon="check" aria-label="Copy to clipboard" onClick={() => copyText(code)} className="kol-frame-control" /></div>
+      )}
+      <div className={`${source ? '' : 'border-t border-fg-08'} [&_.kol-codeblock-float]:top-2.5 [&_.kol-codeblock-float]:right-2.5`}>
+        <CodeBlock bare numbers actions={false} fold={CODE_LINES} foldLabel="View Code" maxHeight={CODE_MAX} language="jsx" code={code} />
       </div>
     </div>
   )
@@ -154,7 +165,7 @@ export default function ComponentPage({ name }) {
       </header>
       {ties && <Ties name={name} />}
       {yaml && page.yaml && <div className="[&>*]:m-0"><CodeBlock language="yaml" filename={`content/${page.slug}.md`} code={page.yaml} fold={false} /></div>}
-      {first && <Example {...first} />}
+      {first && <Example {...first} page={title} />}
       <Section id="installation" title="Installation">
         <div className="[&>*]:m-0"><CodeBlock language="bash" code={installOf(page)} /></div>
       </Section>
@@ -162,7 +173,7 @@ export default function ComponentPage({ name }) {
       {rest.map((e) => (
         <Section key={e.id} id={slugOf(e.title)} title={e.title}>
           {e.text && <p className="kol-doc-body">{inline(e.text)}</p>}
-          <Example {...e} />
+          <Example {...e} page={title} />
         </Section>
       ))}
       {props.length > 0 && (

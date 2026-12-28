@@ -10,11 +10,11 @@ Gate edits (minimal, shape kept):
 Validator after the edits:
 
 ```
-✓ cloudflare — {"found":31,"partial":1}, 78 sources, 52 colours, 10 fonts
-✓ rijksmuseum — {"found":24,"partial":6,"not-found":2}, 54 sources, 24 colours, 4 fonts
-✓ sanity — {"found":24,"partial":6,"not-found":2}, 68 sources, 21 colours, 4 fonts
-✓ vercel — {"found":27,"partial":5}, 52 sources, 37 colours, 3 fonts
-✓ wieden-kennedy — {"found":24,"partial":7,"not-found":1}, 49 sources, 22 colours, 5 fonts
+✓ cloudflare: {"found":31,"partial":1}, 78 sources, 52 colours, 10 fonts
+✓ rijksmuseum: {"found":24,"partial":6,"not-found":2}, 54 sources, 24 colours, 4 fonts
+✓ sanity: {"found":24,"partial":6,"not-found":2}, 68 sources, 21 colours, 4 fonts
+✓ vercel ({"found":27,"partial":5}, 52 sources, 37 colours, 3 fonts
+✓ wieden-kennedy) {"found":24,"partial":7,"not-found":1}, 49 sources, 22 colours, 5 fonts
 ```
 
 ## Cloudflare (18 landed)
@@ -152,7 +152,7 @@ All MUST-FIX items are resolved. These are new issues found during the gate. Non
 - **Vercel `og-geist.jpg`:** the top stripe has seven segments (blue, purple, pink, red, amber, green, teal), not six. "Six-hue" appears in colour-roles, imagery, colour-type-together and tensions; the review made the same error.
 - **Rijksmuseum `origin.points[4]`:** keeps "Dutch Design Awards 2013" next to the corrected "Dutch Interactive Award 2013", backed by its own dutchdesignawards.nl source. That is plausible but was not re-verified here.
 
-## Foundations — 2026-10-21
+## Foundations: 2026-10-21
 
 ### colour-combinations (16 landed · 1 fixed by gate · 1 disputed)
 
@@ -171,7 +171,7 @@ All MUST-FIX items are resolved. These are new issues found during the gate. Non
 | 11 | Glasgow | LANDED | University blue in finding, example, occasion-rule finding, ratio-models row 3, documented-proportions row 4 |
 | 12 | Tiffany 1845 | LANDED | 1845 tied to Blue Book only; boxes/bags no start date |
 | 13 | "nascent" / Elliot & Maier 2014 | DISPUTED | Detail quotes the 2014 abstract ("remains at a nascent stage of development") via the cited OpenAlex record; gate re-fetched and confirmed |
-| 14 | Spotify hex; 41 shades / $200M sources | FIXED BY GATE | colors.svg has `#1ED760` / `#121212`; Bowman 2009 cited; Guardian 2014 was named but not in `sources` — added (`sections[3].findings[1]`) with the review's URL |
+| 14 | Spotify hex; 41 shades / $200M sources | FIXED BY GATE | colors.svg has `#1ED760` / `#121212`; Bowman 2009 cited; Guardian 2014 was named but not in `sources`: added (`sections[3].findings[1]`) with the review's URL |
 | 15 | Print section | LANDED | Section 7: FOGRA51/52, ISO 12647-2, GRACoL, Pantone C/U, stock, Uber Red #E64C35 vs F25138, gamut table |
 | 16 | Colour-vision deficiency finding | LANDED | 1 in 12 / 1 in 200, WCAG 1.4.1; Somerset 1.51:1, Uber 1.31:1 recomputed |
 | 17 | Studio/foundry measured examples | LANDED | 5 sites in finding + table, measured from CSS declarations (stated); Commercial Type excluded with reason |
@@ -188,13 +188,13 @@ Checks: 24 contrast ratios recomputed, all match; Uber chart shares sum 100.05% 
 | 3 | Fabricated Stripe quote | LANDED | Quotes "the way HSL calculates lightness is flawed"; "perceptually uniform" 0 hits |
 | 4 | Material mapping labelled 2021 spec + MCU 2025 | LANDED | themes#0, ramps#2, light-dark-mapping title, brand-ui-split row; `color_spec_2025.ts` cited |
 | 5 | Tone Δ50 ≈4.5:1 (4.48, Δ≥51 strict) | LANDED | colour-spaces#2, accessibility#4, magic-numbers row, summary |
-| 6 | "HCT chroma tops out at roughly 120" | DISPUTED | colour-spaces#2 detail adds "theoretically unbounded … H26 C231 T100" and attributes 120 to MCU `concepts/dynamic_color_scheme.md` (cited; line 16 confirmed) — review only checked color_spaces.md |
+| 6 | "HCT chroma tops out at roughly 120" | DISPUTED | colour-spaces#2 detail adds "theoretically unbounded … H26 C231 T100" and attributes 120 to MCU `concepts/dynamic_color_scheme.md` (cited; line 16 confirmed): review only checked color_spaces.md |
 | 7 | Carbon step counts per starting colour | LANDED | "Black 6, Gray 100 5, Gray 90 4" in accessibility#5 and magic-numbers; "6 steps from" 0 hits |
 | 8 | Polaris deprecated, dark fill #ffffff, inference marked | LANDED | Deprecation in brand-vs-ui#1, tokens#1, semantic#0/#2, table, summary; rgba(255,255,255) flip; "same reason" 0 hits |
 | 9 | accessibility#2 as a myth | LANDED | "Myth: 'APCA is the WCAG 3 contrast algorithm.'", `contested` |
 | 10 | Relabel 8; scope ramps#5, semantic#3 | LANDED | 8 → `common-practice`; ramps#5 Tailwind-only (300 at 251.813); semantic#3 "At IBM/Carbon" |
 | 11 | P3 ≈26–36%, contested | LANDED | `contested`, 1.36× xy / 1.26× u′v′ (recomputed 1.357 / 1.256); WebKit 50% only as quote |
-| 12 | Encore 2019, Stripe paraphrase, Atlassian ladder, DTCG | FIXED BY GATE | Encore year, Stripe quote, tokens#1 (10 tokens), DTCG wording landed; semantic#1 still implied 12 Atlassian tokens — rewritten to "success, success.subtler and success.bold, each with .hovered/.pressed, plus success.subtle with no states" |
+| 12 | Encore 2019, Stripe paraphrase, Atlassian ladder, DTCG | FIXED BY GATE | Encore year, Stripe quote, tokens#1 (10 tokens), DTCG wording landed; semantic#1 still implied 12 Atlassian tokens: rewritten to "success, success.subtler and success.bold, each with .hovered/.pressed, plus success.subtle with no states" |
 | 13 | Leonardo Theme/Color API | LANDED | ramps#7 Theme/Color/contrastColors, pre-v1 name, packages/contrast-colors cited |
 | 14 | semantic#4 cites data-vis.json5 | LANDED | `src/tokens/functional/color/data-vis.json5`; README not cited |
 | 15 | Focus finding | LANDED | accessibility#7: 2.4.7, 1.4.11, 2.4.11, C40; Carbon $focus #ffffff G100; GOV.UK #ffdd00/#0b0c0c |
@@ -210,7 +210,7 @@ Checks: summary matches findings; 34 + 15 + 2 = 51; USWDS 10 + 9 vivid; table ce
 | # | Item | Status | Evidence |
 |---|---|---|---|
 | 1 | Utopia 320 → 360px | LANDED | Finding 1.0 and `scales` computation say 360; remaining 320s are other examples; clamp() strings recompute at 360 |
-| 2 | SF Pro causation, "double-tightens" | FIXED BY GATE | Finding 2.3 fixed; summary still had "flips positive at display because of optical sizes" — rewritten to "SF Pro's table flips positive again at display while New York's keeps falling, so use the foundry's table" |
+| 2 | SF Pro causation, "double-tightens" | FIXED BY GATE | Finding 2.3 fixed; summary still had "flips positive at display because of optical sizes": rewritten to "SF Pro's table flips positive again at display while New York's keeps falling, so use the foundry's table" |
 | 3 | Spotify Mix | LANDED | In-house (Wängelin) with Dinamo in 5.4 and table; three unsourced claims gone |
 | 4 | Premier League "custom numbers" | FIXED BY GATE | Gone from 4.7; field-fit Sports note "regulated system" → "Bespoke league/event lettering" |
 | 5 | Tailwind ratio | LANDED | 0.5 lists real steps (×1.11–1.33); "two-ratio" gone |
@@ -225,7 +225,7 @@ Checks: summary matches findings; 34 + 15 + 2 = 51; USWDS 10 + 9 vivid; table ce
 | 14 | Firefox 300%, "1118 UPM", Carbon 92px | LANDED | Firefox dated; 1118 font units; display-04 42→156px, "up to 92" gone (12→92 formula in summary is the confirmed productive scale) |
 | 15 | Geist year; VF Didot designers | LANDED | 17 Oct 2023; Commercial Type (Schwartz, Barnes) |
 | 16 | Icelandic glyph gate | LANDED | 4.0 with Hyperglot, Google glyphsets, Underware, MDN unicode-range |
-| 17 | Licensing, loading, GDPR | FIXED BY GATE | 6.5, 6.6 in; 5.6 lacked the Adobe Fonts point — added with helpx.adobe.com/fonts/using/font-licensing.html |
+| 17 | Licensing, loading, GDPR | FIXED BY GATE | 6.5, 6.6 in; 5.6 lacked the Adobe Fonts point: added with helpx.adobe.com/fonts/using/font-licensing.html |
 
 Checks: summary numbers match findings and scales; ratio table 16 × r⁵, major-third and Utopia steps recompute.
 
@@ -241,7 +241,7 @@ Checks: summary numbers match findings and scales; ratio table 16 × r⁵, major
 | 6 | AWS orange | LANDED | #FA6F00 ×44, #FF6200 absent; devtools finding agrees |
 | 7 | Cohere; AI blue 1/9 | LANDED | Multi-accent #4C6EE6 / #FF7759 / #D18EE2; "1/9" in summary, summary table, AI claim |
 | 8 | Mailchimp in clean-sans list | LANDED | Dropped; "Mailchimp is the exception … Cooper Light" |
-| 9 | Ground rule (museums, AI) | FIXED BY GATE | Museums 4/4 body CSS and AI 3/9 landed; bracketed hints wrong — AI "2 more via theme-color" → "Perplexity hints at one via theme-color (#FCFCF9)" (Runway is #0C0C0C), summary cell "+1 theme-color hint, Perplexity"; museums "8 of 9 white" → "8 of 9 light" with theme-color filling rows without body value (V&A #1f1f21), summary cell to match |
+| 9 | Ground rule (museums, AI) | FIXED BY GATE | Museums 4/4 body CSS and AI 3/9 landed; bracketed hints wrong: AI "2 more via theme-color" → "Perplexity hints at one via theme-color (#FCFCF9)" (Runway is #0C0C0C), summary cell "+1 theme-color hint, Perplexity"; museums "8 of 9 white" → "8 of 9 light" with theme-color filling rows without body value (V&A #1f1f21), summary cell to match |
 | 10 | Luxury 8/10, 6 aggregator-only, labels | LANDED | Summary, table, claim agree; script pass found all aggregator hexes labelled |
 | 11 | 8 rows to live CSS | LANDED | Mistral, Docker, GitLab, Chase, Wise, Sanofi, Novartis, Stanford all "(live CSS)" with counts |
 | 12 | Confidence labels | LANDED | Monzo, luxury reversal, AI sparkle, source ladder → `common-practice`; Oatly split; aggregator-error stays `established` on 36 rechecks citing 5 failures (review's allowed option) |
@@ -253,10 +253,10 @@ Checks: 148 brands in 14 tables; serif companion 7/41; dark mode 8/16; method 16
 Validator after gate edits:
 
 ```
-✓ colour-combinations — 8 sections, 62 findings {"established":26,"common-practice":29,"contested":7}, 96 sources, 6 tables, 8 ramps, 0 scales
-✓ colour-systems — 7 sections, 51 findings {"established":34,"common-practice":15,"contested":2}, 77 sources, 6 tables, 10 ramps, 0 scales
-✓ sector-patterns — 7 sections, 49 findings {"established":19,"common-practice":28,"contested":2}, 157 sources, 15 tables, 0 ramps, 0 scales
-✓ type-systems — 7 sections, 53 findings {"established":26,"common-practice":23,"contested":4}, 97 sources, 3 tables, 0 ramps, 9 scales
+✓ colour-combinations: 8 sections, 62 findings {"established":26,"common-practice":29,"contested":7}, 96 sources, 6 tables, 8 ramps, 0 scales
+✓ colour-systems: 7 sections, 51 findings {"established":34,"common-practice":15,"contested":2}, 77 sources, 6 tables, 10 ramps, 0 scales
+✓ sector-patterns (7 sections, 49 findings {"established":19,"common-practice":28,"contested":2}, 157 sources, 15 tables, 0 ramps, 0 scales
+✓ type-systems) 7 sections, 53 findings {"established":26,"common-practice":23,"contested":4}, 97 sources, 3 tables, 0 ramps, 9 scales
 ```
 
 ### Still open
@@ -264,11 +264,11 @@ Validator after gate edits:
 No MUST-FIX item is open. New issues found by the gate, not edited because no review evidence settles them:
 
 - **colour-combinations `sections[2].findings[10]`:** "converge on monochrome + one accent" overclaims; its own data fits 2 of 5 (Pentagram, Klim). Soften to "lean towards". Item 17 is CSS-measured, not pixel-share; needs a rendered pass.
-- **colour-systems semantic#5:** Carbon diverging details (red–cyan, purple–teal, "do not differ between light and dark") were added after the review and are unchecked. The review's verdict says "nine ramps"; the file has 10 (Radix dark separate) — review count is wrong, data fine.
-- **type-systems:** custom-faces and field-fit tables keep a table-level source covering one row (redundant, misleading alone). Mona Sans year "—" and Atlassian Sans foundry/year still blank (raised outside MUST-FIX).
-- **sector-patterns:** studios "at most one warm accent" contradicts its table (Hey multicolour, Feixen blue, Heydays earth, Koto yellow); 6/19 count is right. method#2 "present" list gives 17 hexes against 16 (Wise both); the 12 "absent" end in "…and others", so 36 can't be rechecked. Breaking-convention intro "almost always change colour, not type" — Mailchimp, Oatly, Liquid Death broke on type too (3 of 8). Minor count drift vs review (AWS ink ×327 vs ×334, Lexia 521 vs 522).
+- **colour-systems semantic#5:** Carbon diverging details (red–cyan, purple–teal, "do not differ between light and dark") were added after the review and are unchecked. The review's verdict says "nine ramps"; the file has 10 (Radix dark separate): review count is wrong, data fine.
+- **type-systems:** custom-faces and field-fit tables keep a table-level source covering one row (redundant, misleading alone). Mona Sans year "none" and Atlassian Sans foundry/year still blank (raised outside MUST-FIX).
+- **sector-patterns:** studios "at most one warm accent" contradicts its table (Hey multicolour, Feixen blue, Heydays earth, Koto yellow); 6/19 count is right. method#2 "present" list gives 17 hexes against 16 (Wise both); the 12 "absent" end in "…and others", so 36 can't be rechecked. Breaking-convention intro "almost always change colour, not type": Mailchimp, Oatly, Liquid Death broke on type too (3 of 8). Minor count drift vs review (AWS ink ×327 vs ×334, Lexia 521 vs 522).
 
-## sanity — strategy layer — 2026-10-22
+## sanity: strategy layer: 2026-10-22
 
 | # | Item | Status | Evidence |
 |---|---|---|---|
@@ -292,7 +292,7 @@ Assets read: `bleed-bottle-merch.png` (serif "Sanity" on dark bottle, matches), 
 Validator:
 
 ```
-✓ sanity — {"found":29,"partial":8,"not-found":2}, 90 sources, 21 colours, 4 fonts
+✓ sanity: {"found":29,"partial":8,"not-found":2}, 90 sources, 21 colours, 4 fonts
 ```
 
 ### Still open
@@ -302,7 +302,7 @@ No MUST-FIX item is open. New, not edited (no review evidence settles them):
 - **perception points:** "Rebrand Gallery (Jun 2026)" keeps a date the review (row 18) found nowhere on the page. Drop it or give a basis.
 - **perception sources:** Rebrand Gallery is typed `press`; the review calls it a descriptive aggregator. Not in the source-type table, so left as is; `reference` fits better.
 
-## wieden-kennedy — strategy layer — 2026-10-22
+## wieden-kennedy: strategy layer: 2026-10-22
 
 | # | Item | Status | Evidence |
 |---|---|---|---|
@@ -323,7 +323,7 @@ Assets read: `not-wk-team-creative-review-2023.jpg` (staff in front of E1 street
 Validator:
 
 ```
-✓ wieden-kennedy — {"found":29,"partial":9,"not-found":1}, 93 sources, 22 colours, 5 fonts
+✓ wieden-kennedy: {"found":29,"partial":9,"not-found":1}, 93 sources, 22 colours, 5 fonts
 ```
 
 ### Still open
@@ -333,9 +333,9 @@ No MUST-FIX item is open. New, not edited (no review evidence settles them):
 - **Barber name drift:** off-screen answer says "SliderCuts"; off-screen point 4, origin and logo-system say "SlideCuts". Check against the wklondon.com post and use one spelling.
 - **"building-height" NOT inflatable** (off-screen, assetsIndex): the photo shows it spanning the ground-floor glazing and rising about one storey up the brick, not the full building. "Two-storey" is closer.
 - **brief additions beyond the review:** "flat at ~$300M in 2021, 2022 and 2023" (review asked for 2022 and 2023) and "KFC moved on in late 2021" are unchecked. The 2021 figure rests on the 2022 report card.
-- **perception still unscoped:** "Campaign's 2023 review — revenue flat at $300M" and point 4 don't say the figure is US and covers 2022 (review row 33). Not in MUST-FIX, so it was left.
+- **perception still unscoped:** "Campaign's 2023 review: revenue flat at $300M" and point 4 don't say the figure is US and covers 2022 (review row 33). Not in MUST-FIX, so it was left.
 
-## vercel — strategy layer — 2026-10-22
+## vercel: strategy layer: 2026-10-22
 
 | # | Item | Status | Evidence |
 |---|---|---|---|
@@ -361,7 +361,7 @@ Assets read: `ship-2024-posters.jpg` (three black S'HIP posters on a wall, "MAY 
 Validator:
 
 ```
-✓ vercel — {"found":32,"partial":7}, 79 sources, 37 colours, 3 fonts
+✓ vercel: {"found":32,"partial":7}, 79 sources, 37 colours, 3 fonts
 ```
 
 ### Still open
@@ -373,7 +373,7 @@ No MUST-FIX item is open. New, not edited (no review evidence settles them):
 - **off-screen wording:** the S'HIP posters asset looks like a mockup render on a wall rather than event photography; the answer calls the set "photographs". Minor.
 - **origin (out of scope this round):** still states the gradient → flat-solid change as fact from the archived SVG, while design-rationale labels it as the researcher's reading.
 
-## rijksmuseum — strategy layer — 2026-10-22
+## rijksmuseum: strategy layer: 2026-10-22
 
 | # | Item | Status | Evidence |
 |---|---|---|---|
@@ -386,7 +386,7 @@ No MUST-FIX item is open. New, not edited (no review evidence settles them):
 | 7 | off-screen: "Both use paintings, not the house style" | LANDED | Phrase absent file-wide; New Amsterdam collab described as co-branded with the wordmark (asset `shop-new-amsterdam-collab.jpg`); POLSPOTTEN "no house style" |
 | 8 | Albert Heijn packaging in off-screen + campaigns | LANDED | Both answers, points and an example each; Design Week (Tom Banks, 12 Apr 2013) typed `press` in both; assets `ah-dairy-range-2013.jpg`, `ah-dairy-miffy-carton-2013.jpg` |
 | 9 | perception: Designs of the Year 2013 shortlist | LANDED | Answer, points[6], example verbatim from Design Week; source `press` |
-| 10 | audience: Heineken / under-18 | DISPUTED (valid) + LANDED | Dispute in `audience.gap` with Jaarverslag 2024 cited. Checked against the reviewer's own extraction (`_tmp/2026-10-22-review-rijksmuseum/dl/jv24.txt` l.1565–1570, "Begunstigers en stakeholders"): "Met Heineken zijn de afgelopen jaren evenementen georganiseerd voor jongvolwassenen, zoals de Heineken Music Sessions en het Rijksmuseum NEXT tuinfeest" — verbatim. Researcher is right; the review searched only the Magnum release. "Garden party" rendering gone (now "tuinfeest"). Under-18 claim removed file-wide |
+| 10 | audience: Heineken / under-18 | DISPUTED (valid) + LANDED | Dispute in `audience.gap` with Jaarverslag 2024 cited. Checked against the reviewer's own extraction (`_tmp/2026-10-22-review-rijksmuseum/dl/jv24.txt` l.1565–1570, "Begunstigers en stakeholders"): "Met Heineken zijn de afgelopen jaren evenementen georganiseerd voor jongvolwassenen, zoals de Heineken Music Sessions en het Rijksmuseum NEXT tuinfeest", verbatim. Researcher is right; the review searched only the Magnum release. "Garden party" rendering gone (now "tuinfeest"). Under-18 claim removed file-wide |
 | 11 | audience: what they should believe; interpretation label | LANDED | Jaarverslag 2024 campaign-aim line in answer, points[7], examples[5]; "brief to herself" absent; Boom link labelled "Our reading, not a stated link" (brand-idea closing also labelled "Our reading") |
 | 12 | design-rationale: Fabrique, not Fabrique/Q42 | FIXED BY GATE | design-rationale and points landed. Perception still read "the Fabrique/Q42 website won EDA Gold 2021"; changed to "the website (designed by Fabrique, built with Q42) won EDA Gold 2021" on the review's EDA evidence. "Fabrique/Q42" now absent file-wide |
 | 13 | off-screen: "past security", "about ten paintings" | LANDED | Both absent file-wide; Schiphol sentence now cites the wordmark on the intro panel (NEXT photo) |
@@ -398,7 +398,7 @@ Assets read: `brandnew-2012-unveiling.jpg` (RIJKS MUSEUM banner being uncovered 
 Validator:
 
 ```
-✓ rijksmuseum — {"found":29,"partial":8,"not-found":2}, 78 sources, 24 colours, 4 fonts
+✓ rijksmuseum: {"found":29,"partial":8,"not-found":2}, 78 sources, 24 colours, 4 fonts
 ```
 
 ### Still open
@@ -408,7 +408,7 @@ No MUST-FIX item is open. New, not edited (no review evidence settles them):
 - **off-screen, unchecked additions:** "T-shirts from €65, surfboards at €1,200" (DutchNews) and "DNA wallpaper (Thomas Eyck, 2014)" are not in the review's verified table.
 - **design-rationale vs logo claim:** the gap notes the AH cartons run the wordmark white on blue (confirmed by the Miffy carton asset), which undercuts Monocle's "realised only in black and white" as stated in the answer and points[4]. The gap flags it; the answer does not.
 
-## cloudflare — strategy layer — 2026-10-22
+## cloudflare: strategy layer: 2026-10-22
 
 | # | Item | Status | Evidence |
 |---|---|---|---|
@@ -418,7 +418,7 @@ No MUST-FIX item is open. New, not edited (no review evidence settles them):
 | 4 | campaigns: "first paid brand campaign" | LANDED | Phrase absent file-wide; answer and points[0] say the blog calls it an experiment in two US cities (SF, NYC), "first campaign" attributed to Merca2.0 |
 | 5 | campaigns: Transmission single source | LANDED | "comes from Merca2.0 alone, which gives no source… Cloudflare's post names no agency"; points[1] "Merca2.0 only"; example label "(single source)" |
 | 6 | campaigns: #BuiltForThis agency | LANDED | Clayman "HO Studios", "sister agency of 72 and Sunny", "likely Hecho Studios… single source: an auto-transcript" in answer, points[2], examples[6]. brief does not mention #BuiltForThis, so no mirror needed |
-| 7 | campaigns: Connect 2025 dates | LANDED | Now sourced to Wayback capture 20251214135711 of events.cloudflare.com/connect/2025/overview (`reference`). Gate fetched it: "October 13-16, 2025", "Oct 13-16 · Aria Resort & Casino, Las Vegas" — verbatim |
+| 7 | campaigns: Connect 2025 dates | LANDED | Now sourced to Wayback capture 20251214135711 of events.cloudflare.com/connect/2025/overview (`reference`). Gate fetched it: "October 13-16, 2025", "Oct 13-16 · Aria Resort & Casino, Las Vegas", verbatim |
 | 8 | campaigns: Birthday Week visuals | LANDED | Kari Linder, in-house, "light as a metaphor for technology"; source cloudflare.tv/…/9Zdod8aj typed `owned`; points[6], examples[7] |
 | 9 | campaigns: Connect 2025 look; #BetterInternet reading | LANDED | Connect 2025 gradients + illustrated skyline marked "Researcher's reading of Invision's own photos"; "#BetterInternet… far off" prefixed "Researcher's reading" |
 | 10 | off-screen: Paint the Town Orange as planned; Greenhouse URL | LANDED | "returns it to Bay Area" absent; off-screen "describes a planned Q4 2026 OOH push… no evidence yet that it ran"; campaigns says "planned, not documented as run". Greenhouse URL cited (`owned`) in both; webhosting.today kept once in campaigns, titled as a third-party mirror |
@@ -433,12 +433,12 @@ No MUST-FIX item is open. New, not edited (no review evidence settles them):
 | 19 | perception: label social/blog; drop unused sources | LANDED | 60fps titled "social post", @yusufmohd72 titled "personal blog post (unaffiliated)", answer calls them "not critique"; Light Reading, Designing with AI, Wikipedia gone from perception |
 | 20 | brief: drop unused sources | LANDED | "Redesigning CloudFlare" absent file-wide; EmDash absent from brief (remaining two uses are in origin and themes, out of scope) |
 
-Assets read: `2025-connect-invision-stage-3.webp` (Prince on stage, Athenian Project slide, red-magenta-to-blue LED gradient, isometric globe — matches the "researcher's reading"), `2025-workers-platform-site-interface-office.webp` (monitor mockup, flat orange hero "Everything we learned from powering 20% of the Internet—yours by default", digit-texture field — matches), `2020-refresh-cf-woman-working.jpg` (woman in orange at a laptop with white radiating linework — matches), plus `2020-pre-refresh-collage.png` (old palette, icon grid, booths, #BetterInternet posters, old web comps — a collage, not a homepage; rename is right).
+Assets read: `2025-connect-invision-stage-3.webp` (Prince on stage, Athenian Project slide, red-magenta-to-blue LED gradient, isometric globe, matches the "researcher's reading"), `2025-workers-platform-site-interface-office.webp` (monitor mockup, flat orange hero "Everything we learned from powering 20% of the Internet, yours by default", digit-texture field, matches), `2020-refresh-cf-woman-working.jpg` (woman in orange at a laptop with white radiating linework, matches), plus `2020-pre-refresh-collage.png` (old palette, icon grid, booths, #BetterInternet posters, old web comps, a collage, not a homepage; rename is right).
 
 Validator:
 
 ```
-✓ cloudflare — {"partial":5,"found":34}, 100 sources, 52 colours, 10 fonts
+✓ cloudflare: {"partial":5,"found":34}, 100 sources, 52 colours, 10 fonts
 ```
 
 ### Still open

@@ -1,5 +1,5 @@
 /**
- * count-comments.mjs — every comment in the packages, scripts, showcase and apps, sorted by the kinds in
+ * count-comments.mjs: every comment in the packages, scripts and apps, sorted by the kinds in
  * docs/operations/11-development-rules/01-no-comments.md.
  *
  *   node scripts/count-comments.mjs                 totals per package, list to --out
@@ -35,10 +35,10 @@ function walk(dir, out = []) {
 }
 
 const APPS = readdirSync(join(REPO, 'apps')).map((a) => join(REPO, 'apps', a, 'src')).filter((d) => { try { return statSync(d).isDirectory() } catch { return false } })
-const files = [...walk(join(REPO, 'packages')), ...walk(join(REPO, 'scripts')), ...walk(join(REPO, 'showcase/src')), ...APPS.flatMap((d) => walk(d))]
+const files = [...walk(join(REPO, 'packages')), ...walk(join(REPO, 'scripts')), ...APPS.flatMap((d) => walk(d))]
   .filter((f) => !ONLY || relative(REPO, f).startsWith(ONLY))
 
-const pkgOf = (rel) => (rel.startsWith('scripts/') ? 'scripts' : rel.startsWith('showcase/') ? 'showcase' : rel.startsWith('apps/') ? `apps/${rel.split('/')[1]}` : rel.split('/')[1])
+const pkgOf = (rel) => (rel.startsWith('scripts/') ? 'scripts' : rel.startsWith('apps/') ? `apps/${rel.split('/')[1]}` : rel.split('/')[1])
 
 function kindOf(text, { css, topLevelDoc }) {
   const t = text.trim()
@@ -144,11 +144,11 @@ if (OUT) {
 if (CHECK) {
   if (bad.length) {
     for (const c of bad.slice(0, 40)) console.log(`  ${c.file}:${c.line}  ${c.text.slice(0, 100)}`)
-    console.log(`\ncomments: ${bad.length} outside the allowed kinds — say it with a name, a smaller piece, a check or a doc (docs/operations/11-development-rules/01-no-comments.md)`)
+    console.log(`\ncomments: ${bad.length} outside the allowed kinds, say it with a name, a smaller piece, a check or a doc (docs/operations/11-development-rules/01-no-comments.md)`)
     process.exit(1)
   }
   console.log(`comments: 0 outside the allowed kinds (${all.length} allowed)`)
 } else {
   const sum = (k) => Object.values(totals).reduce((n, t) => n + (t[k] ?? 0), 0)
-  console.log(`comments: ${sum('comments')} (${sum('lines')} lines), not allowed ${sum('not-allowed')} (${sum('not-allowed lines')} lines)${STRIP ? ' — before strip' : ''}`)
+  console.log(`comments: ${sum('comments')} (${sum('lines')} lines), not allowed ${sum('not-allowed')} (${sum('not-allowed lines')} lines)${STRIP ? ', before strip' : ''}`)
 }

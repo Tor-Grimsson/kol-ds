@@ -10,7 +10,7 @@ export const InputBridge = ({ className = '' }) => (
 )
 
 /**
- * InputGroup — Inputs and Buttons that belong together.
+ * InputGroup: Inputs and Buttons that belong together.
  *
  * Joined, they share one line, grey on hover and blue while typing in any of them. Linked, each field keeps its own.
  *

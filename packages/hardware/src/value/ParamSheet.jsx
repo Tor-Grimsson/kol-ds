@@ -3,11 +3,11 @@ import { useEffect } from 'react'
 import { ControlGroup, ControlSlider, LabeledControl } from '@kolkrabbi/kol-component'
 
 /**
- * ParamSheet — A big control at the screen's foot. a knob or fader, big, at the bottom of the screen. Opened by a
+ * ParamSheet: A big control at the screen's foot. a knob or fader, big, at the bottom of the screen. Opened by a
  * long-press on the control (touch only): a rack knob is one control step and a finger is
  * not, so precision on a phone comes from a full-width track, not from zoom
  * (user, 2026-09-01: "if sometimes things are hard to reach"). Long-press, not
- * double-tap — Safari owns double-tap, and ⌥-click is already reset.
+ * double-tap: Safari owns double-tap, and ⌥-click is already reset.
  *
  * A ControlSlider in a ControlGroup is the track and the value; this file only owns the plate
  * and the scrim. The long-press arming is `armLongPress`.

@@ -2,9 +2,9 @@ import { createContext, useContext } from 'react'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import { Button, MenuTrigger, Rail, RailHeader, TabsRow, ToolSplit, useMediaQuery } from '@kolkrabbi/kol-component'
 
-/* taxonomy-ok: organism — kol-component's Rail with RailHeader, TabsRow, MenuTrigger, ToolSplit and Button */
+/* taxonomy-ok: organism, kol-component's Rail with RailHeader, TabsRow, MenuTrigger, ToolSplit and Button */
 /**
- * EditorRightRail — An editor's right rail. an editor's right rail, from kol-fxr's `editor/ui/RightRail.jsx` (kol-ds-ui plan-2026-12-09-fxr-forks-home
+ * EditorRightRail: An editor's right rail. an editor's right rail, from kol-fxr's `editor/ui/RightRail.jsx` (kol-ds-ui plan-2026-12-09-fxr-forks-home
  * 3.4): the Rail shell with content in its slots.
  * variant editor: with a selection, the header (a line, then the title row 48 high, the control row centred in it): the
  * selection's name (13 at the title weight; `titleMenu` makes it a MenuTrigger with its chevron, a function its click),
@@ -19,12 +19,17 @@ import { Button, MenuTrigger, Rail, RailHeader, TabsRow, ToolSplit, useMediaQuer
 export const RailTop = (globalThis[Symbol.for('@kolkrabbi/kol-shell/RailTop')] ??= createContext(null))
 const RailFloating = (globalThis[Symbol.for('@kolkrabbi/kol-shell/RailFloating')] ??= createContext(false))
 
-export default function RightRail({ variant = 'editor', title, titleMenu, meta, actions, tabs, tab, onTab, children }) {
-  const top = useContext(RailTop)
-  const floating = useContext(RailFloating)
-  const phone = useMediaQuery('(max-width: 767px)')
-  const editorHead = variant === 'editor' && (title || actions) && (
-    <div className="border-t border-(--kol-ui-line) px-4 py-3 font-normal" data-rail-header data-rail-head>
+/**
+ * RailHeadEditor: The head row of an editor's right rail. 48 high, 16 in: the title at the left, the actions at the right.
+ * EditorRightRail draws it, and DocsArticle over On this page. Not exported from the package.
+ * @param {ReactNode} [title]      the name, 13 at the title weight
+ * @param {boolean|Function} [titleMenu]  the title is a MenuTrigger with its chevron; a function is its click
+ * @param {ReactNode} [actions]    at the right, 8 apart
+ * @param {string}    [className]  extra classes (EditorRightRail's line over the row)
+ */
+export function RailHeadEditor({ title, titleMenu, actions, className = '' }) {
+  return (
+    <div className={`${className} px-4 py-3 font-normal`.trim()} data-rail-header data-rail-head>
       <div className="flex h-(--kol-kolbox-ctl) items-center">
         {title && (titleMenu
           ? <MenuTrigger chevron aria-haspopup="menu" onClick={typeof titleMenu === 'function' ? titleMenu : undefined}
@@ -33,6 +38,15 @@ export default function RightRail({ variant = 'editor', title, titleMenu, meta, 
         {actions && <span className="ml-auto flex shrink-0 items-center gap-2">{actions}</span>}
       </div>
     </div>
+  )
+}
+
+export default function RightRail({ variant = 'editor', title, titleMenu, meta, actions, tabs, tab, onTab, children }) {
+  const top = useContext(RailTop)
+  const floating = useContext(RailFloating)
+  const phone = useMediaQuery('(max-width: 767px)')
+  const editorHead = variant === 'editor' && (title || actions) && (
+    <RailHeadEditor title={title} titleMenu={titleMenu} actions={actions} className="border-t border-(--kol-ui-line)" />
   )
   return (
     <Rail mode="docked"
@@ -60,7 +74,7 @@ const RAIL_MODES = [{ value: 'design', label: 'Design' }, { value: 'prototype', 
 export const RAIL_ZOOM = 'font-sans bg-transparent hover:bg-ui-field aria-expanded:bg-ui-field [&_.kol-dd-caret--kolbox]:text-surface-on-primary'
 
 /**
- * RightRailTop — The right rail's top rows. the rail's top: row one, 48 high, the `account` at the left 12 in, the play split and Export (primary,
+ * RightRailTop: The right rail's top rows. the rail's top: row one, 48 high, the `account` at the left 12 in, the play split and Export (primary,
  * 32 high) at the right 8 in, 4 apart; then either the `zoom` row (Design and Prototype, the zoom node at the right) or
  * the screen's own `row`.
  * @param {ReactNode} account   the account chip
@@ -90,7 +104,7 @@ export function RightRailTop({ account, zoom, row, onPreview, onExport, preview 
 }
 
 /**
- * RailPillRight — The minimized UI's right stack. Over the canvas at its top right, 12 in, its top 12 inside the top
+ * RailPillRight: The minimized UI's right stack. Over the canvas at its top right, 12 in, its top 12 inside the top
  * ruler (the host sets `--kol-canvas-ruler`; EditorShell `docked rulers` does), its foot 12 above the canvas's. The
  * `children` are the screen's right rail (an `EditorRightRail` under its `RailTop`), drawn whole as one floating card.
  * Given `account`, `zoom` or `onPreview` it draws the old small pill instead, with `children` under it as given, until

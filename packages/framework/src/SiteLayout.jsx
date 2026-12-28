@@ -8,13 +8,13 @@ export const ShellTocContext = (globalThis[Symbol.for('@kolkrabbi/kol-framework/
 export const ShellTocCollapsedContext = (globalThis[Symbol.for('@kolkrabbi/kol-framework/ShellTocCollapsedContext')] ??= createContext(null))
 
 /**
- * SiteLayout — The site frame. the frame every site on the site rail stands in: the `.kol-brand-layout`
+ * SiteLayout: The site frame. the frame every site on the site rail stands in: the `.kol-brand-layout`
  * grid with `NavRail variant="site"` (through `SideNav`) in its first track, the page plane in the
  * second, the phone drawer, the modal provider and the optional TOC rail. A site is this plus a nav
- * tree and routes — `apps/site-hub` is the reference.
+ * tree and routes: `apps/site-hub` is the reference.
  *
  * WAS `PageLayout` (user 2026-10-24: "why not SiteLayout instead? to at least name it with variant
- * 'site'") — the frame is named for the rail variant it frames, as `AppShell` is for the app rail.
+ * 'site'"): the frame is named for the rail variant it frames, as `AppShell` is for the app rail.
  * `PageLayout` stays an alias on the retirements ledger, as `AppShell` already was.
  *
  * THE PHONE MODE IS THE APP RAIL'S DRAWER (user 2026-10-24: "I think we should use that hamburger
@@ -26,24 +26,24 @@ export const ShellTocCollapsedContext = (globalThis[Symbol.for('@kolkrabbi/kol-f
  *
  * BEFORE THAT it was `AppShell` (page-family-is-not-a-set, kol-client-olina 2026-09-03). The
  * ticket asked for a `PageLayout` to ship beside the fifteen `.kol-brand-layout`
- * rules kol-framework already owned — every consumer `BrandLayout.jsx` in the
+ * rules kol-framework already owned: every consumer `BrandLayout.jsx` in the
  * estate is a copy of this file's markup. The component existed; the name did
  * not say so, and it collided with kol-shell's `AppShell` (the 48px app rail).
  * Renamed, `AppShell` aliased on the retirements ledger, and the two things the
  * forks carried that it lacked folded in:
  *
- *   pageWash  the plane's wash over the primary back — the SAME prop and
+ *   pageWash  the plane's wash over the primary back: the SAME prop and
  *             variable as kol-shell's `AppShell` (`--kol-shell-page-wash`; there
  *             `PageShell` paints it, here the plane does), so a brand page and a
  *             monitor / mirror / fxr page step their lightness with one name
  *             (user 2026-08-27). A translucent `fg-*` over `surface-primary`,
  *             never an opaque swap. Unset = the plane IS the back.
- *   bare      the plane and the outlet only — no grid, no rail, no drawer. The
+ *   bare      the plane and the outlet only, no grid, no rail, no drawer. The
  *             forks' `?embed=1` branch, for iframing a page into another site.
  *
  * THE BACK IS `surface-primary` (BrandLayout's line, user rulings 2026-08-24 →
  * 08-27): the rail sits on it, the plane wears the wash. It was
- * `surface-tertiary` here (appshell-content-surface, kol-studio 2026-08-26) —
+ * `surface-tertiary` here (appshell-content-surface, kol-studio 2026-08-26):
  * one component takes one model, and kol-studio passes its wash.
  *
  * @param {Array}     navTree            the sidenav's tree (see SideNav)
@@ -54,7 +54,7 @@ export const ShellTocCollapsedContext = (globalThis[Symbol.for('@kolkrabbi/kol-f
  * @param {string}    pageWash           the plane's wash, a CSS color (e.g. `'var(--kol-fg-02)'`)
  * @param {boolean}   bare               plane + outlet only (default false)
  * @param {false|object} railKeys         `\` expands ↔ collapses the rail (its own `kol-sidenav` state), `⇧\` hides ↔ shows
- *                                       it (kept under `kol-sidenav-hidden`; the phone drawer ignores it) — kol-component's
+ *                                       it (kept under `kol-sidenav-hidden`; the phone drawer ignores it): kol-component's
  *                                       `useRailKeys`, the same prop on AppShell and FloatLayout; `false` off, `{ collapse, hide }` rebinds
  */
 const NARROW = '(max-width: 767px)'

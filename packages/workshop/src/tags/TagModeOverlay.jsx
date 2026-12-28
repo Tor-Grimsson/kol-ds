@@ -25,7 +25,7 @@ import { buildTagCounts } from '@kolkrabbi/kol-markdown'
  *
  * IT NOW READS `text` (TagModeOverlayIgnoresQuery, kol-website 2026-08-31).
  * Pressing return set `expanded`, ShellLayout swapped its body for this
- * component, and this component consulted `activeTags` and nothing else — so a
+ * component, and this component consulted `activeTags` and nothing else, so a
  * typed query was replaced by the COMPLETE UNFILTERED TAG CENSUS and zero
  * document rows, by construction. Searching `rf` listed
  * `project/kol-monorepo 85`, `domain/design-system 13` … not one of which

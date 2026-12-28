@@ -1,7 +1,7 @@
 import { parse as parseYaml } from 'yaml'
 
 /**
- * Cover-letter loader — reads ../../data/letters/NN-<id>.md (frontmatter + body).
+ * Cover-letter loader: reads ../../data/letters/NN-<id>.md (frontmatter + body).
  *
  * Mirrors portfolio.js: files are globbed eagerly as raw strings and sorted by
  * the `NN-` filename prefix, so the prefix sets picker order (first = default).
@@ -12,7 +12,7 @@ import { parse as parseYaml } from 'yaml'
  * Shape matches what CoverLetter.jsx expects: { id, label, date, recipient,
  * signoff, body: [paragraphs], …_is twins }.
  *
- * THE SEAM (ResumeKit, 2026-10-28): the files are the app's — it globs its own letters and hands them in as
+ * THE SEAM (ResumeKit, 2026-10-28): the files are the app's. It globs its own letters and hands them in as
  * `{ [path]: raw }` (a Vite `import.meta.glob(…, { query: '?raw', import: 'default', eager: true })` is exactly that);
  * `parseLetters` is the loader above, unchanged, over what it is given.
  */

@@ -9,6 +9,6 @@ export const pick = (obj, key, lang) =>
   lang === 'is' && obj[`${key}_is`] != null ? obj[`${key}_is`] : obj[key]
 
 /** The language a resume surface renders in, from `?lang=is`. English is the
- * absence of the param, so a plain URL is always the English kit — and the
+ * absence of the param, so a plain URL is always the English kit, and the
  * headless export inherits whichever value the preview URL carries. */
 export const readLang = (params) => (params.get('lang') === 'is' ? 'is' : 'en')

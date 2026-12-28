@@ -6,7 +6,7 @@ import { ModuleKnob } from './ModuleGeneratorsParts.jsx'
 const DIVS = [1, 2, 3, 4, 5, 6, 7, 8]
 
 /**
- * ModuleClock — The body of the Clock module. Run and stop, the beat LED, the BPM knob and its readout, and the eight
+ * ModuleClock: The body of the Clock module. Run and stop, the beat LED, the BPM knob and its readout, and the eight
  * division outputs.
  *
  * @param {ElementType} jack  the consumer's wired jack (default the presentational `JackSocket`)

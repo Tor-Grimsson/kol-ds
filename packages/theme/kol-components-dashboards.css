@@ -163,19 +163,6 @@
   color: var(--kol-surface-on-primary);
 }
 
-.dash-tooltip {
-  position: absolute;
-  left: var(--tx);
-  top: var(--ty);
-  transform: translate(-50%, -110%);
-  z-index: 10;
-}
-.dash-tooltip .dash-caption { font: inherit; color: inherit; }
-
-.dash-chart-element--active {
-  filter: brightness(1.2);
-}
-
 .dash-scatter-point {
   width: 10px;
   height: 10px;
@@ -262,6 +249,8 @@
   border-radius: 2px;
   transition: opacity 0.2s ease, filter 0.2s ease;
 }
+
+[data-stats-wall] { --kol-ui-card: var(--kol-surface-secondary); }
 
 .kol-dash-text {
   font-family: var(--kol-type-label-font, var(--kol-font-family-mono));

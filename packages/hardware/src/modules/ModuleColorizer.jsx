@@ -5,7 +5,7 @@ import LabeledJack from '../indicators/LabeledJack.jsx'
 import PanelKnob from '../value/KnobPanel.jsx'
 
 /**
- * ModuleColorizer — The body of the Colorizer module. Sandin-IP-style colorizer: grayscale scalar in, palette gradient color out. The luma-keyer half of the Sandin pair is deliberately NOT a module — Comparator + Switch already compose it (see 08-slit-echo-dev). 8HP 1U.
+ * ModuleColorizer: The body of the Colorizer module. Sandin-IP-style colorizer: grayscale scalar in, palette gradient color out. The luma-keyer half of the Sandin pair is deliberately NOT a module: Comparator + Switch already compose it (see 08-slit-echo-dev). 8HP 1U.
  *
  * @param {*}        palette
  * @param {string[]} paletteNames  the palettes the picker offers

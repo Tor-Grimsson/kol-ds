@@ -63,7 +63,7 @@ what differs.
 | Role | fxr | Read on | KOL variable | Media |
 |---|---|---|---|---|
 | Page ground (rails and main, one fill) | `#282828` | Home's rail `aside` and main; the editor's rails | `--kol-surface-secondary` | same |
-| Menu panel | `#1d2021` | every `.kol-menu-panel` | `--kol-menu-bg` (`--kol-surface-tertiary`, 2026-12-20; `.kol-menu-panel--sunken`, `--primary`, `--secondary` pick another) | same (2.1) |
+| Menu panel | `#1d2021` | every `.kol-menu-panel` | `--kol-menu-bg` (`--kol-ui-field`, the button's own fill, 2026-12-28, in place of fxr's colour; `.kol-menu-panel--tertiary`, `--sunken`, `--primary`, `--secondary` pick another) | same (2.1) |
 | Floating surface (dock, search popover) | `#282828`, radius 13, the four-part shadow | the tool dock, Home's search | `.kol-kolbox-surface`, `--kol-menu-shadow` | none drawn |
 | Window and popover panel | `#282828`, radius 12, the same shadow | Sign in, colour picker, style editor, Media window (`.kol-panel-shell`) | `.kol-panel-shell` | MediaPicker: see 5.1 |
 | Canvas | `#393939` | the editor's canvas | `--kol-ui-canvas` | not used (5.2) |

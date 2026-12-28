@@ -10,7 +10,7 @@ export function CollapsibleBody({ open, id, children }) {
 }
 
 /**
- * Collapsible — A heading that opens what is under it. A heading that opens and closes what is under it.
+ * Collapsible: A heading that opens what is under it. A heading that opens and closes what is under it.
  *
  * @param {ReactNode} label                the heading
  * @param {ReactNode} [note]               a short note at the heading's right

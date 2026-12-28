@@ -1,13 +1,13 @@
 import { VectorLoader } from '@kolkrabbi/kol-component'
 
 /**
- * SiteHero — A site's full-screen landing with mark and name. A site's landing: a full-screen image, a wash, the mark, the name. kol-website apps/brand's `Landing`, class
- * for class (ArticleRendererHomeHeroSelection, kol-website 2026-10-28 — three hand-built copies: brand's Landing, record's
+ * SiteHero: A site's full-screen landing with mark and name. A site's landing: a full-screen image, a wash, the mark, the name. kol-website apps/brand's `Landing`, class
+ * for class (ArticleRendererHomeHeroSelection, kol-website 2026-10-28, three hand-built copies: brand's Landing, record's
  * Home, site-hub's Home; web's /stack hero wears the same wash). Every part is optional, so the next site needs no copy.
  *
  * Not `PageHero`: that is a page's opening band (label · title · lede beside a mark). This is the home page itself.
  *
- * @param {Object}    image      `{ src, srcSet?, sizes?, position?, alt? }` — the ground, `object-cover`, `sizes` 100vw by default
+ * @param {Object}    image      `{ src, srcSet?, sizes?, position?, alt? }`: the ground, `object-cover`, `sizes` 100vw by default
  * @param {ReactNode} media      any node in place of `image` (a video, a canvas), filling the ground
  * @param {ReactNode|string} mark  a node, or an SVG url inlined in currentColor (`VectorLoader`); the hero sizes it, the
  *                               landing's clamp(140px, 16vw, 220px)
@@ -17,7 +17,7 @@ import { VectorLoader } from '@kolkrabbi/kol-component'
  * @param {ReactNode} actions    buttons under the tagline, wrapped and centred
  * @param {number|{light,dark}|false} overlay  the wash: the inverse ink mixed over the image, 32 % light · 80 % dark by
  *                               default (the sites' line); a number sets both, `false` drops it
- * @param {'center'|'start'} align  the text column — centred (default) or from the left
+ * @param {'center'|'start'} align  the text column: centred (default) or from the left
  * @param {string}    minHeight  default `100dvh`
  */
 export default function SiteHero({ image, media, mark, markTitle, title, tagline, actions, overlay, align = 'center', minHeight = '100dvh', className = '' }) {

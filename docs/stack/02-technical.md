@@ -136,7 +136,7 @@ Then the rulings came. A control that does the same job as a core control became
 `RotaryDial`. What stayed in hardware is what has no app twin.
 
 The same happened to colour. Icons take `oq-*` (opaque) ink stops, never `fg-*` (translucent),
-because translucent strokes show their overlaps. The sizes ladder, 22 · 26 · 32 · 40, was
+because translucent strokes show their overlaps. The sizes ladder, 22, 26, 32, 40, was
 measured off shipped controls and then enforced. Thirty-odd `validate:*` scripts now run on
 every change, and almost every one of them was written after the thing it checks had already
 gone wrong once.

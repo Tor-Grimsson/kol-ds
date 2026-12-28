@@ -1,0 +1,114 @@
+/**
+ * placements.js: WHICH PAGES FIT WHICH FRAME (LayoutsAndWebsiteLayout, kol-website 2026-10-28: *"No one can see what fits
+ * where"*). One list, read by three things: apps/layouts (a frame's rail lists its pages), the frame docs
+ * (18-site-frame · 16-app-anatomy · 23-website-frame), and `scripts/validate-placements.mjs`.
+ *
+ * A PAGE is a roster organism whose Function is `structure` (classification.js), plus anything placed here. The gate fails
+ * when a page is under no frame and has no NOT_A_PAGE reason, and when a placed name matches no live export (rot both ways).
+ * Each frame's doc (docs/documentation/04-compositions/<doc>.md) carries a `## Pages` section naming the same
+ * pages; the gate checks the two agree.
+ * A page may fit more than one frame: list it under each. `evidence` = an app runs it in that frame today; the rest fit by
+ * shape and are placed for review.
+ *
+ * `SectionText` (level page) is the page header: `PageHeader` is on the retirements ledger (2026-10-22).
+ *
+ * Plain data, no Vite/DOM imports: the gate imports this file directly.
+ */
+const frame = (f) => ({ ...f, pages: f.groups.flatMap((g) => g.pages) })
+
+export const FRAMES = [
+  frame({
+    id: 'site', doc: '18-site-frame', name: 'SiteLayout', pkg: '@kolkrabbi/kol-framework',
+    shape: 'the site rail (categories, foldernotes, groups), the plane with pageWash, the TOC rail',
+    runs: 'brand, record, layouts (the site hub)',
+    groups: [
+      { id: 'home', label: 'Home', pages: ['SiteHero'] },
+      { id: 'pages', label: 'Pages', pages: ['PageHero', 'SectionText', 'PageSection'] },
+      { id: 'documents', label: 'Documents', pages: ['CategoryPage', 'MarkdownPage', 'ReaderPage', 'DocumentIndex'] },
+      { id: 'tools', label: 'Tools', pages: ['Notes', 'MediaLibrary', 'Folio', 'TimeSet'] },
+    ],
+    evidence: ['SiteHero', 'CategoryPage', 'SectionText', 'PageSection', 'DocumentIndex', 'Notes', 'MediaLibrary'],
+  }),
+  frame({
+    id: 'app', doc: '16-app-anatomy', name: 'AppShell', pkg: '@kolkrabbi/kol-shell',
+    shape: 'the app rail, the tool frame; AppHub and AppStudio are its page sets',
+    runs: 'media, metric, layouts (the studio, media and notes hubs)',
+    groups: [
+      { id: 'hub', label: 'Hub', pages: ['HubSettings', 'HubDev'] },
+      { id: 'studio', label: 'Studio', pages: ['StudioCreate', 'StudioDetail', 'CatalogPage', 'CatalogFile', 'CatalogLibrary', 'CatalogHome', 'CatalogFrame', 'CatalogSearch'] },
+      { id: 'pages', label: 'Pages', pages: ['SettingsScaffold', 'EditorShell'] },
+      { id: 'media', label: 'Media', pages: ['MediaLibrary', 'Notes'] },
+      { id: 'tools', label: 'Tools', pages: ['TimeSet'] },
+    ],
+    evidence: ['HubSettings', 'HubDev', 'StudioCreate', 'StudioDetail', 'CatalogPage', 'MediaLibrary', 'Notes'],
+  }),
+  frame({
+    id: 'shell', doc: '04-workshop-system', name: 'ShellLayout', pkg: '@kolkrabbi/kol-workshop',
+    shape: 'two rails (sidebar + RightRail) around the markdown reader',
+    runs: 'ui.kolkrabbi.io (the showcase), the workshop',
+    groups: [
+      { id: 'docs', label: 'Docs', pages: ['DocumentationReader', 'MarkdownPage', 'DocumentIndex', 'SearchPage'] },
+    ],
+    evidence: ['DocumentationReader', 'SearchPage'],
+  }),
+  frame({
+    id: 'website', doc: '23-website-frame', name: 'WebsiteLayout', pkg: '@kolkrabbi/kol-framework',
+    shape: 'top bar + takeover menu, full-bleed pages, footer, intro and route loaders, the cursor layer',
+    runs: 'kolkrabbi.io',
+    groups: [
+      { id: 'home', label: 'Home', pages: ['SiteHero', 'SectionHero', 'SectionSplit'] },
+      { id: 'stack', label: 'Stack', pages: ['StickyNavCard', 'ContentCollection'] },
+      { id: 'pages', label: 'Pages', pages: ['SectionText', 'PageSection'] },
+    ],
+    evidence: ['StickyNavCard', 'ContentCollection', 'SectionText', 'PageSection'],
+  }),
+]
+
+export const PAGE_INFO = {
+  SiteHero: { pkg: 'kol-framework', purpose: "A site's landing: the image, its wash, the mark, the name, a tagline.", runs: 'brand, record, layouts (the site hub), kolkrabbi.io' },
+  CategoryPage: { pkg: 'kol-framework', purpose: "A foldernote's overview: the category's lede over its pages as cards, read from the rail's tree.", runs: 'layouts (the site hub), brand' },
+  PageHero: { pkg: 'kol-framework', purpose: "The brand book's opening band: a title, a lede and the page's mark.", runs: 'brand' },
+  SectionText: { pkg: 'kol-component', purpose: 'The page header: eyebrow, headline, body at the page, app, section or content level.', runs: 'brand, record, kolkrabbi.io, every hub' },
+  PageSection: { pkg: 'kol-framework', purpose: 'A section of a page: its title and lede over the section’s content.', runs: 'brand, record, kolkrabbi.io' },
+  MarkdownPage: { pkg: 'kol-framework', purpose: 'A markdown file as a document page, its links with hover cards.', runs: 'record, brand' },
+  ReaderPage: { pkg: 'kol-shell', purpose: 'A text to read, its contents beside it.', runs: 'folio' },
+  DocumentIndex: { pkg: 'kol-framework', purpose: "A folder's documents as the brand book's contents cards.", runs: 'record, brand' },
+  Folio: { pkg: 'kol-folio', purpose: 'A library of texts, its reader and its writer.', runs: 'folio' },
+  Notes: { pkg: 'kol-notes', purpose: 'The notes tool: the list, the editor and a note’s thumb.', runs: 'notes, brand' },
+  MediaLibrary: { pkg: 'kol-component', purpose: 'A bucket of files: browse, preview, upload, trash.', runs: 'media, every hub, brand' },
+  TimeSet: { pkg: 'kol-component', purpose: 'A project in time: Timeline, Month, Week and Day over one model, the Today line, a phase’s detail.', runs: 'kol-atlas (its source), record’s dashboard (next)' },
+  HubSettings: { pkg: 'kol-shell', purpose: "An app's settings: typed rows in sections.", runs: 'every hub in layouts' },
+  HubDev: { pkg: 'kol-shell', purpose: "A dev server's tabs: the app's internals, on dev only.", runs: 'every hub in layouts' },
+  StudioCreate: { pkg: 'kol-shell', purpose: 'Create: a catalog of parts beside the case on the studio canvas.', runs: 'layouts (the studio hub), monitor' },
+  StudioDetail: { pkg: 'kol-shell', purpose: "A part's or patch's page: prose, a preview and its actions.", runs: 'layouts (the studio hub)' },
+  CatalogPage: { pkg: 'kol-shell', purpose: 'A catalog of items: filters, search, views, cards or rows.', runs: 'layouts (the studio and media hubs), tools (catalog)' },
+  CatalogFile: { pkg: 'kol-shell', purpose: "One file's own page in a catalog: its name, sections, actions and a preview.", runs: 'kol-fxr (the Library)' },
+  CatalogLibrary: { pkg: 'kol-shell', purpose: "A catalog's Library list: tabs, filters, search, group chips, the grid or a list.", runs: 'kol-fxr (the Library)' },
+  CatalogHome: { pkg: 'kol-shell', purpose: "An app's Home, the file browser: its rail, head, listing and the selection.", runs: 'kol-fxr (Home)' },
+  CatalogFrame: { pkg: 'kol-shell', purpose: 'The frame a file browser stands in: a rail beside the page.', runs: 'Folio, chess, layouts (search)' },
+  CatalogSearch: { pkg: 'kol-shell', purpose: 'The results of a search: tabs, filters, order and the listing.', runs: 'Folio, chess, the showcase' },
+  SettingsScaffold: { pkg: 'kol-shell', purpose: 'The settings page: a masthead, tabs, then the app’s own rows.', runs: 'every hub in layouts' },
+  EditorShell: { pkg: 'kol-component', purpose: 'An editor’s frame: the canvas between its two rails.', runs: 'editor, fxr' },
+  DocumentationReader: { pkg: 'kol-workshop', purpose: 'The markdown reader: a doc with its frontmatter and TOC.', runs: 'ui.kolkrabbi.io, workshop' },
+  SearchPage: { pkg: 'kol-workshop', purpose: 'The search results page across docs and components.', runs: 'ui.kolkrabbi.io' },
+  StickyNavCard: { pkg: 'kol-content', purpose: 'The article’s sticky contents card.', runs: 'kolkrabbi.io /stack' },
+  ContentCollection: { pkg: 'kol-component', purpose: 'A listing of cards or rows with filters and a view toggle.', runs: 'kolkrabbi.io /work, /stack' },
+  SectionHero: { pkg: 'kol-component', purpose: 'A carousel of featured items.', runs: 'kolkrabbi.io (fits)' },
+  SectionSplit: { pkg: 'kol-component', purpose: 'A feature beside its image.', runs: 'kolkrabbi.io (fits)' },
+}
+
+export const NOT_A_PAGE = {
+  AppLanding: "an app's signed-out page, drawn before the app is loaded and so outside every frame (kol-fxr's landing)",
+  SignInPage: "a locked app's sign-in page, drawn before the app opens and so outside every frame",
+  MarkdownBody: "a page's text alone, no head or contents; the app's own page sits around it (folio's reader)",
+  DocumentHeader: "a document page's header. It sits on top of MarkdownPage / DocumentIndex, not a page itself",
+  ShellLayout: 'a frame (ShellLayout), the page list is under it',
+  AppHub: 'a page set of AppShell (Hub), not a page',
+  AppStudio: 'a page set of AppShell (Studio), not a page',
+  ModuleFrame: 'a hardware panel part, sits on a rack, not in a frame',
+  RackCase: 'the rack itself, a part a tool page lays out, not a page',
+  ModuleLayout: 'a module face\'s rows, a part a module lays out, not a page',
+  DeckScreenChrome: 'a slide deck app\'s whole screen (kol-fxr\'s #/deck), its own frame: EditorShell with its rails, not a page in one of the four',
+  MobileScreen: 'the phone\'s whole screen (kol-fxr\'s), its own frame: the screens below stand in it, not a page in one of the four',
+  ...Object.fromEntries(['HomePhone', 'ScreenActivity', 'ScreenMirror', 'ScreenSearch', 'ScreenSettings', 'ScreenLogIn', 'ScreenFile'].map((n) => [n, 'a phone screen (kol-fxr\'s), drawn in MobileScreen over the whole window, not a page in one of the four'])),
+}

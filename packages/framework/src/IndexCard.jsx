@@ -1,14 +1,14 @@
 import { IconLoader } from '@kolkrabbi/kol-icons'
 
-/* taxonomy-ok: molecule — one contents row as a card: label · title · meta · the arrow */
+/* taxonomy-ok: molecule, one contents row as a card: label · title · meta · the arrow */
 
 /**
- * IndexCard — A chapter or page as one linked card. The contents card: a chapter or page as one linked card — a label, the title, one small line and the arrow
- * (kol-branding's IndexCard, the in-page anchor half). The brand book's Chapters, a folder's DocumentIndex and the site
- * markdown page's Chapters are lists of these (`Contents`). Its own file since 2026-11-08 (it was private to
+ * IndexCard: A chapter or page as one linked card. The contents card: a chapter or page as one linked card, a label, the title, one small line and the arrow
+ * (kol-branding's IndexCard, the in-page anchor half). The brand book's Chapters and a folder's DocumentIndex
+ * are lists of these (`Contents`). Its own file since 2026-11-08 (it was private to
  * DocumentIndex.jsx) so the brand chapter card is one component, in code and in the Figma library.
  *
- * @param {string}    href     the link — a route, a file or an in-page `#anchor`
+ * @param {string}    href     the link: a route, a file or an in-page `#anchor`
  * @param {Function}  onClick  the app's router or the anchor scroll
  * @param {ReactNode} label    the eyebrow (a chapter number, an entry's parent)
  * @param {ReactNode} title    the chapter's title

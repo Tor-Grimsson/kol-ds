@@ -2,10 +2,10 @@ import { useState } from 'react'
 import { Button, MenuList, PopoverPanel, usePopover, floatMotion } from '@kolkrabbi/kol-component'
 import { menuRows } from './menuRows.js'
 
-/* taxonomy-ok: molecule — a round Button that opens a MenuList */
+/* taxonomy-ok: molecule, a round Button that opens a MenuList */
 
 /**
- * FloatActionMenu — A round button and its menu of actions.
+ * FloatActionMenu: A round button and its menu of actions.
  *
  * The button is a round `Button` in its default look, size md. The menu is a `MenuList` that opens to its left, 12 off, with the
  * top edges on one line. A pick runs the row and closes the menu. HubHome draws it over its page.

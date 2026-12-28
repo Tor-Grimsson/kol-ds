@@ -1,12 +1,12 @@
 /**
- * useEyedropper — cross-browser color sampling.
+ * useEyedropper: cross-browser color sampling.
  *
  * Primary path is the native `window.EyeDropper` API (Chromium): one call,
  * samples any pixel on screen, returns an sRGB hex. Where it is unavailable
- * (Firefox, Safari) the hook falls back to an injected `fallback` sampler —
+ * (Firefox, Safari) the hook falls back to an injected `fallback` sampler,
  * e.g. `pickFromCanvasElement`, which samples a pixel from a <canvas> the
  * consumer renders. The DS stays decoupled: it never reaches into an app's
- * canvas/scene — the consumer supplies the fallback.
+ * canvas/scene: the consumer supplies the fallback.
  *
  * Pairs with the EyedropPick affordance beside SwatchStack: gate the button on
  * `supported`, wire the button's `onPick` to `pick`.
@@ -23,7 +23,7 @@ function hasNativeEyeDropper() {
 }
 
 /**
- * Generic canvas-region sampler — the reusable core of a canvas eyedropper.
+ * Generic canvas-region sampler: the reusable core of a canvas eyedropper.
  * Sets a crosshair cursor on `canvas`, awaits one pointer press on it, reads
  * the pixel under the cursor via getImageData, and resolves the hex. Escape,
  * a press outside the canvas bounds, or an aborted `signal` resolve to null.
@@ -86,7 +86,7 @@ export async function pickFromCanvasElement(canvas, { signal } = {}) {
 
 /**
  * @param {{fallback?: (opts?: {signal?: AbortSignal}) => Promise<string|null>}} [options]
- *   fallback — sampler used when the native EyeDropper API is absent. Return
+ *   fallback: sampler used when the native EyeDropper API is absent. Return
  *   a hex or null. Without a fallback, unsupported browsers report
  *   `supported: false` and `pick` resolves null.
  * @returns {{supported: boolean, nativeSupported: boolean,

@@ -3,9 +3,9 @@ import FieldPair from '../molecules/FieldPair.jsx'
 import IconGlyph from '../utilities/IconGlyph.jsx'
 import { RailAct } from './RailSections.jsx'
 
-/* taxonomy-ok: organism — an editor right rail's effect row: the effect's button over the field columns, eye and minus */
+/* taxonomy-ok: organism, an editor right rail's effect row: the effect's button over the field columns, eye and minus */
 /**
- * RailEffectRow — One effect in the right rail. one effect in an editor right rail's Effects section, from kol-fxr's `editor/shell/Properties.jsx`
+ * RailEffectRow: One effect in the right rail. one effect in an editor right rail's Effects section, from kol-fxr's `editor/shell/Properties.jsx`
  * `EffectRow` (kol-ds-ui plan-2026-12-09-fxr-forks-home 3.17), word for word. A fill row's look with the effect's glyph
  * and name in place of the swatch and hex, then eye and minus; lit while its settings are open. A vector effect has no
  * glyph: its place is kept. On the rail's grid (FieldPair kolbox, `span`): the row over both field columns, eye and minus

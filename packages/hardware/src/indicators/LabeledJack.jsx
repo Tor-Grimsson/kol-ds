@@ -2,7 +2,7 @@ import { IconLoader } from '@kolkrabbi/kol-icons'
 import JackSocket from './JackSocket.jsx'
 
 /**
- * LabeledJack — A jack with a label. a `JackSocket` with a label-role label or a dim icon beside it
+ * LabeledJack: A jack with a label. a `JackSocket` with a label-role label or a dim icon beside it
  * (kol-monitor's rack, lifted 2026-09-01). Use instead of the socket's own
  * `label` when the label should sit left / right / above.
  *
@@ -11,8 +11,8 @@ import JackSocket from './JackSocket.jsx'
  * @param {boolean}  dim          the whole jack at 30%
  * @param {ElementType} iconComponent  icon renderer seam (default kol-icons `Icon`)
  * @param {ElementType} jackComponent  the jack to label (ControlsJackSeams, kol-monitor 2026-09-01):
- *                                     a consumer whose jack is WIRED — routing props computed from its
- *                                     own context — passes it here and keeps no copy of this layout;
+ *                                     a consumer whose jack is WIRED: routing props computed from its
+ *                                     own context: passes it here and keeps no copy of this layout;
  *                                     default the package's presentational `JackSocket`
  * @param {...*}     jackProps    everything else goes to the jack
  */
@@ -26,7 +26,7 @@ export default function LabeledJack({ label, icon, iconSize = 8, labelPosition =
     )
   const isRow = labelPosition === 'left' || labelPosition === 'right'
   return (
-    <div style={{ display: 'flex', flexDirection: isRow ? 'row' : 'column', alignItems: 'center', gap: 2, opacity: dim ? 0.3 : 1 }}>
+    <div style={{ display: 'flex', flexDirection: isRow ? 'row' : 'column', alignItems: 'center', gap: 'var(--kol-hw-word-gap)', opacity: dim ? 0.3 : 1 }}>
       {(labelPosition === 'top' || labelPosition === 'left') && labelEl}
       <Jack {...jackProps} />
       {(labelPosition === 'bottom' || labelPosition === 'right') && labelEl}

@@ -32,8 +32,7 @@ publishes the brand side** under the same npm names, so no consumer edits an imp
 `@kolkrabbi/kol-brand-template`, `@kolkrabbi/kol-brand`, `@kolkrabbi/kol-print`, `@kolkrabbi/kol-deck`, `@kolkrabbi/kol-resume`, and
 `@kolkrabbi/kol-identity` (the identity marks, moved out of kol-icons byte for byte, with `IconIdentity`). **kol-website owns the
 foundry system** (its own copy in `apps/web/src/components/foundry/`; `@kolkrabbi/kol-foundry` is deprecated on npm naming it).
-The showcase keeps an **unpublished copy** of kol-styleguide's ten Specimen components (`showcase/src/specimen/`) for the type
-pages; the two copies may differ from then on. **A base takes a mark as a slot and never fetches one** (`mark`: `RailSwitcher
+The old showcase's unpublished copy of kol-styleguide's ten Specimen components left with it (2026-12-28). **A base takes a mark as a slot and never fetches one** (`mark`: `RailSwitcher
 mark`, `mark.icon` as a node, `ShellLayout siteMark` and `mark`, `PortalFooter mark`; a rail or nav draws its items' icon names through AppHub's `iconComponent`): the system holds no app's mark, and an
 app passes its own from kol-identity, never from a package's dependency. **Dropped 2026-12-05, not windowed:** kol-icons'
 identity set (0.81.0) and the bases' by-name mark reads, with kol-workshop's kol-brand dependency (0.52.0); the retirement
@@ -47,7 +46,7 @@ ledger's section The identity marks leave for kol-branding says what left.
 
 **Sixth UI package — `kol-dashboards` (added 2026-07-09):** the dashboards/analytics system — hand-rolled SVG charts (**no d3**), the card family, a responsive dashboard grid, and the `MetricsDashboard` apparatus — **lifted out of `component`** into its own package. Trigger was **not** dep weight (it carries none): it's a shared capability with **multiple consumers** (every repo with a metrics/analytics view) that must **version on its own cadence**, independent of the core UI atoms. Sits above `theme`/`icons`/`component`; data is **consumer-injected** (never fetches). CSS stays in `kol-theme` (`kol-components-dashboards.css`). This **supersedes the earlier five-package count.** **Do not** fold dashboards back into `component`.
 
-**Seventh UI package — `kol-chess` (added 2026-07-09):** the chess system — board + variants, pieces (3 SVG sets), the play/analysis apparatus (notation, playback, variation tree, game-archive table), a PGN engine, and a **bundled game-data adapter** (`./data` subpath: demo set + Backblaze-B2 CDN fetch for the full 27k-game archive) — **lifted out of `component`** into its own package. Same trigger as dashboards: **multiple consumers** + independent versioning. Deps: `chess.js` + `kol-{component,icons,theme}`. Data is adapter-injected via a `chessData` prop; CSS stays in `kol-theme`. **Do not** fold chess back into `component`.
+**`kol-chess` ended (added 2026-07-09, last 0.23.0, ended 2026-12-28):** the chess app was its only user, so the board, the pieces and the apparatus round it are the chess repo's own, in `kol-chess/src/chess/`, with their CSS and `--chess-*` tokens in `chess.css` beside them. **Do not** bring chess parts back into a KOL package; what chess needs that is not about chess is built here, in kol-component, kol-shell or kol-dashboards.
 
 **Eighth UI package — `kol-content` (added 2026-07-09):** the CMS/content system — the two Sanity streams `/stack` (blog editorial) + `/work` (portfolio) — lifted out of `component` into one package. Trigger: **multiple consumers** + a shared content model versioning on its own cadence. Owns the article masthead/cards/portable-text renderer + author/share/sources pieces and the work shelf/list apparatus (embla `ParallaxShelf`, gsap `ScrollDriftGallery`, `WorkViewToggle`). **Shared primitives stay in `component`** — `ContentFilters`/`DropdownTagFilter` (filtering is core, 7–10 consumers), `ShellSearchOverlay`, `GalleryCarousel` (embla wrapper), `Avatar`/`Tag`; kol-content depends on them. Data is consumer-injected; CSS (`.kol-prose`) stays in `kol-theme`. **Not CMS** — `prints` (kol-store, below) and `foundry` (type, kol-website's since 2026-12-05) are separate domains. Supersedes the seven-package count.
 
@@ -118,7 +117,7 @@ never the other way round. First two, both lifted out of `kol-workshop`'s `engin
 carried their own frontmatter code) and `@kolkrabbi/kol-search` (the query model, scopes, filters,
 ranking, facet counts — `ContentFilters`, `MediaLibrary` and `MediaPicker` each hand-rolled a
 substring match). The trigger is the same as the UI packages': **a second consumer that exists
-today**, not one that might. Each engine gets its own page in `apps/tools` (`/markdown`, `/search`) where it
+today**, not one that might. Each engine gets its own page in `apps/layouts` (`/tools/markdown`, `/tools/search`) where it
 is proved before a consumer switches. **Do not** put a React component in an engine package, and
 do not merge engines into one grab-bag — they version on their own contracts, like the clients.
 **An engine may depend on another engine, never on a UI package** (2026-09-29): the tag graph is
@@ -131,13 +130,13 @@ adapts onto it (deprecated) — one implementation, not a copy per engine.
 growing line (differential growth), its `mulberry32` and the orb / SVG-path shape sources. Its consumers are fxr's own loops
 (the generator and the effect) and kol-component's `GrowthLineStage`, so the engine is its own package and the stage a
 kol-component organism over it. It touches a canvas on purpose (`densityFrom`, the shapes); the sim never
-does. Page: `apps/tools` `/growth`.
+does. Page: `apps/layouts` `/tools/growth`.
 
 **UI package `@kolkrabbi/kol-resume` — kol-branding's since 2026-12-05:** kol-website's resume kit, the person a prop through `ResumeProvider`; it left with the brand side (§2), its app and VOYAGER's resume fixture with it.
 
 **Four frames (2026-10-28, LayoutsAndWebsiteLayout):** `SiteLayout` (kol-framework), `AppShell` (kol-shell, with the AppHub
 and AppStudio page sets), `ShellLayout` (kol-workshop) and `WebsiteLayout` (kol-framework — kolkrabbi.io's frame, carried
-verbatim, its content as props). **Which pages fit which frame is one list, `showcase/src/nav/placements.js`**, read by
+verbatim, its content as props). **Which pages fit which frame is one list, `scripts/data/nav/placements.js`**, read by
 apps/layouts, the four frame docs' `## Pages` tables and `validate-placements`, which fails a page (a `structure` organism)
 under no frame and a doc whose table differs.
 
@@ -149,7 +148,7 @@ all of it, so the package, `apps/editor` and `apps/editor-hub` left the tree for
 
 **Left too, 2026-11-29 (that plan's W5, user: *"fxr has disconnected tuner, so you dont really need it either"*, then *"yes, but we can also take mirror and monitor out right?"*):** the engine `@kolkrabbi/kol-tuner` (deprecated on npm) with kol-component's `LogoSystem` and `LogoTuner` (dropped in 0.383.0), and `apps/mixer`, `apps/mixer-hub`, `apps/rack` and `apps/rack-hub`, kol-mirror's and kol-monitor's copies. `kol-hardware` stays. All in `_tmp/2026-11-29-editor-leaves/`.
 
-**Left too, 2026-12-05 (plan-2026-12-05-brand-side-leaves-foundry-retires):** the brand side and foundry (§2, above), and the apps with them. `apps/` is four apps and three fixtures: `layouts` (the four frames, with the former site, studio, media and notes hubs and the rails reference as routes), `tools` (markdown, search, growth and catalog, a page each), `folio` and `metric` (copies of real website apps), and the fixtures `media-fixture`, `workshop-fixture` and `layouts-fixture` (what layouts reads from the invented client). The brand apps and `identity` are kol-branding's; all in `_local/retired/140` to `145`.
+**Left too, 2026-12-05 (plan-2026-12-05-brand-side-leaves-foundry-retires):** the brand side and foundry (§2, above), and the apps with them. `apps/` is four apps and three fixtures: `layouts` (the four frames, with the former site, studio, media and notes hubs and the rails reference as routes), `tools` (markdown, search, growth and catalog, a page each; folded into `layouts` under `/tools` 2026-12-28), `folio` and `metric` (copies of real website apps), and the fixtures `media-fixture`, `workshop-fixture` and `layouts-fixture` (what layouts reads from the invented client). The brand apps and `identity` are kol-branding's; all in `_local/retired/140` to `145`.
 
 **Do not** collapse packages back into one app, and do not add reverse dependencies (e.g. component importing framework).
 
@@ -177,11 +176,11 @@ Unlayered rules outrank every layered rule regardless of specificity or source o
 
 ## §6 — The showcase is presentation + mined reference
 
-`showcase/` is a Vite app that consumes the packages like any consumer. Its Components gallery renders live demos (safe atoms, error-boundaried) **and** a usage reference mined verbatim from ~25 real KOL apps via `scripts/extract-usage.mjs` → `docs/usage/*.md` + `showcase/src/usage/usage-index.json`. The reference is for both humans and LLMs.
+`apps/showcase/` is a Vite app that consumes the packages like any consumer; its pages draw live examples. The usage reference mined verbatim from the KOL apps via `scripts/extract-usage.mjs` is `scripts/data/usage/` (`components/*.md` + `usage-index.json`), for both humans and LLMs. The old showcase, `showcase/`, was retired 2026-12-28 (plan-2026-12-27-next-chess-move-side-rail-folders 3.3).
 
 ## §7 — ONE `public/`, at repo root (2026-07-15 user ruling)
 
-Static assets (fonts, images, favicons) live in **one** `public/` at the repo root — never per-app copies. Every Vite app points at it via `publicDir: '../public'` in its config (native mechanism, preferred); a **symlink** is the fallback only for tools that can't be configured. Rationale: multiple `public/` dirs per repo made assets untrackable. **Do not** create a second `public/` — point or link to the root one. Its folders (2026-12-03, plan-2026-12-03-public-folder): `identity/` (written by `pnpm identity:render`, never by hand; `identity/manifests/` the tool apps' manifests), `fonts/`, `samples/` (`photos`, `shapes`, `shelves`), `previews/`, `open-questions/`. `pnpm validate:public` fails on a file nothing loads.
+Static assets (fonts, images, favicons) live in **one** `public/` at the repo root — never per-app copies. Every Vite app points at it via `publicDir: '../public'` in its config (native mechanism, preferred); a **symlink** is the fallback only for tools that can't be configured. Rationale: multiple `public/` dirs per repo made assets untrackable. **Do not** create a second `public/` — point or link to the root one. Its folders (2026-12-03, plan-2026-12-03-public-folder): `identity/` (written by `pnpm identity:render`, never by hand; `identity/manifests/` the tool apps' manifests), `fonts/`, `samples/` (`photos`, `shapes`, `shelves`), `previews/`. `pnpm validate:public` fails on a file nothing loads.
 
 ## §8 — One component set; a theme is values only (2026-11-27 user ruling)
 
@@ -231,6 +230,17 @@ His words: *"I need you to also ASK ME before you … decide to run 100 million 
 Read first: `docs/documentation/04-compositions/29-chassis.md`. The frame is called the Chassis (2026-12-15); Kolbox is only its Style.
 
 kol-fxr is where the Kolbox screens began; Folio came after, and every other app is a child. For any screen, region, part or choice in a Kolbox app, the first reference is how fxr deals with it (`kol-fxr/src/editor/pages/`: `Home.jsx` on `CatalogHome`, `Editor.jsx` on `EditorShell`); Folio (`packages/folio`) is read second, and where they differ fxr wins. Reference pictures from elsewhere are for logic, never for the look or the layout. His words: *"fxr is best because it is the beginning, the original folio came after … try to alwasy think 'how is fxr dealing with it'"*.
+
+A new app screen is planned at phone width in the same plan as its desk width: `docs/documentation/10-products/02-chassis/04-phone.md`.
+
+The frame is the Chassis's and the middle is the app's; a part bigger than a rail is a KOL part in a package, and an app file draws nothing: `docs/documentation/10-products/02-chassis/05-the-middle.md`.
+
+## §13: Apps are stations (2026-12-27 user ruling)
+
+*"The way I think about apps is a local dev station. where things can be tested true and other repos know where things live"*. The table of stations is `docs/documentation/09-apps/INDEX.md`.
+
+- A part many repos use has a station here, in `apps/`.
+- A part one repo uses lives in that repo.
 
 ## §N — Non-goals (do not reopen without an explicit ask)
 

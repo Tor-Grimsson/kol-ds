@@ -5,10 +5,10 @@ import SettingsShortcuts from './SettingsShortcuts.jsx'
 import SettingsLinks, { SettingsColophon } from './SettingsLinks.jsx'
 import About from './About.jsx'
 
-/* taxonomy-ok: organism — nests SettingsScaffold / SettingsShortcuts / SettingsLinks (relative) + kol-component's SettingsPanel / SettingsSections */
+/* taxonomy-ok: organism, nests SettingsScaffold / SettingsShortcuts / SettingsLinks (relative) + kol-component's SettingsPanel / SettingsSections */
 
 /**
- * HubSettings — A hub's settings page. the Hub's Settings page (the Hub, 2026-09-26). monitor, mirror and fxr
+ * HubSettings: A hub's settings page. the Hub's Settings page (the Hub, 2026-09-26). monitor, mirror and fxr
  * each put the same page on `SettingsScaffold`: SETTINGS · ABOUT · REPO with the same
  * three subtitles, the same theme toggle in the masthead, About as the app's prose over
  * the colophon, Repo as a link list, and the keyboard shortcuts from the one array the
@@ -21,41 +21,41 @@ import About from './About.jsx'
  *
  *   sections        settings rows AS DATA (`SettingsSections`' shape). The page renders
  *                   them, and the search reads them with the shortcuts, under a Section
- *                   filter — fxr's page
+ *                   filter: fxr's page
  *   drawer          the gear in the masthead opens the SAME sections as a right-hand
- *                   `SettingsPanel` — one definition, two frames, so they cannot drift.
+ *                   `SettingsPanel`: one definition, two frames, so they cannot drift.
  *                   `true`, or `{ title, onReset }` (a reset foot)
  *   picker          the masthead's dropdown (fxr: open a chrome)
  *   splitShortcuts  OPTIONS / SHORTCUTS as an icon pair beside the row, instead of the
- *                   shortcuts stacked under the settings — fxr's page
- *   content         free-form sections instead of (or above) `sections` — monitor's prose
+ *                   shortcuts stacked under the settings: fxr's page
+ *   content         free-form sections instead of (or above) `sections`: monitor's prose
  *   tabs            extra tabs after SETTINGS (mirror's PERFORMANCE)
  *
- * ABOUT and REPO sit BELOW the rule (`row: 'layout'`) — fxr's, the page the scaffold
+ * ABOUT and REPO sit BELOW the rule (`row: 'layout'`): fxr's, the page the scaffold
  * was rebuilt from (SettingsScaffoldTabRows).
  *
  * @param {Object}    app          `{ name, about, links }`
  * @param {Array}     sections     `[{ label, rows: [{ label, render | value, align? }] }]`
- * @param {boolean|Object} drawer  gear + drawer over `sections` — `{ title = 'Display settings', onReset }`
+ * @param {boolean|Object} drawer  gear + drawer over `sections`: `{ title = 'Display settings', onReset }`
  * @param {ReactNode} content      free-form body above the sections
  * @param {Array}     tabs         `[{ value, label, title, subtitle, content }]`
  * @param {Array}     shortcuts    `[{ section, items: [{ id, label, combo }] }]`
- * @param {boolean}   splitShortcuts  the OPTIONS / SHORTCUTS pair (default off — stacked)
+ * @param {boolean}   splitShortcuts  the OPTIONS / SHORTCUTS pair (default off: stacked)
  * @param {ReactNode} themeToggle · picker   the masthead cluster, as SettingsScaffold
  * @param {'masthead'|'drawer'} themeIn  where the theme toggle sits (user, 2026-09-26). `masthead`
- *                                 (default) is the 2026-08-30 ruling (SettingsMastheadCluster) — and the
+ *                                 (default) is the 2026-08-30 ruling (SettingsMastheadCluster), and the
  *                                 only place on a page with no drawer; `drawer` puts it in the drawer's
  *                                 footer beside reset, apps/media's arrangement. `drawer` with no drawer
  *                                 falls back to the masthead, so the toggle is never lost
  * @param {Function}  comboLabel   (combo) => string, for SettingsShortcuts
  * @param {boolean}   filters      the filter bar (default true, the page as it was). `false` is the PAGE TIER without the
- *                                 filters tier (review 2, § 6.3 — *"most of the time you will only need a siderail … if
+ *                                 filters tier (review 2, § 6.3: *"most of the time you will only need a siderail … if
  *                                 you are super heavy then you might want a page, then when the page is getting heavy you
- *                                 might want filters"*): no bar, no tabs; two columns from `lg` — the sections left on the
+ *                                 might want filters"*): no bar, no tabs; two columns from `lg`, the sections left on the
  *                                 drawer's row shape, `SettingsShortcuts` then About and Repo right
  * @param {string}    tone         the page's control tone (default `sunken`, SettingsScaffold's): the
  *                                 filter row, the masthead gear AND every control in the settings rows,
- *                                 which inherit it from a `kol-tone-*` wrapper — `tone: 'primary'` in an
+ *                                 which inherit it from a `kol-tone-*` wrapper: `tone: 'primary'` in an
  *                                 app's `settings` is the one line that changes all of them
  */
 const SHORTCUTS = 'Shortcuts'

@@ -9,7 +9,7 @@ import { PopoverPanel, Tooltip } from '../utilities/Popover.jsx'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 
 /**
- * SearchPopover — A search panel over its field. a file-browser search panel over its field (as kol-fxr's Home draws it; moved into KOL by
+ * SearchPopover: A search panel over its field. a file-browser search panel over its field (as kol-fxr's Home draws it; moved into KOL by
  * plan-2026-12-06-media-kolbox 10.1 from fxr's `HomeRail.jsx` SearchPanel, the data as props).
  *
  *   <SearchPopover anchor={fieldBox} open={open} onClose={close} query={q} onQueryChange={setQ}
@@ -21,6 +21,7 @@ import { IconLoader } from '@kolkrabbi/kol-icons'
  *   query         the field's value; `onQueryChange(text)`; `onClear` the x's press (default: an empty query)
  *   filters       a row each, its chip opening the filter's menu (`label`, `value` beside it, `hint` at the right): `groups`, or
  *                 `menu()` for the Menu's props made when it opens (`groups`, `search`, `closeOnSelect`)
+ *                 `onPick()` in place of a menu: the press runs it and the field keeps the focus (a row that writes `column:`)
  *   searches      the kept searches, newest first (the clock rows); a press puts it in the field; `onForget(q)` draws each one's x
  *   onSearch(q)   Enter in the field, or a file opened: the host keeps the search
  *   onSubmit(q)   the results: Enter in the field, a kept search, and the last row (`allLabel`); the panel closes. Unset, Enter
@@ -45,7 +46,7 @@ export default function SearchPopover({ anchor, open, onClose, query = '', onQue
   const keep = (q) => { if (q.trim()) onSearch?.(q.trim()) }
   const go = (q) => { if (onSubmit) { onSubmit(q); onClose?.() } else keep(q) }
   const rows = [
-    ...filters.map((f) => ({ id: `f:${f.id}`, run: () => setMenu(f.id) })),
+    ...filters.map((f) => ({ id: `f:${f.id}`, run: () => { if (f.onPick) { f.onPick(); input.current?.focus() } else setMenu(f.id) } })),
     ...searches.map((q) => ({ id: `q:${q}`, run: () => { onQueryChange?.(q); if (onSubmit) go(q); else onSearch?.(q) } })),
     ...files.map((f) => ({ id: f.id, disabled: f.disabled, run: () => { keep(query); onClose?.(); f.onOpen?.() } })),
     ...(allLabel && onSubmit ? [{ id: 'all', run: () => go(query) }] : []),

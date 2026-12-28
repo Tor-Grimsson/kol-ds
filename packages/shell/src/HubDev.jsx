@@ -2,14 +2,14 @@ import { useState } from 'react'
 import { SectionText, TabsRow } from '@kolkrabbi/kol-component'
 import PageShell from './PageShell.jsx'
 
-/* taxonomy-ok: organism — nests PageShell (relative) + kol-component's PageHeader / TabsRow */
+/* taxonomy-ok: organism, nests PageShell (relative) + kol-component's PageHeader / TabsRow */
 
 const read = (key, fallback) => { try { return localStorage.getItem(key) ?? fallback } catch { return fallback } }
 const write = (key, value) => { try { localStorage.setItem(key, value) } catch {   } }
 
 /**
- * HubDev — A hub's development page. The one rail row for everything that is not the app yet: experiments,
- * references, comparisons (CompareGridDevTab, kol-monitor 2026-10-17 — user: *"I would also maybe add
+ * HubDev: A hub's development page. The one rail row for everything that is not the app yet: experiments,
+ * references, comparisons (CompareGridDevTab, kol-monitor 2026-10-17, user: *"I would also maybe add
  * instructions for making the dev tab to the hub … localhost only using the </> icon"*). Each app had built
  * this page by hand and each read differently; this is the page made once, for reading.
  *

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { Button, CodeBlock, DocsToc, MediaViewer, NavRow, Progress, Tag, useScrollSpy } from '@kolkrabbi/kol-component'
 import { MarkdownBody, headingId as slug } from '@kolkrabbi/kol-framework'
-import { ReaderPage } from '@kolkrabbi/kol-shell'
+import { BrowserTopBar, ReaderPage } from '@kolkrabbi/kol-shell'
 import { VOLUMES, findDoc, bodyOf, urlOf, docByKey } from './shelf.js'
 import { fmtDate, tagsOfBook } from './library.js'
 import { Flags, LangToggle } from './Chrome.jsx'
@@ -161,7 +161,7 @@ function Originals({ book, signed, onOpen }) {
 }
 
 /**
- * FolioDocument — A document at `/<collection>/<id>`, in one of his two readers (docs/documentation/09-apps/01-folio/10-design-reference.md):
+ * FolioDocument: A document at `/<collection>/<id>`, in one of his two readers (docs/documentation/09-apps/01-folio/10-design-reference.md):
  * a book of two or more chapters in the ebook reader (Contents and progress on the left, the chapter, the cover, reading
  * notes and Originals on the right), a document of one chapter in the article reader (headline, lede, byline, lead
  * image, "In this article" on the left, "The idea in brief" on the right). Both end on its cross references.
@@ -323,7 +323,7 @@ export default function FolioDocument() {
             <p className="kol-reader-figure absolute left-6 top-[38%] max-w-[60%]">{book.coverTitle ?? book.title}</p>
           </div>
         )}
-      <figcaption className="kol-ui-help flex justify-between gap-6 text-oq-64"><span>Fig. 01 — {image?.[1] || book.title}</span><span>{book.shelfLabel} / {book.call}</span></figcaption>
+      <figcaption className="kol-ui-help flex justify-between gap-6 text-oq-64"><span>Fig. 01: {image?.[1] || book.title}</span><span>{book.shelfLabel} / {book.call}</span></figcaption>
     </figure>
   )
 
@@ -336,9 +336,10 @@ export default function FolioDocument() {
   )
 
   return (
-    <FolioBrowser place="document" rail={rail} actions={actions}
-      crumbs={[{ label: 'Library', onPress: () => navigate('/') }, { label: book.shelfLabel, onPress: () => navigate(`/?shelf=${book.shelf}`) }, ...(ebook ? [{ label: book.title, onPress: () => navigate(chapters[0].href) }, doc.chapter] : [doc.title])]}>
-      <ReaderPage variant={ebook ? 'docs' : 'article'} scrollRef={scroller} articleRef={article} linkComponent={Link}
+    <FolioBrowser place="document" rail={rail} bar={false}>
+      <ReaderPage ground={false} variant={ebook ? 'docs' : 'article'} scrollRef={scroller} articleRef={article} linkComponent={Link}
+        top={<BrowserTopBar actions={actions}
+          crumbs={[{ label: 'Library', onPress: () => navigate('/') }, { label: book.shelfLabel, onPress: () => navigate(`/?shelf=${book.shelf}`) }, ...(ebook ? [{ label: book.title, onPress: () => navigate(chapters[0].href) }, doc.chapter] : [doc.title])]} />}
         eyebrow={ebook
           ? <span data-part="ebook-label" className="flex justify-between gap-4"><span>{book.title} / {pad(i + 1)}</span><span className="tabular-nums">{i + 1} / {chapters.length}</span></span>
           : `${book.shelfLabel}${doc.kind && doc.kind !== book.shelfLabel ? ` / ${doc.kind}` : ''}`}

@@ -1,4 +1,4 @@
-# Review — Burger King (2021 rebrand, JKR)
+# Review: Burger King (2021 rebrand, JKR)
 
 Reviewed 2026-10-22 against `src/research/branding/brands/burger-king.json`.
 

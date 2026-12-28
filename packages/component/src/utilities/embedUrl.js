@@ -1,5 +1,5 @@
 /**
- * getEmbedUrl — The player address for a YouTube or Vimeo link, or null.
+ * getEmbedUrl: The player address for a YouTube or Vimeo link, or null.
  */
 export function getEmbedUrl(url) {
   if (!url) return null

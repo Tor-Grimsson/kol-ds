@@ -1,6 +1,6 @@
 # @kolkrabbi/kol-media-client
 
-Read-only client for the **kol-media CDN** (the bucket kol-media-admin manages). Plain ESM, no React, no build step — works in any modern toolchain (not Vite-bound; this package uses no `import.meta.glob`).
+Read-only client for the **kol-media CDN** (the bucket kol-media-admin manages). Plain ESM, no React, no build step: works in any modern toolchain (not Vite-bound; this package uses no `import.meta.glob`).
 
 ```js
 import { listMedia, mediaUrl, isImageType, formatSize } from '@kolkrabbi/kol-media-client'
@@ -11,7 +11,7 @@ const src = mediaUrl(objs[0].key)             // https://r2.kolkrabbi.io/<key>
 
 ## The contract
 
-Owned by **kol-media-admin** — this package is the typed SDK for it; its version bumps when the API shape changes.
+Owned by **kol-media-admin**: this package is the typed SDK for it; its version bumps when the API shape changes.
 
 ```
 GET <adminBase>/api/list?prefix=<folder>  →  { objects: [{ key, contentType, size }] }
@@ -27,9 +27,9 @@ public bytes:  <publicBase>/<key>
 | `proxied(url)` | rewrite a CDN URL to the same-origin `/media/` proxy path (canvas safety, see below) |
 | `isImageType(ct)` / `isVideoType(ct)` | content-type guards |
 | `formatSize(bytes)` | bytes → human string |
-| `createMediaClient({ adminBase, publicBase, proxyPath, buckets })` | factory bound to other hosts; `buckets` = an optional `{ id: { label, publicBase, writable } }` table — then `listMedia(prefix, { bucket })`, `mediaUrl(key, bucket)` and `buckets()` work per bucket (0.2.0). The bare exports above come from the default (production) instance |
+| `createMediaClient({ adminBase, publicBase, proxyPath, buckets })` | factory bound to other hosts; `buckets` = an optional `{ id: { label, publicBase, writable } }` table, then `listMedia(prefix, { bucket })`, `mediaUrl(key, bucket)` and `buckets()` work per bucket (0.2.0). The bare exports above come from the default (production) instance |
 | `session()` / `signIn(values)` / `signOut()` / `signInUrl(next)` | the account connection (see below); on a client made with a signed-in bucket |
-| `uploadToLibrary(blob, key, { proxyPath })` | optional write helper — requires a consumer-side proxy, see below |
+| `uploadToLibrary(blob, key, { proxyPath })` | optional write helper: requires a consumer-side proxy, see below |
 
 ## The account connection
 
@@ -44,7 +44,7 @@ The client is the account connection every app hands its shell (kol-shell's `Sig
 
 ## Canvas consumers
 
-The CDN sends **no CORS headers** — a cross-origin `drawImage` taints the canvas. Load through `proxied(url)` and give your host a same-origin `/media/*` rewrite to the CDN (Vite `server.proxy` in dev, a rewrite rule in prod). The rewrite is consumer config, not this package's job.
+The CDN sends **no CORS headers**: a cross-origin `drawImage` taints the canvas. Load through `proxied(url)` and give your host a same-origin `/media/*` rewrite to the CDN (Vite `server.proxy` in dev, a rewrite rule in prod). The rewrite is consumer config, not this package's job.
 
 ## Uploads
 
@@ -52,4 +52,4 @@ The CDN sends **no CORS headers** — a cross-origin `drawImage` taints the canv
 
 ## Not this package
 
-kol-media-admin's authenticated **write** API (upload / rename / delete, Basic Auth) is a different client and stays in the admin app. Never embed write auth in a browser-shipped package.
+kol-media-admin's authenticated **write** API (upload / rename / delete, Basic Auth) is a different client and stays in the admin app. Where write auth may go: [Media rules](https://github.com/Tor-Grimsson/kol-ds/blob/main/docs/documentation/10-products/03-media/01-overview.md).

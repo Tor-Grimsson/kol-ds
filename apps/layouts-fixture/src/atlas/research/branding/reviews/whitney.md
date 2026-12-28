@@ -1,4 +1,4 @@
-# Review — Whitney Museum of American Art (`whitney.json`)
+# Review: Whitney Museum of American Art (`whitney.json`)
 
 Reviewed 2026-10-22. Scratch: `_tmp/2026-10-22-review-branding-whitney/` (Wayback copies of the studio texts: `ident.txt`, `tapes.txt`).
 

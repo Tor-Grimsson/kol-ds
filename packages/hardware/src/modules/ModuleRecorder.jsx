@@ -6,7 +6,7 @@ import { ModuleKnob } from './ModuleGeneratorsParts.jsx'
 const CHANNELS = ['a', 'b', 'c', 'd']
 
 /**
- * ModuleRecorder — The body of the Recorder module. The screen, the file name, the resolution, framerate and aspect
+ * ModuleRecorder: The body of the Recorder module. The screen, the file name, the resolution, framerate and aspect
  * steppers, duration and trails, live or render, REC, STOP or CLR, SAVE and the file size, the progress bar while
  * recording, then the background CV, the four layer inputs and the pen input.
  *

@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
- * validate-taxonomy — enforces docs/documentation/03-components/02-placement.md.
+ * validate-taxonomy: enforces docs/documentation/03-components/02-placement.md.
  *
- * Tier is AUTHORED (real atomic design — judged by what a component is, not
+ * Tier is AUTHORED (real atomic design: judged by what a component is, not
  * what it imports; 2026-08-09 user ruling). The validator no longer derives
  * or second-guesses tiers; it enforces the two things that stay mechanical:
  *
@@ -12,13 +12,13 @@
  *      molecules never import organisms/. Sideways (same-tier) imports are
  *      legal at every step.
  *   3. Utilities sit OUTSIDE the ladder (2026-08-09 "atoms paint" ruling):
- *      purpose-without-a-face files — layout wrappers, mechanisms worn by
+ *      purpose-without-a-face files: layout wrappers, mechanisms worn by
  *      other components, guards, fallback states. Any tier may import
  *      utilities/; utilities/ may import atoms/hooks/graphics but never
- *      molecules/ or organisms/ — a mechanism stays primitive.
+ *      molecules/ or organisms/: a mechanism stays primitive.
  *   4. An atom PAINTS: every atoms/ file must render at least one visible
  *      mark of its own (an element with a border/background/text class, an
- *      svg shape, an img/video, or a text node) — not only {children} in a
+ *      svg shape, an img/video, or a text node), not only {children} in a
  *      bare layout div. Heuristic on the source text; a file that fails it
  *      belongs in utilities/ (or higher).
  *
@@ -58,7 +58,7 @@ for (const [tier, banned] of Object.entries(UPWARD)) {
     const txt = readFileSync(join(SRC, tier, f), 'utf8')
     for (const imp of relImports(txt)) {
       const hit = banned.find((b) => imp.includes(b))
-      if (hit) violations.push(`hierarchy: ${tier}/${f} imports ${imp} — ${tier} never import upward`)
+      if (hit) violations.push(`hierarchy: ${tier}/${f} imports ${imp}: ${tier} never import upward`)
     }
   }
 }
@@ -77,7 +77,7 @@ const wearsPaintClass = (txt) => [...txt.matchAll(/(?<![\w-])(kol-[a-z0-9-]+)/g)
 for (const f of files('atoms')) {
   const txt = readFileSync(join(SRC, 'atoms', f), 'utf8')
   if (!PAINT.test(txt) && !rendersAtom(txt) && !/<IconLoader\b/.test(txt) && !wearsPaintClass(txt)) {
-    violations.push(`paints: atoms/${f} renders no visible mark of its own — an atom paints; move it to utilities/ (or up)`)
+    violations.push(`paints: atoms/${f} renders no visible mark of its own: an atom paints; move it to utilities/ (or up)`)
   }
 }
 

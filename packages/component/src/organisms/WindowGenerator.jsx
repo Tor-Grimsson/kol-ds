@@ -13,9 +13,9 @@ import { Tooltip } from '../utilities/Popover.jsx'
 import Collapsible from '../molecules/Collapsible.jsx'
 import WindowFrame from './WindowFrame.jsx'
 
-/* taxonomy-ok: organism — composes WindowFrame, the base controls and Collapsible */
+/* taxonomy-ok: organism, composes WindowFrame, the base controls and Collapsible */
 /**
- * WindowGenerator — The generator window. the generator window, from kol-fxr's `editor/shell/generate/GeneratorWindow.jsx` (kol-ds-ui
+ * WindowGenerator: The generator window. the generator window, from kol-fxr's `editor/shell/generate/GeneratorWindow.jsx` (kol-ds-ui
  * plan-2026-12-09-fxr-forks-home 3.8): a tool's settings on WindowFrame. Header: the name and its kind, Expand, the style
  * and the preset; left the steps, one row per section with its state; middle the step's groups, its simple ones first and
  * the rest under one Advanced row; right the preview (a press or drag sets the centre, each light a handle), its caption,

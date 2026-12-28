@@ -81,7 +81,7 @@ export default function Resume({ lang = 'en' }) {
             <ul className="flex flex-col gap-1">
               {LANGUAGES.map((l) => (
                 <li key={l.language} className="kol-sans-body-02 text-body">
-                  {f(l, 'language', lang)} — <span className="text-meta">{f(l, 'level', lang)}</span>
+                  {f(l, 'language', lang)}: <span className="text-meta">{f(l, 'level', lang)}</span>
                 </li>
               ))}
             </ul>

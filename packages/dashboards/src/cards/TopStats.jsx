@@ -1,7 +1,18 @@
 import { ButtonBase } from '@kolkrabbi/kol-component'
 import StatTiles from './StatTiles.jsx'
 
-export default function TopStats({ variant = 'plausible', items, selected, onSelect, children }) {
+/**
+ * TopStats: The figures over a chart. Each one picks what the chart shows.
+ *
+ * @param {'plausible'|'realtime'|'colour'} [variant='plausible']  a row of figures, live figures, or tiles in the charts' colours
+ * @param {Array}     items       `[{ key, label, value, color, note }]`
+ * @param {string}    [columns]   the tiles' grid classes, with `colour`
+ * @param {string}    [selected]  the lit figure's `key`
+ * @param {Function}  [onSelect]  `(key) => void`
+ * @param {ReactNode} [foot]      a quiet line under the chart, with `colour`
+ * @param {ReactNode} children    the chart
+ */
+export default function TopStats({ variant = 'plausible', items, columns, selected, onSelect, foot, children }) {
   if (variant === 'realtime') {
     return (
       <section className="bg-[var(--kol-ui-card,var(--kol-surface-secondary))] rounded" style={{ padding: 'var(--kol-pad-card-lg)' }}>
@@ -28,8 +39,11 @@ export default function TopStats({ variant = 'plausible', items, selected, onSel
   if (variant === 'colour') {
     return (
       <section className="bg-[var(--kol-ui-card,var(--kol-surface-secondary))] flex flex-col rounded overflow-hidden">
-        <StatTiles size="lg" selected={selected} onSelect={onSelect} items={items} />
-        <div className="flex-1 min-h-0 flex flex-col" style={{ padding: 'var(--kol-pad-card-lg)' }}>{children}</div>
+        <StatTiles size="lg" columns={columns} selected={selected} onSelect={onSelect} items={items} />
+        <div className="flex-1 min-h-0 flex flex-col" style={{ padding: 'var(--kol-pad-card-lg)' }}>
+          {children}
+          {foot && <p className="kol-dash-text pt-4 text-fg-48">{foot}</p>}
+        </div>
       </section>
     )
   }

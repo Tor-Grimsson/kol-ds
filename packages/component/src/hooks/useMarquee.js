@@ -1,13 +1,13 @@
 import { useCallback, useRef, useState } from 'react'
 
 /**
- * useMarquee — drag a band across a list and select what it touches, Finder's
+ * useMarquee: drag a band across a list and select what it touches, Finder's
  * rubber band (user 2026-09-22: *"at least in column and row a drag to
  * highlight/select multiple items"*).
  *
  * The container is whatever gets `props`; every selectable child carries
- * `data-marquee-key`. The band is drawn by the caller from `rect` — one
- * absolutely-positioned div inside a `relative` container — so the hook owns
+ * `data-marquee-key`. The band is drawn by the caller from `rect`: one
+ * absolutely-positioned div inside a `relative` container, so the hook owns
  * the geometry and the DOM stays the caller's.
  *
  * A drag that never leaves its starting pixel is a CLICK and is left alone:

@@ -3,9 +3,9 @@ import { Button, Input, SectionText, TabsRow, Toggle } from '@kolkrabbi/kol-comp
 import CatalogListing from './CatalogListing.jsx'
 import { BrowseControls } from './BrowseControls.jsx'
 
-/* taxonomy-ok: organism — a whole page: the head with its tabs, the filter bar, the group chips and the listing */
+/* taxonomy-ok: organism, a whole page: the head with its tabs, the filter bar, the group chips and the listing */
 /**
- * CatalogLibrary — A catalog's Library list. a catalog's Library list, the body of a `CatalogFrame` under the top bar, from kol-fxr's
+ * CatalogLibrary: A catalog's Library list. a catalog's Library list, the body of a `CatalogFrame` under the top bar, from kol-fxr's
  * `editor/pages/Library.jsx` (kol-ds-ui plan-2026-12-09-fxr-forks-home 3.13): the head (`title`, the `subtitle` beside
  * it, the `tabs` at the right; under 768 the strip scrolls sideways), the 48 bar (the tab's `label`, the filter toggle,
  * Search, the `count`, grid or list), the group chips while the filters are on, then the `cards` on the grid or the

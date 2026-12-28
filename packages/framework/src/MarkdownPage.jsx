@@ -1,9 +1,6 @@
 import { useContext, useLayoutEffect, useMemo } from 'react'
 import { CodeBlock, DocsToc, Table } from '@kolkrabbi/kol-component'
 import { ShellTocContext } from './SiteLayout.jsx'
-import PageHero from './PageHero.jsx'
-import PageSection from './PageSection.jsx'
-import { Contents } from './DocumentIndex.jsx'
 import VARIANTS, { markdownSet } from './markdownVariants.js'
 import { parseDocsMarkdown, splitFrontmatter } from '@kolkrabbi/kol-markdown'
 
@@ -217,26 +214,6 @@ export default function MarkdownPage({ variant = 'research', source = '', number
   const railToc = rail && tocItems.length > 1 && <DocsToc variant="rail" toc={tocItems} onNavigate={jumpTo} className="hidden xl:flex" />
   const heading = (s) => <><Marks marks={s.marks} lead /><Inline tokens={s.tokens ?? [{ type: 'text', content: s.heading }]} ctx={ctx} /><Marks marks={s.marks} /></>
   const intro = parsed.introBlocks.filter((b) => b.type !== 'heading1')
-
-  if (variant === 'site') {
-    return (
-      <div className={`${v.page}${rail ? ' xl:pr-32' : ''}`} data-markdown={mode}>
-        <PageHero label={fm.label} title={title} lede={fm.description} />
-        {intro.length > 0 && <PageSection id="a-intro"><div className={v.root}><Blocks blocks={intro} sectionId="intro" ctx={ctx} /></div></PageSection>}
-        {sections.length > 1 && (
-          <PageSection id="a-chapters" label={v.chapters.label} title={v.chapters.title}>
-            <Contents index={sections.map((s, i) => ({ id: `a-${s.id}`, label: s.num ?? String(i + 1).padStart(2, '0'), title: s.heading }))} />
-          </PageSection>
-        )}
-        {sections.map((s, i) => (
-          <PageSection key={`${i}-${s.id}`} id={`a-${s.id}`} label={s.num ?? String(i + 1).padStart(2, '0')} title={heading(s)}>
-            <div className={v.root}><Blocks blocks={s.blocks} sectionId={parsed.sections[i].id} sources={s.sources} ctx={ctx} /></div>
-          </PageSection>
-        ))}
-        {railToc}
-      </div>
-    )
-  }
 
   return (
     <div className={`${v.page}${rail ? ' xl:pr-32' : ''}`} data-markdown={mode}>

@@ -10,65 +10,65 @@ import { Tooltip } from '../utilities/Popover.jsx'
 import { filterItems } from '../utilities/searchItems.js'
 
 /**
- * ContentFilters — universal filter component for content grids.
+ * ContentFilters: universal filter component for content grids.
  *
  * Reusable filter component with expandable panel, tag-based filtering,
  * search, and view-mode toggle. Used across Shop, Collections, Specimens,
  * Typefaces, etc.
  *
  * @param {Object} props
- * @param {Array} props.items — array of items to filter
- * @param {string} props.title — section title (e.g., "Shop", "Collections")
- * @param {number} props.totalCount — total count before filtering
- * @param {Array} props.filterGroups — [{label, key, values}, ...]
- * @param {Function} props.renderItem — (filteredItems, viewMode, layout) => ReactNode
- * @param {Array} props.viewModeOptions — optional view mode options for the view strip
- * @param {'auto'|'header'|'below'} props.viewPlacement — WHERE the RECENT/SAVED strip sits (ContentFiltersViewStripOverflow,
+ * @param {Array} props.items: array of items to filter
+ * @param {string} props.title: section title (e.g., "Shop", "Collections")
+ * @param {number} props.totalCount: total count before filtering
+ * @param {Array} props.filterGroups: [{label, key, values}, ...]
+ * @param {Function} props.renderItem: (filteredItems, viewMode, layout) => ReactNode
+ * @param {Array} props.viewModeOptions: optional view mode options for the view strip
+ * @param {'auto'|'header'|'below'} props.viewPlacement: WHERE the RECENT/SAVED strip sits (ContentFiltersViewStripOverflow,
  *   kol-mirror 2026-09-02): `auto` (default) rides the header row from `md` and takes its OWN line under the divider
- *   below it, full width and wrapping — five views at 390 were 440px in a 390px page, two cut off and unreachable;
+ *   below it, full width and wrapping: five views at 390 were 440px in a 390px page, two cut off and unreachable;
  *   `header` always the header row; `below` always its own line. Same family, same step as LIST/GRID's drop.
- * @param {string} props.defaultViewMode — default view mode (falls back to the FIRST option)
- * @param {string} props.layout — controlled LIST/GRID value (kol-r2b2 2026-08-27: a consumer that persists
+ * @param {string} props.defaultViewMode: default view mode (falls back to the FIRST option)
+ * @param {string} props.layout: controlled LIST/GRID value (kol-r2b2 2026-08-27: a consumer that persists
  *   layout per bucket needs the strip's value back; `defaultLayout` alone kept it internal)
- * @param {Function} props.onLayoutChange — (layout) => void, fires on every strip click
- * @param {ReactNode} props.leadingActions — the LEFT half of the below-divider row, beside the
+ * @param {Function} props.onLayoutChange: (layout) => void, fires on every strip click
+ * @param {ReactNode} props.leadingActions: the LEFT half of the below-divider row, beside the
  *   LIST/GRID strip (kol-r2b2 2026-08-27: the selection bar lives there, not on a row of its own)
- * @param {ReactNode} props.belowActions — the RIGHT half of the below-divider row, beside the count
+ * @param {ReactNode} props.belowActions: the RIGHT half of the below-divider row, beside the count
  *   (kol-r2b2 2026-08-27: the sort group, once SELECT/FLAT moved up into the header strip)
- * @param {ReactNode} props.trailingActions — the header's RIGHT slot, where the view strip sits
- * @param {'auto'|'header'|'below'} props.trailingPlacement — WHERE `trailingActions` sit (the showcase's icons page,
+ * @param {ReactNode} props.trailingActions: the header's RIGHT slot, where the view strip sits
+ * @param {'auto'|'header'|'below'} props.trailingPlacement: WHERE `trailingActions` sit (the showcase's icons page,
  *   2026-09-02: brand's ground + guide cluster in this slot measured 223px and scrolled `main` sideways at 390):
- *   `auto` (default) the header from `md`, their OWN line under the divider below it — full width, wrapping; `header` / `below` pin it.
+ *   `auto` (default) the header from `md`, their OWN line under the divider below it: full width, wrapping; `header` / `below` pin it.
  *   The same step `viewPlacement` and LIST/GRID have.
- *   (kol-r2b2 2026-08-27: a consumer's own controls — sort, flat, select — belong there;
+ *   (kol-r2b2 2026-08-27: a consumer's own controls (sort, flat, select) belong there;
  *   `headerActions` is the left group beside search and was never that)
- * @param {Function} props.onFilterChange — optional callback when filters change
- * @param {Array} props.mutuallyExclusiveFilters — filter keys that should be mutually exclusive
- * @param {string[]} props.initialFilters — chips active on FIRST paint, as `"<groupKey>:<value>"`
+ * @param {Function} props.onFilterChange: optional callback when filters change
+ * @param {Array} props.mutuallyExclusiveFilters: filter keys that should be mutually exclusive
+ * @param {string[]} props.initialFilters: chips active on FIRST paint, as `"<groupKey>:<value>"`
  *                  (e.g. `['kind:preset']`). Initial only: the component owns the set after that
- * @param {Array} props.customFilterKeys — filter keys handled by renderItem, not by ContentFilters
- * @param {ElementType} props.iconComponent — icon seam (defaults to DS Icon; needs `filter` + `search`)
+ * @param {Array} props.customFilterKeys: filter keys handled by renderItem, not by ContentFilters
+ * @param {ElementType} props.iconComponent: icon seam (defaults to DS Icon; needs `filter` + `search`)
  *
- * Look seams — all default to the shipped values, pass nothing and nothing changes:
- * @param {string}  props.titleClassName      — header title type/ink
- * @param {boolean} props.titleUppercase      — cases the title (default false)
- * @param {string}  props.labelClassName      — filter-group label type/ink (default `kol-eyebrow text-scream`)
- * @param {boolean} props.labelUppercase      — cases the group label (default true)
- * groups: `{ label, key, values, stack?, className?, wrapClassName? }` — THE FIRST GROUP IS ONE CATALOG COLUMN
- * WIDE (`(row − 120px) / 6`, the `1fr` of `repeat(6, 1fr)` gap 24 — a fraction, never a px; `.kol-filters-first`,
- * kol-theme ≥0.73.0), EVERY GROUP AFTER IT FLOWS (user law 2026-08-27, by position, never by chip count —
+ * Look seams: all default to the shipped values, pass nothing and nothing changes:
+ * @param {string}  props.titleClassName: header title type/ink
+ * @param {boolean} props.titleUppercase: cases the title (default false)
+ * @param {string}  props.labelClassName: filter-group label type/ink (default `kol-eyebrow text-scream`)
+ * @param {boolean} props.labelUppercase: cases the group label (default true)
+ * groups: `{ label, key, values, stack?, className?, wrapClassName? }`: THE FIRST GROUP IS ONE CATALOG COLUMN
+ * WIDE (`(row − 120px) / 6`, the `1fr` of `repeat(6, 1fr)` gap 24: a fraction, never a px; `.kol-filters-first`,
+ * kol-theme ≥0.73.0), EVERY GROUP AFTER IT FLOWS (user law 2026-08-27, by position, never by chip count,
  * the hug's width overruled the same day: "nope not hug, fix a size"); `stack` is the explicit
  * override; `className` / `wrapClassName` are per-group seams
- * @param {string}  props.tagVariant          — filter chip variant ('primary' grey fill)
- * @param {string}  props.tagSize             — filter chip size
- * @param {string}  props.tagActiveClassName  — chip ink, selected
- * @param {string}  props.tagRestClassName    — chip ink, unselected
- * @param {string}  props.viewClassName       — RECENT/SAVED strip type
- * @param {string}  props.layoutClassName     — LIST/GRID strip type
- * @param {string}  props.stripActiveClassName — strip ink, selected (both strips)
- * @param {string}  props.stripRestClassName  — strip ink, unselected (both strips)
- * @param {string}  props.countClassName      — the "N of N" type/ink
- * @param {string}  props.tone                — 'default' | 'inverse' — forwarded to the search field (ControlToneInverse,
+ * @param {string}  props.tagVariant: filter chip variant ('primary' grey fill)
+ * @param {string}  props.tagSize: filter chip size
+ * @param {string}  props.tagActiveClassName: chip ink, selected
+ * @param {string}  props.tagRestClassName: chip ink, unselected
+ * @param {string}  props.viewClassName: RECENT/SAVED strip type
+ * @param {string}  props.layoutClassName: LIST/GRID strip type
+ * @param {string}  props.stripActiveClassName: strip ink, selected (both strips)
+ * @param {string}  props.stripRestClassName: strip ink, unselected (both strips)
+ * @param {string}  props.countClassName: the "N of N" type/ink
+ * @param {string}  props.tone: 'default' | 'inverse': forwarded to the search field (ControlToneInverse,
  *                                              2026-08-27): a page on a wash sets its header row's tone in one place
  */
 const ContentFilters = ({

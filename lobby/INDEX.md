@@ -36,6 +36,7 @@ Live work only: every row here is a file in `inbox/`.
 
 | | Entry | About | Staged | State |
 |---|---|---|---|---|
+| 🔵 | [ShowcaseCliTab](inbox/ShowcaseCliTab.md) | A CLI tab in the showcase, holding pulse and a shell version of the database viewer (the user, for a later session) | 2026-12-27 | 🔵 `filed` 2026-12-27 |
 | 🟢 | [FigmaLibraryForFxrScreens](done/FigmaLibraryForFxrScreens.md) | The Figma library parts and variants fxr's screens use and the library lacks: 34 parts, 22 variants (kol-fxr) | 2026-12-21 | 🔵 `filed` |
 | 🟢 | [KolPulse](done/KolPulse.md) | `@kolkrabbi/kol-pulse`: a client's live visitors and deploys as a terminal dashboard, `npx`-runnable, on kol-terminal's banner (kol-website) | 2026-12-21 | 🔵 `filed` |
 | 🟢 | [WindowNew](done/WindowNew.md) | The New file window with size presets, built in source through kol-fxr's link; publish it (kol-fxr) | 2026-12-21 | 🔵 `filed` |
@@ -70,6 +71,11 @@ Tickets this repo filed into another lobby, while they are waiting there. A fini
 
 | | Receipt | Destination | Last known | Remainder here |
 |---|---|---|---|---|
+| 🔵 | [AppRailNewLook-mirror](outbox/AppRailNewLook-mirror.md) | **kol-mirror**: `~/dev/projects/kol-mirror/lobby/INDEX.md` | 🔵 `filed` 2026-12-28 | none until it returns |
+| 🔵 | [AppRailNewLook-branding](outbox/AppRailNewLook-branding.md) | **kol-branding**: `~/dev/projects/kol-branding/lobby/INDEX.md` | 🔵 `filed` 2026-12-28 | none until it returns |
+| 🔵 | [claude-speaks-asd-ste100](outbox/claude-speaks-asd-ste100.md) | dotfiles | 🔵 `filed` 2026-12-27 | none |
+| 🔵 | [DocsPageScrapingAndDataset](outbox/DocsPageScrapingAndDataset.md) | kol-chess | 🔵 `filed` 2026-12-27 | none |
+| 🔵 | [claude-md-no-em-dash](outbox/claude-md-no-em-dash.md) | dotfiles | 🔵 `filed` 2026-12-27 | none |
 | 📌 | [KolRelease1217-atlas](outbox/KolRelease1217-atlas.md) | **kol-atlas** — `~/dev/projects/kol-atlas/lobby/INDEX.md` | ⚫ `retired` 2026-12-25, Atlas is frozen | 📌 take kol-atlas off the consumer list: no more tickets to it, no alias waits on it |
 | 🔵 | [CatalogPageBrowserToCatalogFrame-fxr](outbox/CatalogPageBrowserToCatalogFrame-fxr.md) | **kol-fxr** — `~/dev/projects/kol-fxr/lobby/INDEX.md` | 🔵 filed 2026-12-25 | publish kol-component 0.464.0, kol-shell 0.180.0, kol-folio 0.18.2 |
 | 🔵 | [TabsRowStackedLeaves-monitor](outbox/TabsRowStackedLeaves-monitor.md) | **kol-monitor** — `~/dev/projects/kol-monitor/lobby/INDEX.md` | 🔵 filed 2026-12-25 | publish kol-component 0.464.0 |
@@ -93,7 +99,7 @@ Tickets this repo filed into another lobby, while they are waiting there. A fini
 | 🟢 | [BrowseAlignment-fxr](outbox/BrowseAlignment-fxr.md) | **kol-fxr** — `~/dev/projects/kol-fxr/lobby/INDEX.md` | 🟢 closed 2026-12-15 | **none** |
 | ⚫ | [SignInProtocol-atlas](outbox/SignInProtocol-atlas.md) | **kol-atlas** — `~/dev/projects/kol-atlas/lobby/INDEX.md` | ⚫ `retired` 2026-12-25, Atlas is frozen | none |
 | 🔵 | [SignInProtocol-fxr](outbox/SignInProtocol-fxr.md) | **kol-fxr** — `~/dev/projects/kol-fxr/lobby/INDEX.md` | 🔵 `filed` 2026-12-15 | none until it returns |
-| 🔵 | [OneSearch-monitor](outbox/OneSearch-monitor.md) | **kol-monitor** — `~/dev/projects/kol-monitor/lobby/INDEX.md` | 🔵 filed 2026-12-15 | **none** |
+| 🟢 | [OneSearch-monitor](outbox/OneSearch-monitor.md) | **kol-monitor** — `~/dev/projects/kol-monitor/lobby/INDEX.md` | 🟢 `closed` 2026-12-26 | **none** |
 | 🟢 | [OneSearch-website](outbox/OneSearch-website.md) | **kol-website** — `~/dev/projects/kol-website/lobby/INDEX.md` | 🟢 closed 2026-12-15 | **none** |
 | 🟢 | [OneSearch-fxr](outbox/OneSearch-fxr.md) | **kol-fxr** — `~/dev/projects/kol-fxr/lobby/INDEX.md` | 🟢 closed 2026-12-15 | **none** |
 | 🔵 | [lobby-done-means-gone](outbox/lobby-done-means-gone.md) | **dotfiles** — `~/.dotfiles/lobby/INDEX.md` | 🔵 filed 2026-12-15 | none |
@@ -101,15 +107,15 @@ Tickets this repo filed into another lobby, while they are waiting there. A fini
 | 🔵 | [TgRotMono-branding](outbox/TgRotMono-branding.md) | **kol-branding** — `~/dev/projects/kol-branding/lobby/INDEX.md` | 🔵 filed 2026-12-14 | none |
 | 🔵 | [TgRotMono-hq](outbox/TgRotMono-hq.md) | **kol-hq** — `~/dev/projects/kol-hq/lobby/INDEX.md` | 🔵 filed 2026-12-14 | none |
 | ⚫ | [OldNamesIconMenuRow-atlas](outbox/OldNamesIconMenuRow-atlas.md) | **kol-atlas** — `~/dev/projects/kol-atlas/lobby/INDEX.md` | ⚫ `retired` 2026-12-25, Atlas is frozen | none |
-| 🟢 | [OldNamesIconMenuRow-fxr](outbox/OldNamesIconMenuRow-fxr.md) | **kol-fxr** — `~/dev/projects/kol-fxr/lobby/INDEX.md` | 🟢 closed 2026-12-15 | none, follow-up in AGENT-CONTEXT |
-| 🔵 | [OldNamesIconMenuRow-hq](outbox/OldNamesIconMenuRow-hq.md) | **kol-hq** — `~/dev/projects/kol-hq/lobby/INDEX.md` | 🔵 filed 2026-12-13 | none, follow-up in AGENT-CONTEXT |
-| 🔵 | [OldNamesIconMenuRow-mirror](outbox/OldNamesIconMenuRow-mirror.md) | **kol-mirror** — `~/dev/projects/kol-mirror/lobby/INDEX.md` | 🔵 filed 2026-12-13 | none, follow-up in AGENT-CONTEXT |
-| 🔵 | [OldNamesIconMenuRow-monitor](outbox/OldNamesIconMenuRow-monitor.md) | **kol-monitor** — `~/dev/projects/kol-monitor/lobby/INDEX.md` | 🔵 filed 2026-12-13 | none, follow-up in AGENT-CONTEXT |
-| 🔵 | [ToneGreyFaintToPrimary-mirror](outbox/ToneGreyFaintToPrimary-mirror.md) | **kol-mirror** — `~/dev/projects/kol-mirror/lobby/INDEX.md` | 🔵 filed 2026-12-13 | none, follow-up in AGENT-CONTEXT |
-| 🔵 | [ToneGreyFaintToPrimary-monitor](outbox/ToneGreyFaintToPrimary-monitor.md) | **kol-monitor** — `~/dev/projects/kol-monitor/lobby/INDEX.md` | 🔵 filed 2026-12-13 | none, follow-up in AGENT-CONTEXT |
+| 🟢 | [OldNamesIconMenuRow-fxr](outbox/OldNamesIconMenuRow-fxr.md) | **kol-fxr** — `~/dev/projects/kol-fxr/lobby/INDEX.md` | 🟢 closed 2026-12-15 | none, follow-up in plan-2026-12-27-next-chess-move-side-rail-folders 6.3 |
+| 🔵 | [OldNamesIconMenuRow-hq](outbox/OldNamesIconMenuRow-hq.md) | **kol-hq** — `~/dev/projects/kol-hq/lobby/INDEX.md` | 🔵 filed 2026-12-13 | none, follow-up in plan-2026-12-27-next-chess-move-side-rail-folders 6.3 |
+| 🔵 | [OldNamesIconMenuRow-mirror](outbox/OldNamesIconMenuRow-mirror.md) | **kol-mirror** — `~/dev/projects/kol-mirror/lobby/INDEX.md` | 🔵 filed 2026-12-13 | none, follow-up in plan-2026-12-27-next-chess-move-side-rail-folders 6.3 |
+| 🟢 | [OldNamesIconMenuRow-monitor](outbox/OldNamesIconMenuRow-monitor.md) | **kol-monitor** — `~/dev/projects/kol-monitor/lobby/INDEX.md` | 🟢 `closed` 2026-12-26 | none |
+| 🔵 | [ToneGreyFaintToPrimary-mirror](outbox/ToneGreyFaintToPrimary-mirror.md) | **kol-mirror** — `~/dev/projects/kol-mirror/lobby/INDEX.md` | 🔵 filed 2026-12-13 | none, follow-up in plan-2026-12-27-next-chess-move-side-rail-folders 6.3 |
+| 🟢 | [ToneGreyFaintToPrimary-monitor](outbox/ToneGreyFaintToPrimary-monitor.md) | **kol-monitor** — `~/dev/projects/kol-monitor/lobby/INDEX.md` | 🟢 `closed` 2026-12-26 | none |
 | 🔵 | [session-start-load-earns-its-keep](outbox/session-start-load-earns-its-keep.md) | **dotfiles** — `~/.dotfiles/lobby/INDEX.md` | 🔵 filed 2026-12-13 | none |
-| 🔵 | [MarkdownPageComesToBranding](outbox/MarkdownPageComesToBranding.md) | **kol-branding** — `~/dev/projects/kol-branding/lobby/INDEX.md` | 🔵 filed 2026-12-09 | none, follow-up in AGENT-CONTEXT |
-| ⚪ | [MarkdownPageFromStyleguide](outbox/MarkdownPageFromStyleguide.md) | **kol-website** — `~/dev/projects/kol-website/lobby/INDEX.md` | ⚪ parked 2026-12-09 (on hold until kol-branding publishes) | none, follow-up in AGENT-CONTEXT |
+| 🟢 | [MarkdownPageComesToBranding](outbox/MarkdownPageComesToBranding.md) | **kol-branding** — `~/dev/projects/kol-branding/lobby/INDEX.md` | 🟢 `closed` 2026-12-15, kol-styleguide 0.34.0 holds its own `MarkdownPage` | none |
+| ⚪ | [MarkdownPageFromStyleguide](outbox/MarkdownPageFromStyleguide.md) | **kol-website** — `~/dev/projects/kol-website/lobby/INDEX.md` | ⚪ parked 2026-12-09 (on hold until kol-branding publishes) | none, follow-up in plan-2026-12-27-next-chess-move-side-rail-folders 6.3 |
 | 🔵 | [TgFontsWoff2-hq](outbox/TgFontsWoff2-hq.md) | **kol-hq** — `~/dev/projects/kol-hq/lobby/INDEX.md` | 🔵 filed 2026-12-06 | none |
 | 🔵 | [MenuPartsAndPickers-fxr](outbox/MenuPartsAndPickers-fxr.md) | **kol-fxr** — `~/dev/projects/kol-fxr/lobby/INDEX.md` | 🔵 filed 2026-12-21 |
 | 🔵 | [TgTtfRetired-branding](outbox/TgTtfRetired-branding.md) | **kol-branding** — `~/dev/projects/kol-branding/lobby/INDEX.md` | 🔵 filed 2026-12-06 | none |
@@ -120,6 +126,26 @@ Tickets this repo filed into another lobby, while they are waiting there. A fini
 
 | Date | Event |
 |---|---|
+| 2026-12-28 | 🔵 **`FileTableColumnsAsData` filed from kol-monitor**: fileTable takes its columns as data, and draws Active in file |
+| 2026-12-28 | 🔵 **`DocsArticleRailsControlled` filed from kol-monitor**: docsArticle lets the app hold its rails and its folders |
+| 2026-12-28 | 🔵 **`FloatingResizeFromEdges` filed from kol-monitor**: a floating frame resizes from any edge or corner, with no grip |
+| 2026-12-27 | 🟢 **`RenderCheckIsRed` closed**: the render check is clean over 520 page views and opens the new showcase; in source, not published |
+| 2026-12-27 | 🔵 **`StyleSplitColoursAndType` filed from kol-monitor**: split the style into colours and type |
+| 2026-12-27 | 🔵 **`RailSwitcherFocusRingClipped` filed from kol-monitor**: the switcher's focus ring is cut at the sides |
+| 2026-12-27 | 🔵 **`RailRackWithoutView` filed from kol-monitor**: leave the View section out of RailRack |
+| 2026-12-27 | 🔵 **`PatchTableRowActionOverlap` filed from kol-monitor**; `RailRackWithoutView` widened: the app owns which sections its Rails hold |
+| 2026-12-27 | 🔵 **`FloatingPartsWithGrip` filed from kol-monitor**: a visible resize grip, and OutputFrame and FpsChip movable |
+| 2026-12-27 | 🔵 **`ModuleFaceSliderTracksAndLabelGap` filed from kol-monitor**: sequencer and console sliders in outline, the gap under icon buttons |
+| 2026-12-27 | 🔵 **`ShowcaseCliTab` filed by the user here**: a CLI tab in the showcase for pulse and a shell database viewer; a later session |
+| 2026-12-26 | 🔵 **`RenderCheckIsRed` filed from kol-ds-ui**: the render check is red and never opens the new showcase |
+| 2026-12-26 | 🟢 **`MagnetoFaceLostTooltips` closed**: kol-hardware 0.16.0; receipt returned to kol-monitor |
+| 2026-12-26 | 🟢 **`SlitEchoScreenPushesJackRow` closed**: kol-hardware 0.16.0; receipt returned to kol-monitor |
+| 2026-12-26 | 🟢 **`OutputFrameAndToolDockFromKol` closed**: kol-shell 0.182.0, kol-theme 0.307.0; receipt returned to kol-monitor |
+| 2026-12-26 | 🟢 **`ChassisPartGapsFromMonitor` closed**: kol-component 0.466.0; receipt returned to kol-monitor |
+| 2026-12-26 | 🟢 **`MonitorMiddleHits` closed**: kol-hardware 0.16.0, kol-component 0.466.0, kol-theme 0.307.0; receipt returned to kol-monitor |
+| 2026-12-26 | 🟢 **`MonitorOnTheChassisDocs` closed**: docs only, beside kol-hardware 0.16.0; receipt returned to kol-monitor |
+| 2026-12-26 | 🟢 **`WindowSignInPasswordInClear` closed**: kol-shell 0.182.0; receipt returned to kol-monitor |
+| 2026-12-26 | 🟠 **`WindowSignInPasswordInClear` addressed**: `type: 'password'` reaches the field, a password input with its eye |
 | 2026-12-25 | ⚫ **`KolRelease1217-atlas`, `SignInProtocol-atlas` and `OldNamesIconMenuRow-atlas` returned retired from kol-atlas**: user ruling, Atlas is frozen on its pinned KOL packages; 📌 take it off the consumer list |
 | 2026-12-25 | 🔵 **`CatalogPageBrowserToCatalogFrame` filed to kol-fxr**: CatalogPage lost `browser`; its Home and Library move to CatalogFrame |
 | 2026-12-25 | 🔵 **`TabsRowStackedLeaves` filed to kol-monitor**: TabsRow lost its stacked look; one dev page shows it |
@@ -1182,3 +1208,28 @@ Verified from the published tarball, not the version doc: npm was serving 200 on
 | 2026-12-21 | **`KolPulse` closed** → **kol-pulse@0.1.0**. New package @kolkrabbi/kol-pulse 0.1.0: npx @kolkrabbi/kol-pulse draws the studio's live numbers with the Python version's sections (banner in TG Gullhamrar 8 with the hatch shadow when the rows allow, now, sparklines kept per host in ~/.cache/kol-pulse/<host>.json, apps as bars, deploys from 90 columns). --url/KOL_PULSE_URL, --key/KOL_PULSE_KEY as a Bearer token, --name, --once. A 401 or 403 prints 'that key is not valid' and exits 1. q, Ctrl+C and a crash restore the terminal (checked under a pty). Node only, its one dependency kol-terminal 0.3.1, which now exports /cells and /figlet and has kol-theme as an optional peer; npx from an empty folder works. |
 | 2026-12-21 | **`WindowNewPerKind` closed** → **kol-component@0.462.1**. WindowNew takes transparent: false on a kind: the Transparent background row is not drawn for it and onCreate gets transparent: false; other kinds unchanged. Published in kol-component 0.462.1. |
 | 2026-12-23 | **`FigmaLibraryForFxrScreens` closed** → **library--kol-ds-ui@2026-12-23**. All parts and variants in this ticket are built in the KOL Figma library from the code, audited clean, and published by him 2026-12-23. Assemble fxr's screens from library instances. |
+| 2026-12-26 | 🔵 **`CoreLacksAppAndUiType`** filed from kol-monitor: `kol-core.css` imports the app and UI type classes |
+| 2026-12-26 | 🟢 **`CoreLacksAppAndUiType` closed** → **kol-theme 0.306.3**: `core` imports the app and UI type classes, held by `validate:core-imports`; receipt returned to kol-monitor |
+| 2026-12-26 | 🔵 **`MagnetoFaceLostTooltips`** filed from kol-monitor: `ModuleMagneto` lacks the three hover hints the rack's panel had |
+| 2026-12-26 | 🔵 **`SlitEchoScreenPushesJackRow`** filed from kol-monitor: the Slit-Echo face's canvas needs `minHeight: 0` |
+| 2026-12-26 | 🔵 **`OutputFrameAndToolDockFromKol`** filed from kol-monitor: the output frame and the tool dock are chrome and should ship from KOL |
+| 2026-12-26 | 🟠 **`MagnetoFaceLostTooltips` addressed**: the three Tooltips are back on the Magneto face; in source, awaiting publish |
+| 2026-12-26 | 🟠 **`SlitEchoScreenPushesJackRow` addressed**: the Slit-Echo canvas has `minHeight: 0`; in source, awaiting publish |
+| 2026-12-26 | 🟠 **`OutputFrameAndToolDockFromKol` addressed**: `OutputFrame` in kol-shell; the dock is `ToolRail`, whose action tools now take `lit`; in source, awaiting publish. Looked at on its showcase page in dark and light: at 390 by 844 the frame is 120 by 67.5, 8 from the right and the foot; at 1280 by 900 it is 200 by 112.5, 16 from both; a press brings the source into view at both sizes. Fixed in that look: the shadow is `--kol-shadow-float`, and the example's stage fits its preview (224 high, was 320 and ran under the code) |
+| 2026-12-26 | 🔵 **`MonitorOnTheChassisDocs`** filed from kol-monitor: kol-monitor stands on the Chassis and needs its page in `09-apps` and its column in the Chassis table |
+| 2026-12-26 | 🔵 **`MonitorMiddleHits`** filed from kol-monitor: the middle check counts 140 hits in kol-monitor; the field's outline parts and the other looks need a home in KOL |
+| 2026-12-26 | 🔵 **`ChassisPartGapsFromMonitor`** filed from kol-monitor: `RailFile` has no pictures section; `RailModules` takes no drag and cannot hide its Edit tab |
+| 2026-12-26 | 🟠 **`MonitorOnTheChassisDocs` addressed**: `09-apps/06-monitor` has an index and one page with the 8 app page sections and 2 pictures, its row in `09-apps/INDEX.md` names 8 places, and the regions table in `29-chassis.md` has a Monitor column filled on all 13 regions; every vault link resolves |
+| 2026-12-26 | 🟠 **`MonitorMiddleHits` addressed**: dev pages are out of the count (decided for review), so 52 hits count and 88 do not; the entry's 72 and 68 read the counter's lines, its total is 140. New in kol-hardware: `ModuleFrame variant="outline"`, `ModuleBody`, `ModuleUnit`, `Bezel`, `BezelClock`; `EditorShell docked` takes `canvasBg`. 42 of the 52 have a KOL part, 4 are in a rail no screen opens, 6 are the app's; the table is in `05-the-middle.md`. The case part already ships as `RackCase`. In source, awaiting publish |
+| 2026-12-26 | 🟠 **`ChassisPartGapsFromMonitor` addressed**: `RailFile` draws the Cover row 0 times without `onCover` and once with it, and takes `images`, `onImages`, `onCover(src)` and `onBack(src)`; `RailModules` takes `tabs` (Edit left out: 2 tabs) and `draggable` (a dropped LFO row reads `lfo` under `MODULE_DRAG`); in source, awaiting publish |
+| 2026-12-27 | 🟢 **`RailSwitcherFocusRingClipped` closed** → **kol-component 0.467.0, kol-framework 0.93.0, kol-shell 0.183.0**: `RailSwitcher`'s focus ring was cut at the sides; receipt returned to kol-monitor |
+| 2026-12-27 | 🟢 **`RailRackWithoutView` closed** → **kol-component 0.467.0**: an app sets which sections its Rails hold; receipt returned to kol-monitor |
+| 2026-12-27 | 🟢 **`PatchTableRowActionOverlap` closed** → **kol-component 0.467.0**: a cable row's highlight and its remove button overlapped; receipt returned to kol-monitor |
+| 2026-12-27 | 🟢 **`FloatingPartsWithGrip` closed** → **kol-component 0.467.0, kol-shell 0.183.0, kol-hardware 0.17.0**: `OutputFrame` and `FpsChip` move, and a resize has a visible grip; receipt returned to kol-monitor |
+| 2026-12-27 | 🟢 **`ModuleFaceSliderTracksAndLabelGap` closed** → **kol-hardware 0.17.0, kol-component 0.467.0, kol-theme 0.308.0**: the word under an icon button touched the button; receipt returned to kol-monitor |
+| 2026-12-27 | 🟢 **`StyleSplitColoursAndType` closed** → **kol-shell 0.183.0, kol-theme 0.308.0**: the colours are a choice apart from the style; receipt returned to kol-monitor |
+| 2026-12-27 | 🔵 **`ChessAppFromKol` filed to kol-chess**: replace its app with `apps/chess`; kol-database 0.1.0 published for it |
+| 2026-12-27 | **`ChessAppFromKol` and `KolRelease1217-chess` taken back out of kol-chess on the user's word**: both kept in `_local/retired/376-chess-repo-tickets/` |
+| 2026-12-28 | 🟢 **`DocsArticleRailsControlled` closed** → **kol-shell 0.186.0**: `DocsArticle`: the app holds its rails and its folders; receipt returned to kol-monitor |
+| 2026-12-28 | 🟢 **`FileTableColumnsAsData` closed** → **kol-component 0.470.0**: `FileTable`: its columns as data, and Active in file drawn; receipt returned to kol-monitor |
+| 2026-12-28 | 🟢 **`FloatingResizeFromEdges` closed** → **kol-component 0.470.0, kol-shell 0.186.0**: a floating frame resizes from any edge or corner, with no grip; receipt returned to kol-monitor |

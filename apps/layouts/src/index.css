@@ -7,12 +7,9 @@
 @source "../node_modules/@kolkrabbi/kol-styleguide/src";
 @source "../node_modules/@kolkrabbi/kol-workshop/src";
 @source "../node_modules/@kolkrabbi/kol-content/src";
-@source "../node_modules/@kolkrabbi/kol-chess/src";
 @source "../node_modules/@kolkrabbi/kol-dashboards/src";
 @source "../node_modules/@kolkrabbi/kol-notes/src";
 @source "../node_modules/media-fixture/src";
-@source "../../../showcase/src/previews";
-@source "../../../showcase/src/lib";
 
 @import "@kolkrabbi/kol-theme";
 @import "@kolkrabbi/kol-theme/kol-type-roles.css";

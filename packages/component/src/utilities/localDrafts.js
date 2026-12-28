@@ -1,12 +1,12 @@
 /**
- * localDrafts — a text file's unsaved edit, in BROWSER memory (media D1 plan v2, user ruling
+ * localDrafts: a text file's unsaved edit, in BROWSER memory (media D1 plan v2, user ruling
  * 2026-09-26: "draft saves can rely on browser memory … only what's needed goes to D1"). A draft is
  * work in progress on one device; the database holds what must outlive the device. So the DS keeps
  * drafts itself, keyed by bucket + file key, and no client needs a draft verb.
  *
  * Every write announces itself on `window` (`kol-media-drafts`), so a list elsewhere on the page
  * (a Home shelf, the "unsaved draft" mark) re-reads without prop drilling. Storage can be missing
- * or full (private mode, a quota) — every call degrades to "no draft", never to a throw.
+ * or full (private mode, a quota): every call degrades to "no draft", never to a throw.
  */
 const PREFIX = 'kol-media-draft:'
 const EVENT = 'kol-media-drafts'
@@ -26,7 +26,7 @@ export function writeDraft(bucket, key, text) {
 export function clearDraft(bucket, key) {
   try { store()?.removeItem(k(bucket, key)); announce() } catch {   }
 }
-/** every draft in a bucket, newest first — `[{ key, at, size }]` */
+/** every draft in a bucket, newest first: `[{ key, at, size }]` */
 export function listDrafts(bucket) {
   const s = store()
   if (!s) return []

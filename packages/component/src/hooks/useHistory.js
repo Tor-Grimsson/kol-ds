@@ -1,19 +1,19 @@
 import { useCallback, useRef, useState } from 'react'
 
 /**
- * useHistory — undo/redo over a value the CONSUMER owns, with transactions.
+ * useHistory: undo/redo over a value the CONSUMER owns, with transactions.
  *
  * Packaged 2026-09-04 (`export-and-history-want-packaging`, kol-fxr for
  * kol-client-olina, who had copied it on our advice and came back asking for
  * it by name). **Generic over the value, deliberately**: one editor's snapshot
  * is `{ slides, active, selectedIds }`, another's is compose state. The
- * consumer's words, and they are right — *if it knows about layers it stops
+ * consumer's words, and they are right, *if it knows about layers it stops
  * being reusable*. Nothing here inspects what it stores.
  *
  * TWO THINGS MAKE IT WORTH PACKAGING, and both are behaviour rather than code:
  *
  * 1. **Selection rides INSIDE the snapshot.** Undo restores what was selected,
- *    not only what was drawn — so put the selection in the value. An undo that
+ *    not only what was drawn: so put the selection in the value. An undo that
  *    redraws the old shape but leaves a stale selection is the version everyone
  *    writes first and nobody wants.
  * 2. **A drag is ONE entry.** `begin()` before a gesture and `end()` after it:
@@ -21,7 +21,7 @@ import { useCallback, useRef, useState } from 'react'
  *    pushes once. Without it a pointer-move drag floods the stack.
  *
  * ⚠ **NEVER PUSH INSIDE A `setState` UPDATER.** React StrictMode invokes
- * updaters twice, so every entry doubles — silently, in dev only, and it looks
+ * updaters twice, so every entry doubles: silently, in dev only, and it looks
  * like undo "skipping". The next value is computed against a ref here, outside
  * the updater, which is what makes that impossible rather than merely avoided.
  *

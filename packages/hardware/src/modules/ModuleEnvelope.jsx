@@ -3,7 +3,7 @@ import LabeledJack from '../indicators/LabeledJack.jsx'
 import { ModuleKnob } from './ModuleGeneratorsParts.jsx'
 
 /**
- * ModuleEnvelope — The body of the Envelope module. Cycle and trigger on top, the A, D, S and R knobs, the gate input
+ * ModuleEnvelope: The body of the Envelope module. Cycle and trigger on top, the A, D, S and R knobs, the gate input
  * and the output.
  *
  * @param {ElementType} jack  the consumer's wired jack (default the presentational `JackSocket`)

@@ -3,7 +3,7 @@ import useEmblaCarousel from 'embla-carousel-react'
 import Button from '../atoms/Button.jsx'
 
 /**
- * Carousel — A row of slides to drag or step. A row of slides that you drag or step through with two arrows.
+ * Carousel: A row of slides to drag or step. A row of slides that you drag or step through with two arrows.
  *
  * @param {ReactNode}                children          the slides, one per child
  * @param {string}                   [slideClassName]  classes on every slide, such as a width: `w-full` for one at a time, `w-1/3` for three

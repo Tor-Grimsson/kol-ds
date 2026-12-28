@@ -1,6 +1,6 @@
 /**
- * markdownToHtml — a small, escape-first markdown → HTML renderer for
- * `.kol-prose` (KindPreviewMarkdown, kol-r2b2 2026-08-27 — user: "why is it not
+ * markdownToHtml: a small, escape-first markdown → HTML renderer for
+ * `.kol-prose` (KindPreviewMarkdown, kol-r2b2 2026-08-27, user: "why is it not
  * rendering in preview using kol-prose?"). No dependency: the theme's prose CSS
  * styles bare tags, so bare tags are what this emits. Covers headings,
  * paragraphs, bold / italic / inline code, links and images, bullet and

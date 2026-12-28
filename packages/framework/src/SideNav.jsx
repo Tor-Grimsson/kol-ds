@@ -3,9 +3,9 @@ import { NavRail } from '@kolkrabbi/kol-component'
 import ThemeToggle from './ThemeToggle.jsx'
 
 /**
- * SideNav — The grouped navigation rail. `NavRail variant="site"` under its old name (2026-10-22, the one nav rail).
+ * SideNav: The grouped navigation rail. `NavRail variant="site"` under its old name (2026-10-22, the one nav rail).
  *
- * @deprecated — use `NavRail variant="site"` from `@kolkrabbi/kol-component`. This name is on the
+ * @deprecated: use `NavRail variant="site"` from `@kolkrabbi/kol-component`. This name is on the
  * retirement ledger; it stays so every site keeps resolving.
  *
  * The drawing moved to kol-component class-for-class (`organisms/NavRailSite.jsx`; the 479-line
@@ -13,7 +13,7 @@ import ThemeToggle from './ThemeToggle.jsx'
  * kol-component cannot carry them: the ROUTER read and the THEME TOGGLE.
  *
  * Router: without `currentPath` this reads react-router (`useLocation`) and navigates with
- * `useNavigate` — the NavLink rail it always was, `onNavigate(event, to)` still called first. With
+ * `useNavigate`: the NavLink rail it always was, `onNavigate(event, to)` still called first. With
  * `currentPath` the router is never touched (kol-shell's agnostic contract).
  *
  * Theme: `themeToggle` (default `true`) renders kol-framework's `ThemeToggle` in the rail's slot;

@@ -22,22 +22,22 @@ related:
 
 # App adoption
 
-How a tool with a hand-rolled rail takes the app frame as the DS ships it after 2026-10-24 — kol-shell's `AppShell` for its own layout, so its rail, its phone mode, its keys and its page scaffold are `apps/shell`'s. A consumer never picks a rail; it picks a frame. Two exist: `SiteLayout` from kol-framework ([[08-site-adoption|Site adoption]]) and `AppShell` from kol-shell (this page). The Hub and the Studio are this frame plus a preset set and run [[06-studio-adoption|Studio adoption]] instead.
+How a tool with a hand-rolled rail takes the app frame as the DS ships it after 2026-10-24: kol-shell's `AppShell` for its own layout, so its rail, its phone mode, its keys and its page scaffold are `apps/shell`'s. A consumer never picks a rail; it picks a frame. Two exist: `SiteLayout` from kol-framework ([[08-site-adoption|Site adoption]]) and `AppShell` from kol-shell (this page). The Hub and the Studio are this frame plus a preset set and run [[06-studio-adoption|Studio adoption]] instead.
 
 | Step | What it closes | The reference |
 |---|---|---|
-| 1 | the bump | — |
+| 1 | the bump | none |
 | 2 | the frame: `AppShell` replaces the repo's layout root | `apps/shell/src/App.jsx` AppRail |
 | 3 | the rows: items, sections, the foot | `apps/shell/src/App.jsx` PAGES and SETTINGS |
 | 4 | the pages on `PageShell` | `apps/shell/src/App.jsx` Page |
-| 5 | what leaves | — |
+| 5 | what leaves | none |
 | 6 | verification | `pnpm validate:render` on `shell` |
 
 ## 0. Prerequisites
 
-- The DS wave is live on the registry: `@kolkrabbi/kol-shell` ≥0.78.1 and what it peers on — `@kolkrabbi/kol-component` ≥0.296.0, `@kolkrabbi/kol-framework` ≥0.53.0, `@kolkrabbi/kol-theme` ≥0.184.0, `@kolkrabbi/kol-icons` ≥0.16.0. Check with `curl -s https://registry.npmjs.org/@kolkrabbi/kol-shell | jq .\"dist-tags\"`.
+- The DS wave is live on the registry: `@kolkrabbi/kol-shell` ≥0.78.1 and what it peers on, `@kolkrabbi/kol-component` ≥0.296.0, `@kolkrabbi/kol-framework` ≥0.53.0, `@kolkrabbi/kol-theme` ≥0.184.0, `@kolkrabbi/kol-icons` ≥0.16.0. Check with `curl -s https://registry.npmjs.org/@kolkrabbi/kol-shell | jq .\"dist-tags\"`.
 - The repo runs Vite with Tailwind v4, the cascade order and the `@source` lines of the consumer contract; `@source "../node_modules/@kolkrabbi/kol-shell/src"` is among them, or the rail renders unstyled.
-- The repo is a tool on the app rail — not a Hub, not a Studio app, not a site.
+- The repo is a tool on the app rail, not a Hub, not a Studio app, not a site.
 
 ## 1. Bump
 
@@ -45,38 +45,38 @@ How a tool with a hand-rolled rail takes the app frame as the DS ships it after 
 /bump
 ```
 
-Then `/scan` reads clean. kol-shell peers on kol-framework (it draws the theme toggle itself) — a repo without `@kolkrabbi/kol-framework` installs it.
+Then `/scan` reads clean. kol-shell peers on kol-framework (it draws the theme toggle itself): a repo without `@kolkrabbi/kol-framework` installs it.
 
 ## 2. The frame
 
-Mount `<AppShell>` as the layout root with the router's element as its children, and wire `currentPath` and `onNavigate` from the router at the call site — the shell is router-agnostic and never navigates on its own. The repo's own layout root (`AppLayout.jsx`, `Shell.jsx`, whatever it is called) goes to `_tmp/<date>-app-frame/`.
+Mount `<AppShell>` as the layout root with the router's element as its children, and wire `currentPath` and `onNavigate` from the router at the call site: the shell is router-agnostic and never navigates on its own. The repo's own layout root (`AppLayout.jsx`, `Shell.jsx`, whatever it is called) goes to `_tmp/<date>-app-frame/`.
 
 What a plain app passes, and nothing else:
 
 | Prop | Pass | Why |
 |---|---|---|
-| `items` · `bottomItems` · `logomark` | the rows of step 3 | the rail's content |
-| `currentPath` · `onNavigate` | the router's | every click, the mark included, goes through the app |
+| `items`, `bottomItems`, `logomark` | the rows of step 3 | the rail's content |
+| `currentPath`, `onNavigate` | the router's | every click, the mark included, goes through the app |
 | `rail` | nothing | `app` is the default, and `railSections` is the preset's (`enter`) |
-| `touch` | `"bar"` | below 768 the rail becomes the bottom bar — five destinations, else four and More. `pill` floats the bar over the page, `drawer` is the hamburger; the reference's is `bar` |
+| `touch` | `"bar"` | below 768 the rail becomes the bottom bar: five destinations, else four and More. `pill` floats the bar over the page, `drawer` is the hamburger; the reference's is `bar` |
 | `masthead` | `"display"` or `"mono"` | one voice for every title inside. No default: unset, each page keeps its own props |
 | `pageWash` | `'var(--kol-fg-02)'` or nothing | `PageShell` paints it over the shell's primary back; unset, the page is the back |
 | `navKeys` | `true` | ⌥1…9 walk the rail's rows in the order on screen, the mark first |
 | `railKeys` | nothing | on by default: `\` expands ↔ collapses the rail, `⇧\` hides ↔ shows it; the rail returns on every route change. `railToggleKey` is the old alias for `hide` |
-| `settingsPath` · `settingsKey` | `'/settings'` · `','` | the settings row and the key toggle — pressed on the page, they return you where you were |
+| `settingsPath`, `settingsKey` | `'/settings'`, `','` | the settings row and the key toggle: pressed on the page, they return you where you were |
 
-`railComponent` is a seam for proving a rail change, never for keeping a fork. `drawerBelow`, `drawerOpenOn`, `barItems`, `barActions` and `barHiddenOn` stay at their defaults unless the tool owns the phone's bottom edge — then `barHiddenOn` names its paths and the bar steps aside there.
+`railComponent` is a seam for proving a rail change, never for keeping a fork. `drawerBelow`, `drawerOpenOn`, `barItems`, `barActions` and `barHiddenOn` stay at their defaults unless the tool owns the phone's bottom edge, then `barHiddenOn` names its paths and the bar steps aside there.
 
 ## 3. The rows
 
 - An item is `{ icon, path, label }`; `icon` is a kol-icons name. `bottomItems` is Settings, pinned under the rule. `logomark` is `{ svgUrl, title }`, at the top in both states, and it navigates to `/`.
-- A section is an item with `sub` rows. One rule says how it opens: a section whose rows hold sections of their own **enters** — its rows replace the list under a Back row, and Back **exits**; a section whose rows are leaves **expands** in place and **collapses**. Those are the only four words. Nothing opens on arrival.
+- A section is an item with `sub` rows. One rule says how it opens: a section whose rows hold sections of their own **enters**. Its rows replace the list under a Back row, and Back **exits**; a section whose rows are leaves **expands** in place and **collapses**. Those are the only four words. Nothing opens on arrival.
 - A section with `to` is a foldernote: its icon and label open `to`, the caret alone expands or enters.
 - The theme toggle is not a row. It lives on the settings page.
 
 ## 4. The pages
 
-- A page is `PageShell` — `mode="fixed"` for a tool (the page holds the viewport, the body flexes and scrolls), `mode="scroll"` for a document; `width="bleed"` is the app tier and the default. It pads by `--kol-shell-page-pad`, subtracts the phone bar's height and paints `pageWash`; a page root that is not `PageShell` reads `--kol-shell-page-wash` itself.
+- A page is `PageShell`: `mode="fixed"` for a tool (the page holds the viewport, the body flexes and scrolls), `mode="scroll"` for a document; `width="bleed"` is the app tier and the default. It pads by `--kol-shell-page-pad`, subtracts the phone bar's height and paints `pageWash`; a page root that is not `PageShell` reads `--kol-shell-page-wash` itself.
 - It opens with `PageHeader`, then the body. The reference's page is the whole of it:
 
 ```jsx

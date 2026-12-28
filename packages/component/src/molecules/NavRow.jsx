@@ -3,7 +3,7 @@ import { IconLoader } from '@kolkrabbi/kol-icons'
 import ButtonBase from '../atoms/ButtonBase.jsx'
 
 /**
- * NavRow — A row in a Rail that goes somewhere. A row in a Rail that takes you to a place, lit when you are there.
+ * NavRow: A row in a Rail that goes somewhere. A row in a Rail that takes you to a place, lit when you are there.
  *
  * @param {ReactNode}        label             the place's name
  * @param {string|ReactNode} [icon]            an icon by your icons' name, or your own
@@ -63,7 +63,7 @@ function Row({ as, size = 'sm', icon, iconColor, label, selected = false, lit = 
   const v = SIZE[size] ?? SIZE.sm
   return (
     <ButtonBase as={as} href={href} linkComponent={Link} disabled={disabled} {...rest} hover={!selected && (!as || rest.role === 'button')} aria-current={selected ? 'page' : undefined} onClick={onClick}
-      className={`kol-nav-row flex ${v.row} w-full min-w-0 shrink-0 items-center pr-2 text-left antialiased ${selected ? 'is-selected' : ''} ${lit && !selected ? 'is-lit' : ''} ${className}`.trim()}>
+      className={`kol-nav-row flex ${v.row} ml-[calc(var(--kol-rail-row-out,0px)*-1)] w-[calc(100%+var(--kol-rail-row-out,0px)+var(--kol-rail-row-out-end,0px))] min-w-0 shrink-0 items-center pr-2 text-left antialiased ${selected ? 'is-selected' : ''} ${lit && !selected ? 'is-lit' : ''} ${className}`.trim()}>
       {icon && typeof icon !== 'string' ? icon : icon && /^chevrons?-/.test(icon) ? <span className="flex shrink-0 items-center justify-center" style={{ width: v.icon, height: v.icon, color: iconColor }}><IconLoader name={icon} size="var(--kol-app-chev-sm)" /></span>
         : icon && (iconColor ? <span className="flex" style={{ color: iconColor }}><IconLoader name={icon} size={v.icon} /></span> : <IconLoader name={icon} size={v.icon} />)}
       <span className="min-w-0 flex-1 truncate">{label}</span>

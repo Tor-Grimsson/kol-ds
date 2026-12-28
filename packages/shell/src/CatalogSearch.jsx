@@ -1,12 +1,12 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { Button, ContentCard, MenuDropdown, Menu, Table, TabsRow, Tooltip } from '@kolkrabbi/kol-component'
+import { Button, ContentCard, MenuDropdown, Menu, MenuFilter, Table, TabsRow, Tooltip } from '@kolkrabbi/kol-component'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import CatalogGrid from './CatalogGrid.jsx'
 import { BrowseControls } from './BrowseControls.jsx'
 
 /* taxonomy-ok: organism, a whole page's content: the results of a search with its tabs, filters, order and listing */
 /**
- * CatalogSearch — The results of a search. the results view every app's search opens (plan-2026-12-15-one-search 3.2,
+ * CatalogSearch: The results of a search. the results view every app's search opens (plan-2026-12-15-one-search 3.2,
  * after Figma's): under the host's top bar, a row of tabs with their counts at the left and the filters, the order and grid or
  * list at the right, then the listing. In a place searched alone (`scopeLabel`) a sentence above says so, with the press
  * that widens the search to everything. It sits where a listing does, in a `CatalogFrame`.
@@ -22,6 +22,8 @@ import { BrowseControls } from './BrowseControls.jsx'
  * @param {Array}     [related]   `[{ id, label, icon, onClick }]`, places next to the results, as links over the tabs
  * @param {string}    [relatedLabel='Related']
  * @param {'grid'|'list'} [defaultView='grid']  until the address names one
+ * @param {boolean}   [stacked=false]  the grid's cards one a line, for a card as wide as the listing
+ * @param {boolean}   [foldFilters=false]  every filter in one Filter button (`MenuFilter`), each opening its own list
  * @param {boolean}   [flow=false]  no scroller of its own: the page scrolls (a docs page)
  *
  * The rows are drawn a screenful at a time as the listing is scrolled. Filters that do not fit the row fold into one
@@ -35,13 +37,23 @@ function FilterMenu({ filter, anchor, onClose }) {
   return <Menu anchor={anchor} open onClose={onClose} aria-label={filter.label} minWidth={200} onSelect={(r) => r.run?.()} groups={groups} {...rest} />
 }
 
-function Filters({ filters, room }) {
+function Filters({ filters, room, onClear }) {
   const fold = useRef(null)
   const [open, setOpen] = useState(null)
   const shown = filters.length <= room ? filters : filters.slice(0, Math.max(0, room - 1))
   const folded = filters.slice(shown.length)
   const on = folded.filter((f) => f.on).length
   const inside = folded.find((f) => f.id === open)
+  if (room === 0) return (
+    <>
+      <span ref={fold} className="inline-flex" data-search-filters-fold>
+        <MenuFilter groups={filters.map((f) => ({ key: f.id, label: f.label }))} onPick={({ group }) => setOpen(group)}
+          active={filters.filter((f) => f.on).map((f) => ({ key: f.id, group: f.id, label: `${f.label}: ${f.value}` }))}
+          onRemove={(a) => filters.find((f) => f.id === a.key).menu().groups[0][0].run()} onClear={onClear} />
+      </span>
+      {inside && <FilterMenu filter={inside} anchor={fold} onClose={() => setOpen(null)} />}
+    </>
+  )
   return (
     <>
       {shown.map((f) => (
@@ -71,7 +83,7 @@ export default function CatalogSearch({
   query = '', scopeLabel, onWiden, tabs = [], tab, onTab, filters = [], onClearFilters, sorts = [], sort, dir, onSort, view, onView,
   items = [], hits = [], status = 'ready', onRetry, marks, // eslint-disable-line no-unused-vars
   card = (item) => <ContentCard file={{ id: item.id, name: item.title, icon: item.icon }} meta={<span>{item.description ?? item.date}</span>} onOpen={() => onOpen?.(item)} />,
-  columns = DEFAULT_COLUMNS, rowHref, linkComponent, onOpen, listing, related = [], relatedLabel = 'Related', defaultView = 'grid', flow = false, className = '',
+  columns = DEFAULT_COLUMNS, rowHref, linkComponent, onOpen, listing, related = [], relatedLabel = 'Related', defaultView = 'grid', stacked = false, foldFilters = false, flow = false, className = '',
 }) {
   const head = useRef(null)
   const [room, setRoom] = useState(filters.length)
@@ -84,6 +96,10 @@ export default function CatalogSearch({
   }, [query, scopeLabel, flow])
   useEffect(() => {
     if (drawn >= items.length) return undefined
+    let box = head.current?.parentElement
+    while (box && !/auto|scroll/.test(getComputedStyle(box).overflowY)) box = box.parentElement
+    box ??= document.scrollingElement
+    if (flow && box.scrollHeight - box.scrollTop - box.clientHeight < 1200) { setDrawn((n) => n + PAGE); return undefined }
     const onScroll = (e) => {
       const el = e.target === document ? document.scrollingElement : e.target
       if (el.contains?.(head.current?.parentElement) || head.current?.parentElement?.contains(el)) {
@@ -92,7 +108,7 @@ export default function CatalogSearch({
     }
     window.addEventListener('scroll', onScroll, true)
     return () => window.removeEventListener('scroll', onScroll, true)
-  }, [drawn, items.length])
+  }, [drawn, items.length, flow])
   useLayoutEffect(() => {
     const el = head.current
     if (!el) return undefined
@@ -139,7 +155,7 @@ export default function CatalogSearch({
             : <span className="kol-ui-help text-oq-64" role="status">{`${tabs[0]?.count ?? items.length}${tabs[0]?.more ? '+' : ''} ${(tabs[0]?.count ?? items.length) === 1 ? 'result' : 'results'}`}</span>}
         </div>
         <div className="flex min-w-0 shrink-0 items-center gap-2 max-md:flex-wrap">
-          {filters.length > 0 && <Filters filters={filters} room={room} />}
+          {filters.length > 0 && <Filters filters={filters} room={foldFilters ? 0 : room} onClear={onClearFilters} />}
           <BrowseControls view={shownView} onView={listing ? undefined : onView}
             sort={sorts.length > 1 ? {
               value: now?.value, options: sorts.map((s) => ({ value: s.value, label: s.label })), dir,
@@ -165,7 +181,7 @@ export default function CatalogSearch({
         <div className={`${flow ? 'pt-6' : 'flex min-h-0 flex-1 flex-col max-md:flex-none'} transition-opacity ${status === 'loading' ? 'opacity-50' : ''}`} data-search-listing>
           {listing ? listing(slice, hits.slice(0, drawn))
             : shownView === 'grid'
-              ? <CatalogGrid browser>{slice.map((item, i) => <div key={item.id}>{card(item, hits[i])}</div>)}</CatalogGrid>
+              ? <CatalogGrid browser stacked={stacked}>{slice.map((item, i) => <div key={item.id}>{card(item, hits[i])}</div>)}</CatalogGrid>
               : <Table variant="list" linkComponent={linkComponent} rows={slice} rowHref={rowHref} onOpen={onOpen} columns={cols} sort={sort} dir={dir} onSort={(id) => onSort(id)} className="px-[34px] max-md:px-4" />}
         </div>
       )}

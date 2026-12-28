@@ -7,7 +7,7 @@ import { MobileAnnouncementCard } from '@kolkrabbi/kol-component'
 
 gsap.registerPlugin(Draggable, InertiaPlugin)
 
-/* taxonomy-ok: organism — a whole looping row of cards */
+/* taxonomy-ok: organism, a whole looping row of cards */
 
 const PHONE_H = () => Math.round(window.innerHeight * 0.72)
 const widthOf = (large, desk) => (desk ? Math.round(Math.min(640, window.innerHeight * 0.62)) : large ? Math.round((PHONE_H() - 73) * 390 / 844 + 32) : 200)

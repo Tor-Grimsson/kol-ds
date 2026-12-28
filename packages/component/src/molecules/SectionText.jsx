@@ -1,55 +1,55 @@
 import IconGlyph from '../utilities/IconGlyph.jsx'
 /**
- * SectionText — The label, headline and body block. the ruled text block of the SECTION family (SectionSet,
+ * SectionText: The label, headline and body block. the ruled text block of the SECTION family (SectionSet,
  * kol-website 2026-08-26): label · headline · body · actions, every slot
- * opt-in — an omitted slot renders nothing. The section-tier twin of
+ * opt-in: an omitted slot renders nothing. The section-tier twin of
  * ContentText: the card family solved "every organism types its own kicker /
  * heading / body by hand" on 2026-08-15, and the sections had the same
- * disease — zero shared text primitive across hero, split, cards band, CTA.
+ * disease: zero shared text primitive across hero, split, cards band, CTA.
  *
  * Type by ROLE, never a threaded class (DS ruling 2026-08-15): `headlineSize`
  * picks one type class for the headline. `pull` is the split's display pull
  * (`.kol-section-text-pull`, the old `.kol-feature-split-pull`).
  *
  * Every default class is a SEAM (the ContentText pattern): pass `labelClass`
- * / `bodyClass` / `actionsClass` to replace the string whole — that is how
+ * / `bodyClass` / `actionsClass` to replace the string whole: that is how
  * SectionHero's eyebrow and SectionCta's rows wear their own voices on the
  * same anatomy. THE LABEL IS UPPERCASE BY ROLE (user ruling 2026-08-26):
  * an eyebrow is caps by design language, so the span carries
  * `.kol-section-text-eyebrow`; headline, body and actions render as authored.
  *
- * @param {ReactNode} eyebrow      the eyebrow — THE EYEBROW HAS ONE NAME (2026-08-27); `label` is its alias
+ * @param {ReactNode} eyebrow      the eyebrow: THE EYEBROW HAS ONE NAME (2026-08-27); `label` is its alias
  * @param {ReactNode} headline     the heading
  * @param {'pull'|'display-01'|'display-02'|'display-03'|'display-04'|'heading-01'|'heading-02'|'heading-03'|'heading-04'|'heading-05'} [headlineSize='heading-02']
  * @param {string}    [headlineAs='h2']  element for the headline
- * @param {'auto'|'upper'} [headlineCase='auto']  `upper` = the caps role (`.kol-section-text-caps`) —
+ * @param {'auto'|'upper'} [headlineCase='auto']  `upper` = the caps role (`.kol-section-text-caps`),
  *                    a title card; the split hero sets it (SectionHeroNoOverrides, 2026-08-26:
  *                    a ROLE on the molecule, never a hero-side class)
  * @param {ReactNode} body         lede / paragraph(s)
  * @param {ReactNode} actions      row of Buttons / links / Tags
- * @param {'inline'|'below'|'head'} actionsPlacement  where the cluster sits — a level's default; `head` puts it on the headline's row whatever the body
+ * @param {'inline'|'below'|'head'} actionsPlacement  where the cluster sits: a level's default; `head` puts it on the headline's row whatever the body
  * @param {'start'|'center'} [align='start']  text-align + item alignment
  * @param {string}    [gap='gap-4']  inner rhythm (a Tailwind gap step)
  * @param {ReactNode} children     extra slots rendered between body and actions
  *                                 (the split's stats strip)
  * @param {string}    eyebrowClass (alias labelClass) · bodyClass · actionsClass  full class overrides (eyebrow default: the hero's `kol-helper-12 text-meta`)
- * @param {object}    slotClass    extra classes per slot — `{ eyebrow, headline, body, actions }` (`label` still read)
+ * @param {object}    slotClass    extra classes per slot: `{ eyebrow, headline, body, actions }` (`label` still read)
  *                                 (SectionRevealSeams, 2026-08-26: a consumer's reveal system
  *                                 stamps `reveal` on each part; nothing animates in the DS)
- * @param {object}    slotStyle    inline style per slot — `{ headline: { '--reveal-delay': '0.1s' } }`
+ * @param {object}    slotStyle    inline style per slot: `{ headline: { '--reveal-delay': '0.1s' } }`
  * @param {string}    className    extra classes on the block
- * @param {'page'|'app'|'section'|'content'|'document'} [variant]  THE HEADER VARIANTS (was `level` until 2026-10-31 — user: `variant`
+ * @param {'page'|'app'|'section'|'content'|'document'} [variant]  THE HEADER VARIANTS (was `level` until 2026-10-31, user: `variant`
  *                    is the only word for a variant; `level` stays a deprecated alias on the retirement ledger) (2026-10-22, user: *"rename PageHeader to
- *                    something that describes section text elements"* — PageHeader is now an alias of this). A
+ *                    something that describes section text elements"*: PageHeader is now an alias of this). A
  *                    level fills the role defaults; any explicit prop still wins. page = h1 display-01 over
- *                    `.kol-header-lede` — the hero; app = h1 display-01 at 46/60 over `.kol-header-lede-app`;
+ *                    `.kol-header-lede`: the hero; app = h1 display-01 at 46/60 over `.kol-header-lede-app`;
  *                    section = h2 display-03 over `.kol-header-lede-section`; content = h3 heading-04 under a
- *                    `kol-eyebrow`, over body-01 fg-64 at 64ch — a section of a page's CONTENT (a dev tab's
+ *                    `kol-eyebrow`, over body-01 fg-64 at 64ch: a section of a page's CONTENT (a dev tab's
  *                    sections, DevSectionHeader, kol-fxr); document = h1 36/1.2 bold display face over a 15/1.6 body-face lede
- *                    to 724px — a document's own page (DocumentIndex). A level sets actions inline, and the bottom rhythm
+ *                    to 724px: a document's own page (DocumentIndex). A level sets actions inline, and the bottom rhythm
  *                    to `--kol-page-header-mb` (40px; content 16px). Unset = the section family as before.
- * @param {ReactNode} media        a mark above the eyebrow (a logo, an SVG) — with a `level` only
- * @param {ReactNode} meta         a fact at the far end of the HEADLINE's row (float-everything W9 row 140, 2026-11-04 —
+ * @param {ReactNode} media        a mark above the eyebrow (a logo, an SVG), with a `level` only
+ * @param {ReactNode} meta         a fact at the far end of the HEADLINE's row (float-everything W9 row 140, 2026-11-04,
  *                    `Website traffic · kolkrabbi.io · Umami`): the source or scope, in mono on fg-64 (`kol-mono-12 text-meta`), baseline-aligned with the title. Unset, nothing
  * @param {string}    [metaClass]  the meta's class, replacing `kol-mono-12 text-meta` whole (plan-2026-12-06-folio-home W1.1)
  * @param {boolean}   [inline=false]  the numbered section head (apps/folio's, plan-2026-12-06-folio-home W1.1): the eyebrow,

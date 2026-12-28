@@ -6,7 +6,7 @@ import { ModuleKnob, ModuleFader } from './ModuleGeneratorsParts.jsx'
 const CHS = ['a', 'b', 'c', 'd']
 
 /**
- * ModuleConsole — The body of the Console module. Four channel strips (input, two sends, the level fader, on), the two
+ * ModuleConsole: The body of the Console module. Four channel strips (input, two sends, the level fader, on), the two
  * send and return pairs, the master strip, and the screen with its background, trails, pen and output.
  *
  * @param {ElementType} jack  the consumer's wired jack (default the presentational `JackSocket`)
@@ -41,7 +41,7 @@ export default function ModuleConsole({ jack, id, canvasRef, lvlA, lvlB, lvlC, l
             <ModuleKnob value={s1s[i]} onChange={setS1s[i]} label="s1" />
             <ModuleKnob value={s2s[i]} onChange={setS2s[i]} label="s2" />
             <div style={{ flex: 1, display: 'flex', alignItems: 'stretch', padding: '16px 0' }}>
-              <ModuleFader value={lvls[i]} onChange={setLvls[i]} direction="vertical" height="100%" />
+              <ModuleFader value={lvls[i]} onChange={setLvls[i]} direction="vertical" length="100%" />
             </div>
             <LedToggle value={!mutes[i]} onChange={() => setMutes[i](!mutes[i])} label="on" size="sm" />
           </div>
@@ -74,7 +74,7 @@ export default function ModuleConsole({ jack, id, canvasRef, lvlA, lvlB, lvlC, l
         <ModuleKnob value={mstS1} onChange={setMstS1} label="s1" />
         <ModuleKnob value={mstS2} onChange={setMstS2} label="s2" />
         <div style={{ flex: 1, display: 'flex', alignItems: 'stretch', padding: '16px 0' }}>
-          <ModuleFader value={masterLvl} onChange={setMasterLvl} direction="vertical" height="100%" />
+          <ModuleFader value={masterLvl} onChange={setMasterLvl} direction="vertical" length="100%" />
         </div>
         <LedToggle value={masterOn} onChange={setMasterOn} label="on" size="sm" />
       </div>

@@ -3,7 +3,7 @@ title: Folio
 type: index
 status: active
 created: 2026-12-15
-updated: 2026-12-21
+updated: 2026-12-26
 description: A library, its reader and its writer
 tags:
   - domain/compositions
@@ -12,11 +12,14 @@ tags:
 related:
   - "[[../INDEX|Apps]]"
   - "[[../../04-compositions/29-chassis|Chassis]]"
+  - "[[../../10-products/02-chassis/04-phone|Chassis on a phone]]"
 ---
 
 # Folio
 
 A library of texts, its reader and its writer.
+
+On a phone: [[../../10-products/02-chassis/04-phone|Chassis on a phone]].
 
 | Page | What it is for |
 |---|---|

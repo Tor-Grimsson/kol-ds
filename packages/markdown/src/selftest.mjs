@@ -112,7 +112,7 @@ Acceptance: both sides confirm.
 ::tab One
 ![[t.png]]
 :::
-> It didn't start out as a rebrand. — Lisa Smith
+> It didn't start out as a rebrand. ${String.fromCharCode(0x2014)} Lisa Smith
 | Item | Amount |
 |---|---:|
 | M1 | 1 |

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * parts.check.mjs — every part of his designs is on the screen (pnpm validate, gate folio-parts).
+ * parts.check.mjs: every part of his designs is on the screen (pnpm validate, gate folio-parts).
  *
  * The law: docs/documentation/09-apps/01-folio/10-design-reference.md. Each part there carries a `data-part` name in the
  * code; this opens Folio's four screens headless on the fixture corpus (apps/folio) and fails, naming the part, when one is

@@ -13,7 +13,7 @@ tags:
 related:
   - "[[../INDEX|operations]]"
   - "[[01-pipeline|the pipeline]]"
-  - "[[../04-content-pipeline/INDEX|04 — content pipeline]]"
+  - "[[../04-content-pipeline/INDEX|04: content pipeline]]"
 ---
 
 # Reference graph
@@ -24,10 +24,10 @@ which artifacts are actually load-bearing.
 
 | Doc | Covers |
 |---|---|
-| [[01-pipeline\|01 — the pipeline]] | the five stages, the derivation rule, the star scale, the canon bar, the commands, and the known limits |
+| [[01-pipeline\|01: the pipeline]] | the five stages, the derivation rule, the star scale, the canon bar, the commands, and the known limits |
 
 **Live at** `/references` (ranked nodes, filterable) and `/references/:name` (one
-node's dependents — the deletion guard). Gate: `pnpm validate:references`.
+node's dependents: the deletion guard). Gate: `pnpm validate:references`.
 
 Adopted 2026-08-01 on the user's ruling. The blueprint is humpty's
 (`kol-dumpty/humpty/docs/documentation/03-surveyor/`); this implementation is ours.

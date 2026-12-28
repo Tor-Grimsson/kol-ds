@@ -11,8 +11,7 @@ covers:
   - where each is drawn in the showcase
 sources:
   - scripts/extract-families.mjs
-  - scripts/picture-families.mjs
-  - showcase/src/nav/families.js
+  - scripts/data/nav/families.js
 tags:
   - domain/components
   - domain/taxonomy
@@ -26,200 +25,202 @@ related:
 
 The basics every family uses: buttons, fields, menus, rails, windows, layout. A part two families share is Core.
 
-190 components, 154 pictured. Default on the left, Kolbox on the right.
+192 components, 168 pictured. Default on the left, Kolbox on the right.
 
 | Component | Drawn |
 |---|---|
-| Accordion | its own preview |
-| AccordionPanel | its own preview |
-| AccountForm | its own preview |
-| ActionButton | no preview: none yet |
-| AlphaStrip | no preview: none yet |
-| AnimatedTitle | its own preview |
-| AppItemMenuProvider | no preview: a context — it draws nothing; the `app` card and row open its menu, shown in the CatalogPage preview (`app` variant, 2026-10-23) |
-| AppStudio | its own preview |
-| AsciiCursor | its own preview |
-| AssetGrid | its own preview |
-| AssetPlaceholder | its own preview |
-| BackgroundVideo | its own preview |
-| Badge | its own preview |
-| ButtonGroup | its own preview |
-| CanvasFrame | drawn in CanvasEditor's preview |
-| CatalogGrid | no preview: rendered in the CatalogPage and StudioCreate previews — the grid both pages draw their cards and rows on (2026-10-23) |
-| CodeBlock | its own preview |
-| CodeCell | its own preview |
-| CollectionTable | its own preview |
-| ColorInputRow | its own preview |
-| ColorRamp | its own preview |
-| ConstructionAnchor | drawn in ConstructionForm's preview |
-| ConstructionDimension | drawn in ConstructionForm's preview |
-| ConstructionForm | its own preview |
-| ConstructionFrameLine | drawn in ConstructionForm's preview |
-| ConstructionScale | drawn in ConstructionForm's preview |
-| ConstructionUnitBlock | drawn in ConstructionForm's preview |
-| ContentCard | its own preview |
-| ContentCollection | its own preview |
-| ContentMedia | its own preview |
-| ContentRow | its own preview |
-| ContentText | its own preview |
-| ContextMenu | its own preview |
-| CopyButton | no preview: none yet |
-| CropOverlay | no preview: editing chrome over a consumer photo layer — packages/design-editor runs it on real layers (2026-09-03 ruling) |
-| Divider | its own preview |
-| DividerLabel | its own preview |
-| DropdownStepper | no preview: none yet |
-| EmptyState | its own preview |
-| FieldPair | its own preview |
-| Figure | its own preview |
-| FileIcon | its own preview |
-| FindBar | its own preview |
-| FlipCard | its own preview |
-| FloatActionMenu | its own preview |
-| FolderCard | its own preview |
-| FpsChip | its own preview |
-| HubSettingsRail | its own preview |
-| HueStrip | no preview: none yet |
-| IconLoader | its own preview |
-| IconPlate | its own preview |
-| InTooltip | its own preview |
-| InputMode | no preview: none yet |
-| InputSuggest | its own preview |
-| Kbd | its own preview |
-| KbdKeys | drawn in Kbd's preview |
-| KeylineGuide | drawn in IconPlate's preview |
-| LabeledControl | its own preview |
-| LabeledControlSection | its own preview |
-| LayerRow | its own preview |
-| LeftRail | no preview: the editor's Pages and Layers rail over the app's pages, layer tree, find and inserts; seen in kol-fxr's editor (2026-12-09) |
-| Link | no preview: none yet |
-| LinkPreview | its own preview |
-| Menu | its own preview |
-| MenuDatePicker | no preview: none yet |
-| MenuFilter | its own preview |
-| MenuFlyout | drawn in Menu's preview |
-| MenuItem | its own preview |
-| MenuList | its own preview |
-| MenuMore | its own preview |
-| MenuPanel | drawn in ToolRail's preview |
-| MenuRow | drawn in ContextMenu's preview |
-| MobileActionsPill | no preview: none yet |
-| MobileAnnouncementCard | its own preview |
-| MobileFileRow | its own preview |
-| MobileLargeTitle | its own preview |
-| MobileNotification | its own preview |
-| MobileSectionHeader | its own preview |
-| MobileThumbnail | its own preview |
-| MobileTitlePill | its own preview |
-| ModalDialog | its own preview |
-| ModalHeader | its own preview |
-| ModalProvider | drawn in ModalDialog's preview |
-| ModalShell | its own preview |
-| MultiSelect | no preview: none yet |
-| NavRail | its own preview |
-| NavRow | its own preview |
-| OriginPicker | its own preview |
-| OverlayCropChip | its own preview |
-| OverlayGlassPanel | its own preview |
-| OverlayKineticElement | its own preview |
-| OverlayLineSwell | its own preview |
-| OverlayShapeHandles | its own preview |
-| OverlaySoftforms | its own preview |
-| PageBleed | no preview: a full-bleed escape out of PageShell's measure: a layout wrapper with nothing of its own to draw (2026-12-13) |
-| PageControls | its own preview |
-| PageHeader | no preview: none yet |
-| PageHero | its own preview |
-| PageSection | its own preview |
-| PaletteHarmonyWheel | its own preview |
-| ParamBindDot | its own preview |
-| PasswordInput | no preview: none yet |
-| PhoneNav | its own preview |
-| PlaybackBar | its own preview |
-| PopoverLayer | drawn in PopoverPanel's preview |
-| PopoverPanel | its own preview |
-| ProfileCard | its own preview |
-| ProgressBar | no preview: none yet |
-| QuickLookFrame | its own preview |
-| Rail | its own preview |
-| RailAct | drawn in RailSections's preview |
-| RailAlignment | drawn in RailSections's preview |
-| RailAppearance | drawn in RailSections's preview |
-| RailDim | drawn in RailSections's preview |
-| RailField | drawn in RailSections's preview |
-| RailFieldMode | drawn in RailSections's preview |
-| RailFoot | drawn in HubSettingsRail's preview |
-| RailHeadSplit | drawn in RailSections's preview |
-| RailHeader | its own preview |
-| RailHeaderActions | drawn in RailSections's preview |
-| RailHint | drawn in Rail's preview |
-| RailNav | its own preview |
-| RailPosition | drawn in RailSections's preview |
-| RailRecipe | its own preview |
-| RailResize | no preview: a drag on a rail's edge: it draws no face of its own, and its sizes are the app's `--<token>-*` (2026-12-09) |
-| RailResizeSplit | no preview: the drag between two rail sections: its sizes are the app's `--<token>-*`; drawn inside FontBar (2026-12-09) |
-| RailSchema | its own preview |
-| RailSizeRow | drawn in RailSections's preview |
-| RailStrokeLine | drawn in RailSections's preview |
-| RowMenuButton | no preview: renders only on a coarse-pointer device, inside a row or tile that has a context menu (MediaTile, ColumnBrowser, the media pages); nothing to show on a desktop preview (2026-09-23) |
-| SBSquare | no preview: none yet |
-| SearchInput | no preview: none yet |
-| SectionCardItem | its own preview |
-| SectionSplit | its own preview |
-| SectionText | its own preview |
-| SelectionOverlay | its own preview |
-| SettingsChoice | drawn in SettingsPanel's preview |
-| SettingsColophon | its own preview |
-| SettingsFooter | drawn in SettingsPanel's preview |
-| SettingsLinks | its own preview |
-| SettingsRow | drawn in SettingsPanel's preview |
-| SettingsScaffold | its own preview |
-| SettingsSections | its own preview |
-| SettingsShortcuts | its own preview |
-| SettingsSwitch | drawn in SettingsPanel's preview |
-| ShortcutsOverlay | its own preview |
-| SizeOrDownload | its own preview |
-| Slot | its own preview |
-| SortControls | its own preview |
-| SortHeader | its own preview |
-| SortableGrid | its own preview |
-| SpecList | its own preview |
-| StatusBar | its own preview |
-| StatusChip | its own preview |
-| Stepper | its own preview |
-| StudioCreate | its own preview |
-| StudioCreateAction | drawn in StudioCreate's preview |
-| StudioDetail | its own preview |
-| SwatchCaption | its own preview |
-| SwatchGrid | its own preview |
-| SwatchTile | its own preview |
-| SwitcherTools | no preview: a portal into the RailSwitcher's tools slot: it draws only inside a switcher, in the switcher's own row (2026-12-09) |
-| Table | its own preview |
-| Textarea | its own preview |
-| ThemeToggle | its own preview |
-| TiltCard | its own preview |
-| Toast | its own preview |
-| ToastHost | drawn in Toast's preview |
-| ToggleCheckbox | no preview: none yet |
-| ToggleSwitch | no preview: none yet |
-| ToolRail | its own preview |
-| Tooltip | its own preview |
-| TransparentX | its own preview |
-| TreeRow | its own preview |
-| VectorLoader | its own preview |
-| WalkthroughPanel | its own preview |
-| WheelTriangle | drawn in WindowColor's preview |
-| WindowAssets | its own preview |
-| WindowBatchExport | no preview: the Batch export window over the app's aspects and batch render; opened from File in kol-fxr's editor (2026-12-09) |
-| WindowColor | its own preview |
-| WindowExport | no preview: the Export window over the app's render, mark and native-sink engines; opened from Export in kol-fxr's editor (2026-12-09) |
-| WindowFile | no preview: the File window over the app's layer, file and audio engines; opened from the File tab in kol-fxr's editor (2026-12-09) |
-| WindowFrame | its own preview |
-| WindowHistory | no preview: the editor's History window, beside its left rail, over the app's undo stack; seen in kol-fxr's editor (2026-12-09) |
-| WindowLayerEffects | no preview: the Layer Effects window over the app's layer model and its parameter rows; opened on a selected layer in kol-fxr's editor (2026-12-09) |
-| WindowNavigator | no preview: the editor's Navigator window, beside its left rail, over the app's canvas thumbnail and viewport; seen in kol-fxr's editor (2026-12-09) |
-| WindowOutput | no preview: the editor's Output window, beside its left rail, over the app's export and recording; seen in kol-fxr's editor (2026-12-09) |
-| WindowStroke | no preview: the editor's Stroke window, beside its left rail, over the selected layer; seen in kol-fxr's editor (2026-12-09) |
-| WindowSwatches | its own preview |
-| XYPad | its own preview |
+| Accordion | the accordion page |
+| AccordionPanel | the accordion page |
+| AccountForm | not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them |
+| ActionButton | not on the showcase: no package exports it |
+| AlphaStrip | inside another part on the showcase |
+| AnimatedTitle | not on the showcase: a website or content part (kol-website and the site layouts); Blocks shows whole layouts, not these (plan 3.2) |
+| AppItemMenuProvider | not on the showcase: a context, provider, loader or slot: draws nothing of its own |
+| AppStudio | not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them |
+| AsciiCursor | not on the showcase: a website or content part (kol-website and the site layouts); Blocks shows whole layouts, not these (plan 3.2) |
+| AssetGrid | not on the showcase: a website or content part (kol-website and the site layouts); Blocks shows whole layouts, not these (plan 3.2) |
+| AssetPlaceholder | inside another part on the showcase |
+| BackgroundVideo | inside another part on the showcase |
+| Badge | the badge page |
+| ButtonGroup | the button-group page |
+| CanvasFrame | inside another part on the showcase |
+| CatalogGrid | inside another part on the showcase |
+| CodeBlock | the code-block page |
+| CodeCell | inside another part on the showcase |
+| CollectionTable | not on the showcase: an app's own panel or rail (media library, settings, boards, collections, the nav rail, the older calendar views); the apps draw it |
+| ColorInputRow | inside another part on the showcase |
+| ColorRamp | inside another part on the showcase |
+| ConstructionAnchor | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| ConstructionDimension | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| ConstructionForm | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| ConstructionFrameLine | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| ConstructionScale | not on the showcase: a context, provider, loader or slot: draws nothing of its own |
+| ConstructionUnitBlock | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| ContentCard | inside another part on the showcase |
+| ContentCollection | not on the showcase: a website or content part (kol-website and the site layouts); Blocks shows whole layouts, not these (plan 3.2) |
+| ContentMedia | inside another part on the showcase |
+| ContentRow | not on the showcase: a website or content part (kol-website and the site layouts); Blocks shows whole layouts, not these (plan 3.2) |
+| ContentText | inside another part on the showcase |
+| ContextMenu | the context-menu page |
+| CopyButton | not on the showcase: no package exports it |
+| CropOverlay | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| Divider | the divider page |
+| DividerLabel | inside another part on the showcase |
+| DropdownStepper | not on the showcase: no package exports it |
+| EmptyState | the empty-state page |
+| FieldPair | inside another part on the showcase |
+| Figure | the rich-text page |
+| FileIcon | inside another part on the showcase |
+| FindBar | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| FlipCard | not on the showcase: a website or content part (kol-website and the site layouts); Blocks shows whole layouts, not these (plan 3.2) |
+| FloatActionMenu | not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them |
+| FolderCard | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| FpsChip | the output-frame page |
+| HubSettingsRail | inside another part on the showcase |
+| HueStrip | inside another part on the showcase |
+| Icon | not on the showcase: no package exports it |
+| IconLoader | the icon-loader page |
+| IconPlate | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| InTooltip | inside another part on the showcase |
+| InputMode | not on the showcase: no package exports it |
+| InputSuggest | the input-suggest page |
+| Kbd | the kbd page |
+| KbdKeys | the kbd page |
+| KeylineGuide | inside another part on the showcase |
+| LabeledControl | the labeled-control page |
+| LabeledControlSection | the labeled-control page |
+| LayerRow | the tree page |
+| LeftRail | inside another part on the showcase |
+| Link | not on the showcase: no package exports it |
+| LinkPreview | the link-preview page |
+| Menu | the menu page |
+| MenuDatePicker | not on the showcase: no package exports it |
+| MenuFilter | inside another part on the showcase |
+| MenuFlyout | inside another part on the showcase |
+| MenuItem | inside another part on the showcase |
+| MenuList | inside another part on the showcase |
+| MenuMore | inside another part on the showcase |
+| MenuPanel | inside another part on the showcase |
+| MenuRow | inside another part on the showcase |
+| MobileActionsPill | not on the showcase: no package exports it |
+| MobileAnnouncementCard | not on the showcase: a phone app's own screen part; the phone apps draw it, PhoneRail shows the phone's rail |
+| MobileFileRow | not on the showcase: a phone app's own screen part; the phone apps draw it, PhoneRail shows the phone's rail |
+| MobileLargeTitle | inside another part on the showcase |
+| MobileNotification | not on the showcase: a phone app's own screen part; the phone apps draw it, PhoneRail shows the phone's rail |
+| MobileSectionHeader | not on the showcase: a phone app's own screen part; the phone apps draw it, PhoneRail shows the phone's rail |
+| MobileThumbnail | not on the showcase: a phone app's own screen part; the phone apps draw it, PhoneRail shows the phone's rail |
+| MobileTitlePill | not on the showcase: a phone app's own screen part; the phone apps draw it, PhoneRail shows the phone's rail |
+| ModalDialog | inside another part on the showcase |
+| ModalHeader | inside another part on the showcase |
+| ModalProvider | inside another part on the showcase |
+| ModalShell | the modal-shell page |
+| MultiSelect | not on the showcase: no package exports it |
+| NavGroup | the nav-group page |
+| NavRail | not on the showcase: an app's own panel or rail (media library, settings, boards, collections, the nav rail, the older calendar views); the apps draw it |
+| NavRow | the nav-row page |
+| OriginPicker | the origin-picker page |
+| OverlayCropChip | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| OverlayGlassPanel | inside another part on the showcase |
+| OverlayKineticElement | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| OverlayLineSwell | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| OverlayShapeHandles | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| OverlaySoftforms | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| PageBleed | not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them |
+| PageControls | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| PageHeader | not on the showcase: no package exports it |
+| PageHero | not on the showcase: kol-framework: a website's frame and pages; kol-website and apps/layouts draw them |
+| PageSection | not on the showcase: kol-framework: a website's frame and pages; kol-website and apps/layouts draw them |
+| PaletteHarmonyWheel | inside another part on the showcase |
+| ParamBindDot | inside another part on the showcase |
+| PasswordInput | not on the showcase: no package exports it |
+| PhoneNav | the phone-rail page |
+| PlaybackBar | the media page |
+| PopoverLayer | inside another part on the showcase |
+| PopoverPanel | the popover-panel page |
+| ProfileCard | not on the showcase: a website or content part (kol-website and the site layouts); Blocks shows whole layouts, not these (plan 3.2) |
+| ProgressBar | not on the showcase: no package exports it |
+| QuickLookFrame | the media page |
+| Rail | the rail page |
+| RailAct | inside another part on the showcase |
+| RailAlignment | inside another part on the showcase |
+| RailAppearance | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| RailDim | inside another part on the showcase |
+| RailField | not on the showcase: no package exports it |
+| RailFieldMode | not on the showcase: no package exports it |
+| RailFoot | inside another part on the showcase |
+| RailHeadSplit | inside another part on the showcase |
+| RailHeader | inside another part on the showcase |
+| RailHeaderActions | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| RailHint | not on the showcase: a member of a part on the showcase (Menu, Rail) that none of its examples uses yet |
+| RailNav | not on the showcase: a member of a part on the showcase (Menu, Rail) that none of its examples uses yet |
+| RailPosition | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| RailRecipe | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| RailResize | inside another part on the showcase |
+| RailResizeSplit | inside another part on the showcase |
+| RailSchema | inside another part on the showcase |
+| RailSizeRow | inside another part on the showcase |
+| RailStrokeLine | inside another part on the showcase |
+| RowMenuButton | not on the showcase: no package exports it |
+| SBSquare | inside another part on the showcase |
+| SearchInput | not on the showcase: no package exports it |
+| SectionCardItem | not on the showcase: a website or content part (kol-website and the site layouts); Blocks shows whole layouts, not these (plan 3.2) |
+| SectionSplit | not on the showcase: a website or content part (kol-website and the site layouts); Blocks shows whole layouts, not these (plan 3.2) |
+| SectionText | inside another part on the showcase |
+| SelectionOverlay | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| SettingsChoice | not on the showcase: no package exports it |
+| SettingsColophon | inside another part on the showcase |
+| SettingsFooter | inside another part on the showcase |
+| SettingsLinks | inside another part on the showcase |
+| SettingsRow | not on the showcase: no package exports it |
+| SettingsScaffold | inside another part on the showcase |
+| SettingsSections | inside another part on the showcase |
+| SettingsShortcuts | not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them |
+| SettingsSwitch | not on the showcase: no package exports it |
+| ShortcutsOverlay | inside another part on the showcase |
+| SizeOrDownload | not on the showcase: a website or content part (kol-website and the site layouts); Blocks shows whole layouts, not these (plan 3.2) |
+| Slot | not on the showcase: a context, provider, loader or slot: draws nothing of its own |
+| SortControls | inside another part on the showcase |
+| SortHeader | inside another part on the showcase |
+| SortableGrid | not on the showcase: an app's own panel or rail (media library, settings, boards, collections, the nav rail, the older calendar views); the apps draw it |
+| SpecList | inside another part on the showcase |
+| StatusBar | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| StatusChip | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| Stepper | the stepper page |
+| StudioCreate | not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them |
+| StudioCreateAction | not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them |
+| StudioDetail | not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them |
+| SwatchCaption | inside another part on the showcase |
+| SwatchGrid | inside another part on the showcase |
+| SwatchTile | inside another part on the showcase |
+| SwitcherTools | inside another part on the showcase |
+| Table | the table page |
+| Textarea | the textarea page |
+| ThemeToggle | inside another part on the showcase |
+| TiltCard | not on the showcase: a website or content part (kol-website and the site layouts); Blocks shows whole layouts, not these (plan 3.2) |
+| Toast | the toast page |
+| ToastHost | inside another part on the showcase |
+| ToggleCheckbox | not on the showcase: no package exports it |
+| ToggleSwitch | not on the showcase: no package exports it |
+| ToolRail | the tool-rail page |
+| Tooltip | the tooltip page |
+| TransparentX | inside another part on the showcase |
+| TreeRow | the tree page |
+| VectorLoader | inside another part on the showcase |
+| WalkthroughPanel | not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them |
+| WheelTriangle | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| WindowAssets | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| WindowBatchExport | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| WindowColor | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| WindowExport | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| WindowFile | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| WindowFrame | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| WindowHistory | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| WindowLayerEffects | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| WindowNavigator | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| WindowOutput | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| WindowStroke | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| WindowSwatches | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| XYPad | the xypad page |
 
 ---
 
@@ -245,13 +246,13 @@ A form to sign in or up.
 
 
 
-No preview: none yet.
+![[../_assets/families/core/action-button--default.png|320]] ![[../_assets/families/core/action-button--kolbox.png|320]]
 
 ## AlphaStrip
 
 
 
-No preview: none yet.
+Inside another part on the showcase.
 
 ## AnimatedTitle
 
@@ -263,7 +264,7 @@ A heading whose words fly in on scroll.
 
 One menu and one file rail.
 
-No preview: a context — it draws nothing; the `app` card and row open its menu, shown in the CatalogPage preview (`app` variant, 2026-10-23).
+Not on the showcase: a context, provider, loader or slot: draws nothing of its own.
 
 ## AppStudio
 
@@ -311,7 +312,7 @@ Buttons that belong together.
 
 
 
-Drawn in CanvasEditor's preview.
+Pictured in CanvasEditor.
 
 ![[../_assets/families/core/canvas-editor--default.png|320]] ![[../_assets/families/core/canvas-editor--kolbox.png|320]]
 
@@ -319,7 +320,7 @@ Drawn in CanvasEditor's preview.
 
 The catalog's measured card grid.
 
-No preview: rendered in the CatalogPage and StudioCreate previews — the grid both pages draw their cards and rows on (2026-10-23).
+Inside another part on the showcase.
 
 ## CodeBlock
 
@@ -355,7 +356,7 @@ One row of color chips.
 
 
 
-Drawn in ConstructionForm's preview.
+Pictured in ConstructionForm.
 
 ![[../_assets/families/core/construction-form--default.png|320]] ![[../_assets/families/core/construction-form--kolbox.png|320]]
 
@@ -363,7 +364,7 @@ Drawn in ConstructionForm's preview.
 
 
 
-Drawn in ConstructionForm's preview.
+Pictured in ConstructionForm.
 
 ![[../_assets/families/core/construction-form--default.png|320]] ![[../_assets/families/core/construction-form--kolbox.png|320]]
 
@@ -377,7 +378,7 @@ Drawn in ConstructionForm's preview.
 
 
 
-Drawn in ConstructionForm's preview.
+Pictured in ConstructionForm.
 
 ![[../_assets/families/core/construction-form--default.png|320]] ![[../_assets/families/core/construction-form--kolbox.png|320]]
 
@@ -385,7 +386,7 @@ Drawn in ConstructionForm's preview.
 
 
 
-Drawn in ConstructionForm's preview.
+Pictured in ConstructionForm.
 
 ![[../_assets/families/core/construction-form--default.png|320]] ![[../_assets/families/core/construction-form--kolbox.png|320]]
 
@@ -393,7 +394,7 @@ Drawn in ConstructionForm's preview.
 
 
 
-Drawn in ConstructionForm's preview.
+Pictured in ConstructionForm.
 
 ![[../_assets/families/core/construction-form--default.png|320]] ![[../_assets/families/core/construction-form--kolbox.png|320]]
 
@@ -437,13 +438,13 @@ A menu that opens where you right-click.
 
 
 
-No preview: none yet.
+![[../_assets/families/core/copy-button--default.png|320]] ![[../_assets/families/core/copy-button--kolbox.png|320]]
 
 ## CropOverlay
 
 Crop handles over a photo layer.
 
-No preview: editing chrome over a consumer photo layer — packages/design-editor runs it on real layers (2026-09-03 ruling).
+Not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53).
 
 ## Divider
 
@@ -461,7 +462,7 @@ A label, then a line beside it.
 
 
 
-No preview: none yet.
+![[../_assets/families/core/dropdown-stepper--default.png|320]] ![[../_assets/families/core/dropdown-stepper--kolbox.png|320]]
 
 ## EmptyState
 
@@ -527,7 +528,13 @@ The hub's settings rail.
 
 
 
-No preview: none yet.
+Inside another part on the showcase.
+
+## Icon
+
+
+
+Not on the showcase: no package exports it.
 
 ## IconLoader
 
@@ -551,12 +558,13 @@ An icon on a plain square.
 
 
 
-No preview: none yet.
+![[../_assets/families/core/input-mode--default.png|320]] ![[../_assets/families/core/input-mode--kolbox.png|320]]
 
 ## InputSuggest
 
 A field with a list that filters.
 
+The input-suggest page.
 
 ## Kbd
 
@@ -568,7 +576,7 @@ A key, drawn as a small cap.
 
 A whole shortcut, one cap for each key.
 
-Drawn in Kbd's preview.
+Pictured in Kbd.
 
 ![[../_assets/families/core/kbd--default.png|320]] ![[../_assets/families/core/kbd--kolbox.png|320]]
 
@@ -576,7 +584,7 @@ Drawn in Kbd's preview.
 
 The 24 grid of keylines, filling its parent.
 
-Drawn in IconPlate's preview.
+Pictured in IconPlate.
 
 ![[../_assets/families/core/icon-plate--default.png|320]] ![[../_assets/families/core/icon-plate--kolbox.png|320]]
 
@@ -602,13 +610,13 @@ One layer in a layers list.
 
 The Pages and Layers rail.
 
-No preview: the editor's Pages and Layers rail over the app's pages, layer tree, find and inserts; seen in kol-fxr's editor (2026-12-09).
+Inside another part on the showcase.
 
 ## Link
 
 
 
-No preview: none yet.
+![[../_assets/families/core/link--default.png|320]] ![[../_assets/families/core/link--kolbox.png|320]]
 
 ## LinkPreview
 
@@ -626,7 +634,7 @@ Actions in a list that a button opens.
 
 
 
-No preview: none yet.
+![[../_assets/families/core/menu-date-picker--default.png|320]] ![[../_assets/families/core/menu-date-picker--kolbox.png|320]]
 
 ## MenuFilter
 
@@ -638,7 +646,7 @@ A menu of filter categories and their fields.
 
 A menu row that holds a submenu.
 
-Drawn in Menu's preview.
+Pictured in Menu.
 
 ![[../_assets/families/core/menu--default.png|320]] ![[../_assets/families/core/menu--kolbox.png|320]]
 
@@ -664,7 +672,7 @@ The more chip and its menu rows.
 
 The box a MenuList stands in.
 
-Drawn in ToolRail's preview.
+Pictured in ToolRail.
 
 ![[../_assets/families/core/tool-rail--default.png|320]] ![[../_assets/families/core/tool-rail--kolbox.png|320]]
 
@@ -672,7 +680,7 @@ Drawn in ToolRail's preview.
 
 One row in a menu.
 
-Drawn in ContextMenu's preview.
+Pictured in ContextMenu.
 
 ![[../_assets/families/core/context-menu--default.png|320]] ![[../_assets/families/core/context-menu--kolbox.png|320]]
 
@@ -680,7 +688,7 @@ Drawn in ContextMenu's preview.
 
 
 
-No preview: none yet.
+![[../_assets/families/core/mobile-actions-pill--default.png|320]] ![[../_assets/families/core/mobile-actions-pill--kolbox.png|320]]
 
 ## MobileAnnouncementCard
 
@@ -740,7 +748,7 @@ The top row of a menu or window.
 
 
 
-Drawn in ModalDialog's preview.
+Pictured in ModalDialog.
 
 ![[../_assets/families/core/modal-dialog--default.png|320]] ![[../_assets/families/core/modal-dialog--kolbox.png|320]]
 
@@ -754,7 +762,13 @@ The window every dialog draws.
 
 
 
-No preview: none yet.
+![[../_assets/families/core/multi-select--default.png|320]] ![[../_assets/families/core/multi-select--kolbox.png|320]]
+
+## NavGroup
+
+A Rail's row with rows under it.
+
+The nav-group page.
 
 ## NavRail
 
@@ -814,7 +828,7 @@ Edit chrome over a Soft Forms layer.
 
 
 
-No preview: a full-bleed escape out of PageShell's measure: a layout wrapper with nothing of its own to draw (2026-12-13).
+Not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them.
 
 ## PageControls
 
@@ -826,7 +840,7 @@ The page's own controls, one strip.
 
 
 
-No preview: none yet.
+![[../_assets/families/core/page-header--default.png|320]] ![[../_assets/families/core/page-header--kolbox.png|320]]
 
 ## PageHero
 
@@ -856,12 +870,13 @@ A dot showing a param is bound.
 
 
 
-No preview: none yet.
+![[../_assets/families/core/password-input--default.png|320]] ![[../_assets/families/core/password-input--kolbox.png|320]]
 
 ## PhoneNav
 
 An app's places on a phone.
 
+The phone-rail page.
 
 ## PlaybackBar
 
@@ -873,7 +888,7 @@ One tight bar to control playback.
 
 
 
-Drawn in PopoverPanel's preview.
+Pictured in PopoverPanel.
 
 ![[../_assets/families/core/popover-panel--default.png|320]] ![[../_assets/families/core/popover-panel--kolbox.png|320]]
 
@@ -893,7 +908,7 @@ A digital name card.
 
 
 
-No preview: none yet.
+![[../_assets/families/core/progress-bar--default.png|320]] ![[../_assets/families/core/progress-bar--kolbox.png|320]]
 
 ## QuickLookFrame
 
@@ -911,7 +926,7 @@ A surface along an edge of the screen.
 
 
 
-Drawn in RailSections's preview.
+Pictured in RailSections.
 
 ![[../_assets/families/core/rail-sections--default.png|320]] ![[../_assets/families/core/rail-sections--kolbox.png|320]]
 
@@ -919,7 +934,7 @@ Drawn in RailSections's preview.
 
 
 
-Drawn in RailSections's preview.
+Pictured in RailSections.
 
 ![[../_assets/families/core/rail-sections--default.png|320]] ![[../_assets/families/core/rail-sections--kolbox.png|320]]
 
@@ -927,7 +942,7 @@ Drawn in RailSections's preview.
 
 
 
-Drawn in RailSections's preview.
+Pictured in RailSections.
 
 ![[../_assets/families/core/rail-sections--default.png|320]] ![[../_assets/families/core/rail-sections--kolbox.png|320]]
 
@@ -935,7 +950,7 @@ Drawn in RailSections's preview.
 
 
 
-Drawn in RailSections's preview.
+Pictured in RailSections.
 
 ![[../_assets/families/core/rail-sections--default.png|320]] ![[../_assets/families/core/rail-sections--kolbox.png|320]]
 
@@ -943,7 +958,7 @@ Drawn in RailSections's preview.
 
 
 
-Drawn in RailSections's preview.
+Pictured in RailSections.
 
 ![[../_assets/families/core/rail-sections--default.png|320]] ![[../_assets/families/core/rail-sections--kolbox.png|320]]
 
@@ -951,7 +966,7 @@ Drawn in RailSections's preview.
 
 
 
-Drawn in RailSections's preview.
+Pictured in RailSections.
 
 ![[../_assets/families/core/rail-sections--default.png|320]] ![[../_assets/families/core/rail-sections--kolbox.png|320]]
 
@@ -959,7 +974,7 @@ Drawn in RailSections's preview.
 
 The pinned foot of a rail.
 
-Drawn in HubSettingsRail's preview.
+Pictured in HubSettingsRail.
 
 ![[../_assets/families/core/hub-settings-rail--default.png|320]] ![[../_assets/families/core/hub-settings-rail--kolbox.png|320]]
 
@@ -967,7 +982,7 @@ Drawn in HubSettingsRail's preview.
 
 
 
-Drawn in RailSections's preview.
+Pictured in RailSections.
 
 ![[../_assets/families/core/rail-sections--default.png|320]] ![[../_assets/families/core/rail-sections--kolbox.png|320]]
 
@@ -981,7 +996,7 @@ A rail's title row.
 
 
 
-Drawn in RailSections's preview.
+Pictured in RailSections.
 
 ![[../_assets/families/core/rail-sections--default.png|320]] ![[../_assets/families/core/rail-sections--kolbox.png|320]]
 
@@ -989,7 +1004,7 @@ Drawn in RailSections's preview.
 
 One quiet line of guidance.
 
-Drawn in Rail's preview.
+Pictured in Rail.
 
 ![[../_assets/families/core/rail--default.png|320]] ![[../_assets/families/core/rail--kolbox.png|320]]
 
@@ -1003,7 +1018,7 @@ The nav rail's icon column inside a rail.
 
 
 
-Drawn in RailSections's preview.
+Pictured in RailSections.
 
 ![[../_assets/families/core/rail-sections--default.png|320]] ![[../_assets/families/core/rail-sections--kolbox.png|320]]
 
@@ -1017,13 +1032,13 @@ The type lab's Code rail.
 
 
 
-No preview: a drag on a rail's edge: it draws no face of its own, and its sizes are the app's `--<token>-*` (2026-12-09).
+Inside another part on the showcase.
 
 ## RailResizeSplit
 
 
 
-No preview: the drag between two rail sections: its sizes are the app's `--<token>-*`; drawn inside FontBar (2026-12-09).
+Inside another part on the showcase.
 
 ## RailSchema
 
@@ -1035,7 +1050,7 @@ A database's tables and columns, for a Rail.
 
 
 
-Drawn in RailSections's preview.
+Pictured in RailSections.
 
 ![[../_assets/families/core/rail-sections--default.png|320]] ![[../_assets/families/core/rail-sections--kolbox.png|320]]
 
@@ -1043,7 +1058,7 @@ Drawn in RailSections's preview.
 
 
 
-Drawn in RailSections's preview.
+Pictured in RailSections.
 
 ![[../_assets/families/core/rail-sections--default.png|320]] ![[../_assets/families/core/rail-sections--kolbox.png|320]]
 
@@ -1051,19 +1066,19 @@ Drawn in RailSections's preview.
 
 
 
-No preview: renders only on a coarse-pointer device, inside a row or tile that has a context menu (MediaTile, ColumnBrowser, the media pages); nothing to show on a desktop preview (2026-09-23).
+Not on the showcase: no package exports it.
 
 ## SBSquare
 
 Saturation across and brightness up.
 
-No preview: none yet.
+Inside another part on the showcase.
 
 ## SearchInput
 
 
 
-No preview: none yet.
+![[../_assets/families/core/search-input--default.png|320]] ![[../_assets/families/core/search-input--kolbox.png|320]]
 
 ## SectionCardItem
 
@@ -1093,7 +1108,7 @@ Pure transform chrome for a selected box.
 
 
 
-Drawn in SettingsPanel's preview.
+Pictured in SettingsPanel.
 
 ![[../_assets/families/core/settings-panel--default.png|320]] ![[../_assets/families/core/settings-panel--kolbox.png|320]]
 
@@ -1107,7 +1122,7 @@ The foot of a settings page.
 
 Reset settings to their defaults.
 
-Drawn in SettingsPanel's preview.
+Pictured in SettingsPanel.
 
 ![[../_assets/families/core/settings-panel--default.png|320]] ![[../_assets/families/core/settings-panel--kolbox.png|320]]
 
@@ -1121,7 +1136,7 @@ The links block of a settings page.
 
 
 
-Drawn in SettingsPanel's preview.
+Pictured in SettingsPanel.
 
 ![[../_assets/families/core/settings-panel--default.png|320]] ![[../_assets/families/core/settings-panel--kolbox.png|320]]
 
@@ -1147,7 +1162,7 @@ The shortcuts block of a settings page.
 
 
 
-Drawn in SettingsPanel's preview.
+Pictured in SettingsPanel.
 
 ![[../_assets/families/core/settings-panel--default.png|320]] ![[../_assets/families/core/settings-panel--kolbox.png|320]]
 
@@ -1221,7 +1236,7 @@ A catalog of parts beside a case.
 
 
 
-Drawn in StudioCreate's preview.
+Pictured in StudioCreate.
 
 ![[../_assets/families/core/studio-create--default.png|320]] ![[../_assets/families/core/studio-create--kolbox.png|320]]
 
@@ -1253,7 +1268,7 @@ A color swatch with its name and value.
 
 
 
-No preview: a portal into the RailSwitcher's tools slot: it draws only inside a switcher, in the switcher's own row (2026-12-09).
+Inside another part on the showcase.
 
 ## Table
 
@@ -1289,7 +1304,7 @@ A short message that floats up.
 
 Where a Toast shows.
 
-Drawn in Toast's preview.
+Pictured in Toast.
 
 ![[../_assets/families/core/toast--default.png|320]] ![[../_assets/families/core/toast--kolbox.png|320]]
 
@@ -1297,13 +1312,13 @@ Drawn in Toast's preview.
 
 
 
-No preview: none yet.
+![[../_assets/families/core/toggle-checkbox--default.png|320]] ![[../_assets/families/core/toggle-checkbox--kolbox.png|320]]
 
 ## ToggleSwitch
 
 
 
-No preview: none yet.
+![[../_assets/families/core/toggle-switch--default.png|320]] ![[../_assets/families/core/toggle-switch--kolbox.png|320]]
 
 ## ToolRail
 
@@ -1345,7 +1360,7 @@ A stepped intro card.
 
 A hue wheel with a value triangle.
 
-Drawn in WindowColor's preview.
+Pictured in WindowColor.
 
 ![[../_assets/families/core/window-color--default.png|320]] ![[../_assets/families/core/window-color--kolbox.png|320]]
 
@@ -1359,7 +1374,7 @@ The editor's Assets window.
 
 
 
-No preview: the Batch export window over the app's aspects and batch render; opened from File in kol-fxr's editor (2026-12-09).
+Not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53).
 
 ## WindowColor
 
@@ -1371,13 +1386,13 @@ The editor's Color window.
 
 
 
-No preview: the Export window over the app's render, mark and native-sink engines; opened from Export in kol-fxr's editor (2026-12-09).
+Not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53).
 
 ## WindowFile
 
 
 
-No preview: the File window over the app's layer, file and audio engines; opened from the File tab in kol-fxr's editor (2026-12-09).
+Not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53).
 
 ## WindowFrame
 
@@ -1389,31 +1404,31 @@ No preview: the File window over the app's layer, file and audio engines; opened
 
 The editor's History window.
 
-No preview: the editor's History window, beside its left rail, over the app's undo stack; seen in kol-fxr's editor (2026-12-09).
+Not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53).
 
 ## WindowLayerEffects
 
 
 
-No preview: the Layer Effects window over the app's layer model and its parameter rows; opened on a selected layer in kol-fxr's editor (2026-12-09).
+Not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53).
 
 ## WindowNavigator
 
 The editor's Navigator window.
 
-No preview: the editor's Navigator window, beside its left rail, over the app's canvas thumbnail and viewport; seen in kol-fxr's editor (2026-12-09).
+Not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53).
 
 ## WindowOutput
 
 The editor's Output window.
 
-No preview: the editor's Output window, beside its left rail, over the app's export and recording; seen in kol-fxr's editor (2026-12-09).
+Not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53).
 
 ## WindowStroke
 
 The editor's Stroke window.
 
-No preview: the editor's Stroke window, beside its left rail, over the selected layer; seen in kol-fxr's editor (2026-12-09).
+Not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53).
 
 ## WindowSwatches
 

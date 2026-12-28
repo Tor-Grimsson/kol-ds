@@ -1,4 +1,4 @@
-# Review — Mastercard branding dossier
+# Review: Mastercard branding dossier
 
 Reviewed 2026-10-22 against `src/research/branding/brands/mastercard.json` (9 found / 11 partial, 22 sources, validator passes).
 
@@ -70,7 +70,7 @@ Pages fetched directly. Brand New, the v8.1 PDF and Brand Center history were re
 | 56 | Brand New launch text "starting with Masterpass later this month…"; Dieline "come fall" (launch) | Brand New; Dieline | confirmed |
 | 57 | Brand New verdicts: "corporate suicide", "literally what the old circles did figuratively", "not a groundbreaking logo…", "I hate", "Yeah, that's awesome!" (reception) | Brand New (Wayback) | confirmed |
 | 58 | Rajamannar 7% / 20% (reception) | Marketing-Interactive | confirmed |
-| — | Brand Center requirements (Dec 2023): Symbol clear space 1/4 circle, full colour only, trademark optional, decal on black | Brand Center | **unverifiable**: 403 live; Wayback snapshots (2023–25) are empty shells that render client-side |
+| none | Brand Center requirements (Dec 2023): Symbol clear space 1/4 circle, full colour only, trademark optional, decal on black | Brand Center | **unverifiable**: 403 live; Wayback snapshots (2023–25) are empty shells that render client-side |
 
 Dates and bylines checked: Creative Review, Rachael Steven, 14 Jul 2016. Brand New, Armin Vit, 14 Jul 2016. It's Nice That, Jamie Green, 15 Jul 2016. Dezeen 2019, Augusta Pownall, 10 Jan 2019. Guide v8.1: 16 pages, made 30 Sep 2016.
 

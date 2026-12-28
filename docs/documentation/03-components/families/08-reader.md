@@ -11,8 +11,7 @@ covers:
   - where each is drawn in the showcase
 sources:
   - scripts/extract-families.mjs
-  - scripts/picture-families.mjs
-  - showcase/src/nav/families.js
+  - scripts/data/nav/families.js
 tags:
   - domain/components
   - domain/taxonomy
@@ -30,8 +29,8 @@ Folio's reading and writing parts (kol-folio). Alias: `folio`.
 
 | Component | Drawn |
 |---|---|
-| Folio | no preview: a whole app over a client: it runs as apps/folio on record's real corpus, which never goes on the showcase (2026-12-06) |
-| Notes | its own preview |
+| Folio | not on the showcase: kol-folio: the texts app and its writer; apps/folio runs it |
+| Notes | not on the showcase: kol-notes: the notes tool; it reads its own client, so the app draws it |
 
 ---
 
@@ -39,7 +38,7 @@ Folio's reading and writing parts (kol-folio). Alias: `folio`.
 
 The Folio app's routes.
 
-No preview: a whole app over a client: it runs as apps/folio on record's real corpus, which never goes on the showcase (2026-12-06).
+Not on the showcase: kol-folio: the texts app and its writer; apps/folio runs it.
 
 ## Notes
 

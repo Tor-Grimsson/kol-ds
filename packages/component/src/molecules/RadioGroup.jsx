@@ -1,7 +1,7 @@
 import { useId } from 'react'
 
 /**
- * RadioGroup — Choices where only one can be picked.
+ * RadioGroup: Choices where only one can be picked.
  *
  * @param {Array}     options           strings, or `{ value, label, description, disabled }`
  * @param {string}    [value]           the picked value

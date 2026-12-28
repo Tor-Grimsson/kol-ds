@@ -57,10 +57,34 @@
   },
   {
     "date": "2026-12-25",
+    "total": 486,
+    "on": 453,
+    "failing": 2,
+    "unknown": 31,
+    "plan": "plan-2026-12-13-family-pages, plan-2026-12-13-tracker-to-green W3"
+  },
+  {
+    "date": "2026-12-26",
     "total": 487,
+    "on": 453,
+    "failing": 2,
+    "unknown": 32,
+    "plan": "plan-2026-12-13-family-pages, plan-2026-12-13-tracker-to-green W3"
+  },
+  {
+    "date": "2026-12-27",
+    "total": 488,
     "on": 455,
     "failing": 1,
-    "unknown": 31,
+    "unknown": 32,
+    "plan": "plan-2026-12-13-family-pages, plan-2026-12-13-tracker-to-green W3"
+  },
+  {
+    "date": "2026-12-28",
+    "total": 466,
+    "on": 430,
+    "failing": 4,
+    "unknown": 32,
     "plan": "plan-2026-12-13-family-pages, plan-2026-12-13-tracker-to-green W3"
   }
 ]

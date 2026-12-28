@@ -2,7 +2,7 @@ import JackSocket from '../indicators/JackSocket.jsx'
 import { ModuleControls } from '../frames/ModuleLayout.jsx'
 
 /**
- * ModuleMult — The body of the Mult module. Dual 1:4 passive signal splitter 8HP 1U. Two rows: in→4 out. Second input normalled from first.
+ * ModuleMult: The body of the Mult module. Dual 1:4 passive signal splitter 8HP 1U. Two rows: in→4 out. Second input normalled from first.
  *
  * @param {string}   id
  * @param {boolean}  in1Connected

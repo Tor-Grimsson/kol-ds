@@ -1,15 +1,15 @@
 #!/usr/bin/env node
 /**
- * check-dragresize-names — the one thing that must not drift when
+ * check-dragresize-names: the one thing that must not drift when
  * useDragResize became side-agnostic (ThreeColumnEditorShell, 2026-08-15).
  *
  * The generalisation is safe ONLY while the default token reproduces the
  * hardcoded 0.17.0 names exactly. If it ever stops, SideNav silently reads
- * variables nobody writes and persists under keys nobody reads — the rail
+ * variables nobody writes and persists under keys nobody reads: the rail
  * goes inert on every consumer, with no error anywhere. That is the failure
  * this file exists to catch, and it is a string-equality check, not a suite.
  *
- * ponytail: not wired into `pnpm validate` — validate-all.mjs is a shared
+ * ponytail: not wired into `pnpm validate`, validate-all.mjs is a shared
  * file and this is one hook. Run it directly, or add the line when someone
  * owns that file uncontended.
  */
@@ -29,7 +29,7 @@ const SHIPPED = {
 }
 
 assert.deepEqual(buildNames('kol-sidenav'), SHIPPED,
-  'DEFAULT TOKEN DRIFTED — SideNav would go inert on every consumer')
+  'DEFAULT TOKEN DRIFTED: SideNav would go inert on every consumer')
 
 const rail = buildNames('kol-rail')
 assert.equal(rail.wVar, '--kol-rail-w')
@@ -40,4 +40,4 @@ assert.equal(rail.widthKey, 'kol-rail-w')
 
 assert.equal(buildNames('inspector').collapsedAttr, 'data-inspector')
 
-console.log('check-dragresize-names: clean — default token byte-identical to 0.17.0')
+console.log('check-dragresize-names: clean, default token byte-identical to 0.17.0')

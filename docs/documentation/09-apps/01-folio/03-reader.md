@@ -3,7 +3,7 @@ title: Reader
 type: reference
 status: active
 created: 2026-12-15
-updated: 2026-12-21
+updated: 2026-12-27
 description: One document
 sources:
   - packages/folio/src/FolioDocument.jsx
@@ -19,6 +19,7 @@ related:
   - "[[02-landing|Landing]]"
   - "[[04-writer|Writer]]"
   - "[[10-design-reference|Design reference]]"
+  - "[[../../10-products/08-docs/INDEX|Docs, the product]]"
 ---
 
 # Reader

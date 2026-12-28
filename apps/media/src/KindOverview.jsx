@@ -161,7 +161,7 @@ export default function KindOverview({ open, onClose, client, buckets }) {
                     <span className="kol-mono-12 text-fg-48">{g.count}</span>
                   </div>
                   <span className="kol-mono-10 text-fg-32 truncate">
-                    {g.count ? `${formatSize(g.bytes)} · ${g.homes.join(' · ')}` : '—'}
+                    {g.count ? `${formatSize(g.bytes)} · ${g.homes.join(' · ')}` : 'No files'}
                   </span>
                 </button>
               ))}

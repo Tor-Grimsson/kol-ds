@@ -1,7 +1,7 @@
 import { IconLoader } from '@kolkrabbi/kol-icons'
 
 /**
- * MobileTitlePill — An open file's name on a phone. kol-fxr's MobileTitlePill (lifted 2026-12-09): 44 high on oq-16, 96
+ * MobileTitlePill: An open file's name on a phone. kol-fxr's MobileTitlePill (lifted 2026-12-09): 44 high on oq-16, 96
  * wide as drawn and wider with a longer name, to 219 (the room before the actions pill), past which the name is cut; the
  * file's name (15 / 18 medium) over the page's (12 / 15, muted) and its chevron. A press opens the page picker.
  *

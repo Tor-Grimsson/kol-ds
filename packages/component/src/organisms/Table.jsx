@@ -71,7 +71,7 @@ const TableDefault = ({ caption, columns, rows, footer, variant = 'default', cla
           <tr key={row.id ?? row.token ?? rowIndex} className={`kol-table-row${onOpen ? ' cursor-pointer' : ''}${rowClassName ? ` ${rowClassName(row, rowIndex)}` : ''}`} onClick={onOpen ? () => onOpen(row) : undefined}>
             {columns.map((column) => (
               <td key={column.accessor} className={(typeof column.className === 'function' ? column.className(row) : column.className) ?? (column.wrap ? 'kol-table-cell-text kol-table-cell-text--wrap' : 'kol-table-cell-text')} style={column.style}>
-                {column.render ? column.render(row) : row[column.accessor] ?? '—'}
+                {column.render ? column.render(row) : row[column.accessor] ?? 'None'}
               </td>
             ))}
           </tr>
@@ -125,7 +125,7 @@ function TableList({ columns = [], rows = [], rowKey = (r) => r.id, onOpen, rowH
 }
 
 /**
- * Table — Rows and columns of data. A column can sort the rows.
+ * Table: Rows and columns of data. A column can sort the rows.
  *
  * @param {Array}                                          columns              `{ header, accessor, render, sortable, sortValue, wrap, style }` for each column
  * @param {Array}                                          rows                 one object per row, read by each column's `accessor`

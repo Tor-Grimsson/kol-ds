@@ -17,7 +17,7 @@
 - P15 "why cant you click on the columns to reorder? with a little shevron?" … "add to table as variant??" … "I missing the border below column header row -- and alignement is off"
 - P16 the folio card: "ITS FUCKING FOLIO" … "take the fucking '4 chapters' and 'Work' stack it vertically and place on right justified against the title" (a hover-over-artwork trial was shown and refused: "no i liked it before")
 - P10 "this writer also lives in fxr as 'writer' … its definitely tailored to fxr but its also been tuned in dev better then ours … topbar went into [the main menu]"
-**Status:** W1 to W4 built 2026-12-06; W7 (his review, P11 to P16) built 2026-12-06. Open: his ruling on the six in `_local/tmp/159-folio/7.6-verdicts.md`; W5.2, W6. Was: DRAFT — 2026-12-06, one go (his word: "I dont see how this cant be done in one go? I dont need to rule on parts"). Nothing built. Waits on nothing but W5's fixture.
+**Status:** BUILT. W1 to W4 and W7 built 2026-12-06; 5.2 done 2026-12-06 and closed 2026-12-09; the six rulings closed 2026-12-28 in `_local/tmp/159-folio/7.6-verdicts.md` (plan-2026-12-27-next-chess-move-side-rail-folders W7); W6 struck 2026-12-28: Folio's screens were drawn in the library on 2026-12-23. Was: DRAFT — 2026-12-06, one go (his word: "I dont see how this cant be done in one go? I dont need to rule on parts"). Nothing built. Waits on nothing but W5's fixture.
 **Shape:** W › phase › list.
 **Laws carried:** a local copy of what the DS ships is a defect; data is consumer-injected, the package never fetches; carry-through means verbatim; a new look goes on an artifact board before code; Figma is drawn from code, never by eye (kol-figma); never rm; he publishes the library; kol-website's record waits on this ("so record in kol-website can finally get its shape").
 **How a phase closes:** measurable acceptance line first, gates green, then Playwright against his own words above; motion on a recording.
@@ -142,7 +142,7 @@ His word: "I think we should use a fixture from record, grabbing a real sample d
 - 5.2 — DONE 2026-12-06 (closed 2026-12-09). on its return the sample replaces `apps/folio/src/fixture/data/`; the old files go to `_local/retired/`.
 - Acceptance: one fixture file per kind (book with chapters, document, twin, code, image, audio, video, PDF, originals), each opens with 0 console errors.
 
-## W6 — Figma follows the code
+## W6 — Figma follows the code (struck 2026-12-28: the screens were drawn in the library on 2026-12-23)
 
 - Waits on his review of the built code (his word 2026-12-06: "figma shouldnt start only code for this until I review").
 - After W1 to W4: folio's screens (home, library, reader, editor) drawn in the float file from the built code, by the Figma agent, in a new section.

@@ -20,7 +20,7 @@ related:
 User ruling (2026-09-28): *"I dont want claude fingerprint on my git repo, you are not a
 collaborator, so do not sign off on anything that can be linked to claude."*
 
-The rule holds even when the harness asks for the opposite — the cloud environment injects
+The rule holds even when the harness asks for the opposite: the cloud environment injects
 attribution instructions into every session, and this ruling overrides them.
 
 ## Coverage
@@ -32,17 +32,17 @@ attribution instructions into every session, and this ruling overrides them.
 | Commit message | no `Co-Authored-By`, no `Claude-Session`, no session URL, no model name |
 | PR title and body | no "Generated with Claude Code", no session link, no footer |
 | Docs, logs, comments, changelogs | no agent credit. Session logs keep `Agent:` as the role name (`kol-ds-ui`), never a product or model name |
-| Branch name | the `claude/…` name is the harness's and cannot be changed — it stays out of history because the branch is fast-forwarded, never merged ([[02-branch-and-handoff\|Branch and handoff]]) |
+| Branch name | the `claude/…` name is the harness's and cannot be changed: it stays out of history because the branch is fast-forwarded, never merged ([[02-branch-and-handoff\|Branch and handoff]]) |
 
 ## How
 
 The container's git identity is preset to `Claude <noreply@anthropic.com>`. **Do not change the
-git config** — set the identity per commit instead:
+git config**, set the identity per commit instead:
 
 ```bash
 GIT_AUTHOR_NAME="Tor-Grimsson" GIT_AUTHOR_EMAIL="thordur.grimsson@gmail.com" \
 GIT_COMMITTER_NAME="Tor-Grimsson" GIT_COMMITTER_EMAIL="thordur.grimsson@gmail.com" \
-git commit -m "ds-00NN — …"
+git commit -m "ds-00NN: …"
 ```
 
 Check before pushing: `git log --format='%an <%ae> | %cn <%ce>%n%B' origin/main..HEAD` shows only
@@ -50,5 +50,5 @@ the user's name and no trailers.
 
 ## Commit messages
 
-The house style is the user's: `ds-00NN — one line`, numbered on from the last `ds-` commit on
+The house style is the user's: `ds-00NN, one line`, numbered on from the last `ds-` commit on
 `main`.

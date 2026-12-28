@@ -8,7 +8,7 @@ import { IconLoader } from '@kolkrabbi/kol-icons'
 import { createSearch, parseQuery } from '@kolkrabbi/kol-search'
 
 /**
- * SearchPage — The search results page of a docs shell. Enter in the shell's search modal lands here with `?q=`; so does a
+ * SearchPage: The search results page of a docs shell. Enter in the shell's search modal lands here with `?q=`; so does a
  * tag clicked anywhere (`#tag`). It is kol-shell's `CatalogSearch` drawn as a list of rows over kol-component's `useSearch`
  * (plan-2026-12-15-one-search 3.4: one results page, not two): a field, the results' count, the filters and the order in view,
  * the rows. The whole state is the address, so Back returns to the same results and a search can be shared as a link. A filter
@@ -16,7 +16,7 @@ import { createSearch, parseQuery } from '@kolkrabbi/kol-search'
  * category stay in the words, and "Read as" says how they were read.
  *
  * @param {Array}  items   kol-search items: { id, title, href, kind?, space?, category?, tags?, headings?, keywords?, description?, date? }
- * @param {Array}  [spaces] the scope's values, `[{ value, label }]` in header order — `value` is an item's `space`
+ * @param {Array}  [spaces] the scope's values, `[{ value, label }]` in header order: `value` is an item's `space`
  * @param {Array}  [facets] `[[field, label]]`, a filter each (default kind, category, tags)
  * @param {string} [resultsPath] the route that shows results, when this box can also sit on another page
  * @param {'underline'|'wash'} [rowVariant='underline']  ResultRow's
@@ -80,7 +80,7 @@ export default function SearchPage({ items = [], spaces: allSpaces = [], facets 
     <div className="flex flex-col gap-6">
       {q && <h1 className="kol-doc-section-title">{`${total} result${total === 1 ? '' : 's'} for “${q}”.`}</h1>}
       <div className="flex flex-col gap-3">
-        <Input type="search" value={s.text} onChange={(e) => type(e.target.value)} onClear={() => type('')} placeholder="Search — try atom, tag:pattern/input, in:docs, -legacy" aria-label="Search query" autoFocus />
+        <Input type="search" value={s.text} onChange={(e) => type(e.target.value)} onClear={() => type('')} placeholder="Search: try atom, tag:pattern/input, in:docs, -legacy" aria-label="Search query" autoFocus />
         {read.length > 0 && (
           <div className="flex flex-wrap items-center gap-2">
             <span className="kol-doc-eyebrow">Read as</span>

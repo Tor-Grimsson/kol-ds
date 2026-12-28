@@ -4,7 +4,7 @@ import JackSocket from '../indicators/JackSocket.jsx'
 import LabeledJack from '../indicators/LabeledJack.jsx'
 
 /**
- * ModuleV2S — The body of the V2S module. Visual to Scalar converter 4HP 1U. Takes points input, outputs scalar analysis values. Outputs: CNT (point count), X (center of mass X), Y (center of mass Y), AREA (bounding box area).
+ * ModuleV2S: The body of the V2S module. Visual to Scalar converter 4HP 1U. Takes points input, outputs scalar analysis values. Outputs: CNT (point count), X (center of mass X), Y (center of mass Y), AREA (bounding box area).
  *
  * @param {string}   id
  * @param {boolean}  inConn

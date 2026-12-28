@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 /**
- * validate-relative-imports — every relative import in a raw-source package names its file, extension and all
+ * validate-relative-imports: every relative import in a raw-source package names its file, extension and all
  * (WebsiteFrameDuplicateModules, kol-website 2026-10-28).
  *
  * Packages ship raw source (ARCHITECTURE §4) and apps keep them out of Vite's prebundle, so Vite serves each file by the
  * URL it was imported with: `./WorkViewContext` and `./WorkViewContext.jsx` become two modules, and a provider and its
- * hook end up holding two different contexts — in dev only; a build merges them. `--write` resolves each bare import to the file on disk and adds the extension.
+ * hook end up holding two different contexts, in dev only; a build merges them. `--write` resolves each bare import to the file on disk and adds the extension.
  *
  * CONTEXTS, too (WebsiteFrameContextStillSplit, 2026-10-29): extensions are not enough on Vite 5, which versions a
- * barrel's re-exports (`?v=`) but not the package's inner imports — two URLs, two modules, again. Every `createContext`
+ * barrel's re-exports (`?v=`) but not the package's inner imports: two URLs, two modules, again. Every `createContext`
  * in a raw-source package is made once on a global key, `globalThis[Symbol.for('@kolkrabbi/<pkg>/<Name>')] ??= …`, so a
  * second copy of the module hands back the first one's context.
  */

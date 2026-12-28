@@ -1,0 +1,57 @@
+{
+  "name": "@kolkrabbi/kol-database",
+  "version": "0.2.1",
+  "private": false,
+  "description": "A database viewer any app hosts",
+  "license": "MIT",
+  "type": "module",
+  "main": "./src/index.js",
+  "module": "./src/index.js",
+  "scripts": {
+    "test": "node src/core/core.check.mjs",
+    "prepublishOnly": "node ../../scripts/validate-all.mjs"
+  },
+  "exports": {
+    ".": "./src/index.js",
+    "./core": "./src/core/index.js"
+  },
+  "dependencies": {
+    "@codemirror/autocomplete": "^6.20.4",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.43.15"
+  },
+  "peerDependencies": {
+    "@kolkrabbi/kol-component": ">=0.468.0",
+    "@kolkrabbi/kol-icons": ">=0.69.0",
+    "@kolkrabbi/kol-search": ">=0.6.0",
+    "@kolkrabbi/kol-theme": ">=0.307.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@kolkrabbi/kol-component": "workspace:^",
+    "@kolkrabbi/kol-icons": "workspace:^",
+    "@kolkrabbi/kol-search": "workspace:^",
+    "@kolkrabbi/kol-theme": "workspace:^"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "keywords": [
+    "kol",
+    "kolkrabbi",
+    "design-system",
+    "database",
+    "sql"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Tor-Grimsson/kol-ds.git",
+    "directory": "packages/database"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

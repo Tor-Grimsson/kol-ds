@@ -1,5 +1,5 @@
 /**
- * Kbd — A key, drawn as a small cap.
+ * Kbd: A key, drawn as a small cap.
  *
  * @param {ReactNode} children          the key
  * @param {string}    [icon]            an icon in place of the key, or before it
@@ -39,7 +39,7 @@ const chordsOf = (s) => String(s).length > 1 && String(s).includes('+') ? String
 const KEY_ICON = { '⌘': 'command', '↵': 'corner-down-left' }
 
 /**
- * KbdKeys — A whole shortcut, one cap for each key.
+ * KbdKeys: A whole shortcut, one cap for each key.
  *
  * @param {string}    keys              the whole shortcut, such as `⌘⇧S`, or keys pressed together with a `+`, such as `Ctrl+B`
  * @param {'sm'|'md'} [size='md']       16 or 20 high

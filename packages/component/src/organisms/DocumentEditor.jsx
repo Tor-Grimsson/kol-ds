@@ -1,4 +1,4 @@
-/* taxonomy-ok: organism — composes QuickLookFrame, FullscreenOverlay, Input, Textarea, ToggleGroup, Button and KindPreview into one editing surface. */
+/* taxonomy-ok: organism, composes QuickLookFrame, FullscreenOverlay, Input, Textarea, ToggleGroup, Button and KindPreview into one editing surface. */
 import { useEffect, useMemo, useRef, useState } from 'react'
 import Button from '../atoms/Button.jsx'
 import Input from '../atoms/Input.jsx'
@@ -11,7 +11,7 @@ import { splitFrontmatter, joinFrontmatter } from '@kolkrabbi/kol-markdown'
 import { readDraft, writeDraft, clearDraft } from '../utilities/localDrafts.js'
 
 /**
- * DocumentEditor — Open or write a text file. write a text file: open one, or make a new one (media D1 plan v2, 2026-09-26).
+ * DocumentEditor: Open or write a text file. write a text file: open one, or make a new one (media D1 plan v2, 2026-09-26).
  *
  * The concept is kol-olina's brand notes page (NoteEdit): a title, a markdown body, Write / Preview,
  * attachments from the bucket, a page for writing something NEW rather than a button hidden in a
@@ -24,7 +24,7 @@ import { readDraft, writeDraft, clearDraft } from '../utilities/localDrafts.js'
  *   the rest   text (json · yaml · csv · txt · code) with Split / Preview through KindPreview
  *
  * TWO TIERS, as NoteEdit had them: the DRAFT is browser memory (`localDrafts`, every pause, no
- * network — the user's ruling), the SAVE is explicit (`onSave` / ⌘S). A draft is restored only if it
+ * network: the user's ruling), the SAVE is explicit (`onSave` / ⌘S). A draft is restored only if it
  * is newer than the saved file (`savedAt`), so a file saved since is never overwritten by an old
  * draft. Revert drops the draft.
  *
@@ -32,15 +32,15 @@ import { readDraft, writeDraft, clearDraft } from '../utilities/localDrafts.js'
  * @param {string}   name            the file's name (edit) or a starting name (new)
  * @param {string}   kind            markdown · text · json · yaml · code · svg (edit); new picks it
  * @param {string}   text            the saved text; `null` while it loads
- * @param {number}   savedAt         epoch ms of the saved file — a draft older than this is ignored; `null` = never
+ * @param {number}   savedAt         epoch ms of the saved file: a draft older than this is ignored; `null` = never
  *                                    saved (a blank note, 2026-09-29) and the status says so instead of "Saved"
- * @param {Object}   draft           `{ bucket, key }` — where the draft lives; omit for no drafts
- * @param {Function} onSave          `(text) => Promise` — edit mode
- * @param {Function} onCreate        `({ name, text }) => Promise` — new mode; the name carries the extension
+ * @param {Object}   draft           `{ bucket, key }`, where the draft lives; omit for no drafts
+ * @param {Function} onSave          `(text) => Promise`: edit mode
+ * @param {Function} onCreate        `({ name, text }) => Promise`: new mode; the name carries the extension
  * @param {string}   folder          new mode: where the file will be made (shown, not edited)
- * @param {Array}    assets          `[{ key, name, url, contentType }]` — the files markdown's Attach offers; a
+ * @param {Array}    assets          `[{ key, name, url, contentType }]`: the files markdown's Attach offers; a
  *                                   searchable list inside the editor inserts the pick at the caret
- * @param {Function} onPickAsset     `() => Promise<{ name, url, contentType } | null>` — a consumer's own picker instead
+ * @param {Function} onPickAsset     `() => Promise<{ name, url, contentType } | null>`: a consumer's own picker instead
  * @param {Function} onClose
  * @param {boolean}  inline          render IN the page, filling its container, instead of over it (the notes
  *                                   page, media-hub 2026-09-26: the editor is the page's content there,
@@ -96,7 +96,7 @@ export default function DocumentEditor({
     const useDraft = d && d.at > (savedAt ?? 0) && d.text !== text
     setBase(text)
     setValue(useDraft ? d.text : text); latest.current = useDraft ? d.text : text
-    setStatus(useDraft ? 'Draft restored — not saved to the file' : savedAt === null ? 'Not saved yet' : 'Saved')
+    setStatus(useDraft ? 'Draft restored, not saved to the file' : savedAt === null ? 'Not saved yet' : 'Saved')
     if (d && !useDraft && draft) clearDraft(draft.bucket, draft.key)
   }, [text]) // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -109,7 +109,7 @@ export default function DocumentEditor({
   useEffect(() => () => flush(), []) // eslint-disable-line react-hooks/exhaustive-deps
   const change = (next) => {
     setValue(next); latest.current = next
-    setStatus(isNew ? 'Not created yet' : next === base ? (savedAt === null ? 'Not saved yet' : 'Saved') : 'Edited — not saved')
+    setStatus(isNew ? 'Not created yet' : next === base ? (savedAt === null ? 'Not saved yet' : 'Saved') : 'Edited, not saved')
     clearTimeout(timer.current)
     timer.current = setTimeout(flush, DRAFT_PAUSE)
   }
@@ -225,7 +225,7 @@ export default function DocumentEditor({
                   : <Textarea variant="primary" size="xs" rows={18} axis="vertical" className="w-full flex-1"
                       value={md ? parts.body : value} onChange={(e) => (md ? setBody(e.target.value) : change(e.target.value))}
                       spellCheck={kind === 'markdown' || kind === 'text'} aria-label="Document text"
-                      placeholder={md ? 'Write in markdown — # heading, **bold**, - list' : ''} />}
+                      placeholder={md ? 'Write in markdown: # heading, **bold**, - list' : ''} />}
               </div>
             )}
             {view !== 'write' && (

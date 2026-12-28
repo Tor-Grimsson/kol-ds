@@ -5,40 +5,40 @@ import { toneClass } from '../utilities/tone.js'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 
 /**
- * ContentRow — The row form of a content card. the row form of the content-card system: leading thumb (where
- * the variant has one) beside the ruled text. Box values — thumb size, gap,
- * padding, frame — default per variant to the RULED structures from the live
+ * ContentRow: The row form of a content card. the row form of the content-card system: leading thumb (where
+ * the variant has one) beside the ruled text. Box values: thumb size, gap,
+ * padding, frame: default per variant to the RULED structures from the live
  * review (06-content-card-system.md §2 boxes): default is a bare table-like
  * line with a 48px thumb; catalog/print are framed between-headers with a
  * 36 square thumb when `media` is passed (none without); article rides a 120px 16:9 thumb; work a framed 64px row; typeface a
  * framed no-thumb block.
  *
  * @param {string}    variant   file | app | catalog | print | article | work | typeface | roster
- *                             (`app` = the file row with `verbs` · `menuItems` slotted — AppItem.jsx)
+ *                             (`app` = the file row with `verbs` · `menuItems` slotted: AppItem.jsx)
  *                             (`default` is an alias of `file`). `roster` is the pickable
  *                             row: filled tile, no border or divider, a FIXED 56px height the
  *                             content fills, a 40px square thumb and two truncated lines.
- * @param {ReactNode|false} media  thumb content (omit → placeholder; `false` → no thumb at all — the
+ * @param {ReactNode|false} media  thumb content (omit → placeholder; `false` → no thumb at all: the
  *                             content HAS no cover, as against one that failed to load)
- * @param {number|'fill'} thumb  thumb edge px — overrides the ruled default; 0 hides; `'fill'` = a square
+ * @param {number|'fill'} thumb  thumb edge px: overrides the ruled default; 0 hides; `'fill'` = a square
  *                             the height of the row's content, whatever the step (WorkListingRowsAndFilters)
- * @param {string}    ratio     thumb aspect-ratio — overrides the ruled default.
+ * @param {string}    ratio     thumb aspect-ratio: overrides the ruled default.
  *                             Under `thumb="fill"` the step is the thumb's HEIGHT,
  *                             so a non-square ratio widens the thumb rather than
  *                             growing the row past its step (ruled 2026-08-30)
- * @param {number}    paddingY  vertical padding px — overrides the ruled default
- * @param {number}    minHeight the row's step in px — overrides the variant's
+ * @param {number}    paddingY  vertical padding px: overrides the ruled default
+ * @param {number}    minHeight the row's step in px: overrides the variant's
  * @param {'width'|'height'} ratioAxis  under `thumb="fill"`, WHICH AXIS PAYS for a
  *                             non-square `ratio`. `width` (default) holds the height
  *                             at the step and narrows the thumb; `height` holds the
  *                             width and lets the thumb grow taller than the step
  * @param {{label: ReactNode, value: ReactNode}[]} specs  label/value pairs on the
  *                             row's trailing edge, independent of variant.
- *                             Horizontal variants only — `typeface` is a column
+ *                             Horizontal variants only: `typeface` is a column
  *                             and takes a band through `footer` instead.
  * @param {boolean}   selected
  * @param {Function}  onClick
- * @param {string}    tagVariant  the tag chip (CardTagsNoVisibleFill, 2026-09-01): default follows the BOX — a solid
+ * @param {string}    tagVariant  the tag chip (CardTagsNoVisibleFill, 2026-09-01): default follows the BOX, a solid
  *   surface fill keeps `tertiary` (the /work row it was minted for), a plain or washed box takes `primary`
  * text slots + *Class seams forwarded to ContentText.
  */

@@ -28,13 +28,13 @@ const Rail = memo(function Rail({ hp }) {
 })
 
 /**
- * RackRow — One row of a rack. a 1U or 3U row: the case ground, a rail of mounting holes top and bottom, the
- * modules over them (kol-monitor's `Case.jsx` `RackRow`, lifted 2026-10-01 — user ruling: the rack
- * comes into the design system). A row is a definite pixel height — 3U 416, 1U 139 — and as
+ * RackRow: One row of a rack. a 1U or 3U row: the case ground, a rail of mounting holes top and bottom, the
+ * modules over them (kol-monitor's `Case.jsx` `RackRow`, lifted 2026-10-01, user ruling: the rack
+ * comes into the design system). A row is a definite pixel height (3U 416, 1U 139) and as
  * wide as its case's HP. Lay `RackSlot`s in it.
  *
  * @param {'1u'|'3u'} height   (default 3u)
- * @param {ReactNode} children the row's content — normally a flex row of `RackSlot`
+ * @param {ReactNode} children the row's content: normally a flex row of `RackSlot`
  */
 export const RackRow = memo(function RackRow({ height = '3u', children }) {
   const hp = useContext(RackHpContext)
@@ -51,14 +51,14 @@ export const RackRow = memo(function RackRow({ height = '3u', children }) {
 })
 
 /**
- * RackSlot — A module's place in a rack row. the box a module sits in: `hp` wide (one HP each), the row's height. It
- * paints nothing — the module inside is the panel. Monitor's `ModuleSlot` minus its edit arrows
+ * RackSlot: A module's place in a rack row. the box a module sits in: `hp` wide (one HP each), the row's height. It
+ * paints nothing: the module inside is the panel. Monitor's `ModuleSlot` minus its edit arrows
  * and registry, which stay in the consumer.
  *
  * @param {number}    hp       width in HP
  * @param {1|3}       u        the row it sits in (default 3)
  * @param {boolean}   overflow let the content run past the slot (edit-mode arrows on the edge)
- * @param {ReactNode} children the module — a `ModuleFrame`
+ * @param {ReactNode} children the module: a `ModuleFrame`
  */
 export function RackSlot({ hp = 8, u = 3, overflow = false, style, children, ...props }) {
   return (
@@ -72,8 +72,8 @@ export function RackSlot({ hp = 8, u = 3, overflow = false, style, children, ...
 }
 
 /**
- * RackCase — The case a rack is built in. the eurorack case: two side cheeks and the rows stacked between them
- * (kol-monitor's `Case.jsx`, lifted 2026-10-01). A frame like `ModuleFrame` — slots and a shape.
+ * RackCase: The case a rack is built in. the eurorack case: two side cheeks and the rows stacked between them
+ * (kol-monitor's `Case.jsx`, lifted 2026-10-01). A frame like `ModuleFrame`: slots and a shape.
  * What is in the rows, where each module sits, routing, power and the edit mode stay in the
  * consumer.
  *

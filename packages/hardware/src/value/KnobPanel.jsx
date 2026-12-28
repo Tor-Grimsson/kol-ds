@@ -6,7 +6,7 @@ const NO_HOLD = { move() {}, cancel() {} }
 const SIZES = { xs: 24, sm: 32, md: 40, lg: 64 }
 
 /**
- * KnobPanel — ControlKnob's `variant="panel"`: a cap and a pointer line in the hardware cap colors,
+ * KnobPanel: ControlKnob's `variant="panel"`: a cap and a pointer line in the hardware cap colors,
  * 24, 32, 40 or 64 as xs, sm, md and lg, with the four places for its label and the bipolar legend. Not exported:
  * reach it through `<ControlKnob variant="panel">`. The rack's modules draw it directly.
  */
@@ -94,7 +94,7 @@ export default function KnobPanel({ value = 0, onChange, min, max, label, varian
   return (
     <div
       onPointerDown={handlePointerDown}
-      style={{ cursor: 'ns-resize', touchAction: 'none', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2 }}
+      style={{ cursor: 'ns-resize', touchAction: 'none', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 'var(--kol-hw-word-gap)' }}
     >
       {bipolar && (
         <span className="kol-helper-8 text-meta" style={{ lineHeight: 1 }}>

@@ -1,9 +1,8 @@
 import { useLayoutEffect, useRef, useState } from 'react'
-import useChartTooltip from '../shared/useChartTooltip.js'
-import DashTooltip from '../shared/DashTooltip.jsx'
+import useChartLabel from '../shared/useChartLabel.jsx'
 
 /**
- * Histogram — A bar for each range. With its count on hover.
+ * Histogram: A bar for each range. With its count on hover.
  *
  * @param {Array}  data        `[{ range, count }]`
  * @param {string} [barColor]  the bars
@@ -15,7 +14,7 @@ const Histogram = ({
   barColor = 'var(--kol-accent-primary)'
 }) => {
   const maxCount = Math.max(...data.map(d => d.count), 1)
-  const { activeIndex, handlers, containerHandlers, containerRef } = useChartTooltip()
+  const { markProps, chartLabel } = useChartLabel()
   const labels = useRef(null)
   const [every, setEvery] = useState(1)
   useLayoutEffect(() => {
@@ -39,16 +38,12 @@ const Histogram = ({
         <span className="dash-caption text-fg-64 text-right">0</span>
       </div>
 
-      <div className="flex-1 flex flex-col gap-2 min-w-0" ref={containerRef} {...containerHandlers}>
-        <div className="relative flex items-end gap-1 flex-1">
+      <div className="flex-1 flex flex-col gap-2 min-w-0">
+        <div className="flex items-end gap-1 flex-1">
           {data.map((bucket, idx) => {
             const pct = Math.round((bucket.count / maxCount) * 100)
             return (
-              <div
-                key={idx}
-                className={`flex-1 flex items-end min-w-0 h-full ${activeIndex === idx ? 'dash-chart-element--active' : ''}`}
-                {...handlers(idx)}
-              >
+              <div key={idx} className="flex-1 flex items-end min-w-0 h-full hover:brightness-120" {...markProps(`${bucket.range}: ${bucket.count}`)}>
                 <div
                   className="w-full rounded-t-sm"
                   style={{ height: `${pct}%`, backgroundColor: current == null ? barColor : bucket.range === current ? 'var(--kol-fg-96)' : 'var(--kol-fg-16)' }}
@@ -56,12 +51,7 @@ const Histogram = ({
               </div>
             )
           })}
-
-          <DashTooltip visible={activeIndex !== null}>
-            {activeIndex !== null && data[activeIndex] && (
-              <span className="dash-caption">{data[activeIndex].range}: {data[activeIndex].count}</span>
-            )}
-          </DashTooltip>
+          {chartLabel}
         </div>
 
         <div ref={labels} className="flex items-start gap-1">

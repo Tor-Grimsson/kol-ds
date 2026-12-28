@@ -32,8 +32,8 @@ const SPLIT_HEIGHTS = {
 
 /**
  * Background layer: a media descriptor becomes a cover-fit Image / BackgroundVideo /
- * inert <video> (`.kol-full-bleed-hero-media` pins it absolute + object-cover
- * — CSS in @kol/theme); a ready ReactNode renders as-is and must position
+ * inert <video> (`.kol-full-bleed-hero-media` pins it absolute + object-cover:
+ * CSS in @kol/theme); a ready ReactNode renders as-is and must position
  * itself (give it that same class).
  */
 function MediaLayer({ media }) {
@@ -74,55 +74,55 @@ function MediaLayer({ media }) {
 }
 
 /**
- * SectionHero — Full-bleed media hero with a glass panel. the full-bleed media hero: cover-fit background media (image
+ * SectionHero: Full-bleed media hero with a glass panel. the full-bleed media hero: cover-fit background media (image
  * or video) filling a fixed-height section, an optional surface scrim, and
  * the text in a glass panel over it. `FullBleedHero` is this component under
  * its old name (alias kept).
  *
  * TWO WAYS IN, ONE ANATOMY (SectionSet, 2026-08-26). Pass `label` / `headline`
  * / `body` / `actions` and the hero renders them as `SectionText` inside its
- * own `OverlayGlassPanel` — the composed route. Pass `panel` (or children) and
- * the hero renders your node exactly as before — the escape hatch, and what
+ * own `OverlayGlassPanel`: the composed route. Pass `panel` (or children) and
+ * the hero renders your node exactly as before: the escape hatch, and what
  * every existing call site does; nothing there moves.
  *
  * TWO VARIANTS (user ask 2026-08-26). `media` (default): the cover-fit hero
- * above. `split`: the whole viewport in two halves — media fills one edge to
+ * above. `split`: the whole viewport in two halves, media fills one edge to
  * edge (no media → AssetPlaceholder), the text sits centred in the other, no
  * glass panel, headline UPPERCASE by role (`.kol-section-text-caps`). It is
  * SectionSplit blown up to 100vh/100vw with no padding, no ratio, no cap.
  * `align` picks the media side there ('left' default · 'right'); below `md`
  * the halves stack, media first.
  *
- * ROUND 2 (SectionHeroRound2, kol-website 2026-08-26 — "maintain ONE hero
+ * ROUND 2 (SectionHeroRound2, kol-website 2026-08-26: "maintain ONE hero
  * component"): `height` presets `full` · `80` · `60` in viewport units;
  * `justify="end"` pins the content to the foot (StackHero's items-end +
  * pb ramp); `veil` lays the bottom-heavy gradient over the media (the same
  * device as the split's caption veil); `foot` + `overlap` render a node
  * across the fold with the negative margin owned here; `media` as an ARRAY
- * turns the hero into the carousel (FeaturedCarousel is the engine — one
+ * turns the hero into the carousel (FeaturedCarousel is the engine: one
  * glass panel per slide, autoplay, prev/next); and NO media renders the
- * composed text on the surface with no glass panel — the text-only hero.
+ * composed text on the surface with no glass panel: the text-only hero.
  *
  * @param {'inverse'|'light'|'dark'} theme  the section's theme scope (SectionThemeInverse, 2026-08-27):
  *   `inverse` = the paired theme of the nearest live one, following the toggle;
  *   `light` / `dark` pinned; omit to inherit. Stamps `data-theme` on the root and
- *   paints its surface — every token inside resolves to the other theme's.
+ *   paints its surface: every token inside resolves to the other theme's.
  * @param {'media'|'split'} variant
  * @param {ReactNode|{src, kind, poster, srcSet, alt}|Array} media  background (media) / the half (split) / an ARRAY of slides → carousel
  * @param {number}    overlayOpacity 0–100 surface-primary scrim over the media (default 0)
  * @param {boolean}   veil           bottom-heavy gradient over the media
- * @param {'center'|'end'} justify   content vertically centred, or pinned to the foot (with `foot`: `overlap` + 32px, 48 from md — the text sits just above the card; without: the pb ramp)
+ * @param {'center'|'end'} justify   content vertically centred, or pinned to the foot (with `foot`: `overlap` + 32px, 48 from md, the text sits just above the card; without: the pb ramp)
  * @param {ReactNode} foot           a node rendered across the hero's bottom edge
  * @param {number}    overlap        how far `foot` rises into the hero, px (default 250); published on the section as `--kol-section-foot-overlap`
  * @param {boolean}   autoPlay · {number} autoPlayInterval · {'stack'|'header'} navPosition  carousel only
  * @param {Function}  renderTitle · {string} ctaLabel · {Function} onNavigate · {boolean} showTitle · showDescription · showCta ·
- *                    {string} titleClassName · descriptionClassName · {Object} options  carousel only — FeaturedCarousel's
+ *                    {string} titleClassName · descriptionClassName · {Object} options  carousel only: FeaturedCarousel's
  *                    seams, forwarded whole (SectionHeroCarouselSeams, 2026-08-26: the foundry index sets each
  *                    slide's title in the typeface's own font and routes the CTA through the SPA)
  * @param {string}    height         'full' | '80' | '60' | '40' (viewport tiers) · 'lg' | 'md' | 'screen' (aliases) · or a height class string
  * @param {ReactNode} eyebrow (alias label) · headline · body · actions  the composed text (SectionText)
  * @param {object}    slotClass · slotStyle  per-slot class / style, forwarded to SectionText (a consumer's reveal seam)
- * @param {string}    headlineSize   role; defaults per variant — media 'display-04', split 'heading-02'
+ * @param {string}    headlineSize   role; defaults per variant: media 'display-04', split 'heading-02'
  * @param {string}    gap            SectionText's inner rhythm, forwarded as given (no hero default)
  * @param {string}    [panelMaxWidth='max-w-[440px]']  the glass panel's cap on the composed route
  * @param {object}    panelProps     everything else on the glass panel (user ask 2026-08-26):
@@ -130,12 +130,12 @@ function MediaLayer({ media }) {
  *                                   (80) · `blur` ('1px') · `gap` · `className`
  * @param {ReactNode} panel          a caller-authored content node; wins over the text props and children
  * @param {ReactNode} children       fallback content slot
- * @param {string}    align          media: 'center' | 'start' | 'end' — placement of the content ·
- *                                   split: 'left' | 'right' — the media side
- * @param {boolean}   fullBleed      span the full viewport width (100vw breakout) — split
+ * @param {string}    align          media: 'center' | 'start' | 'end': placement of the content ·
+ *                                   split: 'left' | 'right': the media side
+ * @param {boolean}   fullBleed      span the full viewport width (100vw breakout): split
  * @param {string}    className      extra classes on the section
  * @param {'primary'|'secondary'|'tertiary'|'inverse'|'auto'|'none'|string} background  the section's surface
- *   (SectionBackgroundProp, 2026-08-27) — a named surface, `none`, or a raw utility / token string; default = what it painted before
+ *   (SectionBackgroundProp, 2026-08-27): a named surface, `none`, or a raw utility / token string; default = what it painted before
  */
 export default function SectionHero({
   variant = 'media',

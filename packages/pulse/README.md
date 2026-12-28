@@ -9,11 +9,11 @@ npx @kolkrabbi/kol-pulse
 | Flag | Env | Default | Does |
 |---|---|---|---|
 | `--url` | `KOL_PULSE_URL` | `https://metric.kolkrabbi.io/api/pulse` | The feed |
-| `--key` | `KOL_PULSE_KEY` | none | Sent as `Authorization: Bearer <key>`; a client's key shows only their sites. A refused key prints "that key is not valid" and exits 1 |
+| `--key` | `KOL_PULSE_KEY` | none | Sent as `Authorization: Bearer <key>`. What a key shows: [rules](https://github.com/Tor-Grimsson/kol-ds/blob/main/docs/documentation/10-products/07-pulse/01-overview.md). A refused key prints "that key is not valid" |
 | `--name` | | the feed's host | The banner text, in TG Gullhamrar 8 with the hatch shadow |
 | `--once` | | | Print one frame and exit (1 when the feed did not answer) |
 
-Keys: `q` quits, `r` refreshes now. It refreshes every 30 s, redraws on resize, and puts the terminal back on `q`, Ctrl+C and a crash.
+Keys: `q` quits, `r` refreshes now. It refreshes every 30 s and redraws on resize. How it leaves the terminal: [rules](https://github.com/Tor-Grimsson/kol-ds/blob/main/docs/documentation/10-products/07-pulse/01-overview.md).
 
 ## What it shows
 
@@ -33,4 +33,4 @@ Keys: `q` quits, `r` refreshes now. It refreshes every 30 s, redraws on resize, 
   "deploys": [{ "id": "d1", "project": "kol-website", "state": "READY", "created": 0, "source": "ws-1036" }] }
 ```
 
-Node 18 or newer, and no runtime dependency beyond kol-terminal's plain modules (`/cells`, `/figlet`).
+Node 18 or newer. What it depends on: [rules](https://github.com/Tor-Grimsson/kol-ds/blob/main/docs/documentation/10-products/07-pulse/01-overview.md).

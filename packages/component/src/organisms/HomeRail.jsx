@@ -12,7 +12,7 @@ import { Tooltip } from '../utilities/Popover.jsx'
 import SearchPopover from './SearchPopover.jsx'
 
 /**
- * HomeRail — The rail outside a document. the rail outside a document, the file-browser rail as kol-fxr's Home draws it (moved into KOL by
+ * HomeRail: The rail outside a document. the rail outside a document, the file-browser rail as kol-fxr's Home draws it (moved into KOL by
  * plan-2026-12-06-media-kolbox 10.1 from fxr's `HomeRail.jsx`, the data as props): the head (the title as a Menu of
  * `homeMenu`, the host's `mark` in a ringed Avatar, an icon button at its right), the search field (a press opens
  * SearchPopover over it when `recent` is given), the place rows, the foldable Starred group, and the account chip with
@@ -29,7 +29,8 @@ import SearchPopover from './SearchPopover.jsx'
  *   groups      `[{ id, label, items }]` titled lists under the places (a library's Shelves), the rows as `items`;
  *               a group with no `label` follows the one before it
  *   starred     the Starred group's rows (same keys); `starredLabel`; null draws no group
- *   account     `{ name, initial, picture }`; `accountMenu` the chip's Menu groups; null draws no foot
+ *   account     `{ name, initial, picture }`; `accountMenu` the chip's Menu groups, and with none the picture and
+ *               name stand alone, no button; null draws no foot
  *   children    in place of the places, the groups and Starred (a book's chapters); the head, the field and the foot stay
  *   recent      SearchPopover's `{ files, filters, searches, onSearch, onSubmit }`; `{...useSearch(model).field}` is the
  *               field and the panel whole
@@ -109,12 +110,21 @@ export default function HomeRail({ title = 'Home', mark, homeMenu, headAction, a
       header={<HomeHead title={title} mark={mark} groups={homeMenu} action={headAction} />}
       footer={account !== null && (
         <div className="kol-home-rail-foot relative flex h-12 items-center gap-2 px-3" data-rail-account>
-          <Tooltip asChild label={accountLabel}>
-            <span ref={chip} className="flex min-w-0 flex-1">
-              <AccountMenu compact showName initial={initial} src={account?.picture} name={account?.name} aria-expanded={menu} onClick={() => setMenu((o) => !o)} data-account />
+          {accountMenu.flat().length > 0 ? (
+            <>
+              <Tooltip asChild label={accountLabel}>
+                <span ref={chip} className="flex min-w-0 flex-1">
+                  <AccountMenu compact showName initial={initial} src={account?.picture} name={account?.name} aria-expanded={menu} onClick={() => setMenu((o) => !o)} data-account />
+                </span>
+              </Tooltip>
+              <Menu aria-label={accountLabel} anchor={chip} open={menu} onClose={() => setMenu(false)} onSelect={(r) => r.run?.()} groups={accountMenu} />
+            </>
+          ) : (
+            <span className="flex min-w-0 flex-1 items-center gap-2" data-account>
+              <Avatar initial={initial} src={account?.picture} size="xs" />
+              <span className="kol-account-name min-w-0 truncate">{account?.name}</span>
             </span>
-          </Tooltip>
-          <Menu aria-label={accountLabel} anchor={chip} open={menu} onClose={() => setMenu(false)} onSelect={(r) => r.run?.()} groups={accountMenu} />
+          )}
         </div>
       )}
     >

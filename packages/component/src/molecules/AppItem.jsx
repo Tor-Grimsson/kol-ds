@@ -8,18 +8,18 @@ import formatSize from '../utilities/formatSize.js'
 /**
  * The `app` variant of ContentCard and ContentRow (CatalogAppVariant, kol-fxr 2026-10-23): kol-fxr's
  * approved saved-file card, so every app's library takes it by a bump. It is the `file` card and row
- * with the parts slotted — download on the cover, a cog over a trash in the plate, Rename, Duplicate and
+ * with the parts slotted: download on the cover, a cog over a trash in the plate, Rename, Duplicate and
  * Delete on right-click. The consumer passes raw writes (`verbs`); the dialogs are asked here. A verb not
- * passed is not drawn. The card's text is the file's — title, then date and size — and nothing else
+ * passed is not drawn. The card's text is the file's (title, then date and size) and nothing else
  * (user ruling 2026-10-23: the `meta` line of 0.292.0 was never designed for and broke the plate).
  *
  * THE COG OPENS THE FILE'S RAIL (user ruling 2026-10-23: *"if each card/project had a settings/info
- * maybe an overlay or siderail then you could have edit tags there, along with much more metadata"* —
+ * maybe an overlay or siderail then you could have edit tags there, along with much more metadata"*,
  * the side rail, ruled): name, tags, `details` `[{ label, value }]` and the verbs, on the settings drawer
  * (studio-hub review 2, § 2.1). The card is an access point; the rail is where the file's information
  * lives. Right-click keeps the one context menu.
  *
- * Both are ONE per page: `AppItemMenuProvider` (organisms/AppItemMenuProvider.jsx — the drawer is an
+ * Both are ONE per page: `AppItemMenuProvider` (organisms/AppItemMenuProvider.jsx, the drawer is an
  * organism, so the provider lives there; CatalogPage mounts it) reads `MenuCtx` from here, and every app
  * card and row opens them. Without a provider the card still draws download and trash, but no cog, no
  * rail and no right-click menu.
@@ -61,7 +61,7 @@ const placeholder = (
 )
 
 /**
- * useAppItem(variant, props) — the `file` props an `app` item draws with, or null for any other variant.
+ * useAppItem(variant, props): the `file` props an `app` item draws with, or null for any other variant.
  * `tags`, `details`, `onTags`, `note` and `onNote` go to the rail, never to the card; `mark` `{ icon, label, of? }` marks the
  * cover's other corner and reads in the rail. `mark.icon` is a node drawn in the 20 box (the slot, 0.408.0: the app passes
  * its own mark, e.g. kol-identity's `<IconIdentity name="fxr" size={20} />`) or a name of your icons (an identity mark's

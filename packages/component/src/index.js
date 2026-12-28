@@ -7,10 +7,10 @@
  *
  * Placement follows the taxonomy rules in
  * docs/documentation/02-components/02-placement.md:
- *   atom     — nests no KOL component (kol-icons Icon/Graphic are
+ *   atom: nests no KOL component (kol-icons Icon/Graphic are
  *              infrastructure, they don't count)
- *   molecule — nests at least one KOL component
- *   organism — a self-contained composed UI region
+ *   molecule: nests at least one KOL component
+ *   organism: a self-contained composed UI region
  * `scripts/validate-taxonomy.mjs` enforces the closed folder set and the
  * downward-only import rule (atoms never import molecules/organisms).
  */
@@ -77,19 +77,24 @@ export { default as Kbd, KbdKeys } from './atoms/Kbd.jsx'
 export { default as Slot } from './atoms/Slot.jsx'
 
 export { default as FpsChip } from './atoms/FpsChip.jsx'
+export { default as FloatingGrip } from './atoms/FloatingGrip.jsx'
+export { default as FloatingEdges } from './utilities/FloatingEdges.jsx'
 export { default as FieldPair } from './molecules/FieldPair.jsx'
 
 export { default as ModalHeader } from './molecules/ModalHeader.jsx'
 export { default as TreeRow, TREE_ROW } from './molecules/TreeRow.jsx'
 export { default as NavRow } from './molecules/NavRow.jsx'
+export { default as NavGroup } from './molecules/NavGroup.jsx'
 export { default as LayerRow } from './molecules/LayerRow.jsx'
 export { default as AccountMenu } from './molecules/AccountMenu.jsx'
 export { default as OptionRow } from './molecules/OptionRow.jsx'
 export { default as Breadcrumb } from './molecules/Breadcrumb.jsx'
 export { default as SliderStops } from './molecules/SliderStops.jsx'
 export { default as useSearch } from './hooks/useSearch.js'
+export { useFloating, FLOATING_HANDLES, FLOATING_MIN_SCALE, FLOATING_MAX_SCALE } from './hooks/useFloating.js'
 export { default as usePointerSort } from './hooks/usePointerSort.js'
 export { default as Tag } from './atoms/Tag.jsx'
+export { default as Text } from './atoms/Text.jsx'
 export { default as Textarea } from './atoms/Textarea.jsx'
 export { default as Checkbox } from './atoms/Checkbox.jsx'
 export { default as Switch } from './atoms/Switch.jsx'
@@ -119,6 +124,7 @@ export { pathD, pathBounds, shiftNode, normalizePath, scalePathNodes, normalizeP
 export { Accordion, AccordionPanel } from './molecules/Accordion.jsx'
 export { default as ButtonGroup } from './molecules/ButtonGroup.jsx'
 export { default as Card } from './molecules/Card.jsx'
+export { default as CardSection } from './molecules/CardSection.jsx'
 export { default as Item } from './molecules/Item.jsx'
 export { default as Pagination } from './molecules/Pagination.jsx'
 export { default as AlignmentGrid } from './molecules/AlignmentGrid.jsx'
@@ -255,7 +261,7 @@ export { default as useMediaQuery } from './hooks/useMediaQuery.js'
 export { svgToPngBlob, inlineFontFaces, embedFontFace, downloadBlob } from './hooks/svgExport.js'
 export { default as useHistory } from './hooks/useHistory.js'
 export { default as useDragResize } from './hooks/useDragResize.js'
-export { default as useRailKeys, RAIL_KEYS, railShortcuts } from './hooks/useRailKeys.js'
+export { default as useRailKeys, RAIL_KEYS, EDITOR_RAIL_KEYS, railShortcuts } from './hooks/useRailKeys.js'
 export { default as usePlaceholders } from './hooks/usePlaceholders.js'
 export { resolveCssVar, resolveCssColor, isLight } from './hooks/cssVar.js'
 export { gradientCss, gradientRamp, gradientAt, gradientPoints, gradientMove, gradientTurn, drawGradient } from './hooks/gradient.js'
@@ -312,7 +318,7 @@ export { default as PopoverEffect } from './organisms/PopoverEffect.jsx'
 export { default as PopoverStyles } from './organisms/PopoverStyles.jsx'
 export { default as PopoverTypeSettings } from './organisms/PopoverTypeSettings.jsx'
 export { default as RailFind } from './organisms/RailFind.jsx'
-export { default as RailFile } from './organisms/RailFile.jsx'
+export { default as RailFile, RailFileInfo, RailFileImages, RailFileDetails } from './organisms/RailFile.jsx'
 export { default as RailSchema } from './organisms/RailSchema.jsx'
 export { default as PresentFrame } from './organisms/PresentFrame.jsx'
 export { RailAct,RailHeadSplit, RailDim, RailAlignment, RailPosition, RailSizeRow, RailLayout, RailAppearance, RailHeaderActions, RailPaintField, RailStrokeLine } from './organisms/RailSections.jsx'
@@ -324,8 +330,9 @@ export { default as LeftRail, RailPill } from './organisms/LeftRail.jsx'
 export { default as RailTweaks } from './organisms/RailTweaks.jsx'
 export { default as KineticPanel } from './organisms/KineticPanel.jsx'
 export { default as EffectBody, EFFECT_TABS, StackCards, EffectChips, EffectSourceCard } from './organisms/EffectBody.jsx'
-export { default as RailModules } from './organisms/RailModules.jsx'
-export { default as RailRack } from './organisms/RailRack.jsx'
+export { default as RailModules, RailModulesCase, RailModulesParked, MODULE_DRAG } from './organisms/RailModules.jsx'
+export { default as PatchTable } from './organisms/PatchTable.jsx'
+export { default as RailRack, RailRackView, RailRackPresets } from './organisms/RailRack.jsx'
 export { default as MobileLargeTitle } from './molecules/MobileLargeTitle.jsx'
 export { default as MobileThumbnail } from './atoms/MobileThumbnail.jsx'
 export { default as MobileSectionHeader } from './atoms/MobileSectionHeader.jsx'

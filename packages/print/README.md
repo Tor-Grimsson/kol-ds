@@ -2,7 +2,7 @@
 
 Markdown to a Kolkrabbi A4 document: the sheets, PDF, DOCX and MD. The engine behind the `kol-print` CLI and kol-styleguide's `PrintStudio`.
 
-Plain JS, no React. Pagination is measured, so it runs in a browser: `paginateInDocument` in the page you are in, or the CLI's headless Chrome — the same script either way.
+Plain JS, no React. Pagination is measured, so it runs in a browser: `paginateInDocument` in the page you are in, or the CLI's headless Chrome, the same script either way.
 
 ## Use
 
@@ -35,4 +35,4 @@ Writes `NN-<slug>-<doc>.{pdf,docx,md}`. Needs Google Chrome (`CHROME` overrides 
 
 ## The markdown
 
-kol-docs markdown with frontmatter `title`. The first `#` heading becomes the eyebrow, title and parties block; `### A. Title` numbers a section; a table with an empty header row is a key-value table; `[^n]` footnotes; ✋ To confirm · 🅿️ Optional · 📍 a checkpoint.
+kol-docs markdown with frontmatter `title`. The first `#` heading becomes the eyebrow, title and parties block; `### A. Title` numbers a section; a table with an empty header row is a key-value table; `[^n]` footnotes; ✋ To confirm, 🅿️ Optional, 📍 a checkpoint.

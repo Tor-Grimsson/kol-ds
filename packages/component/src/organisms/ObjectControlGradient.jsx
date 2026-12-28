@@ -3,14 +3,14 @@ import { gradientAt, gradientMove, gradientPoints, stopFill } from '../hooks/gra
 import { freeformFromStops } from '../hooks/freeform.js'
 import { GradientPoints } from './PickerFill.jsx'
 
-/* taxonomy-ok: organism — a line, its handles and the stop flags laid over the host's object, or the points of a mesh or a freeform gradient with PickerFill's window */
+/* taxonomy-ok: organism, a line, its handles and the stop flags laid over the host's object, or the points of a mesh or a freeform gradient with PickerFill's window */
 
 const FLAG = 18
 const clamp = (v) => Math.min(1, Math.max(0, v))
 const ARROWS = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }
 
 /**
- * ObjectControlGradient — The handles of a gradient. Over the object it fills: where it starts, ends and how wide it is, with a flag for each stop.
+ * ObjectControlGradient: The handles of a gradient. Over the object it fills: where it starts, ends and how wide it is, with a flag for each stop.
  *
  * Put it in the object's own `relative` box, over a canvas drawn with `drawGradient`. Drag a handle to move the gradient,
  * drag a flag to move its stop, press the line to add one. Arrow keys move what is focused, Delete removes a stop.

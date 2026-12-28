@@ -9,7 +9,7 @@ function SlotKey({ icon, onClick, title }) {
 }
 
 /**
- * RackSlotArrows — The move keys on a rack slot. The four move keys on a rack slot's edges. Each key sits on its edge, a quarter of it outside the
+ * RackSlotArrows: The move keys on a rack slot. The four move keys on a rack slot's edges. Each key sits on its edge, a quarter of it outside the
  * panel; a key without a handler is not drawn, and with none the part draws nothing.
  *
  * @param {Function} onLeft   move the module left

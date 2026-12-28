@@ -25,19 +25,19 @@ const control = (row) => {
 const rowAlign = (row, fallback) => row.align ?? (row.type === 'choice' || row.type === 'slider' ? 'fill' : fallback)
 
 /**
- * SettingsSections — settings rows AS DATA, rendered once.
+ * SettingsSections: settings rows AS DATA, rendered once.
  *
  * The one component a consumer grabs for a settings body (user, 2026-09-03:
- * *"lets normalise a component they can grab"*). The estate had the PIECES —
+ * *"lets normalise a component they can grab"*). The estate had the PIECES:
  * `LabeledControlSection` for the eyebrow-headed section, `LabeledControl` for the
- * 160px label column — and every surface looped over them itself: kol-fxr's
+ * 160px label column: and every surface looped over them itself: kol-fxr's
  * `AppSettingsSections`, the settings page, the drawer, the shortcuts sheet.
  * Four hand-written loops over one anatomy is how the sheet ended up with a
  * plain `text-meta` heading and `fg-96` combos while the page two clicks away
  * had eyebrows and `fg-32`.
  *
  * THE SECTIONS ARE A VALUE, so one declaration feeds every frame that shows
- * them — the page, the drawer over what you are looking at, and a sheet:
+ * them: the page, the drawer over what you are looking at, and a sheet:
  *
  *   const sections = [
  *     { label: 'Canvas', rows: [
@@ -49,25 +49,25 @@ const rowAlign = (row, fallback) => row.align ?? (row.type === 'choice' || row.t
  *   <SettingsPanel open={open} onClose={close}><SettingsSections sections={sections} /></SettingsPanel>
  *   <SettingsScaffold renderContent={() => <SettingsSections sections={visible} />} />
  *
- * A row is `{ label, render, align?, id? }` — `render` returns the control, so
+ * A row is `{ label, render, align?, id? }`: `render` returns the control, so
  * the CONTROL stays the consumer's and this owns only the anatomy. A row may
  * also carry a plain `value` instead of `render` when the right cell is just
  * text (a keyboard combo, a version string), which is what lets the shortcuts
  * sheet and the settings page's shortcut block be the same call.
  *
  * TYPED ROWS (user 2026-10-24, on FXR's rail drawing its own sunken dropdown beside the reference's: *"we are literally
- * avoiding this custom per repo shit"*): a row names its CONTROL as data and this draws it — `{ type: 'choice', options,
+ * avoiding this custom per repo shit"*): a row names its CONTROL as data and this draws it, `{ type: 'choice', options,
  * value, onChange, ariaLabel? }` is a `MenuDropdown`, `{ type: 'switch', on, onChange, disabled?, disabledHint? }` a
- * `Switch`, `{ type: 'key', value }` the value a `Kbd` (a shortcut), `{ type: 'slider', min, max, step, value, onChange }` a `ControlSlider` (review 2, 2026-10-25) — in
+ * `Switch`, `{ type: 'key', value }` the value a `Kbd` (a shortcut), `{ type: 'slider', min, max, step, value, onChange }` a `ControlSlider` (review 2, 2026-10-25), in
  * the surface's tone, never the consumer's. The Hub's rail takes typed rows and refuses `render`.
  *
- * `divided` puts the hairline above a section — pass it on EVERY section, the
+ * `divided` puts the hairline above a section: pass it on EVERY section, the
  * first included: the rule is `.kol-section--divided + .kol-section--divided`,
  * so the first draws nothing and skipping it just costs the next its line.
  *
- * @param {Array<{label?: string, note?: string|string[], rows?: Array<{label: ReactNode, type?: 'choice'|'switch'|'slider', options?: Array, value?: ReactNode, on?: boolean, onChange?: Function, min?: number, max?: number, step?: number, formatValue?: Function, defaultValue?: number, displayWidth?: number, render?: Function, hint?: string, align?: string, labelWidth?: number|'auto', text?: boolean, stack?: boolean, id?: string}>, rowGap?: number}>} sections - The settings body, in order (`hint` → SettingsRow's hint; `stack` → SettingsRow's stack, the label over the value; `note` a sentence or two under the eyebrow; a string `value` is drawn in the DS's mono-12 and sits on the baseline; `type: 'choice'` / `'switch'` / `'slider'` rows are drawn here — a slider is the DS Slider across the value column, fluid track + the Input readout at `displayWidth` chars (3, `preset="rail"`), its label column 80 unless set; `min` · `max` · `step` · `value` · `onChange`)
+ * @param {Array<{label?: string, note?: string|string[], rows?: Array<{label: ReactNode, type?: 'choice'|'switch'|'slider', options?: Array, value?: ReactNode, on?: boolean, onChange?: Function, min?: number, max?: number, step?: number, formatValue?: Function, defaultValue?: number, displayWidth?: number, render?: Function, hint?: string, align?: string, labelWidth?: number|'auto', text?: boolean, stack?: boolean, id?: string}>, rowGap?: number}>} sections - The settings body, in order (`hint` → SettingsRow's hint; `stack` → SettingsRow's stack, the label over the value; `note` a sentence or two under the eyebrow; a string `value` is drawn in the DS's mono-12 and sits on the baseline; `type: 'choice'` / `'switch'` / `'slider'` rows are drawn here, a slider is the DS Slider across the value column, fluid track + the Input readout at `displayWidth` chars (3, `preset="rail"`), its label column 80 unless set; `min` · `max` · `step` · `value` · `onChange`)
  * @param {boolean} [divided=false] - Hairline above each section
- * @param {number|'auto'} [labelWidth] - Default label column for every row — `'auto'` makes the label yield and the control hug, which is what a narrow column or a nowrap value needs
+ * @param {number|'auto'} [labelWidth] - Default label column for every row: `'auto'` makes the label yield and the control hug, which is what a narrow column or a nowrap value needs
  * @param {string} [align] - Default row alignment passed to `LabeledControl`
  * @param {string} [className] - Extra classes on the wrapper
  */

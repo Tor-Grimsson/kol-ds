@@ -1,17 +1,17 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Export the job-application kit to PDF — one combined file per theme.
+# Export the job-application kit to PDF: one combined file per theme.
 #
 # Builds the app and serves the static output with `vite preview` on a
 # DEDICATED port (not the user's 5173), renders each route with headless
 # Chrome, and merges them in kit order (Cover → Résumé → Letter → Portfolio →
 # Back) with pdfunite. Kills only its own server on exit; never touches a live
 # dev session. A production build (not the dev server) is what keeps Chrome's
-# network-idle from hanging — see the preview note below.
+# network-idle from hanging: see the preview note below.
 #
 # Rendering goes through puppeteer-core (app/scripts/render-pdf.mjs), which waits
-# for fonts + images before printing — see that file. Never reintroduce the
+# for fonts + images before printing: see that file. Never reintroduce the
 # legacy --virtual-time-budget flag; it hangs forever under --headless=new.
 #
 # Usage: scripts/export-kit.sh [theme ...]      (default: light dark)
@@ -20,25 +20,25 @@ set -euo pipefail
 #                                                out/$NAME-kit-light-v2.pdf)
 #
 # Flags (combinable with explicit themes):
-#   --plain      render with ?plain=1 — strips every background fill so the kit
+#   --plain      render with ?plain=1: strips every background fill so the kit
 #                prints ink-on-white (light theme only; dark text needs a light bg)
 #   --downscale  shrink the printed images (portrait + portfolio heroes) in the
-#                BUILT dist/ before previewing — originals in public/ are untouched
+#                BUILT dist/ before previewing: originals in public/ are untouched
 #   --icelandic  render every route with ?lang=is (Icelandic kit), output suffix
 #                -icelandic
 #   --svg        export each section as a self-contained SVG with editable <text>
-#                (out/svg/*.svg) + a vector PDF merged from them — for Illustrator
+#                (out/svg/*.svg) + a vector PDF merged from them: for Illustrator
 #   --v2         shorthand: light only + --plain + --downscale, output suffix -v2
-#   --continuous fit-to-length PDF from /resume/t/kit-continuous — one page per
+#   --continuous fit-to-length PDF from /resume/t/kit-continuous: one page per
 #                section at its natural height (not A4-paginated) → out/…-continuous.pdf
 #
-# Env: KIT_QUERY — extra URL query appended to every rendered route, e.g.
+# Env: KIT_QUERY, extra URL query appended to every rendered route, e.g.
 #      "&pages=cover,resume&role=Art%20Director&company=Acme". Set by the
 #      /api/export endpoint from the preview's own options overlay; it narrows
 #      which kit sections compile and fills the cover letter's Role/Company.
 
 # CARRIED INTO @kolkrabbi/kol-resume (ResumeKit, 2026-10-28): the app is the caller's working directory (the vite
-# plugin spawns this with cwd = the app root), render-pdf.mjs is the package's own, and the file stem is $KIT_NAME —
+# plugin spawns this with cwd = the app root), render-pdf.mjs is the package's own, and the file stem is $KIT_NAME:
 # nobody's name is baked in.
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="${KIT_APP:-$PWD}"
@@ -59,7 +59,7 @@ for a in "$@"; do
     --plain)     PLAIN=1 ;;
     --downscale) DOWNSCALE=1 ;;
     --icelandic) KIT_LANG="is" ;;   # render every route with ?lang=is
-    --svg)       SVG=1; DOWNSCALE=1 ;;  # editable-text SVG per section (implies downscale — images inline as data URIs)
+    --svg)       SVG=1; DOWNSCALE=1 ;;  # editable-text SVG per section (implies downscale, images inline as data URIs)
     light|dark)  THEME_ARGS+=("$a") ;;
     *) echo "unknown arg: $a" >&2; exit 2 ;;
   esac
@@ -67,12 +67,12 @@ done
 if [ "${#THEME_ARGS[@]}" -gt 0 ]; then THEMES=("${THEME_ARGS[@]}"); else THEMES=(light dark); fi
 QUERY=""; [ "$PLAIN" -eq 1 ] && QUERY="&plain=1"
 [ "$KIT_LANG" = "is" ] && { QUERY="$QUERY&lang=is"; LANGSUF="-icelandic"; } || LANGSUF=""
-# Kit options from the caller (vite's /api/export sets this) — already a
+# Kit options from the caller (vite's /api/export sets this): already a
 # URL-encoded "&pages=…&role=…&company=…" fragment. Env, so it never hits the shell.
 QUERY="$QUERY${KIT_QUERY:-}"
 DOWNSCALE_MAX=1400   # longest side; heroes show thumbnail-size, portrait smaller
 
-# Render one URL to PDF through puppeteer-core (CDP) — app/scripts/render-pdf.mjs.
+# Render one URL to PDF through puppeteer-core (CDP): app/scripts/render-pdf.mjs.
 # It waits for document.fonts.ready + image decode before the snapshot, so the
 # PDF can't bake a fallback font or drop an image, then closes Chrome itself.
 # (Replaces a bare `chrome --print-to-pdf`, which raced the fonts and lingered.)
@@ -83,7 +83,7 @@ print_pdf() {  # $1 (unused)  $2 out.pdf  $3 url
   [ -s "$out" ]
 }
 
-# The whole kit is ONE route — the /resume/t/kit-a4 treatment the user actually
+# The whole kit is ONE route: the /resume/t/kit-a4 treatment the user actually
 # sees, where A4Page lays each section onto real A4 sheets with proper margins.
 # (The old per-section routes printed the wide screen layout, so the portfolio
 # overflowed the page.) Language rides $QUERY (&lang=is). label = temp filename.
@@ -100,7 +100,7 @@ echo "▸ building app (production)"
 # buckets are the only copy (2026-10-28), and a remote image is not reliably decoded before Chrome prints. The cover
 # photo comes from the private bucket through wrangler's login, the portfolio heroes from the public R2.
 # THE IMAGES ARE THE APP'S (ResumeKit, 2026-10-28): record fetched its cover from a private bucket through wrangler and
-# its heroes from R2 here. In the package that is the app's own step — `scripts/fetch-kit-images.sh`, run with APP and
+# its heroes from R2 here. In the package that is the app's own step: `scripts/fetch-kit-images.sh`, run with APP and
 # TMP set, if the app has one; record's block is that file now (its RecordOnKolResume ticket).
 if [ -x "$APP/scripts/fetch-kit-images.sh" ]; then
   echo "▸ fetching kit images ($APP/scripts/fetch-kit-images.sh)"
@@ -108,7 +108,7 @@ if [ -x "$APP/scripts/fetch-kit-images.sh" ]; then
 fi
 
 # Downscale the images that actually print (cover photo + portfolio heroes) inside
-# the built dist/ — fetched above; the buckets keep the full-size originals. Heroes render at thumbnail size in the grid and
+# the built dist/: fetched above; the buckets keep the full-size originals. Heroes render at thumbnail size in the grid and
 # the portrait small, so a 1400px cap is invisible but slashes the PDF weight.
 if [ "$DOWNSCALE" -eq 1 ]; then
   echo "▸ downscaling kit images (cap ${DOWNSCALE_MAX}px)"
@@ -118,7 +118,7 @@ if [ "$DOWNSCALE" -eq 1 ]; then
   { find "$APP/dist/bucket" -type f \( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" -o -iname "*.webp" \) 2>/dev/null || true; } | while IFS= read -r f; do
     [ -f "$f" ] || continue
     before=$(stat -f%z "$f" 2>/dev/null || echo 0)
-    # Downscale ONLY — sips -Z upsamples images already under the cap (softens
+    # Downscale ONLY: sips -Z upsamples images already under the cap (softens
     # the portrait, bloats the file), so resize only when the long side exceeds it.
     w=$(sips -g pixelWidth "$f" 2>/dev/null | awk '/pixelWidth/{print $2}')
     h=$(sips -g pixelHeight "$f" 2>/dev/null | awk '/pixelHeight/{print $2}')
@@ -157,10 +157,10 @@ if [ "$SINGLE" -eq 1 ]; then
   exit 0
 fi
 
-# SVG export — one self-contained SVG per kit section (continuous mode), with
+# SVG export: one self-contained SVG per kit section (continuous mode), with
 # live <text> + embedded fonts + inlined images: editable type in Illustrator.
 # No rsvg→PDF here: librsvg ignores the embedded webfonts (falls back to system
-# fonts), so that PDF would be font-unfaithful — the faithful flat PDF is the
+# fonts), so that PDF would be font-unfaithful: the faithful flat PDF is the
 # default (non-SVG) export. SVGs are the editable deliverable.
 if [ "$SVG" -eq 1 ]; then
   echo "▸ rendering SVG (editable text)"
@@ -172,7 +172,7 @@ if [ "$SVG" -eq 1 ]; then
   exit 0
 fi
 
-# Continuous PDF — one page per section, each sized to fit its own content length
+# Continuous PDF: one page per section, each sized to fit its own content length
 # (the /resume/t/kit-continuous look), instead of the A4-paginated employer PDF.
 # render-pdf.mjs writes a numbered PDF per section; pdfunite merges them in order.
 if [ "$CONTINUOUS" -eq 1 ]; then
@@ -197,7 +197,7 @@ for theme in "${THEMES[@]}"; do
       echo "    · $label"
       parts+=("$pdf")
     else
-      echo "    · $label  ⚠ render failed — skipped (see $TMP/render.log)"
+      echo "    · $label  ⚠ render failed: skipped (see $TMP/render.log)"
     fi
   done
   out="$OUT/$NAME-kit-$theme$SUFFIX$LANGSUF.pdf"

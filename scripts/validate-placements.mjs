@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * validate-placements — every page sits under a frame (LayoutsAndWebsiteLayout, 2026-10-28).
+ * validate-placements: every page sits under a frame (LayoutsAndWebsiteLayout, 2026-10-28).
  *
  * A page is a roster organism whose Function is `structure`, plus anything placements.js places. Fails when a page is under
  * no frame and has no NOT_A_PAGE reason, when a placed or exempted name is not a live export, and when `evidence` names a
@@ -12,14 +12,14 @@ import { parseBarrelExports } from './lib/parse-barrel.mjs'
 import { writeFileSync } from 'node:fs'
 import { pagesTable } from './lib/placements-doc.mjs'
 import { fileURLToPath } from 'node:url'
-import { TIERS, FUNCTIONS_BY_NAME } from '../showcase/src/nav/classification.js'
-import { FRAMES, NOT_A_PAGE, PAGE_INFO } from '../showcase/src/nav/placements.js'
+import { TIERS, FUNCTIONS_BY_NAME } from './data/nav/classification.js'
+import { FRAMES, NOT_A_PAGE, PAGE_INFO } from './data/nav/placements.js'
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..')
 
 const live = new Set()
-for (const dir of [...readdirSync(join(REPO, 'packages')), 'showcase']) {
-  const src = dir === 'showcase' ? join(REPO, 'showcase/src/specimen') : join(REPO, 'packages', dir, 'src')
+for (const dir of readdirSync(join(REPO, 'packages'))) {
+  const src = join(REPO, 'packages', dir, 'src')
   if (!existsSync(join(src, 'index.js'))) continue
   const files = {}
   const walk = (d) => {
@@ -45,11 +45,11 @@ for (const f of FRAMES) {
 }
 for (const n of Object.keys(NOT_A_PAGE)) {
   if (!live.has(n)) errors.push(`ROT          NOT_A_PAGE     ${n}  (exempted, but no package exports it)`)
-  if (placed.has(n)) errors.push(`BOTH         NOT_A_PAGE     ${n}  (exempted AND placed — pick one)`)
+  if (placed.has(n)) errors.push(`BOTH         NOT_A_PAGE     ${n}  (exempted AND placed, pick one)`)
 }
 const pages = Object.keys(TIERS).filter((n) => TIERS[n] === 'organisms' && FUNCTIONS_BY_NAME[n] === 'structure')
 for (const n of pages)
-  if (!placed.has(n) && !NOT_A_PAGE[n]) errors.push(`UNPLACED     ${n}  (a page under no frame — add it to a frame in showcase/src/nav/placements.js, or a NOT_A_PAGE reason)`)
+  if (!placed.has(n) && !NOT_A_PAGE[n]) errors.push(`UNPLACED     ${n}  (a page under no frame: add it to a frame in scripts/data/nav/placements.js, or a NOT_A_PAGE reason)`)
 
 for (const p of placed.keys()) if (!PAGE_INFO[p]?.purpose) errors.push(`NO INFO      ${p}  (add its package, purpose and where it runs to PAGE_INFO)`)
 
@@ -64,7 +64,7 @@ for (const f of FRAMES) {
   const now = text.replace(block(f.id), want)
   if (now !== text) {
     if (process.argv.includes('--write')) writeFileSync(file, now)
-    else errors.push(`DOC          ${f.name.padEnd(14)} ${f.doc}.md  (its page table differs from placements.js — run with --write)`)
+    else errors.push(`DOC          ${f.name.padEnd(14)} ${f.doc}.md  (its page table differs from placements.js: run with --write)`)
   }
 }
 

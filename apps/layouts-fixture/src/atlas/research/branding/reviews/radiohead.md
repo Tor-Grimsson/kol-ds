@@ -1,4 +1,4 @@
-# Review — Radiohead branding dossier
+# Review: Radiohead branding dossier
 
 Reviewed 2026-10-22 against `src/research/branding/brands/radiohead.json`. Pages fetched with curl and the Wayback Machine (WebSearch ran out after one query). Fetched copies are in `_tmp/2026-10-22-review-branding-radiohead/pages/`.
 
@@ -122,5 +122,5 @@ All 13 files open, show what they claim, and are listed in `assetsIndex`. Minor 
 16. **reception:** cite the Guardian review directly (Eddy Frankel, 29 Jul 2025, press) for "a succession of bad paintings" instead of Wikipedia (Donwood).
 17. **guide (and brand.agency backing):** add the Guardian review line "Nothing is farmed out to designers or agencies – Radiohead's visual identity has been fully overseen by Donwood and Yorke."
 18. **colour:** add Donwood's "all in the same bold seven colours. So I bought those colours and started painting words" (Guardian 2025) to the Hail to the Thief point.
-19. **Source titles:** retitle every Rolling Stone 2021 entry to "Rolling Stone — Secrets of Radiohead's 'Kid A' and 'Amnesiac' Artwork (Simon Vozick-Levinson, 3 Nov 2021)". Retitle the Far Out bear entry to "Far Out — The true story behind Radiohead's bear symbol".
+19. **Source titles:** retitle every Rolling Stone 2021 entry to "Rolling Stone: Secrets of Radiohead's 'Kid A' and 'Amnesiac' Artwork (Simon Vozick-Levinson, 3 Nov 2021)". Retitle the Far Out bear entry to "Far Out: The true story behind Radiohead's bear symbol".
 20. **personality / positioning attributions:** mark the LSD-blotter quote as Donwood to Creative Review, quoted by Flavorwire. Attribute the 207,000 first-week figure to Wikipedia (Kid A), not Clash.

@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>ThemeToggle library — pane</title>
+<title>ThemeToggle library: pane</title>
 <script>
-  /* stamp the REAL theme mechanism before CSS loads — each iframe is its own
+  /* stamp the REAL theme mechanism before CSS loads: each iframe is its own
    * :root, so the whole token cascade (surfaces → fg/oq derivations) computes
    * honestly, exactly like a consumer app. */
   document.documentElement.setAttribute(
@@ -14,7 +14,7 @@
 </script>
 <link rel="stylesheet" href="../../packages/theme/kol-theme.css">
 <style>
-  /* preflight shim — the consumer normally gets this from Tailwind */
+  /* preflight shim: the consumer normally gets this from Tailwind */
   button { border: 0; padding: 0; background: none; color: inherit; font: inherit; }
 
   body { margin: 0; font: 13px/1.5 "JetBrains Mono", monospace;
@@ -25,7 +25,7 @@
   h2 { font-size: 12px; font-weight: 600; margin: 36px 0 14px; opacity: .7; }
   .tag { font-size: 10px; opacity: .45; }
 
-  /* tailwind-utility shims — the exact classes ThemeToggle.jsx (0.18.0) uses */
+  /* tailwind-utility shims: the exact classes ThemeToggle.jsx (0.18.0) uses */
   .relative { position: relative; } .inline-block { display: inline-block; }
   .overflow-hidden { overflow: hidden; } .flex { display: flex; }
   .inline-flex { display: inline-flex; } .items-center { align-items: center; }
@@ -47,7 +47,7 @@
   .colhost { width: 240px; display: flex; flex-direction: column; gap: 8px; }
   .mode-readout { font-size: 10px; opacity: .55; margin-bottom: 18px; }
 
-  /* keyline guides — outline every toggle's real box when on, so chrome
+  /* keyline guides: outline every toggle's real box when on, so chrome
    * geometry reads even where the fill is subtle on this surface. */
   body.guides-on .demo-toggle { outline: 1px dashed var(--guide-key); outline-offset: 0; }
   .guides-btn { position: fixed; bottom: 16px; left: 40px; z-index: 10;
@@ -70,9 +70,9 @@ document.body.style.setProperty('--guide-key', BG_LIGHT ? '#CA3ABC' : '#F2D24B')
 const MODE1 = `<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 21C16.9706 21 21 16.9706 21 12C21 7.02944 16.9706 3 12 3C7.02944 3 3 7.02944 3 12C3 16.9706 7.02944 21 12 21Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 3V21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 8.00073H4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12.0007L3 12.0007" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 16.0007H4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const sz = (svg, n) => svg.replace('<svg ', `<svg width="${n}" height="${n}" `);
 
-/* ── state — the SHIPPED model (framework 0.9.0 ruling, unchanged through
+/* ── state: the SHIPPED model (framework 0.9.0 ruling, unchanged through
  * 0.18.0): the toggle cycles light ↔ dark and LABELS WHAT RENDERS; `system`
- * is the absence of a choice — reachable only via alt/shift-click (the
+ * is the absence of a choice: reachable only via alt/shift-click (the
  * reset), never a labelled rung. When mode is system, each pane resolves to
  * its OWN theme, exactly like a consumer page following the OS. ── */
 const MODE_LABEL = { light: 'Light mode', dark: 'Dark mode' };
@@ -93,7 +93,7 @@ function onToggleClick(e) {
   applyAll(); broadcast();
 }
 
-/* iconSwap — the ROLL, verbatim mechanics from ThemeToggle.jsx: two copies of
+/* iconSwap: the ROLL, verbatim mechanics from ThemeToggle.jsx: two copies of
  * the split circle; strip translateX −(slot·px), rotation accumulates
  * −180°/slot, both on the 500ms/ease clock. */
 function iconSwap(px) {
@@ -126,7 +126,7 @@ const MONO = { sm: 'kol-mono-12', md: 'kol-mono-14', lg: 'kol-mono-16' };
 const GLYPH_TEXT = { sm: 14, md: 16, lg: 18 };  /* text-adjacent: inside the rung line box */
 const GLYPH_SOLO = { sm: 16, md: 20, lg: 24 };  /* solo: pinned-square pairing sizes */
 
-/* makeToggle — every class string verbatim from the shipped render */
+/* makeToggle: every class string verbatim from the shipped render */
 function makeToggle({ variant = 'button', fill = 'none', size = 'md', label = true, iconRight = false, fullWidth = false }) {
   const btn = document.createElement('button');
   btn.type = 'button';
@@ -146,13 +146,13 @@ function makeToggle({ variant = 'button', fill = 'none', size = 'md', label = tr
     return s;
   };
 
-  /* deprecated alias — old chrome verbatim */
+  /* deprecated alias: old chrome verbatim */
   if (variant === 'icon') {
     btn.className += ` kol-theme-toggle kol-theme-toggle-none kol-btn-${size} kol-btn-icon`;
     btn.appendChild(iconSwap(GLYPH_SOLO[size]));
     return btn;
   }
-  /* deprecated aliases — sidenav rows */
+  /* deprecated aliases: sidenav rows */
   if (variant === 'hop' || variant === 'hop-bare') {
     const bare = variant === 'hop-bare';
     const padY = { sm: 'py-1', md: 'py-1.5', lg: 'py-2' }[size];
@@ -167,7 +167,7 @@ function makeToggle({ variant = 'button', fill = 'none', size = 'md', label = tr
     addLabel('kol-sidenav-hop-label flex-1 min-w-0 text-left');
     return btn;
   }
-  /* THE SPEC — flush: no container at all */
+  /* THE SPEC, flush: no container at all */
   if (variant === 'flush') {
     const width = fullWidth ? 'w-full justify-start' : '';
     btn.className += ` kol-theme-toggle kol-theme-toggle-flush gap-2 ${MONO[size]} ${width}`.replace(/\s+/g, ' ');
@@ -177,7 +177,7 @@ function makeToggle({ variant = 'button', fill = 'none', size = 'md', label = tr
     if (iconRight) btn.appendChild(iconSwap(glyph));
     return btn;
   }
-  /* THE SPEC — button: the padded rung; fill is the one bg element */
+  /* THE SPEC, button: the padded rung; fill is the one bg element */
   const fillCls = fill === 'none' ? 'kol-theme-toggle-none' : 'kol-theme-toggle-subtle';
   const width = fullWidth ? 'w-full justify-start' : '';
   if (!label) {
@@ -201,7 +201,7 @@ const el = (tag, cls, html) => {
   pane.appendChild(n); return n;
 };
 
-el('h1', null, `ThemeToggle — framework 0.18.0 · ${THEME}`);
+el('h1', null, `ThemeToggle: framework 0.18.0 · ${THEME}`);
 const readout = el('div', 'mode-readout');
 instances.push(() => {
   readout.textContent = `mode · ${mode}   resolved here · ${shown()}   (click: → ${shown() === 'dark' ? 'light' : 'dark'} · alt-click: → system)`;

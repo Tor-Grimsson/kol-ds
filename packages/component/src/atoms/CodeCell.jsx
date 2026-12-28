@@ -30,7 +30,7 @@ const ink = syntaxHighlighting(HighlightStyle.define([
 ]))
 
 /**
- * CodeCell — An editable code cell. CodeMirror on KOL's surfaces: the ink, the field and the accent tint come from the
+ * CodeCell: An editable code cell. CodeMirror on KOL's surfaces: the ink, the field and the accent tint come from the
  * Style's tokens, the face is the Style's mono, and keywords, strings and numbers take the palette's teal, orange and
  * purple, so it follows light, dark, Default and Kolbox with no theme of its own.
  *

@@ -4,11 +4,10 @@ import { DocumentationReader } from '@kolkrabbi/kol-workshop'
 import { buildInventory } from '@kolkrabbi/kol-markdown'
 import { VOYAGER } from 'layouts-fixture'
 import BRIEF from 'layouts-fixture/documents/field-manual-brief.md?raw'
-import ChessApparatus from '../../../showcase/src/sets/chess-apparatus.jsx'
 import { FRAMES, siteTree } from './nav.js'
 
-const previews = import.meta.glob('../../../showcase/src/previews/{SectionText,DocumentIndex,Notes,MediaLibrary,TimeSet,HubSettings,HubDev,StudioCreate,StudioDetail,SettingsScaffold,EditorShell,SearchPage,ExhibitOverview,ExhibitPage,StickyNavCard,ContentCollection,FeaturedCarousel,FeatureSplit,NewsletterBand,CtaGlobal}.jsx')
-const previewOf = (name) => previews[`../../../showcase/src/previews/${name}.jsx`]
+const previews = import.meta.glob('./previews/*.jsx')
+const previewOf = (name) => previews[`./previews/${name}.jsx`]
 
 const { brand, logoSources, business, assets } = VOYAGER
 const INFO = business.BRAND_INFO
@@ -25,7 +24,7 @@ const DIRECT = {
   SiteHero: () => <SiteHero image={{ src: assets.MOOD[0]?.url }} mark={<Mark />} title={brand.meta.name} tagline={INFO.labels?.manifesto} />,
   PageHero: () => <PageHero label={INFO.legal.entity} title="Field Manual 2027" lede="Routes, drills and kit lists in three parts, each keyed to a colour a guide can find in a storm." mark={<span className="block size-24"><Mark /></span>} />,
   PageSection: () => (
-    <PageSection label="02 — Routes" title="This season’s routes" body="Three of the twelve routes the manual covers, each with its terrain and how long it runs.">
+    <PageSection label="02: Routes" title="This season’s routes" body="Three of the twelve routes the manual covers, each with its terrain and how long it runs.">
       <ContentCollection min="260px">
         {ROUTES.map(([title, eyebrow, body], i) => <ContentCard key={title} variant="article" ratio="16 / 9" media={<img src={assets.MOOD[(i + 1) % assets.MOOD.length]?.url} alt="" className="size-full object-cover" />} eyebrow={eyebrow} title={title} body={body} />)}
       </ContentCollection>
@@ -33,7 +32,6 @@ const DIRECT = {
   ),
   CategoryPage: () => <CategoryPage navTree={siteTree(SITE)} id="documents" />,
   MarkdownPage: () => <MarkdownPage source={BRIEF} numbered linkNotes />,
-  ChessAnalysisLayout: ChessApparatus,
   DocumentationReader: () => <DocumentationReader inventory={DOCS} modules={{ './field-manual-brief.md': BRIEF }} docId={DOCS[0]?.id} showFrontmatter docHref={(id) => `#${id}`} routes={{ docsIndex: '#', components: '#' }} />,
 }
 

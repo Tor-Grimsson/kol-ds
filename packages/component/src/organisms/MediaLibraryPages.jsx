@@ -50,26 +50,26 @@ import DocumentEditor from './DocumentEditor.jsx'
 import { listDrafts, moveDrafts, DRAFTS_EVENT } from '../utilities/localDrafts.js'
 import { parseFrontmatter } from '@kolkrabbi/kol-markdown'
 import CommandOverlay from './CommandOverlay.jsx'
-import ColumnBrowser, { isFileDrag, Preview as ColumnPreview, SelectionPreview, COL_ICON } from './ColumnBrowser.jsx'
+import ColumnBrowser, { isFileDrag, Preview as ColumnPreview, PreviewName, SelectionPreview, COL_ICON } from './ColumnBrowser.jsx'
 import SettingsPanel, { SettingsMulti, SettingsFooter } from './SettingsPanel.jsx'
 import SettingsSections from './SettingsSections.jsx'
 import { kindOf, extOf, KIND_LABEL, KINDS, DEFAULT_KINDS, isSystemFile, isSegment, groupSegments, groupVariants, posterFor, partition } from '../utilities/mediaKinds.js'
 import { nearestRatio } from '../utilities/ratios.js'
 
-/* taxonomy-ok: organism — the two media pages composed of DS parts. */
+/* taxonomy-ok: organism, the two media pages composed of DS parts. */
 
 /**
- * MediaLibrary's two PAGES — kol-r2b2's app cut in two (MediaLibraryPages,
+ * MediaLibrary's two PAGES: kol-r2b2's app cut in two (MediaLibraryPages,
  * 2026-08-27; user: "wouldn't it make sense to have these much newer components
- * available in library?" — and the split, ruled the same hour: "one page for the
+ * available in library?": and the split, ruled the same hour: "one page for the
  * content filters, one page for folder/files, and a local gallery. Bucket is a
  * control, not a page"):
  *
- *   MediaLibraryBrowse   `variant="browse"`  — r2b2's header (the bucket split,
+ *   MediaLibraryBrowse   `variant="browse"`: r2b2's header (the bucket split,
  *                        a lock when read-only, settings) · the crumb line with the
  *                        ROW | COLUMN toggle · ColumnBrowser (or folder rows) on the
  *                        flat key space · the count line
- *   MediaLibraryLibrary  `variant="library"` — r2b2's FileList wall, promoted
+ *   MediaLibraryLibrary  `variant="library"`: r2b2's FileList wall, promoted
  *                        verbatim minus the app wiring: ContentFilters (FILES ·
  *                        kind chips · search · SELECT / FLAT · grid | list | off ·
  *                        SortControls · the selection bar while selecting), the
@@ -78,26 +78,26 @@ import { nearestRatio } from '../utilities/ratios.js'
  *                        lightbox (image · MediaPlayer · DocPage via
  *                        KindPreview)
  *
- * Both take the injected `client` (`{ listMedia, mediaUrl, proxied?, buckets? }`
- * — ARCHITECTURE §3 stands: never imported) and render READ-ONLY unless the
- * client carries the write seams (`deleteObject` · `renameObject` · `downloadUrl`
- * — the admin app's; brand's read client shows none). Buckets come from
+ * Both take the injected `client` (`{ listMedia, mediaUrl, proxied?, buckets? }`,
+ * ARCHITECTURE §3 stands: never imported) and render READ-ONLY unless the
+ * client carries the write seams (`deleteObject` · `renameObject` · `downloadUrl`:
+ * the admin app's; brand's read client shows none). Buckets come from
  * `client.buckets()` (kol-media-client ≥0.2.0); a client with none is one bucket
  * and no dropdown. Settings are kol-r2b2's per-bucket model (`SETTINGS_BASE`),
  * controlled through `settings` / `onSettingsChange` so a consumer persists them.
  *
- * WHAT A DATABASE BESIDE THE BUCKET ADDS (the media D1 pass, 2026-09-25 — kol-olina keeps these
+ * WHAT A DATABASE BESIDE THE BUCKET ADDS (the media D1 pass, 2026-09-25: kol-olina keeps these
  * in Cloudflare D1). Every verb is optional; a client without one hides that feature and nothing
  * else changes. Keys are the page's own (bucket keys), `bucket` is the bucket id.
- *   tags          listed objects carry `tags: string[]`; `setTags(key, tags, bucket)` writes them —
- *                 preview-pane chips, "Tags…" / "Add tags to N…" in the menu, a Tags filter
+ *   tags          listed objects carry `tags: string[]`; `setTags(key, tags, bucket)` writes them:
+ *                 a Tags row in the preview pane, "Tags…" / "Add tags to N…" in the menu, a Tags filter
  *                 group, a Tags column under Fields
  *   documents     `readText(key, bucket) → { text }` · `writeText(key, text, bucket)` ·
- *                 `createFile(key, bucket, text?)` — Edit in the pane and in Quick Look, New document
+ *                 `createFile(key, bucket, text?)`: Edit in the pane and in Quick Look, New document
  *                 in the menu (markdown gets a fields form over its frontmatter; svg a live picture).
  *                 DRAFTS ARE NOT THE CLIENT'S: browser memory (`utilities/localDrafts`), user ruling
- *                 2026-09-26 — only what must outlive a device goes to the database
- *   settings      `loadSettings(bucket)` · `saveSettings(bucket, settings | null)` (null = reset) —
+ *                 2026-09-26: only what must outlive a device goes to the database
+ *   settings      `loadSettings(bucket)` · `saveSettings(bucket, settings | null)` (null = reset):
  *                 used when the page is UNCONTROLLED; a `settings` prop still wins
  */
 
@@ -346,7 +346,7 @@ function FolderRow({ name, icon = 'folder', onClick, onDoubleClick, depth = 0, e
   return (
     <FileRowLine {...dropProps} data-drop-over={over || undefined} folder name={name.replace(/\/$/, '')} icon={icon === 'folder' ? 'folder-solid' : icon} size={size} depth={depth}
       expanded={expanded} onToggle={onToggle} selected={selected} current={current} markKey={markKey} hit={hitDrag}
-      columns={cols && [...(cols.tags != null ? [{ text: '', width: cols.tags }] : []), { text: meta, width: cols.date }, { text: '—', width: cols.size }]}
+      columns={cols && [...(cols.tags != null ? [{ text: '', width: cols.tags }] : []), { text: meta, width: cols.date }, { text: '', width: cols.size }]}
       onClick={onClick} onDoubleClick={onDoubleClick} onContextMenu={onContextMenu}
       className={`kol-column-browser-row${selected ? ' is-selected' : ''}`} />
   )
@@ -408,7 +408,7 @@ function FileRow({ o, onClick, onDoubleClick, depth = 0, formatDate, thumb, cols
   )
 }
 
-function FolderPreview({ path, objects, width, formatDate, details }) {
+function FolderPreview({ path, objects, width, formatDate, action, moreFacts = [], details }) {
   const inside = objects.filter((o) => o.key.startsWith(path))
   const bytes = inside.reduce((n, o) => n + (o.size ?? 0), 0)
   const last = inside.reduce((t, o) => (o.uploaded && o.uploaded > t ? o.uploaded : t), '')
@@ -416,18 +416,19 @@ function FolderPreview({ path, objects, width, formatDate, details }) {
     ['Kind', 'folder'],
     ['Items', `${inside.length}`],
     ['Size', formatSize(bytes)],
-    ...(last ? [['Newest', formatDate(last) || '—']] : []),
+    ...(last ? [['Newest', formatDate(last) || 'No date']] : []),
+    ...moreFacts,
   ]
-  return <ContainerPreview name={path.replace(/\/$/, '').split('/').pop()} icon="folder-solid" facts={facts} width={width} details={details} />
+  return <ContainerPreview name={path.replace(/\/$/, '').split('/').pop()} icon="folder-solid" facts={facts} width={width} action={action} details={details} />
 }
 
-function ContainerPreview({ name, icon, facts, width, details }) {
+function ContainerPreview({ name, icon, facts, width, action, details }) {
   return (
     <div className="kol-column-browser-preview shrink-0 overflow-y-auto p-4 flex flex-col gap-4" style={{ width }}>
       <div className="w-full aspect-square bg-[var(--kol-column-browser-preview-well,var(--kol-oq-04))] rounded flex items-center justify-center p-[5%]">
         <IconLoader name={icon} size="100%" className="text-oq-48" />
       </div>
-      <p className="kol-preview-name kol-mono-12 break-all">{name}</p>
+      <PreviewName action={action}>{name}</PreviewName>
       <dl className="flex flex-col gap-1">
         {facts.map(([k, v]) => (
           <div key={k} className="flex justify-between gap-4 kol-mono-12">
@@ -484,7 +485,7 @@ function GetInfoModal({ path, objects, where, onClose, formatDate, tags, mediaUr
     const last = inside.reduce((t, x) => (x.uploaded && x.uploaded > t ? x.uploaded : t), '')
     frame = { title: name, meta: [`${inside.length} items`, formatSize(bytes)].join(' · ') }
     body = <InfoBody icon="folder-solid" name={name} size={formatSize(bytes)} modified={last ? formatDate(last) : null} tags={tags}
-      general={[['Kind', 'Folder'], ['Size', infoSize(bytes, inside.length)], ['Where', crumb], ...(last ? [['Newest', formatDate(last) || '—']] : [])]} />
+      general={[['Kind', 'Folder'], ['Size', infoSize(bytes, inside.length)], ['Where', crumb], ...(last ? [['Newest', formatDate(last) || 'No date']] : [])]} />
   } else {
     if (!o) return null
     const kind = kindOf(o)
@@ -508,12 +509,12 @@ function GetInfoModal({ path, objects, where, onClose, formatDate, tags, mediaUr
     body = <InfoBody icon={COL_ICON[kind] || 'file'} name={name} size={formatSize(o.size)} modified={o.uploaded ? formatDate(o.uploaded) : null} tags={tags}
       general={[
         ['Kind', KIND_LABEL[kind] || 'file'],
-        ['Type', o.contentType || '—'],
+        ['Type', o.contentType || 'Unknown'],
         ['Size', infoSize(o.size ?? 0)],
         ['Where', crumb],
-        ['Modified', formatDate(o.modified ?? o.uploaded) || '—'],
-        ...(sized ? [['Dimensions', dims?.w ? `${dims.w} × ${dims.h} px` : url ? '…' : '—']] : []),
-        ...(timed ? [['Length', dims?.len ? formatLength(dims.len) : url ? '…' : '—']] : []),
+        ['Modified', formatDate(o.modified ?? o.uploaded) || 'No date'],
+        ...(sized ? [['Dimensions', dims?.w ? `${dims.w} × ${dims.h} px` : url ? '…' : 'Unknown']] : []),
+        ...(timed ? [['Length', dims?.len ? formatLength(dims.len) : url ? '…' : 'Unknown']] : []),
         ...(url ? [['URL', <span key="u" className="inline-flex items-center gap-1">{url}<CopyAction label="Copy URL" text={url} /></span>]] : []),
       ]}
       preview={url && (isImage(o.contentType) ? (
@@ -607,13 +608,13 @@ function FileEditorHost({ o, client, bucket, onClose, onSaved, assets }) {
 }
 
 /**
- * MediaInspector — View one file at full size. the full-screen viewer for one file in a set: image, video
+ * MediaInspector: View one file at full size. the full-screen viewer for one file in a set: image, video
  * (scrubbable, audio on), audio, or a document page, in one `QuickLookFrame`, with
  * prev / next fixed at the viewport edges.
  *
  * PUBLIC SINCE 2026-09-04 (user ruling, off `ColumnBrowserMobileViews`: the
  * mobile viewers are the DS's). It already existed and already rendered both
- * of the views that ticket drew — it was simply module-private, so every
+ * of the views that ticket drew: it was simply module-private, so every
  * consumer that needed a phone viewer had to hand-roll one, which is the
  * outcome the ticket named. Same unweld as the rulers a day earlier: the
  * component was right, its visibility was not.
@@ -627,11 +628,11 @@ function FileEditorHost({ o, client, bucket, onClose, onSaved, assets }) {
  * @param {Function} onClose - Dismiss
  * @param {Function} onPrev - Previous; also ArrowLeft
  * @param {Function} onNext - Next; also ArrowRight
- * @param {Function} mediaUrl - `(key) => url` — the consumer's media resolver
+ * @param {Function} mediaUrl - `(key) => url`: the consumer's media resolver
  * @param {Function} downloadUrl - `(key) => url` for the download control
  * @param {Set|Object} keySet - The bucket's key set, used to find a video's poster
  * @param {boolean} showNav - ‹ › and n / N in the header (default on); off when not paging a selection
- * @param {Function} onEdit - `(file) => void` — an Edit action in the header for a text file (markdown · json · yaml · text · code); absent, no Edit
+ * @param {Function} onEdit - `(file) => void`: an Edit action in the header for a text file (markdown · json · yaml · text · code); absent, no Edit
  */
 export function MediaInspector({ files, index, onClose, onPrev, onNext, mediaUrl, downloadUrl, keySet, showNav = true, onEdit, hasUrl = true }) {
   const o = files[index]
@@ -700,7 +701,7 @@ export function mediaSettingsSections({ settings, onChange, profile }) {
         render: () => <Switch size="sm" aria-label="Fields" checked={!!settings.rowColumns} onChange={(v) => set({ rowColumns: v })} /> },
       { label: 'Flat', hint: 'ignore folders, show the whole subtree',
         render: () => <Switch size="sm" aria-label="Flat" checked={settings.flat} onChange={(v) => set({ flat: v })} /> },
-      { label: 'Group resolutions', hint: noVariants ? 'no resolution sets in this bucket' : profile ? `${profile.variantSets} sets — previews the smallest file` : 'previews the smallest file of a set',
+      { label: 'Group resolutions', hint: noVariants ? 'no resolution sets in this bucket' : profile ? `${profile.variantSets} sets, previews the smallest file` : 'previews the smallest file of a set',
         render: () => <Tooltip label={noVariants ? "nothing to group here" : undefined} disabled={!(noVariants)}><Switch size="sm" aria-label="Group resolutions" checked={settings.groupVariants} onChange={(v) => set({ groupVariants: v })} disabled={noVariants} /></Tooltip> },
       { label: 'Fold HLS segments', hint: noSegments ? 'no segments in this bucket' : profile ? `${profile.segments} segments into stream rows` : 'segments into stream rows',
         render: () => <Tooltip label={noSegments ? "nothing to fold here" : undefined} disabled={!(noSegments)}><Switch size="sm" aria-label="Fold HLS segments" checked={settings.foldSegments} onChange={(v) => set({ foldSegments: v })} disabled={noSegments} /></Tooltip> },
@@ -835,7 +836,7 @@ function LibraryHeader({ title, mark, buckets, bucketId, appRoot, onBucket, buck
       {onHome ? (
         <button type="button" onClick={onHome}
           className={`kol-media-library-title ${titleCls} text-scream min-w-0 truncate text-left cursor-pointer transition-opacity hover:opacity-64`}
-          aria-label={`${title} — back to the top`}>{mark ?? title}</button>
+          aria-label={`${title}, back to the top`}>{mark ?? title}</button>
       ) : (
         <h1 className={`kol-media-library-title ${titleCls} text-scream min-w-0 truncate`} aria-label={mark ? title : undefined}>{mark ?? title}</h1>
       )}
@@ -1081,7 +1082,7 @@ export function MediaLibraryBrowse({
     return (
       <div className="flex items-center gap-3">
         <Button size="xs" iconLeft="edit" disabled={tooBig} onClick={() => openEditor(o)}>Edit</Button>
-        {tooBig && <span className="kol-mono-12 text-meta">Over 1 MB — too large to edit here</span>}
+        {tooBig && <span className="kol-mono-12 text-meta">Over 1 MB, too large to edit here</span>}
         {!tooBig && draftKeys.has(o.key) && <span className="kol-mono-12 text-meta">Unsaved draft</span>}
       </div>
     )
@@ -1089,6 +1090,13 @@ export function MediaLibraryBrowse({
   const detailsFor = (o) => {
     const edit = typeof o === 'object' ? editBlock(o) : null
     return edit ? <div className="flex items-center gap-3">{edit}</div> : null
+  }
+  const starFor = (path) => canFavourite
+    ? <Toggle variant="plain" color="starred" icon="star" label="Favourite" pressed={isFavourite(path)} onChange={() => toggleFavourite(path)} />
+    : null
+  const tagFactsFor = (path) => {
+    const tags = tagsOf(path)
+    return tags.length ? [['Tags', <span key="tags" className="flex flex-wrap justify-end gap-1">{tags.map((t) => <Tag key={t} variant="tertiary" hash={false}>{t}</Tag>)}</span>]] : []
   }
   const doTags = async (keys) => {
     const one = keys.length === 1
@@ -1110,7 +1118,7 @@ export function MediaLibraryBrowse({
     if (!name?.trim()) return
     const tags = await modal.prompt('Tags every file must carry, separated by commas (blank for any):', '', { okLabel: 'Next' })
     if (tags == null) return
-    const kinds = await modal.prompt('Kinds, separated by commas — image, video, audio, markdown, text, json, pdf… (blank for all):', '', { okLabel: 'Save' })
+    const kinds = await modal.prompt('Kinds, separated by commas: image, video, audio, markdown, text, json, pdf… (blank for all):', '', { okLabel: 'Save' })
     if (kinds == null) return
     const split = (v) => v.split(',').map((t) => t.trim().toLowerCase()).filter(Boolean)
     runAction(async () => {
@@ -1517,13 +1525,13 @@ export function MediaLibraryBrowse({
     ) : previewFile ? (
       <ColumnPreview key={previewFile.key} o={previewFile} urlOf={(o) => mediaUrl(o.key)} kindOf={kindOf} kindLabel={KIND_LABEL}
         formatSize={formatSize} formatDate={formatDate} width={previewWidth}
-        renderDetails={detailsFor}
+        renderAction={(o) => starFor(o.key)} moreFacts={(o) => tagFactsFor(o.key)} renderDetails={detailsFor}
         renderPreview={(o) => {
           const poster = posterFor(o.key, keySet)
           return <MediaViewer variant="inline" file={o} url={mediaUrl(o.key)} poster={poster ? mediaUrl(poster) : undefined} frame={previewFrame} kindOf={kindOf} kindLabel={KIND_LABEL} />
         }} />
     ) : previewFolder ? (
-      <FolderPreview key={previewFolder} path={previewFolder} objects={objects} width={previewWidth} formatDate={formatDate} details={detailsFor(previewFolder)} />
+      <FolderPreview key={previewFolder} path={previewFolder} objects={objects} width={previewWidth} formatDate={formatDate} action={starFor(previewFolder)} moreFacts={tagFactsFor(previewFolder)} details={detailsFor(previewFolder)} />
     ) : previewRoot ? (
       <ContainerPreview key={previewRoot.key} name={previewRoot.name} icon={previewRoot.icon} facts={previewRoot.facts} width={previewWidth} />
     ) : (
@@ -1663,11 +1671,13 @@ export function MediaLibraryBrowse({
                 thumbnailFor={thumbOf}
                 folderMeta={metaOf}
                 stackView={stackView ?? settings.stackView ?? 'list'}
+                renderAction={(o) => starFor(o.key.slice(VROOT.length))}
+                moreFacts={(o) => tagFactsFor(o.key.slice(VROOT.length))}
                 renderDetails={(o) => detailsFor({ ...o, key: o.key.slice(VROOT.length) })}
                 renderFolderPreview={columnFolderInfo ? (level, width) => {
                   const real = unroot(level)
                   if (!real || (VROOT && real === level)) return null
-                  return <FolderPreview key={real} path={real} objects={objects} width={width} formatDate={formatDate} details={detailsFor(real)} />
+                  return <FolderPreview key={real} path={real} objects={objects} width={width} formatDate={formatDate} action={starFor(real)} moreFacts={tagFactsFor(real)} details={detailsFor(real)} />
                 } : undefined}
                 renderPreview={(o) => {
                   const real = { ...o, key: o.key.slice(VROOT.length) }

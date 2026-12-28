@@ -104,13 +104,13 @@ export function DeploysSection11() {
     { header: 'State', accessor: 'state' },
     { header: 'When', accessor: 'when', ...right, sortable: true, sortValue: (r) => r.t },
   ]
-  const deployRow = (x) => ({ project: x.project, source: x.source, branch: x.branch, target: x.target, build: x.duration ? `${x.duration}s` : '—', state: label(x), when: when(x.created), t: x.created })
+  const deployRow = (x) => ({ project: x.project, source: x.source, branch: x.branch, target: x.target, build: x.duration ? `${x.duration}s` : 'None', state: label(x), when: when(x.created), t: x.created })
   return (
     <div className="grid grid-cols-1" style={GRID}>
       <Sized id="d11-numbers">
         <Card className="h-full" title="Deploys" footRight={<><span>Vercel</span><span>30 days</span></>}>
           <StatTiles items={[
-            { label: 'Latest deploy', value: latest ? label(latest) : '—', note: latest ? `${latest.project}, ${when(latest.created)}` : '', color: C.green },
+            { label: 'Latest deploy', value: latest ? label(latest) : 'None', note: latest ? `${latest.project}, ${when(latest.created)}` : '', color: C.green },
             { label: 'Avg build time', value: `${avg(builds)}s`, note: `${last30.length} deploys`, color: C.purple },
             { label: 'Failed deploys', value: String(failed.length), note: `of ${last30.length}`, color: failed.length ? C.red : C.green },
             { label: 'Projects', value: String(projects.length), note: 'deployed', color: C.teal },

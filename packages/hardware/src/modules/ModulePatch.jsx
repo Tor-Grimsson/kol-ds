@@ -1,7 +1,7 @@
 import { Button, MenuDropdown } from '@kolkrabbi/kol-component'
 
 /**
- * ModulePatch — The body of the Patch module. Two tabs: Preset (the patch picker, Load, Save, Clear and the cable
+ * ModulePatch: The body of the Patch module. Two tabs: Preset (the patch picker, Load, Save, Clear and the cable
  * count) and File (Export, Import). Its buttons and picker are KOL's at the panel step, `size="xs"`.
  *
  * @param {'preset'|'file'} tab  the open tab

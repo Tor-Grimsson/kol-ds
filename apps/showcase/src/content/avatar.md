@@ -23,4 +23,4 @@ import { Avatar, AvatarGroup } from '@kolkrabbi/kol-component'
 <Avatar initial="NK" src="/nora.jpg" alt="Nora" dot />
 ```
 
-Always pass `initial`. It shows when there is no photo, or when the photo does not load.
+Always pass `initial`. It shows when there is no photo, or when the photo does not load. `square` draws a square with the field's corners, for beside a box of the same height such as a clock.

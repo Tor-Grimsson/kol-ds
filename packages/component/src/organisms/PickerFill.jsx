@@ -28,7 +28,7 @@ import FreeformBody from './pickerFillFreeform.jsx'
 
 const LIBRARY_TABS = ['Custom', 'Libraries'].map((id) => ({ id, label: id }))
 
-/* taxonomy-ok: organism — composes PickerColor, SliderStops, SwatchGrid, TabsRow and OptionRow in a popover */
+/* taxonomy-ok: organism, composes PickerColor, SliderStops, SwatchGrid, TabsRow and OptionRow in a popover */
 const PAINTS = [
   { value: 'Solid', icon: 'paint-solid' },
   { value: 'Gradient', icon: 'paint-gradient' },
@@ -51,7 +51,7 @@ function cssToHex(css) {
 }
 
 /**
- * PickerFill — Picks a fill of any kind. Picks a fill: a color, a gradient, a pattern, an image or a video.
+ * PickerFill: Picks a fill of any kind. Picks a fill: a color, a gradient, a pattern, an image or a video.
  *
  * A solid is a PickerColor. A gradient is its ramp and a list of its stops; a press on a stop's color opens a PickerColor.
  * With one fill in `kinds` there is no row of icons.

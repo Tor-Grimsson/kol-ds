@@ -4,7 +4,7 @@ import LabeledJack from '../indicators/LabeledJack.jsx'
 import { ModuleCvKnob, ModuleIconSelect } from './ModuleGeneratorsParts.jsx'
 
 /**
- * ModuleRadialGen — The body of the Radial module. The shape keys, six CV knobs and the fill, grid and 1:1 toggles; the LFO wave keys, its two CV knobs and the sync and symmetry toggles; the stroke knob and the out jack.
+ * ModuleRadialGen: The body of the Radial module. The shape keys, six CV knobs and the fill, grid and 1:1 toggles; the LFO wave keys, its two CV knobs and the sync and symmetry toggles; the stroke knob and the out jack.
  *
  * @param {ElementType} jack  the consumer's wired jack, laid by `LabeledJack`
  * @param {object} words  the face's words: rad, amp, scl, rot, frq, res, fil, grd, _11, amt, syn, symX, symY, str, out

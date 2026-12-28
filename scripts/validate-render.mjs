@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
- * validate-render.mjs — what the apps actually RENDER, measured (pnpm validate:render).
+ * validate-render.mjs: what the apps actually RENDER, measured (pnpm validate:render).
  *
  * The static gates read source; these read the page. Each app under apps/ is served on its own free port from 5291 up
- * (started here, killed here, the apps in parallel), every route in ROUTES is opened in both Styles (Classic, Kolbox) and
+ * (started here, killed here, two apps at a time), every route in ROUTES is opened in both Styles (Classic, Kolbox) and
  * both modes (light, dark), at desktop (1440) and phone (390). Each view first proves its Style (scripts/lib/style.mjs): an
  * app that ignores the setting fails as STYLE and is not measured. Required before a publish
  * (plan-2026-09-29-apps-review D1; Styles, faces and paint added by plan-2026-12-13-checks-that-see W2, after 50 green
@@ -11,38 +11,45 @@
  *
  * Why (the user, 2026-09-29): *"its stressful not being able to trust your own site … why do buttons
  * and dropdown or other similar controls use different sizes … is there no thought when implementing
- * f.e. media and shell to make sure buttons dont overlap each other"* — and a settings dropdown one
+ * f.e. media and shell to make sure buttons dont overlap each other"*, and a settings dropdown one
  * tone lighter than the rest of its section.
  *
- *   R0  a page that throws — a crash must not read as "no violations".
- *   R1  ROW HEIGHT — controls (`.kol-btn` · `.kol-control` · `.kol-seg` · `.kol-menu-btn`) on one row of one flex parent
+ * A file saved during the run does not reload a page being measured; the next page opened has it.
+ * An app that measured clean is remembered against its own files, the packages and the scripts; while none of those
+ * change it is not measured again (`--force` measures it). One app failing or crashing does not stop the others.
+ *
+ *   R0  a page that throws: a crash must not read as "no violations".
+ *   R1  ROW HEIGHT: controls (`.kol-btn` · `.kol-control` · `.kol-seg` · `.kol-menu-btn`) on one row of one flex parent
  *       render the same height (±1px). One row, one size (01-foundations/09-sizes.md).
- *   R2  OVERLAP — a visible interactive element whose centre is covered by ANOTHER interactive
- *       element. The hamburger over the masthead, buttons on buttons.
- *   R3  TONE SIBLINGS — dropdown triggers in one settings section (the block under one
+ *   R2  OVERLAP: a visible interactive element whose centre is covered by ANOTHER interactive
+ *       element. The hamburger over the masthead, buttons on buttons. What a full-screen layer hides is not measured, nor
+ *       a bottom bar over a row that scrolls clear of it.
+ *   R3  TONE SIBLINGS: dropdown triggers in one settings section (the block under one
  *       `.kol-eyebrow`) paint the same fill and ink.
- *   R4  FACES (desktop) — every painted text node's face (the first family of its computed font-family) is one the
+ *   R4  FACES (desktop): every painted text node's face (the first family of its computed font-family) is one the
  *       active Style's type set names, read on :root in that Style: the families (`--kol-font-family-*`) and every
  *       UI role font (`--kol-ctl-font`, `--kol-ui-*-font`, `--kol-type-*-font`: Classic sets them to the mono, Kolbox to the sans). The mono
- *       (`--kol-font-family-mono`) is allowed in code (`code`, `pre`, `kbd`, `samp`, the code editor) in both Styles.
- *   R5  PAINT (desktop) — every painted background, border and text colour equals a value the active Style's tokens give
+ *       (`--kol-font-family-mono`) is allowed in both Styles where MONO says, with why; FACE_SKIP is out of scope, with why.
+ *   R5  PAINT (desktop): every painted background, border and text colour equals a value the active Style's tokens give
  *       (every `--kol-*` and `--ui-*` kol-theme declares, read on :root in the element's mode), or a token's colour at
  *       another alpha.
  *       Transparent is skipped. Out of scope, with why: PAINT_SKIP.
- *   R6  SCREEN (desktop) — a route that declares its fxr screen (`screen` in ROUTES; kol-fxr is the origin of every Kolbox
+ *   R6  SCREEN (desktop): a route that declares its fxr screen (`screen` in ROUTES; kol-fxr is the origin of every Kolbox
  *       screen, ARCHITECTURE §12) draws that screen's regions by their shell markers: `home` is fxr's Home (CatalogHome:
  *       the browser, its left Rail, the top bar, the listing), `editor` is fxr's Editor (EditorShell: left Rail, canvas,
- *       right Rail with its rail top, the floating dock), `page` draws no Rail of its own; a route marked `switcher` (a frame fxr
- *       draws with its RailSwitcher: every screen but Home) carries it. In every Rail, text sits in
+ *       right Rail with its rail top, the floating dock), `article` is a written page (left Rail, top bar, the page, On this page
+ *       at the right), `page` draws no Rail of its own. `without` names the regions the app's page in 09-apps rules out: they
+ *       must not be there. A route marked `switcher` (a frame fxr draws with its RailSwitcher: every screen but Home) carries it. In every Rail, text sits in
  *       a window (LabeledControlSection) or a list part, and no text block runs over two lines
  *       (plan-2026-12-14-database-on-fxr W4).
  *
  * Usage: node scripts/validate-render.mjs [app …]   (no args = every app)
- *        node scripts/validate-render.mjs --url <url> --screen <home|editor|page> [--switcher]   R6 alone on any page (fxr served locally)
+ *        node scripts/validate-render.mjs --url <url> --screen <home|editor|article|page> [--switcher]   R6 alone on any page (fxr served locally)
  *        RENDER_SHOW_ALLOWED=1 lists the allowed findings.
  */
 import { spawn } from 'node:child_process'
-import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { createServer } from 'node:net'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -67,40 +74,46 @@ const ROUTES = {
     'app/studio', 'app/studio/library', 'app/studio/library/patch/mesh', 'app/studio/library/part/lfo', 'app/studio/create', 'app/studio/studio', 'app/studio/chrome', 'app/studio/chrome/labs', 'app/studio/settings',
     'app/media', 'app/media/settings', 'app/notes', 'app/notes/notes',
     'rails/stage', 'rails/rack', { path: 'rails/stage', press: 'Bottom rail E' }, { path: 'rails/stage', press: 'Patch table P' }, { path: 'rails/stage', press: 'Page settings H' },
+    'tools/markdown', 'tools/search', 'tools/growth/orb', 'tools/catalog',
   ],
-  tools: ['', 'markdown', 'search', 'growth/orb', 'catalog'],
+  folio: ['', 'docs/corpus', 'docs/reader'],
+  docs: ['guide/getting-started/install', 'guide/getting-started/your-first-page', 'guide/writing/text-and-blocks', 'guide/writing/text-styles', 'reference/parts/reader-page', 'reference/parts/docs-rail'],
   studio: [''],
   panels: ['#gen:Scanline', '#fx:halftone', '#fx:fx-rack', '#kin:Type', '#misc:Para Type'],
   fixtures: ['#media/buckets', '#media/files', '#workshop/docs', '#workshop/components', '#voyager/files', '#voyager/brand', '#voyager/business'],
-  chess: [
-    { path: 'a', screen: 'page' }, { path: 'a/analysis', screen: 'page' }, { path: 'a/play', screen: 'page' },
-    { path: 'a/insights', screen: 'page' }, { path: 'a/stats', screen: 'page' }, { path: 'a/bot', screen: 'page' },
-    { path: 'a/settings', screen: 'page' }, { path: 'a/database', screen: 'home' },
-    { path: 'b', styles: ['kolbox'], screen: 'page', switcher: true }, { path: 'b/analysis', styles: ['kolbox'], screen: 'editor', switcher: true },
-    { path: 'b/play', styles: ['kolbox'], screen: 'page', switcher: true }, { path: 'b/database', styles: ['kolbox'], screen: 'editor', switcher: true },
-    { path: 'b/stats', styles: ['kolbox'], screen: 'page', switcher: true }, { path: 'b/insights', styles: ['kolbox'], screen: 'page', switcher: true },
-    { path: 'b/bot', styles: ['kolbox'], screen: 'page', switcher: true }, { path: 'b/settings', styles: ['kolbox'], screen: 'page', switcher: true },
+  showcase: [
+    '', 'docs', 'docs/installation', 'docs/dark-mode', 'docs/states', 'docs/skills', 'docs/figma', 'components', 'components/button', 'components/table', 'components/rail',
+    'components/tabs-document', 'components/phone-screen', 'blocks', 'blocks/database', 'view/database', 'charts', 'charts/chart', 'theme', 'type',
   ],
 }
 
 const PAINT_SKIP = [
   ['img, picture, video, canvas, iframe, svg, svg *', 'pictures, canvas drawing and svg art are content, not chrome'],
-  ['.chess-square, .chess-square *', "the board's squares are the board set's own colours (kol-components-chess.css), not surfaces"],
+  ['[data-jacket], [data-jacket] *', "Folio's book covers are drawn pictures in his six colourways (packages/folio shelf.js, 09-apps/01-folio/10-design-reference.md)"],
+]
+
+const MONO = [
+  ['code, pre, kbd, samp, .cm-editor, .cm-editor *', 'code'],
+  ['.kol-codeblock *', "a code block's header, with the file's name, is part of the block and in its face (kol-components-molecules.css .kol-codeblock)"],
+  ['[data-markdown] th', "a written page's table head is mono in both Styles (kol-markdown.css --kol-md-th-font, 04-compositions/27-docs-set.md Text style)"],
+]
+
+const FACE_SKIP = [
+  ['[data-part="front-watercooler"] *, [data-part="front-watercooler"], [data-part="front-line"]', "the two lines of Folio's front head are Fraunces, his design (09-apps/01-folio/10-design-reference.md, The front, 1 and 3)"],
 ]
 
 const ALLOWED = [
-  { match: /R5 paint: <div\.kol-badge\.kol-badge-(error|info|success|warning)>.* background /, why: 'kol-theme mixes the status colour 15% into the page surface (kol-components-molecules.css .kol-badge-*); R5 allows a token at another alpha, not a mix. Ruling owed (plan-2026-12-13-checks-that-see W2.3): count a mix of two tokens, or move the badge to an alpha tint' },
+  { match: /R5 paint: <span\.kol-badge\.kol-badge-(error|info|success|warning)>.* text /, why: "a status badge's ink is its status colour mixed 70% with the page's ink, written so in the theme (kol-components-molecules.css .kol-badge-*, 03-components/01-inventory.md Badge); R5 knows a token, not a mix of two" },
   { match: /R5 paint: <span\.token/, why: "CodeBlock (kol-component) colours its syntax with react-syntax-highlighter's oneDark, a third-party theme. KOL has no syntax colours yet; that set is a design ruling (plan-2026-12-13-checks-that-see W2.3)" },
-  { app: 'chess', match: /R5 paint: <div\.absolute\.top-0> background /, why: "MaterialSummary's bar paints the board theme's square colours (packages/chess ChessBoard), out of scope like the squares (plan-2026-12-13-checks-that-see W2.3)" },
   { app: 'metric', match: /R4 face: <span> "[↗↘] /, why: "DeltaBadge variant=\"canvas\" (kol-dashboards) has no face of its own and falls to the browser's sans. Fix owed: a kol-theme rule for it (ARCHITECTURE 5: type in its own rule, not a utility on the element), with the face and size ruled (plan-2026-12-13-checks-that-see W2.2)" },
   { app: 'metric', match: /R5 paint: <span\.w-2\.5\.h-2\.5> background /, why: "the chart's series swatches: a data palette mixed per series, not chrome. Whether chart series take tokens is a ruling (plan-2026-12-13-checks-that-see W2.3)" },
-  { app: 'tools', match: /markdown .*R5 paint: <span> "#[\w-]+" text /, why: "Tag ink from getTagColor, the hashed tag palette mixed per tag; a palette for tags is a ruling (plan-2026-12-13-checks-that-see W2.3)" },
-  { app: 'tools', match: /markdown .*R4 face: <textarea\.block\.w-full>/, why: 'the markdown source editor is code; mono there is the code allowance, but a textarea is not one of its elements. Ruling: add the source editor to R4 code, or set it in the sans (plan-2026-12-13-checks-that-see W2.2)' },
+  { app: 'showcase', vp: 'desktop', match: /components\/button .*R1 row height: 24=24 · 28=28 · 32=32 · 40=40$/, why: "Button's sizes example shows the four sizes side by side, each labelled with its height (apps/showcase examples/button)" },
+  { app: 'layouts', match: /tools\/markdown .*R5 paint: <span> "#[\w-]+" text /, why: "Tag ink from getTagColor, the hashed tag palette mixed per tag; a palette for tags is a ruling (plan-2026-12-13-checks-that-see W2.3)" },
+  { app: 'layouts', match: /tools\/markdown .*R4 face: <textarea\.block\.w-full>/, why: 'the markdown source editor is code; mono there is the code allowance, but a textarea is not one of its elements. Ruling: add the source editor to R4 code, or set it in the sans (plan-2026-12-13-checks-that-see W2.2)' },
   { app: 'layouts', match: /site\/hub\/research .*R5 paint: <span\.flex-1> background /, why: 'the research page draws grey ramp swatches as content (a palette shown, not chrome) (plan-2026-12-13-checks-that-see W2.3)' },
   { app: 'layouts', match: /site\/hub\/research\/sheet .*R4 face: /, why: "the research sheet is kol-theme's print document (.kol-sheet in kol-typography.css) with its own display, body and mono faces, Public Sans among them, in both Styles. Whether the sheet follows the Style is a ruling (plan-2026-12-13-checks-that-see W2.2)" },
   { vp: 'phone', match: /R1 row height: .*=44/, why: 'on a coarse pointer the touch controls are 44 high beside 24 and 32 fields and buttons; found 2026-12-13 when this check first ran again (the browser it launched was missing). The touch size beside the ladder is a ruling (plan-2026-12-13-checks-that-see W2.1)' },
   { vp: 'phone', match: /R1 row height: =24 · =32/, why: 'two unlabelled controls 24 and 32 high on one phone row, in media and the layouts media frame; found 2026-12-13 when this check first ran again. Not traced yet (plan-2026-12-13-checks-that-see W2.1)' },
-  { app: 'metric', vp: 'phone', match: /R2 overlap: .* overlap by 17\d×1px/, why: 'stacked metric cards share a 1px edge on phone (their borders collapse), not one control over another (plan-2026-12-13-checks-that-see W2.1)' },
   { app: 'layouts', vp: 'phone', match: /R2 overlap: "Write" and "Document text"/, why: "the notes frame's Write tab sits 6px over the document field on phone; found 2026-12-13 when this check first ran again. A layout fix in the notes frame, not traced yet (plan-2026-12-13-checks-that-see W2.1)" },
 ]
 
@@ -111,8 +124,31 @@ const apps = readdirSync(join(ROOT, 'apps')).filter((a) => {
   const pkg = join(ROOT, 'apps', a, 'package.json')
   return existsSync(pkg) && JSON.parse(readFileSync(pkg, 'utf8')).scripts?.dev && existsSync(join(ROOT, 'apps', a, 'index.html'))
 })
-const only = process.argv.slice(2)
-const targets = only.length ? apps.filter((a) => only.includes(a)) : apps
+const only = process.argv.slice(2).filter((a) => !a.startsWith('--'))
+const STAMP = join(ROOT, 'node_modules/.cache/kol-validate-render.json')
+const SKIP = new Set(['node_modules', 'dist', '_local', '.git', '.vercel', '.turbo'])
+function treeOf(...tops) {
+  const hash = createHash('sha1')
+  const walk = (dir) => {
+    for (const e of readdirSync(dir, { withFileTypes: true }).sort((x, y) => (x.name < y.name ? -1 : 1))) {
+      if (SKIP.has(e.name)) continue
+      const full = join(dir, e.name)
+      if (e.isDirectory()) walk(full)
+      else if (e.isFile()) { const st = statSync(full); hash.update(`${full}:${st.size}:${st.mtimeMs}\n`) }
+    }
+  }
+  for (const top of tops) walk(join(ROOT, top))
+  return hash.digest('hex')
+}
+const shared = process.argv.includes('--url') ? '' : treeOf('packages', 'scripts')
+const stateOf = (app) => `${shared}:${treeOf(join('apps', app))}`
+const passed = !process.argv.includes('--force') && existsSync(STAMP) ? JSON.parse(readFileSync(STAMP, 'utf8')) : {}
+const asked = only.length ? apps.filter((a) => only.includes(a)) : apps
+const states = Object.fromEntries(asked.map((a) => [a, stateOf(a)]))
+const unchanged = process.argv.includes('--url') ? [] : asked.filter((a) => passed[a] === states[a])
+const targets = asked.filter((a) => !unchanged.includes(a))
+if (unchanged.length) console.log(`render: ${unchanged.join(', ')} unchanged since a clean run, not measured again (--force measures them)`)
+if (!targets.length && !process.argv.includes('--url')) { console.log('render: clean (nothing changed since the last clean run)'); process.exit(0) }
 
 function measure() {
   const vis = (e) => {
@@ -148,6 +184,7 @@ function measure() {
     let right = start.r.right
     for (const x of boxes) {
       if (x === start || used.has(x) || row.includes(x)) continue
+      if (x.c.closest('[data-rail]') !== start.c.closest('[data-rail]')) continue
       if (Math.abs(x.r.top + x.r.height / 2 - cy) > 4) continue
       if (x.r.left - right > 32 || x.r.left < start.r.left) continue
       row.push(x); right = Math.max(right, x.r.right)
@@ -163,10 +200,17 @@ function measure() {
   const r2 = []
   const seen = new Set()
   const modal = [...document.querySelectorAll('[role=dialog][aria-modal=true]')].pop()
+  const cover = [...document.querySelectorAll('body *')].filter((e) => {
+    const s = getComputedStyle(e)
+    if (s.position !== 'fixed' || s.pointerEvents === 'none' || /^(transparent|rgba\(.*, 0\))$/.test(s.backgroundColor) || !vis(e)) return false
+    const r = e.getBoundingClientRect()
+    return r.left <= 0 && r.top <= 0 && r.right >= innerWidth && r.bottom >= innerHeight
+  }).pop()
+  const onTop = (e, r) => !cover || cover.contains(e) || e.contains(document.elementFromPoint((Math.max(r.left, 0) + Math.min(r.right, innerWidth)) / 2, (Math.max(r.top, 0) + Math.min(r.bottom, innerHeight)) / 2))
   const hits = [...(modal ?? document).querySelectorAll(INTERACTIVE)].filter((e) => {
     if (!vis(e)) return false
     const r = shown(e)
-    return r && r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth
+    return r && r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth && onTop(e, r)
   })
   for (let i = 0; i < hits.length; i++) {
     for (let j = i + 1; j < hits.length; j++) {
@@ -175,10 +219,10 @@ function measure() {
       const ra = shown(a), rb = shown(b)
       const w = Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left)
       const h = Math.min(ra.bottom, rb.bottom) - Math.max(ra.top, rb.top)
-      if (w <= 0 || h <= 0 || w * h <= 16) continue
+      if (w <= 0 || h <= 0 || w * h <= 16 || Math.min(w, h) < 1.5) continue
       const inside = (x, y) => x.left >= y.left - 0.5 && x.top >= y.top - 0.5 && x.right <= y.right + 0.5 && x.bottom <= y.bottom + 0.5
       if (inside(ra, rb) || inside(rb, ra)) continue
-      const bar = (e) => e.closest('.kol-mobile-tabbar, .kol-phone-nav-more')
+      const bar = (e) => e.closest('.kol-mobile-tabbar, .kol-phone-tabs, .kol-phone-nav-more')
       const under = bar(a) ? b : bar(b) ? a : null
       if (under) {
         let sc = under.parentElement
@@ -212,7 +256,7 @@ function measure() {
 }
 
 
-function paint({ tokens, skip }) {
+function paint({ tokens, skip, monoIn, faceSkip }) {
   const html = document.documentElement
   const rootMode = html.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'
   const cv = document.createElement('canvas').getContext('2d', { willReadFrequently: true })
@@ -274,7 +318,6 @@ function paint({ tokens, skip }) {
     return `<${e.tagName.toLowerCase()}${cls}>${text ? ` "${text}"` : ''}`
   }
   const SKIP = skip.join(', ')
-  const CODE = 'code, pre, kbd, samp, .cm-editor, .cm-editor *'
   const first = (fam) => fam.split(',')[0].trim().replace(/^['"]|['"]$/g, '')
   const rootStyle = getComputedStyle(html)
   const mono = first(rootStyle.getPropertyValue('--kol-font-family-mono'))
@@ -289,9 +332,9 @@ function paint({ tokens, skip }) {
     if (e.closest(SKIP) || !vis(e)) continue
     const s = getComputedStyle(e)
     const hasText = [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())
-    if (hasText) {
+    if (hasText && !e.matches(faceSkip)) {
       const face = first(s.fontFamily)
-      const ok = allowedFaces.has(face.toLowerCase()) || (face === mono && e.closest(CODE))
+      const ok = allowedFaces.has(face.toLowerCase()) || (face === mono && e.closest(monoIn))
       if (!ok) { const k = `${face}|${name(e)}`; if (!r4.has(k)) r4.set(k, `${name(e)} is set in "${face}"`) }
     }
     const mode = modeOf(e)
@@ -310,29 +353,31 @@ function paint({ tokens, skip }) {
   return { r4: [...r4.values()], r5: [...r5.values()] }
 }
 
-function screen({ kind, switcher }) {
+function screen({ kind, switcher, without = [] }) {
   const out = []
   const one = (sel, what, within = document) => { if (!within.querySelector(sel)) out.push(`no ${what} (${sel})`) }
   const none = (sel, what) => { if (document.querySelector(sel)) out.push(`${what} (${sel}) on a ${kind} screen`) }
+  const region = (key, sel, what, within = document) => (without.includes(key) ? none(sel, what) : one(sel, what, within))
   const outsideModal = (e) => !e.closest('[role=dialog]')
   if (switcher) one('nav[data-rail-switcher]', "the frame's switcher")
-  if (kind === 'home') {
+  if (kind === 'home' || kind === 'article') {
     one('[data-browser]', "fxr Home's browser")
     const b = document.querySelector('[data-browser]')
     if (b) {
-      one('aside[data-rail=left]', "Home's left Rail", b)
-      one('[data-browser-top-bar]', "Home's top bar", b)
-      one('[data-file-box]', "Home's listing", b)
+      one('aside[data-rail=left]', "the browser's left Rail", b)
+      one('[data-browser-top-bar]', "the browser's top bar", b)
+      if (kind === 'home') region('listing', '[data-file-box]', "Home's listing", b)
+      else one('aside[data-rail=right]', "the article's right Rail")
     }
     none('[data-shell]', "an editor's shell")
   } else if (kind === 'editor') {
     one('[data-shell]', "fxr Editor's shell")
-    one('aside[data-rail=left]', "the Editor's left Rail")
     one('main[data-canvas]', "the Editor's canvas")
-    one('aside[data-rail=right]', "the Editor's right Rail")
+    region('left', 'aside[data-rail=left]', "the Editor's left Rail")
+    region('right', 'aside[data-rail=right]', "the Editor's right Rail")
     const right = document.querySelector('aside[data-rail=right]')
     if (right) one('[data-rail-top]', 'the rail top', right)
-    one('[data-kol-dock]', 'the floating dock')
+    region('dock', '[data-kol-dock]', 'the floating dock')
   } else if (kind === 'page') {
     if ([...document.querySelectorAll('aside[data-rail]')].some(outsideModal)) out.push('a Rail on a page (fxr pages are content, no Rail)')
     none('[data-browser]', "a Home's browser")
@@ -402,28 +447,42 @@ if (arg('--url')) {
 
 const failures = []
 const allowed = []
+const failed = new Set()
 const push = (app, view, line) => {
   const a = ALLOWED.find((x) => (!x.app || x.app === app) && (!x.vp || x.vp === view.vp) && (!x.style || x.style === view.style) && x.match.test(line))
-  ;(a ? allowed : failures).push(a ? `${line}  — ${a.why}` : line)
+  if (!a) failed.add(app)
+  ;(a ? allowed : failures).push(a ? `${line}, ${a.why}` : line)
 }
 let checked = 0
 let rowsCompared = 0
 const perView = {}
 
+const servers = new Set()
+const stop = (server) => { if (servers.delete(server)) try { process.kill(-server.pid, 'SIGTERM') } catch {   } }
+for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.once(signal, () => { servers.forEach(stop); process.exit(1) })
+
+const holdStill = (ws) => {
+  const server = ws.connectToServer()
+  server.onMessage((m) => { if (!/"type":"update"|"triggeredBy"/.test(m)) ws.send(m) })
+}
+
 async function runApp(app) {
   const port = await freePort()
-  const server = spawn('pnpm', ['--filter', app, 'exec', 'vite', '--port', String(port), '--strictPort', '--host', '127.0.0.1'], { cwd: ROOT, detached: true, stdio: 'ignore' })
+  const { name } = JSON.parse(readFileSync(join(ROOT, 'apps', app, 'package.json'), 'utf8'))
+  const server = spawn('pnpm', ['--filter', name, 'exec', 'vite', '--port', String(port), '--strictPort', '--host', '127.0.0.1'], { cwd: ROOT, detached: true, stdio: 'ignore' })
+  servers.add(server)
   try {
     const base = `http://127.0.0.1:${port}/`
-    if (!(await waitFor(base))) { failures.push(`${app}: server did not start`); return }
+    if (!(await waitFor(base))) { failed.add(app); failures.push(`${app}: server did not start`); return }
     for (const style of STYLES) for (const mode of MODES) for (const vp of VIEWPORTS) {
       const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, isMobile: vp.isMobile, hasTouch: vp.hasTouch, colorScheme: mode })
       await setStyle(ctx, { style, mode })
+      await ctx.routeWebSocket(/./, holdStill)
       const page = await ctx.newPage()
       let errs = []
       page.on('pageerror', (e) => errs.push(e.message.split('\n')[0]))
       for (const entry of ROUTES[app] ?? ['']) {
-        const { path: route, press, styles, screen: kind, switcher } = typeof entry === 'string' ? { path: entry } : entry
+        const { path: route, press, styles, screen: kind, switcher, without } = typeof entry === 'string' ? { path: entry } : entry
         if (styles && !styles.includes(style)) continue
         errs = []
         await page.goto(base + route, { waitUntil: 'networkidle' })
@@ -447,7 +506,7 @@ async function runApp(app) {
           continue
         }
         const { r1, r2, r3, compared } = await page.evaluate(measure)
-        const { r4, r5 } = vp.paint ? await page.evaluate(paint, { tokens: TOKENS, skip: PAINT_SKIP.map(([sel]) => sel) }) : { r4: [], r5: [] }
+        const { r4, r5 } = vp.paint ? await page.evaluate(paint, { tokens: TOKENS, skip: PAINT_SKIP.map(([sel]) => sel), monoIn: MONO.map(([sel]) => sel).join(', '), faceSkip: FACE_SKIP.map(([sel]) => sel).join(', ') }) : { r4: [], r5: [] }
         rowsCompared += compared
         const tally = (rule, list, label) => { perView[key][rule] += list.length; for (const m of list) push(app, view, `${where}  ${label}: ${m}`) }
         tally('r1', r1, 'R1 row height')
@@ -455,22 +514,37 @@ async function runApp(app) {
         tally('r3', r3, 'R3 tone')
         tally('r4', r4, 'R4 face')
         tally('r5', r5, 'R5 paint')
-        if (kind && vp.paint) tally('r6', await page.evaluate(screen, { kind, switcher }), `R6 ${kind}`)
+        if (kind && vp.paint) tally('r6', await page.evaluate(screen, { kind, switcher, without }), `R6 ${kind}`)
         tally('r0', errs, 'R0 page error')
       }
       await ctx.close()
     }
   } finally {
-    try { process.kill(-server.pid, 'SIGTERM') } catch {   }
+    stop(server)
   }
 }
 
-await Promise.all(targets.map(runApp))
-await browser.close()
+try {
+  let next = 0
+  await Promise.all(Array.from({ length: Math.min(2, targets.length) }, async () => {
+    while (next < targets.length) {
+      const app = targets[next++]
+      try { await runApp(app) } catch (e) { failed.add(app); failures.push(`${app}: ${e.message.split('\n')[0]}`) }
+    }
+  }))
+} finally {
+  servers.forEach(stop)
+  await browser.close()
+}
 for (const [key, t] of Object.entries(perView).sort()) {
   console.log(`render ${key}: ${t.views} views  STYLE ${t.style}  R0 ${t.r0}  R1 ${t.r1}  R2 ${t.r2}  R3 ${t.r3}  R4 ${t.r4}  R5 ${t.r5}  R6 ${t.r6}`)
 }
 if (allowed.length) console.log(`render: ${allowed.length} allowed (see ALLOWED in this script)${process.env.RENDER_SHOW_ALLOWED ? "\n  " + allowed.join("\n  ") : ""}`)
+
+const kept = existsSync(STAMP) ? JSON.parse(readFileSync(STAMP, 'utf8')) : {}
+for (const app of targets) if (!failed.has(app) && stateOf(app) === states[app]) kept[app] = states[app]
+mkdirSync(dirname(STAMP), { recursive: true })
+writeFileSync(STAMP, JSON.stringify(kept))
 
 if (failures.length) {
   console.error(`render: ${failures.length} violation(s) over ${checked} page views, ${rowsCompared} control rows\n`)

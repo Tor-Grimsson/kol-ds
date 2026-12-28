@@ -80,3 +80,12 @@
 .border-ui-line-strong { border-color: var(--kol-ui-line-strong); }
 .hover\:border-ui-line-strong:hover { border-color: var(--kol-ui-line-strong); }
 .active\:border-ui-line-strong:active { border-color: var(--kol-ui-line-strong); }
+
+:root { color-scheme: light dark; }
+:is([data-theme="light"], .light) { color-scheme: light; }
+:is([data-theme="dark"], .dark) { color-scheme: dark; }
+:is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))),
+:is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) * { scrollbar-width: none; }
+:is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) :is(.kol-codeblock-body, textarea, [data-scrollbar="thin"]) {
+  scrollbar-width: thin; scrollbar-color: var(--kol-ui-line) transparent;
+}

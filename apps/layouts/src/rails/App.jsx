@@ -151,7 +151,7 @@ function BottomRail({ open, onClose, tier }) {
           </LabeledControlSection>
         </div>
       ) : (
-        <div className="flex h-full items-center justify-center kol-mono-12 text-meta">{view.label} — the view fills the height</div>
+        <div className="flex h-full items-center justify-center kol-mono-12 text-meta">{view.label}: the view fills the height</div>
       )}
     </Rail>
   )

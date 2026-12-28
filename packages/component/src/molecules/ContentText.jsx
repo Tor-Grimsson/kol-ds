@@ -1,11 +1,11 @@
 /**
- * ContentText — the ruled text block of the content-card system.
+ * ContentText: the ruled text block of the content-card system.
  *
  * Renders the per-variant / per-form type ramp ruled 2026-08-15
  * (docs/documentation/03-components/06-content-card-system.md §3). The laws:
  * title is the ONLY slot that steps between card and row (size only, one
  * family); body and meta are identical in both forms; ink is three roles
- * (emphasis · body · meta). `kol-helper-*` is out of this family — it is not
+ * (emphasis · body · meta). `kol-helper-*` is out of this family: it is not
  * mono with line-height 1, it also carries weight 500 and 0.06em tracking, so
  * a helper field beside a mono one reads as a different voice.
  *
@@ -17,20 +17,20 @@
  * @param {string} form      card | row
  * @param {ReactNode} title
  * @param {ReactNode} body       article · work · typeface
- * @param {ReactNode} eyebrow    article only — THE EYEBROW HAS ONE NAME (2026-08-27); `kicker` is its alias
+ * @param {ReactNode} eyebrow    article only: THE EYEBROW HAS ONE NAME (2026-08-27); `kicker` is its alias
  * @param {ReactNode} detail     catalog · print
  * @param {ReactNode} date       default · article · typeface
  * @param {'card'|'row'|'hero'} form  the block's form; `hero` is article's featured text (ContentCard `hero`)
  * @param {ReactNode} size       default · article (file size / read length)
- * @param {ReactNode} meta       work · slide (a line under the title) — never `app`, whose text is the file's (2026-10-23)
+ * @param {ReactNode} meta       work · slide (a line under the title), never `app`, whose text is the file's (2026-10-23)
  * @param {number}    gap        inner line gap in px (defaults per variant/form)
- * @param {string}    tagVariant the Tag variant the `tags` slot draws (default `primary` — a soft ink wash that reads as a chip
+ * @param {string}    tagVariant the Tag variant the `tags` slot draws (default `primary`: a soft ink wash that reads as a chip
  *   on a plain surface; CardTagsNoVisibleFill, kol-website 2026-09-01: `tertiary` is surface-primary with no border and was
  *   INVISIBLE on every card that sits on surface-primary). ContentCard / ContentRow pass `tertiary` for a box with a
- *   solid surface fill — the /work row the variant was minted for — and `primary` otherwise
+ *   solid surface fill: the /work row the variant was minted for, and `primary` otherwise
  * @param {string}    titleClass … eyebrowClass (alias `kickerClass`), bodyClass, detailClass,
- *                    dateClass, sizeClass, metaClass — full class overrides
- * @param {'subtle'|'meta'|'body'|'lede'|'strong'|'shout'|'scream'|'emphasis'} text - ONE ink role for every slot, replacing the ink each ramp hardcodes (`text-emphasis` on a title, `text-meta` on a date). It also re-inks a `<slot>Class` override, which is the point: an override replaces the ramp string WHOLE, so `kickerClass="kol-sans-body-01"` silently drops the `text-meta` the ramp carried and the kicker jumps to inherited ink (kol-client-hrafn, `contentcard-bg-and-text-props` 2026-09-03). `text` sets the level once instead of re-specifying eight ramps. It FLATTENS the hierarchy by design — every slot lands on the same role — so a card that wants its own relative steps still passes per-slot classes
+ *                    dateClass, sizeClass, metaClass: full class overrides
+ * @param {'subtle'|'meta'|'body'|'lede'|'strong'|'shout'|'scream'|'emphasis'} text - ONE ink role for every slot, replacing the ink each ramp hardcodes (`text-emphasis` on a title, `text-meta` on a date). It also re-inks a `<slot>Class` override, which is the point: an override replaces the ramp string WHOLE, so `kickerClass="kol-sans-body-01"` silently drops the `text-meta` the ramp carried and the kicker jumps to inherited ink (kol-client-hrafn, `contentcard-bg-and-text-props` 2026-09-03). `text` sets the level once instead of re-specifying eight ramps. It FLATTENS the hierarchy by design, every slot lands on the same role, so a card that wants its own relative steps still passes per-slot classes
  */
 
 import Tag from '../atoms/Tag.jsx'

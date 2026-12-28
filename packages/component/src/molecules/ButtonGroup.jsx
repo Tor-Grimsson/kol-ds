@@ -21,7 +21,7 @@ const OLD_LAYOUT = { row: {}, stack: { direction: 'stack' }, wrap: { wrap: true 
 const OLD_LAYOUT_NOW = { row: 'direction="row"', stack: 'direction="stack"', wrap: 'wrap', grid: 'columns={2}', joined: 'variant="icons"' }
 
 /**
- * ButtonGroup — Buttons that belong together.
+ * ButtonGroup: Buttons that belong together.
  *
  * @param {'buttons'|'icons'}                  [variant='buttons']  Buttons with a gap between them, or icon buttons joined in one bar
  * @param {'row'|'stack'}                      [direction='row']    side by side, stacked on a phone, or one under the other

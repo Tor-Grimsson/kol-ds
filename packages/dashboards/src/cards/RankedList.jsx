@@ -11,12 +11,12 @@ const fmtNum = (n) => {
 }
 
 /**
- * RankedList — Rows with a bar behind each name. Longest first, and the number at the right.
+ * RankedList: Rows with a bar behind each name. Longest first, and the number at the right.
  *
  * @param {Array}     rows                  `[{ key, label, value, icon, prev, display, disabled }]`; `value` sets the bar
  * @param {string}    column                the words over the names
  * @param {string}    [valueLabel='Visitors']  the words over the numbers
- * @param {Array}     [columns]             several numbers in place of one: `[{ label, value: (row) => node }]`; every row is then drawn
+ * @param {Array}     [columns]             several numbers in place of one: `[{ label, value: (row) => node, width }]`, `width` a CSS size for a long one; every row is then drawn
  * @param {number}    [total]               a share of it shows on hover
  * @param {Function}  [onPick]              `(row) => void`
  * @param {boolean}   [loading]             the words while there is nothing yet
@@ -30,7 +30,7 @@ export default function RankedList({ columns, ...props }) {
 
 function ColumnList({ rows = [], column, columns, onPick, loading }) {
   const max = Math.max(1, ...rows.map((r) => r.value))
-  const tracks = { '--cols': `minmax(0, 1fr) 8ch${' 6ch'.repeat(columns.length - 1)}`, '--cols-sm': `minmax(0, 1fr) repeat(${columns.length}, 8ch)` }
+  const tracks = { '--cols': `minmax(0, 1fr) ${columns.map((c, i) => c.width ?? (i ? '6ch' : '8ch')).join(' ')}`, '--cols-sm': `minmax(0, 1fr) ${columns.map((c) => c.width ?? '8ch').join(' ')}` }
   const grid = 'grid grid-cols-(--cols) sm:grid-cols-(--cols-sm) gap-2 sm:gap-4 kol-dash-text'
   return (
     <div className="pt-4" style={tracks}>
@@ -41,7 +41,7 @@ function ColumnList({ rows = [], column, columns, onPick, loading }) {
       <div className="flex flex-col" style={{ gap: 'var(--kol-gap-wall-list)' }}>
         {rows.map((r) => (
           <div key={r.key ?? r.label} className={`group items-center ${grid}`}>
-            <ButtonBase hover={false} onClick={() => onPick?.(r)} className="relative min-h-8 sm:h-8 text-left">
+            <ButtonBase hover={false} disabled={!onPick} onClick={() => onPick?.(r)} className={`relative min-h-8 sm:h-8 text-left ${onPick ? '' : 'cursor-default'}`.trim()}>
               <span className="absolute inset-y-0 left-0 rounded bg-[var(--kol-kolbox-field,var(--kol-fg-08))] group-hover:bg-fg-12" style={{ width: `${Math.max(1.5, (r.value / max) * 100)}%` }} />
               <span className="relative block px-2 py-1.5 sm:py-0 text-[var(--kol-ui-row-ink,var(--kol-fg-88))] sm:truncate">{r.label}</span>
             </ButtonBase>

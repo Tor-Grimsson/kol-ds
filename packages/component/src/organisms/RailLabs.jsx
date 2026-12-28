@@ -8,9 +8,9 @@ import StepList from '../molecules/StepList.jsx'
 import { Tooltip } from '../utilities/Popover.jsx'
 import {LabeledControlSection } from './SettingsPanel.jsx'
 
-/* taxonomy-ok: organism — a labs rail's sections: Soft Forms' forms and a camera's poses */
+/* taxonomy-ok: organism, a labs rail's sections: Soft Forms' forms and a camera's poses */
 /**
- * RailLabs — two sections of an editor labs rail, from kol-fxr's `editor/labs/Parts.jsx` (kol-ds-ui
+ * RailLabs: two sections of an editor labs rail, from kol-fxr's `editor/labs/Parts.jsx` (kol-ds-ui
  * plan-2026-12-09-fxr-forks-home 3.17), word for word. The host keeps the forms, the camera and every write.
  *
  *   RailForms        Soft Forms' Forms: the list (StepList `variant="labs"`, the topmost form first), Add form, Edit

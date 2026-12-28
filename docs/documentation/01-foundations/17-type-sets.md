@@ -3,7 +3,7 @@ title: Type sets
 type: reference
 status: draft
 created: 2026-11-14
-updated: 2026-12-06
+updated: 2026-12-28
 description: Each type set mapped onto the ramp
 aliases:
   - type-sets
@@ -28,14 +28,14 @@ related:
 # Type sets
 
 Draft (2026-11-14). A set is the list of styles one purpose uses; each style points to a step on the
-[[15-type-ramp|type ramp]]. The three sets are `MarkdownPage`'s variants: `article`, `site`, `research`.
+[[15-type-ramp|type ramp]]. The two sets here are `MarkdownPage`'s variants: `article` and `research`.
 
 The library's `↳ Typography` page shows the sets in two tiers:
 
 | Tier | Sets | What it is |
 |---|---|---|
 | font sets | `sans`, `mono`, `serif`, `ui` | The whole 48-step ramp in one font (`sans` the font mode's own: TG Rot by default, Special Gothic, Inter, JetBrains Mono or TG Malromur under `data-font`; JetBrains Mono, Malromur, Inter); weight is a variable mode. `ui` also lists the `card` and `float` styles, which are picks from its ramp |
-| markdown sets | `article`, `site`, `research`, `folio`, `workshop` | The styles one `MarkdownPage` variant uses, with its own fonts |
+| markdown sets | `article`, `research`, `folio`, `workshop` | The styles one `MarkdownPage` variant uses, with its own fonts |
 
 The font sets are general and wide; a markdown set does not depend on them.
 
@@ -71,22 +71,6 @@ the nearest size; a tie goes to the larger. The Change column is what a reader w
 | table head | 10/10, 400, mono, uppercase | U8 10/10 | none |
 | caption | 12/16, 400, mono | L6 12/16 | none |
 | footer | 10/14, 400, mono | L8 10/13 | lh −1 |
-
-## Site
-
-`PageHero`, `PageSection`, `IndexCard`, then `.kol-prose`.
-
-The site set is the article set plus the page parts that frame it.
-
-| Role | Today (size/lh, weight, font) | Step | Change |
-|---|---|---|---|
-| hero title (`kol-prose-display`) | 56/56, 80/80, 500, sans narrow | H1 56/56, D4 80/76 | lh −4 at 80 |
-| hero label (`kol-helper-12`) | 12/12, 500, mono | U6 12/12 | none |
-| section label (`kol-prose-label`) | 12/16, 500, mono, uppercase | L6 12/16 | none |
-| section title (`kol-prose-title`) | 44/47, 56/60, 500, sans narrow | H2 48/50, H1 56/56 | 44 is not a step: takes 48 (ruled) |
-| section lede (`kol-prose-lede`) | 24/28, 400, sans compact | T1 24/34 | lh +6 |
-| chapter card (`kol-mono-14`, `-12`, `-10`) | 14, 12, 10, mono | L5 14/18, L6 12/16, L8 10/13 | the mono classes read these steps since 2026-11-15; lh −1 at 10 |
-| every block under a section | the article set | as above | as above |
 
 ## Research
 

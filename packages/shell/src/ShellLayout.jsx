@@ -2,7 +2,7 @@ import { Fragment, createContext, useContext, useMemo, useRef, useState, useEffe
 import { Outlet, Link, useLocation, useNavigate, useNavigationType } from 'react-router-dom'
 import { ShellHeader, useTheme } from '@kolkrabbi/kol-framework'
 import ShellRail, { RAIL_FOLD_EVENT, ShellRailFilterContext, ShellRailModeContext } from './ShellRail.jsx'
-import { Button, ButtonGroup, Divider, FullscreenOverlay, IconFrame, Input, Kbd, Rail, TabsRow, CommandOverlay, Tooltip, useDragResize, useScrollFade } from '@kolkrabbi/kol-component'
+import { Button, ButtonGroup, Divider, FullscreenOverlay, IconFrame, Input, Kbd, Rail, TabsRow, CommandOverlay, Tooltip, useDragResize, useRailKeys, useScrollFade } from '@kolkrabbi/kol-component'
 import HubSettingsRail from './HubSettingsRail.jsx'
 import { createIndex, search } from '@kolkrabbi/kol-search'
 import { useTagMode } from './tagMode.js'
@@ -56,20 +56,20 @@ const useRailGrab = (token, side, hide) => {
 }
 
 /**
- * ShellNavColumn — The left rail's column. the frame the shell's left rail sits in: sticky, one
+ * ShellNavColumn: The left rail's column. the frame the shell's left rail sits in: sticky, one
  * scroll region tall, a seam toward the page. It owns the rail's THREE STATES (user ruling
- * 2026-10-02) — `open`, `icons` and hidden, which is simply not mounting it.
+ * 2026-10-02): `open`, `icons` and hidden, which is simply not mounting it.
  *
  * In `icons` the column is a narrow strip (the track is the framework's collapsed-rail width,
  * `--kol-sidenav-w-collapsed`) and every `ShellRail` inside draws one glyph per group. Hover
- * opens the whole rail OVER the page at its full width — the track does not move, so the page
- * never reflows — and leaving folds it back. A touch has no hover: there the glyphs are the nav.
+ * opens the whole rail OVER the page at its full width: the track does not move, so the page
+ * never reflows: and leaving folds it back. A touch has no hover: there the glyphs are the nav.
  *
  * @param {'open'|'icons'} mode
  * @param {ReactNode|Function} children  the rail; a function gets the state it is drawn in
  *                                       (`open` while an icon rail is hovered), so a consumer can
  *                                       drop what does not fit a strip
- * @param {ReactNode} grip     the resize handle — not drawn on an icon rail
+ * @param {ReactNode} grip     the resize handle, not drawn on an icon rail
  * @param {boolean}   [plain]  no filter, the header's 24 at the side, a line that fades at the top and bottom (`ShellLayout bar="site"`)
  * @param {Object}    railRef
  */
@@ -192,12 +192,12 @@ const toSearchItem = (item, i) => ({
 
 /**
  * @param {number} [searchLimit=12]  the most rows the search window shows
- * @param {string} [searchPath]  where Enter takes the query (`${searchPath}?q=…`) — the
+ * @param {string} [searchPath]  where Enter takes the query (`${searchPath}?q=…`): the
  *                               shared results page (kol-workshop `SearchPage`). Omitted,
  *                               Enter keeps the older behaviour: the tag browser in place.
  * @param {Array}  [settings]    extra settings sections (`SettingsSections` shape) the
  *                               consumer adds to the Settings tab of the hub's rail
- * @param {Object} [app]         `{ name, about, links, docs }` — the rail's About and Docs tabs, as on AppHub
+ * @param {Object} [app]         `{ name, about, links, docs }`: the rail's About and Docs tabs, as on AppHub
  *                               (WorkshopSettingsRailAndBars, 2026-10-29)
  * @param {ReactNode} [siteMark]  the first wordmark, the site's (it links to `/`), drawn 24 tall where the KOLKRABBI mark
  *                               stood (the slot, 0.50.0: the host passes it, e.g. kol-identity's
@@ -207,9 +207,9 @@ const toSearchItem = (item, i) => ({
  *                               WORKSHOP mark stood (the slot, 0.50.0); `brandLabel` still wins over it. Not passed, the
  *                               place is empty (0.52.0: the built-in WORKSHOP left)
  * @param {string|Function} [brandLabel]  a TYPED label in the second wordmark slot instead of
- *                               the drawn WORKSHOP mark — a string, or `({ activeRoute }) => string`
+ *                               the drawn WORKSHOP mark: a string, or `({ activeRoute }) => string`
  *                               so it names the space you are in
- * @param {Array}  [shortcuts]   the consumer's own keys, `{ id, label, combo, key, run }` — listed
+ * @param {Array}  [shortcuts]   the consumer's own keys, `{ id, label, combo, key, run }`: listed
  *                               in the `S` sheet and bound by the same handler (2026-09-30)
  * @param {'tabs'|'docs'|'site'} [bar]  `tabs` (default) the two-row ShellHeader; `docs` one bar as kol-fxr's docs draws it: the
  *                              mark, the space's name as a tag, the spaces as tabs, the search field, the actions; `site`
@@ -217,7 +217,7 @@ const toSearchItem = (item, i) => ({
  *                              between dividers, no settings button, no line under it and no filter in the left rail
  * @param {Object}   [display]  the settings window's Display section (HubSettingsRail's): `{ styleDefault: 'kolbox' }` names
  *                              the skin the app opens in
- * @param {Function} [renderSidebar]  `({ activeRoute, onNavigate, mode }) => node` — the space's
+ * @param {Function} [renderSidebar]  `({ activeRoute, onNavigate, mode }) => node`: the space's
  *                               rail. `mode` is `open` or `icons` (the left rail's third state,
  *                               2026-10-02): every `ShellRail` reads it by itself, so `mode`
  *                               is only for what else the consumer puts in the rail
@@ -323,6 +323,11 @@ const ShellLayout = ({ bar = 'tabs', display, routes = [], basePath = '/', brand
   shortcutsRef.current = shortcuts
   const foldedRef = useRef(false)
 
+  useRailKeys({ collapse: false, hide: false, left: '[', right: ']' }, {
+    onLeft: () => setNavCollapsed((v) => { writeSettings({ ...readSettings(), navHidden: !v }); return !v }),
+    onRight: () => setTocCollapsed((v) => { writeSettings({ ...readSettings(), tocHidden: !v }); return !v }),
+  })
+
   useEffect(() => {
     const handleKeyDown = (e) => {
       const t = e.target
@@ -341,12 +346,6 @@ const ShellLayout = ({ bar = 'tabs', display, routes = [], basePath = '/', brand
       } else if (e.key === 's' || e.key === 'S' || e.key === '?') {
         e.preventDefault()
         setIsShortcutsOpen((v) => !v)
-      } else if (e.key === '[') {
-        e.preventDefault()
-        setNavCollapsed((v) => { writeSettings({ ...readSettings(), navHidden: !v }); return !v })
-      } else if (e.key === ']') {
-        e.preventDefault()
-        setTocCollapsed((v) => { writeSettings({ ...readSettings(), tocHidden: !v }); return !v })
       } else if (e.key === '\\') {
         e.preventDefault()
         const s = readSettings()

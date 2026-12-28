@@ -7,9 +7,9 @@ import FieldPair from '../molecules/FieldPair.jsx'
 import OptionRow from '../molecules/OptionRow.jsx'
 import { PopoverPanel } from '../utilities/Popover.jsx'
 
-/* taxonomy-ok: organism — composes PopoverPanel, OptionRow, Input, MenuDropdown, FieldPair and ColorInputRow */
+/* taxonomy-ok: organism, composes PopoverPanel, OptionRow, Input, MenuDropdown, FieldPair and ColorInputRow */
 /**
- * PopoverStyles — The style picker beside a rail. the style picker beside a rail, from kol-fxr's `editor/shell/properties/Styles.jsx` (kol-ds-ui
+ * PopoverStyles: The style picker beside a rail. the style picker beside a rail, from kol-fxr's `editor/shell/properties/Styles.jsx` (kol-ds-ui
  * plan-2026-12-09-fxr-forks-home 3.12): the style picker. The file's color styles (a swatch and the name) or text
  * styles ("Ag" in the style's font, the name, its size and line height), the one in use checked; a press applies it,
  * the plus saves the section's current value as a new style, a row's edit button opens it here (its name, its value,

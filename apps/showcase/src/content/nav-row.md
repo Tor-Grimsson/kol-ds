@@ -18,4 +18,4 @@ import { NavRow } from '@kolkrabbi/kol-component'
 <NavRow icon="home" label="Home" selected={path === '/'} onClick={() => go('/')} />
 ```
 
-Light the row of the page you are on with `selected`. For rows that open and close children, use a TreeRow.
+Light the row of the page you are on with `selected`. For a group of rows that opens and closes, use a NavGroup.

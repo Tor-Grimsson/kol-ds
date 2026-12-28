@@ -1,0 +1,18 @@
+# InputMode
+
+- **Package:** `@kolkrabbi/kol-component`
+- **Category:** molecules
+- **Family:** Core
+- **Tags:** `family/core`
+- **Real-world usages found:** 0 across 0 files in 0 apps
+- **Weighted inbound:** 0★ across 0 edges
+- **Used in:** (no consumer usage found)
+- **Drawn by:** RailAct, RailAlignment, RailAppearance, RailDim, RailField, RailFieldMode, RailHeadAct, RailHeadSplit, RailHeaderActions, RailLayout, RailPaintField, RailPosition and 2 more, which reach kol-fxr
+
+## Import
+
+```jsx
+import { InputMode } from '@kolkrabbi/kol-component'
+```
+
+_No consumer usage mined yet: component is published but unused across the scanned apps._

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * validate-figma-sync.mjs — the code, the Figma library and Code Connect name the same parts
+ * validate-figma-sync.mjs: the code, the Figma library and Code Connect name the same parts
  * (plan-2026-12-25-library-code-sync 4.1).
  *
  * It reruns `extract-figma-sync.mjs`, so the table is fresh, then fails on:
@@ -31,7 +31,7 @@ if (extract.status !== 0) {
   process.exit(1)
 }
 
-const sync = JSON.parse(readFileSync(join(REPO, 'showcase/src/usage/figma-sync.json'), 'utf8'))
+const sync = JSON.parse(readFileSync(join(REPO, 'scripts/data/usage/figma-sync.json'), 'utf8'))
 const verdicts = JSON.parse(readFileSync(join(REPO, 'figma/sync-verdicts.json'), 'utf8'))
 const verdictOf = (id) => verdicts[id]?.verdict
 

@@ -1,0 +1,19 @@
+# @kolkrabbi/kol-database
+
+## 0.2.1: 2026-12-28
+
+- `DatabaseEditor`: the picked row in the completion list is `--kol-ui-field-deep`, so it shows on the menu's new ground (the kol-theme release after 0.309.0).
+
+## 0.2.0: 2026-12-27
+
+- BREAKING: `DatabaseLesson` is gone, and with it a group's `lessons` and `body`, an entry's `n` and `body`, `previous` and `next` on what `useDatabase` returns, and the core's `swapTab`. A group is `{ id, label, icon, items: [{ title, sql }] }`, and every entry runs when it is opened. Write a how-to as a page of Docs and open its query with `run`.
+- `DatabaseScreen` takes `run`, `{ sql, at }`: each new `at` opens the query once, in a tab of its own.
+- The Filter field opens the search field's panel: the result's columns, each with its type, and the last five filters of the tab. A press on a column writes its prefix.
+- The filter reads a column: `eco:sicilian`, `rating:>1800`, `>=`, `<`, `<=`, `rating:1800..2000`, and `-eco:french` for the rows without it. Plain words keep the rows they kept.
+- New peer `@kolkrabbi/kol-search`, whose `parseQuery` reads it. `gridOf`'s columns carry their `prefix`; the core has `keepFilter`.
+
+## 0.1.0: 2026-12-27
+
+- The viewer stands on the page's ground, the editor is a field with no line, and Schemas draws `NavGroup`.
+- The tab strip is `TabsDocument size="32"`.
+- The first version: a core with no React (`/core`), the views, and two frames, `DatabaseScreen` and `DatabaseWindow` with `openDatabase()` and `runInDatabase(sql)`.

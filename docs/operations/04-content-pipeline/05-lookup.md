@@ -3,7 +3,7 @@ title: Content-pipeline lookup
 type: reference
 status: active
 created: 2026-08-01
-updated: 2026-08-01
+updated: 2026-12-28
 description: Where do I put this, in one table
 aliases:
   - pipeline-lookup
@@ -16,11 +16,14 @@ related:
   - "[[INDEX|content pipeline]]"
   - "[[01-sources|the seven content roots]]"
   - "[[04-conventions|conventions and gates]]"
+  - "[[../../documentation/00-overview/09-what-checks-see|what checks see]]"
 ---
 
 # Lookup
 
-One page. Nothing here is new — it is the rest of the section, compressed.
+The old showcase left the repo 2026-12-28 and is in `_local/retired/390-old-showcase/`. The roots, the manifest and the three levels below are its; the placement, the gates and the regenerators are today's.
+
+One page. Nothing here is new: it is the rest of the section, compressed.
 
 ## Placement
 
@@ -29,10 +32,9 @@ One page. Nothing here is new — it is the rest of the section, compressed.
 | a design-system rule, for humans | `docs/documentation/<NN-chapter>/` | `NN-` |
 | repo process, for humans | `docs/operations/<NN-chapter>/` | `NN-` |
 | agent state, plan, session log | `.kol/llm-context/` | per that folder |
-| a component's doc page | `showcase/src/docs/components/<Name>.mdx` | none |
-| a standalone doc page | `showcase/src/docs/<kebab>.mdx` | none |
-| a live preview | `showcase/src/previews/<kebab>.jsx` | none |
-| generator output | `showcase/src/usage/` | generator's own |
+| a showcase page | `apps/showcase/src/content/<slug>.md` | none |
+| a showcase example | `apps/showcase/src/examples/<slug>/` | none |
+| generator output | `scripts/data/usage/` | generator's own |
 | a supporting image | nearest `_assets/` | none |
 | a supporting non-renderable | nearest `_files/` | none |
 
@@ -41,12 +43,12 @@ One page. Nothing here is new — it is the rest of the section, compressed.
 | Root | Files | Human or machine | Feeds |
 |---|---|---|---|
 | `docs/**/*.md` | 54 | human | Documentation surface, vault tree, ⌘K, tags |
-| `showcase/src/previews/` | 179 | human | live previews |
-| `showcase/src/docs/*.mdx` | 70 | human | component + standalone doc pages |
-| `showcase/src/blocks/` | 22 | human | Blocks |
+| the old showcase's `previews/` | 179 | human | live previews |
+| the old showcase's `docs/*.mdx` | 70 | human | component + standalone doc pages |
+| the old showcase's `blocks/` | 22 | human | Blocks |
 | `packages/*/src/**/index.js` | 19 | human (code) | the component roster |
-| `showcase/src/usage/**` | 225 | **machine** | mined examples, token index |
-| `showcase/src/sets/` | 8 | human | Sets |
+| `scripts/data/usage/**` | 225 | **machine** | mined examples, token index |
+| the old showcase's `sets/` | 8 | human | Sets |
 
 ## The manifest
 
@@ -57,52 +59,46 @@ One page. Nothing here is new — it is the rest of the section, compressed.
 | `registry.js` | roster + usage + docs joined per component |
 | `vault.js` | `docs/**/*.md` → tree, search, tag inventory |
 | `shell-nav.js` | routes, surfaces, search items, tree builders |
-| `chapter-pages.js` | slot-pages — live routes that belong to a vault chapter |
-| `admitted.js` | the quarantine gate — what the shell may show, keyed per chapter |
+| `chapter-pages.js` | slot-pages: live routes that belong to a vault chapter |
+| `admitted.js` | the quarantine gate: what the shell may show, keyed per chapter |
 
-`showcase/src/nav/`, with an `index.js` barrel ([[03-manifest|why]]). `chapter-pages.js` is shared with `scripts/extract-manifest.mjs`, so the app and the generated tree read one editorial map.
+The old showcase's `nav/`, with an `index.js` barrel ([[03-manifest|why]]). `classification.js`, `families.js`, `kinds.js` and `placements.js` are in `scripts/data/nav/` now; the rest left with the app.
 
 ## Three levels
 
 | Level | Is | Is not |
 |---|---|---|
-| **CATEGORY** | Documentation · Operations · Components | a route, an app, a surface |
-| **CHAPTER** | `01-foundations` · `03-components` | a category, however important |
+| **CATEGORY** | Documentation, Operations, Components | a route, an app, a surface |
+| **CHAPTER** | `01-foundations`, `03-components` | a category, however important |
 | **PAGE** | one doc, one component | a group of anything |
 
-Blocks · Sets · References · Quarantine are **surfaces** — tools the app serves. Not categories.
+Blocks, Sets, References, Quarantine are **surfaces**: tools the app serves. Not categories.
 
 ## The gates
 
 | Command | Fails when |
 |---|---|
-| `pnpm validate` | any of the twelve below fails; prints one scoreboard |
+| `pnpm validate` | any gate fails; prints one scoreboard. How often to run it: [[../../documentation/00-overview/09-what-checks-see\|What checks see]], Running them |
 | `validate:roster` | roster and barrels disagree |
 | `validate:taxonomy` | a component has no tier, or `misc` is non-empty |
 | `validate:groups` | sidebar groups incomplete or overlapping |
-| `validate:imports` | a cross-package import runs the wrong direction |
-| `validate:foundations` | the foundations page hardcodes a value instead of reading the theme |
-| `validate:width` | main isn't capped at canvas · a hardcoded pixel max-width · uncapped panel content |
+| `validate:width` | main isn't capped at canvas, a hardcoded pixel max-width, uncapped panel content |
 | `validate:rails` | a rail row or label breaks the one idiom |
-| `validate:frontmatter` | MDX frontmatter is out of contract |
 | `validate:references` | a load-bearing component is deleted with dependents still on it |
 | `validate:vault-links` | a `docs/` wikilink doesn't resolve by path |
-| `validate:drift` | a generated artifact no longer matches its source |
-| `validate:reachable` | a route can't be found by name in ⌘K, or a slot-page has no search row / no Route |
+| `validate:reachable` | the tag graph's control or a search row's `action` is hidden |
 
 ## The regenerators
 
 | Command | Writes |
 |---|---|
 | `pnpm extract:usage` | `usage-index.json` |
-| `pnpm extract:docs` | doc meta · API rows · composition · origins |
+| `pnpm extract:docs` | doc meta, API rows, origins |
 | `pnpm extract:tokens` | token index + the token-graph markdown |
-| `pnpm extract:manifest` | [[06-manifest-tree\|the manifest tree]] |
-| `pnpm extract:graph` | usage + tokens + MDX frontmatter |
-| `pnpm sync:mdx-frontmatter` | MDX frontmatter blocks |
+| `pnpm extract:graph` | usage + tokens + styling |
 
 ## Three laws
 
-1. **Audience owns the root** — `docs/` human · `.kol/` agent · `showcase/src/` machine. The line is app-content vs documentation: a generated catalog the app renders never lands in `docs/`; a generated document about the repo may, if its parent INDEX marks it generated.
-2. **The sidebar is a manifest of pointers** — content stays where it is authored; nothing is mirrored.
-3. **Category → chapter → page** — and a surface is none of the three.
+1. **Audience owns the root**: `docs/` human, `.kol/` agent, `scripts/data/` machine. The line is app-content vs documentation: a generated catalog the app renders never lands in `docs/`; a generated document about the repo may, if its parent INDEX marks it generated.
+2. **The sidebar is a manifest of pointers**: content stays where it is authored; nothing is mirrored.
+3. **Category → chapter → page**: and a surface is none of the three.

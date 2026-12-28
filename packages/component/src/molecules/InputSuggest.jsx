@@ -4,7 +4,7 @@ import { MenuList } from './MenuList.jsx'
 import { PopoverPanel, usePopover } from '../utilities/Popover.jsx'
 
 /**
- * InputSuggest — A field with a list that filters. A field with a list under it that filters as you type. Was `Combobox` until 2026-12-20.
+ * InputSuggest: A field with a list that filters. A field with a list under it that filters as you type. Was `Combobox` until 2026-12-20.
  *
  * The field is `Input`; the list is the Menu's panel at the field's width, under it, or above it when there is no room below. Rows match on label or value, up to 50.
  *
@@ -15,7 +15,7 @@ import { PopoverPanel, usePopover } from '../utilities/Popover.jsx'
  * @param {string} [placeholder] the empty field's text
  * @param {string} [ariaLabel] names the field for a screen reader
  * @param {'xs'|'sm'|'md'|'lg'} [size=xs] the field's height, and its list's rows and text, as MenuDropdown's
- * @param {'tertiary'|'sunken'|'primary'|'secondary'} [ground=tertiary] the menu's ground, one of four surfaces, for its list
+ * @param {'tertiary'|'sunken'|'primary'|'secondary'} [ground] the menu's ground, one of four surfaces; unset, the trigger's fill, for its list
  * @param {string} [className] on the root
  */
 

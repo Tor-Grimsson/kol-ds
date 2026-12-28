@@ -11,15 +11,15 @@ import { Tooltip } from '../utilities/Popover.jsx'
 import { RailHeader } from './RailKit.jsx'
 
 /**
- * SettingsPanel — Settings beside the thing they change. a settings surface for the thing you are looking at: you
+ * SettingsPanel: Settings beside the thing they change. a settings surface for the thing you are looking at: you
  * change how a list looks WHILE looking at it, so it is a slide-over (or an
- * overlay), never a route (SettingsPanel, kol-r2b2 2026-08-26 — the
+ * overlay), never a route (SettingsPanel, kol-r2b2 2026-08-26: the
  * per-bucket display settings: kinds allow-list, structure, loading, layout).
  *
  * TWO PRESENTATIONS, ONE ANATOMY (the user's ask): `variant="rail"` is a
  * right-anchored rail over a scrim, `variant="overlay"` the same content
  * centred. Only the shell differs; header · intro · sections · footer are the
- * same nodes in both. Neither shell is built here — the rail IS `Rail`
+ * same nodes in both. Neither shell is built here: the rail IS `Rail`
  * (scrim, Escape, focus trap, scroll lock, focus return, the × control) and
  * the overlay IS FullscreenOverlay (scrim, Escape, backdrop dismiss, scroll
  * lock, the corner ×). The source had none of that: scrim click was the only
@@ -27,38 +27,38 @@ import { RailHeader } from './RailKit.jsx'
  * where the DS already owned one.
  *
  * The CONTROLS are the DS controls, not the source's word-buttons: a switch
- * row is `Switch`, a choice row is a `MenuDropdown` (2026-08-27) — the source's
+ * row is `Switch`, a choice row is a `MenuDropdown` (2026-08-27): the source's
  * segmented variant was flagged by the user as the thing to fix here, not to
  * copy. Sections are the DS `Section` (pass `divided` on every one and the
  * hairline lands between siblings on its own).
  *
- * Text casing is authored at the call site (no text-transform) — the source
+ * Text casing is authored at the call site (no text-transform): the source
  * mixed `Show kinds` / `on` / `grid` in one panel; write them how they should read.
  *
- * @param {boolean}  open      mounted and shown (default true — the parent
+ * @param {boolean}  open      mounted and shown (default true: the parent
  *                             usually conditionally renders it)
- * @param {'rail'|'overlay'} variant  presentation — `rail` (default) or `overlay`, the only two names (user 2026-10-18);
+ * @param {'rail'|'overlay'} variant  presentation: `rail` (default) or `overlay`, the only two names (user 2026-10-18);
  *                                     `drawer` is the old name of `rail`, still accepted
  * @param {'app'|'site'} tier   THE RAIL'S TIER (RailKit, kol-monitor 2026-10-24; default `app`): its width and padding are
- *                            the tier's tokens, the same the page rails read — `app` 320, `site` 380, the overlay inset.
+ *                            the tier's tokens, the same the page rails read: `app` 320, `site` 380, the overlay inset.
  *                            The 380 of 2026-08-27 is the site tier's; an app's settings rail is as wide as its other rails
  * @param {'settings'|'page'} role  THE RAIL'S ROLE (RailRoles, 2026-10-25; default `settings`): `page` for a page's own settings rail
- *                            (monitor's Stage, Rack — H), which is this same shell under the page's key; `Rail role` carries it
- * @param {number|string} width  width — overrides the tier's for the rail; the ⌘K overlay's 32rem for the overlay
+ *                            (monitor's Stage, Rack: H), which is this same shell under the page's key; `Rail role` carries it
+ * @param {number|string} width  width: overrides the tier's for the rail; the ⌘K overlay's 32rem for the overlay
  * @param {string}   title     header line 1
  * @param {string}   subtitle  header line 2 (the approved drawer passes none)
  * @param {string}   intro     a note under the header (the approved drawer passes none)
  * @param {Function} onClose   × · scrim · Escape
- * @param {ReactNode} footer   the foot slot — `SettingsFooter` is the default shape
+ * @param {ReactNode} footer   the foot slot: `SettingsFooter` is the default shape
  * @param {ReactNode} headerActions  controls on the header line, before the × (the file rail's edit pencil, 2026-10-23)
- * @param {boolean}  backdrop  the rail's scrim — unset, THE ROLE decides (review 2, 2026-10-25: `settings` dims and locks the page,
- *                            `page` does not — *"H does not include dark overlay, that is only settings"*). `false`
- *                            is the Rail's own: the panel alone, no scrim, no scroll lock, no focus trap — a PAGE-LEVEL rail
+ * @param {boolean}  backdrop  the rail's scrim, unset, THE ROLE decides (review 2, 2026-10-25: `settings` dims and locks the page,
+ *                            `page` does not: *"H does not include dark overlay, that is only settings"*). `false`
+ *                            is the Rail's own: the panel alone, no scrim, no scroll lock, no focus trap, a PAGE-LEVEL rail
  *                            over a live page, the bottom rail's setup (SettingsPanelBackdrop, kol-monitor 2026-10-24: the
  *                            rack's and the stage's settings open over the running picture and its keys keep working).
  *                            `rail` only; the overlay keeps its scrim
  * @param {'over'|'push'} mode  the Rail's own (default `over`): `over` slides over the page, `push` sits in the layout and
- *                            pushes it — inline, no scrim, no trap. Forwarded with `backdrop` (same ticket); `rail` only
+ *                            pushes it: inline, no scrim, no trap. Forwarded with `backdrop` (same ticket); `rail` only
  * @param {ReactNode} children the sections
  */
 export default function SettingsPanel({
@@ -116,13 +116,13 @@ export default function SettingsPanel({
   )
 }
 
-/** LabeledControlSection — A section of controls, titled or not. a section of LabeledControls: the EYEBROW
+/** LabeledControlSection: A section of controls, titled or not. a section of LabeledControls: the EYEBROW
  *  (`kol-eyebrow text-strong`) standing apart from the rows (gap-3), the rows in
- *  their own stack — `rowGap` 1 for switch rows (24 tall already), 2 for
+ *  their own stack: `rowGap` 1 for switch rows (24 tall already), 2 for
  *  dropdown rows. `divided` = a hairline above (between sections).
- *  Was `SettingsSection` until 2026-08-27 (LabeledControlSection, kol-r2b2 —
+ *  Was `SettingsSection` until 2026-08-27 (LabeledControlSection, kol-r2b2,
  *  user ruling: it named the place it was first used, not what it is; kol-fxr
- *  took it for a params rail the same day). RENAMED, NO ALIAS — the render is
+ *  took it for a params rail the same day). RENAMED, NO ALIAS: the render is
  *  the 0.104.0 locked composition, untouched.
  *  Label optional (variant="inspector" took in `InspectorSection`). Renamed `LabeledControlSection` on
  *  2026-12-13 and named back the same day on his word ("I only know it as LabeledControlSection");
@@ -155,7 +155,7 @@ function ControlSectionRail({ label, end, editor = false, collapsible = false, d
           {end && <span className="flex shrink-0 items-center gap-1" onClick={folds ? (e) => e.stopPropagation() : undefined}>{end}</span>}
         </header>
       )}
-      {open && <div className={`flex flex-col gap-2 ${editor ? 'pr-2 pl-4 in-data-rail:[--kol-field-pair-cols:minmax(0,1fr)_minmax(0,1fr)_var(--kol-spacing-6)]' : 'px-4 in-data-rail:[--kol-field-pair-cols:minmax(0,1fr)_minmax(0,1fr)_var(--kol-spacing-4)_var(--kol-spacing-4)]'}`}>{rows}</div>}
+      {open && <div className={`flex flex-col gap-2 ${editor ? 'pr-2 pl-4 in-data-rail:[--kol-field-pair-cols:minmax(0,1fr)_minmax(0,1fr)_var(--kol-spacing-6)]' : 'px-4 [--kol-rail-row-out-end:var(--kol-spacing-2)] in-data-rail:[--kol-field-pair-cols:minmax(0,1fr)_minmax(0,1fr)_var(--kol-spacing-4)_var(--kol-spacing-4)]'}`}>{rows}</div>}
     </section>
   )
 }
@@ -233,15 +233,15 @@ export const CHIP_CLS = 'kol-control kol-control-xs kol-mono-12'
 export const chipCls = (on) => `${CHIP_CLS} ${on ? 'kol-control--filled' : 'text-meta hover:text-emphasis'}`
 
 /**
- * SettingsMulti — A many-of-many setting in one dropdown. a many-of-N control as ONE MenuDropdown (SettingsPanelApproved,
- * 2026-08-27 — the kinds row): the trigger reads `N of M <noun>`, every entry
+ * SettingsMulti: A many-of-many setting in one dropdown. a many-of-N control as ONE MenuDropdown (SettingsPanelApproved,
+ * 2026-08-27: the kinds row): the trigger reads `N of M <noun>`, every entry
  * toggles with the list held open, the check icon marks the ones that are on (MenuDropdown `multiple`). No grouping.
  * @param {Array}  options   [{ value, label }]
  * @param {Array|Set} selected
  * @param {Function} onToggle (value) => void
  * @param {string} noun      the trigger's noun (default 'kinds')
  * @param {'chips'|string} variant  `chips` draws every option as a toggle chip in a wrapping row, with its `count` when it
- *                           has one. Any other is passed to the MenuDropdown — unset inherits the page's
+ *                           has one. Any other is passed to the MenuDropdown: unset inherits the page's
  *                           tone. It was hard-coded `primary` until 2026-09-29, so on a sunken settings
  *                           page it was the one lighter dropdown in the section.
  * @param {boolean|string} allChip  `chips`: an "all" chip first (a string = its label), filled when every option is on
@@ -283,7 +283,7 @@ function MultiDropdown({ options = [], selected = [], onToggle, noun = 'kinds', 
   return <MenuDropdown multiple label={`${on.size} of ${options.length} ${noun}`} size={size} variant={variant} tone={tone} value={on} options={opts} onChange={(v) => onToggle?.(v)} className={`w-full ${className}`.trim()} />
 }
 
-/** SettingsFooter — Reset settings to their defaults. one `IconFrame refresh` (primary · sm) at the
+/** SettingsFooter: Reset settings to their defaults. one `IconFrame refresh` (primary · sm) at the
  *  right = reset to defaults (SettingsPanelApproved, 2026-08-27). No status word,
  *  no text button. `customised` is accepted for compatibility and unused.
  *
@@ -291,11 +291,11 @@ function MultiDropdown({ options = [], selected = [], onToggle, noun = 'kinds', 
  *  kol-r2b2 2026-09-02): a consumer wanting one more control in that footer had
  *  no way in, so kol-r2b2 ran a `MutationObserver` on `document.body` watching
  *  for `[aria-label="Reset to defaults"]` and portalled a theme chip into its
- *  parent — a copy string in a `querySelector`, watching the whole document, to
+ *  parent: a copy string in a `querySelector`, watching the whole document, to
  *  place one button. The slot is the seam that ends it.
  *
  *  `gap-2` on the row (user 2026-08-28): `flex justify-end` with no gap is right
- *  for one control and wrong for two — the chip and the reset icon touched. */
+ *  for one control and wrong for two: the chip and the reset icon touched. */
 export function SettingsFooter({ onReset, resetLabel = 'Reset to defaults', resetDisabled = false, children }) {
   return (
     <div className="kol-ink-step flex justify-end items-center gap-2">

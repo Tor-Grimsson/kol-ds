@@ -18,6 +18,8 @@ related:
 
 The contract every doc in `kol-docs/` conforms to.
 
+No em dashes and no middots in anything written: use a colon, a comma or two sentences, never a hyphen or an en dash in their place (the user's quoted words keep theirs; gate `no-em-dashes`).
+
 ## Frontmatter
 
 All keys lowercase. YAML, between `---` fences, at top of file.

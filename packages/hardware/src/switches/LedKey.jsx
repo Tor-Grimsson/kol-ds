@@ -5,16 +5,16 @@ import { Tooltip } from '@kolkrabbi/kol-component'
 const PULSE_MS = 100
 
 /**
- * LedKey — An icon-only panel key. the icon-only panel key (kol-monitor's rack, lifted 2026-09-01):
+ * LedKey: An icon-only panel key. the icon-only panel key (kol-monitor's rack, lifted 2026-09-01):
  * hairline border, radius 3, `active` lights the LED-red border and a 15% fill;
- * `momentary` flashes the active style for ~100ms on click — trigger-style
+ * `momentary` flashes the active style for ~100ms on click: trigger-style
  * actions. Use with `PanelLabel` for a text label.
  *
  * @param {string}   icon         icon name
  * @param {boolean}  active · disabled · momentary
  * @param {Function} onClick
  * @param {string}   title        the DS `Tooltip`, attached to the key itself (HardwareNativeTitle,
- *                                kol-monitor 2026-10-15 — no native `title`, no wrapper in a grid)
+ *                                kol-monitor 2026-10-15: no native `title`, no wrapper in a grid)
  * @param {number}   iconSize     (default 10)
  * @param {ElementType} iconComponent  icon renderer seam (default kol-icons `Icon`)
  */

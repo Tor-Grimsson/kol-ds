@@ -2,7 +2,7 @@ import LabeledJack from '../indicators/LabeledJack.jsx'
 import { ModuleKnob, ModuleIconSelect } from './ModuleGeneratorsParts.jsx'
 
 /**
- * ModuleWaveform — The Waveform module's body. The body of the Waveform module: the shape keys, frequency, amplitude and speed knobs each with a
+ * ModuleWaveform: The Waveform module's body. The body of the Waveform module: the shape keys, frequency, amplitude and speed knobs each with a
  * CV jack, the clock and out jacks. `ports` picks the knobs and the clock: `['freq', 'dens', 'spd']` is the LineGen module's body.
  *
  * @param {ElementType} jack  the consumer's wired jack

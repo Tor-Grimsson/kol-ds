@@ -25,6 +25,6 @@ import { Tree } from '@kolkrabbi/kol-component'
 <Tree items={[{ id: 'src', label: 'src', children: [{ id: 'main', label: 'main.jsx' }] }]} />
 ```
 
-Give it the list and it draws the rows. A row with `children` is a folder, solid, with an arrow; pressing the row picks it, and its arrow opens it. Pass `open` and `selected` to keep them yourself.
+Give it the list and it draws the rows. A row with `children` is a folder, solid, with an arrow; pressing the row picks it, and its arrow opens it. Pass `open` and `selected` to keep them yourself. `guides` draws a thin line down each open folder's step.
 
 Each row is a TreeRow. A layer list draws its rows with `renderRow`: LayerStack is Tree with LayerRow, the same row with an eye, a lock, a rename and a drag.

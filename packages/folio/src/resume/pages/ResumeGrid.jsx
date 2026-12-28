@@ -86,7 +86,7 @@ export default function ResumeGrid({ lang = 'en' }) {
             {i === SKILLS.length - 1 && (
               <p className="mt-3">
                 {LANGUAGES.map((l) => (
-                  <span key={l.language} className="block">{f(l, 'language', lang)} — {f(l, 'level', lang)}</span>
+                  <span key={l.language} className="block">{f(l, 'language', lang)}: {f(l, 'level', lang)}</span>
                 ))}
               </p>
             )}

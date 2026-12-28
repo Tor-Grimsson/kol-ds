@@ -2,7 +2,7 @@ import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 import { readAddress, writeAddress } from '@kolkrabbi/kol-search'
 
 /**
- * useSearch — kol-search's model wired to a field, an address and the kept searches: the one wiring under every search
+ * useSearch: kol-search's model wired to a field, an address and the kept searches: the one wiring under every search
  * surface (plan-2026-12-15-one-search 2.1). An app makes its model once (`createSearch`, kol-search) and spreads what this
  * returns:
  *
@@ -22,6 +22,8 @@ import { readAddress, writeAddress } from '@kolkrabbi/kol-search'
  *                               a server: the old results stay until the new ones come, a late answer is dropped
  * @param {number}   [delay=200] how long the field rests before the panel asks `load`
  * @param {number}   [limit=5]   the panel's matches
+ * @param {boolean}  [live=false] the results stand under the field: they follow it as it is typed, a filter picked in the panel
+ *                               works at once, and the address is written when the typing rests
  */
 const BLANK = { q: '', type: null, filters: {}, sort: null, dir: null, scope: null, view: null }
 
@@ -46,7 +48,7 @@ function useLoaded(load, state, delay) {
   return { data: held.data, status: held.key !== key ? 'loading' : held.error ? 'failed' : 'ready', retry: () => { setHeld((h) => ({ ...h, key: null })); setAgain((n) => n + 1) } }
 }
 
-export default function useSearch(model, { address, keep, recent = [], row = (item) => ({ name: item.title }), scope = null, load, delay = 200, limit = 5 } = {}) {
+export default function useSearch(model, { address, keep, recent = [], row = (item) => ({ name: item.title }), scope = null, load, delay = 200, limit = 5, live: follows = false } = {}) {
   const [ownAddress, setOwnAddress] = useState('')
   const [ownKept, setOwnKept] = useState([])
   const at = address ? address.read() : ownAddress
@@ -60,7 +62,21 @@ export default function useSearch(model, { address, keep, recent = [], row = (it
   const open = model.has(said)
   const [text, setText] = useState(state.q)
   const [draft, setDraft] = useState(null)
-  useEffect(() => { setText(state.q); setDraft(null) }, [at, scope]) // eslint-disable-line react-hooks/exhaustive-deps
+  const typed = useRef(null)
+  useEffect(() => {
+    const own = typed.current === at
+    typed.current = null
+    if (!own) { setText(state.q); setDraft(null) }
+  }, [at, scope]) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (!follows || text === state.q) return undefined
+    const t = setTimeout(() => {
+      const next = { ...state, q: text }
+      typed.current = writeAddress(next)
+      write(next, true)
+    }, delay)
+    return () => clearTimeout(t)
+  }, [follows, text, at, scope]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const keepWords = (words) => { const w = words.trim(); if (w) setKept([w, ...kept.filter((k) => k !== w)].slice(0, 5)) }
   const submit = (words = text) => {
@@ -75,8 +91,8 @@ export default function useSearch(model, { address, keep, recent = [], row = (it
     setText(''); setDraft(null)
     if (open && mine) write(Object.values(state.filters).some((v) => v.length) ? { ...state, q: '', type: null } : BLANK)
   }
-  const live = mine && open
-  const change = (patch) => (live ? write({ ...state, ...patch }, true) : setDraft((d) => ({ ...d, ...patch })))
+  const live = mine && (open || follows)
+  const change = (patch) => (live ? write({ ...state, ...(follows ? { q: text } : null), ...patch }, true) : setDraft((d) => ({ ...d, ...patch })))
   const drafted = { ...state, ...draft }
 
   const toggle = (from, f, value) => {
@@ -135,7 +151,8 @@ export default function useSearch(model, { address, keep, recent = [], row = (it
   const cache = useRef(null)
   const results = () => {
     const data = load ? viewLoad.data ?? {} : undefined
-    if (cache.current?.at !== at || cache.current.model !== model || cache.current.data !== data || cache.current.scope !== scope) cache.current = { at, model, data, scope, out: model.run(state, data) }
+    const q = follows ? resting : state.q
+    if (cache.current?.at !== at || cache.current.q !== q || cache.current.model !== model || cache.current.data !== data || cache.current.scope !== scope) cache.current = { at, q, model, data, scope, out: model.run({ ...state, q }, data) }
     const { out } = cache.current
     const from = out.state
     const picked = model.filters.filter((f) => from.filters[f.id]?.length)

@@ -1,16 +1,16 @@
 /**
- * layerTree — the labels and the tree walk a layer stack reads.
+ * layerTree: the labels and the tree walk a layer stack reads.
  *
  * Lifted verbatim from kol-fxr's engine (`compose/labels.js` +
  * `compose/helpers.js`, `editor-panels-the-held-specs` A1, 2026-09-03) as
- * `LayerStack`'s DEFAULTS. A consumer's layer taxonomy is its own — the stack
- * takes `labelFor` and `iconFor` seams — and these are what those seams fall
+ * `LayerStack`'s DEFAULTS. A consumer's layer taxonomy is its own: the stack
+ * takes `labelFor` and `iconFor` seams: and these are what those seams fall
  * back to when a consumer's layers happen to speak the same `type` vocabulary.
  * In `src/hooks` for the reason `glyphLadders.js` and `pathMath.js` are: the
  * taxonomy's one non-component folder.
  *
  * Convention: Title Case everywhere. A user-set `layer.name` always wins,
- * verbatim — no casing applied.
+ * verbatim: no casing applied.
  */
 
 export const TYPE_LABELS = {

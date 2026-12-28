@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * validate-headings.mjs — the H2 nav-label lock (pnpm validate:headings).
+ * validate-headings.mjs: the H2 nav-label lock (pnpm validate:headings).
  *
  * The law is written at `.kol/docs-framework/01-conventions.md` → "H2 — the
  * navigable unit" (user ruling 2026-08-01):
@@ -11,12 +11,12 @@
  * WHY IT EXISTS. Every `##` in a vault doc becomes a row in the reader's right
  * rail, in a rail-width column. Nobody was writing headings for that column, so
  * `The opacity scale (the signature)` and `Content-width tiers (2026-07-28)`
- * wrapped to three lines each and the rail stopped being scannable — which is
+ * wrapped to three lines each and the rail stopped being scannable, which is
  * the only thing a table of contents is for. 165 of 255 H2s broke it on the day
  * the rule was written.
  *
  * The check is on the HEADING, deliberately, not on the rail's rendering.
- * Truncating in the component would have hidden the bad heading and kept it —
+ * Truncating in the component would have hidden the bad heading and kept it:
  * the document would still read as a stack of claims, and the next doc would
  * copy it. A rule that only the renderer knows is not a rule.
  *
@@ -24,7 +24,7 @@
  *
  * `type: playbook` is SKIPPED WHOLESALE. The playbook archetype requires
  * numbered step sections (`## 0. Prerequisites` … `## N. Verification`), and a
- * step is an instruction, not a nav label — `## 2. Add a changeset` cannot be
+ * step is an instruction, not a nav label: `## 2. Add a changeset` cannot be
  * two words and still be a step. Two archetypes, two rules; the gate must not
  * quietly demolish one to satisfy the other.
  *
@@ -71,25 +71,25 @@ for (const file of walk(VAULT)) {
     const at = `${rel}:${i + 1}`
 
     if (/\(\d{4}-\d{2}-\d{2}\)|\b\d{4}-\d{2}-\d{2}\b/.test(text)) {
-      errors.push(`${at}  date in an H2 — put it in the body or in \`updated:\`\n      ${text}`)
+      errors.push(`${at}  date in an H2: put it in the body or in \`updated:\`\n      ${text}`)
       continue
     }
     if (/\(.*\)/.test(text)) {
-      errors.push(`${at}  parenthetical in an H2 — split it or move it to the body\n      ${text}`)
+      errors.push(`${at}  parenthetical in an H2: split it or move it to the body\n      ${text}`)
       continue
     }
     if (/^\d+[.)]\s/.test(text)) {
-      errors.push(`${at}  numbered H2 — the order is the order\n      ${text}`)
+      errors.push(`${at}  numbered H2: the order is the order\n      ${text}`)
       continue
     }
     if (/[.?!]$/.test(text) || /\s[—–]\s/.test(text)) {
-      errors.push(`${at}  H2 written as a sentence — a nav label has no clause\n      ${text}`)
+      errors.push(`${at}  H2 written as a sentence: a nav label has no clause\n      ${text}`)
       continue
     }
 
     const words = text.split(/\s+/).filter((w) => w && !/^[&+/·]$/.test(w)).length
     if (words > MAX_WORDS) {
-      errors.push(`${at}  H2 is ${words} words (max ${MAX_WORDS}) — it is a rail row, not a claim\n      ${text}`)
+      errors.push(`${at}  H2 is ${words} words (max ${MAX_WORDS}): it is a rail row, not a claim\n      ${text}`)
     }
   }
 }

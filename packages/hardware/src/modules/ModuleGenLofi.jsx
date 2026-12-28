@@ -5,7 +5,7 @@ import LabeledJack from '../indicators/LabeledJack.jsx'
 import { ModuleCvKnob } from './ModuleGeneratorsParts.jsx'
 
 /**
- * ModuleGenLofi — The body of the Gen Lofi module. The mode tabs, the active tab's sub-type keys, its CV knobs (and the rate knob while animating), the hue knob and animate toggle, the clock and reset inputs and the three outputs.
+ * ModuleGenLofi: The body of the Gen Lofi module. The mode tabs, the active tab's sub-type keys, its CV knobs (and the rate knob while animating), the hue knob and animate toggle, the clock and reset inputs and the three outputs.
  *
  * @param {ElementType} jack  the consumer's wired jack, laid by `LabeledJack`
  * @param {object} words  the face's words: rate, hue, ani, clk, rst, grad, ptrn, wave

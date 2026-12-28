@@ -12,7 +12,6 @@ sources:
   - packages/framework/src/MarkdownBody.jsx
   - packages/theme/kol-markdown.css
   - packages/framework/src/markdownVariants.js
-  - showcase/src/sets/article.jsx
 tags:
   - domain/content
   - pattern/blocks

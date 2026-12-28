@@ -5,7 +5,7 @@ import usePrefersReducedMotion from '../hooks/usePrefersReducedMotion.js'
 
 /**
  * True on touch-first devices. A cursor-follow effect is meaningless
- * without a hover pointer, so AsciiCursor gates on this — local to the
+ * without a hover pointer, so AsciiCursor gates on this: local to the
  * file, same shape as usePrefersReducedMotion.
  */
 function useCoarsePointer() {
@@ -376,7 +376,7 @@ let nextId = 0
 
 /**
  * All effect state and window listeners live here, below the gate, so a
- * gated AsciiCursor mounts nothing — no listeners, no intervals, no
+ * gated AsciiCursor mounts nothing: no listeners, no intervals, no
  * style injection.
  */
 function AsciiCursorOverlay({ hideCursor }) {
@@ -465,25 +465,25 @@ function AsciiCursorOverlay({ hideCursor }) {
 }
 
 /**
- * AsciiCursor — An ASCII crosshair that follows the pointer. full-viewport decorative overlay that shadows the pointer
+ * AsciiCursor: An ASCII crosshair that follows the pointer. full-viewport decorative overlay that shadows the pointer
  * with an ASCII crosshair (diamond variant over interactive elements) and
  * layers ambient effects on top of the page: drifting cursor stars,
  * click-triggered ASCII fireworks, and a right-click Space Invader that
  * drops in, fires, and exits (rate-limited to one per 2.5s). The context menu
- * still opens — the invader is an easter egg, the menu is the browser's
+ * still opens: the invader is an easter egg, the menu is the browser's
  * (kolkrabbi.io 2026-08-25: swallowing it took copy, open-in-new-tab and
  * inspect off every page).
  *
- * Singleton — mount once at the app root. Portals into `document.body` so
+ * Singleton: mount once at the app root. Portals into `document.body` so
  * it floats above any scroll context. Pure decoration, so it hard-gates:
  * renders NOTHING when the user prefers reduced motion or the device has a
- * coarse pointer (touch) — the effect vanishes, it does not degrade.
+ * coarse pointer (touch): the effect vanishes, it does not degrade.
  *
  * Glyphs read `--kol-surface-on-primary`; the crosshair's legibility
- * backing reads `--kol-surface-primary` — theme-correct on any background.
+ * backing reads `--kol-surface-primary`: theme-correct on any background.
  *
  * @param {boolean} hideCursor  also hide the NATIVE cursor page-wide via an
- *                              injected `cursor: none !important` style —
+ *                              injected `cursor: none !important` style:
  *                              opt-in because it is app-global behavior;
  *                              restored on window blur / mouseleave and
  *                              cleaned up on unmount

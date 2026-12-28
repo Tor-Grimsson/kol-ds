@@ -15,7 +15,7 @@ const words = (x) => (Array.isArray(x) ? x.join('  /  ') : x)
 const toDate = (d) => (d instanceof Date ? d : new Date(d ?? Date.now()))
 
 /**
- * FolioDashboard — Folio's dashboard, one component taking data (FolioDashboardShared, kol-website, 2026-12-15).
+ * FolioDashboard: Folio's dashboard, one component taking data (FolioDashboardShared, kol-website, 2026-12-15).
  * The bar, a Kanban lane per `lanes` entry with the project card beside them, the schedule, the footer. Nothing is
  * fetched: the DS fixture passes sample data, record passes its board.
  *

@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 
 /**
- * usePointerSort — a vertical reorder by pointer, the ~50 lines `RecordManager` carried inline
+ * usePointerSort: a vertical reorder by pointer, the ~50 lines `RecordManager` carried inline
  * (2026-08-09, "util before any dependency"), lifted so `StepList` is not a second copy (kol-fxr
  * StepList, 2026-10-09). Pointer events, so a finger works where HTML drag does not.
  *
@@ -10,8 +10,8 @@ import { useRef, useState } from 'react'
  *
  * `startDrag(e, from, rowEls)`: `rowEls` is the list of row elements in order (a NodeList or an
  * array); their rects are measured once at the start. While the pointer is down `drag` is
- * `{ from, over, x, y }` — `over` is the row under the pointer, `x`/`y` the pointer, for a
- * floating label — and null otherwise. On release `onReorder(from, over)` fires when they differ.
+ * `{ from, over, x, y }`: `over` is the row under the pointer, `x`/`y` the pointer, for a
+ * floating label: and null otherwise. On release `onReorder(from, over)` fires when they differ.
  * Without `onReorder` a start is a no-op, so a handle can render conditionally on it.
  */
 export default function usePointerSort(onReorder) {

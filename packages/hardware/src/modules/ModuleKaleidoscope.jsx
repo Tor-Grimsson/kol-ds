@@ -16,7 +16,7 @@ function CvKnob({ port, moduleId, active, signalRef, value, onChange, label, min
 }
 
 /**
- * ModuleKaleidoscope — The body of the Kaleidoscope module. Radial mirror for points geometry 12HP 3U. Replicates input shapes N times around center with alternating reflections.
+ * ModuleKaleidoscope: The body of the Kaleidoscope module. Radial mirror for points geometry 12HP 3U. Replicates input shapes N times around center with alternating reflections.
  *
  * @param {*}        seg
  * @param {*}        rot

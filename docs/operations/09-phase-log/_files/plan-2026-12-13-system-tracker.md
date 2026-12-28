@@ -1,7 +1,7 @@
-# Plan — The system tracker
+# Plan: The system tracker
 
 **Raised:** 2026-12-13, the user: *"to maintain a log of our progress, not make arbitrary fucking lists that dont tell anyone anything"*. Then: *"what constitutes a component? is an icon a component?"*, *"what about components with no ui, are you counting those?"* and *"how many of those components are grouped? like we did for the last batch?"*
-**Status:** BUILT — 2026-12-13. The tracker is live: `docs/documentation/00-overview/08-system-tracker.md`.
+**Status:** BUILT: 2026-12-13. The tracker is live: `docs/documentation/00-overview/08-system-tracker.md`.
 **Shape:** W › phase › list.
 **Laws carried:** the test in `docs/documentation/00-overview/06-one-system.md` § Test is the one definition of "on the system"; the tracker reads it, never restates it. A law that already has a gate is read from that gate, never checked a second way. Generated files are written by a script and never edited by hand. A new gate joins `pnpm validate`. Editing a file with a catalog doc updates the doc.
 **How a phase closes:** measurable acceptance line first, `pnpm validate` green, then the tracker page read against a fresh count.
@@ -19,9 +19,9 @@ The first draft was checked against the repo. What it got wrong, corrected below
 - It found "no UI" by parsing every return. The repo has no parser beyond esbuild; a pattern read plus a hand map does it, with what the pattern cannot decide listed, not guessed.
 - Its stale-page gate compared file ages. The repo's pattern is to regenerate and compare (`--check`, as `validate:frontmatter`).
 
-## W1 — What a component is
+## W1: What a component is
 
-### 1.1 — Every export has one kind
+### 1.1: Every export has one kind
 - `showcase/src/nav/kinds.js` gives each roster export (739 today) one kind: **component** (draws something, its own build), **alias** (an old name: `DEPRECATED` and the ledger), **showcase** (family Showcase), **no UI** (a context, a provider, a gate that renders its children or nothing), **page** (a whole page or app frame made of components).
 - Alias and showcase are derived, never typed. No UI is seeded by a pattern read of the source (a `createContext` export; a body whose only JSX is a `.Provider` or `children`) and what the pattern cannot decide is listed for a hand entry. Page is a hand list, seeded from names ending Page, Screen, Layout, Shell, App and Home.
 - `validate:roster` gates it: every export has exactly one kind, and no kind names an export that is gone.
@@ -30,9 +30,9 @@ The first draft was checked against the repo. What it got wrong, corrected below
 
 - BUILT 2026-12-13: `showcase/src/nav/kinds.js`; 640 components, 26 pages, 44 aliases, 19 no UI, 10 showcase = 739; `validate:roster` gates every export to one kind and no dead or double hand entry. Of the 34 names of the scan, 19 are no UI; ModalProvider, MediaLibraryProvider, AppItemMenuProvider, ErrorBoundary, ModuleScope and SignalScope draw, so they are components.
 
-## W2 — The test, read by script
+## W2: The test, read by script
 
-### 2.1 — One row per law, from the gate that owns it
+### 2.1: One row per law, from the gate that owns it
 - `scripts/extract-system.mjs` gives each component a result per law of § Test, eight in all. Where a gate exists the script runs it with its JSON output and reads its findings; a law with no gate gets one small check in the script. `validate:colour-roles` has `--json` today; `validate:skin-geometry` and `validate:control-type` gain the same flag, printing the findings they already compute.
   - Kolbox rules set values only: `validate:skin-geometry`.
   - Colour reads the roles: `validate:colour-roles --json`, its unenforced rules included.
@@ -46,9 +46,9 @@ The first draft was checked against the repo. What it got wrong, corrected below
 
 - BUILT 2026-12-13: `scripts/extract-system.mjs`. The three gated laws report 0 findings today (skin-geometry, colour-roles, control-type clean), so their JSON flags were not needed; the script reads their exit and output. Colour gains a JSX side (a value typed in `className` or `style`), which the CSS gate never covered: 11 fail. Face takes the Style's face with the mono as its fallback as on the system, and AsciiCursor is mono by its job. The variant check names 34 files; the grep names 37, the other three are two pages and Folio's Chrome, out of the count. DocumentCapsule fails variant, not text size: it still accepts `variant="kolbox"` as an alias. A part the sources index missed is found by its definition (24 workshop kits).
 
-## W3 — The tracker
+## W3: The tracker
 
-### 3.1 — One generated page, kept current
+### 3.1: One generated page, kept current
 - `pnpm extract:system` writes `docs/documentation/00-overview/08-system-tracker.md`, as `build-unused-page.mjs` writes its page: the totals first (components on, failing, unknown; the other kinds counted beside, out of the total), then the same totals per family, then every component under its family with its state and the laws it fails.
 - The page ends with a history table, one row per day the totals moved (date, on, failing, unknown, and the plan that moved them), kept in `scripts/system-history.json` and appended by the script, so progress reads over time and not only as today's state.
 - `validate:system` regenerates in memory and fails when the page differs. It joins `validate-all.mjs`. The overview INDEX gets the page's row.
@@ -57,19 +57,19 @@ The first draft was checked against the repo. What it got wrong, corrected below
 
 - BUILT 2026-12-13: `08-system-tracker.md` written; 502 on, 108 failing, 30 unknown of 640. `validate:system` joins `validate-all` (44 gates); breaking KanbanColumn moved its row and both totals and failed the gate, restoring it passed. History keeps one row per day: a second change the same day replaces that day's row.
 
-### 3.2 — The hand table retired
+### 3.2: The hand table retired
 - The Components section of `06-one-system.md` becomes one line linking the tracker. Its State table keeps the rulings and what shipped; counts of components leave it.
 - **Acceptance:** `06-one-system.md` holds no list of component names; the link resolves; `pnpm validate` clean.
 
 - BUILT 2026-12-13: the Components section of `06-one-system.md` is one line linking the tracker; no component names left in it.
 
-### 3.3 — The run logged
+### 3.3: The run logged
 - The run gets its entry in `docs/operations/09-phase-log/` with the plan copied to `_files/`, and `06-one-system.md` § Plans gets its row.
 - **Acceptance:** the entry is in the phase log's INDEX; `pnpm validate` clean.
 
-## W4 — Families that mean something
+## W4: Families that mean something
 
-### 4.1 — Core is a ruling, not a default
+### 4.1: Core is a ruling, not a default
 - `place-families.mjs` reads who inside KOL renders a part (the usage index's `edges`) where no app does: one family among its renderers places it there (rule 7), two or more keep Core (rule 6).
 - The 68 basic parts (atoms, molecules and utilities of kol-component with one user) get their own rule, 9, "a basic part": Core by decision, no longer under "nothing says".
 - What neither an app nor a KOL part renders is not a family question. It is listed for the unused audit (`07-unused-components.md`) and keeps rule 8 until he rules there.

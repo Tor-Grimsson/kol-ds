@@ -1,0 +1,18 @@
+# DocPage
+
+- **Package:** `@kolkrabbi/kol-component`
+- **Category:** molecules
+- **Family:** Docs
+- **Tags:** `family/docs`
+- **Real-world usages found:** 0 across 0 files in 0 apps
+- **Weighted inbound:** 0★ across 0 edges
+- **Used in:** none (no consumer usage found)
+- **Drawn by:** KindPreview, which reach kol-branding, kol-chess, kol-fxr, kol-mirror, kol-monitor, kol-website
+
+## Import
+
+```jsx
+import { DocPage } from '@kolkrabbi/kol-component'
+```
+
+_No consumer usage mined yet: component is published but unused across the scanned apps._

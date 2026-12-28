@@ -21,7 +21,7 @@ function groupRows(rows) {
 }
 
 /**
- * HighlightMatch — default row renderer: underlines the first
+ * HighlightMatch: default row renderer: underlines the first
  * case-insensitive `query` slice inside `label` at full ink. Exported for
  * consumers building their own rows; not in the package barrel.
  *
@@ -65,7 +65,7 @@ function shortcutFolds(shortcuts, path) {
 }
 
 /**
- * CommandOverlay — The search window. Find a page, a file or an action, and go.
+ * CommandOverlay: The search window. Find a page, a file or an action, and go.
  *
  * You filter the rows and pass them in; picking one hands it to `onSelect`. The ⌘K key that opens it is yours to bind.
  * The arrows move the lit row, Enter picks it, ⌘Enter opens every result, Escape closes. A row with `items` is a

@@ -1,0 +1,4 @@
+[
+  { "name": "phone rail", "at": "components/phone-rail" },
+  { "name": "phone screen", "at": "components/phone-screen" }
+]

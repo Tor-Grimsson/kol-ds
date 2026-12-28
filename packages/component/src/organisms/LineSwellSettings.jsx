@@ -6,7 +6,7 @@ import { PopoverPanel } from '../utilities/Popover.jsx'
 import {LabeledControlSection } from './SettingsPanel.jsx'
 
 /**
- * LineSwellSettings — A Line Swell form's settings. a Line Swell form's settings (from kol-fxr's `shell/lineSwell/LineSwellSettings.jsx`,
+ * LineSwellSettings: A Line Swell form's settings. a Line Swell form's settings (from kol-fxr's `shell/lineSwell/LineSwellSettings.jsx`,
  * plan-2026-12-08-ds-owns-the-ui 3.2): the head section (its `label`, and Preset: a button naming the preset the values
  * match, else "none", opening the presets as pictures two across beside the rail), then the form's controls (`children`,
  * the host's spec panel).

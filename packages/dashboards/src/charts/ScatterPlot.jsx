@@ -1,5 +1,4 @@
-import useChartTooltip from '../shared/useChartTooltip.js'
-import DashTooltip from '../shared/DashTooltip.jsx'
+import useChartLabel from '../shared/useChartLabel.jsx'
 
 const ScatterPlot = ({
   data = [],
@@ -10,8 +9,8 @@ const ScatterPlot = ({
   pointColor = 'var(--kol-palette-blue)',
   height = 320
 }) => {
+  const { markProps, chartLabel } = useChartLabel()
   const formatY = (v) => v === 0 ? '0' : v >= 1000 ? `${(v / 1000).toFixed(1).replace('.0', '')}K` : v
-  const { activeIndex, handlers, containerHandlers, containerRef } = useChartTooltip()
 
   const minY = yLabels.length > 0 ? Math.min(...yLabels) : 0
   const rangeY = maxY - minY || 1
@@ -33,7 +32,7 @@ const ScatterPlot = ({
       </div>
 
       <div className="flex-1 flex flex-col min-w-0">
-        <div className="relative rounded" style={{ height }} ref={containerRef} {...containerHandlers}>
+        <div className="relative rounded" style={{ height }}>
           {yLabels.map((yValue) => (
             <div
               key={yValue}
@@ -53,30 +52,23 @@ const ScatterPlot = ({
           {data.map(point => (
             <span
               key={point.id}
-              className={`absolute block dash-scatter-point ${activeIndex === point.id ? 'dash-chart-element--active' : ''}`}
+              className="absolute block dash-scatter-point hover:brightness-120"
               style={{
                 background: pointColor,
                 left: `${scaleX(point.x)}%`,
                 bottom: `${scaleY(point.y)}%`,
                 transform: 'translate(-50%, 50%)'
               }}
-              {...handlers(point.id)}
+              {...markProps(
+                <span className="flex flex-col gap-0.5">
+                  {point.id != null && <span>{point.id}</span>}
+                  <span>x: {point.x}</span>
+                  <span>y: {point.y}</span>
+                </span>
+              )}
             />
           ))}
-
-          <DashTooltip visible={activeIndex !== null}>
-            {activeIndex !== null && (() => {
-              const point = data.find(p => p.id === activeIndex)
-              if (!point) return null
-              return (
-                <div className="flex flex-col gap-0.5">
-                  {point.id != null && <span className="dash-caption text-fg-64">{point.id}</span>}
-                  <span className="dash-caption">x: {point.x}</span>
-                  <span className="dash-caption">y: {point.y}</span>
-                </div>
-              )
-            })()}
-          </DashTooltip>
+          {chartLabel}
         </div>
 
         <div className="flex justify-between pt-2">

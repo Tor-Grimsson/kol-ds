@@ -9,7 +9,7 @@ import ThemeToggle from '../ThemeToggle.jsx'
 gsap.registerPlugin(useGSAP)
 
 /**
- * TakeoverMenu — The site's full-screen navigation menu. the site's ONE navigation surface, extracted from Navbar so
+ * TakeoverMenu: The site's full-screen navigation menu. the site's ONE navigation surface, extracted from Navbar so
  * other chromes (workshop) can mount the same menu without carrying the top
  * bar. Full-bleed opaque takeover (ref. roscoproduction.com): big logomark
  * top-left, studio block + instagram + theme toggle bottom-left, the seven
@@ -18,7 +18,7 @@ gsap.registerPlugin(useGSAP)
  * Controlled: `open` drives the GSAP in/out (the panel stays mounted so the
  * close tween can play; autoAlpha keeps it click-dead when closed), `onClose`
  * fires on Escape and on any link click. The trigger button stays with the
- * caller — Navbar's hamburger, workshop's floating +.
+ * caller: Navbar's hamburger, workshop's floating +.
  */
 
 export default function TakeoverMenu({ open, onClose, logomark, name, navItems = [], lines = [], blurb, social }) {

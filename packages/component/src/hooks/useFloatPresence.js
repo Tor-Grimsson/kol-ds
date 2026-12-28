@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 
 /**
- * useFloatPresence — keeps a float in the tree for `ms` after `open` goes false, so its leave can play
+ * useFloatPresence: keeps a float in the tree for `ms` after `open` goes false, so its leave can play
  * (FloatActionStatesAndMotion, kol-website 2026-11-04). CSS cannot animate an unmount; this is the whole of the JS.
  * Reduced motion, or `ms` 0, unmounts at once.
  *
  * @param {boolean} open
  * @param {number}  ms   how long the leave runs (`floatMotion(motion).ms`)
- * @returns {{ mounted: boolean, entering: boolean, exiting: boolean }}  `entering` — opened after having been closed (never
+ * @returns {{ mounted: boolean, entering: boolean, exiting: boolean }}  `entering`, opened after having been closed (never
  *   on first mount, so a page does not animate its chrome in on load)
  */
 export default function useFloatPresence(open, ms) {

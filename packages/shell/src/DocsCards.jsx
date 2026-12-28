@@ -1,9 +1,9 @@
 import { IconLoader } from '@kolkrabbi/kol-icons'
 
-/* taxonomy-ok: molecule — a grid of link cards: icon, title with an arrow, one line */
+/* taxonomy-ok: molecule, a grid of link cards: icon, title with an arrow, one line */
 
 /**
- * DocsCards — A docs front page's cards. The front page's grid (plan-2026-12-08-ds-owns-the-ui 3.1), lifted from
+ * DocsCards: A docs front page's cards. The front page's grid (plan-2026-12-08-ds-owns-the-ui 3.1), lifted from
  * kol-fxr's (`src/docs/docs.css` `.docs-cards`, read 2026-12-09): each card a link with an icon, a title with an arrow
  * and one line, 240 at the least, as many across as fit. Draw it inside a `data-markdown` block; the type is the set's
  * `card-title` and `card-line`.

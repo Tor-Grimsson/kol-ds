@@ -1,7 +1,7 @@
 import { createContext, useContext, useMemo, useState } from 'react'
 
 /**
- * RailSlotProvider / useRailSlot — a consumer slot in NavRail's opened width (NavRailConsumerSlot,
+ * RailSlotProvider / useRailSlot: a consumer slot in NavRail's opened width (NavRailConsumerSlot,
  * kol-monitor 2026-10-15). The rail renders in AppShell's own tree, outside the page's providers,
  * so it cannot read page state and the page cannot render into it. The rail publishes its slot's
  * DOM node here instead, and the page portals into it with its own state:

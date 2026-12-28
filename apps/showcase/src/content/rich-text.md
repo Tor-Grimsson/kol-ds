@@ -22,6 +22,7 @@ examples:
   - quote
   - lists
   - pull-out
+  - links-and-blocks
 tags:
   - domain/components
 ---

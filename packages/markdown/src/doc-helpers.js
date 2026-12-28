@@ -1,20 +1,20 @@
 /**
- * Shared doc/tag helpers — pure, zero-dependency. Lifted verbatim.
+ * Shared doc/tag helpers: pure, zero-dependency. Lifted verbatim.
  *
  * These bake in the KOL numbered-doc taxonomy (`categoryLabels`, version
  * conventions, `kolkrabbiPages`). That's correct for a KOL package; a future
- * consumer with a different scheme would parameterize these — not yet needed.
+ * consumer with a different scheme would parameterize these, not yet needed.
  */
 
 export const capitalise = (value) =>
   value ? value.charAt(0).toUpperCase() + value.slice(1) : value
 
 /**
- * fileLabel — a rail row's name, taken from the FILENAME (user ruling
+ * fileLabel: a rail row's name, taken from the FILENAME (user ruling
  * 2026-08-01).
  *
  * The tree used to label rows from the doc's H1, so `01-tokens.md` (opening
- * `# Foundations — the token system`) rendered as "Foundations" — a row whose
+ * `# Foundations: the token system`) rendered as "Foundations", a row whose
  * name appears nowhere in the folder, and two files whose H1s both began
  * "Foundations" collapsed into two identical rows. A tree that mirrors a
  * folder has to read the folder: what Finder shows is what the sidebar shows.
@@ -116,7 +116,7 @@ const NAMESPACE_COLORS = {
   archive: 'dark',
 }
 
-/** Stable fallback for tags outside the taxonomy — still deterministic, but
+/** Stable fallback for tags outside the taxonomy, still deterministic, but
  *  only reached when a tag carries no known namespace. */
 const hashColor = (s) => {
   let hash = 0
@@ -132,7 +132,7 @@ export const getTagColor = (tag) => {
 /** Group docs by major version number.
  *
  * Three id dialects are grouped: dotted (`0.0.1-slug`), folder-index
- * (`04-pages-index`), and PLAIN NUMBERED (`04-layout-breakpoints`) — the last
+ * (`04-pages-index`), and PLAIN NUMBERED (`04-layout-breakpoints`): the last
  * one was previously unmatched, so a vault of `NN-slug.md` files produced a
  * tree holding only its INDEX files and every real doc was search-only
  * (fixed 2026-07-30). Multi-word folder names work too: the old

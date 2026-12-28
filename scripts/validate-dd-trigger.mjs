@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * validate-dd-trigger.mjs — the Dropdown trigger has REST AND OPEN, nothing else.
+ * validate-dd-trigger.mjs: the Dropdown trigger has REST AND OPEN, nothing else.
  *
  * THE LAW (2026-07-15, re-called 2026-08-09, 2026-08-28, and again 2026-08-30
  * after the user counted "50-100 times"): a `.kol-dd-trigger` gets no :hover,
@@ -9,7 +9,7 @@
  * WHY A GATE. The law was written twice in kol-components-molecules.css and
  * enforced by hand in kol-components-atoms.css, where all eight `.kol-btn-*`
  * variants carry `:not(.kol-dd-trigger)`. The tone rules in the OTHER file did
- * not — so the law held everywhere except `tone="sunken"`, which is the tone
+ * not: so the law held everywhere except `tone="sunken"`, which is the tone
  * the settings pages use. It was reported repeatedly and re-broken repeatedly,
  * including by the fix for a different sunken bug on 2026-08-30, because
  * whoever checked looked in the atoms sheet and the offending rule was in
@@ -52,6 +52,6 @@ for (const file of readdirSync(THEME).filter((f) => f.endsWith('.css'))) {
   })
 }
 
-console.log(`dd-trigger: ${violations.length} violation(s)${violations.length ? '' : ' — rest and open, nothing else'}\n`)
+console.log(`dd-trigger: ${violations.length} violation(s)${violations.length ? '' : ', rest and open, nothing else'}\n`)
 for (const v of violations) console.log(`  T1  ${v.file}:${v.line}\n      ${v.sel}\n      → add :not(.kol-dd-trigger)`)
 if (CHECK && violations.length) process.exit(1)

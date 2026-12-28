@@ -1,14 +1,14 @@
 import { useRef, useState } from 'react'
 
 /**
- * usePlayback — ONE media element's playback state for a PlaybackBar
+ * usePlayback: ONE media element's playback state for a PlaybackBar
  * (PlaybackBarAndAudioSheet, kol-r2b2 2026-08-27, promoted verbatim). The sheet
  * spreads `handlers` on its <audio> / <video> and hands `bar` to the bar; the
  * bar never touches the element (the React-compiler lint forbids mutating a
  * ref passed as a prop, and a presentational bar should not know one exists).
  *
  * @param {Function} onLoaded  (element) => void once metadata lands
- * @returns {{ ref, handlers, bar }} — `bar` = { playing, time, duration, rate, onToggle, onSeek, onVolume, onRate }
+ * @returns {{ ref, handlers, bar }}: `bar` = { playing, time, duration, rate, onToggle, onSeek, onVolume, onRate }
  */
 export default function usePlayback(onLoaded) {
   const ref = useRef(null)

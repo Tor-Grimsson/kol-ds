@@ -50,7 +50,7 @@ const ListItem = ({ item, variant, barColor }) => {
 }
 
 /**
- * DashChartCard — A dashboard card. A title, a badge, what it shows and a footer.
+ * DashChartCard: A dashboard card. A title, a badge, what it shows and a footer.
  *
  * @param {string}    [title]        the heading
  * @param {string}    [subtitle]     a line under the heading

@@ -2,9 +2,9 @@ import { useEffect, useRef, useState } from 'react'
 import { ContentCard, FolderCard } from '@kolkrabbi/kol-component'
 import CatalogGrid from './CatalogGrid.jsx'
 
-/* taxonomy-ok: organism — the listing of a file browser with its selection, shared by CatalogHome and CatalogLibrary */
+/* taxonomy-ok: organism, the listing of a file browser with its selection, shared by CatalogHome and CatalogLibrary */
 /**
- * CatalogListing — A file browser's listing and its selection. moved out of CatalogHome as it was (kol-fxr plan 115 3.1:
+ * CatalogListing: A file browser's listing and its selection. moved out of CatalogHome as it was (kol-fxr plan 115 3.1:
  * the Library's files act like Home's): the `cards` on the grid (a `folder` card is a FolderCard) or the host's `list`,
  * a function of the verbs, or a node. A click selects, Cmd adds, Shift takes the range, a drag on the ground draws a
  * band; the host holds the selection (`selected`, a Set of ids, and `onSelect(next)`), and a new `scope` forgets the

@@ -11,6 +11,8 @@
 @import "./kol-type-mono-classes.css" layer(components);
 @import "./kol-type-sans-classes.css" layer(components);
 @import "./kol-type-roles.css" layer(components);
+@import "./kol-type-app-classes.css" layer(components);
+@import "./kol-type-ui-classes.css" layer(components);
 @import "./kol-markdown.css" layer(components);
 @import "./kol-utilities.css" layer(components);
 @import "./kol-components-atoms.css" layer(components);

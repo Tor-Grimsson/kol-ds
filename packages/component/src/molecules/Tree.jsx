@@ -1,5 +1,5 @@
 import { Fragment, useState } from 'react'
-import TreeRow from './TreeRow.jsx'
+import TreeRow, { TREE_ROW } from './TreeRow.jsx'
 
 const ids = (items, out = []) => {
   for (const item of items) if (item.children) { out.push(item.id); ids(item.children, out) }
@@ -7,7 +7,7 @@ const ids = (items, out = []) => {
 }
 
 /**
- * Tree — A list drawn as a tree. Its rows, each step in, and the arrow that opens a row, as deep as the list goes.
+ * Tree: A list drawn as a tree. Its rows, each step in, and the arrow that opens a row, as deep as the list goes.
  *
  * A row with `children` is a folder: solid, with an arrow. Pressing a row picks it; its arrow opens it. The rows stand 8 in
  * from the list's edges, so the lit one shows its corners of 4.
@@ -19,11 +19,12 @@ const ids = (items, out = []) => {
  * @param {string[]|boolean}    [defaultOpen]   the rows open at the start; true opens every one
  * @param {Function}            [onOpenChange]  `(ids) => void`, an arrow pressed
  * @param {'xs'|'sm'|'md'|'lg'} [size='xs']     the rows' height
+ * @param {boolean}             [guides=false]  a thin line down each open folder's step, under its arrow
  * @param {Function}            [renderRow]     `(item, row) => node`, draw a row yourself; `row` holds `depth`, `expanded`, `onToggle`, `active` and `onClick`
  * @param {string}              [as='div']      the list's element; `ul` when `renderRow` draws `li`
  * @param {string}              [className]     on the list
  */
-export default function Tree({ items = [], selected, onSelect, open, defaultOpen = [], onOpenChange, size = 'xs', renderRow, as: List = 'div', className = '' }) {
+export default function Tree({ items = [], selected, onSelect, open, defaultOpen = [], onOpenChange, size = 'xs', guides = false, renderRow, as: List = 'div', className = '' }) {
   const [ownOpen, setOwnOpen] = useState(() => (defaultOpen === true ? ids(items) : defaultOpen))
   const [ownPick, setOwnPick] = useState(null)
   const opened = open ?? ownOpen
@@ -44,9 +45,15 @@ export default function Tree({ items = [], selected, onSelect, open, defaultOpen
     return (
       <Fragment key={id}>
         {renderRow ? renderRow(item, row) : <TreeRow {...rest} {...row} tree size={size} label={label} count={count} icon={icon ?? (children ? 'folder-solid' : 'file')} />}
-        {expanded && draw(children, depth + 1)}
+        {expanded && (guides ? (
+          <div className="relative flex min-w-0 flex-col">
+            {draw(children, depth + 1)}
+            <span aria-hidden="true" data-tree-guide className="pointer-events-none absolute inset-y-0 w-px bg-ui-line"
+              style={{ left: `calc(${(TREE_ROW[size] ?? TREE_ROW.xs).lead} + ${depth} * var(--kol-spacing-6) + 6px - var(--kol-rail-row-out, 0px))` }} />
+          </div>
+        ) : draw(children, depth + 1))}
       </Fragment>
     )
   })
-  return <List className={`flex min-w-0 flex-col p-2 ${className}`.trim()}>{draw(items, 0)}</List>
+  return <List className={`flex min-w-0 flex-col p-2 in-[.kol-section--rail]:px-0 in-data-rail-group:p-0 ${className}`.trim()}>{draw(items, 0)}</List>
 }

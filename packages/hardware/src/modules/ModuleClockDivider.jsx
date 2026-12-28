@@ -3,7 +3,7 @@ import LabeledJack from '../indicators/LabeledJack.jsx'
 const DIVS = [1, 2, 3, 4, 5, 6, 7, 8]
 
 /**
- * ModuleClockDivider — The body of the Clock Divider module. The clock input, the eight division outputs, and the
+ * ModuleClockDivider: The body of the Clock Divider module. The clock input, the eight division outputs, and the
  * rotate and reset inputs.
  *
  * @param {ElementType} jack  the consumer's wired jack (default the presentational `JackSocket`)

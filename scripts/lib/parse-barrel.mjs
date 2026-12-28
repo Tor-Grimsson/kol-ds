@@ -1,10 +1,9 @@
 /**
- * parse-barrel.mjs — pure barrel-export parser, shared by the roster
- * (showcase/src/lib/roster.js, via Vite ?raw glob), the CI completeness gate
- * (scripts/validate-roster.mjs), and the usage miner (extract-usage.mjs).
+ * parse-barrel.mjs: pure barrel-export parser, shared by the roster gate
+ * (scripts/validate-roster.mjs) and the miners (extract-usage.mjs and its siblings).
  * One parser = the enumeration can never disagree with itself.
  *
- * No node imports — callers supply the file texts:
+ * No node imports: callers supply the file texts:
  *   files: { 'index.js': txt, 'shell/index.js': txt, ... }  (keys relative to src/)
  * Follows `export * from './sub/index.js'` one-or-more levels (kol-workshop).
  */

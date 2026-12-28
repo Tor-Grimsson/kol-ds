@@ -1,27 +1,27 @@
 import { useEffect, useRef } from 'react'
 
 /**
- * SignalScope — An oscilloscope trace of a signal. the oscilloscope every expression tool draws (signal engine, 2026-09-27): a
+ * SignalScope: An oscilloscope trace of a signal. the oscilloscope every expression tool draws (signal engine, 2026-09-27): a
  * trace of `sample(t)` over a window, the knob range as dashed reference lines, a midline, and
  * a playhead that sweeps the window live. kol-mirror's /expressions scope, kol-monitor's
  * Scope / Scope+ and the design editor's Oscilloscope loop each drew their own.
  *
- * Presentational: pass any `sample(t) → number` — a compiled expression, an envelope, a bus.
+ * Presentational: pass any `sample(t) → number`, a compiled expression, an envelope, a bus.
  *
  * THE VIEW IS MIRROR'S (app frame and curves, 2026-09-27): `zoomX` narrows the window to
  * `sec / zoomX` seconds starting at `ofs`; `zoomY` narrows the value span around the centre of
- * `min…max`, shifted by `panY`. `onPan` makes the trace draggable — it reports the new
+ * `min…max`, shifted by `panY`. `onPan` makes the trace draggable: it reports the new
  * `{ ofs, panY }` and the host keeps them, as mirror's Oscilloscope did with its own state.
  *
  * THE CLOCK is the scope's: `rate` is time units per second (BPM / 60 for a beat clock), and
  * `playing` stops it where it is. `loop` (default) wraps the playhead over `sec`; off, the
  * playhead runs `0 → sec` once and holds at the end, and every change of `trigger` fires it
- * again — a one-shot envelope's gate. `now` hands the clock to the host instead: a
+ * again: a one-shot envelope's gate. `now` hands the clock to the host instead: a
  * `() => t` read every frame (mirror's desk transport), and `rate` / `playing` stop applying.
  *
  * THE PLAYED PART IS THE ACCENT (SignalScopePlayedTraceAndClock, kol-mirror): while live, the
  * curve is faint and the trace up to the playhead, the playhead and its dot take
- * `--kol-slider-playhead` (the accent unless a host overrides it) — where the position is in the
+ * `--kol-slider-playhead` (the accent unless a host overrides it): where the position is in the
  * signal, at a glance.
  *
  * @param {(t:number)=>number} sample
@@ -29,13 +29,13 @@ import { useEffect, useRef } from 'react'
  * @param {number} sec · ofs       the window: `sec` time units starting at `ofs`
  * @param {number} zoomX · zoomY   view zoom (default 1)
  * @param {number} panY            value pan (default 0)
- * @param {Function} onPan         `({ ofs, panY }) => void` — drag the trace to pan
+ * @param {Function} onPan         `({ ofs, panY }) => void`: drag the trace to pan
  * @param {number[]} refLines      values drawn dashed (default the knob range 0 and 100)
  * @param {boolean} live           redraw every frame and sweep a playhead (default true)
  * @param {boolean} playing        the clock runs (default true)
  * @param {number}  rate           time units per second (default 1)
  * @param {boolean} loop           wrap the playhead (default true); off = one pass per `trigger`
- * @param {number}  trigger        a counter — each change restarts the pass
+ * @param {number}  trigger        a counter: each change restarts the pass
  * @param {()=>number} now         an external clock (time units); overrides the scope's own
  * @param {number|'fill'} height   px (default 320), or `fill` to take the parent's height
  */

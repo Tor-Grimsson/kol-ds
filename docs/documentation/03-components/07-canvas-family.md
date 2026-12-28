@@ -27,13 +27,13 @@ related:
 
 # The canvas family
 
-**Status: built 2026-10-23** — kol-component 0.296.0, unpublished. User ruling, 2026-10-23.
+**Status: built 2026-10-23**, kol-component 0.296.0, unpublished. User ruling, 2026-10-23.
 
 | Component | What it is | Who sits on it |
 |---|---|---|
 | `CanvasEditor` | the artboard: a fixed 1080-virtual frame at a chosen aspect, letterboxed, with rulers and guides, that you pan and zoom around | the design editor (fxr's compositor); `Canvas` is its old name |
 | `CanvasStudio` | the studio: an infinite dotted surface with no frame, the grid moving with the work | kol-monitor's rack (`apps/rack`), kol-mirror's desk (`apps/mixer`), the Studio's Create page |
-| `useCanvasViewport` | the engine under both — the view, the gestures, the keys, `CanvasZoomContext` | every canvas; a consumer composing its own stage |
+| `useCanvasViewport` | the engine under both: the view, the gestures, the keys, `CanvasZoomContext` | every canvas; a consumer composing its own stage |
 
 Two surfaces, one engine. They differ in model, not in gesture: a frame you move around, a field that moves under you. Until this page the gestures lived three times (the editor's viewport, the rack's, the desk's), each with its own modifier and clamp. The ruling that ended it: **⌘ is the canvas's modifier, globally; ⌥ belongs to the Hub's page keys (⌥1 to ⌥9)**. Nothing on a canvas reads ⌥.
 
@@ -52,7 +52,7 @@ Two surfaces, one engine. They differ in model, not in gesture: a frame you move
 | Framerate chip | F (the editor's `fpsKey`) | both |
 | Dot grid | G | studio |
 | Lock the view | L | studio |
-| Snap positions — 7 8 9 top, 4 5 6 middle, 1 2 3 bottom, each left · centre · right; a pan to 48 inside the edge, never a zoom (`snapKeys={false}` for a canvas that needs its digits; `snapRef` names the box) | 1–9 | studio |
+| Snap positions: 7 8 9 top, 4 5 6 middle, 1 2 3 bottom, each left, centre, right; a pan to 48 inside the edge, never a zoom (`snapKeys={false}` for a canvas that needs its digits; `snapRef` names the box) | 1–9 | studio |
 
 Touch: two fingers pan at their midpoint and pinch-zoom anchored there, on both. On the studio a lone finger pans empty surface (a finger on a control is the control's). On the editor a lone finger is the tool's, except a tap, which fires `onSpaceTap`. Keys never fire while typing in a field.
 

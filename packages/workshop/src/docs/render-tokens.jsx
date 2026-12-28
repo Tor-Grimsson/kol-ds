@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom'
  *
  * The PURE token producer (`processInlineMarkdown` / `parseDocsMarkdown`) lives
  * in `../engine/parse-markdown.js` with zero React/router deps. This module is
- * the render half that was split off from it — it needs react-router `Link`, so
+ * the render half that was split off from it: it needs react-router `Link`, so
  * it can't live in the engine.
  *
  * @param {Array}    tokens        Inline token array from parseDocsMarkdown.
@@ -14,7 +14,7 @@ import { Link } from 'react-router-dom'
  * @param {Function} tagHref       (tag) => href for `#hashtag` pills. Default
  *                                 keeps hashtags route-agnostic (`/docs?tag=…`);
  *                                 the reader passes a configured href in.
- * @param {Function} onTagClick    (tag) => void — when provided, hashtag pills
+ * @param {Function} onTagClick    (tag) => void, when provided, hashtag pills
  *                                 render as buttons (tag mode) instead of Links;
  *                                 a consumer without a tag route stops shipping
  *                                 dead `/docs?tag=…` links (wave-4 parity).

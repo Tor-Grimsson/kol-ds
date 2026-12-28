@@ -1,8 +1,7 @@
 /**
- * new-showcase.mjs — what the showcase shows, read from apps/showcase (plan-2026-12-16-small-kol-code 3.3).
+ * new-showcase.mjs: what the showcase shows, read from apps/showcase (plan-2026-12-16-small-kol-code 3.3).
  *
- * Shared by validate-roster.mjs and validate-preview-files.mjs. The old `showcase/` folder still runs
- * (`pnpm showcase:all`) but is not the truth, and nothing here reads it.
+ * Shared by validate-roster.mjs, validate-preview-files.mjs, extract-families.mjs and extract-figma-sync.mjs.
  *
  *   pages      `src/content/<slug>.md`: its frontmatter `parts:` and `examples:`
  *   examples   `src/examples/<slug>/<id>.jsx`, and the site's own files under `src/`
@@ -119,42 +118,38 @@ const off = (names, why) => Object.fromEntries(names.split(/\s+/).filter(Boolean
 /** Parts deliberately not on the new showcase, each with its reason. */
 export const OFF_SHOWCASE = {
   ...off('BadKey', 'kol-pulse: the error a refused key throws; a terminal program, nothing to draw'),
-  ...off('TuiTable Meter', 'kol-terminal\'s TUI parts the home screen does not draw; on the demo page /demo/terminal (plan-2026-12-21-kol-terminal 7.0)'),
+  ...off('RailGrip', 'kol-terminal\'s grip for a host\'s own command line rail; kol-website\'s rail draws it'),
   ...off('A4Pages', 'a print part: content over A4 sheets, drawn by Folio\'s Resume and kol-branding\'s kit preview'),
   ...off(`ConstructionForm ConstructionFrameLine ConstructionAnchor ConstructionDimension ConstructionUnitBlock
-    IconPlate KeylineGuide FpsChip CodeCell CropOverlay OverlayShapeHandles OverlayLineSwell
+    IconPlate CropOverlay OverlayShapeHandles OverlayLineSwell
     OverlayKineticElement OverlaySoftforms OverlayLetterTool OverlayCropChip FindBar StatusBar SelectionOverlay PageControls
-    StatusChip WheelTriangle DocumentEditor CanvasStudio EditorShell TimeSet WindowFrame
+    StatusChip WheelTriangle DocumentEditor CanvasStudio TimeSet WindowFrame
     WindowGenerator WindowExport MotionWindow WindowColorModes ModalColorModes WindowFile WindowAssets
     WindowColor WindowSwatches WindowVersions WindowSaveAs WindowBatchExport WindowLayerEffects WindowBaking DeckSections TemplateWindow
-    WindowNewSlide WindowNew PresentChrome WindowExportFrame GlyphCell GlyphArt RailResize RailResizeSplit EditBar FontBar
+    WindowNewSlide WindowNew PresentChrome WindowExportFrame GlyphCell GlyphArt EditBar FontBar
     FontWindow TypeScreenChrome TypeInfoLetter TypeInfoSelection RailRecipe WindowHistory WindowNavigator WindowOutput
     WindowStroke ModalRollScopes StepPicker EntryScreen CategoryScreen EffectScreen SourceScreen RailRandomiser WindowLineSwell
-    LineSwellSettings PopoverEffect PopoverStyles PopoverTypeSettings RailFind RailFile RailSchema PresentFrame
-    RailPosition RailLayout RailAppearance RailHeaderActions RailPaintField RailForms RailCameraPoses RailEffectRow LeftRail
-    RailPill RailTweaks KineticPanel EffectBody StackCards EffectChips EffectSourceCard RailModules RailRack HomeRail
-    FolderCard RailSwitcher SwitcherTools MediaPicker`,
+    LineSwellSettings PopoverEffect PopoverStyles PopoverTypeSettings RailFind RailFile RailFileInfo RailFileImages RailFileDetails PresentFrame
+    RailPosition RailLayout RailAppearance RailHeaderActions RailPaintField RailForms RailCameraPoses RailEffectRow
+    RailTweaks KineticPanel EffectBody StackCards EffectChips EffectSourceCard RailModules RailModulesCase RailModulesParked PatchTable RailRack RailRackView RailRackPresets HomeRail
+    FolderCard RailSwitcher MediaPicker`,
   'a part of the design tools or of kol-fxr\'s screens taken into KOL; it comes with the tools, after Core (plan 2.53)'),
-  ...off(`AnimatedTitle AssetGrid ProsePreview TiltCard SectionCardItem ContentCard ContentRow ContentCollection
+  ...off(`AnimatedTitle AssetGrid ProsePreview TiltCard SectionCardItem ContentRow ContentCollection
     AsciiCursor GrowthLineStage SectionSplit FlipCard ProfileCard
-    SpecList SizeOrDownload`,
+    SizeOrDownload`,
   'a website or content part (kol-website and the site layouts); Blocks shows whole layouts, not these (plan 3.2)'),
   ...off(`MediaLibrary MediaInspector SettingsMulti Kanban SortableGrid CollectionTable
-    ShortcutsOverlay NavRail`,
+    NavRail`,
   'an app\'s own panel or rail (media library, settings, boards, collections, the nav rail, the older calendar views); the apps draw it'),
   ...off('SettingsAccount',
     'a layout\'s own part: Blocks drew it in its settings window and media grid until Blocks kept the two sidebars only (plan-2026-12-20-menu-parts 4.4); the apps draw it'),
-  ...off(`MobileScreen MobileNavBar MobileSettingsRow MobileLargeTitle MobileThumbnail MobileSectionHeader MobileTitlePill
+  ...off(`MobileScreen MobileNavBar MobileSettingsRow MobileThumbnail MobileSectionHeader MobileTitlePill
     MobileFileRow MobileNotification MobileAnnouncementCard`,
     'a phone app\'s own screen part; the phone apps draw it, PhoneRail shows the phone\'s rail'),
-  ...off('MenuFilter RailHint RailNav',
+  ...off('RailHint RailNav',
     'a member of a part on the showcase (Menu, Rail) that none of its examples uses yet'),
-  ...off('RailSlotProvider Slot ConstructionScale MediaLibraryProvider AppItemMenuProvider ChessControlsProvider TagModeProvider WorkViewProvider CursorProvider RouteLoader',
+  ...off('RailSlotProvider Slot ConstructionScale MediaLibraryProvider AppItemMenuProvider TagModeProvider WorkViewProvider CursorProvider RouteLoader',
     'a context, provider, loader or slot: draws nothing of its own'),
-  ...off(`ChessAnalysisLayout ChessBoard ChessBoardWithControls ChessBoardWithSidebar ChessBoardFullscreen ChessSidebar GameArchiveTable
-    NotationPanel PlaybackControls VariationTree AlternativeControlsMock SetupPanel PiecePalette GamePicker GamePaste MaterialSummary
-    ChessEval ChessOpeningStrip ChessReviewSummary ChessClock ChessAutopsyRow ChessPiece ChessHero`,
-  'kol-chess: the chess app\'s board, panels and analysis; apps/chess draws them'),
   ...off(`DashMetricCard DashStackedBarCard DashChartCard RankedList
     DetailsOverlay DeltaBadge Behaviours TaskCard
     KanbanColumn DashboardGrid GridCard`,
@@ -165,7 +160,7 @@ export const OFF_SHOWCASE = {
     DocumentHeader WebsiteLayout WebsiteNavbar TakeoverMenu WebsiteFooter CursorOverlay CursorTrail`,
   'kol-framework: a website\'s frame and pages; kol-website and apps/layouts draw them'),
   ...off('Growth', 'kol-growth: the growing line engine; it comes with the tools, after Core (plan 2.53)'),
-  ...off(`Modulatable ModuleFrame Scrubber RackCase RackRow RackSlot RackSlotArrows ModuleLayout ModuleControls
+  ...off(`Modulatable ModuleFrame ModuleBody ModuleUnit Scrubber RackCase RackRow RackSlot RackSlotArrows ModuleLayout ModuleControls
     ModuleRow ModuleJacks ModulePatch ModulePerf ModulePower ModuleAttenuator ModuleClock ModuleClockDivider ModuleColorizer
     ModuleComparator ModuleConsole ModuleConstant ModuleDelay ModuleDither ModuleEnvelope ModuleExpression ModuleFilter ModuleGenHifi
     ModuleGenLofi ModuleJoystick ModuleKaleidoscope ModuleLFO ModuleLife ModuleLogic ModuleMagneto ModuleMaths ModuleMixer
@@ -177,10 +172,10 @@ export const OFF_SHOWCASE = {
   'kol-hardware: the instrument rack, its frames and modules; the Analog page shows its panel controls, the rest comes with the tools'),
   ...off('Notes', 'kol-notes: the notes tool; it reads its own client, so the app draws it'),
   ...off(`EditorRightRail RailTop RightRailTop RailPillRight
-    ReaderPage DocsRail DocsCards DocsTopRail DocsSearchField DocsHome DocsCopyPage ScreenLanding AppLanding DemoBar HomePhone
+    ReaderPage DocsArticle DocsRail DocsCards DocsTopRail DocsSearchField DocsHome DocsCopyPage ScreenLanding AppLanding DemoBar HomePhone
     ScreenActivity ScreenMirror ScreenSearch ScreenSettings ScreenLogIn ScreenFile DeckScreenChrome FloatActionMenu
-    PageBleed WalkthroughPanel CatalogFile CatalogLibrary CatalogHome CatalogFrame CatalogSearch BrowseControls BrowseBar BrowserTopBar
-    CatalogPage CatalogGrid SettingsShortcuts AppHub AccountForm SignInPage HubSettings HubDev AppStudio StudioCreate
+    PageBleed PageDocked WalkthroughPanel CatalogFile CatalogLibrary CatalogHome CatalogFrame BrowserTopBar
+    CatalogPage SettingsShortcuts AppHub AccountForm SignInPage HubSettings HubDev AppStudio StudioCreate
     StudioCreateAction StudioDetail`,
   'kol-shell: an app\'s own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them'),
   ...off(`DocumentationReader

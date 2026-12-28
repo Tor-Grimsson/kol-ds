@@ -23,7 +23,7 @@ related:
   - "[[09-size-lookup|size lookup]]"
 ---
 
-> **Generated** by `pnpm lookups` from the theme CSS — every value below is
+> **Generated** by `pnpm lookups` from the theme CSS: every value below is
 > parsed, never typed. Edit the token, re-run, do not hand-edit this file.
 
 # Opacity lookup
@@ -68,7 +68,7 @@ ladder, never a colour.
 
 ## Utilities
 
-`bg-` · `text-` · `border-` on every family and stop, plus `hover:`
+`bg-`, `text-`, `border-` on every family and stop, plus `hover:`
 variants on the standard and inverse tiers:
 
-`fg-*` · `fg-ab-*` · `fg-absolute-*` · `fg-inverse-*` · `oq-*` · `oq-ab-*` · `oq-absolute-*` · `oq-absolute-inverse-*` · `oq-inverse-*`
+`fg-*`, `fg-ab-*`, `fg-absolute-*`, `fg-inverse-*`, `oq-*`, `oq-ab-*`, `oq-absolute-*`, `oq-absolute-inverse-*`, `oq-inverse-*`

@@ -1,5 +1,5 @@
 import { VOYAGER } from 'layouts-fixture'
-import { FRAMES as PLACED } from '../../../showcase/src/nav/placements.js'
+import { FRAMES as PLACED } from '../../../scripts/data/nav/placements.js'
 
 const GONE = new Set(['Brand', 'LayoutGuide', 'DocumentLibrary', 'A4Pages', 'PrintStudio', 'ResumeLibrary', 'ResumeSource', 'ResumeTreatment', 'KitPreview', 'Decks', 'DeckEditor'])
 export const FRAMES = PLACED.map((f) => {
@@ -15,6 +15,13 @@ export const FOLDED = {
     { to: '/app/notes', label: 'Notes', icon: 'journal' },
     { to: '/app/search', label: 'Search', icon: 'search' },
     { to: '/rails', label: 'Rails', icon: 'columns' },
+    { to: '/views', label: 'Views', icon: 'grid' },
+  ],
+  tools: [
+    { to: '/tools/markdown', label: 'Markdown', icon: 'file' },
+    { to: '/tools/search', label: 'Search', icon: 'search' },
+    { to: '/tools/growth', label: 'Growth', icon: 'circle' },
+    { to: '/tools/catalog', label: 'Catalog', icon: 'grid' },
   ],
 }
 
@@ -25,7 +32,7 @@ export const groupOf = (f, page) => f.groups.find((g) => g.pages.includes(page))
 export const PAGE_ICON = {
   HubSettings: 'settings-01', HubDev: 'code', StudioCreate: 'nav-create', StudioDetail: 'info',
   CatalogPage: 'grid', SettingsScaffold: 'slider-01', EditorShell: 'edit', MediaLibrary: 'image', Decks: 'desktop',
-  Notes: 'journal', DeckEditor: 'layers', PrintStudio: 'file', ChessAnalysisLayout: 'chess-rook',
+  Notes: 'journal', DeckEditor: 'layers', PrintStudio: 'file',
   ResumeLibrary: 'library', ResumeSource: 'database', ResumeTreatment: 'columns', KitPreview: 'layout',
   SiteHero: 'home-02', CategoryPage: 'folder', PageHero: 'maximize', SectionText: 'type', PageSection: 'rows', Brand: 'book-open',
   LayoutGuide: 'roadmap', MarkdownPage: 'file', DocumentIndex: 'view-list', A4Pages: 'copy', DocumentationReader: 'book-open',
@@ -58,9 +65,10 @@ export function siteTree(f) {
   }).concat(FOLDED.site.map((x) => ({ id: x.to, label: x.label, icon: x.icon, to: x.to })))
 }
 
+const row = (x) => ({ icon: x.icon, path: x.to, label: x.label })
 export const appItems = (f) => [
-  ...f.groups.map((g) => ({ icon: GROUP_ICON[g.id] ?? 'folder', path: `#${g.id}`, label: g.label, sub: g.pages.map((p) => ({ icon: PAGE_ICON[p] ?? 'file', path: `/${f.id}/${p}`, label: p })) })),
-  { icon: 'grid', path: '#apps', label: 'Apps', sub: FOLDED.app.map((x) => ({ icon: x.icon, path: x.to, label: x.label })) },
+  ...f.groups.map((g) => ({ icon: GROUP_ICON[g.id] ?? 'folder', path: `#${g.id}`, label: g.label, sub: [...g.pages.map((p) => ({ icon: PAGE_ICON[p] ?? 'file', path: `/${f.id}/${p}`, label: p })), ...(g.id === 'tools' ? FOLDED.tools.map(row) : [])] })),
+  { icon: 'grid', path: '#apps', label: 'Apps', sub: FOLDED.app.map(row) },
 ]
 
 export const shellRoutes = (f) => f.groups.map((g) => ({ id: g.id, label: g.label, path: `/${f.id}/~${g.id}`, children: g.pages.map((p) => ({ id: p, label: p, path: `/${f.id}/${p}` })) }))

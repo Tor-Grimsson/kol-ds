@@ -42,7 +42,7 @@ const parents = (list, parent = null, out = {}) => {
 }
 
 /**
- * LayerStack — The layers of a canvas as a tree. Add, pick, hide, lock, rename, group, and drag to reorder.
+ * LayerStack: The layers of a canvas as a tree. Add, pick, hide, lock, rename, group, and drag to reorder.
  *
  * The top row is the top layer. Drag a row to move it, also into or out of a group; double click a name to rename it.
  * Shift and click adds to the selection, and with two or more picked a Group button shows under the list. Its rows are
@@ -198,7 +198,7 @@ export default function LayerStack({
 }
 
 /**
- * AddLayerButton — LayerStack's add button: a plus that opens a menu of layer types. Give LayerStack `types` and `onAdd` in its place.
+ * AddLayerButton: LayerStack's add button: a plus that opens a menu of layer types. Give LayerStack `types` and `onAdd` in its place.
  *
  * @param {Array} types  the menu, `[{ id, label, icon }]`
  * @param {Object} [nested]  one type that opens its kinds beside it, `{ typeId, kinds: [{ id, label, icon, extras }] }`

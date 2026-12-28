@@ -3,7 +3,7 @@ import LabeledJack from '../indicators/LabeledJack.jsx'
 import { ModuleKnob, ModuleCvKnob } from './ModuleGeneratorsParts.jsx'
 
 /**
- * ModuleSlitEcho — The body of the Slit-Echo module. The screen, then two rows: trail, echo, space, fade, slit (with
+ * ModuleSlitEcho: The body of the Slit-Echo module. The screen, then two rows: trail, echo, space, fade, slit (with
  * its CV jack), bands and the axis; skew, wob, roll and split (each with its CV jack), spin, crt, vhs, and the tear,
  * input and pen jacks.
  *
@@ -24,7 +24,7 @@ export default function ModuleSlitEcho({ jack, id, canvasRef, trail, echo, space
         ref={canvasRef}
         width={320}
         height={180}
-        style={{ flex: 1, width: '100%', borderRadius: 2, border: 'var(--kol-hw-line) solid var(--kol-fg-08)' }}
+        style={{ flex: 1, minHeight: 0, width: '100%', borderRadius: 2, border: 'var(--kol-hw-line) solid var(--kol-fg-08)' }}
       />
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
         <ModuleKnob value={trail} onChange={onTrail} label="trail" />

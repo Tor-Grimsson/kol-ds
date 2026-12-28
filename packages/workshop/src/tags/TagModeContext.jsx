@@ -5,7 +5,7 @@ import TagModeOverlay from './TagModeOverlay.jsx'
 
 /**
  * Default route helpers. These are the ONLY place the old hardcoded workshop
- * routes survive — pass `docHref` / `tagHref` to the provider to point the tag
+ * routes survive: pass `docHref` / `tagHref` to the provider to point the tag
  * system at your app's routes. Consumers also inject their docs `inventory`
  * here so the overlay + graph stay decoupled from any Vite-glob singleton.
  */

@@ -22,40 +22,40 @@ import { SettingsMulti, chipCls } from './SettingsPanel.jsx'
 import { filterMedia } from '../utilities/mediaSearch.js'
 
 /**
- * MediaLibrary — Browse and pick files from a bucket. a browser over an object bucket, in two views over one
+ * MediaLibrary: Browse and pick files from a bucket. a browser over an object bucket, in two views over one
  * headless core. Consolidates four consumer forks (kol-ds-fxr, kol-labs-single,
- * kol-client-kolkrabbi, kol-website/brand — 9 files, ~1542 lines) that had
+ * kol-client-kolkrabbi, kol-website/brand: 9 files, ~1542 lines) that had
  * already diverged: only fxr carried the canvas-taint fix, only labs carried
  * the write paths, and neither page view ever learned folders.
  *
  * THE CLIENT IS INJECTED, NEVER IMPORTED. ARCHITECTURE §3 keeps the clients
  * tier free of UI dependencies in both directions, so this package does not
- * import `@kolkrabbi/kol-media-client` — the consumer passes an instance in.
+ * import `@kolkrabbi/kol-media-client`: the consumer passes an instance in.
  * Same contract as kol-dashboards / kol-chess / kol-content.
  *
  * COMPOSED, NOT BUILT. Every part is an existing DS member:
- *   MediaTile      — the grid tile, preview over name — `picker`'s tile (was ContentCard
+ *   MediaTile: the grid tile, preview over name, `picker`'s tile (was ContentCard
  *                    default until 2026-10-15, MediaLibraryModalTilesBroken)
- *   ContentRow     — the list row, `variant="default"` (thumb · title · date · size · actions)
+ *   ContentRow: the list row, `variant="default"` (thumb · title · date · size · actions)
  *                    MediaCard / MediaRow retired 2026-08-26 (ContentSetRetirement);
  *                    this was the DS's own last composition of them, swapped 2026-08-27
  *                    onto kol-r2b2 FileList's ContentCard / ContentRow shape.
- *   MediaViewer    — the lightbox, via its `actions` slot
- *   ContentFilters — the PICKER's chrome (search, kind filter, view toggle, N-of-M)
- *   FullscreenOverlay — the picker's scrim, dismissal and close button
+ *   MediaViewer: the lightbox, via its `actions` slot
+ *   ContentFilters: the PICKER's chrome (search, kind filter, view toggle, N-of-M)
+ *   FullscreenOverlay: the picker's scrim, dismissal and close button
  *
  * NAVIGATION IS CLICK-TO-ENTER + BREADCRUMB (MediaLibraryReconcile, kol-r2b2
  * 2026-08-26). The page variant is the read-only render of kol-r2b2's
- * `FileList` — the one the user works in on media.kolkrabbi.io — so brand
+ * `FileList`: the one the user works in on media.kolkrabbi.io, so brand
  * `/library` and media. are ONE picture: breadcrumb on top, a stats line
  * (level · bucket · system files hidden), folder rows that ENTER a prefix,
  * a bare toolbar (filter · search | Flat · view · sort with direction), a
  * 260px tile grid, and `Show N more` paging. Finder's disclose-in-place tree
- * (2026-08-01) is DROPPED, not kept as a variant — two navigation models in
+ * (2026-08-01) is DROPPED, not kept as a variant: two navigation models in
  * one organism is the fork this ticket exists to end. The picker keeps its
  * ContentFilters chrome and its path bar at the foot; it navigates the same way.
  *
- * Read-only by design. Upload / rename / delete / select stay in kol-r2b2 —
+ * Read-only by design. Upload / rename / delete / select stay in kol-r2b2:
  * write auth does not belong in a browser-shipped package.
  */
 
@@ -223,18 +223,18 @@ function sortFiles(files, { by, dir }) {
 }
 
 /**
- * MediaLibraryProvider — The data core behind the media views. the headless core: one list call, then a
+ * MediaLibraryProvider: The data core behind the media views. the headless core: one list call, then a
  * PREFIX-SCOPED view over it: the folders directly under the prefix, the
  * files at that level (or the whole subtree in `flat`), the kind allow-list,
  * the search, the sort with direction, and paging.
  *
- * @param {object} client   `{ listMedia, mediaUrl, proxied? }` — required
+ * @param {object} client   `{ listMedia, mediaUrl, proxied? }`: required
  * @param {string|string[]} accept  'all' (default) = everything · one kind ·
  *   or an allow-list, `['image','video']`, which is what a picker wants.
  *   Kinds: image · video · audio · text · code · playlist · font · archive ·
  *   other. Browsing never filters by default.
  * @param {number}  pageSize     rows mounted before `Show N more` (60; 0 = all)
- * @param {object}  defaultSort  `{ by, dir }` — `{ by: 'date', dir: 'desc' }`
+ * @param {object}  defaultSort  `{ by, dir }`, `{ by: 'date', dir: 'desc' }`
  * @param {boolean} flat         start in flat mode (every object under the prefix)
  */
 export function MediaLibraryProvider({
@@ -368,7 +368,7 @@ export function MediaLibraryProvider({
   return <MediaLibraryContext.Provider value={value}>{children}</MediaLibraryContext.Provider>
 }
 
-/** Read the surrounding library. Throws outside a provider — a silent null
+/** Read the surrounding library. Throws outside a provider: a silent null
  *  here would surface as an empty grid with no explanation. */
 export function useMediaLibrary() {
   const ctx = useContext(MediaLibraryContext)
@@ -872,18 +872,18 @@ function PickerShell({ onClose, onPick }) {
 }
 
 /**
- * MediaLibrary — ONE component, its variants. The user's ruling 2026-08-01:
+ * MediaLibrary: ONE component, its variants. The user's ruling 2026-08-01:
  * "arent different components, they are more like variants, same shit
- * different viewing." Since 2026-08-27 (MediaLibraryPages — user: "one page for
+ * different viewing." Since 2026-08-27 (MediaLibraryPages: user: "one page for
  * the content filters, one page for folder/files … bucket is a control, not a
  * page") the in-flow page is kol-r2b2's, cut in two:
  *
- *   `browse`   folder / files — the bucket MenuDropdown, the crumb line, ColumnBrowser
+ *   `browse`   folder / files: the bucket MenuDropdown, the crumb line, ColumnBrowser
  *              (or folder rows), the count line
- *   `library`  the content-filters wall — FILES · kinds · search · SELECT / FLAT ·
+ *   `library`  the content-filters wall: FILES · kinds · search · SELECT / FLAT ·
  *              grid | list | off · sort · the cards, paging, the inspector lightbox
  *   `modal`    the picker, as before
- *   `page`     DEPRECATED alias of `library` (one release) — the 08-26 reconcile
+ *   `page`     DEPRECATED alias of `library` (one release): the 08-26 reconcile
  *              of r2b2's list; the two variants above replace it
  *
  * Both pages take the same injected client (`buckets()` for the dropdown,
@@ -895,22 +895,22 @@ function PickerShell({ onClose, onPick }) {
  * (the app's own upload / write icons) · `refreshKey`.
  *
  * @param {string}   variant  'explorer' | 'browse' | 'library' | 'modal' | 'picker' | 'page' (alias of library)
- *   `picker` — the modal card with the BROWSE surface inside it (columns · rows · grid, the
+ *   `picker`: the modal card with the BROWSE surface inside it (columns · rows · grid, the
  *   bucket dropdown, search), read-only, and a Use footer for the selected file. Same props
  *   as `modal` (`open` · `client` · `accept` · `onClose` · `onSelect`); `modal` keeps its own
- *   grid | list listing. Was apps/media's picker A (2026-10-08) — a variant, not a choice
+ *   grid | list listing. Was apps/media's picker A (2026-10-08): a variant, not a choice
  *   (user 2026-10-09: "why is this even a choice? it should be a variant option").
- *   `explorer` is browse + library as two views of ONE surface — one header, one
+ *   `explorer` is browse + library as two views of ONE surface: one header, one
  *   count, one listing, a switch beside the bucket dropdown. Prefer it for a new
  *   consumer; the other two remain for the ones that stack them by hand.
- * @param {boolean}  open     modal / picker only — mounts the overlay
+ * @param {boolean}  open     modal / picker only: mounts the overlay
  * @param {object}   client   `{ listMedia, mediaUrl, proxied? }`; omit inside a provider
  * @param {string|string[]} accept  'all' (default) = everything · one kind · an
  *   allow-list `['image','video']`
  * @param {number}   pageSize     rows mounted before `Show N more` (60; 0 = all)
  * @param {object}   defaultSort  `{ by, dir }` (date desc)
  * @param {boolean}  flat         start in flat mode
- * @param {Function} onClose  modal only — Esc, backdrop, close button
+ * @param {Function} onClose  modal only: Esc, backdrop, close button
  * @param {Function} onSelect `(url, { contentType, kind })`. In `modal` it also closes.
  */
 export default function MediaLibrary({

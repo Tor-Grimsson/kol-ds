@@ -6,11 +6,11 @@ import useInViewAttention from '../hooks/useInViewAttention.js'
  * relative-import check can't see). */
 
 /**
- * SectionCardItem — A feature card with an icon and visual. A feature card: title, icon, visual and description. Renamed from
+ * SectionCardItem: A feature card with an icon and visual. A feature card: title, icon, visual and description. Renamed from
  * CardFeatureItem 2026-08-26 (user: the composition is the card, so its parts
  * are card ITEMS); `CardFeatureItem` was its deprecated alias until 2026-12-17.
  *
- * SectionCardItem — fixed-height feature card: a title + optional icon
+ * SectionCardItem: fixed-height feature card: a title + optional icon
  * header, a flexible visual middle, and a mono description footer. The
  * card's visual is polymorphic: an `.svg` URL string renders as a
  * `mask-image` block tinted with `currentColor` (theme-correct line-art),
@@ -20,10 +20,10 @@ import useInViewAttention from '../hooks/useInViewAttention.js'
  *
  * Optionally the whole card is a link. `http*` / `mailto` hrefs open in a
  * new tab; any other href renders a plain same-tab anchor with an
- * `onNavigate(event)` seam — an SPA consumer intercepts there
+ * `onNavigate(event)` seam: an SPA consumer intercepts there
  * (preventDefault + its router) instead of this component importing one.
  *
- * Title and description render exactly as authored — no casing transforms;
+ * Title and description render exactly as authored, no casing transforms;
  * author strings in their final case at the call site.
  *
  * @param {ReactNode} title            header heading (kol-helper-16)
@@ -32,14 +32,14 @@ import useInViewAttention from '../hooks/useInViewAttention.js'
  * @param {ReactNode} description      footer line (kol-mono-12, muted)
  * @param {string}    backgroundColor  card background utility class (default: bg-surface-primary with a visual, transparent text-only)
  * @param {string}    href             link target; `http*`/`mailto` → new tab, else plain same-tab anchor
- * @param {Function}  onNavigate       (event) => void — click seam on the same-tab anchor (SPA intercept)
+ * @param {Function}  onNavigate       (event) => void: click seam on the same-tab anchor (SPA intercept)
  * @param {'auto'|'9/6'|'10/6'|'16/9'|'1/1'} imageAspectRatio  aspect class on the visual middle
  * @param {'in-view'|'static'} [coarseReveal='in-view']  what counts as attention on a device with no
  *   hover (CardSetInViewAttention, kol-website 2026-08-31). A touch device cannot hold hover and the
- *   card is an anchor, so a tap navigates — the whole hover vocabulary was dead on a phone and the
+ *   card is an anchor, so a tap navigates: the whole hover vocabulary was dead on a phone and the
  *   zoom never fired at all. `in-view` stamps `data-attention` on the card crossing the viewport's
  *   centre band, which the theme's hover rules ALSO key on, so hover and in-view resolve to ONE
- *   treatment rather than two parallel sets that drift. `static` opts out — a wall of small tiles
+ *   treatment rather than two parallel sets that drift. `static` opts out: a wall of small tiles
  *   does not want a tile lighting up as it passes the centre. Fine pointers never change.
  * @param {number}    zoom  hover zoom scale for THIS card's visual (default 1.03, the shipped value).
  *   Per-feature because the right amount belongs to the artwork, not the component: 3% is correct on

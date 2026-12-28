@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { Menu } from './Menu.jsx'
 import { pushLayer, popLayer } from '../utilities/layerStack.js'
 
-/** useContextMenu — Where the menu opens and for what: `openAt(event, payload)` from a right-click, and `close()`. */
+/** useContextMenu: Where the menu opens and for what: `openAt(event, payload)` from a right-click, and `close()`. */
 export function useContextMenu() {
   const [state, setState] = useState(null)
 
@@ -18,7 +18,7 @@ export function useContextMenu() {
 }
 
 /**
- * ContextMenu — A menu that opens where you right-click.
+ * ContextMenu: A menu that opens where you right-click.
  *
  * @param {Object} menu what `useContextMenu()` returns
  * @param {ReactNode|Function} children the rows; a function gets the payload handed to `openAt`, so one menu serves a whole list

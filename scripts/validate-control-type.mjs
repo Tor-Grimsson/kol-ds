@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 /**
- * validate-control-type.mjs — a control's text size comes from its `size`, never from a class (pnpm validate:control-type).
+ * validate-control-type.mjs: a control's text size comes from its `size`, never from a class (pnpm validate:control-type).
  *
- * Why (apps review 2026-09-29): every control pairs its height with its type — `size="sm"` is a
+ * Why (apps review 2026-09-29): every control pairs its height with its type, `size="sm"` is a
  * 26px box AND `kol-mono-12` (01-foundations/09-sizes.md). A type class passed in `className`
  * (`kol-mono-*`, `kol-helper-*`, `text-sm`, `font-*`, `leading-*`) fights the size's own class
- * at equal specificity, so which one wins is load order (ARCHITECTURE §5) — the text no longer
+ * at equal specificity, so which one wins is load order (ARCHITECTURE §5): the text no longer
  * matches the box, and the control beside it. The user: *"why do buttons and dropdown or other
  * similar controls use different sizes"*. Want smaller text → pick the smaller `size`.
  *
@@ -32,7 +32,7 @@ function walk(dir, out = []) {
   return out
 }
 
-const files = [...walk(join(ROOT, 'packages')), ...walk(join(ROOT, 'apps')), ...walk(join(ROOT, 'showcase', 'src'))]
+const files = [...walk(join(ROOT, 'packages')), ...walk(join(ROOT, 'apps'))]
 const tag = new RegExp(`<(${CONTROLS.join('|')})\\b((?:[^>]|=>)*?)\\/?>`, 'gs')
 const errors = []
 let seen = 0
@@ -45,7 +45,7 @@ for (const f of files) {
     const hit = literal && literal.match(TYPE)
     if (!hit) continue
     const line = src.slice(0, m.index).split('\n').length
-    errors.push(`${relative(ROOT, f)}:${line}  <${m[1]} className="…${hit[1]}…"> — type comes from \`size\`; drop the class or change the size (C1)`)
+    errors.push(`${relative(ROOT, f)}:${line}  <${m[1]} className="…${hit[1]}…">: type comes from \`size\`; drop the class or change the size (C1)`)
   }
 }
 

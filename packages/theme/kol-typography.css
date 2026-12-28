@@ -208,6 +208,15 @@
   --kol-ramp-size-l12: 6px;       --kol-ramp-line-height-l12: 8px;
 }
 
+:is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) {
+  --kol-font-family-sans-set: var(--kol-font-family-sans);
+  --kol-font-family-sans-condensed: var(--kol-font-family-sans);
+  --kol-font-family-sans-semicondensed: var(--kol-font-family-sans);
+  --kol-font-family-sans-semiexpanded: var(--kol-font-family-sans);
+  --kol-font-family-sans-expanded: var(--kol-font-family-sans);
+}
+
+
 @media (min-width: 768px) {
   :root {
     --kol-text-display-01: 80px;
@@ -453,7 +462,7 @@
   color: var(--kol-fg-meta);
 }
 
-.kol-prose blockquote cite::before { content: '— '; opacity: 0.6; }
+.kol-prose blockquote cite::before { content: ', '; opacity: 0.6; }
 
 .kol-sheet {
   --bg: var(--kol-surface-primary); --surface: var(--kol-surface-primary); --ink: var(--kol-surface-on-primary);

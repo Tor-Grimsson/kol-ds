@@ -1,5 +1,5 @@
 /**
- * IconLoader — Draws a KOL icon by its name.
+ * IconLoader: Draws a KOL icon by its name.
  *
  * @param {string}            name                 the icon
  * @param {number|string}     [size=16]            its width and height
@@ -59,7 +59,7 @@ const CUSTOM = Object.create(null)
 
 /**
  * Register a consumer's own SVGs with <IconLoader>. Call once at app boot with a Vite
- * glob of your icon folder — `import.meta.glob` is a compile-time, path-relative
+ * glob of your icon folder: `import.meta.glob` is a compile-time, path-relative
  * macro, so it must run in YOUR source, not in this package:
  *
  *   import { registerIcons } from '@kolkrabbi/kol-icons'
@@ -87,7 +87,7 @@ const resolveIcon = (name) => {
   if (set) {
     if (CUSTOM[name] && import.meta.env?.DEV && !overridden.has(name)) {
       overridden.add(name)
-      console.warn(`kol-icons: "${name}" is a DS glyph — the registered one is ignored (a registration never overrides a shipped name, 2026-10-24). Register it under another name if it is a different drawing.`)
+      console.warn(`kol-icons: "${name}" is a DS glyph, so the registered one is ignored (a registration never overrides a shipped name, 2026-10-24). Register it under another name if it is a different drawing.`)
     }
     return LOADED[set]?.[n]
   }

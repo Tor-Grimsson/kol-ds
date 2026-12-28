@@ -24,22 +24,22 @@ related:
 
 # Rail and overlay
 
-Two words for the surfaces at the edge of an app or over it (RailOverlay, kol-monitor 2026-10-17 — the user's
+Two words for the surfaces at the edge of an app or over it (RailOverlay, kol-monitor 2026-10-17, the user's
 ruling: *"rail and overlay"*). Drawer, shelf, panel and sheet are retired as names for them.
 
 | Word | What it is | Built from |
 |---|---|---|
-| **Rail** | Docked to an edge — left, right, top or bottom. It collapses and expands. Over the page (`mode="over"`, a scrim, focus trapped) or in the layout pushing it (`mode="push"`); `resizable` from the edge that faces the page. | `Rail` (was `ShellDrawer`); the nav rail, the Settings rail, a bottom edit rail |
+| **Rail** | Docked to an edge: left, right, top or bottom. It collapses and expands. Over the page (`mode="over"`, a scrim, focus trapped) or in the layout pushing it (`mode="push"`); `resizable` from the edge that faces the page. | `Rail` (was `ShellDrawer`); the nav rail, the Settings rail, a bottom edit rail |
 | **Overlay** | Floats over the page and closes. | `CommandOverlay` (⌘K), `Modal`, `FullscreenOverlay`, popovers, the media picker |
 
 **Panel** is not a surface: it is the body inside a rail or an overlay. A rail that covers the page instead of
 pushing it is a prop (`mode`), not a third word. `SettingsPanel`'s two presentations are one of each:
-`variant="drawer"` is a rail, `variant="overlay"` an overlay — the prop values are API and stay.
+`variant="drawer"` is a rail, `variant="overlay"` an overlay, the prop values are API and stay.
 
-`useDragResize` resizes a rail from any edge: `side` `left` · `right` · `top` · `bottom`, the size in
+`useDragResize` resizes a rail from any edge: `side` `left`, `right`, `top`, `bottom`, the size in
 `--<token>-w` (sides) or `--<token>-h` (top and bottom). On a top or bottom Rail the grab pill wakes on the y axis and travels along x (0.338.1).
 
-**The rail keys** (RailShortcutsAllFrames, 2026-11-04) are one rule in every frame that draws a nav rail — `AppShell` and `SiteLayout`, each through kol-component's `useRailKeys` with its own state:
+**The rail keys** (RailShortcutsAllFrames, 2026-11-04) are one rule in every frame that draws a nav rail, `AppShell` and `SiteLayout`, each through kol-component's `useRailKeys` with its own state:
 
 | Key | Does |
 |---|---|

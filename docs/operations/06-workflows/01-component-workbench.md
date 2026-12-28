@@ -14,12 +14,11 @@ aliases:
 related:
   - "[[02-workbench-tools|workbench tools]]"
   - "[[INDEX|workflows]]"
-  - "[[../02-workbench/INDEX|using the workbench]]"
 ---
 
 # The component workbench
 
-A separate dev environment whose only job is to **render your components outside the app**, one component — or one state of a component — at a time. Also called a *component explorer*. Storybook is the dominant example; it's a category, not one tool.
+A separate dev environment whose only job is to **render your components outside the app**, one component, or one state of a component, at a time. Also called a *component explorer*. Storybook is the dominant example; it's a category, not one tool.
 
 Instead of launching the app and clicking through to reach a state, you open the workbench and **every variant is already laid out and directly addressable**.
 
@@ -37,7 +36,7 @@ export const WithIcon  = () => <Button icon="check">Save</Button>
 
 You write stories next to the component. The collection becomes a browsable sidebar.
 
-**Why it's sticky — write once, reuse four ways.** The same set of stories simultaneously serves as:
+**Why it's sticky: write once, reuse four ways.** The same set of stories simultaneously serves as:
 
 1. the **dev surface** (build the component by building its states),
 2. the **docs** (browsable, always current),
@@ -46,30 +45,30 @@ You write stories next to the component. The collection becomes a browsable side
 
 ## Impact
 
-You build a component by building its stories — which **forces you to think in all states up front**, including the awkward ones (empty, error, very long text, loading) that are easy to forget when you only ever hit the happy path inside an app.
+You build a component by building its stories, which **forces you to think in all states up front**, including the awkward ones (empty, error, very long text, loading) that are easy to forget when you only ever hit the happy path inside an app.
 
 For a design system this fits especially well: a DS component's whole value is behaving correctly across **every state and prop combination, in isolation from any app context**.
 
 ## Job stack
 
-A workbench is a *stack*. You can adopt any slice — the lower rungs are the point, the upper ones are optional weight.
+A workbench is a *stack*. You can adopt any slice: the lower rungs are the point, the upper ones are optional weight.
 
 | Rung | Job | Notes |
 |---|---|---|
-| 1 | **Isolated rendering** | One component, one state, outside the app. The floor — every tool does this. |
+| 1 | **Isolated rendering** | One component, one state, outside the app. The floor: every tool does this. |
 | 2 | **Stories** | States as functions. The "write once, reuse four ways" hook. |
 | 3 | **Controls** | Auto-generated prop knobs from the component's props. Designer-facing; tweak props live, no code. |
 | 4 | **Addons** | a11y/axe per story, viewport/responsive, interaction replay (script click/type/assert). |
 | 5 | **Visual regression** | Screenshot every story per commit, flag pixel diffs. The "ship safely" end. |
 
-Which tool you pick is just **where on this stack it stops** — see [[02-workbench-tools|workbench tools]].
+Which tool you pick is just **where on this stack it stops**, see [[02-workbench-tools|workbench tools]].
 
 ## Stack fit
 
-Modern workbenches use **Vite** as the builder, so they reuse the existing Vite config. **Tailwind** works by importing the compiled CSS once in a global config file — every story picks it up.
+Modern workbenches use **Vite** as the builder, so they reuse the existing Vite config. **Tailwind** works by importing the compiled CSS once in a global config file: every story picks it up.
 
 ## Honest tradeoffs
 
 - A workbench is a **real dependency** with its own config, build, and upgrade burden.
-- It can feel **heavy for a small system** — which is why lighter Vite-native alternatives exist.
+- It can feel **heavy for a small system**, which is why lighter Vite-native alternatives exist.
 - Some teams skip a dedicated tool and **bake a component playground into a docs site** instead.

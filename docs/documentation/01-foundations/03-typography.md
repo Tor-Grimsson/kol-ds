@@ -3,7 +3,7 @@ title: Type classes
 type: reference
 status: active
 created: 2026-07-31
-updated: 2026-12-15
+updated: 2026-12-28
 description: The two families, and when to use which
 aliases:
   - type-classes
@@ -22,18 +22,18 @@ related:
   - "[[../04-compositions/26-kolbox-system|Kolbox style]]"
 ---
 
-# Type classes — the two families and when to use which
+# Type classes: the two families and when to use which
 
 Both Styles side by side, every value computed: [[19-styles|The two Styles]].
 
-Every piece of text in a KOL component uses a `kol-*` type class — never freestyle Tailwind sizing (`text-sm`, `text-[13px]`). The inventory splits on one fault line: **does the class carry a line-height?**
+Every piece of text in a KOL component uses a `kol-*` type class, never freestyle Tailwind sizing (`text-sm`, `text-[13px]`). The inventory splits on one fault line: **does the class carry a line-height?**
 
 ## Fault line
 
 | Family | Line-height | Use for |
 |---|---|---|
-| **Helper scale** `kol-helper-*` | `1` (none) | **Single-line chrome only**: menu rows, labels, chips, badges, value readouts, chevrons/affordance glyphs, label/value pairs. Text that wraps in a `line-height: 1` class sets solid — never give a helper class to anything that *can* wrap. |
-| **Line-height-bearing sets** `kol-mono-*`, `kol-sans-body-*`, `kol-sans-heading-*`, `kol-sans-display-*` | 12–26px / 100–160% | Anything that can run to more than one line: paragraphs, descriptions, notes, multi-word labels in narrow containers — and all headings/display type. |
+| **Helper scale** `kol-helper-*` | `1` (none) | **Single-line chrome only**: menu rows, labels, chips, badges, value readouts, chevrons/affordance glyphs, label/value pairs. Text that wraps in a `line-height: 1` class sets solid, never give a helper class to anything that *can* wrap. |
+| **Line-height-bearing sets** `kol-mono-*`, `kol-sans-body-*`, `kol-sans-heading-*`, `kol-sans-display-*` | 12–26px / 100–160% | Anything that can run to more than one line: paragraphs, descriptions, notes, multi-word labels in narrow containers, and all headings/display type. |
 
 The quick test: *can this string ever wrap?* Yes → line-height set. No (structurally single-line) → helper.
 
@@ -49,7 +49,7 @@ The Style is Default or Kolbox (`data-theme-variant="kolbox"`). A set that follo
 | `kol-mono-*`, `kol-mono-heading-*`, `kol-mono-display-*` | **yes** | JetBrains Mono | Inter |
 | `kol-sans-display-*`, `-heading-*`, `-body-*` | no | the font mode's face | the font mode's face |
 | `kol-sans-*` (the library's set: d, h, s, t, u, l) | no | the font mode's face (TG Rot) | the font mode's face (TG Rot) |
-| `kol-doc-*`, `kol-card-*` | **yes** for their mono roles; the sans ones (card title, doc heading) follow the font mode | JetBrains Mono | Inter |
+| `kol-doc-*`, `kol-eyebrow` | **yes** for their mono roles; the sans ones (doc heading) follow the font mode | JetBrains Mono | Inter |
 | `kol-app-*` | timecode and ruler **yes**, the rest Inter in both | Inter, mono for timecode and ruler | Inter |
 | `kol-reader-*` | no | Inter | Inter |
 | `kol-ui-title`, `-section`, `-label`, `-row`, `-help`, `-body`, `-document`, `-value`, `-meta` | **yes** | JetBrains Mono | Inter |
@@ -62,18 +62,18 @@ The sans sets follow the font mode (`data-font`, see the library's sans set belo
 
 ## Inventory
 
-### Role sets — `kol-doc-*` + `kol-card-*` (2026-07-28, `kol-type-roles.css`)
+### Role sets: `kol-doc-*` + `kol-eyebrow` (2026-07-28, `kol-type-roles.css`)
 
-Opt-in role families over the scales below — see [[07-doc-card-sets|the doc+card sets plan]].
-**Doc set** (12): `kol-doc-{eyebrow,heading,section-title,subsection-title,lede,body,code,code-inline,table,figure,caption,footer}` — doc-chrome ramp; the content-furniture roles (code/table/figure/caption/footer) are twin-selectored with `.kol-prose` bare tags (one rule, two entry points; prose code rules moved there, prose gains table/figure styling). Since 2026-11-14 the twins split on size and line height only: the `.kol-prose` half reads the [[15-type-ramp|type ramp]] per [[17-type-sets|type sets]] (code block 14/20, inline code 12, table 14/20, table head 10/10, caption 12/16, footer 10/13), the `.kol-doc-*` half keeps its own values.
-**Card set** (6): `kol-card-{title,kicker,meta,excerpt,value,tag}` — the shared card text ramp (mono voice, compact titles, clamp knob `--kol-card-excerpt-lines`).
-Head roles are deliberately NOT twinned with prose — the editorial `.kol-prose-*` head family stays its own scale.
+Opt-in role families over the scales below, see [[07-doc-card-sets|the doc+card sets plan]].
+**Doc set** (11): `kol-doc-{eyebrow,heading,section-title,subsection-title,lede,body,code,code-inline,table,figure,caption}`: doc-chrome ramp; the content-furniture roles (code/table/figure/caption/footer) are twin-selectored with `.kol-prose` bare tags (one rule, two entry points; prose code rules moved there, prose gains table/figure styling). Since 2026-11-14 the twins split on size and line height only: the `.kol-prose` half reads the [[15-type-ramp|type ramp]] per [[17-type-sets|type sets]] (code block 14/20, inline code 12, table 14/20, table head 10/10, caption 12/16, footer 10/13), the `.kol-doc-*` half keeps its own values.
+**Card set**: `kol-eyebrow`, the mono overline. The other card roles, `kol-card-{title,meta,excerpt,value,tag}`, and `kol-doc-footer` left 2026-12-28: nothing used them ([[../../operations/01-release/04-retirements|retirements]]).
+Head roles are deliberately NOT twinned with prose: the editorial `.kol-prose-*` head family stays its own scale.
 **Prose on the ramp** (2026-11-14): every `.kol-prose` and `.kol-prose-*` size and line height is a `--kol-ramp-*` token, the step per role from [[17-type-sets|type sets]] on the [[15-type-ramp|type ramp]]. Body and list 16/24, lede 24/34, label 12/16, tagline 14/18, quote 24/32, cite 12/16; h2 32/36, h3 24/32, h4 20/30, h5 and h6 16/24. Responsive at 768: display 56/56 then 80/76, display-md 48/50 then 64/64, title 48/50 then 56/56. `h1` keeps heading-01's breakpoints: 48/50, 56/56 from 768, 64/64 from 1280. The `--kol-text-*` tokens are unchanged; the prose rules no longer read them.
-**Sheet** — `.kol-sheet` (2026-10-24, `kol-typography.css`): the DOCUMENT voice beside the editorial prose — kol-atlas's Research-Spec carried class for class: 16/24 body on a 724 edge, h1 36/40, h2 24/32 and h3 18/24 with hairlines (every size and line height a ramp token since 2026-11-14, per [[17-type-sets|type sets]]; the half-pixel sizes moved to their steps) and the `why` aside, `when` / `dw` meta lines with a `k` key, `note`, `tb` item text, footnotes, `term`s, the `media` figure grid, `tablewrap` plain and `kv`, `totalbar`, the `ol` outline and `proj`, the numbered margin. Its four tokens map onto KOL's (ink · fg-64 · fg-12 · fg-04 · accent-primary · ui-error), the sub-class names stay the spec's so an atlas document renders unchanged. Shown on itself at `apps/site-hub` › Research › Sheet.
-**Markdown modes** (kol-theme 0.262.0, `kol-markdown.css`; plan-2026-12-06-folio-home W3.1): the five markdown text-style sets as one element sheet and five modes. `data-markdown="article|site|research|folio|workshop"` on a container sets `--kol-md-<role>-{font,weight,size,lh,ls,tt}`; h1 to h6, p, li, blockquote, cite, code, pre, td, th, figcaption and the footnote read them, and every role is `.kol-md-<role>` inside the container. Values are Figma's `markdown-sets/<set>/<style>` (116 styles): ramp steps as `var(--kol-ramp-<step>)` (docs [[15-type-ramp|type ramp]], § Ramp tokens, § Reading styles), the stored value where a style is bound to nothing, families from the `--kol-font-family-*` tokens. `.kol-prose`, `.kol-sheet`'s type, `.kol-reader-*` and `.kol-doc-*` keep their own rules until their retirement ([[../../operations/01-release/04-retirements|retirements]]); where one root carries both, the mode is later in the cascade and wins on type. The folio mode's sizes and line heights are multiplied by `--kol-md-scale` (1 unless set; folio's text-size setting sets it as size / 16); `data-family="mono"` on the container sets the running text (body, li, quote, td) in mono; a link inside a mode takes the mode's `--kol-md-link-deco` (W3.2).
+**Sheet** (`.kol-sheet` (2026-10-24, `kol-typography.css`): the DOCUMENT voice beside the editorial prose) kol-atlas's Research-Spec carried class for class: 16/24 body on a 724 edge, h1 36/40, h2 24/32 and h3 18/24 with hairlines (every size and line height a ramp token since 2026-11-14, per [[17-type-sets|type sets]]; the half-pixel sizes moved to their steps) and the `why` aside, `when` / `dw` meta lines with a `k` key, `note`, `tb` item text, footnotes, `term`s, the `media` figure grid, `tablewrap` plain and `kv`, `totalbar`, the `ol` outline and `proj`, the numbered margin. Its four tokens map onto KOL's (ink, fg-64, fg-12, fg-04, accent-primary, ui-error), the sub-class names stay the spec's so an atlas document renders unchanged. Shown on itself at `apps/site-hub` › Research › Sheet.
+**Markdown modes** (kol-theme 0.262.0, `kol-markdown.css`; plan-2026-12-06-folio-home W3.1): the markdown text-style sets as one element sheet and its modes. `data-markdown="article|research|docs"` on a container sets `--kol-md-<role>-{font,weight,size,lh,ls,tt}`; h1 to h6, p, li, blockquote, cite, code, pre, td, th, figcaption and the footnote read them, and every role is `.kol-md-<role>` inside the container. Values are Figma's `markdown-sets/<set>/<style>` (116 styles): ramp steps as `var(--kol-ramp-<step>)` (docs [[15-type-ramp|type ramp]], § Ramp tokens, § Reading styles), the stored value where a style is bound to nothing, families from the `--kol-font-family-*` tokens. `.kol-prose`, `.kol-sheet`'s type, `.kol-reader-*` and `.kol-doc-*` keep their own rules until their retirement ([[../../operations/01-release/04-retirements|retirements]]); where one root carries both, the mode is later in the cascade and wins on type. The folio mode's sizes and line heights are multiplied by `--kol-md-scale` (1 unless set; folio's text-size setting sets it as size / 16); `data-family="mono"` on the container sets the running text (body, li, quote, td) in mono; a link inside a mode takes the mode's `--kol-md-link-deco` (W3.2).
 
 
-### Helper scale — the Style's label face (mono on Default), weight 500, `line-height: 1`, letter-spaced
+### Helper scale: the Style's label face (mono on Default), weight 500, `line-height: 1`, letter-spaced
 
 | Class | Size | Letter-spacing |
 |---|---|---|
@@ -86,27 +86,27 @@ Head roles are deliberately NOT twinned with prose — the editorial `.kol-prose
 
 Since 2026-11-15 each helper reads its [[15-type-ramp|type ramp]] Utility step (8 U10, 10 U8, 12 U6, 14 U5, 16 U4, 20 U2), each mono class its step (8 T10, 10 L8, 12 L6, 14 L5, 16 L4, 20 L2), and the table cells `.kol-table-cell-title` and `-text` read L6 12/16. Since 2026-12-15 (plan-2026-12-15-metric-on-kolbox 2.3) the two cells take Kolbox's ui text: L6 stays the fallback, the head reads `--kol-ui-label-text`, the label weight and `--kol-ui-meta-ink`, the cell the list row weight.
 
-Beyond the missing leading, helpers differ from mono in **weight (500 vs 400)** and **letter-spacing** — they're labels, not copy.
+Beyond the missing leading, helpers differ from mono in **weight (500 vs 400)** and **letter-spacing**: they're labels, not copy.
 
-**A CHIP TAKES THE LEADING AND REFUSES THE TRACKING (user finding 2026-08-01).** `Tag` and `Pill` were moved onto this ramp for its `line-height: 1` — a `sm` chip was inheriting the body's ~1.5 and standing twice its own height beside the rail rows — and they inherited `0.10em` with it. That tracking exists for **uppercase labels** at the smallest two stops; a tag renders an authored string (`#domain/design-system`) and at that tracking it reads as a spaced-out caption. `.kol-tag` and `.pill-{sm,md,lg}` now declare `letter-spacing: normal`.
+**A CHIP TAKES THE LEADING AND REFUSES THE TRACKING (user finding 2026-08-01).** `Tag` and `Pill` were moved onto this ramp for its `line-height: 1`, a `sm` chip was inheriting the body's ~1.5 and standing twice its own height beside the rail rows, and they inherited `0.10em` with it. That tracking exists for **uppercase labels** at the smallest two stops; a tag renders an authored string (`#domain/design-system`) and at that tracking it reads as a spaced-out caption. `.kol-tag` and `.pill-{sm,md,lg}` now declare `letter-spacing: normal`.
 
-**The general rule this makes explicit:** adopting a ramp for ONE of its properties adopts all of them. If only the leading is wanted, the component's own rule says so — at the component, not by forking the ramp.
+**The general rule this makes explicit:** adopting a ramp for ONE of its properties adopts all of them. If only the leading is wanted, the component's own rule says so, at the component, not by forking the ramp.
 
 ### The mono family is VARIABLE (2026-08-01)
 
-JetBrains Mono ships as **two** `@font-face` rules — roman and italic, each `font-weight: 100 800` — not seven static cuts. Any weight is a number, not a new file.
+JetBrains Mono ships as **two** `@font-face` rules (roman and italic, each `font-weight: 100 800`) not seven static cuts. Any weight is a number, not a new file.
 
 | | Before | After |
 |---|---|---|
 | Files | 7 static woff2 | 2 variable woff2 |
 | Payload | 1024 kb | **151 kb** |
-| Weights | 300 · 400 · 500 · 600 | every value 100–800 |
+| Weights | 300, 400, 500, 600 | every value 100–800 |
 
-**Why it changed.** The rail needed a Page weight lighter than its Chapter, and the lightest cut in the folder was 300. Measured on the H stem at the 14 stop: 400→500 is 1.26→1.39 device px, 300→500 is 1.11→1.39 — a **0.28** difference, applied and correct in the cascade and completely invisible. Reaching a weight that reads meant shipping another static, and the next question would have meant another one. The axis removes the question.
+**Why it changed.** The rail needed a Page weight lighter than its Chapter, and the lightest cut in the folder was 300. Measured on the H stem at the 14 stop: 400→500 is 1.26→1.39 device px, 300→500 is 1.11→1.39, a **0.28** difference, applied and correct in the cascade and completely invisible. Reaching a weight that reads meant shipping another static, and the next question would have meant another one. The axis removes the question.
 
-**The pair that reads** (user ruling, after five attempts): `100` = 0.70 against `700` = 1.75 — **150%**, both ends of the usable axis. Everything narrower failed: 400/500, 300/500 and 200/500 all applied correctly and none of them looked like hierarchy.
+**The pair that reads** (user ruling, after five attempts): `100` = 0.70 against `700` = 1.75, **150%**, both ends of the usable axis. Everything narrower failed: 400/500, 300/500 and 200/500 all applied correctly and none of them looked like hierarchy.
 
-### Mono scale — the Style's text face (mono on Default), weight 400, with leading
+### Mono scale: the Style's text face (mono on Default), weight 400, with leading
 
 | Class | Size / LH |
 |---|---|
@@ -116,9 +116,9 @@ JetBrains Mono ships as **two** `@font-face` rules — roman and italic, each `f
 | `kol-mono-14` | 14 / 18px |
 | `kol-mono-16` | 16 / 21px |
 | `kol-mono-20` | 20 / 26px |
-| `kol-mono-heading-03` · `kol-mono-display-03` · `kol-mono-display-02` | 32 / 110% · display-03 · display-02 tokens / 100% — **weight 500**, the app tier's masthead voice (was `PageHeader voice="mono"`, 2026-08-27 — retired 2026-10-18, PageHeader is one sans header) |
+| `kol-mono-heading-03`, `kol-mono-display-03`, `kol-mono-display-02` | 32 / 110%, display-03, display-02 tokens / 100% (**weight 500**, the app tier's masthead voice (was `PageHeader voice="mono"`, 2026-08-27) retired 2026-10-18, PageHeader is one sans header) |
 
-### Sans sets — tokens, with leading
+### Sans sets: tokens, with leading
 
 | Class | Size (desktop base) | LH | Family / weight |
 |---|---|---|---|
@@ -127,7 +127,7 @@ JetBrains Mono ships as **two** `@font-face` rules — roman and italic, each `f
 | `kol-sans-heading-03/04/05` | 32 / 24 / 20px | 120/120/125% | sans-set 500 |
 | `kol-sans-body-01/02/03` | 16 / 14 / 12px | 160/160/150% | sans 400 |
 
-(`heading-06` token exists; class deferred until a consumer needs it. Sizes step up at the responsive breakpoints — see `kol-typography.css`. `display-01` reads `--kol-text-display-01` (56, from 768 80, from 1280 96); kol-theme 0.250.0 had stepped it down the ramp for Special Gothic, and the TG Rot default put it back.)
+(`heading-06` token exists; class deferred until a consumer needs it. Sizes step up at the responsive breakpoints, see `kol-typography.css`. `display-01` reads `--kol-text-display-01` (56, from 768 80, from 1280 96); kol-theme 0.250.0 had stepped it down the ramp for Special Gothic, and the TG Rot default put it back.)
 
 **The families (plan-2026-12-03-font-modes-tg-rot-default W1, unpublished):** `sans`, `float` and `sans-neutral` are Inter; `sans-narrow`, `sans-compact` and `sans-tight` are TG Rot (`/fonts/tg-typefaces/TGRotVF.ttf`, width 64 to 172, weight 100 to 900), each the one variable file pinned to the width measured to set as wide as the Right Grotesk cut it replaces (87.4%, 112.6%, 64%); the Tight face starts at weight 672, so a class's 500 draws with Right Grotesk Tight Medium's stem, and the Narrow face lifts a 600 to 700 ([[15-type-ramp|type ramp § TG Rot]]); `sans-set` (`sans-gothic` until 2026-12-05, now its alias) is the whole TG Rot at its default width (Special Gothic until 2026-12-04; it follows the font mode); `mono` is JetBrains Mono. From kol-theme 0.250.0 to this change the three slot tokens named Special Gothic. Right Grotesk, the display face until then, is on the retirement ledger with an opt-in alias file, `kol-typography-right-grotesk.css`, until 2027-01-02 ([[../../operations/01-release/04-retirements|retirements]]).
 
@@ -135,7 +135,7 @@ JetBrains Mono ships as **two** `@font-face` rules — roman and italic, each `f
 
 **The font modes (plan-2026-12-03-font-modes-tg-rot-default W2, `kol-typography-modes.css`, unpublished):** `data-font` on the root, beside `data-theme` and `data-accent`, swaps the family tokens to another column of the Figma library's `kol-typography` collection, row for row: `special-gothic` (the slot on Special Gothic pinned at 75, 81.7 and 75, Tight drawn at weight 400), `inter` and `malromur` (`jetbrains-mono` retired 2026-12-15) (every `sans*` token that one font). No attribute is TG Rot. `sans-set`, the library's sans set, takes the mode's whole font (Special Gothic, Inter, JetBrains Mono, TG Malromur). `mono` and `float` do not change. Since W5.2 of plan-2026-12-04-type-in-figma-one-ramp-one-specimen a mode also sets the sizes its wider font needs, from the ramp: `--kol-text-display-01` in `special-gothic`, `inter` and `malromur` (`jetbrains-mono` retired 2026-12-15), and the top bar wordmark below 768 in `inter` (U3), `jetbrains-mono` (U2) and `malromur` (U1). **Tracking:** every type class whose family a mode switches and that sets a letter spacing reads its size's `--kol-tracking-<size>` on top of its own value, `calc(<own em> + var(--kol-tracking-<size>, 0px))`: `.kol-prose` and its `p`, `h6`, `blockquote p` and `blockquote cite`, `.kol-prose-display`, `-display-md`, `-title`, `-lede`, `-tagline`, `.kol-doc-lede` and `.kol-doc-body`. The token is 0 outside `inter`, so the default sets as before. Not reading it: mono and float classes (no mode switches them), `.kol-sheet` (a verbatim port), `.kol-ui-*` (they read `--kol-ui-text-ls`), and the slot classes `kol-sans-display-*` and `kol-sans-heading-*`, which set no letter spacing. The columns, the faces and what each mode was measured to do are in [[15-type-ramp|type ramp § Font modes]].
 
-### The library's sans set — the mode's font on the ramp (2026-12-03, `kol-type-sans-classes.css`; `kol-type-sans-gothic-classes.css` until 2026-12-05, that path now imports it)
+### The library's sans set: the mode's font on the ramp (2026-12-03, `kol-type-sans-classes.css`; `kol-type-sans-gothic-classes.css` until 2026-12-05, that path now imports it)
 
 One class per text style of the Figma library's `sans` set: `sans/D1` is `.kol-sans-d1`, through `d6`, `h1` to `h6`,
 `t1` to `t12`, `u1` to `u12` and `l1` to `l12` (48). Each reads `--kol-font-family-sans-set` (TG Rot by default, each
@@ -144,26 +144,23 @@ font mode's own font under `data-font`; Special Gothic in every mode until 2026-
 Medium weight mode is a weight utility on the same class. The styles, one row each:
 [[15-type-ramp|type ramp § The Special Gothic test]].
 
-### App roles — Inter + mono, fixed sizes (float-everything W0.6, 2026-11-04, `kol-type-app-classes.css`)
+### App roles: Inter + mono, fixed sizes (float-everything W0.6, 2026-11-04, `kol-type-app-classes.css`)
 
-The app's twelve voices, carried from the float exploration (style-float--kol-ds-ui, W2.0 row 2). They were the float style's `kol-float-*` roles on `--kol-font-family-float` until the float fold (2026-12-04); the old classes and the old family token are aliases until 2027-01-03 (`kol-type-float-classes.css` imports this file). The family is `--kol-font-family-sans`, Inter by default, so a font mode reaches these roles too. Sizes are fixed: an app role is a control-sized voice, not a fluid one. Figma still names them `roles/float/<role>`.
+The app's voices, carried from the float exploration (style-float--kol-ds-ui, W2.0 row 2). They were the float style's `kol-float-*` roles on `--kol-font-family-float` until the float fold (2026-12-04); the old classes and the old family token are aliases until 2027-01-03 (`kol-type-float-classes.css` imports this file). The family is `--kol-font-family-sans`, Inter by default, so a font mode reaches these roles too. Sizes are fixed: an app role is a control-sized voice, not a fluid one. Figma still names them `roles/float/<role>`.
 
-| Class | Size / weight / LH · tracking | Use |
+| Class | Size / weight / LH, tracking | Use |
 |---|---|---|
-| `kol-app-display` | 116 / 400 / 110 · −7 | the scene title on the canvas |
-| `kol-app-editorial` | 76 / 300 / 84 · −4.8 | the scene subtitle |
-| `kol-app-sheet` | 38 / 500 / 44 · −1.2 | a sheet's display line |
-| `kol-app-section` | 24 / 500 / 32 | a section heading |
-| `kol-app-window` | 18 / 500 / 24 | a window's title line |
-| `kol-app-body-lg` | 16 / 400 / 24 | artwork body |
+| `kol-app-sheet` | 38 / 500 / 44, −1.2 | a sheet's display line |
 | `kol-app-body` | 14 / 400 / 22 | description |
 | `kol-app-panel` | 13 / 500 / 18 | panel titles, control labels |
 | `kol-app-hint` | 12 / 400 / 18 | hints, tooltips |
 | `kol-app-label` | 11 / 400 / 16 | supporting labels |
-| `kol-app-timecode` | 12 / 400 / 18 · mono | timecode, technical readouts |
-| `kol-app-ruler` | 10 / 400 / 14 · mono | metadata, rulers |
+| `kol-app-timecode` | 12 / 400 / 18, mono | timecode, technical readouts |
+| `kol-app-ruler` | 10 / 400 / 14, mono | metadata, rulers |
 
-### UI roles — a type set a theme can carry (plan-2026-11-18-kolbox-system W31.2, 2026-11-18; variables 2026-12-05, `kol-type-ui-classes.css`)
+Five of the twelve, `kol-app-{display,editorial,section,window,body-lg}`, left 2026-12-28: nothing used them.
+
+### UI roles: a type set a theme can carry (plan-2026-11-18-kolbox-system W31.2, 2026-11-18; variables 2026-12-05, `kol-type-ui-classes.css`)
 
 | Class | Base: size / weight / LH | Size, LH | Weight | Family | kolbox | Use |
 |---|---|---|---|---|---|---|
@@ -199,7 +196,7 @@ The app's twelve voices, carried from the float exploration (style-float--kol-ds
 
 The families are the theme's own, as kolbox reads them. Sizes are fixed. The classes are for text that is not a control; a control sets its type in its own rule, reading these variables where it draws a role.
 
-### Hardware roles — a rack panel's own dense text (plan-2026-12-09-fxr-forks-home 4.2, 2026-12-09, `kol-type-ui-classes.css`)
+### Hardware roles: a rack panel's own dense text (plan-2026-12-09-fxr-forks-home 4.2, 2026-12-09, `kol-type-ui-classes.css`)
 
 | Class | Default: size / weight / LH | Family | kolbox | Use |
 |---|---|---|---|---|
@@ -210,7 +207,7 @@ The families are the theme's own, as kolbox reads them. Sizes are fixed. The cla
 
 Each class reads `--kol-hw-<role>-font`, `-text`, `-text-lh`, `-weight` and `-text-ls`, set once per skin; Default's are the steps kol-hardware named by hand before, so Default did not move. `--kol-hw-scope-font` is the same for a canvas, as one font shorthand. Kolbox's sans 11 and line height 1 are not yet measured. The panel's colours (`--kol-ctl-hw-*`, `--kol-ctl-led-*`) are hardware's in both skins.
 
-### Folio roles — the sans face, fixed sizes, a sized prose (Folio migration batch 0, 2026-11-22, `kol-type-reader-classes.css`)
+### Folio roles: the sans face, fixed sizes, a sized prose (Folio migration batch 0, 2026-11-22, `kol-type-reader-classes.css`)
 
 The folio look's fifteen voices and its reading text, carried value for value from apps/folio's own family (`src/folio/reader.css`, where they were `kol-reader-*`), as the kolbox roles were. The face is the sans, `--kol-font-family-sans` (the float style's Inter until 2026-12-04); the prose's mono switch is `--kol-font-family-mono`. Sizes are fixed except the prose, which the viewer sizes with `--kol-reader-prose-size` (16 when unset) and whose inner steps are in em. A `variant="folio"` control sets its type in its own rule at these values; the classes are for text that is not a control. apps/folio and apps/style import the file a second time unlayered, as the old copy was, until the part batches drop the font utilities it outranks there.
 
@@ -233,11 +230,11 @@ The folio look's fifteen voices and its reading text, carried value for value fr
 | `kol-reader-label` | 10 / 600 / 1.21, +1.1, capitals | kickers and column heads |
 | `kol-reader-prose` | `--kol-reader-prose-size` / 400 / 1.65 (mono 1.6 with `data-family="mono"`) | the reading text; h2 1.75em, h3 1.25em, h4 0.625em capitals, quote 1.25em, table 0.875em, th 10 capitals, pre 0.9em |
 
-### Display — one face, since theme 0.59.0
+### Display: one face, since theme 0.59.0
 
-The display ramp is **TG Rot Condensed (width 64), weight 700 (`--kol-text-display-weight`), no tracking**, 01 → 04 (DisplayTightRamp, user ruling 2026-08-27: *"the lg is correct, MORE correct than the numbered ramp … make 01 and 02 tight 500, replace the lg and retire lg … so we only have one system"*). Before 0.59.0 the ramp was Narrow and the Tight cut lived in a second, size-named system lobbied from the website's elder type. Case is a role — `uppercase` at the call site, `headlineCase="upper"` on `SectionText` — not a transform on the class.
+The display ramp is **TG Rot Condensed (width 64), weight 700 (`--kol-text-display-weight`), no tracking**, 01 → 04 (DisplayTightRamp, user ruling 2026-08-27: *"the lg is correct, MORE correct than the numbered ramp … make 01 and 02 tight 500, replace the lg and retire lg … so we only have one system"*). Before 0.59.0 the ramp was Narrow and the Tight cut lived in a second, size-named system lobbied from the website's elder type. Case is a role (`uppercase` at the call site, `headlineCase="upper"` on `SectionText`) not a transform on the class.
 
-**Retired — the elder display voice.** Four aliases, each on the retirement clock ([[../../operations/01-release/04-retirements|retirements]]); they keep the uppercase their contract baked in, the swap adds `uppercase`:
+**Retired: the elder display voice.** Four aliases, each on the retirement clock ([[../../operations/01-release/04-retirements|retirements]]); they keep the uppercase their contract baked in, the swap adds `uppercase`:
 
 | Elder class | Swap to |
 |---|---|
@@ -295,9 +292,9 @@ find ~/dev/projects/kol-*/ \( -name node_modules -o -name _local -o -name dist -
 
 ## Casing
 
-**Casing is a property of the ROLE, not a law about strings (user ruling 2026-08-26 — the fourth time it was said).** Eyebrows, kickers and section labels are **uppercase by contract**: `SectionText` stamps `.kol-section-text-eyebrow` (`text-transform: uppercase`, theme ≥0.55.0) on every label it renders, whatever voice class rides beside it. Body copy, headlines, buttons, tags and chips render **as authored** — no transform, the call site writes the string in the case it should read.
+**Casing is a property of the ROLE, not a law about strings (user ruling 2026-08-26: the fourth time it was said).** Eyebrows, kickers and section labels are **uppercase by contract**: `SectionText` stamps `.kol-section-text-eyebrow` (`text-transform: uppercase`, theme ≥0.55.0) on every label it renders, whatever voice class rides beside it. Body copy, headlines, buttons, tags and chips render **as authored**, no transform, the call site writes the string in the case it should read.
 
-The earlier line — "no `text-transform`, ever" — was one call about button and tag strings written up as a law for every string, then quoted back at every eyebrow that should have been caps. It is retired. The older component comments that still cite it are true of body strings and nothing else.
+The earlier line: "no `text-transform`, ever", was one call about button and tag strings written up as a law for every string, then quoted back at every eyebrow that should have been caps. It is retired. The older component comments that still cite it are true of body strings and nothing else.
 
 ## Worked examples
 
@@ -307,16 +304,16 @@ The earlier line — "no `text-transform`, ever" — was one call about button a
 | Checkbox / Switch hint | `text-[10px]` | `kol-helper-10` | Inline single-line hint; keeps its `tracking-normal` de-emphasis override. |
 | Accordion chevron | `font-mono text-[18px]` | `kol-helper-16` | Affordance glyph; 18px sits between stops, took the tighter one. |
 | SideNav collapse button | `text-[14px] leading-none` | `kol-helper-14` | `leading-none` was hand-rolling what helper already is. |
-| AssetPlaceholder note | `text-[12px]` | `kol-helper-12` | "missing" — structurally single-line. |
+| AssetPlaceholder note | `text-[12px]` | `kol-helper-12` | "missing": structurally single-line. |
 | AssetPlaceholder label | `text-[12px]` | `kol-mono-12` | `category · name` **can wrap** in a narrow tile → the wrapping side of the fault line. |
 
 ## Enforcement
 
-`pnpm extract:docs` reports any component source using freestyle Tailwind type utilities (`text-xs…xl`, `text-[Npx]`, `font-sans/serif`) — currently clean. Each component page also lists its type classes in the **Type styles** row, mined from source.
+`pnpm extract:docs` reports any component source using freestyle Tailwind type utilities (`text-xs…xl`, `text-[Npx]`, `font-sans/serif`): currently clean. Each component page also lists its type classes in the **Type styles** row, mined from source.
 
 ## Prose color
 
-`.kol-prose` maps onto the kol-opacity **text roles**, not raw `fg-*` stops — body copy at `--kol-fg-body` (64), `em` climbs to `--kol-fg-strong` (80, italic), `strong` and all headings land on `--kol-fg-emphasis` (full ink); captions/cites sit at `--kol-fg-meta` (48). Edit the role token, every prose consumer follows. Raw stops remain only where a role has no business meaning (blockquote border `fg-32`, code wash `fg-04`).
+`.kol-prose` maps onto the kol-opacity **text roles**, not raw `fg-*` stops: body copy at `--kol-fg-body` (64), `em` climbs to `--kol-fg-strong` (80, italic), `strong` and all headings land on `--kol-fg-emphasis` (full ink); captions/cites sit at `--kol-fg-meta` (48). Edit the role token, every prose consumer follows. Raw stops remain only where a role has no business meaning (blockquote border `fg-32`, code wash `fg-04`).
 
 ## Prose wrapping
 

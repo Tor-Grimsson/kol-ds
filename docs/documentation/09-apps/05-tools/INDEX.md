@@ -3,7 +3,7 @@ title: Tools
 type: index
 status: active
 created: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-28
 description: Each tool package alone in a frame
 tags:
   - domain/compositions
@@ -16,7 +16,7 @@ related:
 
 # Tools
 
-Each tool package alone in a frame.
+Each tool package alone in a frame, as pages of the Layouts app.
 
 | Page | What it is for |
 |---|---|

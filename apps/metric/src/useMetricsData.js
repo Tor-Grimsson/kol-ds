@@ -2,27 +2,27 @@ import { useState, useEffect, useRef, useCallback } from 'react'
 import { RANGES } from '@kolkrabbi/kol-dashboards'
 
 export const SITE_FALLBACK = {
-  visitors: { today: '—', delta: 'loading...' },
-  pageviews: { today: '—', delta: '' },
-  session: { avg: '—', delta: '' },
-  bounce: { rate: '—', delta: '' },
+  visitors: { today: 'No data', delta: 'loading...' },
+  pageviews: { today: 'No data', delta: '' },
+  session: { avg: 'No data', delta: '' },
+  bounce: { rate: 'No data', delta: '' },
   dailyVisits: [],
-  totalVisitsMonth: '—',
+  totalVisitsMonth: 'No data',
   durationBuckets: [],
   topPages: [],
   topCountries: [],
   blogPosts: [],
   referrers: [],
   b2: null,
-  weeklyTraffic: { delta: '—', diff: '' },
+  weeklyTraffic: { delta: 'No data', diff: '' },
   devices: [],
   totalSessions: '0',
 }
 
 export const PROJECT_FALLBACK = {
-  components: '—', routes: '—', linesOfCode: '—', commits: '—',
-  packages: '—', cssFiles: '—', atoms: '—', molecules: '—',
-  sessionLogs: '—', docsFiles: '—', icons: '—', fonts: '—',
+  components: 'No data', routes: 'No data', linesOfCode: 'No data', commits: 'No data',
+  packages: 'No data', cssFiles: 'No data', atoms: 'No data', molecules: 'No data',
+  sessionLogs: 'No data', docsFiles: 'No data', icons: 'No data', fonts: 'No data',
 }
 
 export const SANITY_FALLBACK = {
@@ -34,7 +34,7 @@ export const SANITY_FALLBACK = {
 export const B2_FALLBACK = {
   totalBytes: 0,
   totalFiles: 0,
-  totalFormatted: '—',
+  totalFormatted: 'No data',
   bucketCount: 0,
   buckets: [],
 }

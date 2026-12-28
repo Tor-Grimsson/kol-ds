@@ -7,7 +7,7 @@ import LedToggle from '../switches/LedToggle.jsx'
 import { ModuleRow, ModuleJacks } from '../frames/ModuleLayout.jsx'
 
 /**
- * ModuleReverb — The body of the Reverb module. Multi-tap delay reverb 6HP
+ * ModuleReverb: The body of the Reverb module. Multi-tap delay reverb 6HP
  *
  * @param {*}        size
  * @param {*}        decay

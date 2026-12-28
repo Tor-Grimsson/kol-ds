@@ -1,17 +1,17 @@
 /**
- * hideLoaderApp — the app loader's other half (`loaderApp()` in `@kolkrabbi/kol-framework/vite` writes it into
+ * hideLoaderApp: the app loader's other half (`loaderApp()` in `@kolkrabbi/kol-framework/vite` writes it into
  * index.html). Call it once React has committed: two frames later the loader fades (240 ms, none under reduced
- * motion — the CSS drops the transition) and leaves the DOM. Safe to call when there is no loader.
+ * motion: the CSS drops the transition) and leaves the DOM. Safe to call when there is no loader.
  *
- * `minMs` (default 600, LoaderAppMinimumTime — kol-monitor, user ruling 2026-10-22) holds the loader at least
+ * `minMs` (default 600, LoaderAppMinimumTime: kol-monitor, user ruling 2026-10-22) holds the loader at least
  * that long from navigation start, which is when the static loader first paints: a fast load flashed the mark
  * for a blink, a slow one waits nothing extra. Reduced motion drops the fade, never the minimum. `minMs: 0` is
  * the old behaviour.
  *
- * THE INTRO (LoaderAppIntro, kol-fxr 2026-11-01 — the loader is the line): `loaderApp({ intro })` stamps `kol-intro`
+ * THE INTRO (LoaderAppIntro, kol-fxr 2026-11-01, the loader is the line): `loaderApp({ intro })` stamps `kol-intro`
  * on <html> before paint and the loader shows its ground only. A stage claims it (`claimIntro()`, GrowthLineStage
  * `intro`) and hides the loader on its own first frame; while it is stamped and unclaimed, `hideLoaderApp()` waits a
- * beat (600 ms) and, still unclaimed, ends the intro and goes the plain way — so an app calls it exactly as before.
+ * beat (600 ms) and, still unclaimed, ends the intro and goes the plain way, so an app calls it exactly as before.
  *
  * Lives in kol-component because the stage that claims it does (ARCHITECTURE §3, no reverse deps); kol-framework
  * re-exports all of it from `src/loaderApp.js`, its documented home.

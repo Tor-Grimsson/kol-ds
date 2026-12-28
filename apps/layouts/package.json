@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "description": "The Layouts app — the four frames (SiteLayout, AppShell, ShellLayout, WebsiteLayout), and under each every page type that fits it, live on VOYAGER's fixture (LayoutsAndWebsiteLayout, 2026-10-28); since 2026-12-05 also the apps folded in under their frame: site-hub at /site/hub, the studio, media and notes hubs at /app/studio, /app/media and /app/notes, search's extreme cases at /app/search, the rails reference at /rails. Never published.",
+  "description": "The Layouts app: the four frames (SiteLayout, AppShell, ShellLayout, WebsiteLayout), and under each every page type that fits it, live on VOYAGER's fixture (LayoutsAndWebsiteLayout, 2026-10-28); since 2026-12-05 also the apps folded in under their frame: site-hub at /site/hub, the studio, media and notes hubs at /app/studio, /app/media and /app/notes, search's extreme cases at /app/search, the rails reference at /rails; the screens no other app here opens at /views; since 2026-12-28 the tool pages at /tools/markdown, /tools/search, /tools/growth and /tools/catalog. Never published.",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
@@ -12,7 +12,6 @@
   "dependencies": {
     "@floating-ui/react": "^0.27.19",
     "@gsap/react": "^2.1.2",
-    "@kolkrabbi/kol-chess": "workspace:*",
     "@kolkrabbi/kol-component": "workspace:*",
     "@kolkrabbi/kol-content": "workspace:*",
     "@kolkrabbi/kol-dashboards": "workspace:*",
@@ -29,7 +28,6 @@
     "@kolkrabbi/kol-theme": "workspace:*",
     "@kolkrabbi/kol-workshop": "workspace:*",
     "@tailwindcss/vite": "^4.2.4",
-    "chess.js": "^1.4.0",
     "framer-motion": "^12.23.22",
     "gsap": "^3.13.0",
     "hls.js": "^1.6.15",
@@ -39,7 +37,8 @@
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-router-dom": "^7.14.2",
-    "tailwindcss": "^4.2.4"
+    "tailwindcss": "^4.2.4",
+    "workshop-fixture": "workspace:*"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^6.0.1",

@@ -4,7 +4,7 @@ import LabeledControl from '../molecules/LabeledControl.jsx'
 import { ModalDialog } from '../molecules/Modal.jsx'
 
 /**
- * ModalRollScopes — What Randomize all rolls. what Randomize all rolls (from kol-fxr's `labs/ModalRollScopes.jsx` and its second copy
+ * ModalRollScopes: What Randomize all rolls. what Randomize all rolls (from kol-fxr's `labs/ModalRollScopes.jsx` and its second copy
  * `params/RollScopesDialog.jsx`, one part, plan-2026-12-08-ds-owns-the-ui 3.2): a centred window 420 wide titled
  * "Randomize all rolls", one switch per scope and one for Effects, the note, Done.
  *

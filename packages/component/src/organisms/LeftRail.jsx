@@ -11,7 +11,7 @@ import { SwitcherTools } from './RailSwitcher.jsx'
 import {LabeledControlSection } from './SettingsPanel.jsx'
 
 /**
- * LeftRail — The Pages and Layers rail. kol-fxr's editor left rail (its Figma plan 7.1, 16.1), lifted 2026-12-09
+ * LeftRail: The Pages and Layers rail. kol-fxr's editor left rail (its Figma plan 7.1, 16.1), lifted 2026-12-09
  * (plan-2026-12-08-ds-owns-the-ui 3.2). The Rail shell with content in its slots; the editor's state arrives as props.
  *
  * variant editor: the file header (the title, and under it `place`, the folder the open file lives in or "Draft saved"
@@ -31,7 +31,8 @@ import {LabeledControlSection } from './SettingsPanel.jsx'
  *   listLabel: the Layers section's heading (default `Layers`); pagesLabel: the Pages section's (default `Pages`); Pages'
  *   search icon is drawn only with `onFind`. With no `onAddPage` and one page or none, no Pages section.
  *   sections [{ id, label, end, children }]: a screen whose own things are not Pages and Layers (a game's Moves,
- *   Variations and Games; a dashboard's sections) draws these `LabeledControlSection`s in their place, each foldable.
+ *   Variations and Games; a dashboard's sections) draws these `LabeledControlSection`s in their place, each foldable;
+ *   while `finding`, `find` takes their place too, and a section's own search icon is its `end`.
  * variant labs: the lab picker alone. rows: the catalog [{ key, icon, label, run, active, sub? }], a row with `sub`
  *   opens its list; onPick(row).
  */
@@ -70,7 +71,7 @@ function Document({
       header={<RailHeader docked size="sm" title={file} subtitle={<span data-file-place>{place}</span>} actions={onCollapse && <Tooltip label="Minimize UI" shortcut={shortcuts.minimize} triggerClassName="mt-1 mr-2 inline-flex"><Button iconOnly="panel-left" aria-label="Minimize UI" onClick={onCollapse} iconSize={16} /></Tooltip>} />}
     >
       <SwitcherTools items={inserts ? tools : []} value={tool} onSelect={(r) => onTool?.(tool === r.value ? null : r.value)} />
-      {tool === 'inserts' ? inserts : sections ? sections.map((sec) => (
+      {tool === 'inserts' ? inserts : sections && findSection ? findSection : sections ? sections.map((sec) => (
         <LabeledControlSection key={sec.id ?? sec.label} variant="editor" label={sec.label} collapsible end={sec.end}>{sec.children}</LabeledControlSection>
       )) : <>
       {finding ? findSection : pages.length > 1 ? <RailResizeSplit token={splitToken}>{pagesSection}{layersSection}</RailResizeSplit> : <>{pagesSection}{layersSection}</>}
@@ -153,7 +154,7 @@ function Pages({ label = 'Pages', pages, onAddPage, onMovePage, onFind }) {
 }
 
 /**
- * RailPill — The collapsed rail's pill. From kol-fxr's LeftRail.jsx (its plan-2026-11-19 C4.3), lifted with it: over the
+ * RailPill: The collapsed rail's pill. From kol-fxr's LeftRail.jsx (its plan-2026-11-19 C4.3), lifted with it: over the
  * canvas at its top left, on the one floating surface, 48 high as Figma's minimized UI draws it: the mark (the accent
  * tile at the lg control, 32), the file `name`, and the same panel icon the rail's header carries, which brings the rail
  * back (`onExpand`). With `onMark` (and `markRef`) the mark opens the main menu; `children` stack under it.

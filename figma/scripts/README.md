@@ -4,9 +4,9 @@ The KOL Figma library (`kol-ds-ui--library`, pkH8n7uJB7rIZltD92GtFk) mirrors the
 
 | Step | Command / file | What it does |
 |---|---|---|
-| 1 | `pnpm figma:manifest` | Writes `showcase/src/usage/figma-manifest.json`: every component the showcase lists, with tier, package, description, props, used-by, nested text styles and sets. |
+| 1 | `pnpm figma:manifest` | Writes `scripts/data/usage/figma-manifest.json`: every component a package exports, with tier, package, description, props, used-by and nested text styles. |
 | 2 | `figma/scripts/kol-card.js` | Card builder (paste into a `use_figma` call). Define `CARDS` and `TARGET` first: the target is the tier section's card row. It draws one card per master, with a labelled grid, props, used-by and the master itself under "Component". |
-| 3 | `figma/scripts/kol-sheet.js` | Foundations sheet builder. Define `SHEETS` first. Section titles follow `showcase/src/nav/page-sections.json`, and every swatch is bound to its variable or style. |
+| 3 | `figma/scripts/kol-sheet.js` | Foundations sheet builder. Define `SHEETS` first. Every swatch is bound to its variable or style. |
 
 ## The masters snapshot
 

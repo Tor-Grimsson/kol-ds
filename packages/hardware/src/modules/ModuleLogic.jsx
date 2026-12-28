@@ -3,7 +3,7 @@ import LabeledJack from '../indicators/LabeledJack.jsx'
 import { ModuleIconSelect } from './ModuleGeneratorsParts.jsx'
 
 /**
- * ModuleLogic — The body of the Logic module. The six gates (and, or, xor, not, nand, nor), the two inputs and the
+ * ModuleLogic: The body of the Logic module. The six gates (and, or, xor, not, nand, nor), the two inputs and the
  * output.
  *
  * @param {ElementType} jack  the consumer's wired jack (default the presentational `JackSocket`)

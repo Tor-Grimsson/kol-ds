@@ -29,7 +29,7 @@ function IconSelect({ value, onChange, items, columns = 2, iconComponent }) {
 }
 
 /**
- * ModuleFilter — The body of the Filter module. Video signal filter (LP/HP/BP/Notch) 6HP 3U. Cutoff + resonance with CV, type selector.
+ * ModuleFilter: The body of the Filter module. Video signal filter (LP/HP/BP/Notch) 6HP 3U. Cutoff + resonance with CV, type selector.
  *
  * @param {*}        mode
  * @param {*}        cutoff

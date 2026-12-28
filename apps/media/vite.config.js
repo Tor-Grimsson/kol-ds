@@ -17,7 +17,7 @@ export default defineConfig(({ command }) => ({
       '@kolkrabbi/kol-component > react-syntax-highlighter',
       '@kolkrabbi/kol-component > embla-carousel-react',
     ],
-    // kol-icons builds its map with import.meta.glob — prebundling it ships an EMPTY icon map
+    // kol-icons builds its map with import.meta.glob, prebundling it ships an EMPTY icon map
     exclude: ['@kolkrabbi/kol-icons', '@kolkrabbi/kol-identity'], // its set is an import.meta.glob, which pre-bundling empties (as metric's)
   },
 }))

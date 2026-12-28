@@ -1,0 +1,46 @@
+---
+aka: [TUI, CLI, Shell, Console, Command line]
+title: Terminal
+description: The command line in a window, and its parts.
+related: [Rail, CommandOverlay, ModalShell]
+source: packages/terminal/src/TerminalRail.jsx
+parts:
+  - TerminalRail
+  - TerminalHome
+  - TerminalEditor
+  - Box
+  - Tabs
+  - KeyBar
+  - Facts
+  - Actions
+  - TuiTable
+  - Meter
+  - Spark
+  - Banner
+  - Art
+examples:
+  - window
+  - home
+  - editor
+  - tabs
+  - facts
+  - table
+  - banner
+  - themes
+tags:
+  - domain/components
+---
+
+```jsx
+import { TerminalRail, toggleTerminal } from '@kolkrabbi/kol-terminal'
+import '@kolkrabbi/kol-terminal/kol-terminal.css'
+
+<Button onClick={() => toggleTerminal(true)}>Open the terminal</Button>
+<TerminalRail programs={programs} />
+```
+
+Mount one TerminalRail near the root of the app. It is a window in the middle of the screen: Option+L opens and closes it, and Escape stays with the shell. `runInTerminal('ls')` opens it and runs the line.
+
+`programs` adds commands of your own, each `(argv, io) => code`. A program draws its screen from the parts below with `io.view`.
+
+Every part takes its type and colours from the terminal around it. To draw one on a page, put it in `<div className="kol-terminal" data-variant="inline" data-open="true">`.

@@ -1,12 +1,12 @@
 /**
- * topic-tags.mjs — what a page is ABOUT, as tags (the showcase review W6, 2026-09-30).
+ * topic-tags.mjs: what a page is ABOUT, as tags (the showcase review W6, 2026-09-30).
  *
  * User: *"I've never seen any other tags than maybe 8 total … do we understand what tags are"* and
  * *"tags are always the same, never relating to the content, like hashtag consumer … how about
  * search query index"*. 208 showcase pages shared 35 tags; `domain/design-system` sat on 137 of them.
  *
  * A topic is a `domain/` leaf (the closed namespace set, docs-framework 03) matched on a page's own
- * words — its name, title and description. Narrow on purpose: a wrong tag is a wrong edge in the
+ * words: its name, title and description. Narrow on purpose: a wrong tag is a wrong edge in the
  * tag graph. Shared by sync-mdx-frontmatter (new component pages) and the W6 retag.
  */
 export const TOPICS = [

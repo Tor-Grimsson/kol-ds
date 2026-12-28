@@ -68,7 +68,8 @@ export function deskProgram(kind, about) {
       io.out(`${kind} cards. ${kind} <card> [word …] narrows by section title; ${kind} <card> --help lists them`)
       for (const n of names) {
         const title = (await read(n)).split('\n')[0].replace(/^#\s+/, '')
-        io.out(`  ${n.padEnd(12)}${title.replace(new RegExp(`^${n}\\s*[—-]\\s*`), '')}`)
+        const lead = title.startsWith(n) && /^\s*[—-]\s*/.exec(title.slice(n.length))
+        io.out(`  ${n.padEnd(12)}${lead ? title.slice(n.length + lead[0].length) : title}`)
       }
       return 0
     }

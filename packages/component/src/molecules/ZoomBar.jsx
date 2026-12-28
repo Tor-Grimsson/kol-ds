@@ -4,7 +4,7 @@ import ButtonBase from '../atoms/ButtonBase.jsx'
 const STEP = 'kol-helper-12 text-meta cursor-pointer select-none [--kol-press-hover-bg:transparent] [--kol-press-hover-fg:var(--kol-fg-96)]'
 
 /**
- * ZoomBar — The canvas zoom, in steps or typed. The canvas zoom, with a step down, a step up and a field to type it in, and your actions at the other end.
+ * ZoomBar: The canvas zoom, in steps or typed. The canvas zoom, with a step down, a step up and a field to type it in, and your actions at the other end.
  *
  * Type a percent and press Enter, or leave the field. What is no number goes back to the zoom it was.
  *

@@ -3,7 +3,7 @@ title: Component pages
 type: reference
 status: active
 created: 2026-12-13
-updated: 2026-12-15
+updated: 2026-12-28
 description: What a component page shows, and from where
 tags:
   - domain/showcase
@@ -19,7 +19,9 @@ related:
 
 ## Preview file
 
-A preview is `showcase/src/previews/<Name>.jsx`; the file name registers it (`showcase/src/lib/previews-registry.js`).
+The old showcase left the repo 2026-12-28 and is in `_local/retired/390-old-showcase/`, and nothing below runs except the two `extract` commands and `validate:preview-files`, which reads `apps/showcase` now.
+
+A preview was the old showcase's `previews/<Name>.jsx`; the file name registers it (the old showcase's `lib/previews-registry.js`).
 
 | Export | What it does |
 |---|---|
@@ -51,9 +53,9 @@ The card's Background column sets the ground behind the preview, Primary at firs
 | Part | Source |
 |---|---|
 | Preview card | its own preview; else its host's (`SHOWN_IN`) under a line naming the host; else no card, the page starts at Installation |
-| Nested components, Used by | `usage/composition-index.json` (`scripts/extract-composition.mjs`) plus the component's own source, read when the page opens |
+| Nested components, Used by | `usage/composition-index.json` (`scripts/extract-usage.mjs`) plus the component's own source, read when the page opens |
 | Nested icons, Nested text styles | the component's own source |
-| Tags | the component doc's frontmatter (`scripts/sync-mdx-frontmatter.mjs`); without one, its tier and function |
+| Tags | the component doc's frontmatter (written by the retired `sync-mdx-frontmatter.mjs`); without one, its tier and function |
 | Related (right rail) | `relatedOf` in `lib/component-page-parts.jsx`: what it nests, what uses it, then its family, up to eight |
 
 ## Listings
@@ -64,8 +66,7 @@ The sidebar and the Components index list only components with something to show
 
 | Command | Writes | Checked by |
 |---|---|---|
-| `pnpm picture:families` | `docs/documentation/03-components/_assets/families/<family>/<slug>--default.png` and `--kolbox.png`; fails on a preview that is empty or throws | by hand; `-- --url <showcase>` uses a running one, `-- --only A,B` retakes some |
 | `pnpm extract:families` | `docs/documentation/03-components/families/` | `validate:families` |
-| `pnpm extract:styles` | `showcase/src/usage/styles.json` and `docs/documentation/01-foundations/19-styles.md`, computed in Chrome | `validate:styles` |
+| `pnpm extract:styles` | `scripts/data/usage/styles.json` and `docs/documentation/01-foundations/19-styles.md`, computed in Chrome | `validate:styles` |
 
-Retake the pictures after preview changes, then run `pnpm extract:families`.
+The family pages' pictures were taken on the old showcase; nothing retakes them.

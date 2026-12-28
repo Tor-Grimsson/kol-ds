@@ -1,15 +1,15 @@
 /**
- * The expression engine — ONE compiler for every scope, expression module and animated value in
+ * The expression engine: ONE compiler for every scope, expression module and animated value in
  * the estate (signal engine, 2026-09-27). Before it there were four: kol-monitor's and kol-mirror's
  * `hooks/useExpressionValue.js`, the design editor's Oscilloscope (`loops/math/expression.js`) and
- * its modulation DSL (`params/expr.js`) — already drifted (monitor's helpers span [min, max],
+ * its modulation DSL (`params/expr.js`): already drifted (monitor's helpers span [min, max],
  * mirror's always started at 0), and two of them handed user text straight to `new Function`.
  *
- * SEMANTICS — monitor's, the newest: every helper spans the caller's [min, max], so `wave(t)` is
+ * SEMANTICS: monitor's, the newest: every helper spans the caller's [min, max], so `wave(t)` is
  * min…max. With min = 0 that is exactly mirror's and the editor's `0…max`; with min 0 max 1 it is
  * labs' normalized "animate any value". `sin`/`cos` stay raw (−1…1).
  *
- * SAFETY — the design editor's two gates, in front of the Function sink: math-only characters,
+ * SAFETY: the design editor's two gates, in front of the Function sink: math-only characters,
  * and an identifier allowlist (the helpers, `t f min max`, and the caller's bus names), so
  * `sin.constructor(…)` dies at the gate. Browser globals are shadowed inside the body. A compiled
  * fn never throws and never returns a non-finite value (last good value, labs behaviour).
@@ -101,11 +101,11 @@ export function compileExpression(expr, { bus = [] } = {}) {
 }
 
 /** A typed string is an expression (not a plain number) when it has any letter but `e`
- *  (so `1e3` stays a number) — the rule monitor's and mirror's slider boxes use. */
+ *  (so `1e3` stays a number): the rule monitor's and mirror's slider boxes use. */
 export const isExpression = (str) => /[a-df-zA-DF-Z]/.test(String(str))
 
 /**
- * Fit — the [min, max] a curve actually covers over a window, with 10% headroom on Y (labs /
+ * Fit: the [min, max] a curve actually covers over a window, with 10% headroom on Y (labs /
  * mirror's Fit button). Evaluates at min 0 max 100, the helpers' reference scale, so fitting the
  * view never feeds back into the curve.
  */

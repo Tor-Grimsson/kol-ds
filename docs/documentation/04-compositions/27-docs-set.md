@@ -3,7 +3,7 @@ title: Docs set
 type: reference
 status: active
 created: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-28
 description: The docs page and its text style
 aliases:
   - docs-set
@@ -11,11 +11,12 @@ aliases:
 sources:
   - packages/shell/src/ReaderPage.jsx
   - packages/shell/src/DocsRail.jsx
+  - packages/shell/src/DocsArticle.jsx
   - packages/shell/src/DocsCards.jsx
   - packages/framework/src/MarkdownBody.jsx
   - packages/theme/kol-markdown.css
   - packages/framework/src/markdownVariants.js
-  - showcase/src/sets/docs.jsx
+  - apps/docs/src/App.jsx
 tags:
   - domain/content
   - pattern/blocks
@@ -25,17 +26,20 @@ related:
   - "[[20-markdown-page|Markdown page]]"
   - "[[19-rails|Rails]]"
   - "[[28-article-set|Article set]]"
+  - "[[../10-products/08-docs/INDEX|Docs, the product]]"
+  - "[[29-chassis|Chassis]]"
 ---
 
 # Docs set
 
-One page, three pieces. The showcase draws it at `/sets/docs`.
+One page, three pieces. The station `apps/docs` draws it: `pnpm docs:dev`, port 5220, its pages the markdown files in `apps/docs/src/docs/<section>/<group>/`.
 
 | Piece | Part | Package |
 |---|---|---|
 | The page | `ReaderPage` | kol-shell |
 | The left rail | `DocsRail` | kol-shell |
 | The front page's cards | `DocsCards` | kol-shell |
+| An app's written page, whole | `DocsArticle` | kol-shell |
 | The top rail, search field, front page, Copy page | `DocsTopRail`, `DocsSearchField`, `DocsHome`, `DocsCopyPage` | kol-shell |
 | Callouts, a ```feature line (`featureOf`), in-app links in place | `MarkdownBody` | kol-framework |
 | The text style | `data-markdown="docs"` (`variant="docs"`) | kol-theme, kol-framework |
@@ -59,12 +63,15 @@ The parent is a flex column with a height. The page scrolls its own column.
 | `leftOpen` | Under 1024 the left rail is an Overlay: hidden while `false`, over the page on a scrim while `true`. Leave it out and the rail stays docked at every width |
 | `onLeftClose` | The Overlay asks to shut: a press on the scrim, or Escape |
 | `bare` | No reading column: `children` drawn as they are (a docs home of cards), the rails kept |
+| `ground` | The page's ground, see [Ground](#ground). On for `docs`, off for `article`. `false` when the app paints its own |
 | `crumbs` | Over the title, drawn as given: a breadcrumb `nav` of links |
 | `eyebrow`, `title`, `lede`, `meta` | The page head |
+| `top` | A bar over the text column only (`BrowserTopBar`). It ends where the right rail begins and stays while the text scrolls |
 | `source` | The markdown. Or pass `children` to draw the text yourself |
 | `toc` | `[{ id, label }]` for On this page |
 | `tocMode` | `list` (default, in the right rail) or `rail` (the tick rail) |
 | `aside` | More of the right rail, under On this page |
+| `railHeader` | The right rail's head, over what scrolls in it. Drawn only with the rail (`toc` or `aside`, from 1024) |
 | `prev`, `next` | `{ label, title, href, onClick }` for the foot |
 | `linkComponent` | A router's Link for `prev` and `next` |
 | `onHeading` | `(id) =>` a press in On this page. Default scrolls to it |
@@ -78,11 +85,46 @@ The parent is a flex column with a height. The page scrolls its own column.
 | `current` | The open page's `href` |
 | `linkComponent` | A router's Link |
 | `onPick` | A page row was pressed. Pass the Overlay's close |
-| `filterRef` | A ref onto the filter field, for a host that focuses it from its own search |
+| `filterRef` | A ref given `{ focus() }`, which opens find, for a host with its own search |
+| `commandKey` | ⌘K opens find too, on by default. `false` in an app whose ⌘K is its own |
 
-The filter takes focus on `/` and on ⌘K. A group is open when it holds the open page. A group's first page with `isIndex` reads Overview. The open page's row carries `aria-current="page"` and is scrolled into view when the page changes and when the Overlay opens.
+The search icon in the rail's head opens find in the place of the sections (`RailFind`), as ⌘F, `/` and ⌘K do. Enter goes to the lit page; Escape puts the sections back. A group is open when it holds the open page. A group's first page with `isIndex` reads Overview. The open page's row carries `aria-current="page"` and is scrolled into view when the page changes and when the Overlay opens.
 
 Under 1024 the host draws the key that opens the rail (fxr's top rail Menu key) and passes `leftOpen` and `onLeftClose` to `ReaderPage`.
+
+## DocsArticle
+
+How an app's written pages are kept and added is on [[../10-products/08-docs/01-overview|the Docs product]].
+
+An app's own written page, for an app with a few of them (chess's The bot, `kol-chess/docs/documentation/05-app/08-the-bot.md`, and Insights, `kol-chess/docs/documentation/05-app/07-insights.md`). It draws `CatalogFrame`, `BrowserTopBar` and `ReaderPage variant="article"`, and fills its parent's width at the window's height. The rail is a `LeftRail`: one root, the pages as its branches, the open page's chapters under it. A docs site of many pages is `ReaderPage` with `DocsRail`.
+
+| Prop | Use |
+|---|---|
+| `pages` | `[{ at, label, icon, href }]`. The pages that are not open are shut branches that go there. A row with `pages` in place of `href` is a folder, its pages under its name; `foldersOpen` says which start open |
+| `current` | The open page's `at` |
+| `onNavigate` | `(href) =>` the router's navigate |
+| `file`, `place`, `icon` | The rail's title and root (the app's name), the line under it (default `Docs`), the root's icon (default `book-open`) |
+| `crumbs` | The top bar's breadcrumb. The bar ends where the right rail begins |
+| `actions` | The page's action, at the right of On this page's head. With no chapters, or under 1024, at the top bar's right |
+| `title`, `lede` | The page head |
+| `byline`, `meta` | Over the reading time, and under it |
+| `children` | The text. Each `h2` with an `id` is a chapter, in the rail and in On this page. `headingLevels` adds other levels |
+| `leftOpen`, `onLeftOpenChange` | The left rail's state, when the app holds it. Left out, the page holds it, open at the start. Under 768 the rail opens from the top bar's Menu button whatever `leftOpen` says |
+| `rightOpen`, `onRightOpenChange` | The same for the right rail. Shut, `actions` stand at the top bar's right |
+| `railKeys` | `[` opens and shuts the left rail, `]` the right, through `useRailKeys`: not while typing, not with ⌘, ⌃ or ⌥, and not when that side has no rail. Default `false`: an app with keys of its own uses the four props above |
+| `foldersOpen` | The folders open until one is pressed: `'all'` (default), `'current'` (the one that holds the open page), `'none'`, or `(folder) => boolean`. A folder opened or shut by hand stays so while the page is mounted: an app that gives `DocsArticle` a `key` per page holds them itself |
+| `openFolders`, `onOpenFoldersChange` | The open folders as an array of their `at`s, when the app holds them; `(ats) =>` every open folder after a press |
+| `headingLevels` | The heading levels that are chapters. Default `[2]`. With `[2, 3]` the h3s stand indented under the h2s, in the rail and in On this page |
+| `renderRail` | `({ pages, current, headings }) =>` the app's own left rail in place of this one. A heading is `{ id, text, level, depth }`. Not used on `phone` |
+| `phone` | The page alone in one column (`PhonePage`), with a button at the title's right, always there, that opens a `PhoneWindowRail`: every page, the open one lit, a folder's pages under its name, then the page's chapters. No rail, no breadcrumb, `crumbs` and `actions` not drawn. Default false |
+
+The chess app's Docs uses `foldersOpen="current"`: its database how-tos are a folder, shut until one of them is the open page.
+
+```jsx
+<DocsArticle pages={DOCS} current={page.at} foldersOpen="current" railKeys headingLevels={[2, 3]} file="Chess" title={page.title} onNavigate={navigate}>
+```
+
+It reads the chapters and the reading time off the text, and again when the text changes. A heading that holds more than its name marks the name with `data-heading-text`.
 
 ## DocsCards
 
@@ -108,18 +150,31 @@ Under 1024 the right rail hides and On this page is one bar at the head of the c
 
 | Role | Face | Size / line |
 |---|---|---|
-| h1 | compact 500 | 32 / 40 |
-| h2 | compact 500 | 22 / 28 |
-| h3 | compact 500 | 17 / 24 |
-| h4 | sans 600 | 15 / 22 |
-| lede | sans 400 | 17 / 26 |
-| body, list | sans 400 | 15 / 24 |
-| code | mono 400 | 13 / 20 |
-| table head | mono 400 upper | 12 / 16 |
+| h1 | sans set 500 | 32 / 36 |
+| h2 | sans set 500 | 24 / 34 |
+| h3 | sans set 500 | 18 / 27 |
+| h4 | sans 600 | 16 / 24 |
+| lede | sans 400 | 18 / 27 |
+| body, list | sans 400 | 16 / 24 |
+| code block | mono 400 | 14 / 20 |
+| code in text | mono 400 | 12 / 12 |
+| table head | mono 400 upper | 12 / 18 |
 | table cell | sans 400 | 14 / 20 |
 | eyebrow | mono 400 upper | 11 / 16 |
 
+Sans set is Inter in the Kolbox style and TG Rot in the others. `SpecList` takes the table cell's size inside this set. Rail rows and On this page are the Chassis's control text, 11 / 16.
+
 The column is 760 wide. Text is the 80 ink, titles the full ink, labels the 64. A link is the text's ink over an accent rule. A set names its link, marker and quote colours with `--kol-md-link-ink`, `--kol-md-link-rule`, `--kol-md-marker` and `--kol-md-quote-rule`; a set that names none keeps the accent.
+
+## Ground
+
+The two grounds are the [[29-chassis|Chassis]]'s: the rails one tone, the page the canvas's.
+
+| Region | Token |
+|---|---|
+| Top rail, left rail, On this page rail | `--kol-surface-secondary` |
+| Page, On this page bar | `--kol-ui-canvas` |
+| Cards, fields and code blocks on the page | `--kol-surface-secondary` |
 
 ## Showcase classes
 

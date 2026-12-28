@@ -6,17 +6,17 @@ import MenuDropdown from './MenuDropdown.jsx'
 import OptionRow from './OptionRow.jsx'
 
 /**
- * FieldRow — One labelled field in a record. one labeled field row in a record surface (lobby: RecordManager).
+ * FieldRow: One labelled field in a record. one labeled field row in a record surface (lobby: RecordManager).
  * Label column left, control right; `type` picks the control:
  *
  *   text   → Input, with an optional hint line under it (the slug's derived URL)
- *   status → StatusChip — interactive Tag opening a listbox in place
+ *   status → StatusChip: interactive Tag opening a listbox in place
  *   select → MenuDropdown
  *   media  → thumbnail + hover-reveal remove ×; empty state offers onPick
  *   file   → filename as a removable Tag (chip taxonomy: interactive → Tag);
  *            empty state offers onPick
  *
- * All labels, option strings and values are authored at the call site — this
+ * All labels, option strings and values are authored at the call site: this
  * component bakes no copy and transforms no casing. Media/file `value` is
  * whatever object the consumer's picker returns; FieldRow reads only
  * `.thumb`/`.url` for the image and `.name` for the token, and hands the whole
@@ -147,7 +147,7 @@ export default function FieldRow({
   const readOnly = !onChange && (type === 'text' || type === 'status' || type === 'select')
   if (readOnly) {
     const opt = options.map((o) => (typeof o === 'object' ? o : { value: o, label: o })).find((o) => o.value === value)
-    control = <span className="kol-mono-12 text-body break-words">{opt?.label ?? value ?? '—'}</span>
+    control = <span className="kol-mono-12 text-body break-words">{opt?.label ?? value ?? 'None'}</span>
   } else if (type === 'text') {
     control = (
       <Input

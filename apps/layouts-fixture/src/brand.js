@@ -28,15 +28,15 @@ export const VOYAGER_BRAND = {
   },
   colors: {
     anchors: [
-      { token: '--client-accent-primary', resolvesTo: '--burgundy-500', value: '#850F36', use: 'The signature burgundy — marks, kickers, links' },
-      { token: '--client-accent-on-primary', resolvesTo: '--orange-50', value: '#F4E4DA', use: 'Cream — ink on burgundy, and the warm surface' },
+      { token: '--client-accent-primary', resolvesTo: '--burgundy-500', value: '#850F36', use: 'The signature burgundy: marks, kickers, links' },
+      { token: '--client-accent-on-primary', resolvesTo: '--orange-50', value: '#F4E4DA', use: 'Cream: ink on burgundy, and the warm surface' },
       { token: '--client-ink', resolvesTo: '--burgundy-900', value: '#2D121C', use: 'Ink' },
       { token: '--client-base', resolvesTo: '--grey-900', value: '#131316', use: 'The dark ground' },
     ],
   },
   ramps: [
-    ramp('grey', 'Greyscale', 900, 'The structural neutral — canvas and ink.', { 50: '#FCFBFB', 100: '#EBEBEB', 200: '#DBDBDB', 300: '#A3A3A4', 400: '#5B5B5D', 500: '#363639', 600: '#2E2E30', 700: '#242427', 800: '#1B1B1E', 900: '#131316' }),
-    ramp('burgundy', 'Burgundy', 500, 'The signature — anchored at 500.', { 50: '#FBEDF1', 100: '#F3D2DD', 200: '#E5A8BE', 300: '#D0759A', 400: '#B13E62', 500: '#850F36', 600: '#610A2F', 700: '#411F34', 800: '#301728', 900: '#2D121C' }),
+    ramp('grey', 'Greyscale', 900, 'The structural neutral: canvas and ink.', { 50: '#FCFBFB', 100: '#EBEBEB', 200: '#DBDBDB', 300: '#A3A3A4', 400: '#5B5B5D', 500: '#363639', 600: '#2E2E30', 700: '#242427', 800: '#1B1B1E', 900: '#131316' }),
+    ramp('burgundy', 'Burgundy', 500, 'The signature, anchored at 500.', { 50: '#FBEDF1', 100: '#F3D2DD', 200: '#E5A8BE', 300: '#D0759A', 400: '#B13E62', 500: '#850F36', 600: '#610A2F', 700: '#411F34', 800: '#301728', 900: '#2D121C' }),
     ramp('cream', 'Cream', 50, 'The warm surface; one stop.', { 50: '#F4E4DA' }),
   ],
   type: {
@@ -71,7 +71,7 @@ export const VOYAGER_BRAND = {
   timeline: TIMELINE.filter((t) => t.kind === 'milestone').map((t) => ({ date: String(t.year), title: t.title, note: t.notes })),
   book: {
     about: { lede: BIO.companyBio, blocks: [BIO.founderBio, { h: 'Small groups' }, 'No trip carries more than eight travellers. The routes are chosen for what a small group can do and a large one cannot.'] },
-    tone: { lede: 'Plain, specific, outdoors — say where, how long and how hard.', blocks: ['Voyager writes the way a guide briefs: the route, the distance, the weather window, what to bring. No superlatives; the landscape does that work.'] },
+    tone: { lede: 'Plain, specific, outdoors: say where, how long and how hard.', blocks: ['Voyager writes the way a guide briefs: the route, the distance, the weather window, what to bring. No superlatives; the landscape does that work.'] },
     color: { lede: 'Burgundy carries the identity; cream is the warm surface; greyscale carries the structure.' },
     typography: { lede: 'Right Grotesk for everything structural; Playfair italic for the one line that should sound like a person.' },
   },

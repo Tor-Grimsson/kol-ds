@@ -53,7 +53,7 @@ export function isSegment(key) {
 }
 
 /** Fold each folder's segment_*.ts files into one synthetic entry carrying the
- *  set's file count and total bytes — one row saying "231 segments, 340 MB". */
+ *  set's file count and total bytes: one row saying "231 segments, 340 MB". */
 export function groupSegments(files) {
   const bins = new Map()
   const out = []
@@ -72,7 +72,7 @@ export function groupSegments(files) {
   return out
 }
 
-/** The sibling <name>.png beside a video — the poster, so preload="none" stays honest. */
+/** The sibling <name>.png beside a video: the poster, so preload="none" stays honest. */
 export function posterFor(videoKey, keySet) {
   const stem = videoKey.slice(0, videoKey.lastIndexOf('.'))
   for (const ext of ['png', 'jpg', 'jpeg', 'webp']) {
@@ -96,7 +96,7 @@ function splitVariant(displayKey) {
   return { base: m[1] + ext, width }
 }
 
-/** Collapse resolution sets (name-566 / -1132 / -1700 / -2840) into one entry —
+/** Collapse resolution sets (name-566 / -1132 / -1700 / -2840) into one entry:
  *  the SMALLEST variant, carrying `variants` (ascending) and `totalSize`. */
 export function groupVariants(files) {
   const groups = new Map()

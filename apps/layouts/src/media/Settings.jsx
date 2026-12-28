@@ -70,7 +70,7 @@ export function useSettings({ client, media, view, setView, resetView }) {
     value: 'tags', label: 'TAGS', title: 'Tags', subtitle: `${tags.length} in ${media.bucket.label}`,
     content: (
       <div className="flex flex-col gap-2 max-w-[720px]">
-        {tags.length === 0 && <p className="kol-mono-12 text-fg-48">No tags yet — add them in Browse, in a file's preview.</p>}
+        {tags.length === 0 && <p className="kol-mono-12 text-fg-48">No tags yet. Add them in Browse, in a file's preview.</p>}
         {tags.map(([t, n]) => (
           <LabeledControl key={t} label={`#${t}`} hint={`${n} item${n === 1 ? '' : 's'}`} align="end">
             <span className="flex items-center gap-2">

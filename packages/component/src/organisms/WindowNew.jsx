@@ -6,7 +6,7 @@ import LabeledControl from '../molecules/LabeledControl.jsx'
 import { ModalDialog } from '../molecules/Modal.jsx'
 
 /**
- * WindowNew — The New file window. The New file window (kol-fxr plan 116, after Affinity's): the kinds down the left, the kind's sizes as
+ * WindowNew: The New file window. The New file window (kol-fxr plan 116, after Affinity's): the kinds down the left, the kind's sizes as
  * tiles in groups, and the picked size beside them to change before Create. A double-click on a tile, or Enter,
  * creates; Escape closes.
  *

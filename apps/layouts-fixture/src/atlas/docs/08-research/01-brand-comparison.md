@@ -29,13 +29,13 @@ The five answered the same questions: the idea behind the brand, who made the id
 
 Few brands write their idea down in one sentence. Two did, and in both cases the designer wrote it.
 
-> Where there is chaos, there must be structure. — [Bleed](https://bleed.com/work/sanity), on Sanity
+> Where there is chaos, there must be structure. [Bleed](https://bleed.com/work/sanity), on Sanity
 
-> A national museum with international appeal. — [Irma Boom](https://en.wikipedia.org/wiki/Irma_Boom), on the Rijksmuseum
+> A national museum with international appeal. [Irma Boom](https://en.wikipedia.org/wiki/Irma_Boom), on the Rijksmuseum
 
 Vercel has no sentence. Its idea is carried by what it leaves out: a monochrome palette, one triangle, no mascot. Its design studio [Basement](https://basement.studio/post/scaling-vercel-years-of-building-refining-and-elevating) put it as "Vercel is all about performance. Their brand had to match." Cloudflare has a mission, "help build a better Internet", and its agency's concept, ["boldly go"](https://allati.co/project/cloudflare-brand-refresh-2020), and the two do not say the same thing. Wieden+Kennedy's idea is its founder's maxims, typed on every page of its site.
 
-> The work comes first. Walk in stupid every morning. — [Dan Wieden](https://en.wikipedia.org/wiki/Dan_Wieden)
+> The work comes first. Walk in stupid every morning. [Dan Wieden](https://en.wikipedia.org/wiki/Dan_Wieden)
 
 ![[sanity-wordmark-construction.png|[Sanity](https://www.sanity.io/): the serif wordmark on its construction grid, by Bleed]]
 ![[rijksmuseum-2012-unveiling.jpg|[Rijksmuseum](https://www.rijksmuseum.nl/en): the wordmark unveiled on the façade, 2012]]
@@ -45,7 +45,7 @@ Vercel has no sentence. Its idea is carried by what it leaves out: a monochrome 
 
 Every identity change in the set followed a business event. Vercel [renamed from ZEIT](https://vercel.com/blog/zeit-is-now-vercel) when it raised its first big round in 2020. Sanity launched its identity on the day it launched a new product and announced funding, in May 2025, because the old name for what it sold no longer fit.
 
-> I think we're not a headless CMS. — [Magnus Hillestad](https://cmscritic.com/sanity-says-cmses-are-broken-is-its-content-operating-system-the-next-evolutionary-step), Sanity
+> I think we're not a headless CMS. [Magnus Hillestad](https://cmscritic.com/sanity-says-cmses-are-broken-is-its-content-operating-system-the-next-evolutionary-step), Sanity
 
 The Rijksmuseum needed an identity for its [2013 reopening](https://en.wikipedia.org/wiki/Rijksmuseum) after ten years closed. Cloudflare [flattened its logo in 2016](https://blog.cloudflare.com/time-for-an-update/) for a practical reason: the gradient was "really hard to reproduce on t-shirts, signs, stickers". Wieden+Kennedy's wordmark has not changed since at least 2011, and no one has ever written a brief for it.
 
@@ -69,7 +69,7 @@ Whoever made them, the marks last. Each logo in the set has held its structure f
 
 Every brand speaks to more than one audience. The useful ones say which comes first.
 
-> Cloudflare is for everyone. — The opening line of its [content style guide](https://cf-assets.www.cloudflare.com/dzlvafdwdttg/27kv7mXCSjQj5HdOXvgkhK/0962567dbf49ec41f6d2f48cea2b3653/BDES-8129_CF_Content_Style_Guide_2025_RD3.pdf), before it names seven groups
+> Cloudflare is for everyone. The opening line of its [content style guide](https://cf-assets.www.cloudflare.com/dzlvafdwdttg/27kv7mXCSjQj5HdOXvgkhK/0962567dbf49ec41f6d2f48cea2b3653/BDES-8129_CF_Content_Style_Guide_2025_RD3.pdf), before it names seven groups
 
 Sanity's brief named two, the marketing executive and the developer. Most of the Rijksmuseum's visitors [come from abroad](https://www.rijksmuseum.nl/en/press/press-releases/the-rijksmuseum-in-2024), while its stated priority is young adults and families at home. Vercel's audience has widened in three steps, from JavaScript developers to front-end teams to, now, ["people and agents"](https://vercel.com/about). Wieden+Kennedy names clients and talent and ranks neither.
 
@@ -80,7 +80,7 @@ Sanity's brief named two, the marketing executive and the developer. Most of the
 
 When a reason is published, it is about the type or the symbol, never the colour. Vercel explains [Geist](https://vercel.com/font), its typeface, through Swiss modernism and speed, and says nothing about why black and white.
 
-> The target is Vercel judgment, not Vercel decoration. — Vercel's [design guidelines](https://vercel.com/design/guidelines), 2026
+> The target is Vercel judgment, not Vercel decoration. Vercel's [design guidelines](https://vercel.com/design/guidelines), 2026
 
 The Rijksmuseum's reasons are typographic, down to reviving the [Dutch IJ](https://en.wikipedia.org/wiki/IJ_%28digraph%29) as one letter. Cloudflare's first designer [changed the E](https://blog.cloudflare.com/rejected-cloudflare-logos) in the wordmark so it would not look like Oracle's. Sanity's reasons are its agency's case study. Wieden+Kennedy has none.
 
@@ -91,7 +91,7 @@ The Rijksmuseum's reasons are typographic, down to reviving the [Dutch IJ](https
 
 Only the Rijksmuseum got real design criticism, and the space in RIJKS MUSEUM drew hundreds of complaints to a Dutch spelling watchdog.
 
-> A vast typographic improvement. A fine design. But nothing more. — [Brand New](https://www.underconsideration.com/brandnew/archives/rijksmuseum.php), 2012
+> A vast typographic improvement. A fine design. But nothing more. [Brand New](https://www.underconsideration.com/brandnew/archives/rijksmuseum.php), 2012
 
 Sanity has [award juries](https://www.grafill.no/visuelt/vinnere/2026/grafisk-design/identitetsdesign-stor/identitet-for-innholdsplattform-sanity), Vercel has forum reaction to the new name, Cloudflare has press about its [lava lamps](https://www.cloudflare.com/learning/ssl/lava-lamp-encryption/), and Wieden+Kennedy is [judged as an agency](https://www.adweek.com/agencies/wieden-kennedy-adweek-2025-global-agency-of-the-year/), not as an identity.
 
@@ -153,7 +153,7 @@ Voice is the least documented layer. Two of the five write it down, and both sit
 | Vercel | Yes: copy rules in its [interface guidelines](https://vercel.com/design/guidelines) | Headlines under eight words, proof as numbers | ship, deploy |
 | Wieden+Kennedy | No, but [ten maxims](https://www.wk.com/) typed on every page | First person plural, self-deprecating | the work, independent |
 
-> We were founded as an ad agency that didn't like advertising. — Wieden+Kennedy
+> We were founded as an ad agency that didn't like advertising. Wieden+Kennedy
 
 The platform voices are terse and claim-led. The museum writes as a host. The agency understates and keeps its humour for the edges, the 404 page and the legal page. One word turned up at Cloudflare, Vercel and Sanity at once in 2026: agent. That is where all three are moving their positioning.
 
@@ -232,7 +232,7 @@ Beyond logo, colour and type, each brand has one device, and three of the five a
 | Vercel | [Hairline grid guides](https://vercel.com/geist/grid) with plus marks at the intersections, and the triangle as an object |
 | Wieden+Kennedy | The plus as a word: in the logo, the monogram, the office tags |
 
-> Never a complete flare. — Cloudflare's rule for its arcs, with at most two arcs and a crop of a fifth or more
+> Never a complete flare. Cloudflare's rule for its arcs, with at most two arcs and a crop of a fifth or more
 
 Devices with written rules survive in other people's hands: write the rules down. Cloudflare and Sanity arrived at near-identical dot patterns independently.
 

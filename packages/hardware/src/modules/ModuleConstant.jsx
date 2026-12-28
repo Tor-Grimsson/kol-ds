@@ -2,7 +2,7 @@ import JackSocket from '../indicators/JackSocket.jsx'
 import { ModuleKnob } from './ModuleGeneratorsParts.jsx'
 
 /**
- * ModuleConstant — The body of the Constant module. One knob over one output jack.
+ * ModuleConstant: The body of the Constant module. One knob over one output jack.
  *
  * @param {ElementType} jack  the consumer's wired jack (default the presentational `JackSocket`)
  * @param {string}   id      the module's id, the jack's `moduleId`

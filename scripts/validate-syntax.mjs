@@ -1,15 +1,15 @@
 #!/usr/bin/env node
 /**
- * validate-syntax — every package source file must TRANSFORM, and so must the showcase, the
- * workbench and the apps (2026-10-01).
+ * validate-syntax: every package source file must TRANSFORM, and so must
+ * the apps (2026-10-01).
  *
  * Born 2026-08-09, the day "18 gates clean" blessed a publish that could not
  * parse: kol-component 0.28.0 shipped a JSX comment at expression position in
- * RecordManager.jsx, and every consumer died at dev transform — the barrel
+ * RecordManager.jsx, and every consumer died at dev transform: the barrel
  * pulls each file into the graph whether or not it renders. No gate read the
  * source as CODE; this one does. It esbuild-transforms every .js/.jsx under
- * each package's src dir — the exact surface a publish ships (§4: raw
- * source) — and fails loud on the first file the bundler would refuse.
+ * each package's src dir: the exact surface a publish ships (§4: raw
+ * source): and fails loud on the first file the bundler would refuse.
  */
 import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { join, dirname, relative } from 'node:path'
@@ -37,7 +37,7 @@ for (const pkg of readdirSync(join(ROOT, 'packages'))) {
   walk(src)
 }
 const packageCount = files.length
-for (const dir of ['showcase/src', 'workbench/src', ...readdirSync(join(ROOT, 'apps')).map((a) => `apps/${a}/src`)]) {
+for (const dir of readdirSync(join(ROOT, 'apps')).map((a) => `apps/${a}/src`)) {
   try { statSync(join(ROOT, dir)) } catch { continue }
   walk(join(ROOT, dir))
 }
@@ -47,7 +47,7 @@ for (const f of files) {
   try {
     transformSync(readFileSync(f, 'utf8'), { loader: 'jsx' })
   } catch (e) {
-    violations.push(`${relative(ROOT, f)} — ${e.errors?.[0]?.text ?? e.message}`)
+    violations.push(`${relative(ROOT, f)}: ${e.errors?.[0]?.text ?? e.message}`)
   }
 }
 
@@ -56,4 +56,4 @@ if (violations.length) {
   for (const v of violations) console.error('  ✗ ' + v)
   process.exit(1)
 }
-console.log(`syntax: clean (${packageCount} package source files transform, ${files.length - packageCount} showcase · workbench · app files)`)
+console.log(`syntax: clean (${packageCount} package source files transform, ${files.length - packageCount} app files)`)

@@ -1,7 +1,7 @@
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import Tag from '../atoms/Tag.jsx'
 
-/* taxonomy-ok: molecule — nests Tag (atom) + kol-icons' Icon. */
+/* taxonomy-ok: molecule, nests Tag (atom) + kol-icons' Icon. */
 
 const FIELD_ICONS = {
   file: 'file', title: 'type', type: 'library', status: 'check', updated: 'refresh', created: 'plus',
@@ -45,7 +45,7 @@ const orderFields = (metadata) => {
 }
 
 /**
- * DocFrontmatter — A document's frontmatter block. the frontmatter block above a markdown document's prose: the
+ * DocFrontmatter: A document's frontmatter block. the frontmatter block above a markdown document's prose: the
  * `FRONTMATTER` eyebrow, icon + label keys, mono values, tags as `Tag` chips,
  * arrays stacked, a hairline below. A member of `DocPage`.
  *

@@ -12,7 +12,7 @@ function catenaryPath(x1, y1, x2, y2) {
 }
 
 /**
- * PatchCableOverlay — The patch cables over a rack. Each cable hangs between its two jacks; the one still in the hand
+ * PatchCableOverlay: The patch cables over a rack. Each cable hangs between its two jacks; the one still in the hand
  * is dashed. With `interactive` (the consumer's Shift) the cables take the pointer: hover lights one, a click or a
  * double click reports it.
  *

@@ -4,7 +4,7 @@ import LabeledJack from '../indicators/LabeledJack.jsx'
 import { ModuleKnob, ModuleIconSelect } from './ModuleGeneratorsParts.jsx'
 
 /**
- * ModuleLFO — The body of the LFO module. The four wave shapes, the rate, depth and offset knobs, the clock input and
+ * ModuleLFO: The body of the LFO module. The four wave shapes, the rate, depth and offset knobs, the clock input and
  * the output. With its own `shapes`, `knobs` and `clkPort="rst"` it is the Ramp module's body.
  *
  * @param {ElementType} jack  the consumer's wired jack (default the presentational `JackSocket`)

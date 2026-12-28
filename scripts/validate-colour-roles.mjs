@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * validate-colour-roles.mjs — a ground, a fill, a line and an ink name a surface or a role; a skin supplies the value.
+ * validate-colour-roles.mjs: a ground, a fill, a line and an ink name a surface or a role; a skin supplies the value.
  *
  * THE LAW (2026-12-08, plan-2026-12-08-default-on-roles; his "so they are not even following the same css class system?",
  * "this seems to be one of the issues we keep having by maintaining two rules right?"): no rule types a ladder step
@@ -83,7 +83,7 @@ for (const file of [...FILES, 'kol-color.css']) {
     const body = src.slice(start, m.index), bodyAt = start
     const chain = stack.join(' '), selector = (stack.pop() ?? '').split('\n').pop().trim()
     start = m.index + 1
-    const skin = /data-theme-variant=["']kolbox/.test(chain) ? 'kolbox' : /data-theme-variant/.test(chain) ? 'skin' : null
+    const skin = /data-theme-(variant|colors)=["']kolbox/.test(chain) ? 'kolbox' : /data-theme-(variant|colors)/.test(chain) ? 'skin' : null
     for (const d of body.matchAll(/(?:^|;)\s*([-\w]+)\s*:\s*([^;{}]+)/g)) {
       const [, prop, value] = d
       const line = src.slice(0, bodyAt + d.index + d[0].indexOf(prop)).split('\n').length

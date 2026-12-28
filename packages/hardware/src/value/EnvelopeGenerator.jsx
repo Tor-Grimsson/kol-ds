@@ -24,7 +24,7 @@ const knobFor = (seconds) => Math.max(0, Math.min(100, ((seconds - 0.005) / 1.99
 const adsrWindow = (adsr) => envelopeLength(adsr) * 1.15
 
 /**
- * useEnvelopeGenerator(options) — the generator's state, for a host that arranges the parts.
+ * useEnvelopeGenerator(options): the generator's state, for a host that arranges the parts.
  * Takes the component's own options (`default*`, `saved`, `savedAdsr`, `onSave`, `onChange`, `now`).
  */
 export function useEnvelopeGenerator({
@@ -166,28 +166,28 @@ function EnvelopeHandles({ adsr, sec, onDragStart, onDrag, onDragEnd }) {
 }
 
 /**
- * EnvelopeGenerator — A value over time. a value over time, typed as an equation or shaped as an ADSR envelope
+ * EnvelopeGenerator: A value over time. a value over time, typed as an equation or shaped as an ADSR envelope
  * (signal engine, 2026-09-27). One tool for what kol-mirror's /expressions page, kol-monitor's
  * Scope+ and Env modules and the design editor's Oscilloscope each built alone.
  *
- * MIRROR'S PAGE, CLASS FOR CLASS (app frame and curves, 2026-09-27): it fills its parent — the
+ * MIRROR'S PAGE, CLASS FOR CLASS (app frame and curves, 2026-09-27): it fills its parent, the
  * OSCILLOSCOPE box takes every pixel the REFERENCE panel (w-80) leaves, the scope takes every
  * pixel its controls leave. Each box is an eyebrow over `bg-surface-secondary border-oq-08
  * rounded-4`; the scope box is `kol-tone-sunken`, so its fields sit in mirror's dark wells. Collapse narrows the scope to w-80 and the reference spreads into the rest as the
- * desk (every section at once) — mirror's Collapse.
+ * desk (every section at once): mirror's Collapse.
  *
  * THE PARTS ARE THE HOST'S TO ARRANGE. `useEnvelopeGenerator()` holds the state; pass it as
  * `generator` and the host can put the mode toggle (`EnvelopeModeToggle`) and the reference
- * (`generator.reference`, spread into `SignalReference`) wherever its page wants them — a tool
+ * (`generator.reference`, spread into `SignalReference`) wherever its page wants them: a tool
  * frame's masthead, say. Without `generator` the component keeps its own and draws the toggle
  * itself.
  *
  * TIME is the scope's clock: `bpm` sets its speed (60 BPM = one unit a second, so `t` reads as
  * seconds at the default and as beats at any other). Play / pause stops it where it is. `now`
- * (`() => t`) hands the clock to the host — a desk transport — and the scope reads it instead;
+ * (`() => t`) hands the clock to the host, a desk transport, and the scope reads it instead;
  * Play/Pause, BPM and Trigger are then not drawn, since the host's transport does their jobs.
  *
- * ADSR: four handles on the scope — A (attack time), D (decay time), S (at the end of the hold:
+ * ADSR: four handles on the scope, A (attack time), D (decay time), S (at the end of the hold:
  * sideways = how long the gate holds, up/down = the sustain level), R (release time). The scope
  * draws one pass and never wraps; the window holds still while a handle drags and refits on
  * release. Cycle on loops the playhead; off, it runs once and Trigger fires it again.
@@ -197,13 +197,13 @@ function EnvelopeHandles({ adsr, sec, onDragStart, onDrag, onDragEnd }) {
  * @param {object}  generator          state from `useEnvelopeGenerator()` (else it keeps its own)
  * @param {'panel'|'none'} reference   the reference panel beside the scope (default panel; `false` = none)
  *
- * It FILLS its parent's height — give it one (a tool frame's body, or a fixed-height box).
+ * It FILLS its parent's height: give it one (a tool frame's body, or a fixed-height box).
  * @param {'equation'|'adsr'} defaultMode
  * @param {string}  defaultExpr
  * @param {object}  defaultAdsr        knob values 0…100, `hold` in seconds (`ADSR_DEFAULTS`)
  * @param {Array}   saved · savedAdsr  the host's own rows for each mode's Saved tab
  * @param {()=>number} now           an external clock for the scope (overrides play / BPM)
- * @param {Function} onSave            `({ mode, code }) => void` — shows a Save button; `code` is the
+ * @param {Function} onSave            `({ mode, code }) => void`: shows a Save button; `code` is the
  *                                     expression, or the envelope as `a10 d30 s70 r50 h1`
  */
 export default function EnvelopeGenerator({ generator, reference = 'panel', className = '', ...options }) {

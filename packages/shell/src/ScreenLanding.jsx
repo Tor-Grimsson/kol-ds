@@ -4,12 +4,12 @@ import { IconLoader } from '@kolkrabbi/kol-icons'
 import MobileScreen from './MobileScreen.jsx'
 import AppCarousel from './AppCarousel.jsx'
 
-/* taxonomy-ok: organism — a whole screen, the carousel and its four corners */
+/* taxonomy-ok: organism, a whole screen, the carousel and its four corners */
 
 const GROUND = 'bg-[color-mix(in_srgb,var(--kol-color-ab-black)_45%,var(--kol-surface-secondary))]!'
 
 /**
- * ScreenLanding — The landing. kol-fxr's ScreenLanding (plan 63 8.1; lifted 2026-12-09, plan-2026-12-08-ds-owns-the-ui
+ * ScreenLanding: The landing. kol-fxr's ScreenLanding (plan 63 8.1; lifted 2026-12-09, plan-2026-12-08-ds-owns-the-ui
  * 3.2): a row of cards alone on the ground (AppCarousel), no title, no tab bar and no rail; a card opens what it shows.
  * Round it: the mark top left (it opens the app's main menu), the two arrows bottom left, where the row is bottom right in
  * mono (the last part in the ink), and top right the split button: its main half opens the centre card (Enter does too),

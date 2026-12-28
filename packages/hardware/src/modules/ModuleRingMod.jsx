@@ -5,7 +5,7 @@ import LabeledJack from '../indicators/LabeledJack.jsx'
 import PanelKnob from '../value/KnobPanel.jsx'
 
 /**
- * ModuleRingMod — The body of the RingMod module. Ring modulator 6HP
+ * ModuleRingMod: The body of the RingMod module. Ring modulator 6HP
  *
  * @param {*}        depth
  * @param {Function} onDepthChange

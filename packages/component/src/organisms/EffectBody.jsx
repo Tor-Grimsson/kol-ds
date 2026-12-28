@@ -9,7 +9,7 @@ import TabsRow from '../molecules/TabsRow.jsx'
 import {LabeledControlSection } from './SettingsPanel.jsx'
 
 /**
- * EffectBody — An effect's settings, Effect and Motion tabs. kol-fxr's effect panel (`editor/labs/Effect.jsx`), lifted
+ * EffectBody: An effect's settings, Effect and Motion tabs. kol-fxr's effect panel (`editor/labs/Effect.jsx`), lifted
  * 2026-12-09 (plan-2026-12-08-ds-owns-the-ui 3.2): an effect layer's settings over its filter chain, on rail sections.
  *
  * The app's engine arrives as one `engine` object (kol-fxr's `labs/engine.js` module as it is), of which this part
@@ -72,7 +72,7 @@ function RollScopes({ scopes, onRoll, onReset, extra = null }) {
 }
 
 /**
- * StackCards — The added effects, a row each. From kol-fxr's Effect.jsx: one row each (name, eye, minus), its params
+ * StackCards: The added effects, a row each. From kol-fxr's Effect.jsx: one row each (name, eye, minus), its params
  * under it while on. `ParamList` is the app's schema renderer (EffectBody's `parts.ParamList`); `paramTab` the engine's.
  */
 export function StackCards({ chain, from = 0, layer, hostView, toggleFilter, removeFilter, setStagePropAt, palette, ParamList, paramTab }) {
@@ -131,7 +131,7 @@ function PostList({ engine, parts, chain, from, layer, hostView, setStagePropAt,
 }
 
 /**
- * EffectChips — Pick a photo's halftone effect. Pick a photo layer's halftone effect from its family. Draws nothing for any other effect.
+ * EffectChips: Pick a photo's halftone effect. Pick a photo layer's halftone effect from its family. Draws nothing for any other effect.
  *
  * @param {Object} engine  your app's effect engine, the one EffectBody takes; this uses `useComposeState`, `resolvedChain`, `effectCategories`, `categoryOf` and `FILTERS`
  * @param {Object} layer  the photo layer
@@ -178,7 +178,7 @@ export default function EffectBody({ engine, parts, layer, tab, editor = false }
     return (
       <>
         <LabeledControlSection variant="editor" label="Effect stack">
-          {chain.length === 0 && <p className="kol-ui-help text-oq-64">No effects yet — add one below.</p>}
+          {chain.length === 0 && <p className="kol-ui-help text-oq-64">No effects yet. Add one below.</p>}
           <StackCards chain={chain} from={0} layer={layer} hostView={view} toggleFilter={toggleFilter} removeFilter={removeFilter} setStagePropAt={setStagePropAt} palette={palette} ParamList={ParamList} paramTab={engine.paramTab} />
         </LabeledControlSection>
         {chain.length < engine.MAX_FILTERS && (
@@ -263,7 +263,7 @@ export default function EffectBody({ engine, parts, layer, tab, editor = false }
 }
 
 /**
- * EffectSourceCard — An effect asking for its media. kol-fxr's `SourceCard` from Effect.jsx: an effect picked before any media, the card on the canvas asks for it. `onLibrary` opens
+ * EffectSourceCard: An effect asking for its media. kol-fxr's `SourceCard` from Effect.jsx: an effect picked before any media, the card on the canvas asks for it. `onLibrary` opens
  * the app's media picker for this layer; Upload and Camera write the layer's source through `engine` (useLayerEdit,
  * stillToDataUrl, ensureWebcam). `onApp(layerId, row)`: a first row for the app's own pictures. `title`, `onBack`.
  */

@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /**
- * validate-preview-files.mjs — the preview coverage gate (pnpm validate:preview-files).
+ * validate-preview-files.mjs: the preview coverage gate (pnpm validate:preview-files).
  *
  * Sibling of validate-roster.mjs. Roster proves a part has a home; this proves the home DRAWS it.
  * Since plan-2026-12-16-small-kol-code 3.3 the showcase is apps/showcase (pages `src/content/<slug>.md`,
- * examples `src/examples/<slug>/<id>.jsx`); the old `showcase/src/previews` folder is not read.
+ * examples `src/examples/<slug>/<id>.jsx`).
  *
  *   UNDRAWN          a part a page lists in `parts:` that no example draws: imported by one, or drawn
  *                    inside a part that is (its own source renders `<Name`)

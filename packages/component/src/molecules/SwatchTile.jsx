@@ -3,20 +3,20 @@ import SwatchCaption from './SwatchCaption.jsx'
 import { isLight } from '../hooks/cssVar.js'
 
 /**
- * SwatchTile — A color swatch with its name and value. A color swatch with its name and value under it. the Swatch chip plus its caption, so a
+ * SwatchTile: A color swatch with its name and value. A color swatch with its name and value under it. the Swatch chip plus its caption, so a
  * swatch grid stops being drawn by hand at every call site (2026-11-07). Each `size` is the form an existing
  * caller drew, carried through class for class:
  *
- *   'tile' (default) — the documented specimen: a full-width bar `height` tall (96, the `.kol-swatch-chip`
+ *   'tile' (default): the documented specimen: a full-width bar `height` tall (96, the `.kol-swatch-chip`
  *                      depth) over a baseline row, name meta-left and value strong-right (BlockSwatch, the
  *                      Foundations token grids). `anchor` = a difference-blended dot centred on the bar.
- *   'grid'           — a square chip filling its grid column, name over value, both truncating (ColorRamp).
+ *   'grid': a square chip filling its grid column, name over value, both truncating (ColorRamp).
  *                      `anchor` = a black/white dot through isLight, and a ★ after the name.
- *   number           — a fixed chip of that many px, the caption left-aligned under it (the styleguide chips).
+ *   number: a fixed chip of that many px, the caption left-aligned under it (the styleguide chips).
  *
  *   <SwatchTile hex="#131316" name="Ink" anchor />
  *
- * @param {string} hex - The paint — any CSS color, `var(--token)` included
+ * @param {string} hex - The paint: any CSS color, `var(--token)` included
  * @param {ReactNode} name - The label (the caption is SwatchCaption)
  * @param {ReactNode} meta - Optional third line, e.g. the token name
  * @param {ReactNode} value - The printed value (default: `hex` uppercased); null hides it

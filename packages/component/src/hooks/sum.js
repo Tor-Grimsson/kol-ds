@@ -1,7 +1,7 @@
 const TOKEN = /\s*(\d*\.?\d+(?:e[+-]?\d+)?|[-+*/()])/iy
 
 /**
- * readSum — the number a typed sum comes to: `+ - * /`, brackets and a leading minus, read by a small parser and
+ * readSum: the number a typed sum comes to: `+ - * /`, brackets and a leading minus, read by a small parser and
  * never `eval`. A unit after the sum (`px`, `%`, `°`) is ignored.
  *
  * @param {string} text  what was typed, such as `100*2`, `(4+4)*3` or `-12px`
@@ -47,7 +47,7 @@ export function readSum(text) {
 }
 
 /**
- * onSum — an Input's `onCommit` that hands over a number: what was typed is read as a sum, text that is none is dropped.
+ * onSum: an Input's `onCommit` that hands over a number: what was typed is read as a sum, text that is none is dropped.
  *
  * @param {Function} [fn] `(number)`
  */

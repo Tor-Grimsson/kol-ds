@@ -7,9 +7,6 @@
   "access": "public",
   "baseBranch": "main",
   "updateInternalDependencies": "patch",
-  "ignore": [
-    "showcase",
-    "workbench"
-  ],
+  "ignore": [],
   "onlyUpdatePeerDependentsWhenOutOfRange": true
 }

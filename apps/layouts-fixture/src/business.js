@@ -40,7 +40,7 @@ export const BIO = {
   founderBio:
     'Hekla Sveinsdóttir grew up in the Westfjords and spent ten years guiding glacier and sea-kayak trips before founding Voyager in 2016. She plans every route herself and still leads the long ones.',
   companyBio:
-    'Voyager runs small-group expeditions across Iceland and Greenland — glacier traverses, sea-kayak crossings and winter light trips — with local guides, fixed departures and no more than eight travellers a trip.',
+    'Voyager runs small-group expeditions across Iceland and Greenland (glacier traverses, sea-kayak crossings and winter light trips) with local guides, fixed departures and no more than eight travellers a trip.',
   quote: '"The best route is the one you can still walk back from."',
 }
 
@@ -55,8 +55,8 @@ export const TIMELINE = [
   { year: 2019, kind: 'press', title: 'Eight people, one ice cap', org: 'Harbour Weekly', href: 'https://press.example/harbour-weekly/eight-people', notes: 'Feature on the traverse.' },
   { year: 2022, kind: 'press', title: 'The operators keeping groups small', org: 'Travel North', href: 'https://press.example/travel-north/small-groups', mediaType: 'article' },
   { year: 2024, kind: 'press', title: 'Winter light, on foot', org: 'Field Journal', href: 'https://press.example/field-journal/winter-light', mediaType: 'video' },
-  { year: 2020, kind: 'film', title: 'Crossing', org: 'Short documentary — subject', notes: 'Twelve days on the east coast.' },
-  { year: null, kind: 'profile', title: 'Guide registry — Hekla Sveinsdóttir', org: 'Guide Registry', href: 'https://registry.example/guides/hekla', notes: 'Certification record.' },
+  { year: 2020, kind: 'film', title: 'Crossing', org: 'Short documentary, subject', notes: 'Twelve days on the east coast.' },
+  { year: null, kind: 'profile', title: 'Guide registry: Hekla Sveinsdóttir', org: 'Guide Registry', href: 'https://registry.example/guides/hekla', notes: 'Certification record.' },
 ]
 
 export const TIMELINE_KINDS = [
@@ -101,7 +101,7 @@ export const STACK = [
   { layer: 'Frontend',      choice: 'React 19 + Vite 8 + Tailwind 4', status: 'shipped' },
   { layer: 'Design system', choice: 'KOL (Kolkrabbi)',                status: 'shipped' },
   { layer: 'Hosting',       choice: 'Vercel',                          status: 'shipped' },
-  { layer: 'CMS',           choice: 'Sanity — trips as documents',     status: 'proposed' },
+  { layer: 'CMS',           choice: 'Sanity, trips as documents',     status: 'proposed' },
   { layer: 'Payments',      choice: 'Stripe deposits',                 status: 'planned' },
 ]
 
@@ -117,7 +117,7 @@ export const LIVE_SITE_MAP = [
 export const MARKETING_PLAYBOOK = [
   { step: 1, title: 'Season calendar',   body: 'Publish next season’s departures in one place before any campaign runs.' },
   { step: 2, title: 'Trip films',        body: 'One short film per route; the trip page embeds it above the itinerary.' },
-  { step: 3, title: 'Field notes',       body: 'A monthly letter — conditions, a route, a guide. No discounts.' },
+  { step: 3, title: 'Field notes',       body: 'A monthly letter: conditions, a route, a guide. No discounts.' },
   { step: 4, title: 'Referral',          body: 'Past travellers get first access to new routes.' },
 ]
 

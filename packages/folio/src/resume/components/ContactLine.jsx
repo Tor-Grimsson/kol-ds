@@ -1,7 +1,7 @@
 import { useResume } from '../data.jsx'
 
 /**
- * The kit's contact footer — the identical strip that closes both the Cover and
+ * The kit's contact footer: the identical strip that closes both the Cover and
  * the Back page. Every entry is a real link: Chrome's headless printToPDF keeps
  * <a href> as a clickable annotation, so the exported PDF is live off the page.
  *

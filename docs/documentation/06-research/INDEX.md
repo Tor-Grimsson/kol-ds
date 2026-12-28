@@ -3,7 +3,7 @@ title: Research
 type: index
 status: active
 created: 2026-08-01
-updated: 2026-12-21
+updated: 2026-12-27
 description: How KOL compares to the systems around it
 tags:
   - domain/components
@@ -18,7 +18,7 @@ Outside reading, kept separate from the laws so a comparison can never be mistak
 
 | Page | What it holds |
 |---|---|
-| [[01-comparison\|shadcn ⇄ KOL]] | Distribution, catalog, variants, theming, a11y, docs — axis by axis |
+| [[01-comparison\|shadcn ⇄ KOL]] | Distribution, catalog, variants, theming, a11y, docs: axis by axis |
 | [[02-gaps\|Ranked gaps]] | What KOL lacks, ordered by cost |
 | [[03-rejected\|Rejected options]] | Considered and declined, with reasons |
 | [[04-tools-on-a-phone\|Tools on a phone]] | What Apple, Android, WCAG and NN/g say about a stage with panels on a small screen |
@@ -29,5 +29,6 @@ Outside reading, kept separate from the laws so a comparison can never be mistak
 | [[09-freeform-gradients\|Freeform gradients]] | Mesh, freeform and folded gradients, how others make them, and how ours is drawn |
 | [[12-terminal-art\|Terminal art]] | Banner shadows, the Kolkrabbi mark and octopus pictures to turn into terminal art |
 | [[13-figma-variable-collections\|Figma variable collections]] | What Figma and eight libraries say about collections, groups and modes, and the rebuild file measured against it |
+| [[14-reference-file\|The reference file]] | His Figma file of UI references from several systems, the side rail references, and main content beside a rail |
 
-**The workflows survey moved out** (2026-08-02). Ladle vs Storybook, Changesets, CI and distribution models are how a *repo* is run, not what a design system is — they live at [[../../operations/06-workflows/INDEX|workflows]] now. This chapter compares design systems; that one compares tooling.
+**The workflows survey moved out** (2026-08-02). Ladle vs Storybook, Changesets, CI and distribution models are how a *repo* is run, not what a design system is: they live at [[../../operations/06-workflows/INDEX|workflows]] now. This chapter compares design systems; that one compares tooling.

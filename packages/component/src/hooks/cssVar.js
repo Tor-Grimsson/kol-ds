@@ -2,7 +2,7 @@
  * CSS-variable + color utilities for token-doc widgets (ColorRamp,
  * SpectrumGrid, swatch tables). One probe-based resolver instead of the
  * three inline getComputedStyle forks the monorepo sources carried.
- * Plain functions, not hooks — they live here because src/hooks is the
+ * Plain functions, not hooks: they live here because src/hooks is the
  * taxonomy's only non-component folder.
  */
 
@@ -16,7 +16,7 @@ export function resolveCssVar(name, el) {
 
 /**
  * Resolve ANY css color expression (var(), color-mix(), keywords) to the
- * browser's computed `rgb(...)`/`rgba(...)` form via a detached probe —
+ * browser's computed `rgb(...)`/`rgba(...)` form via a detached probe:
  * getPropertyValue alone can't evaluate color-mix.
  */
 export function resolveCssColor(value, el) {
@@ -31,7 +31,7 @@ export function resolveCssColor(value, el) {
 }
 
 /**
- * Perceptual is-this-color-light test (BT.709 luma) — drives contrast
+ * Perceptual is-this-color-light test (BT.709 luma): drives contrast
  * label flips on swatches. Accepts hex or rgb()/rgba() strings; any other
  * expression goes through resolveCssColor first.
  */

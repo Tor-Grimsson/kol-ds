@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * validate-icon-tags.mjs — every glyph has search tags (pnpm validate:icon-tags · gate `icon-tags`).
+ * validate-icon-tags.mjs: every glyph has search tags (pnpm validate:icon-tags · gate `icon-tags`).
  *
  * packages/icons/src/tags.json maps name → lowercase tags; ⌘K and the gallery search read it. A new SVG in any of the
  * sets with no entry fails here, so a glyph cannot ship unfindable.

@@ -4,6 +4,7 @@ const MODS = import.meta.glob('./layouts/*.jsx', { eager: true })
 const RAW = import.meta.glob('./layouts/*.jsx', { query: '?raw', import: 'default', eager: true })
 
 const PEERS = {
+  '@kolkrabbi/kol-database': ['@kolkrabbi/kol-component', '@kolkrabbi/kol-icons'],
   '@kolkrabbi/kol-component': ['@kolkrabbi/kol-icons'],
   '@kolkrabbi/kol-shell': ['@kolkrabbi/kol-component', '@kolkrabbi/kol-framework', '@kolkrabbi/kol-icons'],
 }

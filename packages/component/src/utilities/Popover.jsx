@@ -25,10 +25,10 @@ import {
 } from '@floating-ui/react'
 
 /**
- * Popover — anchored floating-element primitive built on @floating-ui/react.
+ * Popover: anchored floating-element primitive built on @floating-ui/react.
  * Two surfaces:
  *
- *   1. `usePopover({ open, onOpenChange, ... })` — full hook. Returns refs +
+ *   1. `usePopover({ open, onOpenChange, ... })`: full hook. Returns refs +
  *      `getReferenceProps` / `getFloatingProps` so the consumer wires the
  *      anchor and the floater explicitly. Use when the trigger is non-trivial
  *      (custom component, span wrapper, anchor on something other than a
@@ -38,7 +38,7 @@ import {
  *      <button ref={popover.refs.setReference} {...popover.getReferenceProps()} />
  *      <PopoverPanel popover={popover}>...</PopoverPanel>
  *
- *   2. `<PopoverPanel popover={...}>` — renders the floater into a
+ *   2. `<PopoverPanel popover={...}>`: renders the floater into a
  *      `FloatingPortal` (escapes overflow:hidden ancestors), wraps in
  *      `FloatingFocusManager` (focus trap + return-focus), applies the
  *      `.kol-popover` panel chrome.
@@ -53,7 +53,7 @@ import {
  *
  * Interaction defaults: click toggles, outside-click + Esc dismiss, role
  * defaults to `dialog` (use `role: 'menu' | 'listbox' | 'tooltip'` for
- * other shapes — also drives the right ARIA attrs on the reference).
+ * other shapes: also drives the right ARIA attrs on the reference).
  */
 export function usePopover({
   open,
@@ -258,7 +258,7 @@ export function PopoverLayer({ anchor, open, onClose, placement = 'bottom-start'
 const FloatDepth = (globalThis[Symbol.for('@kolkrabbi/kol-component/FloatDepth')] ??= createContext(0))
 
 /**
- * Tooltip — A short label on hover. A short label that shows when you point at a control.
+ * Tooltip: A short label on hover. A short label that shows when you point at a control.
  *
  * It opens after the pointer or the keyboard focus has rested on the trigger, at once when another tip has just closed,
  * and closes on leave, press or Escape. A touch never opens it. It is drawn over the page, so no parent cuts it off.
@@ -269,7 +269,8 @@ const FloatDepth = (globalThis[Symbol.for('@kolkrabbi/kol-component/FloatDepth')
  * @param {'top'|'bottom'|'left'|'right'} [placement] the side; unset, under the trigger, or over it when there is no room
  * @param {number} [offset=6] the gap to the trigger
  * @param {number} [delay] milliseconds before it opens; unset, the theme's
- * @param {boolean} [asChild=false] no wrapper: the tip hangs on its one child element
+ * @param {boolean} [asChild=false] no wrapper: the tip hangs on its one child element, an SVG shape too
+ * @param {Function} [anchor] `(trigger) => DOMRect`, the box in the window the tip stands at when the trigger's own is not it, as for one slice of a ring; unset, the trigger's
  * @param {string} [triggerClassName] the wrapper's class
  * @param {boolean} [disabled=false] never opens
  * @param {boolean} [defaultOpen=false] open at first, until the pointer leaves the trigger or presses it; it follows the trigger as the page scrolls
@@ -293,7 +294,7 @@ export function Tooltip({ variant, ...props }) { // eslint-disable-line no-unuse
   return <TooltipOn {...props} />
 }
 
-function TooltipOn({ label, shortcut, placement, offset = 6, delay, children, triggerClassName, asChild = false, disabled = false, defaultOpen = false }) {
+function TooltipOn({ label, shortcut, placement, offset = 6, delay, children, triggerClassName, asChild = false, anchor, disabled = false, defaultOpen = false }) {
   const wrap = useRef(null)
   const tip = useRef(null)
   const timer = useRef(null)
@@ -338,7 +339,7 @@ function TooltipOn({ label, shortcut, placement, offset = 6, delay, children, tr
       for (const v of TONE_VARS) { const val = cs.getPropertyValue(v).trim(); if (val) vars[v] = val }
       setAmbient(vars)
     }
-    const r = w0.getBoundingClientRect()
+    const r = anchor ? anchor(w0) : w0.getBoundingClientRect()
     const vw = window.innerWidth, vh = window.innerHeight
     if (r.bottom < 0 || r.top > vh) return setPos(null)
     t.style.maxWidth = ''; t.style.whiteSpace = ''; t.style.height = ''
@@ -428,7 +429,7 @@ function TooltipOn({ label, shortcut, placement, offset = 6, delay, children, tr
 }
 
 /**
- * PopoverShell — The window every popover and dialog draws, under ModalShell and PopoverPanel. THE panel shell (plan-2026-11-29-one-set-fold 1.3; kolbox's PopoverShell, W31.2 batch 4, for everyone):
+ * PopoverShell: The window every popover and dialog draws, under ModalShell and PopoverPanel. THE panel shell (plan-2026-11-29-one-set-fold 1.3; kolbox's PopoverShell, W31.2 batch 4, for everyone):
  * the window every popover window, ModalDialog and useModal prompt draws. Header: a `leading` slot (tabs, or an icon and
  * a name), the `title`, the `actions`, the close (only with `onClose`: a dialog with none cannot be dismissed). The body
  * is the children and scrolls; `footer`, when given, is a row of buttons under it. `width` any CSS length (unset: the
@@ -480,7 +481,7 @@ function PopoverEditorWindow({ variant, name, children, ...shell }) { // eslint-
 }
 
 /**
- * PopoverPanel — A card that opens from a button. For content that is not a list.
+ * PopoverPanel: A card that opens from a button. For content that is not a list.
  *
  * With `popover`, the value of `usePopover({ open, onOpenChange, placement })`, it draws your content in the card; put
  * `popover.refs.setReference` and `popover.getReferenceProps()` on the button. Without it, it is a small window with a

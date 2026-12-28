@@ -6,7 +6,7 @@ import PanelKnob from '../value/KnobPanel.jsx'
 import FlipToggle from '../switches/FlipToggle.jsx'
 
 /**
- * ModuleAttenuator — The body of the Attenuator module. 4-channel attenuverter with cascading outputs 26HP 1U. UNI/-/+ toggle per channel, normalled cascade between outputs.
+ * ModuleAttenuator: The body of the Attenuator module. 4-channel attenuverter with cascading outputs 26HP 1U. UNI/-/+ toggle per channel, normalled cascade between outputs.
  *
  * @param {*}        levels
  * @param {*}        modes

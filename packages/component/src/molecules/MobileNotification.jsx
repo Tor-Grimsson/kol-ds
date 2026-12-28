@@ -1,7 +1,7 @@
 import Avatar from '../atoms/Avatar.jsx'
 
 /**
- * MobileNotification — One entry of a phone's activity. kol-fxr's MobileNotification (lifted 2026-12-09): who (Avatar xs)
+ * MobileNotification: One entry of a phone's activity. kol-fxr's MobileNotification (lifted 2026-12-09): who (Avatar xs)
  * beside their name (15 / 18 semibold) and the date (13 / 16, muted), over what happened (13 / 16); 12 between the
  * picture and the words, 4 between the lines.
  *

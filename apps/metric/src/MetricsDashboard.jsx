@@ -20,7 +20,7 @@ import {
 } from '@kolkrabbi/kol-dashboards'
 
 /**
- * MetricsDashboard — a full analytics apparatus (site / project / infra /
+ * MetricsDashboard: a full analytics apparatus (site / project / infra /
  * sessions) built on the dashboards primitives.
  *
  * Presentation only: all data is injected via the `data` prop (the consumer
@@ -53,7 +53,7 @@ const deploysToRows = (deploys) =>
   deploys.slice(0, 12).map(d => ({
     state: d.state,
     time: timeAgo(d.created),
-    duration: d.duration ? `${d.duration}s` : '—',
+    duration: d.duration ? `${d.duration}s` : 'None',
     source: d.source,
     branch: d.branch,
   }))
@@ -132,7 +132,7 @@ const DeployBar = ({ deploys, milestones = [] }) => {
               key={d.id || i}
               className="w-1.5 h-1.5 rounded-full"
               style={{ background: DEPLOY_STATE_COLORS[d.state] || 'var(--kol-palette-blue)' }}
-              title={`${d.source} — ${d.state} ${timeAgo(d.created)}`}
+              title={`${d.source}, ${d.state} ${timeAgo(d.created)}`}
             />
           ))}
         </div>
@@ -160,12 +160,12 @@ const DeployBar = ({ deploys, milestones = [] }) => {
 
 const HostSummaryCard = ({ host, label, summary, borderColor }) => {
   if (!host) return null
-  const visitors = summary?.visitors ?? '—'
+  const visitors = summary?.visitors ?? 'No data'
   const delta = summary?.visitorsDelta ? `${summary.visitorsDelta} vs prev period` : ''
   return (
     <DashMetricCard
       className="h-full"
-      label={`${label} — ${host}`}
+      label={`${label}, ${host}`}
       value={visitors}
       delta={delta}
       borderColor={borderColor}
@@ -252,10 +252,10 @@ const SiteTab = ({ data, range, host, setHost, allHosts, hostSummaries, mainHost
       </div>
 
       <div data-cols="2" style={{ gridColumn: 'span 2' }} className="min-h-0">
-        <DashChartCard className="h-full" variant="meter" title="Top pages" subtitle="By pageviews" icon="bookmark" items={topPages.length > 0 ? topPages : [{ label: 'No data yet', value: '—', percent: 0, color: 'var(--kol-palette-blue)' }]} footer={`Last ${rangeLabel}`} />
+        <DashChartCard className="h-full" variant="meter" title="Top pages" subtitle="By pageviews" icon="bookmark" items={topPages.length > 0 ? topPages : [{ label: 'No data yet', value: '', percent: 0, color: 'var(--kol-palette-blue)' }]} footer={`Last ${rangeLabel}`} />
       </div>
       <div data-cols="2" style={{ gridColumn: 'span 2' }} className="min-h-0">
-        <DashChartCard className="h-full" variant="ratings" title="Top countries" subtitle="By visitors" icon="roadmap" items={topCountries.length > 0 ? topCountries : [{ label: 'No data yet', value: '—', detail: '', color: 'var(--kol-palette-blue)' }]} footer="Geo from headers" />
+        <DashChartCard className="h-full" variant="ratings" title="Top countries" subtitle="By visitors" icon="roadmap" items={topCountries.length > 0 ? topCountries : [{ label: 'No data yet', value: '', detail: '', color: 'var(--kol-palette-blue)' }]} footer="Geo from headers" />
       </div>
 
       {!isFiltered && (
@@ -268,17 +268,17 @@ const SiteTab = ({ data, range, host, setHost, allHosts, hostSummaries, mainHost
             icon="roadmap"
             items={(topHosts || []).length > 0
               ? topHosts.map(h => ({ ...h, detail: h.delta }))
-              : [{ label: 'No data yet', value: '—', percent: 0, color: 'var(--kol-palette-blue)' }]}
-            footer={`Subdomains — last ${rangeLabel}`}
+              : [{ label: 'No data yet', value: '', percent: 0, color: 'var(--kol-palette-blue)' }]}
+            footer={`Subdomains, last ${rangeLabel}`}
           />
         </div>
       )}
 
       <div data-cols="2" style={{ gridColumn: 'span 2' }} className="min-h-0">
-        <DashChartCard className="h-full" variant="text" title="Stack posts" subtitle="Most read" icon="book-open" items={blogPosts.length > 0 ? blogPosts : [{ label: 'No data yet', value: '—' }]} footer={`/stack/* — last ${rangeLabel}`} />
+        <DashChartCard className="h-full" variant="text" title="Stack posts" subtitle="Most read" icon="book-open" items={blogPosts.length > 0 ? blogPosts : [{ label: 'No data yet', value: '' }]} footer={`/stack/*, last ${rangeLabel}`} />
       </div>
       <div data-cols="2" style={{ gridColumn: 'span 2' }} className="min-h-0">
-        <DashChartCard className="h-full" variant="meter" title="Referrers" subtitle="Traffic sources" icon="stat-chart-a" items={referrers.length > 0 ? referrers : [{ label: 'No data yet', value: '—', percent: 0, color: 'var(--kol-palette-blue)' }]} footer="Excl. direct" />
+        <DashChartCard className="h-full" variant="meter" title="Referrers" subtitle="Traffic sources" icon="stat-chart-a" items={referrers.length > 0 ? referrers : [{ label: 'No data yet', value: '', percent: 0, color: 'var(--kol-palette-blue)' }]} footer="Excl. direct" />
       </div>
 
       <div data-cols="2" style={{ gridColumn: 'span 2' }} className="min-h-0">
@@ -347,7 +347,7 @@ export const InfraTab = ({ deploys, b2 }) => {
     ? Math.round(buildDurations.reduce((s, d) => s + d, 0) / buildDurations.length)
     : 0
   const latest = deploys[0]
-  const latestState = latest ? (DEPLOY_STATE_LABELS[latest.state] || latest.state) : '—'
+  const latestState = latest ? (DEPLOY_STATE_LABELS[latest.state] || latest.state) : 'None'
   const latestColor = latest ? (DEPLOY_STATE_COLORS[latest.state] || 'var(--kol-palette-blue)') : 'var(--kol-palette-blue)'
 
   const deploysByWeek = useMemo(() => {
@@ -378,11 +378,11 @@ export const InfraTab = ({ deploys, b2 }) => {
 
   return (
     <div style={{ containerType: 'inline-size' }}><div className="dash-grid">
-      <DashMetricCard className="h-full" label="Latest deploy" value={latestState} delta={latest ? timeAgo(latest.created) : '—'} borderColor={latestColor} />
+      <DashMetricCard className="h-full" label="Latest deploy" value={latestState} delta={latest ? timeAgo(latest.created) : ''} borderColor={latestColor} />
       <DashMetricCard className="h-full" label="Avg build time" value={`${avgBuild}s`} delta={`last ${totalDeploys} deploys`} borderColor="var(--kol-palette-purple)"
         sparkline={buildDurations.length > 2 ? <Sparkline data={buildDurations.slice(0, 20).reverse()} height={24} fill color="var(--kol-palette-purple)" /> : null} />
       <DashMetricCard className="h-full" label="Failed deploys" value={String(failedDeploys)} delta={`of ${totalDeploys} total`} borderColor={failedDeploys > 0 ? 'var(--kol-palette-red)' : 'var(--kol-palette-green)'} />
-      <DashMetricCard className="h-full" label="Success rate" value={totalDeploys > 0 ? `${Math.round(((totalDeploys - failedDeploys) / totalDeploys) * 100)}%` : '—'} delta="all deploys" borderColor="var(--kol-palette-green)" />
+      <DashMetricCard className="h-full" label="Success rate" value={totalDeploys > 0 ? `${Math.round(((totalDeploys - failedDeploys) / totalDeploys) * 100)}%` : 'No data'} delta="all deploys" borderColor="var(--kol-palette-green)" />
 
       <div data-cols="4" style={{ gridColumn: 'span 4' }} className="min-h-0">
         <DashChartCard

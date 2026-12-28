@@ -1,5 +1,5 @@
 /**
- * @kol/framework — shared KOL app shell.
+ * @kol/framework: shared KOL app shell.
  *
  * Site chrome (sidenav, page layout, theme toggle, footer, the page kit) consumed across
  * apps. SideNav takes its nav data as props (navTree) so the tree stays

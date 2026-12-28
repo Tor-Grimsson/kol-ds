@@ -5,49 +5,49 @@ import { Tooltip } from '../utilities/Popover.jsx'
 import { FpsReadout } from '../atoms/FpsChip.jsx'
 
 /**
- * CanvasStudio — An infinite dotted surface to arrange things on. The studio canvas: the background the rack's
+ * CanvasStudio: An infinite dotted surface to arrange things on. The studio canvas: the background the rack's
  * modules and the desk's channel strips sit on (the canvas family, 2026-10-23). kol-monitor's
- * `RackViewport` and kol-mirror's desk each carried a copy of it — the same dot grid, the same
- * Space-and-drag, their own zoom modifier — and `apps/rack` and `apps/mixer` run on this one now.
+ * `RackViewport` and kol-mirror's desk each carried a copy of it: the same dot grid, the same
+ * Space-and-drag, their own zoom modifier, and `apps/rack` and `apps/mixer` run on this one now.
  *
- * It is the BACKGROUND ONLY: the dot grid, pan, zoom, the lock and the keys. What sits on it —
- * modules snapping to HP, the patch cables, the workbench, the desk's embla loop — stays the
+ * It is the BACKGROUND ONLY: the dot grid, pan, zoom, the lock and the keys. What sits on it
+ * (modules snapping to HP, the patch cables, the workbench, the desk's embla loop) stays the
  * app's, rendered as `children` (in the pan-zoom layer) or `overlay` (screen space, over it).
  * `CanvasEditor` is its sibling: a fixed artboard with rulers; both read `useCanvasViewport`,
  * so a gesture or a key means the same thing on either. The keys are `CANVAS_KEYS`; `1–9` are the studio's snap positions.
  *
  * The grid: a 1px `--kol-fg-12` dot on a 36px cell, the cell scaled by the zoom and the field
  * offset by the pan, so the surface moves under the work. A consumer may host it on a bigger box
- * (monitor's Create paints it on the whole page) through `gridRef` — same cell, same offset.
+ * (monitor's Create paints it on the whole page) through `gridRef`, same cell, same offset.
  *
  * @param {boolean}  grid         the dot grid (default true); with `onGridChange` it is controlled
- * @param {Function} onGridChange (on) => void — `G` and the consumer's own toggle both land here
- * @param {boolean}  locked       the view lock — every pan and zoom returns early while on; with `onLockChange` controlled
- * @param {Function} onLockChange (on) => void — `L` lands here
+ * @param {Function} onGridChange (on) => void: `G` and the consumer's own toggle both land here
+ * @param {boolean}  locked       the view lock: every pan and zoom returns early while on; with `onLockChange` controlled
+ * @param {Function} onLockChange (on) => void: `L` lands here
  * @param {{zoom: number, x: number, y: number}} view  the view, controlled; `defaultView` seeds an uncontrolled one
  * @param {Object}   defaultView  `{ zoom, x, y }` (default zoom 1 at 0, 0)
- * @param {Function} onViewChange (view) => void — persist it if you want it back
- * @param {number}   minZoom      the zoom floor (default 0.1 — a 1716px rack fits a 390 phone)
+ * @param {Function} onViewChange (view) => void: persist it if you want it back
+ * @param {number}   minZoom      the zoom floor (default 0.1: a 1716px rack fits a 390 phone)
  * @param {number}   maxZoom      the zoom ceiling (default 2)
  * @param {boolean}  fit          FIT THE HEIGHT on open (user 2026-10-23, the rack on a phone: *"youd have to start every time
  *                                by zooming in"*): the zoom that puts the content's full height in the surface, clamped, at
- *                                0, 0 — and ⌘0 returns to that fit, not to 100 %. The width may overhang; pan to it
- * @param {React.RefObject<HTMLElement>} gridRef  an element to paint the grid on INSTEAD of the surface — a bigger box
+ *                                0, 0, and ⌘0 returns to that fit, not to 100 %. The width may overhang; pan to it
+ * @param {React.RefObject<HTMLElement>} gridRef  an element to paint the grid on INSTEAD of the surface: a bigger box
  * @param {React.RefObject<HTMLElement>} surfaceRef  a ref to the surface element, for an overlay that measures against it (cables)
  * @param {'studio'|'editor'|'none'} touch  the touch policy (default `studio`: one finger pans unless on a control, two pan and pinch)
  * @param {boolean}  spaceWhenOver  Space grabs only while the pointer is over the surface (an app whose Space is the transport's elsewhere)
  * @param {string}   ignore       a selector whose matches keep their own wheel and touch (an inner scroller); default fields and `[data-scroll-own]`
  * @param {Function} onSpaceTap   a Space press released without a pan
  * @param {boolean}  snapKeys     `1–9` SNAP THE VIEW (CanvasStudioSnapPositions, kol-mirror 2026-10-25; default true): monitor's nine
- *                                positions, numpad-laid — 7 8 9 the top, 4 5 6 the middle, 1 2 3 the bottom, left · centre · right —
+ *                                positions, numpad-laid (7 8 9 the top, 4 5 6 the middle, 1 2 3 the bottom, left · centre · right)
  *                                the content box panned to 48 inside the surface's edge or centred, never zoomed. `false` for a
  *                                canvas that needs its digits
  * @param {React.RefObject<HTMLElement>} snapRef  the element the snap positions place (monitor's rack); absent, the union of the
  *                                layer's children
  * @param {ReactNode} backdrop    a node behind the children, inside the pan-zoom layer
- * @param {ReactNode} overlay     nodes in screen space over the layer — cables, chips
+ * @param {ReactNode} overlay     nodes in screen space over the layer: cables, chips
  * @param {string}   className    on the surface
- * @param {Object}   style        on the surface, last — `overflow` and `touchAction` may be overridden here
+ * @param {Object}   style        on the surface, last: `overflow` and `touchAction` may be overridden here
  * @param {ReactNode} children    what sits on the surface, in the pan-zoom layer
  */
 export default function CanvasStudio({
@@ -131,7 +131,7 @@ export default function CanvasStudio({
         {overlay}
         {vp.showFps && (
           <div className="absolute bottom-3 right-3 z-[3]">
-            <Tooltip label="Framerate — press F to hide" asChild>
+            <Tooltip label="Framerate, press F to hide" asChild>
               <FpsReadout fps={vp.fps} />
             </Tooltip>
           </div>

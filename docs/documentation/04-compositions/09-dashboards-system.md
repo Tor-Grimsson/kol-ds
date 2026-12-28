@@ -3,7 +3,7 @@ title: Dashboards system
 type: reference
 status: canonical
 created: 2026-07-31
-updated: 2026-12-17
+updated: 2026-12-28
 verified: 2026-07-09
 description: Hand-rolled SVG charts and the dashboard grid
 aliases:
@@ -16,7 +16,6 @@ sources:
   - packages/dashboards/src/index.js
   - packages/dashboards/src/wall/DashboardWall.jsx
   - packages/dashboards/README.md
-  - showcase/src/sets/metrics-dashboard.jsx
 tags:
   - domain/compositions
   - domain/dashboards
@@ -24,14 +23,16 @@ tags:
 related:
   - "[[../03-components/families/06-dashboard|Dashboard family]]"
   - "[[../00-overview/01-package-topology|package topology]]"
-  - "[[08-chess-system|chess system]]"
+  - "[[../10-products/04-metric/INDEX|Metric product]]"
+  - "[[../10-products/04-metric/01-overview|Metric overview]]"
+  - "[[../10-products/04-metric/03-look|Metric look]]"
 ---
 
-# Dashboards system — `@kolkrabbi/kol-dashboards`
+# Dashboards system: `@kolkrabbi/kol-dashboards`
 
 The parts, pictured in both Styles: [[../03-components/families/06-dashboard|Dashboard family]].
 
-The dashboards / analytics system — hand-rolled SVG visualisations (**no d3**), a card family and a responsive grid. Lifted out of `kol-component` on 2026-07-09 because it's consumed by every repo with a metrics/analytics view and versions on its own cadence.
+The dashboards / analytics system: SVG visualisations, a card family and a responsive grid. Its rules: [[../10-products/04-metric/01-overview|Metric, Rules]]. Lifted out of `kol-component` on 2026-07-09 because it's consumed by every repo with a metrics/analytics view and versions on its own cadence.
 
 ```js
 import { Card, StatTiles } from '@kolkrabbi/kol-dashboards'
@@ -39,36 +40,36 @@ import { Card, StatTiles } from '@kolkrabbi/kol-dashboards'
 
 ## Component index
 
-### The card set (0.9.0 — metric's look)
+### The card set (0.9.0: metric's look)
 
-One card system for every dashboard, carried from metric's app code (DashboardCardSet, 2026-11-03). Phone rules are built in, min-width steps only.
+Carried from metric's app code (DashboardCardSet, 2026-11-03). Where it applies and how it meets a phone: [[../10-products/04-metric/01-overview|Metric, Rules]].
 
 | Component | Main props | What it is |
 |-----------|-----------|-----------|
-| `Card` | `title` · `tabs` + `tab` + `onTab` (a tab with `options` opens a `Menu`, `search` + `empty`) · `controls` · `onExpand` · `footLeft` · `footRight` · `footPad` | the card: the title or tab row ON the header's rule, controls right, a body that fills, a foot. `Card.Head` is the header alone |
-| `RankedList` | `rows` (`{ key?, label, value, icon?, display?, prev?, disabled? }`) · `total` · `column` · `valueLabel` · `onPick(row)` · `limit` (9) · `empty` · `loading` · `format` | ranked rows: a share bar behind the label, value right, share % on hover, trend arrow from `prev`; labels 14 under md, wrap to 2 lines |
-| `StatTiles` | `items` (`{ key?, label, value, color?, note?, delta? }`) · `size` sm \| lg · `selected` + `onSelect` · `columns` | number tiles, static or selectable, any count — sm inside a card body (2 across under sm), lg as a section's head (2 · 3 · 6) |
-| `DetailsOverlay` | `open` · `onClose` · `title` · `columns` (`{ key, label, fmt? }`) · `rows` · `loading` | the expanded view: FullscreenOverlay, search, sortable columns |
+| `Card` | `title`, `tabs` + `tab` + `onTab` (a tab with `options` opens a `Menu`, `search` + `empty`), `controls`, `onExpand`, `footLeft`, `footRight`, `footPad` | the card, drawn as [[../10-products/04-metric/03-look\|Metric look]] has it. `Card.Head` is the header alone |
+| `RankedList` | `rows` (`{ key?, label, value, icon?, display?, prev?, disabled? }`), `total`, `column`, `valueLabel`, `onPick(row)`, `limit` (9), `empty`, `loading`, `format` | ranked rows: a share bar behind the label, value right, share % on hover, trend arrow from `prev`; labels 14 under md, wrap to 2 lines |
+| `StatTiles` | `items` (`{ key?, label, value, color?, note?, delta?, mark? }`, `mark` a node in the dot's place), `size` sm \| lg \| xl, `selected` + `onSelect`, `columns` | number tiles, static or selectable, any count: sm inside a card body (2 across under sm), lg as a section's head (2, 3, 6), xl a page's headline figures, 32 high with no lines (2, then 4 across); under 768 a tile's label wraps |
+| `DetailsOverlay` | `open`, `onClose`, `title`, `columns` (`{ key, label, fmt? }`), `rows`, `loading` | the expanded view: FullscreenOverlay, search, sortable columns |
 
-### The metric page's parts (0.12.0 — apps/metric's own drawing, W5.1)
+### The metric page's parts (0.12.0: apps/metric's own drawing, W5.1)
 
 What apps/metric drew itself, now exported with props for its data and no baked fixture. `variant` only where the look differs.
 
 | Component | Main props | What it is |
 |-----------|-----------|-----------|
-| `TopStats` | `variant` plausible \| colour · `items` · `selected` + `onSelect` · `children` (the chart) | a section's head card: `StatTiles variant="metric"` (plausible) or `StatTiles size="lg"` flush to the top (colour) over the selected metric's chart |
-| `ChartHead` | `title` · `view` + `views` + `onView` · `seriesOptions` (`{ key, label, color }`) + `picked` + `onPicked` | a TopStats chart's header: the title on the rule, a chip row for the views, a ⋮ picking the combined series |
-| `DeltaBadge` | `kind` count \| duration \| rate · `now` · `then` · `lowerIsBetter` · `variant="canvas"` | a tile's change: % for counts, seconds for a session, points for a rate |
-| `Behaviours` | `propertyOptions` · `funnels` · `children({ tab, property, funnel })` | the Goals / Properties / Funnels / Explore card; it owns the tab, the function returns the body |
-| `TrendChart` | `metric` (`{ key, label, fmt }`) · `series` (`[cur, prev]`) · `multi` · `unit` · `period` · `onPick` · `color` · `height` (number or `fill`) · `fit` · `loading` | a trend over time buckets: fitted y axis, faint comparison line, dotted unfinished period, tooltip (right click pins) |
+| `TopStats` | `variant` plausible \| colour, `columns` (colour: the tiles' own grid classes), `items`, `selected` + `onSelect`, `children` (the chart), `foot` (colour: a quiet line under the chart) | a section's head card: `StatTiles variant="metric"` (plausible) or `StatTiles size="lg"` flush to the top (colour) over the selected metric's chart |
+| `ChartHead` | `title`, `view` + `views` + `onView`, `seriesOptions` (`{ key, label, color }`) + `picked` + `onPicked` | a TopStats chart's header: the title on the rule, a chip row for the views, a ⋮ picking the combined series |
+| `DeltaBadge` | `kind` count \| duration \| rate, `now`, `then`, `lowerIsBetter`, `variant="canvas"` | a tile's change: % for counts, seconds for a session, points for a rate |
+| `Behaviours` | `propertyOptions`, `funnels`, `children({ tab, property, funnel })` | the Goals / Properties / Funnels / Explore card; it owns the tab, the function returns the body |
+| `TrendChart` | `metric` (`{ key, label, fmt }`), `series` (`[cur, prev]`), `multi`, `unit`, `period`, `onPick`, `color`, `height` (number or `fill`), `fit`, `loading` | a trend over time buckets: fitted y axis, faint comparison line, dotted unfinished period, tooltip (right click pins); without `onPick` a point is not a button |
 | `SegmentBar` | deprecated alias of `ProportionBar` (2026-12-17) | use `ProportionBar` |
-| `FunnelChart` | `title` · `steps` (`{ label, visitors }`) · `loading` | steps as columns, the drop-off to the next on each chip, the conversion rate in the head |
-| `JourneyExplorer` | `journeys` (`{ items, count }`) · `loading` | where journeys go from a page or come from; three columns that open as a path is picked |
-| `WorldMap` | `rows` (`{ key: ISO code, label, value, filter }`) · `onFilter` · `loading` · `shapes` · `unit` | countries shaded by value, tooltip, click filters; Natural Earth 1:110m shapes built in |
+| `FunnelChart` | `title`, `steps` (`{ label, visitors }`), `loading` | steps as columns, the drop-off to the next on each chip, the conversion rate in the head |
+| `JourneyExplorer` | `journeys` (`{ items, count }`), `loading` | where journeys go from a page or come from; three columns that open as a path is picked |
+| `WorldMap` | `rows` (`{ key: ISO code, label, value, filter }`), `onFilter`, `loading`, `shapes`, `unit` | countries shaded by value, tooltip, click filters; Natural Earth 1:110m shapes built in |
 
-Also exported: `formatCount` · `formatDuration` · `formatRange` · `formatBucket` · `formatTick` (the series formatters) and `REGION_NAMES` (ISO 3166-2 code to name).
+Also exported: `formatCount`, `formatDuration`, `formatRange`, `formatBucket`, `formatTick` (the series formatters) and `REGION_NAMES` (ISO 3166-2 code to name).
 
-**The cards' text follows the Style (2026-12-15, plan-2026-12-15-metric-on-kolbox 2.3).** `Card`, `StatTiles`, `RankedList`, `DeltaBadge`, `TrendChart`, `Heatmap`, `CalendarHeatmap`, `SegmentBar` and `WorldMap` draw their labels, heads, rows, values, axis and foot in `.kol-dash-text` (`kol-components-dashboards.css`: Default's `kol-helper-12`, with `--sm` for the 10, `--lg` for the 14, `--caps` and `--tab` for the capitals), the stat figure in `.kol-dash-figure` (the tile's `--n-size`, the title weight). Each value falls back to Default's, so Default is unchanged; Kolbox gives Inter 11 / 16 at its label weight, no capitals, `--kol-ui-meta-ink` for meta and `--kol-ui-row-ink` for rows and values. Lines read `--kol-kolbox-line`, bars `--kol-kolbox-field`, the segment track `--kol-kolbox-track`, each with Default's `fg-08` behind it. The tab underline is unchanged.
+The cards' type: [[../10-products/04-metric/03-look|Metric look]].
 
 ### The Workbox cards (0.10.0; off float in 0.22.0)
 
@@ -78,13 +79,13 @@ The float look on the card set and the card kinds the exploration added (float-e
 
 | Component | Main props | What it is |
 |-----------|-----------|-----------|
-| `Card variant="float"` | `title` · `count` · `meta` · `description` · `value` · `controls` · `onCollapseV` + `collapsedV` · `addLabel` + `onAdd` · `tabs` + `tab` + `onTab` · `defaultCollapsedV` · `foot` · `radius` | the float sheet: its head, the body, the add row (+ label ↵); `collapsedV` keeps the head alone (`folded` · `onFold` · `defaultFolded` deprecated aliases, 0.17.0) — the collapsed group. **The editor card** (0.13.0, plan-2026-11-05-float-editor W1.2): `tabs` draws the head as a tab row (the lit tab in the panel role on its 2px rule, the rest label role at fg-48, uppercase) with the chevron flush right at oq-64; `tab`/`onTab` or the card's own; `children` may be `(tab) => …`; `defaultCollapsedV` makes collapse-v the card's own; `foot` the slot 16 under the rows; `radius="window"` the 28 round. A stack is data — map it |
-| `StatTiles variant="float"` | items add `spark` (numbers) · `size` lg \| sm · `selected` + `onSelect` | lg: label · value in mono 32 · `delta` + `note` with a `Sparkline` right; sm: label left, value in Inter 24 right, the window in mono under |
-| `StatTiles variant="metric"` | `items` (`{ key, label, value, change?, range?, compare? { value, range }, exact? }`) · `selected` + `onSelect` | the selectable metric row, a hairline between tiles, the comparison under each, the exact count on hover; 2 · 3 · 6 across |
-| `RankedList columns` | `columns` (`{ label, value(row) }`) · `rows` · `onPick(row)` · `loading` | several numbers a row, a bar behind each label: Goals' Uniques, Total, CR |
+| `Card variant="float"` | `title`, `count`, `meta`, `description`, `value`, `controls`, `onCollapseV` + `collapsedV`, `addLabel` + `onAdd`, `tabs` + `tab` + `onTab`, `defaultCollapsedV`, `foot`, `radius` | the float sheet: its head, the body, the add row (+ label ↵); `collapsedV` keeps the head alone (`folded`, `onFold`, `defaultFolded` deprecated aliases, 0.17.0), the collapsed group. **The editor card** (0.13.0, plan-2026-11-05-float-editor W1.2): `tabs` draws the head as a tab row (the lit tab in the panel role on its 2px rule, the rest label role at fg-48, uppercase) with the chevron flush right at oq-64; `tab`/`onTab` or the card's own; `children` may be `(tab) => …`; `defaultCollapsedV` makes collapse-v the card's own; `foot` the slot 16 under the rows; `radius="window"` the 28 round. A stack is data: map it |
+| `StatTiles variant="float"` | items add `spark` (numbers), `size` lg \| sm, `selected` + `onSelect` | lg: label, value in mono 32, `delta` + `note` with a `Sparkline` right; sm: label left, value in Inter 24 right, the window in mono under |
+| `StatTiles variant="metric"` | `items` (`{ key, label, value, change?, range?, compare? { value, range }, exact? }`), `selected` + `onSelect` | the selectable metric row, a hairline between tiles, the comparison under each, the exact count on hover; 2, 3, 6 across |
+| `RankedList columns` | `columns` (`{ label, value(row), width }`, `width` for a long one), `rows`, `onPick(row)`, `loading` | several numbers a row, a bar behind each label: Goals' Uniques, Total, CR; without `onPick` the rows are still |
 | `RankedList variant="float"` | as the default | the rows in Inter, the share bar at the 8 list round, fg-16 on hover |
-| `TaskCard` | `title` · `group` · `date` · `chip` · `done` + `onToggle` · `selected` · `onClick` · `size` lg \| sm | a task: checkbox, title, group, the date pill; sm is a group's row with a date or a size chip |
-| `KanbanColumn` | `title` · `count` · children | a board lane in the well holding cards |
+| `TaskCard` | `title`, `group`, `date`, `chip`, `done` + `onToggle`, `selected`, `onClick`, `size` lg \| sm | a task: checkbox, title, group, the date pill; sm is a group's row with a date or a size chip |
+| `KanbanColumn` | `title`, `count`, children | a board lane in the well holding cards |
 
 ### Cards (the older family)
 
@@ -101,18 +102,19 @@ The float look on the card set and the card kinds the exploration added (float-e
 | `LineChart` | line / area series. `variant="float"` (W10 row 153, 0.10.0): the metric selector (`tabs` + `tab` + `onTab`), a `Legend` from `legend` + `interval`, the y scale with a grid rule per label (or `rules`), a `dashed` series for the previous period, `peak`; the record card form is `Card variant="float"` around it |
 | `DonutChart` | donut / ring breakdown |
 | `Sparkline` | inline trend line (`strokeWidth`); the stat tile's trend in `StatTiles variant="float"` (row 154) |
-| `Legend` | a series key — a 16 × 2 swatch per `items` `{ label, color?, dashed? }`, `interval` at the end (row 157); `variant="dots"` a dot, the label and the item's `value`, for a card's foot or under a chart |
-| `ProportionBar` | one 8px bar split into `segments` `{ value, color?, label? }` down the ink ladder (row 156) |
+| `Legend` | a series key: a 16 × 2 swatch per `items` `{ label, color?, dashed? }`, `interval` at the end (row 157); `variant="dots"` a dot, the label and the item's `value`, for a card's foot or under a chart |
+| `ProportionBar` | one 8px bar split into `segments` `{ value, color?, label? }` down the ink ladder (row 156). `variant="labelled"`: as tall as a control, the percent and label inside each part, 12 in from the ends, its corners `--kol-radius-8`, `label` and `count` on the line over it, a segment's `ink` for its text |
 | `Heatmap` | grid heatmap |
 | `Histogram` | binned distribution, `current` one bar in the ink |
 | `ScatterPlot` | XY scatter |
+
+The number on a mark is kol-component's `Tooltip`, standing 18 from the pointer and following it (`packages/dashboards/src/shared/useChartLabel.jsx`, not exported). A tap on a mark opens it too, and the next press anywhere closes it. `LineChart`, `DonutChart`, `Heatmap`, `CalendarHeatmap`, `Histogram` and `ScatterPlot` use it. `DashTooltip` and `useChartTooltip` left (plan-2026-12-25-chess-board-rail 17.1).
 
 ### Layout, shared & compositions
 
 | Export | What |
 |--------|------|
 | `DashboardGrid`, `GridCard` | responsive grid (container queries) + grid cell |
-| `DashTooltip`, `useChartTooltip` | shared hover tooltip + hook |
 | `useCountUp` | count-up animation hook |
 | `formatMetric`, `formatCompact`, `formatPercent`, `formatDelta` | number formatters |
 | `DashboardWall` | Folio's dashboard as one screen for a big monitor (Unreleased, plan-2026-12-16-small-kol-code 6.4). `lanes` (with `working` and `done` lane ids), `events` (`date`, `time`, `end`, `label`), `pulse` (`{ week: { visitors, before }, today, online, apps, deploys }`), `projects` (`{ title, done, all }`), `late` and `signedOut` per block, `pages` + `onPage`, `status`, `wallMode` + `onWallMode`, `now`; `onAdd(kind, item)`, `onEdit`, `onMove` and `onToggle` as `(kind, next, prev)`, `onRemove(kind, item)` after ten seconds to undo. Keys N, arrows, Enter, Space, `[` `]`, `-` `=`, Delete, ⌘Z, F, 1 to 9. Look: kol-theme `.kol-dash-wall-*` |
@@ -120,8 +122,8 @@ The float look on the card set and the card kinds the exploration added (float-e
 
 ## Consumer notes
 
-- **Data is injected** — a card or chart never fetches; the consumer supplies the adapter, and importing `RANGES` keeps the range→ms mapping single-sourced.
-- **Shared primitives stay in `kol-component`** — this package depends on `kol-component` + `kol-icons` + `kol-theme`.
-- **No d3** — every chart is hand-rolled SVG; `react` / `react-dom` are the only peers.
-- **CSS** ships in `@kolkrabbi/kol-theme` (`kol-components-dashboards.css`) — this package ships JS only. Vite + Tailwind v4 consumer (`@source "…/node_modules/@kolkrabbi/kol-dashboards/src"` — Tailwind skips `node_modules`, or the utilities never generate).
+- **Data and charts**: [[../10-products/04-metric/01-overview|Metric, Rules]].
+- **Shared primitives stay in `kol-component`**: this package depends on `kol-component` + `kol-icons` + `kol-theme`.
+- **Peers**: `react` / `react-dom` are the only ones.
+- **CSS** ships in `@kolkrabbi/kol-theme` (`kol-components-dashboards.css`): this package ships JS only. Vite + Tailwind v4 consumer (`@source "…/node_modules/@kolkrabbi/kol-dashboards/src"`: Tailwind skips `node_modules`, or the utilities never generate).
 - Live dashboard: `apps/metric`, which keeps its own `MetricsDashboard.jsx`.

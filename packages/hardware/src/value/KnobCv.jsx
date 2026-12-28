@@ -5,7 +5,7 @@ import LabeledJack from '../indicators/LabeledJack.jsx'
 import ParamSheet from './ParamSheet.jsx'
 
 /**
- * KnobCv — A CV jack and what it modulates. A CV jack and the knob or slider it modulates. A CV input jack and the knob it modulates, in a row or a column; or the panel slider, in a row the width of its column.
+ * KnobCv: A CV jack and what it modulates. A CV jack and the knob or slider it modulates. A CV input jack and the knob it modulates, in a row or a column; or the panel slider, in a row the width of its column.
  *
  * @param {'knob'|'slider'} control  what the jack modulates (default knob); a slider takes value, onChange, label, min (0), max (100) and step (1)
  * @param {'horizontal'|'vertical'} direction  the jack beside the knob, or above it (default horizontal)

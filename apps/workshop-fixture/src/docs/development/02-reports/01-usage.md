@@ -14,9 +14,9 @@ tags:
 
 ## Most imported
 
-1. Button — 41 apps
-2. Input — 33 apps
-3. Icon — 30 apps
+1. Button: 41 apps
+2. Input: 33 apps
+3. Icon: 30 apps
 
 ## Never imported
 

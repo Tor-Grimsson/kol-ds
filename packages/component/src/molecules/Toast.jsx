@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import Button from '../atoms/Button.jsx'
 
 /**
- * Toast — A short message that floats up. A short message that floats up for a moment, with one action.
+ * Toast: A short message that floats up. A short message that floats up for a moment, with one action.
  *
  *   toast({ message: 'Saved', action: 'Show in Files', onAction })
  *   <ToastHost />
@@ -23,10 +23,10 @@ export default function Toast({ message, action, onAction }) {
 
 const TOAST_EVENT = 'kol:toast'
 
-/** toast — raise one Toast in the ToastHost: `toast({ message, action, onAction })`. */
+/** toast: raise one Toast in the ToastHost: `toast({ message, action, onAction })`. */
 export const toast = (detail) => window.dispatchEvent(new CustomEvent(TOAST_EVENT, { detail }))
 
-/** ToastHost — Where a Toast shows. At the foot of the window, centred, for 4 seconds or until the next one. Mount it once. */
+/** ToastHost: Where a Toast shows. At the foot of the window, centred, for 4 seconds or until the next one. Mount it once. */
 export function ToastHost() {
   const [t, setT] = useState(null)
   useEffect(() => {

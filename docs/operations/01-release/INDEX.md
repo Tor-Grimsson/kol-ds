@@ -3,7 +3,7 @@ title: Release pipeline
 type: playbook
 status: active
 created: 2026-07-31
-updated: 2026-12-13
+updated: 2026-12-27
 audience: internal
 description: How to ship a new package version
 providers:
@@ -29,47 +29,51 @@ related:
 
 How a change to the KOL packages becomes a new version on npm.
 
-## 0. The live path — direct publish (the ritual since 2026-07, written down 2026-08-14)
+## 0. The live path: direct publish (the ritual since 2026-07, written down 2026-08-14)
 
 The changesets/CI flow below still works and remains the CI alternative, but the
 practiced path is a local direct publish. Every wave is the same six moves, **none
 skippable**:
 
-1. **Bump with the edit** — same-version/different-content vs npm is the recurring trap.
-2. **Write the `CHANGELOG.md` entry — this is part of the publish, not optional.**
+1. **Bump with the edit**: same-version/different-content vs npm is the recurring trap.
+2. **Write the `CHANGELOG.md` entry: this is part of the publish, not optional.**
    One entry per package per wave, even one sentence. Flag breaking or global-surface
    changes (**token renames, default-value flips, new bare-element rules, moved asset
-   paths**) as **BREAKING** — a flipped default is invisible at the call site and silent
+   paths**) as **BREAKING**: a flipped default is invisible at the call site and silent
    at build time, and it is the class of change that has repeatedly bitten consumers
    (ThemeToggle `icon`→`button`, Pill `size`→`sm`, component 0.28.0's broken publish).
 3. **`pnpm validate:render` from the repo root, green, before the first publish of the wave.** The source
    gates read text; this one opens every app in Default and Kolbox, light and dark, and reads what the
-   page draws (faces, paint, row heights, overlaps). It starts and stops its own servers. A red line
+   page draws (faces, paint, row heights, overlaps). It starts and stops its own servers, two apps at a
+   time, and an app that measured clean is not measured again until its files, a package or a script
+   changes. A red line
    stops the wave (plan-2026-12-13-checks-that-see W2.4: four publishes shipped without it, and the
    chess page drew off-system in Kolbox).
-4. `pnpm publish --no-git-checks` from the package dir. Every package runs `pnpm validate` first (`prepublishOnly`, since 2026-12-06): a failing gate stops the publish.
-5. **Verify on the registry** — `npm view @kolkrabbi/kol-<name> version`.
-6. **Update [[02-shipped-packages|SHIPPED-PACKAGES.md]]** in the same pass — and where
+4. `pnpm publish --no-git-checks` from the package dir. Every package runs `pnpm validate` first (`prepublishOnly`, since 2026-12-06): a failing gate stops the publish. The gates run once for the wave: a clean run is remembered against the tree, so the second package onward gets its answer at once.
+5. **Verify on the registry**: `npm view @kolkrabbi/kol-<name> version`.
+6. **Update [[02-shipped-packages|SHIPPED-PACKAGES.md]]** in the same pass, and where
    the wave answers a lobby ticket, close the ticket with the version cited.
 
+**How often the checks run**, and who runs which: [[../../documentation/00-overview/09-what-checks-see|What checks see]], Running them.
+
 > The changelogs carry a dated **gap note** (0.6.0 → 0.40.0 era shipped without
-> entries — that history is in the session logs). The gap is closed as of 2026-08-14;
+> entries: that history is in the session logs). The gap is closed as of 2026-08-14;
 > a publish without a changelog entry reopens it.
 
 ## The mental model
 
 Three actors, each with one job:
 
-- **Changesets** — you write a tiny markdown file declaring *"these packages, this bump, this summary."* It's a pending intent-to-release; nothing is versioned yet.
-- **The Version PR** — CI reads pending changesets, bumps `package.json` versions, writes `CHANGELOG.md`s, refreshes the lockfile, and opens a PR with all of that. Merging it is your "yes, cut the release."
-- **CI publish** — the merge lands the version bump on `main`; with no changesets left, CI runs `changeset publish`, which pushes anything not already on npm.
+- **Changesets**: you write a tiny markdown file declaring *"these packages, this bump, this summary."* It's a pending intent-to-release; nothing is versioned yet.
+- **The Version PR**: CI reads pending changesets, bumps `package.json` versions, writes `CHANGELOG.md`s, refreshes the lockfile, and opens a PR with all of that. Merging it is your "yes, cut the release."
+- **CI publish**: the merge lands the version bump on `main`; with no changesets left, CI runs `changeset publish`, which pushes anything not already on npm.
 
 ```text
 edit code → pnpm changeset → push → [CI opens Version PR] → merge PR → [CI publishes] → live on npm
              (you)            (you)                          (you)
 ```
 
-Repo: `github.com/Tor-Grimsson/kol-ds` · scope: `@kolkrabbi` · workflow: `.github/workflows/release.yml`
+Repo: `github.com/Tor-Grimsson/kol-ds`, scope: `@kolkrabbi`, workflow: `.github/workflows/release.yml`
 
 ## 1. Make your change
 
@@ -85,7 +89,7 @@ pnpm changeset
 
 Interactive: pick the packages that changed, choose the bump for each (**patch** = fixes/metadata, **minor** = new features, **major** = breaking), and write a one-line summary. This writes a file under `.changeset/`.
 
-- The summary becomes the CHANGELOG entry — write it for a consumer, not for yourself.
+- The summary becomes the CHANGELOG entry: write it for a consumer, not for yourself.
 - You can hand-author the file instead of the prompt; it's just frontmatter (`"@kolkrabbi/kol-theme": patch`) + a summary body.
 - Internal deps bump automatically: config `updateInternalDependencies: patch` means a package that depends on a bumped one gets a patch too.
 
@@ -107,34 +111,34 @@ CI sees the pending changeset and opens a PR titled **"Version Packages"** (auth
 - consumes the changeset file (deletes it),
 - generates/updates the `CHANGELOG.md`s.
 
-**Merge it.** This is the point of no return — merging is the decision to cut the release.
+**Merge it.** This is the point of no return: merging is the decision to cut the release.
 
 From the CLI, without leaving the terminal:
 
 ```text
 gh pr list                             # find the PR number (first column, e.g. #5)
-gh pr merge 5 --merge --delete-branch  # merge it; no '#' — that's a shell comment
+gh pr merge 5 --merge --delete-branch  # merge it; no '#': that's a shell comment
 ```
 
 - Use **`--merge`** (keep the release commit intact), not `--rebase`. `--squash` also works.
-- **`--delete-branch`** removes the throwaway `changeset-release/main` head branch — it does **not** touch `main` (that's the base).
+- **`--delete-branch`** removes the throwaway `changeset-release/main` head branch: it does **not** touch `main` (that's the base).
 - No number = acts on the current branch's PR. If `gh pr list` opens a pager, quit it with **`q`**.
 
-## 5. CI publishes — automatically
+## 5. CI publishes: automatically
 
 The merge lands the version-bump commit on `main`, which triggers `release.yml` again. This time there are no changesets, so the action runs `pnpm release` (`changeset publish`), which publishes every package whose local version isn't on npm yet, using `NPM_TOKEN`. Private packages are skipped.
 
-You do nothing in this step — just watch the Actions run.
+You do nothing in this step, just watch the Actions run.
 
 ## 6. Verification
 
-0. **Bump [[02-shipped-packages|SHIPPED-PACKAGES.md]]** — the canonical package/version table ships with the batch; update its versions as part of every publish.
-1. **Actions run is green** — the second run (the merge commit) succeeded.
+0. **Bump [[02-shipped-packages|SHIPPED-PACKAGES.md]]**: the canonical package/version table ships with the batch; update its versions as part of every publish.
+1. **Actions run is green**: the second run (the merge commit) succeeded.
 2. **Registry has the new version:**
    ```bash
    npm view @kolkrabbi/kol-theme version
    ```
-   Brand-new packages/versions can 404 for a minute or two while the registry propagates — not a failure if the publish log said success.
+   Brand-new packages/versions can 404 for a minute or two while the registry propagates, not a failure if the publish log said success.
 3. **Sync local:** the Version PR commit lives on the remote, so your working tree is one commit behind.
    ```text
    git pull
@@ -144,6 +148,6 @@ You do nothing in this step — just watch the Actions run.
 
 | Page | What it holds |
 |---|---|
-| [[01-setup\|Release setup]] | The one-time prerequisites — tokens, repo settings, the CI workflow |
+| [[01-setup\|Release setup]] | The one-time prerequisites: tokens, repo settings, the CI workflow |
 | [[02-shipped-packages\|Shipped packages]] | Every package and its version, updated by this ritual |
 | [[03-troubleshooting\|Troubleshooting]] | What breaks, the manual fallback, token maintenance |

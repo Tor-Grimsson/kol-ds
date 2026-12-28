@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * validate-open.mjs — every route of this repo's apps opens without throwing (pnpm validate:open).
+ * validate-open.mjs: every route of this repo's apps opens without throwing (pnpm validate:open).
  *
  * plan-2026-12-09-fxr-forks-home 5.1 "Nothing publishes unopened": kol-folio 0.3.2 reached npm with a writer that threw
  * on open ("Button is not defined"), and no gate opened a screen. This one does. Each app below is served in-process
@@ -9,8 +9,8 @@
  * (React reports an error a boundary caught on the console, not as a page error).
  *
  * Where the routes come from, read at run time:
- *   showcase   every `path="..."` in showcase/src/App.jsx
  *   folio      every `path="..."` in packages/folio/src/FolioRoutes.jsx (the app mounts kol-folio's router)
+ *   docs       every page in apps/docs/src/docs, from its pages.js
  *   media      no router: the one page
  *   layouts    apps/layouts/src/nav.js (each frame's pages and the folded apps), loaded through the app's own server;
  *              inside a folded app (/site/hub, /app/studio ...) every link the pages show under its prefix
@@ -18,7 +18,7 @@
  * no page linked to is printed as not opened, so it is seen, but does not fail the gate.
  *
  * The skin: `kol-style` in localStorage (kol-shell's useStyle) and `data-theme-variant` on <html> for an app that keeps
- * no style of its own (the showcase).
+ * no style of its own.
  *
  *   node scripts/validate-open.mjs [app ...]       the gate (no args = every app); exit 1 on any failure
  *   OPEN_PROBE=1 node scripts/validate-open.mjs folio
@@ -33,7 +33,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import { chromium } from 'playwright'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
-const { createServer } = await import(pathToFileURL(join(ROOT, 'showcase/node_modules/vite/dist/node/index.js')))
+const { createServer } = await import(pathToFileURL(join(ROOT, 'apps/layouts/node_modules/vite/dist/node/index.js')))
 const SKINS = ['default', 'kolbox']
 const POOL = 4
 const MISSING = /is not defined|does not provide an export named|is not exported by/
@@ -41,8 +41,8 @@ const MISSING = /is not defined|does not provide an export named|is not exported
 const pathsIn = (file) => [...readFileSync(join(ROOT, file), 'utf8').matchAll(/\bpath="([^"]+)"/g)].map((m) => m[1])
 
 const APPS = {
-  showcase: { dir: 'showcase', routes: async () => ({ patterns: pathsIn('showcase/src/App.jsx') }) },
   folio: { dir: 'apps/folio', routes: async () => ({ patterns: pathsIn('packages/folio/src/FolioRoutes.jsx') }) },
+  docs: { dir: 'apps/docs', routes: async (server) => ({ patterns: (await server.ssrLoadModule('/src/docs/pages.js')).PAGES.map((p) => p.href) }) },
   media: { dir: 'apps/media', routes: async () => ({ patterns: ['/'] }) },
   layouts: {
     dir: 'apps/layouts',

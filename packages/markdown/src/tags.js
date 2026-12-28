@@ -1,5 +1,5 @@
 /**
- * Pure tag aggregation over a docs inventory — no React, no d3.
+ * Pure tag aggregation over a docs inventory, no React, no d3.
  *
  * Extracted from TagModeOverlay (`buildTagCounts`) and TagGraph
  * (`buildTagCooccurrence`) so the counting/co-occurrence math is testable in
@@ -7,7 +7,7 @@
  * `inventory` (array of `{ id, metadata: { tags: string[] } }`) and returns
  * plain data.
  *
- * Case handling is deliberately NOT unified — it preserves the two call sites'
+ * Case handling is deliberately NOT unified: it preserves the two call sites'
  * original behaviour:
  *   - buildTagCounts       keeps tags exact-case (the overlay's tag list)
  *   - buildTagCooccurrence lowercases tags (the graph's node ids)
@@ -33,7 +33,7 @@ export const buildTagCounts = (inventory = []) => {
 }
 
 /**
- * DEPRECATED (2026-09-29, ruling D4) — the tag graph is the search index's, so it moved to
+ * DEPRECATED (2026-09-29, ruling D4): the tag graph is the search index's, so it moved to
  * `@kolkrabbi/kol-search`'s `tagGraph`. This adapts a docs inventory onto it and returns the same
  * `{ nodes, edges }` as before; it goes at the next minor. Import `tagGraph` from kol-search.
  */

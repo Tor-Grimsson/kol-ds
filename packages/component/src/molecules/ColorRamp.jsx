@@ -3,31 +3,31 @@ import SwatchTile from './SwatchTile.jsx'
 import { resolveCssVar } from '../hooks/cssVar.js'
 
 /**
- * ColorRamp — One row of color chips. one specimen row of color chips for a token-doc page. A label
+ * ColorRamp: One row of color chips. one specimen row of color chips for a token-doc page. A label
  * (+ optional note) above a run of ColorSwatch chips, each captioned with its
  * name and resolved value. Merges the former Ramp (static hex) + ColorRamp
  * (live CSS var) widgets into one component with two mutually-exclusive inputs:
  *
- *   live  — `vars` (custom-property names) or the `ramp` + `stops` sugar. Each
+ *   live: `vars` (custom-property names) or the `ramp` + `stops` sugar. Each
  *           chip resolves `--{token}` on mount via resolveCssVar and prints the
  *           declared value; the swatch fill reads the same var() live, so the
  *           theme file stays the single source of truth.
- *   static — `colors` (literal color strings). No resolution; the literal is
+ *   static: `colors` (literal color strings). No resolution; the literal is
  *            both the fill and the printed value. This is the old Ramp mode.
  *
  * Precedence: colors > vars > ramp/stops. The local Chip/Swatch dups the two
- * source files carried are gone — every chip is a DS SwatchTile (size 'grid', 2026-11-07). The anchor
+ * source files carried are gone: every chip is a DS SwatchTile (size 'grid', 2026-11-07). The anchor
  * marker is a dot whose fill flips black/white through isLight so it reads on
  * any stop.
  *
- * Presentational — resolves once on mount; no theme subscription.
+ * Presentational: resolves once on mount; no theme subscription.
  *
  * @param {string}   label   row heading (defaults to `ramp`); omit in vars/colors mode to hide
  * @param {string}   ramp    ramp key sugar → each chip resolves `--{ramp}-{stop}`
  * @param {number[]} stops   stop list for the `ramp` sugar (default 100–500)
  * @param {Array<string|[string,string]>} vars    live custom-property names (bare, or [name, token])
  * @param {Array<string|[string,string]>} colors  static literal colors (bare, or [name, color])
- * @param {string|number} anchor  chip that gets the anchor dot + ★ — matches a stop, name, or index
+ * @param {string|number} anchor  chip that gets the anchor dot + ★: matches a stop, name, or index
  * @param {string}   note    right-aligned italic caption
  */
 

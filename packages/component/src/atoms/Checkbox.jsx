@@ -1,5 +1,5 @@
 /**
- * Checkbox — A box to tick.
+ * Checkbox: A box to tick.
  *
  * @param {ReactNode}         [label]              the words beside the box
  * @param {ReactNode}         [description]        a line under the label

@@ -1,16 +1,16 @@
 /**
- * kitExportPlugin — the kit's export endpoint, for an app's vite config (ResumeKit, 2026-10-28; kol-website apps/record's
+ * kitExportPlugin: the kit's export endpoint, for an app's vite config (ResumeKit, 2026-10-28; kol-website apps/record's
  * `pdfExportPlugin`, carried). GET /api/export?lang=en|is&format=pdf|svg&mode=a4|continuous&layout=<slug> runs the
- * package's `export-kit.sh` in the app's root — build, `vite preview` on its own port, headless Chrome through
- * `render-pdf.mjs` (fonts and images waited), `pdfunite` — and streams the file back. ~30–45s. Serve-only.
+ * package's `export-kit.sh` in the app's root: build, `vite preview` on its own port, headless Chrome through
+ * `render-pdf.mjs` (fonts and images waited), `pdfunite`: and streams the file back. ~30–45s. Serve-only.
  *
  *   import { kitExportPlugin } from '@kolkrabbi/kol-folio/resume/vite'
  *   plugins: [react(), tailwindcss(), kitExportPlugin({ name: 'ada-voyager' })]
  *
  * It also serves the files it writes (record's `outLibraryPlugin`, carried 2026-10-29): GET /api/out lists `./out`,
- * GET /api/out/file/<key> returns one — the Library's wall of rendered files.
+ * GET /api/out/file/<key> returns one: the Library's wall of rendered files.
  *
- * `name` is the file stem (`<name>-kit.pdf`), the person's — nothing is baked in. The app must route the kit's treatments
+ * `name` is the file stem (`<name>-kit.pdf`), the person's: nothing is baked in. The app must route the kit's treatments
  * at `/resume/t/:slug` (ResumeTreatment). `format=svg` needs the app's own `scripts/render-svg.mjs` (record's), not
  * shipped. Needs Google Chrome and poppler (`pdfunite`).
  */

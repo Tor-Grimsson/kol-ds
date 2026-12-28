@@ -19,11 +19,11 @@ const slugify = (text) => {
  * Maps Sanity Portable Text block types to React components with proper styling.
  * All components automatically inherit prose.css styling when wrapped in .kol-prose
  *
- * CARRIED FROM kol-website (ArticleRendererHomeHeroSelection, 2026-10-28 — *"copy web's, don't redesign"*):
+ * CARRIED FROM kol-website (ArticleRendererHomeHeroSelection, 2026-10-28, *"copy web's, don't redesign"*):
  * `components/prose/core/PortableTextBlog.jsx`, the map that renders kolkrabbi.io's /stack/:slug over Sanity's real Portable
  * Text, verbatim. The one seam is the image source: `createPortableTextComponents({ imageUrl })` binds the consumer's
  * `(image, { width, height }) => src` (its own Sanity builder); `portableTextComponents` uses the asset's `url`.
- * The map is plain components — render it with `@portabletext/react`'s `<PortableText>` in your app.
+ * The map is plain components: render it with `@portabletext/react`'s `<PortableText>` in your app.
  *
  * Usage:
  *   import { PortableText } from '@portabletext/react'

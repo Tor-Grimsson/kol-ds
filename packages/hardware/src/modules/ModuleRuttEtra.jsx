@@ -14,7 +14,7 @@ function CvKnob({ port, moduleId, active, signalRef, value, onChange, label, min
 }
 
 /**
- * ModuleRuttEtra — The body of the RuttEtra module. Scan processor (Rutt/Etra 1972, the Vasulka instrument). Luminance displaces scanlines vertically: bright areas push their line up. CHAINABLE: any signal in → displaced scanline POINTS out. The internal low-res rasterize + luma sample is an implementation detail (ARCHITECTURE §1); the wire protocol sees vectors on both sides. Design doc: .kol/llm-plan/09-rutt-etra-dev.md 10HP 3U, math category.
+ * ModuleRuttEtra: The body of the RuttEtra module. Scan processor (Rutt/Etra 1972, the Vasulka instrument). Luminance displaces scanlines vertically: bright areas push their line up. CHAINABLE: any signal in → displaced scanline POINTS out. The internal low-res rasterize + luma sample is an implementation detail (ARCHITECTURE §1); the wire protocol sees vectors on both sides. Design doc: .kol/llm-plan/09-rutt-etra-dev.md 10HP 3U, math category.
  *
  * @param {*}        amt
  * @param {*}        res

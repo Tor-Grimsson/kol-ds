@@ -11,8 +11,7 @@ covers:
   - where each is drawn in the showcase
 sources:
   - scripts/extract-families.mjs
-  - scripts/picture-families.mjs
-  - showcase/src/nav/families.js
+  - scripts/data/nav/families.js
 tags:
   - domain/components
   - domain/taxonomy
@@ -33,20 +32,20 @@ How the family works together: [[../../04-compositions/15-media-uploads|Media up
 
 | Component | Drawn |
 |---|---|
-| AudioTile | drawn in KindPreview's preview |
-| Carousel | its own preview |
-| ColumnBrowser | its own preview |
-| Image | its own preview |
-| KindPreview | its own preview |
-| MediaInspector | drawn in MediaLibrary's preview |
-| MediaLibrary | its own preview |
-| MediaLibraryProvider | its own preview |
-| MediaPicker | its own preview |
-| MediaPlayer | its own preview |
-| MediaTile | its own preview |
-| MediaViewer | its own preview |
-| SettingsMulti | its own preview |
-| SettingsPanel | its own preview |
+| AudioTile | inside another part on the showcase |
+| Carousel | the carousel page |
+| ColumnBrowser | the files page |
+| Image | inside another part on the showcase |
+| KindPreview | inside another part on the showcase |
+| MediaInspector | not on the showcase: an app's own panel or rail (media library, settings, boards, collections, the nav rail, the older calendar views); the apps draw it |
+| MediaLibrary | not on the showcase: an app's own panel or rail (media library, settings, boards, collections, the nav rail, the older calendar views); the apps draw it |
+| MediaLibraryProvider | not on the showcase: a context, provider, loader or slot: draws nothing of its own |
+| MediaPicker | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| MediaPlayer | the media page |
+| MediaTile | the files page |
+| MediaViewer | the media page |
+| SettingsMulti | not on the showcase: an app's own panel or rail (media library, settings, boards, collections, the nav rail, the older calendar views); the apps draw it |
+| SettingsPanel | inside another part on the showcase |
 
 ---
 
@@ -54,7 +53,7 @@ How the family works together: [[../../04-compositions/15-media-uploads|Media up
 
 A square that plays a sound or video.
 
-Drawn in KindPreview's preview.
+Pictured in KindPreview.
 
 ![[../_assets/families/media/kind-preview--default.png|320]] ![[../_assets/families/media/kind-preview--kolbox.png|320]]
 
@@ -86,7 +85,7 @@ A preview for any kind of file.
 
 View one file at full size.
 
-Drawn in MediaLibrary's preview.
+Pictured in MediaLibrary.
 
 ![[../_assets/families/media/media-library--default.png|320]] ![[../_assets/families/media/media-library--kolbox.png|320]]
 

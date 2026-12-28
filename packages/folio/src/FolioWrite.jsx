@@ -39,7 +39,7 @@ export default function WriterRoute() {
 function ReadOnly() {
   return (
     <FolioBrowser place="new" crumbs={['Library', 'New document']}>
-      <p className="kol-ui-body px-8 pt-8 text-oq-64">Writing lives on the dev machine — this copy of the library is read-only.</p>
+      <p className="kol-ui-body px-8 pt-8 text-oq-64">Writing lives on the dev machine: this copy of the library is read-only.</p>
     </FolioBrowser>
   )
 }

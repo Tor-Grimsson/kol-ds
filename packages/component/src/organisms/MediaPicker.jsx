@@ -9,9 +9,9 @@ import useMediaQuery from '../hooks/useMediaQuery.js'
 import { PickerBrowse } from './MediaLibrary.jsx'
 import { MediaLibraryBrowse, SETTINGS_BASE } from './MediaLibraryPages.jsx'
 
-/* taxonomy-ok: organism — composes ModalDialog, ButtonSplit, Menu and the browse page's listing, crumb row, count line, size slider and search. */
+/* taxonomy-ok: organism, composes ModalDialog, ButtonSplit, Menu and the browse page's listing, crumb row, count line, size slider and search. */
 /**
- * MediaPicker — Pick one file from a media bucket. pick one file from a media bucket, in a window. From kol-fxr's editor Media window
+ * MediaPicker: Pick one file from a media bucket. pick one file from a media bucket, in a window. From kol-fxr's editor Media window
  * (`src/editor/shell/windows/WindowMediaPicker.jsx`, plan-2026-12-06-media-kolbox 3.1), its data handed in as a `client`
  * so every app opens the same window on its own store. In its order: one header, the bucket split (ButtonSplit, its Menu of
  * buckets) with Search, then the three views (columns, rows, grid) and the close; the listing; the crumb line with the

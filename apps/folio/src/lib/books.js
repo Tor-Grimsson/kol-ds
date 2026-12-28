@@ -12,7 +12,7 @@ const keptOf = (key) => DUPLICATES[key] ?? TWIN_OF[key]
 export { SUBSHELVES }
 export const SHELVES = [
   ...CLASSES.map((c) => ({ id: c.id, label: c.label, note: c.note })),
-  { id: 'reference', label: 'Reference', note: 'The registry — the card index' },
+  { id: 'reference', label: 'Reference', note: 'The registry, the card index' },
 ]
 const LABEL = Object.fromEntries(SHELVES.map((s) => [s.id, s.label]))
 export const keyOf = (row) => `${row.collection}/${row.id}`

@@ -3,7 +3,7 @@ title: No comments
 type: reference
 status: active
 created: 2026-11-20
-updated: 2026-12-13
+updated: 2026-12-28
 description: The comments allowed in code
 aliases:
   - no comments
@@ -22,7 +22,7 @@ related:
 
 # No comments
 
-Code in this repo carries no comments, except the kinds below. In force since 2026-12-13 for `packages/`, `scripts/`, `showcase/src` and `apps/*/src`: `pnpm validate:comments` fails on any other kind, and `pnpm count:comments` lists them. 6,893 comments came out that day, the code otherwise unchanged (plan-2026-12-13-status-colours-one-set W6).
+Code in this repo carries no comments, except the kinds below. In force since 2026-12-13 for `packages/`, `scripts/` and `apps/*/src`: `pnpm validate:comments` fails on any other kind, and `pnpm count:comments` lists them. 6,893 comments came out that day, the code otherwise unchanged (plan-2026-12-13-status-colours-one-set W6).
 
 ## Allowed
 

@@ -1,7 +1,7 @@
 /**
- * parseFrontmatter — the handrolled YAML-subset reader: `key: value`, block lists (`  - item`),
+ * parseFrontmatter: the handrolled YAML-subset reader: `key: value`, block lists (`  - item`),
  * inline `[a, b]` tags. Keys are lowercased. No gray-matter / js-yaml. ONE copy since
- * kol-markdown 0.1.0 — kol-workshop's engine and kol-component's utilities each carried it
+ * kol-markdown 0.1.0: kol-workshop's engine and kol-component's utilities each carried it
  * byte-for-byte.
  */
 export function parseFrontmatter(raw) {
@@ -29,9 +29,9 @@ export function parseFrontmatter(raw) {
 }
 
 /**
- * splitFrontmatter / joinFrontmatter — the EDITOR's pair (DocumentEditor, 2026-09-26). Where
+ * splitFrontmatter / joinFrontmatter: the EDITOR's pair (DocumentEditor, 2026-09-26). Where
  * `parseFrontmatter` reads for display (keys lowercased, lists flattened), these round-trip a file:
- * keys keep their case and their order, a list stays a list, and the body is untouched — so opening
+ * keys keep their case and their order, a list stays a list, and the body is untouched, so opening
  * and saving a document without touching the form changes nothing but what was edited.
  *
  * `fields` is `[[key, value]]`, value a string or an array of strings.

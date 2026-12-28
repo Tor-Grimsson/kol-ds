@@ -3,10 +3,10 @@ import { Button, pushLayer, popLayer, isTopLayer } from '@kolkrabbi/kol-componen
 import { warnJsx } from './warnJsx.js'
 
 /**
- * WalkthroughPanel — A stepped intro card. the absolutely-centred stepped intro card (both repos'
+ * WalkthroughPanel: A stepped intro card. the absolutely-centred stepped intro card (both repos'
  * HomePage): chevron Buttons either side, text column + illustration pane.
  *
- * Steps are content: `[{ title, text: [..], cover?, illustration?, actions? }]` —
+ * Steps are content: `[{ title, text: [..], cover?, illustration?, actions? }]`:
  * `cover` is an image src the panel draws itself (full-bleed, at 60 %), `illustration` a render slot for a
  * DRAWING (monitor globs SVGs); a step with `actions` renders them centred instead of the text/image split
  * (the "Get started" step). THE ACTIONS ARE DATA (user 2026-10-24: Mirror and Monitor each drew their own

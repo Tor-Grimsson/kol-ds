@@ -12,7 +12,6 @@ import { ART, ART_MOUNT } from './programs/art/index.js'
 import { DESK } from './programs/desk.js'
 import { makeWatch } from './programs/watch.jsx'
 import { DEFAULT_THEME, themeOf } from './themes.js'
-import { RailGrip, useRailWidth } from './grip.jsx'
 
 const OPEN_EVENT = 'kol-terminal-toggle'
 const RUN_EVENT = 'kol-terminal-run'
@@ -45,11 +44,12 @@ const shown = (cwd) => (cwd == null || cwd === HOME ? '~' : cwd.startsWith(`${HO
 const defaultPrompt = (cwd) => `guest@host ${shown(cwd).split('/').pop() || '/'} %`
 
 /**
- * The KOL terminal: a real line reader on an edge Rail. Option+L opens it, takes focus and closes it.
+ * The KOL terminal: a real line reader in a window. Option+L opens it, takes focus and closes it. A rail opens at 380
+ * at most, so the terminal is a centred window, never an edge rail (plan-2026-12-25-chess-second-pass 3.4).
  *
  * @param {object} props
- * @param {'side'|'wide'|'full'|'overlay'|'inline'} [props.variant='side'] side 36rem docked from md up, wide 64rem,
- *   full the whole screen with no push, overlay the same chrome as a centred window placed by the host, inline the
+ * @param {'side'|'wide'|'full'|'overlay'|'inline'} [props.variant='side'] side a window 36rem wide, wide 64rem,
+ *   full the whole screen, overlay the same chrome as a centred window placed by the host, inline the
  *   terminal as the body of a host's own window or tab (fills its box, no chrome of its own: W7.3)
  * @param {Object<string, function>} [props.programs] the host's commands, `(argv, io) => code`
  * @param {Object<string, object>} [props.mounts] the tree's providers beside `home`: list, read, write?, remove?
@@ -66,7 +66,7 @@ const defaultPrompt = (cwd) => `guest@host ${shown(cwd).split('/').pop() || '/'}
  * @param {string} [props.bannerFont='TG Gullhamrar 16'] a font of FONTS
  * @param {'rows'|'halves'|'solid'} [props.bannerStripes='solid'] how the banner's two accents stripe it
  * @param {'drop'|'hatch'|'shade'|null} [props.bannerShadow='hatch'] a shadow behind the banner, in the dim ink
- * @param {string|null} [props.homePicture] text art beside the home screen's panels; the octopus by default, null for none
+ * @param {string|null} [props.homePicture] text art beside the home screen's panels (`OCTOPUS` is one); none by default
  * @param {Object<string, function>} [props.sources] `watch`'s live sources: `{ name: () => canvasOrVideo }`
  * @param {string|null} [props.cwd] the folder, held by the host; null is the host's own folder (programs see `~`)
  * @param {function} [props.onCwd] `(path|null) => void`, called by `io.setDir`; with `cwd` the host keeps the folder
@@ -169,14 +169,6 @@ export function TerminalRail({
     return () => { window.removeEventListener('keydown', key); window.removeEventListener(OPEN_EVENT, ev); window.removeEventListener(RUN_EVENT, runEv) }
   }, [overlay])
   const shape = overlay ? variant : full ? 'full' : app || variant === 'wide' ? 'wide' : 'side'
-  const sized = !overlay && shape !== 'full'
-  const [, setWidth] = useRailWidth(`${storageKey}-w-${shape}`, open && sized)
-  const [dragW, setDragW] = useState(null)
-  const railRef = useRef(null)
-  useEffect(() => {
-    if (dragW == null) return
-    document.documentElement.style.setProperty('--kol-terminal-w', `${Math.round(dragW)}px`)
-  }, [dragW])
   useEffect(() => {
     if (overlay) return undefined
     const root = document.documentElement
@@ -332,17 +324,13 @@ export function TerminalRail({
   const match = rsearch ? history.list()[rsearch.i] ?? '' : null
 
   return (
-    <aside ref={railRef} data-terminal-rail data-open={open} data-variant={shape} aria-hidden={!open} inert={!open}
+    <aside data-terminal-rail data-open={open} data-variant={shape} aria-hidden={!open} inert={!open}
       data-terminal-theme={theme} className={`kol-terminal ${className}`.trim()} aria-label="Command line" {...rest}>
-      {sized && open && (
-        <RailGrip getWidth={() => railRef.current?.getBoundingClientRect().width ?? 0} onWidth={setDragW}
-          onSettle={(w) => { setDragW(null); setWidth(w) }} onClose={() => { setDragW(null); setOpen(false) }} />
-      )}
       <header className="kol-terminal-head">
         <span>{title ? title(dir, app) : app ? `~/apps/${app}` : shown(dir)}</span>
         <span className="flex gap-3">
           {app && <button type="button" onClick={() => setApp(null)}>[close app]</button>}
-          {!overlay && <button type="button" onClick={() => setFull((f) => !f)} aria-label={full ? 'Back to the side' : 'Whole screen'}>[{full ? '-' : '+'}]</button>}
+          {!overlay && <button type="button" onClick={() => setFull((f) => !f)} aria-label={full ? 'Back to the window' : 'Whole screen'}>[{full ? '-' : '+'}]</button>}
           {!overlay && <button type="button" data-terminal-close onClick={() => setOpen(false)} aria-label="Close command line">[x]</button>}
         </span>
       </header>

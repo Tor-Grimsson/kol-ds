@@ -2,7 +2,7 @@ import LabeledJack from '../indicators/LabeledJack.jsx'
 import { ModuleKnob } from './ModuleGeneratorsParts.jsx'
 
 /**
- * ModuleSampleHold — The body of the Sample and Hold module. The slew knob, the input and trigger, a hairline, the
+ * ModuleSampleHold: The body of the Sample and Hold module. The slew knob, the input and trigger, a hairline, the
  * output.
  *
  * @param {ElementType} jack  the consumer's wired jack (default the presentational `JackSocket`)

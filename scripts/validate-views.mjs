@@ -1,18 +1,18 @@
 #!/usr/bin/env node
 /**
- * validate-views.mjs — nothing hidden (pnpm validate:views).
+ * validate-views.mjs: nothing hidden (pnpm validate:views).
  *
  * Every top-level VIEW a package exports is mounted somewhere a person can open it: an app under
- * apps/ or a showcase page. Born 2026-09-29 (apps review §6c-2): design-editor had exported
- * `LabsView` and `MobileView` since 0.4.0 and nothing in this repo mounted either — the only way to
- * see them was kol-fxr — so the bug that emptied their media picker had no page to show up on.
+ * apps/. Born 2026-09-29 (apps review §6c-2): design-editor had exported
+ * `LabsView` and `MobileView` since 0.4.0 and nothing in this repo mounted either: the only way to
+ * see them was kol-fxr: so the bug that emptied their media picker had no page to show up on.
  *
- *   V1  a view export is mounted — a file under apps/<app>/src or showcase/src that imports the
+ *   V1  a view export is mounted: a file under apps/<app>/src that imports the
  *       package (any subpath, or a dynamic import) renders it (`<Name` or `m.Name`), or renders a
  *       component whose own source renders it (NoteEditor through Notes, BrandBook through Brand)
  *
  * A VIEW is named for what it is: an export ending in View · Page · Screen · Layout · Editor ·
- * Library · Explorer · Dashboard · Book · Hub · Shell · Studio. The suffix is the contract — a
+ * Library · Explorer · Dashboard · Book · Hub · Shell · Studio. The suffix is the contract: a
  * whole-screen component named anything else is invisible to this gate, so name it like one.
  *
  * Usage: node scripts/validate-views.mjs
@@ -56,7 +56,7 @@ const walk = (dir, out = []) => {
 }
 
 const appDirs = readdirSync(join(REPO, 'apps')).map((a) => join(REPO, 'apps', a, 'src'))
-const files = [...appDirs, join(REPO, 'showcase', 'src')].flatMap((d) => walk(d)).map((f) => ({ f, src: readFileSync(f, 'utf8') }))
+const files = appDirs.flatMap((d) => walk(d)).map((f) => ({ f, src: readFileSync(f, 'utf8') }))
 
 const rendered = (src) => new Set([...src.matchAll(/<([A-Z][A-Za-z0-9]*)[\s/>.]|\.([A-Z][A-Za-z0-9]*)\b|[?:]\s*([A-Z][A-Za-z0-9]*)\b(?!\s*[:(])/g)].map((m) => m[1] ?? m[2] ?? m[3]))
 const pkgFiles = readdirSync(join(REPO, 'packages')).flatMap((d) => walk(join(REPO, 'packages', d, 'src')))
@@ -85,12 +85,12 @@ for (const dir of readdirSync(join(REPO, 'packages'))) {
   for (const view of views) {
     checked++
     const mounted = reached.has(view) || (ALIASES.get(view) ?? []).some((a) => reached.has(a))
-    if (!mounted) errors.push(`${pkg}  ${view} — exported, mounted nowhere (no app or showcase page renders it, nor anything they render)`)
+    if (!mounted) errors.push(`${pkg}  ${view}: exported, mounted nowhere (no app renders it, nor anything they render)`)
   }
 }
 
 if (errors.length) {
-  console.error(`views: ${errors.length} violation(s) — a view nobody can open is a view nobody checks\n`)
+  console.error(`views: ${errors.length} violation(s), a view nobody can open is a view nobody checks\n`)
   for (const e of errors) console.error('  V1  ' + e)
   process.exit(1)
 }

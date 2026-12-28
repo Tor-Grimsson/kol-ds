@@ -14,7 +14,7 @@ import PickerFill from './PickerFill.jsx'
 import { RailAct, RailStrokeLine } from './RailSections.jsx'
 import { LabeledControlSection } from './SettingsPanel.jsx'
 
-/* taxonomy-ok: organism — a rail section of ColorInputRow, RailStrokeLine and the stroke's settings window */
+/* taxonomy-ok: organism, a rail section of ColorInputRow, RailStrokeLine and the stroke's settings window */
 const STYLES = { Solid: '', Dashed: '4 3', Dotted: '1 3' }
 const styleOption = (s) => ({
   value: s,
@@ -63,7 +63,7 @@ function EndGlyph({ end, start }) {
     </svg>
   )
 }
-/** EndPointSelect — One line end's dropdown. */
+/** EndPointSelect: One line end's dropdown. */
 export function EndPointSelect({ end, start = false, onChange, className = '' }) {
   return (
     <MenuDropdown fused={false} ariaLabel={start ? 'Start point' : 'End point'} value={end}
@@ -107,7 +107,7 @@ function Row({ label, children }) {
 }
 
 /**
- * Stroke — An outline's colour, weight and position. And its settings window.
+ * Stroke: An outline's colour, weight and position. And its settings window.
  *
  * A section of an editor's rail. The settings button opens style, width profile, end points, join and miter angle;
  * with `value.mode`, tabs for Basic, Dynamic and Brush. Every change comes back as one small part, such as

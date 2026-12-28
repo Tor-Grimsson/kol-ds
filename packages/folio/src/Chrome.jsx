@@ -39,7 +39,7 @@ export function Frame({ children }) {
 
 const FLAG = { IS: 'flag-is', EN: 'flag-gb', DE: 'flag-de' }
 export function Flags({ langs = [], size = 14 }) {
-  if (!langs.length) return <span className="kol-ui-meta text-oq-64">—</span>
+  if (!langs.length) return <span className="kol-ui-meta text-oq-64">None</span>
   return (
     <span className="inline-flex items-center gap-1">
       {langs.map((l) => FLAG[l]
@@ -99,7 +99,7 @@ export function SearchOverlay({ open, onClose }) {
     ...(results.length ? find.allRow(q) : []),
   ]
   return (
-    <CommandOverlay open={open} onClose={onClose} aria-label="Search the library" placeholder="Search every document — titles, call numbers, the text itself"
+    <CommandOverlay open={open} onClose={onClose} aria-label="Search the library" placeholder="Search every document: titles, call numbers, the text itself"
       query={q} onQueryChange={(v) => { setQ(v); setActive(0) }} results={rows} suggestions={rows} active={active} onActive={setActive}
       onSelect={(r) => { onClose(); if (r.run) r.run(); else navigate(r.href) }}
       empty={q.trim() && !results.length ? `Nothing in the library matches “${q}”.` : null} />

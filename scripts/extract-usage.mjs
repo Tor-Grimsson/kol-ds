@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 /**
- * extract-usage.mjs — mine real-world component usage from KOL consumer apps.
+ * extract-usage.mjs: mine real-world component usage from KOL consumer apps.
  *
  * Walks a curated set of consumer projects (the "use cases"), finds every JSX
  * usage of each exported KOL component, and emits:
- *   - showcase/src/usage/components/<Component>.md   human/LLM reference, one file per component
- *   - showcase/src/usage/usage-index.json   machine-readable, rendered by the gallery
+ *   - scripts/data/usage/components/<Component>.md   human/LLM reference, one file per component
+ *   - scripts/data/usage/usage-index.json   machine-readable, read by the scripts beside it
  *
- * Source-available, honest: snippets are copied verbatim from the consumers and
+ * Source-available, honest: snippets are copied from the consumers (an em dash is written as a colon) and
  * attributed by app. No network, no deps.
  */
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync, existsSync } from 'node:fs'
@@ -18,8 +18,8 @@ import { parseBarrelExports, isComponentName, folderOf } from './lib/parse-barre
 const HERE = dirname(fileURLToPath(import.meta.url))
 const REPO = join(HERE, '..')
 import { DEV, consumerRoots, SKIP_DIRS } from './lib/consumer-roots.mjs'
-import { FAMILY_BY_NAME } from '../showcase/src/nav/families.js'
-const ORIGINS = JSON.parse(readFileSync(new URL('../showcase/src/usage/component-origins.json', import.meta.url), 'utf8'))
+import { FAMILY_BY_NAME } from './data/nav/families.js'
+const ORIGINS = JSON.parse(readFileSync(new URL('./data/usage/component-origins.json', import.meta.url), 'utf8'))
 
 const ROOT_DEFS = consumerRoots('extract-usage')
 const ROOTS = ROOT_DEFS.map((r) => r.abs)
@@ -29,8 +29,8 @@ const CODE_RE = /\.(jsx|tsx|js|ts)$/
 const registry = []
 {
   const pkgsDir = join(REPO, 'packages')
-  for (const dir of [...readdirSync(pkgsDir), 'showcase']) {
-    const src = dir === 'showcase' ? join(REPO, 'showcase/src/specimen') : join(pkgsDir, dir, 'src')
+  for (const dir of readdirSync(pkgsDir)) {
+    const src = join(pkgsDir, dir, 'src')
     if (!existsSync(join(src, 'index.js'))) continue
     const files = {}
     const collect = (d) => {
@@ -41,13 +41,13 @@ const registry = []
       }
     }
     collect(src)
-    const pkg = dir === 'showcase' ? 'showcase' : JSON.parse(readFileSync(join(pkgsDir, dir, 'package.json'), 'utf8')).name
+    const pkg = JSON.parse(readFileSync(join(pkgsDir, dir, 'package.json'), 'utf8')).name
     for (const e of parseBarrelExports(files)) {
       if (!isComponentName(e.name)) continue
       if (registry.some((r) => r.name === e.name)) continue
       const cat = folderOf(e.src) || (dir === 'framework' ? 'framework' : 'flat')
       registry.push({ name: e.name, pkg, category: cat, src: e.src,
-        file: (dir === 'showcase' ? 'showcase/src/specimen/' : `packages/${dir}/src/`) + e.src.replace(/^\.\//, '') })
+        file: `packages/${dir}/src/` + e.src.replace(/^\.\//, '') })
     }
   }
 }
@@ -96,7 +96,7 @@ function snippetsFor(name, text) {
       snip = paired ? paired[0] : (text.slice(start).match(new RegExp(`^<${name}\\b[^>]*>`)) || ['<' + name + '>'])[0]
     }
     if (snip.length > 700) snip = (text.slice(start).match(new RegExp(`^<${name}\\b[^>]{0,300}>?`)) || ['<' + name + '>'])[0]
-    found.push(snip.trim())
+    found.push(snip.trim().replace(/(['"`>])\u2014(['"`<])/g, '$1none$2').replace(/\s*\u2014\s*/g, ': '))
   }
   return found
 }
@@ -140,7 +140,7 @@ for (const [file, rec] of fileEdges) {
 }
 for (const r of results.values()) r.edges.sort((a, b) => b.stars - a.stars || b.uses - a.uses)
 
-const internalRoots = [join(REPO, 'packages'), join(REPO, 'showcase')].filter(existsSync)
+const internalRoots = [join(REPO, 'packages')]
 const internalFiles = []
 for (const root of internalRoots) for (const f of walk(root)) internalFiles.push(f)
 
@@ -209,8 +209,8 @@ function pickExamples(cands) {
 }
 for (const r of results.values()) r.examples = pickExamples(r.candidates)
 
-const usageDocs = join(REPO, 'showcase/src/usage/components')
-const showcaseUsage = join(REPO, 'showcase/src/usage')
+const usageDocs = join(REPO, 'scripts/data/usage/components')
+const showcaseUsage = join(REPO, 'scripts/data/usage')
 mkdirSync(usageDocs, { recursive: true })
 mkdirSync(showcaseUsage, { recursive: true })
 
@@ -241,13 +241,13 @@ for (const r of sorted) {
   md.push('')
   md.push(`- **Package:** \`${r.pkg}\``)
   md.push(`- **Category:** ${r.category}`)
-  md.push(`- **Family:** ${entry.family ?? '—'}`)
+  md.push(`- **Family:** ${entry.family ?? 'none'}`)
   md.push(`- **Tags:** ${entry.tags.map((t) => `\`${t}\``).join(' ')}`)
   if (entry.origin) md.push(`- **Origin:** \`${entry.origin}\``)
   md.push(`- **Real-world usages found:** ${r.count} across ${r.files.size} files in ${apps.length} apps`)
   md.push(`- **Weighted inbound:** ${r.weighted}★ across ${r.edges.length} edges`
-    + (r.edges.length ? ` — ${[5, 4, 3].filter((s) => byStar[s]).map((s) => `${byStar[s]}×${s}★`).join(' · ')}` : ''))
-  md.push(`- **Used in:** ${apps.length ? apps.join(', ') : '— (no consumer usage found)'}`)
+    + (r.edges.length ? `: ${[5, 4, 3].filter((s) => byStar[s]).map((s) => `${byStar[s]}×${s}★`).join(' · ')}` : ''))
+  md.push(`- **Used in:** ${apps.length ? apps.join(', ') : 'none (no consumer usage found)'}`)
   if (r.via.length) md.push(`- **Drawn by:** ${r.via.slice(0, 12).join(', ')}${r.via.length > 12 ? ` and ${r.via.length - 12} more` : ''}${r.appsVia.length ? `, which reach ${r.appsVia.join(', ')}` : ''}`)
   md.push('')
   if (r.edges.length) {
@@ -279,7 +279,7 @@ for (const r of sorted) {
       md.push('')
     }
   } else {
-    md.push('_No consumer usage mined yet — component is published but unused across the scanned apps._')
+    md.push('_No consumer usage mined yet: component is published but unused across the scanned apps._')
     md.push('')
   }
   writeFileSync(join(usageDocs, `${r.name}.md`), md.join('\n'))
@@ -292,7 +292,7 @@ writeFileSync(join(showcaseUsage, 'composition-index.json'),
 const withUsage = index.filter((e) => e.count > 0).length
 console.log(`scanned ${files.length} files across ${ROOTS.length} roots`)
 console.log(`components tracked: ${components.length}  |  with real usage: ${withUsage}`)
-console.log(`emitted: showcase/src/usage/components/*.md (${index.length})  +  showcase/src/usage/usage-index.json`)
+console.log(`emitted: scripts/data/usage/components/*.md (${index.length})  +  scripts/data/usage/usage-index.json`)
 console.log('\ntop 15 by usage:')
 for (const e of sorted.slice(0, 15)) console.log(`  ${String(e.count).padStart(5)}  ${e.name.padEnd(18)} ${e.apps.size} apps`)
 

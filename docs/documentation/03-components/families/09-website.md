@@ -11,8 +11,7 @@ covers:
   - where each is drawn in the showcase
 sources:
   - scripts/extract-families.mjs
-  - scripts/picture-families.mjs
-  - showcase/src/nav/families.js
+  - scripts/data/nav/families.js
 tags:
   - domain/components
   - domain/taxonomy
@@ -29,24 +28,24 @@ A public site: navbar, footers, Section parts, content cards. Alias: `site`.
 
 How the family works together: [[../../04-compositions/07-content-system|Content system]].
 
-14 components, 13 pictured. Default on the left, Kolbox on the right.
+14 components, 14 pictured. Default on the left, Kolbox on the right.
 
 | Component | Drawn |
 |---|---|
-| AppHub | its own preview |
-| ContentFilters | its own preview |
-| CursorOverlay | its own preview |
-| CursorTrail | its own preview |
-| HubDev | its own preview |
-| HubSettings | its own preview |
-| SectionHero | its own preview |
-| SiteHero | its own preview |
-| StickyNavCard | its own preview |
-| TakeoverMenu | its own preview |
-| TimeSet | its own preview |
-| WebsiteFooter | its own preview |
-| WebsiteNavbar | its own preview |
-| WorkViewToggle | no preview: none yet |
+| AppHub | not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them |
+| ContentFilters | inside another part on the showcase |
+| CursorOverlay | not on the showcase: kol-framework: a website's frame and pages; kol-website and apps/layouts draw them |
+| CursorTrail | not on the showcase: kol-framework: a website's frame and pages; kol-website and apps/layouts draw them |
+| HubDev | not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them |
+| HubSettings | not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them |
+| SectionHero | inside another part on the showcase |
+| SiteHero | not on the showcase: kol-framework: a website's frame and pages; kol-website and apps/layouts draw them |
+| StickyNavCard | the progress page |
+| TakeoverMenu | not on the showcase: kol-framework: a website's frame and pages; kol-website and apps/layouts draw them |
+| TimeSet | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| WebsiteFooter | not on the showcase: kol-framework: a website's frame and pages; kol-website and apps/layouts draw them |
+| WebsiteNavbar | not on the showcase: kol-framework: a website's frame and pages; kol-website and apps/layouts draw them |
+| WorkViewToggle | not on the showcase: no package exports it |
 
 ---
 
@@ -132,4 +131,4 @@ A project in time across four views.
 
 
 
-No preview: none yet.
+![[../_assets/families/website/work-view-toggle--default.png|320]] ![[../_assets/families/website/work-view-toggle--kolbox.png|320]]

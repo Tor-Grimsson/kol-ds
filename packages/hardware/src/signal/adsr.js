@@ -1,14 +1,14 @@
 /**
- * ADSR — the envelope engine (signal engine, 2026-09-27), ported from kol-monitor's
+ * ADSR: the envelope engine (signal engine, 2026-09-27), ported from kol-monitor's
  * `modules/control/EnvelopeModule.jsx` so the rack module, the envelope generator and any scope
  * share one curve. Levels are 0…100 like every other signal here; map to a range with `toRange`.
  *
  * Params are the knob values, 0…100:
- *   attack · decay · release   → seconds via `stageSeconds` (0 → 5 ms, 100 → 2 s, linear — monitor's)
+ *   attack · decay · release   → seconds via `stageSeconds` (0 → 5 ms, 100 → 2 s, linear: monitor's)
  *   sustain                    → the held level, 0…100
  *
  * `hold` is SECONDS, not a knob (app frame and curves, 2026-09-27): how long the gate stays open
- * once the envelope has reached sustain. Default 1 — the gate the engine always assumed
+ * once the envelope has reached sustain. Default 1: the gate the engine always assumed
  * (`a + d + 1`), so an envelope without it draws exactly as before.
  */
 
@@ -27,7 +27,7 @@ export const gateSeconds = (params = ADSR_DEFAULTS) => {
 }
 
 /**
- * envelopeAt(t, params, { hold, cycle }) — the level at `t` seconds after the gate opens. The
+ * envelopeAt(t, params, { hold, cycle }): the level at `t` seconds after the gate opens. The
  * gate stays open for `gateSeconds(params)`; the `hold` option (total gate seconds) overrides it.
  * Pure, so a scope can draw it and a timeline can scrub it. `cycle` repeats the whole envelope.
  */
@@ -49,14 +49,14 @@ export function envelopeAt(t, params = ADSR_DEFAULTS, { hold, cycle = false } = 
   return k >= 1 ? 0 : from * (1 - k)
 }
 
-/** Total seconds of one envelope pass — for sizing a scope window. */
+/** Total seconds of one envelope pass, for sizing a scope window. */
 export const envelopeLength = (params = ADSR_DEFAULTS, { hold } = {}) => {
   const p = { ...ADSR_DEFAULTS, ...params }
   return (hold ?? gateSeconds(p)) + stageSeconds(p.release)
 }
 
 /**
- * createEnvelope() — the stateful form a rack module runs per frame (monitor's stage machine,
+ * createEnvelope(): the stateful form a rack module runs per frame (monitor's stage machine,
  * verbatim in behaviour): `step(dt, { gate, trig }, params)` → level 0…100. A rising `gate`
  * attacks and holds sustain until it drops; a rising `trig` is a one-shot A→D→R (with sustain 0,
  * D and R fold into one long decay); `cycle` loops.

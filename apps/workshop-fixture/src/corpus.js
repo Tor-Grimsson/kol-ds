@@ -18,7 +18,7 @@ function relPath(file) { return file.replace(/^.*?docs\//, '') }
 const labelFromSlug = (s = '') => s.replace(/^\d+-/, '').replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase())
 
 export const DEV_PAGES = [
-  { id: 'dev-references', title: 'References', description: 'Who uses what — counted from the blocks and sets.', href: '/development/references' },
+  { id: 'dev-references', title: 'References', description: 'Who uses what, counted from the blocks and sets.', href: '/development/references' },
   { id: 'dev-quarantine', title: 'Quarantine', description: 'What is held out of the sidebar until its rule is written.', href: '/development/quarantine' },
 ]
 

@@ -10,9 +10,9 @@ import { HueStrip, SBSquare, WheelTriangle } from './SpectrumControls.jsx'
 import { PopoverPanel } from '../utilities/Popover.jsx'
 import { hexToHsva, hsvaToHex } from '../hooks/colorMath.js'
 
-/* taxonomy-ok: organism — composes PopoverPanel, SwatchStack, the SpectrumControls family, MenuDropdown, ControlSlider rows and Input */
+/* taxonomy-ok: organism, composes PopoverPanel, SwatchStack, the SpectrumControls family, MenuDropdown, ControlSlider rows and Input */
 /**
- * WindowColor — The editor's Color window. the editor's Color window beside its left rail, from kol-fxr's `editor/shell/windows/WindowColor.jsx`
+ * WindowColor: The editor's Color window. the editor's Color window beside its left rail, from kol-fxr's `editor/shell/windows/WindowColor.jsx`
  * (kol-ds-ui plan-2026-12-09-fxr-forks-home 3.16). In its order: the top row (the fill and stroke swatches with the
  * focused one in front, swap and None; the eyedropper; Opacity), the view picker (Hue, Wheel, HSL, RGB), then the view:
  * Hue is the hue strip over the saturation and brightness square, HSL and RGB three slider rows, Wheel the wheel and

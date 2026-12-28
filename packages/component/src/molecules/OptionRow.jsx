@@ -1,23 +1,23 @@
 /**
- * OptionRow — One row in a list you move through. one row in a list you move through: the search modal's results, a browser's rows, a
+ * OptionRow: One row in a list you move through. one row in a list you move through: the search modal's results, a browser's rows, a
  * dropdown's options. Lifted out of ShellSearchOverlay (2026-09-30), where it was hand-rolled next to
- * MultiSelect's, FieldRow's and ColumnBrowser's own — four rows for one job.
+ * MultiSelect's, FieldRow's and ColumnBrowser's own: four rows for one job.
  *
  * The box is the control's: `min-h` on the --kol-ctl-* ramp (22 · 24 · 32 · 40) with a 1px
  * transparent ring, so a row lines up with the field or button beside it at the same size.
  *
  * States, strongest first:
- *   selected — the picked item: the tone's PRESSED fill (white in dark, as the grid's picked name)
- *   active   — the keyboard cursor / hover: the tone fill, full ink
- *   trail    — on the path to the picked item (a browser's parent folders): oq-08
+ *   selected: the picked item: the tone's PRESSED fill (white in dark, as the grid's picked name)
+ *   active: the keyboard cursor / hover: the tone fill, full ink
+ *   trail: on the path to the picked item (a browser's parent folders): oq-08
  *
- * Renders no role — the caller owns the list semantics (`role="option"`, `aria-selected`, ids)
+ * Renders no role: the caller owns the list semantics (`role="option"`, `aria-selected`, ids)
  * and passes them through `...rest`.
  *
  * @param {'xs'|'sm'|'md'|'lg'} size   the control ramp step
  * @param {string}    type     a type class instead of the ramp's (file lists: `kol-item-name`)
  * @param {string}    icon     kol-icons name, drawn in oq (icons-use-oq law)
- * @param {ReactNode} leading  anything else in the icon column (a check, a thumb) — wins over icon; hidden from a screen
+ * @param {ReactNode} leading  anything else in the icon column (a check, a thumb): wins over icon; hidden from a screen
  *                             reader unless `leadingLabelled`
  * @param {boolean}   leadingLabelled `leading` holds a control or a named mark (a Checkbox, a layer's named mark): it
  *                             stays in the accessibility tree (OptionRowLeadingReachable, kol-fxr 2026-12-03)
@@ -25,14 +25,14 @@
  *                             type lab's layer rows), 56 (the media picker's phone list, a 40 picture as `leading`), 24
  *                             with a 24 control as `leading` (OptionRowFitsControl24, kol-fxr 2026-12-03); wins over `size`'s height
  * @param {ReactNode} label
- * @param {ReactNode} hint     secondary text — beside the label, right-aligned on its baseline
+ * @param {ReactNode} hint     secondary text: beside the label, right-aligned on its baseline
  * @param {ReactNode} description a second line under the label, muted, truncating (kol-fxr's file rows, 2026-12-03)
  * @param {ReactNode} trailing right-aligned (a shortcut, a count, a menu button)
  * @param {string}    as       element to render (`div` · `button` · `li`)
  * @param {boolean}   hover    false = hover paints nothing (the media browser's ruling, 2026-09-02)
  * @param {boolean}   muted    a row that is there but not the point (fg-48)
  * @param {boolean}   disabled a row that is there but cannot be picked: the disabled opacity, no
- *                             hover, not-allowed — the caller keeps it out of its keyboard order
+ *                             hover, not-allowed: the caller keeps it out of its keyboard order
  *
  * ITS LOOK A THEME MAY SET (OptionRowKolboxSelectedAndDescription, kol-fxr 2026-12-03): `--kol-option-row-*` (kol-theme
  * kol-components-molecules.css), each read before the value the row always drew: xs height, side padding, the type (the
@@ -45,7 +45,7 @@
  * column, the label 12 after it; a `Tag` in a row 24 high, 8 a side, corners 6, the field fill, the row's type as written.
  *
  * `ROW_HEIGHT` / `ROW_TYPE` / `ROW_FILL` are exported for a row that cannot take this anatomy (the
- * media rows view's table row: twisty, drag hit, columns) — it still sits on the same ramp and fills.
+ * media rows view's table row: twisty, drag hit, columns). It still sits on the same ramp and fills.
  */
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import { glyphSize } from '../hooks/glyphLadders.js'

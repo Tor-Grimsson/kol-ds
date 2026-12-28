@@ -4,14 +4,14 @@ import Input from '../atoms/Input.jsx'
 import OriginPicker from '../atoms/OriginPicker.jsx'
 import { Tooltip } from '../utilities/Popover.jsx'
 
-/* taxonomy-ok: organism — the type lab's two info boxes, composed from Input, OriginPicker and Tooltip beside TypeScreenChrome */
+/* taxonomy-ok: organism, the type lab's two info boxes, composed from Input, OriginPicker and Tooltip beside TypeScreenChrome */
 /**
- * TypeInfoLetter and TypeInfoSelection — the info boxes at the foot of the type lab's edit view, from kol-fxr's
+ * TypeInfoLetter and TypeInfoSelection: the info boxes at the foot of the type lab's edit view, from kol-fxr's
  * `typelab/views/InfoBoxes.jsx` (kol-ds-ui plan-2026-12-09-fxr-forks-home 3.10): Glyphs' edit view (plan 91 12.10, a
  * named departure in the Figma law). Two rounded boxes side by side, in the UI sans, never mono.
- * TypeInfoLetter: the glyph's name centred with its Unicode value at the right; under it the left side-bearing, the
+ * TypeInfoLetter: the glyph's info box. The glyph's name centred with its Unicode value at the right; under it the left side-bearing, the
  * width in the middle and the right side-bearing. Glyphs' metric keys and kerning groups are not drawn.
- * TypeInfoSelection: the origin picker, X and Y of the selection's box at that origin, its width and height, the count
+ * TypeInfoSelection: the selection's info box. The origin picker, X and Y of the selection's box at that origin, its width and height, the count
  * of points and of points selected, and with two points picked the distance between them.
  * Measured from his screenshot (2.25 px a point, 1 point to 1 px): the boxes 223 by 60 and 216 by 41, 2 apart, the
  * second's foot on the first's, the figures 11 (Glyphs' cap 8.4: 11.6).

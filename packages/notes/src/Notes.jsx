@@ -4,10 +4,10 @@ import NotesCatalog from './NotesCatalog.jsx'
 import NoteEditor from './NoteEditor.jsx'
 import { slugFor, blankBody, titleOf, NEW_NOTE } from './notes.js'
 
-/* taxonomy-ok: organism — the notes tool: NotesCatalog ⇄ NoteEditor over a consumer-injected client */
+/* taxonomy-ok: organism, the notes tool: NotesCatalog ⇄ NoteEditor over a consumer-injected client */
 
 /**
- * Notes — The whole notes tool. the whole tool: the list, and a note open in the page. ONE component so every app that
+ * Notes: The whole notes tool. the whole tool: the list, and a note open in the page. ONE component so every app that
  * carries notes renders the same tool (apps/notes alone, media-hub's Notes tab).
  *
  * THE CLIENT is olina's notes API, as verbs (the fixture fakes them; the real one is a Pages Function
@@ -17,14 +17,14 @@ import { slugFor, blankBody, titleOf, NEW_NOTE } from './notes.js'
  *   saveNote({ slug, title, body?, favourite }) → { updated_at }   upsert; `body` undefined = keep it
  *   deleteNote(slug)
  *
- * NEW IS A BLANK PAGE (apps review 2026-09-29): `open={NEW_NOTE}` is a note not saved yet — the
+ * NEW IS A BLANK PAGE (apps review 2026-09-29): `open={NEW_NOTE}` is a note not saved yet: the
  * editor, empty, no name asked. The first Save names it (frontmatter `title`, else the first heading,
  * else "Untitled note"), creates the row and opens it by its slug. New note in the list opens the same
  * page. An app that should LAND on a blank note (apps/notes) passes `NEW_NOTE` when nothing is open.
- * Delete confirms through the DS modal — needs `ModalProvider` above it.
+ * Delete confirms through the DS modal: needs `ModalProvider` above it.
  *
  * @param {Object}  client   the verbs above
- * @param {Array}   assets   `[{ key, name, url, contentType }]` — what the editor's Attach offers
+ * @param {Array}   assets   `[{ key, name, url, contentType }]`: what the editor's Attach offers
  * @param {Object}  header   PageHeader props for the list
  * @param {string}  open · onOpenChange   controlled open note slug (`null` = the list, `NEW_NOTE` = a
  *                                         blank note); or internal

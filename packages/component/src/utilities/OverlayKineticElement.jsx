@@ -1,9 +1,9 @@
 import { useContext } from 'react'
 import { CanvasZoomContext } from '../hooks/canvasZoom.js'
 
-/* taxonomy-ok: canvas chrome beside SelectionOverlay — inline-styled outline, frame and corners, no KOL part nested */
+/* taxonomy-ok: canvas chrome beside SelectionOverlay, inline-styled outline, frame and corners, no KOL part nested */
 /**
- * OverlayKineticElement — Edit chrome over a kinetic type layer. element-edit chrome over a kinetic type layer, from kol-fxr's
+ * OverlayKineticElement: Edit chrome over a kinetic type layer. element-edit chrome over a kinetic type layer, from kol-fxr's
  * `editor/compose/KineticElementOverlay.jsx` (kol-ds-ui plan-2026-12-09-fxr-forks-home 3.14): a dashed accent outline
  * round the layer (the press surface: select an element, drag to move it), and the selected element's frame, a 1 px
  * accent line with four 10 px white corner squares that scale it. Lines and squares divide by the canvas zoom

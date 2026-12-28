@@ -1,5 +1,5 @@
 /**
- * Progress — How far along something is.
+ * Progress: How far along something is.
  *
  * @param {number}                             [value=0]    how much is done
  * @param {number}                             [max=100]    how much there is to do
@@ -18,7 +18,7 @@ export default function Progress({ value = 0, max = 100, caption, tone, ariaLabe
       <div role="progressbar" aria-valuenow={value} aria-valuemin={0} aria-valuemax={max} aria-label={ariaLabel} className="kol-track [--kol-track-h:4px] [--kol-track-r:var(--kol-radius-full)]">
         <div className="kol-track-run animate-[kol-progress-fill_600ms_var(--kol-ease-house)] transition-[width] duration-300 motion-reduce:animate-none motion-reduce:transition-none" style={{ width: `${pct}%`, ...(TONE[tone] && { '--kol-track-run': TONE[tone] }) }} />
       </div>
-      {text != null && text !== false && <span className="kol-mono-10 text-meta">{text}</span>}
+      {text != null && text !== false && <span className="kol-mono-10 text-(--kol-fg-meta)">{text}</span>}
     </div>
   )
 }

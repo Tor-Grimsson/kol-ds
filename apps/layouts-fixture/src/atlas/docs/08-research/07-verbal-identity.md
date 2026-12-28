@@ -52,7 +52,7 @@ Forsögnin segir bæði „ódýrara en innlent“ og „ekki ódýrast“. Röd
 
 Hönnunarkerfi vörunnar, [atlas-design](https://github.com/RunAtlas-is/atlas-design/blob/main/docs/voice.md), er með raddleiðbeiningar skrifaðar fyrir vöruna: viðmót, villusíður, Atlas Docs, vefinn og tölvupóst. Þær eru viðmið, ekki regla fyrir vörumerkið.
 
-> Atlas hljómar eins og verkfræðingurinn sem rekur þjónustuna, að tala við færan samstarfsmann sem er í þann mund að treysta á hana. — [atlas-design](https://github.com/RunAtlas-is/atlas-design/blob/main/docs/voice.md)
+> Atlas hljómar eins og verkfræðingurinn sem rekur þjónustuna, að tala við færan samstarfsmann sem er í þann mund að treysta á hana. [atlas-design](https://github.com/RunAtlas-is/atlas-design/blob/main/docs/voice.md)
 
 Þær setja fimmtán reglur, hverja með dæmum um hvað á að gera og hvað ekki, teknum úr vörum Atlas.
 
@@ -179,7 +179,7 @@ The brief says both "cheaper than domestic" and "not the cheapest". The voice ne
 
 The product design system, [atlas-design](https://github.com/RunAtlas-is/atlas-design/blob/main/docs/voice.md), has a voice guide written for the product: interface, error pages, Atlas Docs, the website and email. It is reference, not a rule for the brand.
 
-> Atlas sounds like the engineer who runs the service, talking to a capable colleague who is about to rely on it. — [atlas-design](https://github.com/RunAtlas-is/atlas-design/blob/main/docs/voice.md)
+> Atlas sounds like the engineer who runs the service, talking to a capable colleague who is about to rely on it. [atlas-design](https://github.com/RunAtlas-is/atlas-design/blob/main/docs/voice.md)
 
 It sets fifteen rules, each with Do and Don't examples quoted from Atlas's own products.
 

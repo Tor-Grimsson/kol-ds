@@ -3,38 +3,38 @@ import { Button, Divider, SectionText, SpecList, useMediaQuery } from '@kolkrabb
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import PageShell from './PageShell.jsx'
 
-/* taxonomy-ok: organism — nests PageShell (relative) + kol-component's SectionText, SpecList, Divider, Button */
+/* taxonomy-ok: organism, nests PageShell (relative) + kol-component's SectionText, SpecList, Divider, Button */
 
 /**
- * StudioDetail — A module's or a patch's own page. one page for the thing a Library card opens — a module, a
- * patch, a file — in every Studio app (plan home-library-detail-one-card 3.1, 2026-10-24; user, on the three
+ * StudioDetail: A module's or a patch's own page. one page for the thing a Library card opens: a module, a
+ * patch, a file, in every Studio app (plan home-library-detail-one-card 3.1, 2026-10-24; user, on the three
  * hand-written pages: *"why was this not designed for in rack-hub"* · *"what back is this"*).
  *
  * kol-monitor wrote it first (`ModuleDetailPage`, 2026-09-02), kol-mirror ported it, the rack-hub twin copied it
  * back, and each kept its own Back (a pill, a span), its own heading classes and its own button row. The page is
  * made here once, from DATA, and an app passes nothing it draws itself:
  *
- *   ‹ Back                      the eyebrow of the masthead — a TEXT LINK, never a Button (history back by default)
+ *   ‹ Back                      the eyebrow of the masthead: a TEXT LINK, never a Button (history back by default)
  *   Title / subtitle            `SectionText level="app"` (the app masthead, the DS's one)
  *   Description                 sentences
  *   Controls, Specifications    a SectionText each: a SpecList of `{ kind?, label, value?, hint? }`, or lines of text
  *   Code                        the first lines, "View full source" opening the whole file in an overlay
- *   the preview                 the right column (a desk: 50 %; a phone: a 160 band above) — click to expand
+ *   the preview                 the right column (a desk: 50 %; a phone: a 160 band above), click to expand
  *   the actions                 `[{ label, onClick }]`, drawn as DS Buttons under a hairline
  *
  * The prose is `kol-mono-12` (line-height-bearing), the section headings `kol-helper-14`, kol-monitor's steps, kept.
  *
  * @param {{ label?: string, onClick?: Function }} [back]  the eyebrow link; `onClick` defaults to `history.back()`
  * @param {ReactNode} title · subtitle   the masthead
- * @param {string|string[]} [description]  prose — a string is split into sentences, an array is drawn as given
- * @param {Array}  [sections]  `[{ label, rows: [{ kind?, label, value?, hint? }], text? }]` — drawn as SpecList: `kind`
+ * @param {string|string[]} [description]  prose: a string is split into sentences, an array is drawn as given
+ * @param {Array}  [sections]  `[{ label, rows: [{ kind?, label, value?, hint? }], text? }]`: drawn as SpecList: `kind`
  *                             (Knob, Input) stands before the `label`, `hint` (a range, a signal) after the `value`. Rows
  *                             that are all a `label` alone, and `text` (string | string[]) in place of rows, are paragraphs
  * @param {{ source: string, filename?: string, lines?: number }} [code]  the source; the page shows `lines` (5) and an
  *                             overlay with the whole file and its download
- * @param {ReactNode|{ src: string, alt?: string, contain?: boolean }} [preview]  the right column — an image (click
+ * @param {ReactNode|{ src: string, alt?: string, contain?: boolean }} [preview]  the right column, an image (click
  *                             to expand) or the consumer's node (a rendered module front)
- * @param {Array}  [actions]   `[{ label, onClick, icon? }]` — the bottom row, DS `Button tone="primary" size="md"`
+ * @param {Array}  [actions]   `[{ label, onClick, icon? }]`: the bottom row, DS `Button tone="primary" size="md"`
  * @param {{ title: string, subtitle?: string }} [notFound]  draw the not-found masthead instead of the page
  * @param {string} [className] on the shell
  */

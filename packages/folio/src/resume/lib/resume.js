@@ -1,5 +1,5 @@
 /**
- * Shared résumé selectors — sort/filter rules + contact composition, so every
+ * Shared résumé selectors: sort/filter rules + contact composition, so every
  * layout renderer (Layout 1–N under /resume) reads the same data the same way.
  * Facts live in `data/` (ARCHITECTURE §2); this only shapes them for rendering.
  *

@@ -23,7 +23,7 @@ function IconSelect({ value, onChange, items, columns = 2, iconComponent }) {
 }
 
 /**
- * ModuleWaveshaper — The body of the Waveshaper module. Signal curve shaper 6HP 3U. Shape selector, amount + symmetry knobs with CV.
+ * ModuleWaveshaper: The body of the Waveshaper module. Signal curve shaper 6HP 3U. Shape selector, amount + symmetry knobs with CV.
  *
  * @param {*}        mode
  * @param {*}        amount

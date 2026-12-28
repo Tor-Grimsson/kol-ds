@@ -9,10 +9,10 @@ import { surfaceClass } from '../utilities/sectionSurface.js'
  * check can't see). */
 
 /**
- * ProfileCard — A digital name card. the digital namecard (ProfileCard, kol-website 2026-09-01;
+ * ProfileCard: A digital name card. the digital namecard (ProfileCard, kol-website 2026-09-01;
  * carried class-for-class from `apps/web/src/components/ui/ProfileCard.jsx`):
  * a square photo with a disclosure control inset on it, and a SHELF that opens
- * under it (vertical) or beside it (horizontal) — logo, name, mailto, a rack of
+ * under it (vertical) or beside it (horizontal): logo, name, mailto, a rack of
  * socials. The shelf is `bg-surface-inverse` / `text-auto-inverse` at every
  * theme by default: the inverse of the page is the design, not a bug.
  *
@@ -20,38 +20,38 @@ import { surfaceClass } from '../utilities/sectionSurface.js'
  * light/dark or color variants on the shelf? variant on toggle? variant on
  * logo? padding?"), on the mechanisms the section family already uses:
  * `shelfTheme` is the section `theme` stamp (`data-theme` on the shelf, so
- * every token inside — text, logo ink via currentColor, the mailto's underline
- * — resolves to that theme and `inverse` follows the toggle); `shelfBackground`
+ * every token inside: text, logo ink via currentColor, the mailto's underline,
+ * resolves to that theme and `inverse` follows the toggle); `shelfBackground`
  * is the section `background` prop (a named surface or a raw token); with a
  * theme stamped the default paint is that theme's `primary`, without one it is
  * `inverse` with inverse ink, exactly as shipped. `controlVariant` goes straight
- * to the disclosure's `IconFrame`; `pad` is `ContentCard`'s — one step on
+ * to the disclosure's `IconFrame`; `pad` is `ContentCard`'s: one step on
  * `--kol-pad-card-*`, overriding the size ramp's padding. The logo is a slot
  * and stays one: its ink follows the shelf, a colored mark is the asset's.
  *
  * THE SHELF SIZES TO ITS CONTENT. The source held it in a fixed box
  * (`h-60`/`h-44`/`h-32`/`h-24`, `overflow-hidden`) and every vertical size
- * clipped its own socials rack on a phone — lg needed 204px inside 176, sm 140
+ * clipped its own socials rack on a phone: lg needed 204px inside 176, sm 140
  * inside 96. The consumer patched a `min-h` floor under a raised `max-height`
  * ceiling; that is two guesses at one number. Here the open state animates
- * `grid-template-rows: 0fr → 1fr` — the browser measures, nothing is guessed,
+ * `grid-template-rows: 0fr → 1fr`: the browser measures, nothing is guessed,
  * and a sixth social or a longer name never clips. Horizontal keeps the user's
- * 2026-08-27 ruling — the CARD holds a fixed square and the PHOTO crops as the
- * shelf comes in — as `grid-template-columns: 0px → 224px`, ONE number where
- * the source carried three (`w-56`, `'320px'`, an inline `'224px'` — only the
+ * 2026-08-27 ruling: the CARD holds a fixed square and the PHOTO crops as the
+ * shelf comes in: as `grid-template-columns: 0px → 224px`, ONE number where
+ * the source carried three (`w-56`, `'320px'`, an inline `'224px'`, only the
  * last was ever read).
  *
- * SCALE AND WIDTH ARE SEPARATE. `size` drives the ramp — logo height, mono
- * step, glyph size, rack gap, control inset — and caps the width
+ * SCALE AND WIDTH ARE SEPARATE. `size` drives the ramp: logo height, mono
+ * step, glyph size, rack gap, control inset, and caps the width
  * (`max-w-[680/480/320/200]`); the card is `w-full` inside that cap, so a
  * caller's `className="w-full"` no longer fights a second width utility.
  *
  * THE DISCLOSURE IS A BUTTON, NOT A SWITCH. The source opened the shelf with
- * `Switch` — a form control that states a persistent setting, used for a
+ * `Switch`: a form control that states a persistent setting, used for a
  * reveal that sets nothing. Ruling applied here rather than minted as a second
  * component: a disclosure is a button carrying `aria-expanded` +
  * `aria-controls`, `plus` closed / `minus` open. Over MEDIA it is
- * `IconFrame variant="secondary" radius="full"` — the glyph needs a surface
+ * `IconFrame variant="secondary" radius="full"`: the glyph needs a surface
  * (the bare `nav` glyph was measured invisible over the photo: page ink on a
  * dark picture); on a surface the bare `nav` idiom the close X standardised
  * on (FullscreenOverlayCloseIdiom) is the same ruling with no frame.
@@ -60,18 +60,18 @@ import { surfaceClass } from '../utilities/sectionSurface.js'
  * `kol-brand`'s lockup, which this package cannot import), `name` / `email` /
  * `socials` are props with no defaults.
  *
- * @param {string}    image        photo URL — square, `object-cover object-top`
+ * @param {string}    image        photo URL: square, `object-cover object-top`
  * @param {string}    alt          the photo's alt (default: `name`)
- * @param {ReactNode} logo         the lockup — sized by the ramp: the node and any svg inside it take the ramp's height, width auto; `text-auto-inverse`
+ * @param {ReactNode} logo         the lockup: sized by the ramp: the node and any svg inside it take the ramp's height, width auto; `text-auto-inverse`
  * @param {string}    name         the person
  * @param {string}    email        rendered as a `mailto:`
- * @param {Array}     socials      `[{ icon, href, label }]` — one Icon-in-Tooltip each, external links
+ * @param {Array}     socials      `[{ icon, href, label }]`: one Icon-in-Tooltip each, external links
  * @param {'xl'|'lg'|'md'|'sm'} size  the ramp + width cap (680 · 480 · 320 · 200); default xl
  * @param {'vertical'|'horizontal'} orientation  shelf under the photo (card grows) or beside it (card holds its square, photo crops)
- * @param {string}    variant      alias for the source's names — `'lg-h'` = `size="lg" orientation="horizontal"`, any other value = `size`
- * @param {'inverse'|'light'|'dark'} shelfTheme  the shelf's theme scope — stamps `data-theme`; `inverse` = the paired theme of the page, following the toggle; omit for the shipped inverse-surface look
- * @param {'primary'|'secondary'|'tertiary'|'inverse'|'auto'|'none'|string} shelfBackground  the shelf's surface — a named surface or a raw utility / token string; default `inverse`, or `primary` once a `shelfTheme` is stamped
- * @param {'primary'|'secondary'|'accent'|'outline'|'ghost'|'nav'|'grey'|'danger'} controlVariant  the disclosure's `IconFrame` variant (default `secondary`)
+ * @param {string}    variant      alias for the source's names: `'lg-h'` = `size="lg" orientation="horizontal"`, any other value = `size`
+ * @param {'inverse'|'light'|'dark'} shelfTheme  the shelf's theme scope: stamps `data-theme`; `inverse` = the paired theme of the page, following the toggle; omit for the shipped inverse-surface look
+ * @param {'primary'|'secondary'|'tertiary'|'inverse'|'auto'|'none'|string} shelfBackground  the shelf's surface: a named surface or a raw utility / token string; default `inverse`, or `primary` once a `shelfTheme` is stamped
+ * @param {'primary'|'secondary'|'accent'|'outline'|'ghost'|'nav'|'danger'} controlVariant  the disclosure's `IconFrame` variant (default `secondary`)
  * @param {'sm'|'md'|'lg'} pad  shelf padding on `--kol-pad-card-*` (12 · 16 · 24), overriding the size ramp's
  * @param {boolean}   open         controlled open state
  * @param {boolean}   defaultOpen  uncontrolled initial state (default false)

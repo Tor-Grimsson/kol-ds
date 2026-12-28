@@ -21,7 +21,6 @@ covers:
 related:
   - "[[INDEX|Apps tier]]"
   - "[[../../documentation/04-compositions/29-chassis|Chassis]]"
-  - "[[12-chess-sitemap|Chess sitemap]]"
 ---
 
 # Kolbox audit
@@ -677,7 +676,7 @@ Every control, by screen.
 | Cancel | dialog Save as | closes the window | Figma, T5 | works |  |
 | Save | dialog Save as | does what its label says | Figma's same control | works |  |
 | Close | dialog dialog | closes the window | Figma, T5 | works |  |
-| Files — back to the top | dialog dialog | does what its label says | Figma's same control | works |  |
+| Files: back to the top | dialog dialog | does what its label says | Figma's same control | works |  |
 | Files | dialog dialog | does what its label says | Figma's same control | works |  |
 | Display settings | dialog dialog | does what its label says | Figma's same control | works | opens dialog |
 | LIBRARY | dialog dialog | does what its label says | Figma's same control | works |  |
@@ -709,7 +708,7 @@ Every control, by screen.
 | HSL | menu menu | runs “HSL” | the row label; Figma's same row | works | opens Color |
 | HSB | menu menu | runs “HSB” | the row label; Figma's same row | works | opens Color |
 | Close | dialog dialog | closes the window | Figma, T5 | works |  |
-| Files — back to the top | dialog dialog | does what its label says | Figma's same control | works |  |
+| Files: back to the top | dialog dialog | does what its label says | Figma's same control | works |  |
 | Display settings | dialog dialog | does what its label says | Figma's same control | works |  |
 | Files | dialog dialog | does what its label says | Figma's same control | works |  |
 | PRESET | dialog dialog | does what its label says | Figma's same control | works | Copy path writes the clipboard, which the driver cannot read |
@@ -935,7 +934,7 @@ Every control, by screen.
 | Auto | dialog dialog | one click selects the value, Enter commits | S5.1, Figma | works |  |
 | Reset preferences | dialog dialog | does what its label says | Figma's same control | works |  |
 | Close | dialog Files | closes the window | Figma, T5 | works |  |
-| Files — back to the top | dialog Files | does what its label says | Figma's same control | works |  |
+| Files: back to the top | dialog Files | does what its label says | Figma's same control | works |  |
 | Display settings | dialog Files | does what its label says | Figma's same control | works |  |
 | Files | dialog Files | does what its label says | Figma's same control | works |  |
 | LIBRARY | dialog Files | does what its label says | Figma's same control | works |  |
@@ -2327,9 +2326,9 @@ Every control, by screen.
 | Morph | menu Mode | runs “Morph” | the row label; Figma's same row | works |  |
 | Fade | menu Mode | runs “Fade” | the row label; Figma's same row | works |  |
 | Random | menu Mode | runs “Random” | the row label; Figma's same row | works |  |
-| Flat — uniform blend | menu Curve | runs “Flat — uniform blend” | the row label; Figma's same row | works |  |
-| Linear — A → B | menu Curve | runs “Linear — A →” | the row label; Figma's same row | works |  |
-| Reverse — B → A | menu Curve | runs “Reverse — B →” | the row label; Figma's same row | works |  |
+| Flat: uniform blend | menu Curve | runs “Flat: uniform blend” | the row label; Figma's same row | works |  |
+| Linear: A → B | menu Curve | runs “Linear: A →” | the row label; Figma's same row | works |  |
+| Reverse: B → A | menu Curve | runs “Reverse: B →” | the row label; Figma's same row | works |  |
 | Ease in-out (S-curve) | menu Curve | runs “Ease in-out (S-curve)” | the row label; Figma's same row | works |  |
 | Expo in (cubic) | menu Curve | runs “Expo in (cubic)” | the row label; Figma's same row | works |  |
 | Expo out | menu Curve | runs “Expo out” | the row label; Figma's same row | works |  |
@@ -2724,7 +2723,7 @@ Every control, by screen.
 | Batch export | menu Export | runs “Batch export” | the row label; Figma's same row | works | opens Batch export |
 | Collapse navigation | dock | arms the tool or opens its fold | S2, Figma (dock) | works | opens float |
 | Close | dialog dialog | closes the window | Figma, T5 | works |  |
-| Files — back to the top | dialog dialog | does what its label says | Figma's same control | works |  |
+| Files: back to the top | dialog dialog | does what its label says | Figma's same control | works |  |
 | Display settings | dialog dialog | does what its label says | Figma's same control | works |  |
 | Files | dialog dialog | does what its label says | Figma's same control | works |  |
 | LIBRARY | dialog dialog | does what its label says | Figma's same control | works |  |
@@ -3246,7 +3245,7 @@ Every control, by screen.
 | Knot | dialog Add step | does what its label says | Figma's same control | works |  |
 | Slab | dialog Add step | does what its label says | Figma's same control | works |  |
 | Close | dialog dialog | closes the window | Figma, T5 | works |  |
-| Files — back to the top | dialog dialog | does what its label says | Figma's same control | works |  |
+| Files: back to the top | dialog dialog | does what its label says | Figma's same control | works |  |
 | Display settings | dialog dialog | does what its label says | Figma's same control | works |  |
 | Files | dialog dialog | does what its label says | Figma's same control | works |  |
 | LIBRARY | dialog dialog | does what its label says | Figma's same control | works |  |

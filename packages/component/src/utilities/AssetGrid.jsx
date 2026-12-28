@@ -1,10 +1,10 @@
 /**
- * AssetGrid — A responsive grid for asset figures. thin responsive N-column grid for tiling asset figures
+ * AssetGrid: A responsive grid for asset figures. thin responsive N-column grid for tiling asset figures
  * (swatches, placeholders, spec cards). Fixed 2/3/4-column layout that
  * collapses to 2 columns under the md breakpoint and to 1 column under
- * 480px, all via Tailwind responsive utilities — no CSS of its own.
+ * 480px, all via Tailwind responsive utilities, no CSS of its own.
  *
- * Purely structural — no styling of the cells, no spacing outside itself
+ * Purely structural: no styling of the cells, no spacing outside itself
  * (the source's `mt-8` was a call-site concern and was dropped). Children
  * just fill the tracks.
  *

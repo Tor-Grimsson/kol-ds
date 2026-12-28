@@ -12,7 +12,7 @@ export const singular = (w) => {
   return w
 }
 
-/** Every occurrence of every term in `text`, as merged `[start, end]` ranges — for highlighting. The ranges are
+/** Every occurrence of every term in `text`, as merged `[start, end]` ranges, for highlighting. The ranges are
  * indexes into `text` itself: folding changes a string's length (`…` folds to `...`, `é` to `e` and a mark), so the
  * text is folded a character at a time and each folded character remembers where it came from. */
 export function highlightRanges(text = '', terms = []) {

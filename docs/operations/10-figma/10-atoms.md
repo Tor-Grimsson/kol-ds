@@ -3,7 +3,7 @@ title: Atoms
 type: reference
 status: draft
 created: 2026-12-23
-updated: 2026-12-25
+updated: 2026-12-26
 description: Atom masters, checked against the code
 aliases:
   - figma atoms
@@ -59,6 +59,7 @@ One row per master: 25, in 14 sections named after the showcase's Atoms pages. T
 | CodeCell | none | 1 | new 2026-12-25, `620:62112`, built from the code |
 | RailFieldButton | none | 3 | new 2026-12-25, `620:37008`, built from the code |
 | SizeOrDownload | none | 1 | new 2026-12-25, `620:37040`, built from the code |
+| Text | Text | 48 | new 2026-12-26, `672:25063`, built from the code; eight styles by six inks |
 
 Colours match the code exactly in dark and light. Sizes are at most 0.7 off, where Figma rounds a text's width (ConstructionDimension 0.7, AccountMenu 0.5). A slider's knob position cannot be set on an instance.
 

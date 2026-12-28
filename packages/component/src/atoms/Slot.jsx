@@ -1,5 +1,5 @@
 /**
- * Slot — A named spot that holds anything. His idea (plan-2026-12-06-media-window-fold 2.1, P3): *"a multi purpose slot
+ * Slot: A named spot that holds anything. His idea (plan-2026-12-06-media-window-fold 2.1, P3): *"a multi purpose slot
  * component atom for these kind of things? where we dont want to commit to a compoonet but we need things to sit in a
  * designated location"*. A count line, a status line, a shell's title: the string sits in its place without a component of
  * its own, and Figma's `Slot` master stands for it.

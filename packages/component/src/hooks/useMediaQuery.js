@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 
 /**
- * useMediaQuery — subscribe to a media query, SSR-safe.
+ * useMediaQuery: subscribe to a media query, SSR-safe.
  *
  * The general form of `useCoarsePointer` and `usePrefersReducedMotion`, which
  * are each this hook with one query frozen in. It exists because a STRUCTURAL
@@ -9,7 +9,7 @@ import { useEffect, useState } from 'react'
  * columns on a desktop and a single inline-expanding list on a phone
  * (`ColumnBrowserStackMode`, kol-r2b2 2026-09-03), and those are different
  * TREES, not one tree with different padding. A component that only needs
- * different sizes still uses Tailwind's breakpoints — reach for this when the
+ * different sizes still uses Tailwind's breakpoints: reach for this when the
  * markup itself has to change.
  *
  * Returns false during SSR and on the first client render if the query cannot

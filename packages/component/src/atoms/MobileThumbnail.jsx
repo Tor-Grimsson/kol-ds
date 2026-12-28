@@ -1,7 +1,7 @@
 import { IconLoader } from '@kolkrabbi/kol-icons'
 
 /**
- * MobileThumbnail — A file's cover on a phone. kol-fxr's MobileThumbnail (lifted 2026-12-09): the cover in an 8 round box
+ * MobileThumbnail: A file's cover on a phone. kol-fxr's MobileThumbnail (lifted 2026-12-09): the cover in an 8 round box
  * with the hairline, the kind's glyph on its accent badge at 10, 10; a folder is the oq-16 box with the folder glyph, 31,
  * in its middle.
  *

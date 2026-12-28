@@ -1,10 +1,10 @@
 
-.kol-app-display, /* alias */ .kol-float-display     { font-family: var(--kol-font-family-sans); font-size: 116px; font-weight: 400; line-height: 110px; letter-spacing: -7px; }
-.kol-app-editorial, /* alias */ .kol-float-editorial { font-family: var(--kol-font-family-sans); font-size: 76px;  font-weight: 300; line-height: 84px;  letter-spacing: -4.8px; }
+/* alias */ .kol-float-display     { font-family: var(--kol-font-family-sans); font-size: 116px; font-weight: 400; line-height: 110px; letter-spacing: -7px; }
+/* alias */ .kol-float-editorial { font-family: var(--kol-font-family-sans); font-size: 76px;  font-weight: 300; line-height: 84px;  letter-spacing: -4.8px; }
 .kol-app-sheet, /* alias */ .kol-float-sheet         { font-family: var(--kol-font-family-sans); font-size: 38px;  font-weight: 500; line-height: 44px;  letter-spacing: -1.2px; }
-.kol-app-section, /* alias */ .kol-float-section     { font-family: var(--kol-font-family-sans); font-size: 24px;  font-weight: 500; line-height: 32px; }
-.kol-app-window, /* alias */ .kol-float-window       { font-family: var(--kol-font-family-sans); font-size: 18px;  font-weight: 500; line-height: 24px; }
-.kol-app-body-lg, /* alias */ .kol-float-body-lg     { font-family: var(--kol-font-family-sans); font-size: 16px;  font-weight: 400; line-height: 24px; }
+/* alias */ .kol-float-section     { font-family: var(--kol-font-family-sans); font-size: 24px;  font-weight: 500; line-height: 32px; }
+/* alias */ .kol-float-window       { font-family: var(--kol-font-family-sans); font-size: 18px;  font-weight: 500; line-height: 24px; }
+/* alias */ .kol-float-body-lg     { font-family: var(--kol-font-family-sans); font-size: 16px;  font-weight: 400; line-height: 24px; }
 .kol-app-body, /* alias */ .kol-float-body           { font-family: var(--kol-font-family-sans); font-size: 14px;  font-weight: 400; line-height: 22px; }
 .kol-app-panel, /* alias */ .kol-float-panel         { font-family: var(--kol-font-family-sans); font-size: 13px;  font-weight: 500; line-height: 18px; }
 .kol-app-hint, /* alias */ .kol-float-hint           { font-family: var(--kol-font-family-sans); font-size: 12px;  font-weight: 400; line-height: 18px; }

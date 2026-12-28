@@ -27,6 +27,7 @@ import { Folio } from '@kolkrabbi/kol-folio'
 ```
 
 - A page's `element` is a component or a node, drawn at `${path}/*`. It may hold its own nested `<Routes>`, with paths relative to the page's.
+- `frame: false` is for a page that draws its own rails and top bar, as kol-shell's `DocsArticle` does: it stands beside the switcher with nothing of Folio's round it. Under 768 Folio's bar and library rail stay over it.
 - `children` are rows under it, two levels deep. A page with no `element` opens its first child; a child with no `element` is a route inside its parent's.
 - A string is one of Folio's own places (`'resume'`, `'print'`, `'workbox'`) or a shelf's id; it moves into the list. An id the library does not have is left out. Folio's Resume and a `resume` shelf share an id: the string means the place, and the shelf stays under Shelves.
 - One of Folio's own places with `children` is `{ id, children }`, no `path`: it moves into the list as the string does, and the host's pages follow its own rows. `{ id: 'resume', children: [{ label: 'Applications', path: '/resume/applications', element: Applications }] }` puts Applications under Resume.

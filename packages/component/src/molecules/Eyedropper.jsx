@@ -4,7 +4,7 @@ import { Tooltip } from '../utilities/Popover.jsx'
 import Swatch from './Swatch.jsx'
 
 /**
- * Eyedropper — An eyedropper and the colour it last picked.
+ * Eyedropper: An eyedropper and the colour it last picked.
  *
  * The button shows only where the browser can pick from the screen.
  *

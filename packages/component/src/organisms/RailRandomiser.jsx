@@ -10,7 +10,7 @@ import ModalRollScopes from './ModalRollScopes.jsx'
 import { CategoryScreen, EffectScreen, ScreenRow } from './RandomiserScreens.jsx'
 
 /**
- * RailRandomiser — The randomiser's control panel. the randomiser's control panel (from kol-fxr's `randomiser/RailRandomiser.jsx`,
+ * RailRandomiser: The randomiser's control panel. the randomiser's control panel (from kol-fxr's `randomiser/RailRandomiser.jsx`,
  * plan-2026-12-08-ds-owns-the-ui 3.2). Its parts and order:
  *   header    the title (and the preset under it) is the collapse control; Start over at its right
  *   tabs      Generate, Effects, Transport, Output (media has no Generate; no Effects unless `effectable`; no Transport

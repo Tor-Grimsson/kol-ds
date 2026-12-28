@@ -5,7 +5,7 @@ import { Tooltip } from '../utilities/Popover.jsx'
 import useDragResize from '../hooks/useDragResize.js'
 import useScrollFade from '../hooks/useScrollFade.js'
 
-/* taxonomy-ok: organism — NavRail's site variant; nests Tooltip (utility) + kol-icons' Icon.
+/* taxonomy-ok: organism, NavRail's site variant; nests Tooltip (utility) + kol-icons' Icon.
  * Carried class-for-class from kol-framework's SideNav.jsx (2026-10-22, the one nav rail):
  * the router read and the theme toggle stay in kol-framework, which wraps this as `SideNav`.
  * ponytail: its box CSS still lives in kol-framework.css (`.kol-sidenav*`, the brand layout
@@ -13,27 +13,27 @@ import useScrollFade from '../hooks/useScrollFade.js'
  * those rules to kol-theme when a consumer without kol-framework wants the site look. */
 
 /**
- * NavRail variant="site" — the grouped navigation rail (kol-framework's SideNav until 2026-10-22).
+ * NavRail variant="site": the grouped navigation rail (kol-framework's SideNav until 2026-10-22).
  *
  * REPLICATED from the elder reference (kol-website/apps/brand
  * src/components/framework/SideNav.jsx, 2026-08-09 user mandate: "there is a
- * better version in kol-website apps:brand") — the brand app's evolved fork
+ * better version in kol-website apps:brand"): the brand app's evolved fork
  * folded back into the package, generic seams kept.
  *
- * A category is a grouping LABEL — a disclosure <button> with a trailing
+ * A category is a grouping LABEL: a disclosure <button> with a trailing
  * caret, no route. A page is a route. The ONE exception: a category with `to`
- * and no `pages` (Home) renders as a plain link row — it has nothing to
+ * and no `pages` (Home) renders as a plain link row: it has nothing to
  * disclose.
  *
  * THE FOLDERNOTE (user 2026-10-24, site-hub: "make a prop so you can choose if
  * you want to make the category a clickable page. this is how its set in
- * kol-branding"): a category with `to` AND `pages` is a page of its own — its
+ * kol-branding"): a category with `to` AND `pages` is a page of its own. Its
  * row is a link that opens the page and discloses the pages under it; the
  * caret alone toggles the disclosure without navigating. Lit by its own route
  * or any page beneath. No `to` = the disclosure button it always was.
  *
  * The 2026-08-01 "TWO LEVELS ONLY" ruling was the BRAND APP's, about its
- * scroll-spied `#anchor` section layer — that layer stays dead (an `{ id }`
+ * scroll-spied `#anchor` section layer: that layer stays dead (an `{ id }`
  * leaf is dropped). It was inscribed here as a law for every consumer, and
  * kol-studio lost two groups and six routes from its rail on adopting 0.23.0.
  * User, 2026-08-26, verbatim: "ok that is such a problem, sometimes Im
@@ -42,61 +42,61 @@ import useScrollFade from '../hooks/useScrollFade.js'
  * Re-scoped (sidenav-nested-groups, 0.24.0): nested ROUTE groups are
  * supported. A `{ label, children }` node inside a category renders as a
  * non-routing group header with its rows indented one step under it,
- * recursively. The tree shape is the opt-in — there is no prop — and a tree
+ * recursively. The tree shape is the opt-in, there is no prop, and a tree
  * with no group nodes renders byte-for-byte as before.
  *
  * navTree: [{ id, label, icon, to?, pages?: [{ label, to } | { label, children }] }]
  * (legacy `children` on a category is read as `pages`; section anchors are not.)
  *
- * WORKSPACE RAILS (WorkspaceSidebarGeometry, kol-fxr 2026-08-27 — user: "I see
+ * WORKSPACE RAILS (WorkspaceSidebarGeometry, kol-fxr 2026-08-27, user: "I see
  * these 3 as very similar things … I would rather all use the same geometry
  * layout"; three forks, ~1,370 lines, wearing this component's classes):
  *
- *   ACTION LEAVES — `{ label, onSelect, active? }` beside `{ label, to }`, at
+ *   ACTION LEAVES: `{ label, onSelect, active? }` beside `{ label, to }`, at
  *   any depth and as a category (`{ id, label, icon, onSelect, active? }`): a
  *   rail that DISPATCHES (labs swaps an effect, monitor picks a module, mirror
  *   selects a surface) instead of navigating. A <button>, lit by `active`;
  *   never a route, so no history is walked (labs' `?preset=` replace-not-push
  *   stays what it is).
  *
- *   ROUTER-AGNOSTIC — pass `currentPath` and the component never touches
+ *   ROUTER-AGNOSTIC: pass `currentPath` and the component never touches
  *   react-router: route leaves render `<a href>` and call `onNavigate(event,
  *   to)` (kol-shell's contract); a router-free app can mount it. Without
  *   `currentPath` it is the NavLink rail it always was.
  *
- *   THE COLLAPSE RULE — a row that can survive collapse HAS AN ICON; one that
+ *   THE COLLAPSE RULE: a row that can survive collapse HAS AN ICON; one that
  *   cannot is not a row, it is a LABEL. A top-level node with no `icon` (and no
- *   `to` / `onSelect`) renders `.kol-sidenav-section` — the eyebrow voice, hidden
- *   on collapse — over its `pages`; the icon rows beneath stay, so the rail
+ *   `to` / `onSelect`) renders `.kol-sidenav-section`: the eyebrow voice, hidden
+ *   on collapse: over its `pages`; the icon rows beneath stay, so the rail
  *   reads as one thing narrowing, the brand sidebar's model.
  *
  * Collapse: the pill-marked grab edge is THE single control (user build
- * order 2026-08-09, completing SideNavGrabResize — the chip Button is gone
+ * order 2026-08-09, completing SideNavGrabResize: the chip Button is gone
  * in both states). Click toggles expand↔collapse, drag resizes with
  * snap-collapse and snap-to-default, keyboard on the separator: arrows /
  * Home / Enter / Space. One contract: `:root[data-sidenav="collapsed"]` +
  * the `kol-sidenav` storage schema, owned by useDragResize. Collapsed rows
- * get a DS Tooltip — the glyph is otherwise the only thing naming them.
+ * get a DS Tooltip: the glyph is otherwise the only thing naming them.
  *
- * THE SHELL RAIL IS THIS COMPONENT (RailSideNavPixelParity, kol-fxr 2026-08-28
- * — user, on the brand sidebar's drag: "same component both states super
- * nice"): kol-shell's `AppShell` mounts a SideNav — collapsed by default, the
- * drag opens it — so an app rail and the brand sidebar are one geometry to the
+ * THE SHELL RAIL IS THIS COMPONENT (RailSideNavPixelParity, kol-fxr 2026-08-28,
+ * user, on the brand sidebar's drag: "same component both states super
+ * nice"): kol-shell's `AppShell` mounts a SideNav, collapsed by default, the
+ * drag opens it: so an app rail and the brand sidebar are one geometry to the
  * pixel (fxr measured 48 vs 56 wide, 20 vs 16px glyphs, 40 vs 38 pitch, first
  * glyph at y 76 vs 26 between the old NavRail and this rail collapsed). The
  * seams the shell needed, all opt-in, a tree with none of them renders as before:
  *   `header`           a node ABOVE the tree, outside the scroll region, in the
  *                      hop's geometry (`.kol-sidenav-header`, kol-framework.css)
- *                      — the app's logomark (RailLogomarkAtTop, 2026-08-28 —
+ * (the app's logomark (RailLogomarkAtTop, 2026-08-28)
  *                      user: "why did you move the logo from top to bottom?").
  *                      Give it a `.kol-sidenav-hop-icon` span (20px mark on the
  *                      icon column) and, optionally, a `.kol-sidenav-hop-label`;
  *                      both follow the collapse. Same node in every consumer =
- *                      the first tree glyph at one y — the parity contract
- *   PANEL LEAF        `{ id, label, icon, panel }` — a top-level node (tree or
+ *                      the first tree glyph at one y: the parity contract
+ *   PANEL LEAF        `{ id, label, icon, panel }`: a top-level node (tree or
  *                      `bottomItems`) whose row is a DISCLOSURE: click opens,
  *                      click again closes, lit while open (RailSettingsDisclosure,
- *                      kol-fxr 2026-08-28 — user: "sidebar setting should open
+ *                      kol-fxr 2026-08-28: user: "sidebar setting should open
  *                      close on click and click again" · "put the theme toggle in
  *                      the settings and out of the sidebar"). `panel` is a node or
  *                      `({ collapsed, close }) => node`, PORTALLED to <body>
@@ -107,55 +107,55 @@ import useScrollFade from '../hooks/useScrollFade.js'
  *                      or dispatch closes. fxr's RailSettings.jsx, promoted.
  *   `bottomItems`      top-level nodes pinned BELOW the theme slot, above the
  *                      footer (the shell pins theme → Settings; a Settings row in
- *                      the tree landed above the theme instead — "same rail, two
+ *                      the tree landed above the theme instead: "same rail, two
  *                      bottoms")
  *   `footer`           the footer box's content: undefined or `false` = no footer
- *                      (OPT-IN since 0.307.0, user ruling 2026-10-28 — every site had
+ *                      (OPT-IN since 0.307.0, user ruling 2026-10-28: every site had
  *                      to remember `footer: false`, record.kolkrabbi.io didn't);
  *                      `'credit'` = the Kolkrabbi link (K / wordmark); a node =
  *                      that node (the shell's logomark → '/')
  *   `themeToggle`      `false` drops the theme slot (default `true`)
- *   `iconComponent`    the hop glyph's renderer, kol-shell's seam — `(props:
+ *   `iconComponent`    the hop glyph's renderer, kol-shell's seam, `(props:
  *                      { name, size }) => element`; default the DS `Icon`
  *   `expandOnSelect`   `true` expands the rail when a row navigates, dispatches
  *                      or discloses from the collapsed state. Default `false`
  *                      (user 2026-10-24: "dont auto expand rail when you click an
- *                      icon when its collapsed" — reversing the 2026-08-09 brand
+ *                      icon when its collapsed": reversing the 2026-08-09 brand
  *                      ruling "pressing any icon would expand the sidebar"): a
  *                      collapsed rail stays collapsed, the press does its job
  *   `defaultCollapsed` boots collapsed when nothing is stored (useDragResize)
- *   `toggleRef`        filled with the collapse toggle — SiteLayout's `\` key (useRailKeys) presses it
- * THE RAIL'S BEHAVIOURS ARE PROPS (SiteRailTitleNavigatesOnly, kol-branding 2026-10-27 — user: "clicking on title
- * shouldnt also expand, that is what the chevron is for", and: a small rail behaviour should never need a ticket here —
+ *   `toggleRef`        filled with the collapse toggle: SiteLayout's `\` key (useRailKeys) presses it
+ * THE RAIL'S BEHAVIOURS ARE PROPS (SiteRailTitleNavigatesOnly, kol-branding 2026-10-27, user: "clicking on title
+ * shouldnt also expand, that is what the chevron is for", and: a small rail behaviour should never need a ticket here,
  * a sensible default plus a prop the consumer sets in its own repo):
- *   `discloseOnTitle`  `true` lets a foldernote's TITLE also open its pages; default `false` — the title navigates, and
+ *   `discloseOnTitle`  `true` lets a foldernote's TITLE also open its pages; default `false`: the title navigates, and
  *                      the rest of the row (everything right of the title, the chevron at its end) expands and collapses
  *                      (2026-10-28: "it should expand anywhere except the title")
- *   `fade`             `true` (default) — the tree fades out at its foot where the window clips it, as the app rail and
+ *   `fade`             `true` (default): the tree fades out at its foot where the window clips it, as the app rail and
  *                      the workshop rail do (2026-10-28: "we also are missing a fade when list clips in navrail");
  *                      `false` draws it plain
- *   `defaultOpen`      category ids open on first render (default none — the rail loads closed, elder ruling 2026-08-06)
- *   `openOnRoute`      `true` opens the category holding the current route whenever the route changes (default `false`
- *                      — nothing auto-expands on arrival); it only adds, never closes what you opened
- * EVERY ROW IS OVERRIDABLE (NavRailRowProps, kol-website 2026-10-29 — user: "props are good. we use variants and presets
+ *   `defaultOpen`      category ids open on first render (default none: the rail loads closed, elder ruling 2026-08-06)
+ *   `openOnRoute`      `true` opens the category holding the current route whenever the route changes (default `false`:
+ * nothing auto-expands on arrival); it only adds, never closes what you opened
+ * EVERY ROW IS OVERRIDABLE (NavRailRowProps, kol-website 2026-10-29, user: "props are good. we use variants and presets
  * to define how things ship, but props make things flexible"). All opt-in; with none passed every rail renders as before:
- *   `case`             the label's case on every level — `as-written` · `upper` · `lower` · `title` · `sentence`;
+ *   `case`             the label's case on every level: `as-written` · `upper` · `lower` · `title` · `sentence`;
  *                      `caseCategory` / `caseGroup` / `casePage` per level (defaults today's: upper, upper, as-written)
  *                      and a node's own `case` wins. CSS only (text-transform, `::first-letter` for sentence), so the
  *                      label stays the authored string for screen readers and search
  *   `icon`             on any node at any depth (page, group label, action row, nested child), through `iconComponent`
  *   `iconSize`         `{ category, group, page }` (defaults 16, 12, 12); a node's own `iconSize` wins
  *   `alignIcons`       `true` (default): a level where any row has an icon reserves the icon column for all its rows
- *   `pageIcons`        `'inline'` (default) — a page's glyph sits before its label (the column above) · `'gutter'` — it hangs
+ *   `pageIcons`        `'inline'` (default): a page's glyph sits before its label (the column above) · `'gutter'`, it hangs
  *                      in the gutter under the category glyph and the label stays where a plain page label sits
- *   `collapsedIcons`   `'category'` (default) — the collapsed rail shows category glyphs only; `'all'` also shows the
+ *   `collapsedIcons`   `'category'` (default): the collapsed rail shows category glyphs only; `'all'` also shows the
  *                      icon-bearing pages of an open category under it
  *   per node           `trailing` (a count, badge or node, right-aligned), `className`, `title` (the tooltip when the
  *                      label truncates), `external: true` (the external-link glyph, opens a new tab)
  * `background` (2026-08-09, prop): `true` (default) paints the rail surface;
  * `false` renders chromeless so the rail can float over a consumer's media
- * (the brand-hero model — the consumer owns the plane). `hairline` (2026-08-26,
- * default `false`) paints the right-edge `border-r border-ui-line` — split out
+ * (the brand-hero model: the consumer owns the plane). `hairline` (2026-08-26,
+ * default `false`) paints the right-edge `border-r border-ui-line`: split out
  * of `background` so the line is a choice of its own.
  */
 

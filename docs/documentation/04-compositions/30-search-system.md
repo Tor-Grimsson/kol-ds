@@ -3,7 +3,7 @@ title: Search system
 type: reference
 status: active
 created: 2026-12-15
-updated: 2026-12-25
+updated: 2026-12-28
 description: One search, and every place it shows
 aliases:
   - search
@@ -21,6 +21,9 @@ related:
   - "[[29-chassis|Chassis]]"
   - "[[16-app-anatomy|App anatomy]]"
   - "[[../09-apps/INDEX|Apps]]"
+  - "[[../09-apps/06-monitor/01-monitor|Monitor app]]"
+  - "[[32-database-system|Database system]]"
+  - "[[../09-apps/07-showcase/01-showcase|Showcase app]]"
 ---
 
 # Search system
@@ -60,7 +63,7 @@ const s = useSearch(model, { address, keep, recent: items, row })
 </CatalogFrame>
 ```
 
-Make the model once, outside the component, or keep it with its items. Folio's is `packages/folio/src/search.js`, chess's `apps/chess/src/lib/search.js`.
+Make the model once, outside the component, or keep it with its items. Folio's is `packages/folio/src/search.js`, chess's `kol-chess/src/lib/search.js`.
 
 ## Data
 
@@ -75,6 +78,7 @@ Make the model once, outside the component, or keep it with its items. Folio's i
 | `address` | `{ read, write }` over the app's router. Without it a search is lost on a reload |
 | `keep` | `{ read, write }` for the last five searches |
 | `load` | `(state, { signal })`, when the items live on a server |
+| `live` | The results stand under the field and follow it as it is typed; without it they wait for Enter |
 
 ## Address
 
@@ -90,6 +94,10 @@ The whole search is in the address, so Back, a reload and a sent link all give t
 | `in:work`, `by:"Max Reyes"` | The filter of that id, the same as a press |
 | `type:files` | The tab |
 | `#spring` | The Tag filter, where there is one |
+| `rating:>1800`, `>=1800`, `<1800`, `<=1800` | A comparison with a number or a date |
+| `rating:1800..2000` | From one to the other, both in |
+
+A prefix starts with a letter and may hold letters, digits, `-` and `_` (`opponent_rating:`). `parseQuery` hands a comparison back in `compare`, beside `filters`; `compares(value, comparison)` answers one for a caller that keeps its own rows. The whole language is in `packages/search/README.md`.
 
 ## Panel
 
@@ -123,7 +131,7 @@ Each has a case at `/app/search` in `apps/layouts`.
 | 10 000 items | A letter answers in under 50 ms in a built app. Rows are drawn 60 at a time |
 | A filter with no values | Left out |
 | 500 values in a filter | Its menu gets a field of its own past 12 |
-| Six filters | What does not fit folds into one Filters menu |
+| Six filters | What does not fit folds into one Filters menu; `foldFilters` puts them all in one Filter button |
 | A long or odd name | One line, cut at the end; accents are ignored when matching |
 | No match | The words, and Clear filters when a filter is the cause |
 | A slow server | The old results stay, dimmed; a late answer is dropped |
@@ -140,5 +148,9 @@ Each has a case at `/app/search` in `apps/layouts`.
 | Folio | Books, Chapters | In, Tag, Date |
 | chess | Games, Players | By, Result, Colour, Time class, Opening, Month |
 | The showcase | One, its pages | Space, Kind, Category, Tag |
+| The showcase's Icons | One, its icons | Group, Cut, Tag |
+| The database's Filter | The open result's rows | The result's columns |
 
-The showcase uses it through kol-workshop's `SearchPage`.
+The showcase uses it through kol-workshop's `SearchPage`. Its Icons page has a field of its own with the panel under it, and the results `live` in the page (`CatalogSearch flow`).
+
+The database's Filter has no model and no `useSearch`: it draws `SearchPopover` with a row for each column, whose `onPick` writes `column:` into the field, and reads the words with `parseQuery`. See [[32-database-system|Database system]].

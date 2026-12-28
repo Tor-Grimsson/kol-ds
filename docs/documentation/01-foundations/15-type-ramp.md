@@ -3,7 +3,7 @@ title: Type ramp
 type: reference
 status: draft
 created: 2026-11-14
-updated: 2026-12-17
+updated: 2026-12-28
 description: The size ramp and its styles
 aliases:
   - type-ramp
@@ -131,19 +131,19 @@ Ramp, style, set.
 |---|---|---|
 | Ramp | the ordered steps; each step is a size and a line height | tracking, a font, a weight, a case |
 | Style | one ramp step + one weight + one font (+ case) | a size of its own: a style always points to a step |
-| Set | the list of styles one purpose uses: `article`, `site` and `research` (MarkdownPage's three variants, below), and UI later | a second ramp |
+| Set | the list of styles one purpose uses: `article`, `research` and `docs` (MarkdownPage's variants, below), and UI later | a second ramp |
 
 Fonts per role (2026-11-14, display face since the TG Rot default): TG Rot for display and headings, Inter for text, JetBrains Mono for labels.
 A new style picks a step and joins a set; if no step fits, the ramp changes on purpose.
 
 ## Reading styles
 
-MarkdownPage's variants are the five **markdown modes**.
+MarkdownPage's variants are the **markdown modes**. The `site` mode left on 2026-12-28: no page drew it.
 
 The text sets serve one component: **`MarkdownPage`** (kol-framework), whose `variant` picks the reading style and sets
 `data-markdown="<variant>"` on its root. The map is `packages/framework/src/markdownVariants.js`, shared with kol-content's
 `PortableTextRenderer`. The type of each style is kol-theme's `kol-markdown.css`: one element sheet reading `--kol-md-<role>-*`
-variables, and five modes that set them, one per Figma `markdown-sets/<set>` (116 text styles, read 2026-12-06), as `data-theme` and
+variables, and the modes that set them, one per Figma `markdown-sets/<set>` (116 text styles, read 2026-12-06), as `data-theme` and
 `data-font` switch a theme and a font. Roles style their tag inside `[data-markdown]` (h1 to h6, p, li, blockquote and its cite, code, pre,
 td, th, figcaption, the footnote) and are `.kol-md-<role>` for blocks that are not that tag (lede, label, tagline, a folio shelf title).
 A style bound to the ramp reads `var(--kol-ramp-<step>)` and `-lh`; one bound to nothing (all of workshop, research `th`) keeps its stored
@@ -153,7 +153,6 @@ value. Switching the attribute on one page changes it to each set (showcase: Mar
 |---|---|---|---|
 | `research` (default) | the document sheet: a long document, numbered paragraphs and footnotes | `.kol-sheet` (its layout, gutter and notes stay its own; its type is the mode's) | kol-branding's document app, kol-atlas |
 | `article` | the website article | `.kol-prose` | the website's articles |
-| `site` | the brand-guide text style, on `SiteLayout`: hero, chapter cards, one section per heading. Names no markdown element, so its elements are article's | `.kol-prose` in a page wash | brand pages |
 | `folio` | the reading app's text (`kol-reader-*`) | `.kol-reader-*` | folio, from W3.2 |
 | `workshop` | the workshop's documentation text (`kol-doc-*`); kolbox has its own, same sizes, Inter headings and lines of 36, 34, 24 and 20. Headings at `--kol-fg-emphasis`, lede and body at `--kol-fg-body`. In markdown: 16 between blocks, 40 over an h2, 32 over an h3 | `.kol-doc-*` | kol-workshop's DocumentationReader |
 
@@ -317,7 +316,7 @@ attribute is the default, TG Rot. Each value is a Figma column, copied row for r
 - `font-style/*`, `font-weight/*` and `font-has/*` name Figma styles. In code the browser does the same from each face's weight range: a weight outside it falls to the nearer end.
 - A mode sets the display weight, `--kol-text-display-weight`: 700 for TG Rot, 400 for Special Gothic (his setting, Font Book, width 75, weight 400), 500 for Inter and Malromur.
 - Tracking: `--kol-tracking-<size>` is the column's `tracking/<size>` in px, 0 in every column but Inter's. Since W5.2 (plan-2026-12-04-type-in-figma-one-ramp-one-specimen) every type class whose family a mode switches and that sets a letter spacing adds its size's token to its own value, `calc(<own em> + var(--kol-tracking-<size>, 0px))`, so the default sets as before and Inter's curve applies in `inter` (`.kol-prose-lede` at 24: 0.48 px, in `inter` 0.01 px). The slot classes `kol-sans-display-*` and `kol-sans-heading-*` set no letter spacing and do not read it; the list is in [[03-typography|type classes]].
-- The showcase's settings (the gear) have a **Type** section with one **Font** row, the five modes; the choice is kept in localStorage `kol-font` and stamped by `showcase/index.html`'s boot script before first paint, like the theme.
+- The showcase's settings (the gear) have a **Type** section with one **Font** row, the five modes; the choice is kept in localStorage `kol-font` and stamped by `apps/showcase/index.html`'s boot script before first paint, like the theme.
 
 ### Acceptance, measured (2026-12-03)
 
@@ -400,7 +399,7 @@ weight 400 to 700 (default 400), width 75 to 125 (default 100). kol-theme declar
 `--kol-font-family-sans-gothic` in every mode until 2026-12-04, and is now that token's value in the `special-gothic` mode (the token is `--kol-font-family-sans-set` since 2026-12-05). The column's `pair/display` and `pair/text` rows have no token in code; the Tailwind
 `--font-display` and `--font-text` name the same face.
 
-### The library's `sans` set — one class per style
+### The library's `sans` set: one class per style
 
 The Figma library's node `2261:37816`, read 2026-12-03: 48 styles, every size and line height bound to `ramp/size/<step>`
 and `ramp/line-height/<step>`, family Special Gothic in every `kol-typography` mode, no case, decoration or OpenType
@@ -461,7 +460,7 @@ the separator.
 - The 11 local `sans/*` styles the set does not use (`sans/display-01`, `-03`, `heading-01` to `-05`, `body-01` to `-03`, `display-03-upper`) are not part of it.
 - The weight has two modes, Regular and Medium (`kol-typography-weight`, `weight/sans`); Medium is a weight utility on the same class.
 
-### Widths — measured, per cut
+### Widths: measured, per cut
 
 Average advance width per glyph (em) over `a` to `z`, `A` to `Z` and `0` to `9`, kerning off, measured in Chrome from
 the font files at the weights each cut is used at. Special Gothic's width is the `wdth` value giving the nearest
@@ -494,13 +493,7 @@ Weight is the rule's own; "inherited" takes the element's (400 under the theme's
 | `--kol-font-family-sans-compact` | Compact | inherited | `TypeLab` FACES | `styleguide/src/TypeLab.jsx:25` | Special Gothic, width 81.7 under `-widths` |
 | `--kol-font-family-sans-compact` | Compact | 500 | `.kol-doc-heading` | `theme/kol-type-roles.css:48` | Special Gothic, width 81.7 under `-widths` |
 | `--kol-font-family-sans-compact` | Compact | 500 | `.kol-doc-section-title` | `theme/kol-type-roles.css:57` | Special Gothic, width 81.7 under `-widths` |
-| `--kol-font-family-sans-compact` | Compact | 500 | `.kol-card-title` | `theme/kol-type-roles.css:277` | Special Gothic, width 81.7 under `-widths` |
-| `--kol-font-family-sans-narrow` | Narrow | inherited | `.board-playback__title` | `theme/kol-components-chess.css:365` | Special Gothic, width 75 under `-widths` |
-| `--kol-font-family-sans-narrow` | Narrow | inherited | `.board-playback__avatar-name` | `theme/kol-components-chess.css:540` | Special Gothic, width 75 under `-widths` |
-| `--kol-font-family-sans-narrow` | Narrow | 600 | `.chess-hero-metric__value` | `theme/kol-components-chess.css:760` | Special Gothic, width 75 under `-widths` |
-| `--kol-font-family-sans-narrow` | Narrow | inherited | `.chess-hero__title` | `theme/kol-components-chess.css:820` | Special Gothic, width 75 under `-widths` |
-| `--kol-font-family-sans-narrow` | Narrow | 600 | `.chess-hero__value` | `theme/kol-components-chess.css:835` | Special Gothic, width 75 under `-widths` |
-| `--kol-font-family-sans-narrow` | Narrow | 600 | `.chess-hero__side-value` | `theme/kol-components-chess.css:949` | Special Gothic, width 75 under `-widths` |
+| `--kol-font-family-sans-compact` | Compact | 500 | `.kol-card-title` (left 2026-12-28) | `theme/kol-type-roles.css:277` | Special Gothic, width 81.7 under `-widths` |
 | `--kol-font-family-sans-tight` | Tight | 500 | `.kol-sans-display-01` | `theme/kol-typography.css:905` | Special Gothic, width 75 under `-widths` |
 | `--kol-font-family-sans-tight` | Tight | 500 | `.kol-sans-display-02` | `theme/kol-typography.css:912` | Special Gothic, width 75 under `-widths` |
 | `--kol-font-family-sans-tight` | Tight | 500 | `.kol-sans-display-03` | `theme/kol-typography.css:919` | Special Gothic, width 75 under `-widths` |

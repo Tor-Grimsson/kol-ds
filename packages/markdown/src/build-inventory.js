@@ -5,7 +5,7 @@ import { parseFrontmatter } from './frontmatter.js'
  *
  * The monorepo original ran `import.meta.glob('@docs/...')` at module load,
  * hard-binding it to Vite and the monorepo `/docs` path. Here the consumer
- * supplies the raw-markdown module map instead — this is the content-injection
+ * supplies the raw-markdown module map instead: this is the content-injection
  * seam that lets the set drop into any repo:
  *
  *   const modules = import.meta.glob('/docs/ ** /*.md',

@@ -1,9 +1,9 @@
 import Swatch from './Swatch.jsx'
 
-/* taxonomy-ok: molecule — a listbox of swatches, the current one ringed */
+/* taxonomy-ok: molecule, a listbox of swatches, the current one ringed */
 
 /**
- * SwatchGrid — Swatches to pick one color from.
+ * SwatchGrid: Swatches to pick one color from.
  *
  * As many as fit go on a row, 8 apart, and the rest go under them. The corners follow the size: 4 up to 24, 6 at 32.
  *

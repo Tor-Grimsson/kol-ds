@@ -66,7 +66,7 @@ const RESUME = documentLibrary(glob(/^data\/resume\/.+\.md$/), { base: 'resume',
 
 export const DATED = {
   'press/press-2014-04-02-en-norrhaven-courier-salt-sequence': { date: '2014-04-02', record: 'Salt Sequence' },
-  'press/press-is-harbour-post-interview': { date: '2019', record: 'Low Weather — Glass Coast' },
+  'press/press-is-harbour-post-interview': { date: '2019', record: 'Low Weather: Glass Coast' },
 }
 const MONTHS = ['january|janúar', 'february|febrúar', 'march|mars', 'april|apríl', 'may|maí', 'june|júní', 'july|júlí', 'august|ágúst', 'september', 'october|október', 'november|nóvember', 'december|desember']
 const fromDateline = (s = '') => {

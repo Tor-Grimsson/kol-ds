@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * validate-shadows.mjs — every shadow reads the shadow set or a role (plan-2026-12-13-shadows-and-effects W2), in the
- * packages and apps/chess/src (plan-2026-12-13-effects-page-and-rails 5.3).
+ * validate-shadows.mjs: every shadow reads the shadow set or a role (plan-2026-12-13-shadows-and-effects W2), in the
+ * packages (plan-2026-12-13-effects-page-and-rails 5.3).
  *
  *   node scripts/validate-shadows.mjs           the list of typed shadows
  *   node scripts/validate-shadows.mjs --check   exit 1 when one is outside ALLOWED (pnpm validate:shadows)
@@ -42,7 +42,7 @@ function walk(dir, out = []) {
 
 export function typedShadows() {
   const found = []
-  for (const root of [...readdirSync(join(REPO, 'packages')).map((pkg) => join(REPO, 'packages', pkg)), join(REPO, 'apps/chess/src')]) {
+  for (const root of readdirSync(join(REPO, 'packages')).map((pkg) => join(REPO, 'packages', pkg))) {
     if (!statSync(root).isDirectory()) continue
     for (const f of walk(root)) {
       const rel = relative(REPO, f)
@@ -74,6 +74,6 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const bad = all.filter((x) => !x.allowed)
   for (const x of process.argv.includes('--check') ? bad : all) console.log(`  ${x.at}  ${x.allowed ? '(allowed) ' : ''}${x.text}`)
   const summary = `shadows: ${bad.length} typed, ${all.length - bad.length} allowed`
-  if (process.argv.includes('--check') && bad.length) { console.log(`\n${summary} — read the shadow set or a role (20-effects.md)`); process.exit(1) }
+  if (process.argv.includes('--check') && bad.length) { console.log(`\n${summary}: read the shadow set or a role (20-effects.md)`); process.exit(1) }
   console.log(summary)
 }

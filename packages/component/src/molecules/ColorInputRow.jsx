@@ -8,34 +8,34 @@ import InputGroup from './InputGroup.jsx'
 import { usePopover, PopoverPanel, Tooltip } from '../utilities/Popover.jsx'
 
 /**
- * ColorInputRow — swatch chip + `#` hex input row. The single merged form of
+ * ColorInputRow: swatch chip + `#` hex input row. The single merged form of
  * the brand editor's ColorField (layer color assignment: palette-ref popover
  * behind the swatch) and SwatchRow (palette-slot editing: lock toggle +
- * token-name column) — one core with additive slots instead of two
+ * token-name column): one core with additive slots instead of two
  * overlapping molecules. Supersedes both lobby briefs (lobby/ColorField.md,
  * lobby/SwatchRow.md).
  *
  * Modes (additive on the core swatch + hex input):
- *   refs          — the swatch becomes a popover trigger over a 6-column grid
+ *   refs: the swatch becomes a popover trigger over a 6-column grid
  *                   of palette entries. Entries arrive PRE-RESOLVED
- *                   ({ value, label, hex }) — no `palette:` string convention,
+ *                   ({ value, label, hex }), no `palette:` string convention,
  *                   no resolver seam; the app keeps its own resolution logic.
  *                   Picking a cell fires onChange(entry.value) and closes.
- *   lock          — `onToggleLock` makes the swatch the lock toggle: a sibling
- *                   absolute overlay span (NOT inside the swatch — its
+ *   lock: `onToggleLock` makes the swatch the lock toggle: a sibling
+ *                   absolute overlay span (NOT inside the swatch: its
  *                   overflow-hidden would clip it) shows the lock/unlock glyph,
  *                   pinned visible when locked, on hover otherwise. Ignored
- *                   when `refs` is set — the swatch has one click affordance.
- *   tokenName     — adds the resolved-token readout column and switches the
+ *                   when `refs` is set: the swatch has one click affordance.
+ *   tokenName: adds the resolved-token readout column and switches the
  *                   row from a flex row to the fixed 4-column grid
  *                   (24px / label / token / input).
  *
- *   picker        — PickerFill, handed in (a molecule cannot import the
+ *   picker: PickerFill, handed in (a molecule cannot import the
  *                   organism): the swatch opens its square and hue, with the
  *                   refs grid and Theme / None in its footer (kol-fxr's
  *                   ColorField, plan-2026-12-08-ds-owns-the-ui 3.7). Wins over
  *                   the refs popover and the lock toggle.
- *   inline        — the Labs row: the 24 swatch, the label as an eyebrow, the
+ *   inline: the Labs row: the 24 swatch, the label as an eyebrow, the
  *                   hex at the end. With `hideLabel` it is the paint bar: the
  *                   swatch inside the hex field (Input's slotLeft), bleeding the
  *                   field's padding so it sits flush at the box edge.
@@ -44,41 +44,41 @@ import { usePopover, PopoverPanel, Tooltip } from '../utilities/Popover.jsx'
  * commits on blur or Enter (kol-fxr's ColorField: a per-keystroke write pushed
  * a partial hex into the store, one undo entry a character): a short hex grows
  * (`expandHex`), anything else reverts, Escape restores, and the commit emits
- * onChange('#' + digits.toUpperCase()) — the `.toUpperCase()` is value
+ * onChange('#' + digits.toUpperCase()): the `.toUpperCase()` is value
  * normalization, not copy casing. SwatchRow's dead `edited` prop is dropped;
- * Composition only — no color math, no store coupling.
+ * Composition only: no color math, no store coupling.
  *
  * Props:
- *   value           — current color: '#RRGGBB', a refs entry's `value`, or
+ *   value: current color: '#RRGGBB', a refs entry's `value`, or
  *                     null (renders the transparent "None" swatch)
- *   onChange        — (next: string | null) => void — '#'+UPPER hex on a hex
+ *   onChange: (next: string | null) => void: '#'+UPPER hex on a hex
  *                     commit or a picker drag, entry.value on a palette pick,
  *                     autoValue on Theme, null on None
- *   picker          — the PickerFill component (see Modes)
- *   inline          — the Labs order, or with hideLabel the paint bar (see Modes)
- *   label           — row label (kol-helper-12); also prefixes aria-labels
- *   hideLabel       — suppress the visible label (aria keeps it)
- *   refs            — [{ value, label, hex? }] palette entries → popover mode.
+ *   picker: the PickerFill component (see Modes)
+ *   inline: the Labs order, or with hideLabel the paint bar (see Modes)
+ *   label: row label (kol-helper-12); also prefixes aria-labels
+ *   hideLabel: suppress the visible label (aria keeps it)
+ *   refs: [{ value, label, hex? }] palette entries → popover mode.
  *                     `hex` may be omitted when `resolveRef` is supplied
- *   resolveRef      — (value) => hex — the RESOLVER SEAM. Without it, every
+ *   resolveRef: (value) => hex, the RESOLVER SEAM. Without it, every
  *                     entry must arrive pre-resolved and a `palette:accent`
  *                     value cannot be shown at all: the swatch has no hex and
  *                     the subtitle prints the raw ref. With it, a consumer
  *                     keeps its own palette and this row renders live against
- *                     it (editor-set-is-behind-its-source, kol-fxr 2026-09-03 —
+ *                     it (editor-set-is-behind-its-source, kol-fxr 2026-09-03:
  *                     its ColorField takes `palette` and calls `resolveColor`)
- *   autoValue       — the THEME state's value, typically a `var(--kol-*)`
+ *   autoValue: the THEME state's value, typically a `var(--kol-*)`
  *                     token that flips with light/dark. Set, the popover
- *                     offers a Theme button; unset, it does not — a field with
+ *                     offers a Theme button; unset, it does not: a field with
  *                     no auto value has no theme to fall back to
- *   size            — control step for the hex input, 'xs'|'sm'|'md'|'lg'
+ *   size: control step for the hex input, 'xs'|'sm'|'md'|'lg'
  *                     (default 'sm'). A rail renders a dozen of these and the
  *                     step is the rail's decision, not each row's
- *   locked          — lock overlay pinned visible, aria-pressed on the swatch
- *   onToggleLock    — () => void — swatch click toggles the lock
- *   tokenName       — resolved token readout (kol-helper-10) → grid mode
- *   disabled        — opacity-30 + pointer-events-none + aria-disabled
- *   unused          — muted slot: transparent swatch, label/token drop to
+ *   locked: lock overlay pinned visible, aria-pressed on the swatch
+ *   onToggleLock: () => void, swatch click toggles the lock
+ *   tokenName: resolved token readout (kol-helper-10) → grid mode
+ *   disabled: opacity-30 + pointer-events-none + aria-disabled
+ *   unused: muted slot: transparent swatch, label/token drop to
  *                     text-meta/text-subtle, input dims
  */
 function ColorInputRowDefault({

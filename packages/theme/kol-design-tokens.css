@@ -128,6 +128,22 @@
   --kol-ui-text: 11px;
   --kol-ui-text-lh: 16px;
   --kol-ui-text-ls: 0.005em;
+  --kol-safe-top: env(safe-area-inset-top, 0px);
+  --kol-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --kol-phone-margin: 16px;
+  --kol-phone-row: 52px;
+  --kol-phone-top: 52px;
+  --kol-phone-title: 17px;
+  --kol-phone-title-lh: 21px;
+  --kol-phone-text-1: 16px;
+  --kol-phone-text-1-lh: 20px;
+  --kol-phone-text-2: 13px;
+  --kol-phone-text-2-lh: 16px;
+  --kol-phone-label: 10px;
+  --kol-phone-label-lh: 12px;
+  --kol-phone-weight: 450;
+  --kol-phone-weight-strong: 600;
+  --kol-phone-ctl-radius: var(--kol-radius-8);
   --kol-app-label-w: 110px;
   --kol-app-focus: 0 0 0 2px var(--kol-surface-on-primary);
   --kol-app-well: rgb(0 0 0 / 0.06);
@@ -250,7 +266,7 @@
   --kol-kolbox-rail-right-w: var(--kol-kolbox-rail-w);
   --kol-kolbox-rail-right-snap: var(--kol-kolbox-rail-w);
   --kol-kolbox-rail-right-step: var(--kol-spacing-4);
-  --kol-kolbox-rail-code-w: 448px;
+  --kol-kolbox-rail-code-w: var(--kol-rail-w-app);
   --kol-kolbox-rail-code-snap: var(--kol-kolbox-rail-w);
   --kol-kolbox-rail-code-step: var(--kol-spacing-4);
   --kol-kolbox-pages-h: 165px;
@@ -281,6 +297,7 @@
 
 :is([data-density="phone"], :root:has([data-density="phone"]) :is([role="dialog"], .kol-panel-shell)) {
   --kol-kolbox-ctl: var(--kol-ctl-44);
+  --kol-rail-row-h: var(--kol-ctl-44);
   --kol-ui-text: 16px;
   --kol-ui-text-lh: 20px;
   --kol-kolbox-text: var(--kol-ui-text);
@@ -304,8 +321,20 @@
   --kol-tabs-track-size: 14px;
   --kol-tabs-track-lh: 20px;
 }
-:is([data-density="phone"], :root:has([data-density="phone"]) :is([role="dialog"], .kol-panel-shell)) .kol-btn { height: var(--kol-ctl-44); min-width: var(--kol-ctl-44); font-size: 16px; line-height: 20px; border-radius: var(--kol-radius-full); }
+:is([data-density="phone"], :root:has([data-density="phone"]) :is([role="dialog"], .kol-panel-shell)) .kol-btn { height: var(--kol-ctl-44); min-width: var(--kol-ctl-44); font-size: 16px; line-height: 20px; border-radius: var(--kol-phone-ctl-radius); }
 :is([data-density="phone"], :root:has([data-density="phone"]) :is([role="dialog"], .kol-panel-shell)) .kol-btn:not(.kol-btn-icon) { padding-inline: var(--kol-spacing-4); }
+[data-density="phone"] :is(.kol-ui-title, .kol-ui-row, .kol-ui-body, .kol-ui-label, .kol-ui-value, .kol-table-name, .kol-mono-14, .kol-section-title--rail) { font-family: var(--kol-font-family-sans); font-size: var(--kol-phone-text-1); line-height: var(--kol-phone-text-1-lh); letter-spacing: 0; font-weight: var(--kol-phone-weight); }
+[data-density="phone"] :is(.kol-ui-title, .kol-section-title--rail) { font-weight: var(--kol-phone-weight-strong); }
+[data-density="phone"] :is(.kol-ui-help, .kol-ui-meta, .kol-mono-12) { font-family: var(--kol-font-family-sans); font-size: var(--kol-phone-text-2); line-height: var(--kol-phone-text-2-lh); letter-spacing: 0; font-weight: var(--kol-phone-weight); }
+[data-density="phone"] :is(.kol-btn, .kol-input, .kol-dd-trigger, .kol-dd-field, .kol-tabs-tab, .kol-toggle-group-cell, .kol-labeled-control-label, .kol-badge, .kol-menu-btn) { font-weight: var(--kol-phone-weight); }
+[data-density="phone"] :is(.kol-toggle-group-cell, .kol-labeled-control-label) { font-family: var(--kol-font-family-sans); font-size: var(--kol-phone-text-1); line-height: var(--kol-phone-text-1-lh); letter-spacing: 0; text-transform: none; }
+:is([data-density="phone"], :root:has([data-density="phone"]) :is([role="dialog"], .kol-panel-shell)) .kol-btn.kol-phone-press { height: 56px; font-weight: var(--kol-phone-weight-strong); }
+.kol-btn.kol-phone-press--field { position: relative; }
+.kol-btn.kol-phone-press--field > span > :last-child { position: absolute; right: var(--kol-spacing-4); }
+:root:has([data-density="phone"]) .kol-menu-panel { --kol-menu-row-h: var(--kol-ctl-44); --kol-menu-row-size: var(--kol-phone-text-1); --kol-menu-row-lh: var(--kol-phone-text-1-lh); }
+:root:has([data-density="phone"]) .kol-menu-panel .kol-menu-btn { font-weight: var(--kol-phone-weight); }
+[data-density="phone"] .kol-tabs-track .kol-tabs-tab { font-size: var(--kol-phone-text-1); line-height: var(--kol-phone-text-1-lh); }
+:is([data-density="phone"], :root:has([data-density="phone"]) :is([role="dialog"], .kol-panel-shell)) .kol-btn.kol-btn-radius-full { border-radius: var(--kol-radius-full); }
 :is([data-density="phone"], :root:has([data-density="phone"]) :is([role="dialog"], .kol-panel-shell)) .kol-btn.kol-btn-icon { width: var(--kol-ctl-44); flex: none; --kol-btn-icon: 20px; }
 :is([data-density="phone"], :root:has([data-density="phone"]) :is([role="dialog"], .kol-panel-shell)) .kol-btn.kol-dd-trigger { padding-inline: var(--kol-spacing-3); border-radius: var(--kol-radius-8); border-color: transparent; background-color: var(--kol-ui-field); }
 :is([data-density="phone"], :root:has([data-density="phone"]) :is([role="dialog"], .kol-panel-shell)) .kol-dd-field { height: var(--kol-ctl-44); border-radius: var(--kol-radius-8); border-color: transparent; background-color: var(--kol-ui-field); padding-inline: var(--kol-spacing-3); font-size: 16px; line-height: 20px; }

@@ -3,7 +3,7 @@ import LedToggle from '../switches/LedToggle.jsx'
 import LabeledJack from '../indicators/LabeledJack.jsx'
 
 /**
- * ModuleJoystick — The body of the Joystick module. Snap and the three outputs, the XY pad (shift locks to one axis)
+ * ModuleJoystick: The body of the Joystick module. Snap and the three outputs, the XY pad (shift locks to one axis)
  * and the Z slider. With snap on, letting go returns the stick to the centre.
  *
  * @param {ElementType} jack  the consumer's wired jack (default the presentational `JackSocket`)

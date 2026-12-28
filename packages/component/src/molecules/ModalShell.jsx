@@ -2,7 +2,7 @@ import { forwardRef } from 'react'
 import { PopoverShell } from '../utilities/Popover.jsx'
 
 /**
- * ModalShell — The window every dialog draws. A header, a body that scrolls and a row of buttons.
+ * ModalShell: The window every dialog draws. A header, a body that scrolls and a row of buttons.
  *
  * @param {ReactNode}                    [title]      the heading; with it, or with `onClose`, `leading`, `actions` or `width`, the shell draws the whole window
  * @param {Function}                     [onClose]    shows the close button and is called by it

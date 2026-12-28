@@ -3,10 +3,10 @@ import { SOLO } from '../hooks/glyphLadders.js'
 import { toneClass } from '../utilities/tone.js'
 
 /**
- * IconFrame — An icon in a square. Without hover or pressed states.
+ * IconFrame: An icon in a square. Without hover or pressed states.
  *
  * @param {string}                                                                 name           the icon
- * @param {'primary'|'secondary'|'accent'|'outline'|'ghost'|'nav'|'grey'|'danger'} [variant]      the look of the square
+ * @param {'primary'|'secondary'|'accent'|'outline'|'ghost'|'nav'|'danger'}        [variant]      the look of the square
  * @param {'primary'|'secondary'|'inverted'|'outline'|'ghost'|'sunken'}            [tone]         the fill, as on a Button
  * @param {'blue'|'teal'|'green'|'yellow'|'red'|'orange'|'purple'|'neutral'}       [color]        a color fill; it wins over `variant` and `tone`
  * @param {'3xs'|'xs'|'sm'|'md'|'lg'}                                              [size='sm']    16, 22, 24, 32 or 40 across

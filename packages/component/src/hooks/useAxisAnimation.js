@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import usePrefersReducedMotion from './usePrefersReducedMotion.js'
 
 /**
- * useAxisAnimation — ping-pong rAF over a variable-font axis range.
+ * useAxisAnimation: ping-pong rAF over a variable-font axis range.
  *
  * Owns a single numeric value that auto-oscillates between `min` and `max`
  * (bouncing at each end) while `running` is true, then hands the value + a
@@ -12,12 +12,12 @@ import usePrefersReducedMotion from './usePrefersReducedMotion.js'
  *
  * Timing uses the `performance.now()` interval-accumulator pattern (the same
  * shape as fontviewer's GlyphAnimator) rather than a `Date.now()` / `delta>16`
- * throttle — the accumulator carries the sub-interval remainder so the step is
+ * throttle: the accumulator carries the sub-interval remainder so the step is
  * frame-rate independent and doesn't jitter.
  *
  * Reduced-motion gate: when the user asks for reduced motion the loop never
  * mounts and the hook returns its static default (`initial`, else the range
- * midpoint) — the widget still renders and stays scrubbable, it just doesn't
+ * midpoint): the widget still renders and stays scrubbable, it just doesn't
  * auto-play. `reduced` is returned so the caller can reflect it in its
  * play/pause affordance.
  *

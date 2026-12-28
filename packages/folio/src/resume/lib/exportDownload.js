@@ -7,7 +7,7 @@ import { useState } from 'react'
  * render), so callers read `busy` to show progress; `busy` holds whatever key
  * the caller passed so a page with several buttons knows which one is running.
  *
- * The <a download> must be IN the DOM — a detached one gets treated as a
+ * The <a download> must be IN the DOM: a detached one gets treated as a
  * navigation, which opens the file instead of downloading it.
  */
 export function useExportDownload() {

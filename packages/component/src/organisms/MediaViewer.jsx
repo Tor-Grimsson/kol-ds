@@ -10,11 +10,11 @@ import MediaPlayer from '../molecules/MediaPlayer.jsx'
 import { kindOf, extOf, KIND_LABEL } from '../utilities/mediaKinds.js'
 
 /**
- * MediaViewer — The one media viewer in three variants. ONE viewer, three variants (plan-2026-12-06-library-organisms 5.2, his ruling: *"why cant they be the
+ * MediaViewer: The one media viewer in three variants. ONE viewer, three variants (plan-2026-12-06-library-organisms 5.2, his ruling: *"why cant they be the
  * same component?"*). Each shows one file; video and audio play through `MediaPlayer`,
  * except inline, where they are KindPreview's play tiles (plan-2026-12-06-media-explorer-back 4.1).
  *
- *   variant="gallery"  (default) the fullscreen paged gallery, bare, captions — the website's lightbox (below)
+ *   variant="gallery"  (default) the fullscreen paged gallery, bare, captions: the website's lightbox (below)
  *   variant="window"   Quick Look: the page dims, `QuickLookFrame` holds the file with its header, paging and
  *                      download. Props: files · index · onIndex · onClose · urlOf · download · meta · actions
  *                      (was FileQuickLook)
@@ -22,13 +22,13 @@ import { kindOf, extOf, KIND_LABEL } from '../utilities/mediaKinds.js'
  *                      ([[label, value]]; absent, the file alone) · poster · frame (an image's frame, `native` |
  *                      `preset`) · kindOf · kindLabel · className (the Media window's preview, the explorer's preview column)
  *
- * THE GALLERY — the fullscreen paged media viewer. One viewer for every
+ * THE GALLERY: the fullscreen paged media viewer. One viewer for every
  * lightbox/gallery opener (the monorepo's ImageLightbox, FullscreenGallery
  * and WorkDetail's inline gallery all collapse onto this).
  *
  * Composed, not forked: the shell (scrim, scroll-lock, Escape, backdrop-close,
  * close button, stacking) is FullscreenOverlay; paging (touch swipe, snap,
- * wrap-around) is embla — the same core Carousel wraps, wired directly here
+ * wrap-around) is embla: the same core Carousel wraps, wired directly here
  * because Carousel's API has no controlled index and its slide chrome is
  * strip-width, not full-stage. ArrowLeft/ArrowRight bind to scrollPrev/Next.
  *

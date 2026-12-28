@@ -1,12 +1,12 @@
 import AccountForm from './AccountForm.jsx'
 import { safeNext } from './connection.js'
 
-/* taxonomy-ok: organism — a whole page around an AccountForm */
+/* taxonomy-ok: organism, a whole page around an AccountForm */
 
 const PASSWORD = [{ id: 'password', placeholder: 'Password', type: 'password', autoComplete: 'current-password' }]
 
 /**
- * SignInPage — A locked app's sign-in page. The whole screen on the app's ground, `AccountForm` in its middle. It reads
+ * SignInPage: A locked app's sign-in page. The whole screen on the app's ground, `AccountForm` in its middle. It reads
  * `?next=`, signs in through the connection, shows a failure in the form, and on success goes to `next` when
  * `safeNext` allows it, else to `fallback`. An open app uses `WindowSignIn` instead.
  *

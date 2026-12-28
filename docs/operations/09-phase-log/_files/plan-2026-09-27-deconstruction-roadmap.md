@@ -1,6 +1,6 @@
-# Plan — the deconstruction roadmap
+# Plan: the deconstruction roadmap
 
-**Raised:** 2026-09-27 (user — "pool all the work of the last year and a half and get the cream of it")
+**Raised:** 2026-09-27 (user: "pool all the work of the last year and a half and get the cream of it")
 **Status:** authored. Tracks 1 + 2 open first, together; every other track waits on the user's go.
 
 ---
@@ -33,8 +33,8 @@ Today `@kolkrabbi/design-editor` ships everything: the editor, labs, mobile, out
 
 ### Action list (approved 2026-09-27)
 
-1. **Coupling map.** Sort every `editor/` import of `loops/`/`kinetic/` into core · vector ·
-   generators · effects · motion · chrome, and write the result here. That is the cut line.
+1. **Coupling map.** Sort every `editor/` import of `loops/`/`kinetic/` into core, vector,
+   generators, effects, motion, chrome, and write the result here. That is the cut line.
 2. **apps/editor (:5180).** `<DesignEditor />` from workspace source on `apps/media-fixture`
    (fake bucket + fake D1), the same pattern as brand and notes. The editor's preferences
    and settings go through the fixture client **keyed by tool** (today `d1.js` settings are
@@ -51,15 +51,15 @@ Steps 1, 2 and 5 are independent and go first; then 3 and 4.
 **Done 2026-09-27 (phases 1–5, one session):**
 - **Deviation on 4 (the cut).** The ROOT entry stays the full editor, and the core ships at
   `@kolkrabbi/design-editor/core`. Moving the core to the root would break kol-fxr on its next
-  bump, and fxr is reference-only on the MBP. Packs are `/generators` · `/effects` · `/motion`.
+  bump, and fxr is reference-only on the MBP. Packs are `/generators`, `/effects`, `/motion`.
   The core's static JS is 1.2 MB against 2.2 MB full.
 - **Deviation on 3 (the seam).** It is a pack registry (`editor/packs.js`: `registerPack` /
   `pack`), not a per-layer-kind registry. The core reaches the catalogs through three packs with
   null fallbacks. A layerKinds registry is the next rung if a fourth kind of layer arrives.
 - `packages/design-editor/scripts/check-core.mjs` (`pnpm check:core`) is the proof: the core's
   import graph reaches no pack.
-- **Findings for later tracks:** design-editor carries its own LayerStack · TimelineDock ·
-  CurveEditor · KeyframeEditor · ToolPalette · InspectorRail beside kol-component's (the adoption
+- **Findings for later tracks:** design-editor carries its own LayerStack, TimelineDock,
+  CurveEditor, KeyframeEditor, ToolPalette, InspectorRail beside kol-component's (the adoption
   gap, track 2); kol-controls `JackSocket`'s default `labelSize='xxs'` names the retired
   `kol-helper-xxs`, so bare jack labels render unsized (a DS bug, monitor too); mirror's
   RotaryDial is a fork (compact, variants, modulation assign).
@@ -78,17 +78,17 @@ once (import + one call site):
 
 | Layer | Catalog | What the core calls | Where |
 |---|---|---|---|
-| generators | `loops/registry` · `taxonomy` · `contract` | `loopById` `presetById` `presetParams` `presetsInGroup` `presetLayerPatch` `loopDrawParams` `drawLoopFrame` `GENERATIVE_TREE` | state, build, LayerRenderer, MenuTop, rolls, motionPresets, inspectors (LayerInspector, LoopPicker, ParametersPanel, ParatypeTools, ProfileEditor, RulesEditor) |
+| generators | `loops/registry`, `taxonomy`, `contract` | `loopById` `presetById` `presetParams` `presetsInGroup` `presetLayerPatch` `loopDrawParams` `drawLoopFrame` `GENERATIVE_TREE` | state, build, LayerRenderer, MenuTop, rolls, motionPresets, inspectors (LayerInspector, LoopPicker, ParametersPanel, ParatypeTools, ProfileEditor, RulesEditor) |
 | effects | `filters/` | `filterById` `FILTERS` `makeSweep` `runChain` | state (×7), filterChain, rasterizeLayer, LayerRenderer, MenuTop, EffectsPanel, effectCategories |
-| motion | `kinetic/` · `params/{TimelineDock,TransportBar,ModulationEditor,midi,gamepad,audioBands}` · `loops/gl/{phase,primitiveKeyframes,primitiveEasing}` | `kineticPresetById` `presetComp` `KineticType` fonts; TimelineDock in slot `canvas.footer`, TransportBar in EditorFooter | state, build, LayerRenderer, useComposeFile, KineticPanel, KeyframeEditor, Compose, EditorFooter |
-| vector | `compose/{shape-math,path-math,boolean-ops}` · `modes/pattern` · `modes/type` | already in the core | — |
-| chrome | labs · mobile · output | read the stores + every catalog | labs/*, mobile/*, OutputView |
+| motion | `kinetic/`, `params/{TimelineDock,TransportBar,ModulationEditor,midi,gamepad,audioBands}`, `loops/gl/{phase,primitiveKeyframes,primitiveEasing}` | `kineticPresetById` `presetComp` `KineticType` fonts; TimelineDock in slot `canvas.footer`, TransportBar in EditorFooter | state, build, LayerRenderer, useComposeFile, KineticPanel, KeyframeEditor, Compose, EditorFooter |
+| vector | `compose/{shape-math,path-math,boolean-ops}`, `modes/pattern`, `modes/type` | already in the core | none |
+| chrome | labs, mobile, output | read the stores + every catalog | labs/*, mobile/*, OutputView |
 | stray | `loops/lib/util` (`TAU`), `loops/lib/themes` (`THEME_OPTIONS`) | utilities parked in `loops/` | curveMath, AppSettings, KineticPanel, ParametersPanel |
 
 **The layer types are the seam.** `state.jsx` `LAYER_TYPES` + `layerDefaults`,
 `LayerRenderer`'s switch, `build.js`'s SVG switch, `labels.js` and ParametersPanel's branch
-all switch on `layer.type`. Core types: background · photo · shape · path · bool · text ·
-group · pattern. Generator types: loop · misc. Motion type: kinetic. Effects ride
+all switch on `layer.type`. Core types: background, photo, shape, path, bool, text,
+group, pattern. Generator types: loop, misc. Motion type: kinetic. Effects ride
 photo/loop layers as a filter chain, not a type.
 
 **The chrome already has a seam.** `Compose.jsx` hands `EditorShell` a slot registry
@@ -107,7 +107,7 @@ motion chrome can register itself there.
 ## 2. Controls (kol-controls → apps/controls)
 
 **Done 2026-09-27 (second goal):** kol-controls is **`@kolkrabbi/kol-hardware`** (user ruling),
-grouped value · switches · indicators · panel · **frames** — the frames group is the §3 ruling,
+grouped value, switches, indicators, panel, **frames**: the frames group is the §3 ruling,
 recorded in ARCHITECTURE. `kol-controls` 0.4.0 re-exports it. apps/controls renders its
 compositions from the shipped frames. Still open: fxr labs' sliders onto kol-hardware, and the
 adoption tickets (§6).
@@ -136,17 +136,17 @@ where the two tracks meet.
 
 ## 3. Curve generator (the math generator → an app)
 
-**Done 2026-09-27 (second goal):** the math generator and monitor's Env module are one thing — a
-value over time — so they got one home: `@kolkrabbi/kol-hardware/signal` (one compiler, replacing
+**Done 2026-09-27 (second goal):** the math generator and monitor's Env module are one thing, a
+value over time, so they got one home: `@kolkrabbi/kol-hardware/signal` (one compiler, replacing
 four drifted copies, plus ADSR and the reference as data) and `EnvelopeGenerator` over it.
 `apps/curves` (:5182) is the reviewable tool; `SignalReference` renders the reference as tabs
 (mirror), EX/REF popovers (monitor) or a sheet (labs).
 
 - Its own app in `apps/`, since it's a tool and not editor chrome.
 - One output (a value over time), two input modes behind a toggle: an **equation**, or an
-  **ADSR envelope** (attack · decay · sustain · release).
+  **ADSR envelope** (attack, decay, sustain, release).
 
-## 4. Text track — parked
+## 4. Text track: parked
 
 - Parked until the user downloads the three text / markdown repos.
 - Scope: kol-website blog/stack (partly in sets already), the editor side of it, markdown
@@ -155,7 +155,7 @@ four drifted copies, plus ADSR and the reference as data) and `EnvelopeGenerator
   (`.kol-prose`) and one editor (DocumentEditor / kol-notes). Audit first, then decide what
   survives.
 
-## 5. Monitor · mirror
+## 5. Monitor, mirror
 
 - These stay apps. They lose only their shared UI: shell (done) and controls (track 2).
 

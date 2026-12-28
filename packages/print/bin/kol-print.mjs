@@ -49,7 +49,7 @@ async function main() {
   fs.writeFileSync(pagFile, paginateHtml(html, SHEET_CSS))
   const dom = chrome(work, ['--dump-dom', 'file://' + pagFile])
   const m = dom.match(/data-pages="([^"]+)"/)
-  if (!m) die('pagination produced no pages — open ' + pagFile + ' in a browser to see why')
+  if (!m) die('pagination produced no pages: open ' + pagFile + ' in a browser to see why')
   const pages = JSON.parse(Buffer.from(m[1], 'base64').toString('utf8'))
   const n = pages.length
   const foot = footLine(studio, meta, doc)

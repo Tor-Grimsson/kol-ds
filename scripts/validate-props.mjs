@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * validate-props.mjs — a component's docstring and its signature must agree
+ * validate-props.mjs: a component's docstring and its signature must agree
  * (pnpm validate:props · pnpm props for the sweep alone).
  *
  * WHY THIS EXISTS. On 2026-08-30 three tickets arrived from three repos, all
@@ -8,12 +8,12 @@
  * promised `style={{ '--kol-slider-track': … }}` and the component destructured
  * 21 named props with no rest spread, so a consumer's `style` was dropped on
  * the floor. `ContentRow` documented `ratio` as "overrides the ruled default",
- * destructured it, and then never read it — it passed `ratio={null}` down
+ * destructured it, and then never read it: it passed `ratio={null}` down
  * instead. Both had shipped that way since the component was written.
  *
  * Neither was caught by the other 23 gates, and neither could be: they check
  * CSS, tokens, taxonomy, docs links. Nothing was reading the components against
- * their own documentation. Both were found by CONSUMERS, after a round trip —
+ * their own documentation. Both were found by CONSUMERS, after a round trip:
  * kol-mirror carrying a cascade rule to work around the first, kol-website
  * setting an A-series ratio and seeing a square.
  *
@@ -24,9 +24,9 @@
  *
  *   P1  Every `@param props.X` in the docstring names something the signature
  *       actually destructures (or a rest spread catches). "Documented, does
- *       not exist" — the Slider `style` case.
+ *       not exist": the Slider `style` case.
  *   P2  Every destructured prop is READ somewhere in the body. "Exists, goes
- *       nowhere" — the ContentRow `ratio` case.
+ *       nowhere": the ContentRow `ratio` case.
  *
  * SCOPE: `packages/  * /src/  **  /*.jsx` whose default export is a component
  * with a destructured-object signature. A component with a rest spread
@@ -87,19 +87,19 @@ const propNames = (raw) => {
 
 if (process.argv.includes('--self-test')) {
   const cases = [
-    ['P1 fires — Slider: documented `style`, no such prop, no rest spread',
+    ['P1 fires: Slider: documented `style`, no such prop, no rest spread',
       "/**\n * @param {Object} props.style - the seam\n */\nexport const S = ({ value, onChange }) => {\n  return onChange(value)\n}", ['P1']],
-    ['P2 fires — ContentRow: `ratio` destructured and never read',
+    ['P2 fires: ContentRow: `ratio` destructured and never read',
       "/**\n * @param {string} ratio x\n */\nexport const R = ({ ratio, thumb }) => {\n  return thumb\n}", ['P2']],
-    ['clean — a rest spread is the seam, so P1 must not fire',
+    ['clean: a rest spread is the seam, so P1 must not fire',
       "/**\n * @param {Object} props.style - the seam\n */\nexport const S = ({ value, ...rest }) => {\n  return value + rest\n}", []],
-    ['clean — spread IS a read (SectionHero panelProps)',
+    ['clean: spread IS a read (SectionHero panelProps)',
       "/**\n * @param {object} panelProps x\n */\nexport const H = ({ panelProps }) => {\n  return <P {...panelProps} />\n}", []],
-    ['clean — a comma inside a string default is not a separator (FramedMediaBand)',
+    ['clean: a comma inside a string default is not a separator (FramedMediaBand)',
       "/**\n * @param {string} sizes x\n */\nexport const F = ({ sizes = '(max-width: 1400px) 100vw, 1400px' }) => {\n  return sizes\n}", []],
-    ['clean — a colon inside a default is not a rename (FramedMediaBand)',
+    ['clean: a colon inside a default is not a rename (FramedMediaBand)',
       "/**\n * @param {string} a x\n */\nexport const C = ({ a = 'x: y' }) => {\n  return a\n}", []],
-    ['clean — a real rename resolves to the LOCAL name (ContentRow variantProp)',
+    ['clean: a real rename resolves to the LOCAL name (ContentRow variantProp)',
       "/**\n * @param {string} variant x\n */\nexport const V = ({ variant: variantProp = 'file' }) => {\n  return variantProp\n}", []],
   ]
   let failed = 0
@@ -155,7 +155,7 @@ for (const file of walk(PKGS)) {
       for (const m of doc.matchAll(/@param\s+\{[^}]*\}\s+(?:props\.)?([A-Za-z_$][\w$]*)/g)) {
         const p = m[1]
         if (p === 'props' || declared.has(p)) continue
-        violations.push({ where, rule: 'P1', msg: `docstring documents \`${p}\` — the signature does not accept it` })
+        violations.push({ where, rule: 'P1', msg: `docstring documents \`${p}\`: the signature does not accept it` })
       }
     }
 
@@ -164,14 +164,14 @@ for (const file of walk(PKGS)) {
       if (p.rest || p.local === 'children') continue
       const n = p.local.replace(/\$/g, '\\$')
       const used = new RegExp(`(?<![\\w$.])${n}(?![\\w$])|\\.\\.\\.${n}(?![\\w$])`).test(body)
-      if (!used) violations.push({ where, rule: 'P2', msg: `\`${p.local}\` is destructured and never read — a prop that silently does nothing` })
+      if (!used) violations.push({ where, rule: 'P2', msg: `\`${p.local}\` is destructured and never read: a prop that silently does nothing` })
     }
   }
 }
 
 const byRule = { P1: 0, P2: 0 }
 for (const v of violations) byRule[v.rule]++
-console.log(`props: ${violations.length} violation(s)${violations.length ? '' : ' — every documented prop exists and every declared prop is read'}\n`)
+console.log(`props: ${violations.length} violation(s)${violations.length ? '' : ', every documented prop exists and every declared prop is read'}\n`)
 for (const v of violations) console.log(`  ${v.rule}  ${v.where}\n      ${v.msg}`)
 if (violations.length) console.log(`\n  P1 documented, does not exist: ${byRule.P1} · P2 exists, goes nowhere: ${byRule.P2}`)
 

@@ -31,9 +31,9 @@ before any value becomes a token.
 | System | Roles | Range | Line height | Tracking | Notes |
 |---|---|---|---|---|---|
 | Material 3 | Display, Headline, Title, Body, Label, each Large / Medium / Small (15 styles, plus 15 emphasized) | 11 to 57 | per style, e.g. label medium 12/16, body large 16/24, display large 57/64 | per style: +0.5px on small labels and body, −0.25px on display large | weight lives in the style, not separate |
-| Atlassian | Heading xxsmall to xlarge, Body small to large | 12 to 28 for headings (secondary source) | equals size + 4 to 8 at heading sizes, e.g. 28/32, 16/20 | — | rem, 16px base; headings no larger than twice the body size; 16px minimum for long reading |
+| Atlassian | Heading xxsmall to xlarge, Body small to large | 12 to 28 for headings (secondary source) | equals size + 4 to 8 at heading sizes, e.g. 28/32, 16/20 | none | rem, 16px base; headings no larger than twice the body size; 16px minimum for long reading |
 | Tailwind | text-xs to text-9xl | 12 to 128 | 16/12 (133%) at xs, falling to exactly 1 (100%) from text-5xl (48px) up | none in the scale | each size carries its own line-height token (v4); no fluid sizing by default; mobile-first breakpoint prefixes |
-| Carbon (IBM) | productive set (product UI) and expressive set (marketing, editorial) | from 12, one recursive formula: 12, 14, 16 … | e.g. body-01 14/20, heading-06 42/50 | — | productive base 14px, fixed headings; expressive base 16px, headings change by breakpoint (fluid) |
+| Carbon (IBM) | productive set (product UI) and expressive set (marketing, editorial) | from 12, one recursive formula: 12, 14, 16 … | e.g. body-01 14/20, heading-06 42/50 | none | productive base 14px, fixed headings; expressive base 16px, headings change by breakpoint (fluid) |
 
 ## Shared practice
 
@@ -42,7 +42,7 @@ before any value becomes a token.
 - **Tracking:** slightly positive at small sizes, negative at large ones (Material +0.5px on small, −0.25px on display).
 - **rem on a 16px base** for sizes and line heights (Atlassian, Tailwind).
 - **Two sets from one scale:** a compact set for product UI and a roomier set for reading and marketing (Carbon's
-  productive and expressive) — the same split as KOL's UI set and website/blog sets.
+  productive and expressive): the same split as KOL's UI set and website/blog sets.
 - **Fixed scale, breakpoint switching:** Tailwind and Carbon's productive set do not scale fluidly; a style picks a
   different size per breakpoint.
 

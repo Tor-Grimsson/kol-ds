@@ -1,7 +1,7 @@
 import React from 'react'
 
 /**
- * Divider — A thin line between two things.
+ * Divider: A thin line between two things.
  *
  * @param {'horizontal'|'vertical'} [variant='horizontal']  the direction
  * @param {number|'fill'}           [height=16]             the height of a vertical line, or `fill` for the whole row

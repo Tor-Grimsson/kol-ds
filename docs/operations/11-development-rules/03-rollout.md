@@ -23,7 +23,7 @@ related:
 
 # Rollout of the development rules
 
-Phase 3 done 2026-12-13 for `packages/` and `scripts/`, then the same day for `showcase/src` and `apps/*/src` (plan-2026-12-13-shadows-and-effects W5, 2,722 comments, every changed file parsing to the same code), ahead of 1 and 2 on his word. Phases 1, 2 and 4 are proposals, none with his go.
+Phase 3 done 2026-12-13 for `packages/` and `scripts/`, then the same day for the old showcase and `apps/*/src` (plan-2026-12-13-shadows-and-effects W5, 2,722 comments, every changed file parsing to the same code), ahead of 1 and 2 on his word. Phases 1, 2 and 4 are proposals, none with his go.
 
 | Phase | Closes when |
 |---|---|

@@ -1,14 +1,14 @@
 /**
- * motion.js — the JS side of the motion sheet (user ruling 2026-08-28:
+ * motion.js: the JS side of the motion sheet (user ruling 2026-08-28:
  * "localise animation to its own css … and use it to localise all the gsap
  * framer shit we are doing").
  *
  * kol-theme's `kol-animation.css` is where the estate's CSS motion lives. This
- * is its mirror for the motion CSS cannot express — a gsap tween, a framer
- * spring — so a hand-typed `duration: 0.5, ease: "power3.out"` in some
+ * is its mirror for the motion CSS cannot express: a gsap tween, a framer
+ * spring: so a hand-typed `duration: 0.5, ease: "power3.out"` in some
  * component is not a second, private vocabulary. Same numbers, one import.
  *
- * NOT here: a domain's own physics — the foundry's pressure damping, the
+ * NOT here: a domain's own physics, the foundry's pressure damping, the
  * marquee's px/s, a scroll-scrub timeline. Those are content, not chrome, and
  * flattening them into house constants would say they are interchangeable.
  */
@@ -49,9 +49,9 @@ export const GRAB_COLUMN = {
 export const FLOAT_MOTION = { duration: DURATION.base, rail: DURATION.slow, hoverOpacity: 0.88, pressScale: 0.96 }
 
 /**
- * floatMotion — the `motion` prop of the float pieces and FloatLayout, resolved once:
+ * floatMotion: the `motion` prop of the float pieces and FloatLayout, resolved once:
  *   true (default)       the tokens
- *   false                no motion — the durations go to 0ms
+ *   false                no motion: the durations go to 0ms
  *   { duration, ease }   per app: `duration` in ms (both clocks), `ease` a CSS curve or a cubic-bezier array (EASE.*)
  * Returns `{ style, ms, rail }`: `style` sets the `--kol-float-*` vars on the piece's root (or nothing), `ms` / `rail` how long
  * a card or the rail is held in the tree while it leaves.

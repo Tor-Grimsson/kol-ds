@@ -24,9 +24,9 @@ related:
   - "[[09-what-checks-see|what checks see]]"
 ---
 
-# KOL design system — overview
+# KOL design system: overview
 
-**KOL (Kolkrabbi)** is a source-available React design system for design-tool UI — inspectors, color/transparency controls, icon and graphic loaders, and an opacity-token foundation. This repo **maintains** it, **hosts** it on npm, and **showcases** it (the localhost docs site). These markdown docs are the written mirror of the showcase.
+**KOL (Kolkrabbi)** is a source-available React design system for design-tool UI: inspectors, color/transparency controls, icon and graphic loaders, and an opacity-token foundation. This repo **maintains** it, **hosts** it on npm, and **showcases** it (the localhost docs site). These markdown docs are the written mirror of the showcase.
 
 ## The chapter
 
@@ -42,4 +42,4 @@ related:
 | [[08-system-tracker\|System tracker]] | Every component against the one-system test: totals, per family, each component's state, the history |
 | [[09-what-checks-see\|What checks see]] | Every gate, whether it reads source or the page, and what none of them sees |
 
-**Three pages beside the index** (2026-08-01) — the chapter minimum. These were headings in one file.
+**Three pages beside the index** (2026-08-01): the chapter minimum. These were headings in one file.

@@ -1,46 +1,46 @@
 import usePrefersReducedMotion from '../hooks/usePrefersReducedMotion.js'
 
 /**
- * ContentCollection — A grid or list of content items. the container half of the content-card system: the
+ * ContentCollection: A grid or list of content items. the container half of the content-card system: the
  * grid/list switch plus the motion that belongs to it. Animation lives in
- * the wrapper — the only place it can (06-content-card-system.md §6);
+ * the wrapper: the only place it can (06-content-card-system.md §6);
  * cards never animate themselves.
  *
  * Children are ContentCard / ContentRow (or anything). The
  * collection owns the enter stagger, keyed to `form` so the switch re-runs
  * it. Uses the house curve (--kol-ease-house).
  *
- * ponytail: form switch re-mounts with a stagger, no FLIP — add FLIP
+ * ponytail: form switch re-mounts with a stagger, no FLIP, add FLIP
  * (measure → invert → play) when a consumer needs card↔row to tween.
  *
  * BOTH FORMS ARE GRIDS (user call 2026-08-15: *"layout always wraps the items
- * in a grid, at least 99% of the time"*) — but a LIST IS ONE COLUMN. That is
+ * in a grid, at least 99% of the time"*), but a LIST IS ONE COLUMN. That is
  * what a list is on a page: one entry per line, full width, fields laid across
  * it. kol-website's /work listing is exactly that, and so is every listing
  * anyone has built. A multi-column wall of rows is not a list, it is a wall.
  *
  * (kol-monitor's `repeat(4, 1fr)` list is a dense file-browser cut, not the
- * general case — a consumer that wants it passes `listMin`.)
+ * general case: a consumer that wants it passes `listMin`.)
  *
  * The GRID's count derives from the wall's OWN width, never the viewport, and
- * never a fixed track count — 05-layout-systems.md, the card-wall law: *"the
+ * never a fixed track count: 05-layout-systems.md, the card-wall law: *"the
  * shell rails eat width that viewport breakpoints can't see, so a forced count
  * compresses every card"* (user call 2026-08-09). Hence `auto-fill` +
- * `minmax()`, with the law's minimum as the default — written in PX, not rem
+ * `minmax()`, with the law's minimum as the default: written in PX, not rem
  * (user ruling 2026-08-15). A track width is a LAYOUT measure, not type: rem
  * ties it to the root font-size, so a user bumping their browser text size
  * silently re-counts the columns of every wall in the estate.
  *
- * `cols` is the PAGE's call (ContentCollectionCols, kol-website 2026-08-27 —
+ * `cols` is the PAGE's call (ContentCollectionCols, kol-website 2026-08-27,
  * user: "translate that to something usable, consistent"): every filtered grid
  * on the website was ruled as a COLUMN COUNT (`/stack`: one below md, three
  * from md), and back-solving a `min` that happens to yield three on the
  * container ladder is a number nobody picked. `cols={N}` says the count;
- * `min` stays the default for the fluid wall above. Literal class strings —
+ * `min` stays the default for the fluid wall above. Literal class strings:
  * a class built at runtime is never emitted.
  *
  * @param {string}  form     'grid' | 'list'
- * @param {string}  min      grid track minimum, card form (default 320px) — the FLUID wall's floor.
+ * @param {string}  min      grid track minimum, card form (default 320px): the FLUID wall's floor.
  *                           Emitted as `min(<value>, 100%)`, so it can never demand a column wider
  *                           than its container (ContentGridMinColumnWidth, 2026-08-31)
  * @param {string}  minCol   the floor a `cols` track may not go under. DEFAULTS TO `min` (320px), so
@@ -50,7 +50,7 @@ import usePrefersReducedMotion from '../hooks/usePrefersReducedMotion.js'
  *                           to N columns and drops one rather than let a track go under this.
  *
  *                           WHY NOT A HIGHER DEFAULT. The filer measured a roster row clipping on
- *                           7 of 10 rows at 324 and 3 of 10 at 373, which argues for ~360 — but that
+ *                           7 of 10 rows at 324 and 3 of 10 at 373, which argues for ~360, but that
  *                           is a number about a ROW two truncated lines tall, and this floor governs
  *                           every kind. 320 is the width this DS has already ruled as the narrowest
  *                           acceptable track and lived with; applying it to the `cols` path is
@@ -59,16 +59,16 @@ import usePrefersReducedMotion from '../hooks/usePrefersReducedMotion.js'
  *                           so: `minCol="360px"`.
  * @param {number|object} cols  OPT-IN column count, grid form. A number: 1 below
  *                           md, N from md (1–6). A map per breakpoint
- *                           (`{ md: 3, xl: 4 }` — sm · md · lg · xl · 2xl): 1
+ *                           (`{ md: 3, xl: 4 }`, sm · md · lg · xl · 2xl): 1
  *                           below the first step, each step's count from there
- *                           (ContentCollectionColsResponsive, 2026-08-27 —
+ *                           (ContentCollectionColsResponsive, 2026-08-27,
  *                           user: "can we make it 4 in the biggest breakpoint?").
  *                           Wins over `min`; the list form ignores it
  * @param {string}  listMin  OPT-IN: makes the list multi-column too, for a dense
  *                           file-browser cut. Unset = one full-width column
  * @param {number}  gap      px between items. UNSET reads the token for the
- *                           form — `--kol-gap-wall-grid` (24) or
- *                           `--kol-gap-wall-list` (8) — the same treatment
+ *                           form: `--kol-gap-wall-grid` (24) or
+ *                           `--kol-gap-wall-list` (8): the same treatment
  *                           `--kol-pad-card-*` gets, and for the same reason:
  *                           these two numbers were re-typed as a ternary at
  *                           nine call sites. Pass a number only to differ

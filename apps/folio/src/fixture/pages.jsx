@@ -4,6 +4,7 @@ import { COLLABORATIONS, COMPANIES, OPEN_QUESTIONS } from './data/business-data.
 import { TIMELINE, TIMELINE_KINDS } from './data/records/index.js'
 import CATALOGUE from './data/prints/02-catalogue.md?raw'
 import FixtureDashboard from './dashboard.jsx'
+import Docs from '../docs/Docs.jsx'
 
 const text = (key, header, width) => ({ header, width, render: (r) => <span className="truncate">{r[key]}</span> })
 
@@ -65,4 +66,5 @@ export const PAGES = [
     ] },
     { label: 'Notes', path: '/tools/notes', element: <StandIn headline="Notes" body="Stands in for the notes app." /> },
   ] },
+  { id: 'docs', icon: 'book-open', label: 'Docs', path: '/docs', element: Docs, frame: false },
 ]

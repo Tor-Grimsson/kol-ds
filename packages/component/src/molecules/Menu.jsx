@@ -10,7 +10,7 @@ import { TONE_VARS } from '../utilities/tone.js'
 const MORE = <IconLoader name="more-vertical" size={16} />
 
 /**
- * MenuTrigger — The button that opens a menu.
+ * MenuTrigger: The button that opens a menu.
  *
  * @param {boolean} [open=false] pressed while its menu is open
  * @param {boolean|string} [iconOnly] an icon alone; `true` is the more icon
@@ -34,7 +34,7 @@ export function MenuTrigger({ open = false, iconOnly, icon, iconComponent, leadi
   return <Button size={size} aria-expanded={open} iconLeft={leading != null ? undefined : icon} iconRight={chevron ? 'chevron-down' : undefined} iconComponent={iconComponent} {...rest} className={cls}>{body}</Button>
 }
 
-/** MenuHead — A menu's head with avatar and label. a menu's head (Menu's `head`): the avatar centred, the label under it; static, not in the arrow keys. */
+/** MenuHead: A menu's head with avatar and label. a menu's head (Menu's `head`): the avatar centred, the label under it; static, not in the arrow keys. */
 export const MenuHead = ({ avatar, label, className = '' }) => (
   <div className={`flex flex-col items-center gap-2 py-2 ${className}`.trim()}>
     {avatar}
@@ -43,9 +43,9 @@ export const MenuHead = ({ avatar, label, className = '' }) => (
 )
 
 /**
- * MenuPanel — The box a MenuList stands in. Its ground, corners, shadow and inside space.
+ * MenuPanel: The box a MenuList stands in. Its ground, corners, shadow and inside space.
  *
- * @param {'tertiary'|'sunken'|'primary'|'secondary'} [ground=tertiary] the menu's ground, one of four surfaces
+ * @param {'tertiary'|'sunken'|'primary'|'secondary'} [ground] the menu's ground, one of four surfaces; unset, the trigger's fill
  * @param {string} [className] on the box
  */
 export const MenuPanel = ({ ground, className = '', children, ...rest }) => (
@@ -55,7 +55,7 @@ export const MenuPanel = ({ ground, className = '', children, ...rest }) => (
 export { MenuLabel }
 
 /**
- * MenuScroll — The foot that scrolls a tall menu. the foot of a menu taller than the window (Menu family, W31.2 batch 4; Figma 288:8017): the full panel
+ * MenuScroll: The foot that scrolls a tall menu. the foot of a menu taller than the window (Menu family, W31.2 batch 4; Figma 288:8017): the full panel
  * width, 24 high, the 12 chevron-down centred in oq-64. While the pointer is on it the panel scrolls down, 4 px a frame,
  * until the end or the pointer leaves. It sits sticky on the menu's own fill so the rows pass under it. `Menu` draws it on
  * its own when its panel scrolls (the theme gives the panel a height cap: kolbox's, the window less 16); `panel` is the
@@ -109,7 +109,7 @@ const PLACE = { 'bottom-start': 'bottom-start', 'bottom-end': 'bottom-end', 'lef
 const GAP = { 'left-start': 8, 'right-start': 8 }
 
 /**
- * Menu — Actions in a list that a button opens. A list of actions that opens from a button.
+ * Menu: Actions in a list that a button opens. A list of actions that opens from a button.
  *
  * Every list that floats over a trigger is this one: MenuDropdown, InputSuggest, ContextMenu and MenuBar draw it. Its look is
  * the theme's. Keys: the arrows move the lit row, Enter picks or opens a submenu, ArrowRight and ArrowLeft open and
@@ -138,7 +138,7 @@ const GAP = { 'left-start': 8, 'right-start': 8 }
  * @param {boolean} [stayOpen=false] an outside press does not close it
  * @param {boolean} [fused=false] the list continues its trigger, at its width
  * @param {'xs'|'sm'|'md'|'lg'} [size=xs] the rows' height and text, as the trigger's of that size: 24 for `xs`, 28 for `sm`, 32 for `md`, 40 for `lg`
- * @param {'tertiary'|'sunken'|'primary'|'secondary'} [ground=tertiary] the menu's ground, one of four surfaces
+ * @param {'tertiary'|'sunken'|'primary'|'secondary'} [ground] the menu's ground, one of four surfaces; unset, the trigger's fill
  * @param {string} [panelClassName] on the list
  * @param {Object} [panelStyle] on the list
  * @param {string} [aria-label] names the list
@@ -331,10 +331,10 @@ export function Menu({
 }
 
 /**
- * MenuFilter — A menu of filter categories and their fields. category rows (`groups`: `{ key, label, icon, fields: [{ key, label }], more, disabled: 'why' }` or
+ * MenuFilter: A menu of filter categories and their fields. category rows (`groups`: `{ key, label, icon, fields: [{ key, label }], more, disabled: 'why' }` or
  * `{ divider: true }`). A group with one field is a plain row that opens it; a `more` group with 2+ fields opens a flyout
  * of them; a `more` group with none is disabled with ›; a disabled group shows its reason. `onPick({ group, field? })`.
- * `active` (`[{ key, label, group, field? }]`) — metric Round 6 (user: *"dont put this tag there, it breaks the layout"*):
+ * `active` (`[{ key, label, group, field? }]`): metric Round 6 (user: *"dont put this tag there, it breaks the layout"*):
  * the active filters live INSIDE the menu, an "Active" section on top (a row's click is `onPick` to edit it, its × is
  * `onRemove(f)`, "Clear all" at 2+ is `onClear`), and the trigger holds its pressed ground while any is set. No count.
  */
@@ -372,7 +372,7 @@ export function MenuFilter({ groups = [], onPick, active = [], onRemove, onClear
   )
 }
 
-/** MenuMore — The more chip and its menu rows. the ⋮ chip and its rows (`items`, as `Menu`'s); `label` names it for a screen reader. */
+/** MenuMore: The more chip and its menu rows. the ⋮ chip and its rows (`items`, as `Menu`'s); `label` names it for a screen reader. */
 export function MenuMore({ label, items = [], align = 'end', minWidth = 224, defaultOpen, stayOpen }) {
   return (
     <Menu align={align} minWidth={minWidth} offset={8} items={items} defaultOpen={defaultOpen} stayOpen={stayOpen}

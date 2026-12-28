@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
- * extract-system.mjs — the system tracker (plan-2026-12-13-system-tracker W2, W3).
+ * extract-system.mjs: the system tracker (plan-2026-12-13-system-tracker W2, W3).
  *
  * Runs the test of docs/documentation/00-overview/06-one-system.md § Test against every component (kind
- * `component` in showcase/src/nav/kinds.js) and writes docs/documentation/00-overview/08-system-tracker.md:
+ * `component` in scripts/data/nav/kinds.js) and writes docs/documentation/00-overview/08-system-tracker.md:
  * the totals, the totals per family, every component's state, and a history of the totals.
  *
  * A law that already has a gate is read from that gate (skin-geometry, colour-roles, control-type): a gate
@@ -19,8 +19,8 @@ import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { execFileSync } from 'node:child_process'
-import { FAMILIES, FAMILY_BY_NAME } from '../showcase/src/nav/families.js'
-import { kindOf } from '../showcase/src/nav/kinds.js'
+import { FAMILIES, FAMILY_BY_NAME } from './data/nav/families.js'
+import { kindOf } from './data/nav/kinds.js'
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..')
 const CHECK = process.argv.includes('--check')
@@ -28,7 +28,7 @@ const PAGE = join(REPO, 'docs/documentation/00-overview/08-system-tracker.md')
 const HISTORY = join(REPO, 'scripts/system-history.json')
 const json = (p) => JSON.parse(readFileSync(join(REPO, p), 'utf8'))
 
-const sources = json('showcase/src/usage/component-sources.json')
+const sources = json('scripts/data/usage/component-sources.json')
 const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? (e.name === 'node_modules' ? [] : walk(join(d, e.name))) : /\.jsx?$/.test(e.name) ? [join(d, e.name)] : [])
 const defined = {}
 for (const pkg of readdirSync(join(REPO, 'packages'))) {
@@ -36,7 +36,7 @@ for (const pkg of readdirSync(join(REPO, 'packages'))) {
   for (const f of walk(dir)) for (const m of readFileSync(f, 'utf8').matchAll(/(?:function|class|const)\s+([A-Z]\w+)/g)) defined[m[1]] ||= f.slice(REPO.length + 1)
 }
 const sourceOf = (n) => sources[n] || defined[n]
-const styling = json('showcase/src/usage/styling.json')
+const styling = json('scripts/data/usage/styling.json')
 const themeEra = new Set(json('scripts/theme-classes-baseline.json').aliases || [])
 
 const rulesByClass = {}
@@ -182,7 +182,7 @@ covers:
   - the totals over time
 sources:
   - scripts/extract-system.mjs
-  - showcase/src/nav/kinds.js
+  - scripts/data/nav/kinds.js
 tags:
   - domain/architecture
   - domain/conventions
@@ -202,7 +202,7 @@ control that takes \`size\`: height, text, geometry.
 
 **${all.on} of ${all.total} components on the system (${pct(all.on, all.total)}%).** ${all.failing} failing, ${all.unknown} unknown.
 
-Not counted: ${kinds.page || 0} pages, ${kinds.noUI || 0} with no UI, ${kinds.alias || 0} aliases, ${kinds.showcase || 0} showcase parts (\`showcase/src/nav/kinds.js\`).
+Not counted: ${kinds.page || 0} pages, ${kinds.noUI || 0} with no UI, ${kinds.alias || 0} aliases (\`scripts/data/nav/kinds.js\`).
 
 ## Families
 
@@ -227,7 +227,7 @@ ${history.map((h) => `| ${h.date} | ${h.total} | ${h.on} | ${h.failing} | ${h.un
 
 if (CHECK) {
   const disk = existsSync(PAGE) ? readFileSync(PAGE, 'utf8') : ''
-  if (disk !== page) { console.error('system: the tracker is stale — run pnpm extract:system'); process.exit(1) }
+  if (disk !== page) { console.error('system: the tracker is stale, run pnpm extract:system'); process.exit(1) }
   console.log(`system: clean (${all.on} of ${all.total} on)`)
 } else {
   writeFileSync(PAGE, page)

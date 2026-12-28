@@ -1,5 +1,5 @@
 /**
- * @kolkrabbi/kol-media-client — read-only client for the kol-media CDN.
+ * @kolkrabbi/kol-media-client: read-only client for the kol-media CDN.
  *
  * Consolidates the byte-identical mediaLibrary.js copies from kol-labs-single
  * and kol-design-editor into one published package. Plain ESM, no React.
@@ -8,18 +8,18 @@
  *   const objs = await listMedia('photoshoot/')  // [{ key, contentType, size }]
  *   <img src={mediaUrl(obj)} />                  // https://r2.kolkrabbi.io/<storageKey ?? key>
  *
- * The contract (owned by kol-media-admin — bump this package when it changes):
+ * The contract (owned by kol-media-admin: bump this package when it changes):
  *   GET <adminBase>/api/list?prefix=<folder> → { objects: [{ key, contentType, size }] }
  *   public bytes: <publicBase>/<key>
  *
  * Canvas consumers (getImageData / export reads pixels): the CDN sends no CORS
- * headers, so cross-origin loads taint the canvas — load through `proxied(url)`
+ * headers, so cross-origin loads taint the canvas: load through `proxied(url)`
  * and give the consumer host a same-origin /media/* rewrite to the CDN
  * (vite proxy in dev, a host rewrite in prod). The rewrite is consumer config,
  * not this package's job.
  *
  * NOT this package: kol-media-admin's authenticated write API (upload / rename /
- * delete with Basic Auth). That client stays in the admin app — don't embed
+ * delete with Basic Auth). That client stays in the admin app: don't embed
  * write auth in a browser-shipped package.
  */
 
@@ -32,7 +32,7 @@ const DEFAULTS = {
 /**
  * THE BUCKET TABLE (MediaClientBucketTable, kol-fxr + kol-mirror 2026-08-28).
  * It shipped as a consumer's job and was immediately copied byte-for-byte into
- * two of them — and the duplicated fact is not a label, it is **which store
+ * two of them: and the duplicated fact is not a label, it is **which store
  * sends `Access-Control-Allow-Origin`**, i.e. which one taints a canvas when
  * loaded directly. That is kol-r2b2's infrastructure state, it changes without
  * this repo hearing, and it changed the day after the table existed twice.
@@ -40,15 +40,15 @@ const DEFAULTS = {
  * The failure is silent and asymmetric, which is why it belongs in one place:
  *   stale `proxy: true`  → a pointless extra hop; everything still works
  *   stale `proxy: false` → the canvas is tainted and `getImageData` THROWS on
- *                          the first read — every photo filter, the whole
+ *                          the first read: every photo filter, the whole
  *                          effect chain and every export path in kol-fxr
  *
  * ⚠ `r2.proxy` STAYS `true` even though `r2.kolkrabbi.io` has sent
  * `access-control-allow-origin: *` since 2026-08-27 (verified with curl). The
  * header is on the RESPONSE, not the object: anything already in a user's cache
  * from a pre-policy load stays non-CORS and still taints, however the URL
- * behaves now. `crossOrigin="anonymous"` is the fix — it partitions the cache
- * so the browser refetches instead of reusing the tainted entry — and it must
+ * behaves now. `crossOrigin="anonymous"` is the fix: it partitions the cache
+ * so the browser refetches instead of reusing the tainted entry, and it must
  * be in place BEFORE the proxy comes off. kol-r2b2's sequence, which both
  * consumers follow: attribute first behind the proxy → one surface direct →
  * the rest → delete the rewrites. Flipping this flag is a deliberate release
@@ -76,7 +76,7 @@ const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
 /**
  * Build a client bound to a media host pair. Omit options for the production
- * Kolkrabbi hosts (the common case — the bare named exports below come from
+ * Kolkrabbi hosts (the common case: the bare named exports below come from
  * this default instance).
  */
 export function createMediaClient({
@@ -175,7 +175,7 @@ export async function uploadToLibrary(blob, key, { proxyPath = '/api/library/upl
     headers: { 'x-admin-password': adminPassword() },
     body: blob,
   })
-  if (r.status === 401) { sessionStorage.removeItem(ADMIN_PW_KEY); throw new Error('401 — wrong admin password, try again') }
+  if (r.status === 401) { sessionStorage.removeItem(ADMIN_PW_KEY); throw new Error('401: wrong admin password, try again') }
   if (!r.ok) throw new Error(`${r.status} ${await r.text()}`)
   return r.json()
 }

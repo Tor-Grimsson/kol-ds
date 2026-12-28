@@ -6,20 +6,20 @@ import useSectionTheme from '../hooks/useSectionTheme.js'
 import { minHeightClass } from './sectionHeights.js'
 
 /**
- * SectionSplit — Text beside media. the media-and-text split section, on `SectionText` (the
+ * SectionSplit: Text beside media. the media-and-text split section, on `SectionText` (the
  * text column) beside the media frame. Two columns at/above 901px, one
  * stacked column below. `FeatureSplit` is this component under its old name
- * and old prop names (kept as an alias — see FeatureSplit.jsx).
+ * and old prop names (kept as an alias, see FeatureSplit.jsx).
  *
  * `align` is the one prop the second brief (SectionSet, 2026-08-26) added:
- *   'right'  media on the right, text on the left — the default
+ *   'right'  media on the right, text on the left: the default
  *   'left'   media first (the old `flip`)
  *   'center' ONE column: text centred, media below
  *   'top'    ONE column: media ABOVE the text, both centred
- *   'bottom' ONE column: text above, media below — the explicit name for what
+ *   'bottom' ONE column: text above, media below, the explicit name for what
  *            `center` has always rendered, kept as its own value because
  *            "centred" says where the column sits and nothing about the order
- * One anatomy, one prop — not a third component.
+ * One anatomy, one prop, not a third component.
  *
  * THE VERTICAL PAIR (section-split-vertical-align, kol-client-hrafn
  * 2026-09-03). The filer asked what `center` renders when `media` is passed and
@@ -36,7 +36,7 @@ import { minHeightClass } from './sectionHeights.js'
  * @param {'inverse'|'light'|'dark'} theme  the section's theme scope (SectionThemeInverse, 2026-08-27):
  *   `inverse` = the paired theme of the nearest live one, following the toggle;
  *   `light` / `dark` pinned; omit to inherit. Stamps `data-theme` on the root and
- *   paints its surface — every token inside resolves to the other theme's.
+ *   paints its surface: every token inside resolves to the other theme's.
  * @param {ReactNode} eyebrow      mono eyebrow above the headline (accent); `label` is its alias
  * @param {ReactNode} headline     display pull; `<em>` renders as the italic accent
  * @param {string}    [headlineSize='pull']  which type ROLE the heading wears
@@ -47,27 +47,27 @@ import { minHeightClass } from './sectionHeights.js'
  * @param {ReactNode} media        image / video / interactive node for the visual column
  * @param {string}    [ratio='4/5'] aspect ratio of the media frame. THE FRAME IS BOUNDED BY THE
  *   STEP (SectionSplitMediaBounded, 2026-08-27): its height is the section's `height` step minus
- *   the vertical padding, its width follows the ratio (capped at the column) — the STEP is the
+ *   the vertical padding, its width follows the ratio (capped at the column): the STEP is the
  *   dimension that holds and the WIDTH the one that yields, so a frame can stand narrower than its
  *   column; take a taller step for bigger media. Below 901px, stacked, it is the other way round:
  *   the frame is as wide as the column and its height follows the ratio. Before, the frame
  *   was as wide as its column and set the section's height itself, so `40` · `60` · `80`
- *   rendered identically — a ladder that only floors is decorative for a card with media.
+ *   rendered identically: a ladder that only floors is decorative for a card with media.
  * @param {boolean}   [mediaHover=false] zoom the media on frame hover (the CardFeatureItem numbers)
  * @param {boolean}   [mediaClip=true]   the frame clips its media (overflow hidden + radius). `false`
- *   for a node that transforms in 3D (a tilt card) — the frame keeps its ratio and radius,
+ *   for a node that transforms in 3D (a tilt card): the frame keeps its ratio and radius,
  *   the node owns its own clipping (SectionSplitMediaClip, kol-website 2026-08-26: TiltCard's
  *   lifted corners were being cut flat). `mediaHover` and a self-animating node are
- *   mutually exclusive in practice — pick one.
+ *   mutually exclusive in practice: pick one.
  * @param {boolean}   [fill=false]  THE HALF-FILLING FORM (section-split-fill-variant,
  *   kol-client-olina 2026-09-03). The bounded frame is the right rule for a card with media
- *   and the wrong one for a half: `fill` releases it — the media column loses the ratio, the
+ *   and the wrong one for a half: `fill` releases it, the media column loses the ratio, the
  *   step-minus-padding height, the radius and the section padding, and covers its half edge to
  *   edge, with the text centred in the other. `align` still picks the side; below 901px the
  *   media stacks on top at `min-h-[50vh]`. This is the layout `SectionHero variant="split"`
- *   draws, without the hero's overlay / glass panel / carousel machinery or its name — the
+ *   draws, without the hero's overlay / glass panel / carousel machinery or its name: the
  *   user's reason for not putting a hero under an About section.
- * @param {'center'|'start'} [textAlign]  how the TYPE rags inside the text block —
+ * @param {'center'|'start'} [textAlign]  how the TYPE rags inside the text block:
  *   `align` places the block, this aligns what is in it (section-split-fill-text-align,
  *   kol-client-olina 2026-09-03; user: *"same placement but just aligned to left … can the
  *   text align left and everything else kinda stays as is?"*). Works in BOTH forms rather
@@ -75,8 +75,8 @@ import { minHeightClass } from './sectionHeights.js'
  *   seam wired to nothing. Unset, each form keeps exactly what it did: `fill` centres,
  *   bounded follows `align` (centred when `align="center"`, else start).
  * @param {'right'|'left'|'center'|'top'|'bottom'} [align='right']  media side, or a centred single column: `top` puts the media above the text, `center` and `bottom` below it
- * @param {boolean|ReactNode} [placeholder=false]  what stands in when `media` is absent — `true` renders the DS `AssetPlaceholder` at the frame's ratio, a node renders itself. OFF by default: a text-only `SectionSplit` is a real and common call, and injecting a visible box into every one of them estate-wide is not a fix (section-split-vertical-align, kol-client-hrafn 2026-09-03, which asked for the placeholder and gets it opt-in)
- * @param {'full'|'80'|'60'|string} [height='60']  min-height on the family's ladder — full = 100dvh,
+ * @param {boolean|ReactNode} [placeholder=false]  what stands in when `media` is absent: `true` renders the DS `AssetPlaceholder` at the frame's ratio, a node renders itself. OFF by default: a text-only `SectionSplit` is a real and common call, and injecting a visible box into every one of them estate-wide is not a fix (section-split-vertical-align, kol-client-hrafn 2026-09-03, which asked for the placeholder and gets it opt-in)
+ * @param {'full'|'80'|'60'|string} [height='60']  min-height on the family's ladder: full = 100dvh,
  *   80 = 70svh / 80vh, 60 = 50svh / 60vh (default), 40 = 35svh / 40vh; the columns stay vertically centred inside it
  * @param {ReactNode} caption      mono caption + gradient veil over the media
  * @param {string}    bgImage      inline cover background on the section
@@ -84,7 +84,7 @@ import { minHeightClass } from './sectionHeights.js'
  * @param {object}    slotClass · slotStyle  per-slot class / style on the text block (reveal seam)
  * @param {string}    className · innerClassName · columnClassName  layout seams
  * @param {'primary'|'secondary'|'tertiary'|'inverse'|'auto'|'none'|string} background  the section's surface
- *   (SectionBackgroundProp, 2026-08-27) — a named surface, `none`, or a raw utility / token string; default = what it painted before
+ *   (SectionBackgroundProp, 2026-08-27): a named surface, `none`, or a raw utility / token string; default = what it painted before
  */
 
 export default function SectionSplit({

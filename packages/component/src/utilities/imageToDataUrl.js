@@ -1,6 +1,6 @@
 /**
- * imageToDataUrl — a picked image file as a small data URL, for a card's cover (the file rail's Upload
- * image, 2026-10-24 — plan home-library-detail-one-card 2.2). Decodes the file, fits it inside `max`
+ * imageToDataUrl: a picked image file as a small data URL, for a card's cover (the file rail's Upload
+ * image, 2026-10-24: plan home-library-detail-one-card 2.2). Decodes the file, fits it inside `max`
  * on its longer side, encodes webp at `quality`. What the editor's `captureThumb` writes for a save,
  * for a picture the user supplies.
  *
@@ -23,7 +23,7 @@ export default async function imageToDataUrl(file, { max = 640, quality = 0.82 }
   return canvas.toDataURL('image/webp', quality)
 }
 
-/** pickImage — opens the file chooser for one image and resolves with its data URL, or null when cancelled. */
+/** pickImage: opens the file chooser for one image and resolves with its data URL, or null when cancelled. */
 export function pickImage(opts) {
   return new Promise((resolve) => {
     const input = document.createElement('input')

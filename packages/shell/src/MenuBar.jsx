@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Menu } from '@kolkrabbi/kol-component'
 
-/* taxonomy-ok: organism — a row of kol-component `Menu`s */
+/* taxonomy-ok: organism, a row of kol-component `Menu`s */
 
 const TRIGGER = 'kol-menu-btn inline-flex items-center h-[26px] px-3 rounded-[var(--kol-radius-4)] font-[family-name:var(--kol-font-family-sans)] text-[13px] leading-[26px] text-[color:var(--kol-fg-emphasis)] whitespace-nowrap focus-visible:outline-none focus-visible:bg-[var(--kol-fg-08)]'
 
@@ -23,7 +23,7 @@ function MenuBarRail({ menus = [], children }) {
 }
 
 /**
- * MenuBar — The menus at the top of an app.
+ * MenuBar: The menus at the top of an app.
  *
  * The app's name first, its menus beside it, the `end` menus at the far right. Once one menu is open, pointing at another
  * opens it; ArrowLeft and ArrowRight walk along the bar; Escape closes.

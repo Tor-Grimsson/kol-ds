@@ -1,12 +1,12 @@
 import { forwardRef, useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
-/* taxonomy-ok: organism — nests Tooltip (utility) and IconLoader (atom) in a full-height Rail of its own. */
+/* taxonomy-ok: organism, nests Tooltip (utility) and IconLoader (atom) in a full-height Rail of its own. */
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import { Tooltip } from '../utilities/Popover.jsx'
 import { INSET } from '../hooks/glyphLadders.js'
 
 /**
- * RailSwitcher — The narrow left rail that switches spaces. the narrow Rail at the far left that switches spaces (plan-2026-11-20-kolbox-everything-left W1.1). Top
+ * RailSwitcher: The narrow left rail that switches spaces. the narrow Rail at the far left that switches spaces (plan-2026-11-20-kolbox-everything-left W1.1). Top
  * to bottom: the mark (it opens the host's main menu), a divider, the spaces, and the foot rows at the bottom. Measured
  * in Chrome 2026-11-20, and again by the rig 2026-11-23 (plan-2026-11-23-editor-measured-
  * against-figma W2, _tmp/2026-11-23-editor-diff): 48 wide plus its 1 edge line (49), the mark a 32 square at 8 in and 8
@@ -36,6 +36,8 @@ const tile = 'inline-flex size-8 items-center justify-center rounded-[var(--kol-
 const rowCls = 'group flex h-10 w-12 shrink-0 items-center justify-center gap-0.5 py-1'
 const focus = 'outline-none focus-visible:outline-solid focus-visible:outline-1 focus-visible:outline-offset-1 focus-visible:outline-(--kol-accent-primary)'
 
+const tileFocus = 'group-focus-visible:outline-solid group-focus-visible:outline-1 group-focus-visible:outline-offset-1 group-focus-visible:outline-(--kol-accent-primary)'
+
 const LIT = 'bg-(--kol-ui-selected) text-(--kol-ui-selected-ink)'
 
 function Row({ row, lit, onSelect, tool = false }) {
@@ -44,8 +46,8 @@ function Row({ row, lit, onSelect, tool = false }) {
       <button type="button" aria-label={row.label} aria-current={!tool && lit ? 'page' : undefined} aria-pressed={tool ? lit : undefined}
         {...(tool ? { 'data-switcher-tool': row.value } : { 'data-space': row.value })}
         onClick={(e) => (row.onClick ? row.onClick() : onSelect?.(row, e.currentTarget))}
-        className={`${rowCls} ${focus}`}>
-        <span className={`${tile} ${lit ? LIT : 'text-(--kol-surface-on-primary) group-hover:bg-(--kol-ui-field)'}`}><IconLoader name={row.icon} size={INSET.md} /></span>
+        className={`${rowCls} outline-none`}>
+        <span className={`${tile} ${tileFocus} ${lit ? LIT : 'text-(--kol-surface-on-primary) group-hover:bg-(--kol-ui-field)'}`}><IconLoader name={row.icon} size={INSET.md} /></span>
       </button>
     </Tooltip>
   )

@@ -1,24 +1,24 @@
 import { useState } from 'react'
 import { Button, IconLoader, Menu, floatSurfaceClass, floatMotion } from '@kolkrabbi/kol-component'
 
-/* taxonomy-ok: molecule — a Button that opens a Menu */
+/* taxonomy-ok: molecule, a Button that opens a Menu */
 
 /**
- * RailTrigger — A corner button that opens the hidden rail. The rail's hidden state (float-everything W9 row 129, 2026-11-04): no rail space is reserved — one 44
+ * RailTrigger: A corner button that opens the hidden rail. The rail's hidden state (float-everything W9 row 129, 2026-11-04): no rail space is reserved, one 44
  * float button at the page's corner, the breadcrumb beside it (`kol-app-hint`, oq-64), and a press opens the whole
- * nav as a Menu over the page (the title with its ×, then the rail's rows — a row with `sub`
+ * nav as a Menu over the page (the title with its ×, then the rail's rows: a row with `sub`
  * opens its level in place). Escape and an outside press close it; a pick routes and closes. `AppShell railTrigger`
  * draws it while the rail is hidden. The exploration's `Hidden navigation · Closed` + `Temporary navigation overlay`
  * (style-float--kol-ds-ui 9:15047 · 9:15071).
  *
- * @param {Array}    items        `[{ path, label, icon?, sub? }]` — the nav, in rail order
+ * @param {Array}    items        `[{ path, label, icon?, sub? }]`: the nav, in rail order
  * @param {string}   currentPath  the current route, lit in the card
  * @param {Function} onNavigate   `(path) => void`
  * @param {string}   title        the card's head (the app's name)
  * @param {string|string[]} breadcrumb  the words beside the button, or crumbs joined by ` / `
  * @param {'solid'|'glass-dark'|'glass-light'} surface  what the button and the card are made of (default `solid`)
  * @param {Function} [onRestore]  a "Show navigation" row at the card's foot brings the rail back as it was (FloatRailOverlayShadowRestore,
- *                                2026-11-04 — FloatLayout passes its `lastShown`, the same path as Panels ⌄); unset, no row
+ *                                2026-11-04: FloatLayout passes its `lastShown`, the same path as Panels ⌄); unset, no row
  * @param {boolean|Object} [motion=true]  the card's enter and leave and the button's states: `true` the `--kol-float-*` tokens ·
  *                                `false` none · `{ duration, ease }` per app (FloatActionStatesAndMotion, 2026-11-04)
  * @param {string}   className

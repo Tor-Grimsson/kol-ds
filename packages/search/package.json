@@ -1,6 +1,6 @@
 {
   "name": "@kolkrabbi/kol-search",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Search engine, custom built for wide use-cases",
   "license": "MIT",
   "type": "module",

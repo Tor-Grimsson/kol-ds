@@ -4,7 +4,7 @@ import IconGlyph from '../utilities/IconGlyph.jsx'
 import { Tooltip } from '../utilities/Popover.jsx'
 
 /**
- * TabsDocument — A strip of open documents. Each with its close, and a plus for a new one.
+ * TabsDocument: A strip of open documents. Each with its close, and a plus for a new one.
  *
  * @param {Array}    tabs                `{ value, label, icon, dirty, pinned }` for each open document; `dirty` shows a dot until it is saved, `pinned` shows the icon alone
  * @param {string}   [value]             the document you are on
@@ -21,6 +21,7 @@ import { Tooltip } from '../utilities/Popover.jsx'
  * @param {string}   [closeLabel]        the close buttons' name, in place of Close and the document's name
  * @param {number|string} [inset]       space before the first tab, such as room for a window's buttons
  * @param {boolean}  [shrink=false]      the tabs narrow to fit before the strip scrolls
+ * @param {'sm'|'32'|'md'} [size='md']  as tall as a small control (24), as a medium control (32), or 40
  * @param {ReactNode} [trailing]         something at the strip's right end
  * @param {string}   [ariaLabel='Open documents']  the strip's name
  * @param {string}   [className]         extra classes
@@ -28,8 +29,10 @@ import { Tooltip } from '../utilities/Popover.jsx'
 export default function TabsDocument({
   tabs = [], value, onChange, onClose, onNew, newLabel = 'New', paired,
   onOpenBeside, onCloseSplit, onTabContextMenu, onTabDragStart, ariaLabel = 'Open documents', className = '',
-  dragRegion, inset, closeLabel, shrink = false, trailing,
+  dragRegion, inset, closeLabel, shrink = false, size = 'md', trailing,
 }) {
+  const height = size === 'sm' ? 'h-(--kol-size-xs)' : size === '32' ? 'h-(--kol-size-md)' : 'h-10'
+  const square = size === 'sm' ? 'size-(--kol-size-xs)' : size === '32' ? 'size-(--kol-size-md)' : 'size-10'
   const focusable = tabs.some((t) => t.value === value) ? value : tabs[0]?.value
   const onKeyDown = (e) => {
     const all = [...e.currentTarget.querySelectorAll('[role="tab"]')]
@@ -55,16 +58,16 @@ export default function TabsDocument({
   return (
     <div role="tablist" aria-label={ariaLabel} onKeyDown={onKeyDown} {...dragRegion}
       style={inset != null ? { paddingLeft: typeof inset === 'number' ? `${inset}px` : inset } : undefined}
-      className={`kol-tabs-document relative flex h-10 shrink-0 items-stretch overflow-x-auto [scrollbar-width:none] after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-px after:content-[''] ${className}`.trim()}>
+      className={`kol-tabs-document relative flex ${height} shrink-0 items-stretch overflow-x-auto [scrollbar-width:none] after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-px after:content-[''] ${className}`.trim()}>
       {tabs.map((t) => {
         const on = t.value === value
         const lit = on || t.value === paired
         const closeShown = on && !t.dirty
         if (t.pinned) {
           return (
-            <div key={t.value} role="presentation" {...cell(t)} className={`kol-tabs-document-tab${lit ? ' is-active' : ''} relative flex size-10 shrink-0 items-center justify-center`}>
+            <div key={t.value} role="presentation" {...cell(t)} className={`kol-tabs-document-tab${lit ? ' is-active' : ''} relative flex ${square} shrink-0 items-center justify-center`}>
               <Tooltip asChild label={t.label}>
-                <ButtonBase {...tabProps(t)} hover={false} aria-label={t.label} className="kol-tabs-document-label flex size-10 items-center justify-center">
+                <ButtonBase {...tabProps(t)} hover={false} aria-label={t.label} className={`kol-tabs-document-label flex ${square} items-center justify-center`}>
                   <IconGlyph name={t.icon || 'file'} className="kol-tabs-document-glyph" />
                 </ButtonBase>
               </Tooltip>

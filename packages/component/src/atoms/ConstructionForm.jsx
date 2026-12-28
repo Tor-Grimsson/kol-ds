@@ -1,7 +1,7 @@
 import { createContext, useContext } from 'react'
 
 /**
- * ConstructionForm and its kit — the construction marks, from kol-fxr's `src/construction/index.jsx` (kol-ds-ui
+ * ConstructionForm and its kit: the construction marks, from kol-fxr's `src/construction/index.jsx` (kol-ds-ui
  * plan-2026-12-09-fxr-forks-home 3.15). ONE CONSTRUCTION STYLE (fxr plan 73 1.1, 2026-11-29). The six marks of the Atlas
  * lockup sheet (Figma `❖ library--atlas`, node 1182:45214 "Lockup structure"), and nothing else: ConstructionForm,
  * ConstructionFrameLine (with `guide`, the guide), ConstructionAnchor, ConstructionDimension, ConstructionUnitBlock (fxr's Form,

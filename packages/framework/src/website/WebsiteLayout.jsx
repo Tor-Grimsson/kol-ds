@@ -7,17 +7,17 @@ import CursorOverlay from './CursorOverlay.jsx'
 import { AsciiCursor } from '@kolkrabbi/kol-component'
 
 /**
- * WebsiteLayout — A website's frame of bar, pages and footer. a website's frame: the top bar and its takeover menu, full-bleed pages, the footer, an optional cursor
+ * WebsiteLayout: A website's frame of bar, pages and footer. a website's frame: the top bar and its takeover menu, full-bleed pages, the footer, an optional cursor
  * layer. kolkrabbi.io's `components/layout/WebsiteLayout.jsx`, carried verbatim into kol-framework (LayoutsAndWebsiteLayout,
- * kol-website 2026-10-28 — *"copy it, don't redesign it"*). The one change is the seams: what the site says comes in.
+ * kol-website 2026-10-28: *"copy it, don't redesign it"*). The one change is the seams: what the site says comes in.
  *
- *   wordmark · logomark   raw SVG strings — the bar's wordmark, the takeover's big mark
+ *   wordmark · logomark   raw SVG strings: the bar's wordmark, the takeover's big mark
  *   name                  the site's name, for the marks' labels ("<name> wordmark", "<name> home")
- *   navItems              `[{ to, label }]` — the takeover's links (kolkrabbi.io: Studio · Work · Foundry · Stack · Prints · Workshop)
- *   takeover              `{ lines: [string], blurb, social: { href, label, icon } }` — the takeover's studio block
+ *   navItems              `[{ to, label }]`, the takeover's links (kolkrabbi.io: Studio · Work · Foundry · Stack · Prints · Workshop)
+ *   takeover              `{ lines: [string], blurb, social: { href, label, icon } }`: the takeover's studio block
  *   owner                 the footer's line: `© <year> <owner>`
- *   hideChrome            `(pathname) => bool`, or an array of path prefixes — routes that drop the bar and footer
- *   tools                 `{ routes: [path], node }` — a page control that rides the bar's tools slot on those routes
+ *   hideChrome            `(pathname) => bool`, or an array of path prefixes: routes that drop the bar and footer
+ *   tools                 `{ routes: [path], node }`, a page control that rides the bar's tools slot on those routes
  *   cursor                true → the cursor ring and the ASCII cursor (opt-in)
  *   children              the page; without it, the router's `<Outlet />` (a layout route)
  *

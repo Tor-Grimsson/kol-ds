@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { installPointerFocus } from '@kolkrabbi/kol-framework'
 
 /**
  * The app's STYLE (plan-2026-12-08-ds-owns-the-ui 2.2): which skin the whole app wears, Default or Kolbox. A skin is
@@ -13,39 +14,65 @@ import { useEffect, useState } from 'react'
 export const STYLE_KEY = 'kol-style'
 export const STYLE_OPTIONS = [{ value: 'default', label: 'Classic' }, { value: 'kolbox', label: 'Kolbox' }]
 
-let appDefault = null
-
-export function readStyle(fallback = appDefault ?? 'default') {
-  try { return localStorage.getItem(STYLE_KEY) || fallback } catch { return fallback }
-}
+/**
+ * The app's COLOURS, apart from its style: `data-theme-colors` on <html>, saved under a key of its own. `style`, the
+ * default, stamps nothing and the colours follow the style word. Any other word names a colour set in kol-theme, which
+ * draws whatever the style is; the style keeps the type and the shapes.
+ *
+ * `useColors(fallback)` works as `useStyle` does. An app sets both defaults side by side:
+ * `useStyle('kolbox'); useColors('classic')`.
+ */
+export const COLORS_KEY = 'kol-colors'
+export const COLORS_OPTIONS = [{ value: 'style', label: 'As the style' }, { value: 'classic', label: 'Classic' }, { value: 'kolbox', label: 'Kolbox' }]
 
 export function applyStyle(style) {
+  installPointerFocus()
   const html = document.documentElement
   html.setAttribute('data-theme-variant', !style || style === 'default' ? 'classic' : style)
 }
 
-const EVENT = 'kol-style'
-
-export function resetStyle() {
-  try { localStorage.removeItem(STYLE_KEY) } catch {   }
-  window.dispatchEvent(new Event(EVENT))
+export function applyColors(colors) {
+  const html = document.documentElement
+  if (!colors || colors === 'style') html.removeAttribute('data-theme-colors')
+  else html.setAttribute('data-theme-colors', colors)
 }
 
-export function useStyle(own) {
-  if (own !== undefined) appDefault = own
-  const fallback = own ?? appDefault ?? 'default'
-  const stamps = own !== undefined || appDefault == null
-  const [style, set] = useState(() => (typeof document === 'undefined' ? fallback : readStyle(fallback)))
-  useEffect(() => { if (stamps) applyStyle(style) }, [style, stamps])
-  useEffect(() => {
-    const hear = () => set(readStyle(fallback))
-    window.addEventListener(EVENT, hear)
-    return () => window.removeEventListener(EVENT, hear)
-  }, [fallback])
-  const setStyle = (next) => {
-    try { localStorage.setItem(STYLE_KEY, next) } catch {   }
-    set(next)
-    window.dispatchEvent(new Event(EVENT))
+function appChoice(key, unset, apply) {
+  let appDefault = null
+  const read = (fallback = appDefault ?? unset) => {
+    try { return localStorage.getItem(key) || fallback } catch { return fallback }
   }
-  return [style, setStyle]
+  const reset = () => {
+    try { localStorage.removeItem(key) } catch {   }
+    window.dispatchEvent(new Event(key))
+  }
+  const use = (own) => {
+    if (own !== undefined) appDefault = own
+    const fallback = own ?? appDefault ?? unset
+    const stamps = own !== undefined || appDefault == null
+    const [value, set] = useState(() => (typeof document === 'undefined' ? fallback : read(fallback)))
+    useEffect(() => { if (stamps) apply(value) }, [value, stamps])
+    useEffect(() => {
+      const hear = () => set(read(fallback))
+      window.addEventListener(key, hear)
+      return () => window.removeEventListener(key, hear)
+    }, [fallback])
+    const save = (next) => {
+      try { localStorage.setItem(key, next) } catch {   }
+      set(next)
+      window.dispatchEvent(new Event(key))
+    }
+    return [value, save]
+  }
+  return { read, reset, use }
 }
+
+const style = appChoice(STYLE_KEY, 'default', applyStyle)
+const colors = appChoice(COLORS_KEY, 'style', applyColors)
+
+export const readStyle = style.read
+export const resetStyle = style.reset
+export const useStyle = style.use
+export const readColors = colors.read
+export const resetColors = colors.reset
+export const useColors = colors.use

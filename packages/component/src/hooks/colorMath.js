@@ -1,15 +1,15 @@
 /**
- * colorMath — HSL/hex conversion + harmony generation for the KOL color
+ * colorMath: HSL/hex conversion + harmony generation for the KOL color
  * pickers (SpectrumControls, PaletteHarmonyWheel).
  *
- * Plain functions, not a hook — it lives in src/hooks/ because that is the
+ * Plain functions, not a hook: it lives in src/hooks/ because that is the
  * taxonomy's only non-component folder (same rationale as cssVar.js).
  *
  * Two harmony paths:
- *   - Deterministic — `harmonyColors(hue, harmony, {saturation, lightness})`
+ *   - Deterministic: `harmonyColors(hue, harmony, {saturation, lightness})`
  *     / `generateHarmony(baseHex, harmony)`: role-offset hues off a base,
  *     no randomness, so dragging the harmony wheel is smooth + repeatable.
- *   - Seeded/jittered — `seedHarmony(baseHex, mode)`: slot 0 = the base,
+ *   - Seeded/jittered: `seedHarmony(baseHex, mode)`: slot 0 = the base,
  *     slots 1–5 derived via a mode with small random jitter, so consecutive
  *     "randomize" clicks produce related-but-different variants around a seed.
  */
@@ -131,16 +131,16 @@ export function harmonyColors(hue, harmony, { saturation = 100, lightness = 50 }
  * caller has no palette yet and wrong the moment it does: a Light slot and a
  * Dark slot both come back at 50% lightness, so the palette flattens on the
  * first drag of the wheel (kol-fxr, `editor-set-is-behind-its-source`
- * 2026-09-03 — its own wheel emits a hue and re-hues slot by slot, so the
+ * 2026-09-03: its own wheel emits a hue and re-hues slot by slot, so the
  * package's `colors` payload was half-ignorable).
  *
- * A slot that is `locked`, empty, or has no hex is passed through untouched —
+ * A slot that is `locked`, empty, or has no hex is passed through untouched:
  * locking a color is the one instruction a re-hue must not overrule.
  *
  * @param {number} hue base hue, 0–360
  * @param {string|object} harmony harmony id or object
  * @param {Array<{hex?: string, locked?: boolean}|string|null>} slots the current palette, in role order
- * @returns {Array} the same shape back, re-hued — strings stay strings, objects keep every other key
+ * @returns {Array} the same shape back, re-hued: strings stay strings, objects keep every other key
  */
 export function reHueSlots(hue, harmony, slots = []) {
   const { roleOffsets } = harmonyById(harmony)
@@ -167,7 +167,7 @@ export function generateHarmony(baseHex, harmony) {
 const jitter = (range) => (Math.random() - 0.5) * 2 * range
 
 /**
- * Seed-based generators — slot 0 = the base, slots 1–5 derived via the mode.
+ * Seed-based generators: slot 0 = the base, slots 1–5 derived via the mode.
  * Each call jitters parameters so repeated "randomize" produces visibly
  * different but harmonically-related variants around the same seed.
  */

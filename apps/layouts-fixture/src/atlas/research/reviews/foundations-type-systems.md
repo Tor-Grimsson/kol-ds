@@ -55,7 +55,7 @@ Scales re-checked step by step: Carbon formula (#1), Major third (#2), Utopia (#
 9. **Burberry/Saville.** Saville did call the replacement of his identity "a management mistake". But the same article has him praising the 2023 design ("really nice", "I like it"). As written, the JSON implies he criticised the new serif. Misleading.
 10. **Summary: "Inter dominate[s]" the web.** The cited 2025 Almanac puts Inter at 1.4–1.5% of pages, below the Google sans faces. It dominates only among design-led products.
 11. **custom-faces table source.** The table's single `source` is the Netflix Sans page, which supports one row of 12. YouTube Sans ("Saffron with Letterjuice, URW++") has no source anywhere in the file.
-12. **Geist year "— (not dated on source)".** Geist launched in October 2023 (vercel.com/font, already cited). Leaving it blank is a lazy gap, not caution.
+12. **Geist year ": (not dated on source)".** Geist launched in October 2023 (vercel.com/font, already cited). Leaving it blank is a lazy gap, not caution.
 
 ## Mislabelled confidence
 

@@ -13,7 +13,6 @@ examples:
   - docked
   - resize
   - rail-header
-  - terminal
 tags:
   - domain/components
 ---

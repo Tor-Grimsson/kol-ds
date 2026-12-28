@@ -1,7 +1,7 @@
 
-## nasa-1975 — 2026-10-22
+## nasa-1975: 2026-10-22
 
-Validator: `✓ nasa-1975 — {"found":9,"partial":5,"not-found":1}, 12 sources, 10 chapters`. Assets opened: p08, p45, p27 (match their labels; p45 text names interior 6.2, contractor sign "Alpha Omega Corporation" present).
+Validator: `✓ nasa-1975, {"found":9,"partial":5,"not-found":1}, 12 sources, 10 chapters`. Assets opened: p08, p45, p27 (match their labels; p45 text names interior 6.2, contractor sign "Alpha Omega Corporation" present).
 
 | # | Item | Status | Evidence |
 |---|---|---|---|
@@ -20,9 +20,9 @@ Validator: `✓ nasa-1975 — {"found":9,"partial":5,"not-found":1}, 12 sources,
 
 Still open: none.
 
-## mailchimp — 2026-10-22
+## mailchimp: 2026-10-22
 
-Validator: `✓ mailchimp — {"found":7,"partial":7,"not-found":1}, 25 sources, 39 chapters`. Assets opened: brand-assets-reverse-do-dont, brand-assets-colors, design-2018-framework-spot (all match their labels).
+Validator: `✓ mailchimp, {"found":7,"partial":7,"not-found":1}, 25 sources, 39 chapters`. Assets opened: brand-assets-reverse-do-dont, brand-assets-colors, design-2018-framework-spot (all match their labels).
 
 | # | Item | Status | Evidence |
 |---|---|---|---|
@@ -41,9 +41,9 @@ Validator: `✓ mailchimp — {"found":7,"partial":7,"not-found":1}, 25 sources,
 
 Gate fix: motion `gap` had stray "rules ;" and ".." punctuation; cleaned. Still open: none.
 
-## dropbox — 2026-10-22
+## dropbox: 2026-10-22
 
-Validator: `✓ dropbox — {"found":5,"partial":10}, 25 sources, 10 chapters`. Assets opened: p18, p28, p12 (match their labels; p12 shows unlabelled 1x / 1/2x units and the "Always put the Dropbox logo first" text).
+Validator: `✓ dropbox, {"found":5,"partial":10}, 25 sources, 10 chapters`. Assets opened: p18, p28, p12 (match their labels; p12 shows unlabelled 1x / 1/2x units and the "Always put the Dropbox logo first" text).
 
 | # | Item | Status | Evidence |
 |---|---|---|---|
@@ -65,9 +65,9 @@ Validator: `✓ dropbox — {"found":5,"partial":10}, 25 sources, 10 chapters`. 
 
 Gate note: the format fix was written with a JSON round-trip, so dropbox.json is now pretty-printed (content unchanged, file ~4 KB larger). Still open: none.
 
-## github — 2026-10-22
+## github: 2026-10-22
 
-Validator: `✓ github — {"found":6,"partial":9}, 43 sources, 25 chapters`. Assets opened: pdf-p17 (25% clear space, 1.0X / 0.25X), pdf-p73 (scale H0 110/110, H1/H2, Body, Pullquote; OPSZ note), pdf-p84 (six booth principles); all match labels.
+Validator: `✓ github, {"found":6,"partial":9}, 43 sources, 25 chapters`. Assets opened: pdf-p17 (25% clear space, 1.0X / 0.25X), pdf-p73 (scale H0 110/110, H1/H2, Body, Pullquote; OPSZ note), pdf-p84 (six booth principles); all match labels.
 
 | # | Item | Status | Evidence |
 |---|---|---|---|
@@ -84,9 +84,9 @@ Validator: `✓ github — {"found":6,"partial":9}, 43 sources, 25 chapters`. As
 
 Still open: none.
 
-## mozilla — 2026-10-22
+## mozilla: 2026-10-22
 
-Validator: `✓ mozilla — {"found":7,"partial":8}, 21 sources, 6 chapters`. Assets opened: 04-colour-combinations, 06-type-zilla-specimen, 03-icon-minimum-size (24 px / 0.33 in / 8.5 mm matches the elements point). 06 is only the "Aa" glyph; its label now says so.
+Validator: `✓ mozilla, {"found":7,"partial":8}, 21 sources, 6 chapters`. Assets opened: 04-colour-combinations, 06-type-zilla-specimen, 03-icon-minimum-size (24 px / 0.33 in / 8.5 mm matches the elements point). 06 is only the "Aa" glyph; its label now says so.
 
 | # | Item | Status | Evidence |
 |---|---|---|---|
@@ -103,9 +103,9 @@ Validator: `✓ mozilla — {"found":7,"partial":8}, 21 sources, 6 chapters`. As
 
 Still open: item 8 (needs a live capture of the Typography and Color pages, which this gate cannot take; no browser tools).
 
-## slack — 2026-10-22
+## slack: 2026-10-22
 
-Validator: `✓ slack — {"found":10,"partial":5}, 38 sources, 33 chapters`. Assets opened: p18 (clear space drawn, uncaptioned), p35 ("Clear space equals the width of one octothorpe"), p44 (standalone-logo units, brandfolder line, "Copyright 2019"); all match the dossier wording.
+Validator: `✓ slack, {"found":10,"partial":5}, 38 sources, 33 chapters`. Assets opened: p18 (clear space drawn, uncaptioned), p35 ("Clear space equals the width of one octothorpe"), p44 (standalone-logo units, brandfolder line, "Copyright 2019"); all match the dossier wording.
 
 | # | Item | Status | Evidence |
 |---|---|---|---|
@@ -121,9 +121,9 @@ Validator: `✓ slack — {"found":10,"partial":5}, 38 sources, 33 chapters`. As
 
 Still open: none.
 
-## uber — 2026-10-22
+## uber: 2026-10-22
 
-Validator: `✓ uber — {"found":12,"partial":3}, 27 sources, 15 chapters`. Assets opened: toneOfVoice-img-01 (pre-2018 all-caps UBER email; index label says "before example"), composition-img-30 (image block, placeholder text, logo; no U-frame, label now matches), quickguide-p06 (secondary colours and proportions; matches the 2018 values cited, brown CMYK 13 56 61 32).
+Validator: `✓ uber, {"found":12,"partial":3}, 27 sources, 15 chapters`. Assets opened: toneOfVoice-img-01 (pre-2018 all-caps UBER email; index label says "before example"), composition-img-30 (image block, placeholder text, logo; no U-frame, label now matches), quickguide-p06 (secondary colours and proportions; matches the 2018 values cited, brown CMYK 13 56 61 32).
 
 | # | Item | Status | Evidence |
 |---|---|---|---|
@@ -142,9 +142,9 @@ Validator: `✓ uber — {"found":12,"partial":3}, 27 sources, 15 chapters`. Ass
 
 Still open: none.
 
-## wise — 2026-10-22
+## wise: 2026-10-22
 
-Validator: `✓ wise — {"found":10,"partial":5}, 45 sources, 41 chapters`. Assets opened: illustration-whoa-header (the "WHOA" Illustration header, labelled as not the Typography header), logo-secondary-orange-purple (Bright Orange / Dark Purple pair; label notes alt text says pink), logo-primary-neutral (Forest Green on neutral grey).
+Validator: `✓ wise, {"found":10,"partial":5}, 45 sources, 41 chapters`. Assets opened: illustration-whoa-header (the "WHOA" Illustration header, labelled as not the Typography header), logo-secondary-orange-purple (Bright Orange / Dark Purple pair; label notes alt text says pink), logo-primary-neutral (Forest Green on neutral grey).
 
 | # | Item | Status | Evidence |
 |---|---|---|---|

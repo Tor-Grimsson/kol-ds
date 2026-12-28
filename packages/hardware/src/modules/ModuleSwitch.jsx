@@ -4,7 +4,7 @@ import JackSocket from '../indicators/JackSocket.jsx'
 import LabeledJack from '../indicators/LabeledJack.jsx'
 
 /**
- * ModuleSwitch — The body of the Switch module. Dual CV-controlled A/B signal switch 8HP 1U. Two independent switches.
+ * ModuleSwitch: The body of the Switch module. Dual CV-controlled A/B signal switch 8HP 1U. Two independent switches.
  *
  * @param {string}   id
  * @param {boolean}  a1Conn

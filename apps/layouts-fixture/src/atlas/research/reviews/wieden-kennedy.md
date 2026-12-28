@@ -1,4 +1,4 @@
-# Review: Wieden+Kennedy dossier — strategy layer
+# Review: Wieden+Kennedy dossier, strategy layer
 
 Reviewed 2026-10-22. Scope: the seven `strategy` answers (brand-idea, audience, brief, design-rationale, campaigns, off-screen, perception), the assets under `public/research/wieden-kennedy/strategy/`, and source types across the whole file (84 unique URLs). The expression layer was reviewed and gated earlier; that review is kept in `_tmp/2026-10-22-reviews-before-strategy/wieden-kennedy.md`.
 
@@ -37,7 +37,7 @@ Quotes were checked against the cited pages. The Brand New Ep. 065 transcript PD
 | 23 | CR: Not Machine "create custom wordmarks based on an image or icon" (design-rationale) | CR, Megan Williams | Confirmed |
 | 24 | Cloepfil: "Dan Wieden wanted everybody in one space, so we started with the idea of cutting a huge hole in the middle." / "It's one of the most copied workspaces." (design-rationale, off-screen) | OPB 2016 | Confirmed |
 | 25 | London lobby mannequin with a blender head and a briefcase reading "Walk in stupid every morning" (brand-idea, off-screen) | B&T | Confirmed |
-| 26 | Super Clio, "Nike is fully back." — Chris Beresford-Hill, BBDO; Kim Gehrig / Somesuch / Doechii / W+K Portland (campaigns) | Muse by Clios, 10 Feb 2025 | Confirmed |
+| 26 | Super Clio, "Nike is fully back.": Chris Beresford-Hill, BBDO; Kim Gehrig / Somesuch / Doechii / W+K Portland (campaigns) | Muse by Clios, 10 Feb 2025 | Confirmed |
 | 27 | Droga: "He made our entire industry better, more valuable and far kinder."; Mother: "the giant on whose shoulders we all seek to climb" (perception) | It's Nice That, 3 Oct 2022 | Confirmed (both are tweets the article reports) |
 | 28 | Wieden 2015: "I believe the problem we face is some sense of entitlement"; "We treated this work like it was some sort of fine crystal." (perception) | Mumbrella, 20 Mar 2015 | Confirmed |
 | 29 | Kennedy+Wieden online rename; tribute "Your legacy and spirit will live on forever in our hearts and our work." (campaigns) | OPB, 12 Oct 2021 | Confirmed |
@@ -97,10 +97,10 @@ Out of scope for this round. The axes were gated with the expression layer.
 All 84 unique source URLs were checked, not a sample of 20.
 
 1. **W+K Global Credentials, Aug 2011 (Wayback)**, typed `reference` in 8 answers (positioning, architecture, origin, brand-guide, message-core, voice-principles, brand-idea, brief). It is a W+K-authored document (Commons lists the author as Wieden + Kennedy, Inc.). It should be `owned`. The Wayback Machine is only where it is hosted.
-2. **"Allied Works — Wieden+Kennedy World Headquarters" (belgium-architects.com)** is typed `agency` in design-rationale and off-screen, and `press` in origin and imagery. The same URL has two types. It is the architect's own project text on a directory platform, so use `agency` everywhere, and retitle it "Allied Works project text (via belgium-architects.com)" until the alliedworks.com original is found.
-3. **LBB Online — Wieden+Kennedy New York company page** is typed `press` (campaigns). An LBB company page is an agency-maintained profile, not editorial, so it should be `owned`. Better still, replace it with the specific LBB news articles.
-4. **Creativepool — "Wieden+Kennedy bring The Kennedys to London"** is typed `press` (audience). It is at `creativepool.com/wk/news/…`, W+K's own Creativepool profile feed, so it should be `owned`.
-5. **NYU ITP — "Call: WK12 ad school"** is typed `press` (audience). It is a university opportunities board reposting W+K's recruitment call, not coverage, so it should be `reference` (or `owned` if it reproduces W+K copy verbatim).
+2. **"Allied Works: Wieden+Kennedy World Headquarters" (belgium-architects.com)** is typed `agency` in design-rationale and off-screen, and `press` in origin and imagery. The same URL has two types. It is the architect's own project text on a directory platform, so use `agency` everywhere, and retitle it "Allied Works project text (via belgium-architects.com)" until the alliedworks.com original is found.
+3. **LBB Online: Wieden+Kennedy New York company page** is typed `press` (campaigns). An LBB company page is an agency-maintained profile, not editorial, so it should be `owned`. Better still, replace it with the specific LBB news articles.
+4. **Creativepool: "Wieden+Kennedy bring The Kennedys to London"** is typed `press` (audience). It is at `creativepool.com/wk/news/…`, W+K's own Creativepool profile feed, so it should be `owned`.
+5. **NYU ITP: "Call: WK12 ad school"** is typed `press` (audience). It is a university opportunities board reposting W+K's recruitment call, not coverage, so it should be `reference` (or `owned` if it reproduces W+K copy verbatim).
 6. **mmponline tag page** is typed `press` (campaigns). The type is acceptable, but a tag index is not a citable article. Cite the article.
 
 The other types check out: wk.com, wklondon.com, wktokyo.com, wkams.com, page-data, CSS/JS and Instagram as `owned`; Wikipedia, Commons, Linotype, Fontmeme, B Lab and Owler as `reference`; trade, design and local press as `press`.

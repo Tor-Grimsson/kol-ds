@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /**
- * validate-variants.mjs — a component is only ever given a variant it has (pnpm validate:variants).
+ * validate-variants.mjs: a component is only ever given a variant it has (pnpm validate:variants).
  *
  * Why (editor audit 2026-09-27, finding #11 of the editor review): the design editor passed
  * `SegmentedToggle variant="ghost"` and `variant="primary"`. Neither exists, the component does not
- * complain, and both fell back to the default — the outlined strip — beside `filled` and `tonal`
+ * complain, and both fell back to the default, the outlined strip, beside `filled` and `tonal`
  * strips on the same panel. The user saw five toggle looks and read it as inline styling.
  *
  *   V1  `<Button variant="…">` names a variant the component handles. The allowed set is READ from
@@ -16,9 +16,7 @@
  *       Since One Button (plan-2026-12-16-small-kol-code 2.54) that fill is `variant="inverse"` (named `primary` until 2026-12-19), one per
  *       screen; its old word `tone="inverted"` counts too. A Button with nothing set is the grey fill.
  *
- * Read: packages/ and apps/ (the new showcase is apps/showcase). The old showcase/ folder is not the
- * truth since plan 3.3 and is not read. Only literal values are checked; an expression (`variant={v}`)
- * is the caller's to get right.
+ * Read: packages/ and apps/. Only literal values are checked; an expression (`variant={v}`) is the caller's to get right.
  */
 import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { join, dirname, relative } from 'node:path'
@@ -36,7 +34,7 @@ const ALLOWED_INVERTED = {
   'apps/media/src/KindOverview.jsx': 'a copy of kol-website apps/media (plan-2026-12-06-folio-in-kolbox 6.0): its back button stays as the website draws it, so the Default skin matches the website box for box',
   'packages/component/src/molecules/Modal.jsx': 'the dialog OK, the one action of the dialog',
   'packages/component/src/organisms/Questionnaire.jsx': 'Next and the submit, the one action of the form (plan 2.54: primary, one per screen)',
-  'packages/shell/src/HubHome.jsx': 'the masthead\'s round button — the catalog\'s Variants button, inverted over the page (user 2026-10-23: "a component like apps/catalog")',
+  'packages/shell/src/HubHome.jsx': 'the masthead\'s round button, the catalog\'s Variants button, inverted over the page (user 2026-10-23: "a component like apps/catalog")',
   'apps/showcase/src/examples/code-block/languages.jsx': 'a code sample shown as text in a CodeBlock, not a drawn Button',
   'apps/showcase/src/examples/code-block/overview.jsx': 'a code sample shown as text in a CodeBlock, not a drawn Button',
 }
@@ -70,10 +68,10 @@ function walk(dir, out = []) {
 
 const inverted = (name, attrs) => name === 'Button' && (/\bvariant="inverse"/.test(attrs) || /\btone="inverted"/.test(attrs))
 if (!inverted('Button', ' variant="inverse" size="md"') || !inverted('Button', ' tone="inverted"') || inverted('Button', ' variant="primary"')) {
-  console.error('variants: self-check failed — the inverted-fill test is wrong'); process.exit(1)
+  console.error('variants: self-check failed: the inverted-fill test is wrong'); process.exit(1)
 }
 if (allowed(COMPONENTS.Button).size !== 8 || !allowed(COMPONENTS.Button).has('danger') || allowed(COMPONENTS.Button).has('nav')) {
-  console.error('variants: self-check failed — Button\'s LOOK could not be read'); process.exit(1)
+  console.error('variants: self-check failed: Button\'s LOOK could not be read'); process.exit(1)
 }
 
 const files = [...walk(join(ROOT, 'packages')), ...walk(join(ROOT, 'apps'))]
@@ -87,14 +85,14 @@ for (const [name, file] of Object.entries(COMPONENTS)) {
     for (const m of src.matchAll(tag)) {
       const file = relative(ROOT, f)
       if (inverted(name, m[1]) && !invertedAllowed(file)) {
-        errors.push(`${file}:${src.slice(0, m.index).split('\n').length}  <Button ${m[1].match(/\b(variant="inverse"|tone="inverted")/)[1]}> — the inverted fill; the grey fill is unset, or allowlist the file with a reason (V2)`)
+        errors.push(`${file}:${src.slice(0, m.index).split('\n').length}  <Button ${m[1].match(/\b(variant="inverse"|tone="inverted")/)[1]}>: the inverted fill; the grey fill is unset, or allowlist the file with a reason (V2)`)
       }
       const v = m[1].match(/\bvariant="([\w-]+)"/)
       if (!v) continue
       seen++
       const line = src.slice(0, m.index).split('\n').length
       if (!ok.has(v[1])) {
-        errors.push(`${relative(ROOT, f)}:${line}  <${name} variant="${v[1]}"> — not a variant (has: ${[...ok].join(', ')}) (V1)`)
+        errors.push(`${relative(ROOT, f)}:${line}  <${name} variant="${v[1]}">: not a variant (has: ${[...ok].join(', ')}) (V1)`)
       }
     }
   }

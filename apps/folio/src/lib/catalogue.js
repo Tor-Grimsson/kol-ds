@@ -26,12 +26,12 @@ const PUBLISHED = new RegExp(`^(${Object.keys(PUBLICATION).join('|')})\\b`, 'i')
 
 function schooling(doc) {
   const path = doc.id
-  if (/theory-/.test(path)) return { key: 'art-theory-2011', title: 'Saltmere Art Theory — 2011–12' }
-  if (doc.code === 'ERA') return { key: 'nca-design-exchange', title: 'NCA Design — 2017–18', subtitle: 'Exchange, Vossberg Academy' }
-  if (/essays/.test(path)) return { key: 'nca-fine-arts-2013', title: 'NCA Fine Arts — 2012–13' }
-  if (/fine-arts/.test(path)) return { key: 'nca-fine-arts-2015', title: 'NCA Fine Arts — 2014–15' }
-  if (/ba-design/.test(path)) return { key: 'nca-design-2019', title: 'NCA Design — 2018–19' }
-  return { key: `schooling-${schoolYear(doc.date)}`, title: `Schooling — ${schoolYear(doc.date)}` }
+  if (/theory-/.test(path)) return { key: 'art-theory-2011', title: 'Saltmere Art Theory: 2011–12' }
+  if (doc.code === 'ERA') return { key: 'nca-design-exchange', title: 'NCA Design: 2017–18', subtitle: 'Exchange, Vossberg Academy' }
+  if (/essays/.test(path)) return { key: 'nca-fine-arts-2013', title: 'NCA Fine Arts: 2012–13' }
+  if (/fine-arts/.test(path)) return { key: 'nca-fine-arts-2015', title: 'NCA Fine Arts: 2014–15' }
+  if (/ba-design/.test(path)) return { key: 'nca-design-2019', title: 'NCA Design: 2018–19' }
+  return { key: `schooling-${schoolYear(doc.date)}`, title: `Schooling: ${schoolYear(doc.date)}` }
 }
 
 export function bookOf(doc) {
@@ -40,35 +40,35 @@ export function bookOf(doc) {
   const year = doc.date?.slice(0, 4)
   switch (doc.folder) {
     case 'self':
-      if (doc.code === 'CV' || doc.code === 'RES') return { key: `cv-${year || 'nd'}`, title: `CV — ${year || 'undated'}` }
+      if (doc.code === 'CV' || doc.code === 'RES') return { key: `cv-${year || 'nd'}`, title: `CV: ${year || 'undated'}` }
       if (doc.code === 'ABT' || doc.code === 'BIO') return doc.collection === 'business'
-        ? { key: 'about-studio', title: 'About & bio — the studio' }
-        : { key: `about-${year || 'nd'}`, title: `About & bio — ${year || 'undated'}` }
+        ? { key: 'about-studio', title: 'About & bio: the studio' }
+        : { key: `about-${year || 'nd'}`, title: `About & bio: ${year || 'undated'}` }
       if (doc.code === 'CVL') return { key: 'cover-letters', title: 'Cover letters' }
       break
     case 'schooling':
       return schooling(doc)
     case 'applications':
-      if (s.startsWith('application-grant')) return { key: `grant-${year}`, title: `Grant applications — ${year}` }
-      if (s.startsWith('application-tin-orchard-music-fund')) return { key: 'music-fund', title: 'Saltmere Music Fund — Tin Orchard' }
-      if (/^reg-tin|^registration-2015-is-composers-register/.test(s)) return { key: 'register-2015', title: 'Composers\' Register — Tin Orchard, 2015' }
-      if (/norrhaven-college/.test(s)) return { key: 'nca-application-2016', title: 'NCA Visual Communication — application, 2016' }
+      if (s.startsWith('application-grant')) return { key: `grant-${year}`, title: `Grant applications: ${year}` }
+      if (s.startsWith('application-tin-orchard-music-fund')) return { key: 'music-fund', title: 'Saltmere Music Fund: Tin Orchard' }
+      if (/^reg-tin|^registration-2015-is-composers-register/.test(s)) return { key: 'register-2015', title: 'Composers\' Register: Tin Orchard, 2015' }
+      if (/norrhaven-college/.test(s)) return { key: 'nca-application-2016', title: 'NCA Visual Communication: application, 2016' }
       if (doc.collection === 'opportunities') return { key: 'opportunities', title: 'Opportunities' }
       break
     case 'studio':
       if (doc.id.startsWith('pitch/')) return { key: 'pitch', title: 'Pitch' }
-      if (doc.id.startsWith('harbour-start-2025/')) return { key: 'harbour-start-2025', title: 'Harbour Start — 2025' }
+      if (doc.id.startsWith('harbour-start-2025/')) return { key: 'harbour-start-2025', title: 'Harbour Start: 2025' }
       return { key: 'studio', title: 'The studio' }
     case 'work':
-      if (doc.code === 'LYR') return { key: 'lyrics', title: 'Lyrics — Tin Orchard' }
-      if (doc.code === 'NTS') return { key: 'notes', title: 'Notes — 2013–14' }
-      if (s.startsWith('write-salt-letters')) return { key: 'salt-letters-2013', title: 'Salt letters — 2013' }
-      if (doc.code === 'INF') return { key: 'artwork-texts', title: 'Artwork texts — 2014–16' }
+      if (doc.code === 'LYR') return { key: 'lyrics', title: 'Lyrics: Tin Orchard' }
+      if (doc.code === 'NTS') return { key: 'notes', title: 'Notes: 2013–14' }
+      if (s.startsWith('write-salt-letters')) return { key: 'salt-letters-2013', title: 'Salt letters: 2013' }
+      if (doc.code === 'INF') return { key: 'artwork-texts', title: 'Artwork texts: 2014–16' }
       if (doc.code === 'PRT') return { key: 'portfolio', title: 'Portfolio' }
       if (doc.code === 'PRN') return { key: 'prints', title: 'Prints' }
-      if (doc.code === 'MUS') return { key: 'low-weather', title: 'Low Weather — 2019' }
-      if (s.startsWith('tin-bio')) return { key: 'tin-bio', title: 'Tin Orchard — bio, 2016' }
-      if (s.includes('driftlight-film-nights')) return { key: 'driftlight-2016', title: 'Driftlight Film Nights — 2016' }
+      if (doc.code === 'MUS') return { key: 'low-weather', title: 'Low Weather: 2019' }
+      if (s.startsWith('tin-bio')) return { key: 'tin-bio', title: 'Tin Orchard: bio, 2016' }
+      if (s.includes('driftlight-film-nights')) return { key: 'driftlight-2016', title: 'Driftlight Film Nights: 2016' }
       break
     case 'press': {
       const base = s.replace(/-0\d$/, '')
@@ -91,7 +91,7 @@ const CHAPTER = {
 }
 
 const PRESS = {
-  'press-en-low-weather-review-quote': 'Low Weather — a review quote',
+  'press-en-low-weather-review-quote': 'Low Weather: a review quote',
 }
 
 const part = (title) => /\((\d+)\)\s*$/.exec(title)?.[1]
@@ -120,8 +120,8 @@ export function titleOf(doc) {
   const kind = doc.code === 'RES' || doc.code === 'CV' ? 'CV' : doc.kind
   const name = bare(doc)
   const year = doc.date?.slice(0, 4)
-  let t = !name ? (kind || doc.rawTitle) : kind && (doc.rawTitle.toLowerCase().startsWith(`${doc.kind?.toLowerCase()}, `) || NAMED_KIND.includes(doc.code)) && !CHAPTER[stem(doc)] ? `${kind} — ${name}` : name
-  if (year && doc.folder !== 'schooling' && !t.includes(year)) t = `${t}${t.includes(' — ') ? ', ' : ' — '}${year}`
+  let t = !name ? (kind || doc.rawTitle) : kind && (doc.rawTitle.toLowerCase().startsWith(`${doc.kind?.toLowerCase()}, `) || NAMED_KIND.includes(doc.code)) && !CHAPTER[stem(doc)] ? `${kind}: ${name}` : name
+  if (year && doc.folder !== 'schooling' && !t.includes(year)) t = `${t}${/: | — /.test(t) ? ', ' : ': '}${year}`
   return cap(t)
 }
 

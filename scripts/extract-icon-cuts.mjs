@@ -1,17 +1,17 @@
 #!/usr/bin/env node
 /**
- * extract-icon-cuts.mjs — every glyph's CUT (stroke | solid), derived from the
+ * extract-icon-cuts.mjs: every glyph's CUT (stroke | solid), derived from the
  * SVGs (pnpm extract:icons · gate `icon-cuts` in --check mode).
  *
  * IconSetCut (kol-website 2026-08-27): brand's /icons gallery filters the set by
- * TYPE — Stroke | Solid — and had to glob the package's SVG folder to learn a
+ * TYPE: Stroke | Solid, and had to glob the package's SVG folder to learn a
  * fact the package already knows. The rule is brand's, verbatim: a glyph whose
  * markup carries `fill="currentColor"` is SOLID, every other one is STROKE.
  * Measured on the shipped set: `chevron-down` → stroke; `caret-down`,
  * `star-solid`, `pause` → solid.
  *
- * Writes packages/icons/src/cuts.json — `{ name: 'stroke' | 'solid' | 'color' }`, sorted
- * — which index.js folds into KOL_ICON_SET_INTERFACE_META next to the folder group. A
+ * Writes packages/icons/src/cuts.json: `{ name: 'stroke' | 'solid' | 'color' }`, sorted,
+ * which index.js folds into KOL_ICON_SET_INTERFACE_META next to the folder group. A
  * new SVG classifies itself on the next run; `--check` fails when the JSON is
  * stale, so it can never drift from the drawings.
  */
@@ -43,10 +43,10 @@ if (CHECK) {
   if (current === json) { console.log(`icon-cuts: clean (${Object.keys(sorted).length} glyphs)`); process.exit(0) }
   const cur = current ? JSON.parse(current) : {}
   const diff = Object.keys({ ...cur, ...sorted }).filter((k) => cur[k] !== sorted[k])
-  console.error(`icon-cuts: ${diff.length || 1} violation(s) — packages/icons/src/cuts.json is stale; run pnpm extract:icons`)
-  for (const k of diff) console.error(`  ${k}: ${cur[k] ?? '—'} → ${sorted[k] ?? '—'}`)
+  console.error(`icon-cuts: ${diff.length || 1} violation(s), packages/icons/src/cuts.json is stale; run pnpm extract:icons`)
+  for (const k of diff) console.error(`  ${k}: ${cur[k] ?? 'none'} → ${sorted[k] ?? 'none'}`)
   process.exit(1)
 }
 writeFileSync(OUT, json)
 const count = (k) => Object.values(sorted).filter((c) => c === k).length
-console.log(`icon-cuts: ${Object.keys(sorted).length} glyphs — ${count('solid')} solid · ${count('stroke')} stroke · ${count('color')} color → packages/icons/src/cuts.json`)
+console.log(`icon-cuts: ${Object.keys(sorted).length} glyphs: ${count('solid')} solid · ${count('stroke')} stroke · ${count('color')} color → packages/icons/src/cuts.json`)

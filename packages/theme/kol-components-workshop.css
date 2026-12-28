@@ -240,10 +240,6 @@
   color: var(--kol-fg-meta);
 }
 
-.shell-nav-item-title {
-  min-width: 0;
-}
-
 @media (min-width: 1600px) {
 
   .shell-sidebar-action svg {

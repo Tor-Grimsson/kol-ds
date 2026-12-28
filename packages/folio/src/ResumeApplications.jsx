@@ -102,7 +102,7 @@ function One({ a, back }) {
   )
 }
 
-/** ResumeApplications — Resume's Applications: the list, a new one, and one open as the kit that goes out (`?open=<key>`). */
+/** ResumeApplications: Resume's Applications: the list, a new one, and one open as the kit that goes out (`?open=<key>`). */
 export default function ResumeApplications() {
   const [params, setParams] = useSearchParams()
   const [, hear] = useState(0)

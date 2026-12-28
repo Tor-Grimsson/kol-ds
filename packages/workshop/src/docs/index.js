@@ -1,5 +1,5 @@
 /**
- * @kolkrabbi/kol-workshop — docs viewer (render layer).
+ * @kolkrabbi/kol-workshop: docs viewer (render layer).
  *
  * Lifted from the monorepo's `apps/web` docs surface and decoupled from Vite:
  * the reader takes its markdown `modules` + `inventory` as props and derives all

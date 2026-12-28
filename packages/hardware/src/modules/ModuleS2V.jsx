@@ -30,7 +30,7 @@ function IconSelect({ value, onChange, items, columns = 2, iconComponent }) {
 }
 
 /**
- * ModuleS2V — The body of the S2V module. Scalar to Visual converter 6HP 1U. Takes up to 4 scalar inputs, outputs points geometry. Modes: bar, gauge, plot, meter, scatter.
+ * ModuleS2V: The body of the S2V module. Scalar to Visual converter 6HP 1U. Takes up to 4 scalar inputs, outputs points geometry. Modes: bar, gauge, plot, meter, scatter.
  *
  * @param {*}        mode
  * @param {Function} onModeChange

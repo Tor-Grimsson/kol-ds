@@ -1,6 +1,6 @@
 # @kolkrabbi/kol-terminal
 
-A shell any KOL app can host: a real line reader (pipes, `&&` `||` `;`, `>` `>>`, Ctrl+C, Tab, Ctrl+R, kept history, aliases) over a file tree made of mounts, on an edge Rail. The host plugs in its own programs and mounts. kol-website's terminal (Option+L) is its first consumer.
+A shell any KOL app can host: a real line reader (pipes, `&&` `||` `;`, `>` `>>`, Ctrl+C, Tab, Ctrl+R, kept history, aliases) over a file tree made of mounts, in a centred window. The host plugs in its own programs and mounts. kol-website's terminal (Option+L) is its first consumer.
 
 ```jsx
 import { TerminalRail, toggleTerminal } from '@kolkrabbi/kol-terminal'
@@ -32,22 +32,22 @@ const programs = { hello: (argv, io) => { io.out('hello'); return 0 } }
 |---|---|
 | Consumer | Vite and Tailwind v4, `@source` the package's `src` |
 | Peers | `@kolkrabbi/kol-theme` 0.300.0 or later; `react` and `react-dom` 19 (optional, only for the frame) |
-| Mount once | One `TerminalRail` per page, near the root |
+| Mount | How many and where: [rules](https://github.com/Tor-Grimsson/kol-ds/blob/main/docs/documentation/10-products/06-terminal/01-overview.md) |
 | Open it | Option+L, or `toggleTerminal()` (no argument flips, `true` opens, `false` closes) |
-| Run a line | `runInTerminal('ls')` opens the rail and runs it |
+| Run a line | `runInTerminal('ls')` opens the terminal and runs it |
 | Test | `pnpm --filter @kolkrabbi/kol-terminal test` |
 
 ## Views
 
-| `variant` | Width | Pushes the page | How |
+| `variant` | Width | What it is | How |
 |---|---|---|---|
-| `side` (default) | `min(36rem, 100vw)` | Yes, from md (768px) up | `<html data-terminal="open">` sets `--kol-terminal-push`; `body` takes it as `padding-right` |
-| `wide` | `min(64rem, 100vw)` | Yes, from md up | `data-terminal="wide"`. A side rail turns wide by itself while an app is open (`io.openApp`) |
-| `full` | `100vw` | No | `data-terminal="full"` sets the push to 0 |
-| `overlay` | `min(40rem, 100%)`, at most 70vh | No, it goes over | Always open, no edge slide, no close or whole-screen buttons; the host places it (a centred window) |
-| `inline` | its box | No | Always open, no head of its own: the body of a host's window (`ModalDialog`) or settings tab (`HubSettingsRail extra`) |
+| `side` (default) | `min(36rem, 100vw)`, 70vh high | A window in the middle of the screen | `<html data-terminal="open">` while it is open |
+| `wide` | `min(64rem, 100vw)`, 70vh high | The same window, wider | `data-terminal="wide"`. A side window turns wide by itself while an app is open (`io.openApp`) |
+| `full` | `100vw` | The whole screen | `data-terminal="full"` |
+| `overlay` | `min(40rem, 100%)`, at most 70vh | The host's own placing | Always open, no edge slide, no close or whole-screen buttons; the host places it (a centred window) |
+| `inline` | its box | The body of a host's window | Always open, no head of its own: the body of a host's window (`ModalDialog`) or settings tab (`HubSettingsRail extra`) |
 
-Below md nothing pushes: the rail goes over the page. Option+F or the `[+]` button flips a side or wide rail to full and back. While a rail is open the page gives up `--kol-terminal-push`; the transition is off under reduced motion. A dragged width is written to `--kol-terminal-w` on the root, which the rail and the push both read, so the page follows the drag live.
+Why it is a window: [rules](https://github.com/Tor-Grimsson/kol-ds/blob/main/docs/documentation/10-products/06-terminal/01-overview.md). It does not push the page and has no drag grip. Option+F or the `[+]` button flips a side or wide window to the whole screen and back. The fade is off under reduced motion.
 
 ## Props
 
@@ -60,7 +60,7 @@ Below md nothing pushes: the rail goes over the page. Option+F or the `[+]` butt
 | `prompt` | `guest@host ~ %` | A string, or `(cwd) => string` |
 | `welcome` | none | The first lines (strings or `{ text, href }`) |
 | `keymap` | the core table | Entries appended to `KEYMAP`; an entry's `run(e)` fires on its key. Alt+[ and Alt+] stay free for the rails |
-| `storageKey` | `kol-cli` | Prefix of the `-history`, `-home`, `-aliases` and `-w-side` / `-w-wide` (dragged width) keys in localStorage |
+| `storageKey` | `kol-cli` | Prefix of the `-history`, `-home` and `-aliases` keys in localStorage |
 | `cwd` | none | The folder, held by the host; `null` is the host's own folder (programs see `~`). Without it the terminal keeps its own |
 | `onCwd` | none | `(path or null) => void`, called by `io.setDir` |
 | `extendIo` | none | `(io) => io` on every command, before it runs: add `navigate`, `data`, a `legacy` runner, `env` keys |
@@ -71,11 +71,11 @@ Below md nothing pushes: the rail goes over the page. Option+F or the `[+]` butt
 | `renderApp` | none | `(id, { close }) => node`, drawn in the body while `io.openApp(id)` is open |
 | `theme` | `kol` | The first theme; a visitor's `theme <name>` is kept under `<storageKey>-theme` and wins |
 | `home` | `true` | Open on the home screen; `home` brings it back, `clear` and Ctrl+L hide it |
-| `homeLayout` | `banner` | `banner` (the word over the octopus), `dashboard` or `split` |
+| `homeLayout` | `banner` | `banner` (the word, over `homePicture` when one is passed), `dashboard` or `split` |
 | `banner` | `Kolkrabbi` | The home screen's block-letter word |
 | `bannerFont`, `bannerStripes` | `TG Gullhamrar 16`, `solid` | A font of `FONTS`; `rows`, `halves` or `solid` (solid is the theme's main colour, white in `kol`) |
 | `bannerShadow` | `hatch` | `hatch` (the letters' shape a cell right and down, in diagonal lines), `drop` (a step right and down, solid), `shade` (░ a cell right and down), or `null` for none; in the dim ink |
-| `homePicture` | the octopus | Text art beside the home panels, and behind the word in the `banner` layout (`OCTOPUS`, braille from a blue print); `null` for none |
+| `homePicture` | none | Text art beside the home panels, and behind the word in the `banner` layout; `OCTOPUS` (braille from a blue print) is one an app can pass |
 | `sources` | `plasma` only | `watch`'s live sources: `{ name: () => canvasOrVideo }` |
 | `className`, rest | none | Passed to the `<aside>` |
 
@@ -96,7 +96,7 @@ A program is `(argv, io) => code`, sync or async. `argv[0]` is the name. Return 
 | `edit({ name, text })` | The nano-style editor; resolves to the saved text, or `null` on leave |
 | `openLink(href)`, `download(href, name)` | Open a tab, start a download |
 | `openApp(id)` | Show the host's own view through `renderApp` |
-| `clear()`, `close()` | Clear the lines, close the rail |
+| `clear()`, `close()` | Clear the lines, close the terminal |
 | `view(render)` | Draw `render({ quit })` in the body; resolves on `quit()` or Ctrl+C. Games and animations use it |
 | `shell`, `setTheme(id)`, `home()` | The shell (its `table` and `names()`), switch theme, show the home screen |
 | `env.theme`, `env.cols` | The theme id; the body's width in characters |
@@ -169,7 +169,6 @@ Matched on `e.code`, so a layout change does not move them. `Option` reads `Alt`
 |---|---|
 | Option+L | Closed opens it; open elsewhere focuses it; focused closes it |
 | Option+F | Whole screen, and back (not in overlay) |
-| The grip | The rail's inner edge in side and wide (not on a phone): drag the width, live, with the page's push following. Let go 120 px under 320 and it closes. Focused: Left and Right move 16 px, with Shift 64; Enter closes. The width is kept per view under `<storageKey>-w-<view>` |
 | Option+O | Open the last link the terminal printed |
 | Ctrl+C | Stops what runs, or drops the line and prints `^C`; with text selected it copies |
 | Ctrl+L | Clear the screen |
@@ -179,7 +178,7 @@ Matched on `e.code`, so a layout change does not move them. `Option` reads `Alt`
 | Ctrl+Y | Put back what was cut |
 | Tab | Complete a command, alias or path; a second Tab lists up to 60 choices |
 | Up, Down | Walk the kept history (500 lines; never a secret or `login <x>`) |
-| Esc | Innermost first: the editor (its own Esc), then a question, then the running program, then an open app. It never closes the terminal: the shell and its programs need it |
+| Esc | Innermost first: the editor (its own Esc), then a question, then the running program, then an open app. Closing: see the [rules](https://github.com/Tor-Grimsson/kol-ds/blob/main/docs/documentation/10-products/06-terminal/01-overview.md) |
 
 A host with its own rail can take the grip alone: `<RailGrip getWidth onWidth onSettle onClose />` on the rail's inner edge, and `useRailWidth(key, open)` for the kept width, written to `--kol-terminal-w` while open.
 
@@ -226,7 +225,7 @@ Type is `--kol-font-family-mono` at 13px.
 
 ## Node core
 
-`@kolkrabbi/kol-terminal/core` is plain JS with no React and no import outside itself, so it runs in node, a worker or a test.
+`@kolkrabbi/kol-terminal/core` is plain JS with no React. What it may import: [rules](https://github.com/Tor-Grimsson/kol-ds/blob/main/docs/documentation/10-products/06-terminal/01-overview.md).
 
 ```js
 import { createShell, createFs, homeProvider } from '@kolkrabbi/kol-terminal/core'

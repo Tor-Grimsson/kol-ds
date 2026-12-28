@@ -3,7 +3,7 @@ import FieldError from '../atoms/FieldError.jsx'
 import { Tooltip } from '../utilities/Popover.jsx'
 
 /**
- * LabeledControl — A label and its control, as one. A label, a control and a description, as one.
+ * LabeledControl: A label and its control, as one. A label, a control and a description, as one.
  *
  * @param {ReactNode}               [label]                  the label
  * @param {ReactNode}               children                 the control
@@ -19,7 +19,7 @@ import { Tooltip } from '../utilities/Popover.jsx'
  * @param {boolean}                 [text=false]             the value is text, on the label's line
  * @param {'settings'|'panel'}      [variant]                the label of a settings window, or of a hardware panel
  * @param {'top'|'bottom'|'left'|'right'} [labelPosition='bottom']  where a `panel` label sits
- * @param {number}                  [gap=0]                  the space inside a `panel`
+ * @param {number}                  [gap]                    the space inside a `panel`; unset, 4 from a boxed control to its word
  * @param {string}                  [labelClass]             your own text style for the label
  * @param {string}                  [className]              extra classes
  */
@@ -38,7 +38,7 @@ export default function LabeledControl({
   variant,
   labelPosition = 'bottom',
   labelClass,
-  gap = 0,
+  gap = 'var(--kol-hw-word-gap-box)',
   controlFirst = false,
   description,
   error,

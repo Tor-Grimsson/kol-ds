@@ -1,4 +1,4 @@
-# Review — The Guardian (2018 redesign)
+# Review: The Guardian (2018 redesign)
 
 Reviewed 2026-10-22 against `src/research/branding/brands/the-guardian.json`. Validator passes (14 found, 6 partial, 32 sources). Pages were fetched from the live URLs; The Drum, Design Week, Brand New and Karmarama came through the Wayback Machine. WebSearch was used up for the session, so the open gaps were tested against known URLs only.
 
@@ -92,7 +92,7 @@ Every URL below was fetched and read.
 | reception, logo, elements, positioning | **Brand New**, Armin Vit, "Don't Stop the Presses", reviewed 16 Jan 2018: `https://www.underconsideration.com/brandnew/archives/new_masthead_for_the_guardian.php` (full text in the Wayback snapshot of 19 Jan 2018). Type `press`. | Verdict: the masthead "ups the gravitas with a very elegant, serious, and business-minded serif … It looks pretty fantastic and has a strong, confident presence". On the old logo: "the all lowercase approach made it feel less serious than it was". Roundel: the new 'G' has "a stencil design that is nowhere to be seen in any of the print or online applications". Cover: lost "the thick blue bar, which was perhaps its most distinctive asset … they also blend in more with other publications". Overall: "the change is positive". |
 | type | Commercial Type has **no Guardian Headline page**. `commercialtype.com/catalog/guardian_headline` returns the catalogue shell, and there is no Wayback capture. It is a custom face, not a retail one. | Record this in the gap. The current catalogue URL also fails to render; the Wayback copy (`…/20191207200643/https://commercialtype.com/catalog/guardian_egyptian`) confirms "designed for Mark Porter and the Guardian", Schwartz and Barnes. |
 | guide | `theguardian.design` is a client-rendered zeroheight site and returns no content without JS. No Wayback capture was retrievable (the archive was briefly offline). | Still unverifiable. Record it as checked-but-unreadable, not "not opened". |
-| imagery | Not closed. No photography guidance was found at any URL above. | — |
+| imagery | Not closed. No photography guidance was found at any URL above. | none |
 
 ## Asset problems
 

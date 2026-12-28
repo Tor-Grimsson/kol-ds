@@ -106,14 +106,14 @@ const COLUMNS = [
   ) },
   { header: 'Call number', width: 240, phone: false, render: (book) => <Apart parts={book.callParts} className="tabular-nums text-oq-64" /> },
   { header: 'Class', width: 112, render: (book) => <span className="truncate text-oq-64">{book.shelfLabel}</span> },
-  { header: 'Origin', width: 144, phone: false, render: (book) => <span className="truncate text-oq-64">{book.origin || '—'}</span> },
+  { header: 'Origin', width: 144, phone: false, render: (book) => <span className="truncate text-oq-64">{book.origin || 'None'}</span> },
   { header: 'Original', width: 96, render: (book) => (
     <span data-part="all-original">{hasPdf(book) ? <Badge variant="secondary" size="sm">PDF</Badge> : <span className="kol-ui-help text-oq-48">TEXT ONLY</span>}</span>
   ) },
 ]
 
 /**
- * FolioLibrary — Folio's front at `/`, built to his pictures (docs/documentation/09-apps/01-folio/10-design-reference.md):
+ * FolioLibrary: Folio's front at `/`, built to his pictures (docs/documentation/09-apps/01-folio/10-design-reference.md):
  * the Watercooler head, then The Library with its four numbered sections and its foot. Every part carries its `data-part`;
  * parts.check.mjs fails when one goes missing.
  */
@@ -214,7 +214,7 @@ export default function FolioLibrary() {
                   <span className="flex flex-col gap-1">
                     <span className="kol-reader-shelf line-clamp-2 group-hover:underline">{b.title}</span>
                     <Apart parts={[b.shelfLabel, b.code]} className="kol-ui-label" />
-                    <Apart parts={[fmtDate(b.date), b.langs.join(', ') || '—']} className="kol-ui-help tabular-nums text-oq-64" />
+                    <Apart parts={[fmtDate(b.date), b.langs.join(', ') || 'No language']} className="kol-ui-help tabular-nums text-oq-64" />
                   </span>
                 </Link>
               ))}

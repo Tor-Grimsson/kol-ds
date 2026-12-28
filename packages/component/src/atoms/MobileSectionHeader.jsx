@@ -1,7 +1,7 @@
 import { IconLoader } from '@kolkrabbi/kol-icons'
 
 /**
- * MobileSectionHeader — A group's title on a phone. kol-fxr's MobileSectionHeader (lifted 2026-12-09): 15 / 18 semibold
+ * MobileSectionHeader: A group's title on a phone. kol-fxr's MobileSectionHeader (lifted 2026-12-09): 15 / 18 semibold
  * with its chevron (16) when it opens the group (`onClick`), or `large`, Settings' 17 / 21. A title that opens is pressed
  * on a 44 high band. Not `SectionHeader` (the label row with its rule beneath).
  *
