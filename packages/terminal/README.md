@@ -229,7 +229,8 @@ A program written once for a terminal and a page: `{ title, about, keys, start({
 | `keys` | `[{ key, label, about, touch }]`; one with `touch` is a button under the window on a phone |
 | `draw(frame, { typing })` | Shows a frame of ANSI text, one line a row. `typing` brings a phone's keyboard |
 | `exit(code, error)` | Ends it |
-| `start` answers with | `key(name)`, `paste(text)`, `click(col, row)`, `resize(cols, rows)`, `pause()`, `resume()`, `stop()`; all but `stop` may be left out |
+| `mouse` | `true` takes clicks and the wheel in the terminal; there, text is then selected with Shift held (Option in iTerm2). In the window clicks always work, and the wheel scrolls the page |
+| `start` answers with | `key(name)`, `paste(text)`, `click(col, row)`, `wheel(by)`, `resize(cols, rows)`, `pause()`, `resume()`, `stop()`; all but `stop` may be left out |
 
 Keys arrive as `up`, `enter`, `esc`, `tab`, `ctrl+s`, `alt+z`, `f1`, or the character.
 

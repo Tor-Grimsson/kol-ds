@@ -27,26 +27,27 @@ export function change(week = {}) {
 }
 
 /**
- * One frame of the dashboard.
+ * The one screen an older feed has numbers for.
  * @param {object} o
  * @param {number} o.W  columns
  * @param {number} o.H  rows
  * @param {object|null} o.data  the last reading
  * @param {Array<{today: number, live: number}>} o.history  every reading kept
  * @param {string} o.err  'offline: …' when the last fetch failed
+ * @param {string} [o.note]  said beside the time
  * @param {string[]} o.banner  the name as ANSI lines, already no wider than W; drawn under the status line when the rows allow
  * @param {string} o.host  the feed's host
  * @param {number} o.every  seconds between refreshes
  * @param {Date} [o.now]
  * @returns {string}
  */
-export function frame({ W, H, data, history, err, banner, host, every, now = new Date() }) {
+export function frame({ W, H, data, history, err, note = '', banner, host, every, now = new Date() }) {
   const s = screen(W, H)
   const fits = banner.length > 0 && H >= banner.length + 19
   const head = 1 + (fits ? banner.length : 0)
   s.put(0, 1, 'pulse', `${C.y};${C.bold}`)
   s.put(0, 8, host, C.dim)
-  const stamp = now.toTimeString().slice(0, 8) + (err ? `  ${err}` : '')
+  const stamp = now.toTimeString().slice(0, 8) + (err || note ? `  ${err || note}` : '')
   s.put(0, Math.max(0, W - stamp.length - 1), stamp, err ? C.r : C.dim)
   if (fits) banner.forEach((l, i) => s.raw(1 + i, 0, l))
   if (!data) { s.put(head + 1, 1, 'waiting for the first answer…'); return s.toString() }

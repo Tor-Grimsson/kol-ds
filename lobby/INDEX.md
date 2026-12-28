@@ -70,6 +70,7 @@ Tickets this repo filed into another lobby, while they are waiting there. A fini
 
 | | Receipt | Destination | Last known | Remainder here |
 |---|---|---|---|---|
+| 🔵 | [RotMonoAtTiny](outbox/RotMonoAtTiny.md) | **kol-foundry**: `~/dev/projects/kol-foundry/lobby/INDEX.md` | 🔵 `filed` 2026-12-28 | none until it returns |
 | 🟠 | [PulseVercelToKolDsUi](outbox/PulseVercelToKolDsUi.md) | **kol-website**: `~/dev/projects/kol-website/lobby/INDEX.md` | 🟠 `addressed` 2026-12-28 | none until it returns |
 | 🔵 | [AppRailNewLook-mirror](outbox/AppRailNewLook-mirror.md) | **kol-mirror**: `~/dev/projects/kol-mirror/lobby/INDEX.md` | 🔵 `filed` 2026-12-28 | none until it returns |
 | 🔵 | [AppRailNewLook-branding](outbox/AppRailNewLook-branding.md) | **kol-branding**: `~/dev/projects/kol-branding/lobby/INDEX.md` | 🔵 `filed` 2026-12-28 | none until it returns |

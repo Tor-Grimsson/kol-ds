@@ -4,15 +4,14 @@ import { join } from 'node:path'
 
 export { DEFAULT_URL, BadKey, fetchPulse } from './read.js'
 
-const cacheFile = (host) => join(homedir(), '.cache', 'kol-pulse', `${host.replace(/[^\w.-]/g, '_')}.json`)
+const file = () => join(homedir(), '.cache', 'kol-pulse', 'settings.json')
 
-/** The readings kept for this host, the last 500. */
-export function loadHistory(host) {
-  try { return JSON.parse(readFileSync(cacheFile(host), 'utf8')).slice(-500) } catch { return [] }
+/** The period, comparison, number and colours of the last run. */
+export function loadSettings() {
+  try { return JSON.parse(readFileSync(file(), 'utf8')) } catch { return {} }
 }
 
-/** Keeps the last 500 readings for this host. */
-export function saveHistory(host, history) {
-  const f = cacheFile(host)
-  try { mkdirSync(join(f, '..'), { recursive: true }); writeFileSync(f, JSON.stringify(history.slice(-500))) } catch { return }
+/** Keeps them for the next run. */
+export function saveSettings(settings) {
+  try { mkdirSync(join(file(), '..'), { recursive: true }); writeFileSync(file(), JSON.stringify(settings)) } catch { return }
 }

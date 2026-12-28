@@ -39,7 +39,7 @@ One column, in this order: the banner, what it is, the line to run with a copy b
 | Its own | File |
 |---|---|
 | The banner: Kolkrabbi in TG Gullhamrar 16, cut out of the octopus, on a canvas | `src/App.jsx` |
-| The readings this browser keeps, the last 500, under `kol-pulse-history` | `src/App.jsx` |
+| The period, comparison, number and colours this browser keeps, under `kol-pulse-settings` | `src/App.jsx` |
 | Light or dark from the system, before the first paint | `index.html` |
 | Its icons | `public/pulse/` at the repo root |
 | Its `robots.txt` and `sitemap.xml`, written at build over the showcase's | `vite.config.js` |
@@ -58,7 +58,7 @@ The banner is on a canvas because a browser's font does not join block character
 
 ## Keys
 
-In the window, once it is clicked: `r` refreshes, `q` quits, Ctrl+] gives the keys back to the page.
+In the window, once it is clicked: `?` lists them, `q` quits, Ctrl+] gives the keys back to the page. A click works on every tab, box and row.
 
 ## Search
 
@@ -66,8 +66,8 @@ None.
 
 ## Phone
 
-The dashboard takes the columns that fit, and Refresh and Quit are buttons under it.
+The dashboard takes the columns that fit, and Screen, Box, Tab, Period and Back are buttons under it.
 
 ## States
 
-When the feed does not answer, the dashboard says `offline` and why, and shows no numbers.
+When the feed does not answer, the dashboard says `offline` and why, and keeps the last numbers it had.

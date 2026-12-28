@@ -1,5 +1,9 @@
 # @kolkrabbi/kol-terminal
 
+## 0.8.0: 2026-12-28
+
+- `./run`: a program with `mouse: true` gets clicks and the wheel in the terminal, as `click(col, row)` and `wheel(by)`. One without it is unchanged.
+
 ## 0.7.0: 2026-12-28
 
 - `TerminalWindow`: a terminal program running on a page, with stop, run and three sizes.

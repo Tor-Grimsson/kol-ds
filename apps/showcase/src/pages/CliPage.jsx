@@ -9,8 +9,8 @@ import { TerminalWindow } from '@kolkrabbi/kol-terminal'
 import { DocHeader, DocSection } from '@kolkrabbi/kol-workshop'
 
 const kept = (key) => ({
-  load: () => { try { return JSON.parse(localStorage.getItem(key) ?? '[]') } catch { return [] } },
-  save: (list) => { try { localStorage.setItem(key, JSON.stringify(list)) } catch { return } },
+  load: () => { try { return JSON.parse(localStorage.getItem(key) ?? '{}') } catch { return {} } },
+  save: (settings) => { try { localStorage.setItem(key, JSON.stringify(settings)) } catch { return } },
 })
 const store = {
   getItem: (key) => { try { return localStorage.getItem(key) } catch { return null } },
@@ -24,7 +24,7 @@ const PROGRAMS = {
     code: 'npx @kolkrabbi/kol-pulse',
     keys: PULSE_KEYS,
     flags: PULSE_FLAGS,
-    data: 'It reads a feed every 30 seconds. This one is the studio\'s own.',
+    data: 'It reads the screen on show again every 30 seconds. This feed is the studio\'s own.',
   },
   Database: {
     text: 'The tables of a database, a query and its result, in the terminal.',

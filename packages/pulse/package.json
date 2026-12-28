@@ -1,6 +1,6 @@
 {
   "name": "@kolkrabbi/kol-pulse",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Live visitors and deploys as a terminal dashboard",
   "license": "MIT",
   "type": "module",
@@ -19,7 +19,7 @@
     "README.md"
   ],
   "scripts": {
-    "test": "node src/pulse.check.mjs"
+    "test": "node src/charts.check.mjs && node src/screens.check.mjs && node src/pulse.check.mjs"
   },
   "engines": {
     "node": ">=18"

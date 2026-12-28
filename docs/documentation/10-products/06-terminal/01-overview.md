@@ -72,6 +72,7 @@ const clock = {
 | The terminal is a window, never an edge rail | A rail opens at 380 at most, and the terminal needs more room (2026-12-26) |
 | One `TerminalRail` per page, near the root | It is mounted once |
 | Esc never closes the terminal | The shell and its programs need it |
+| A program takes the mouse in the terminal only with `mouse: true` | A terminal that gives up its mouse needs Shift to select text |
 | `TerminalWindow` takes keys only once it is clicked, and Ctrl+] gives them back | The page keeps its own keys, and Esc and Tab stay the program's |
 | A program cleans up in `stop` | Stop, a new size of page and leaving it all end there |
 | The core imports nothing outside itself | It runs in node, a worker or a test |

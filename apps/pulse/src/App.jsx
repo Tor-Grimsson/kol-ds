@@ -6,11 +6,11 @@ import { pulse } from '@kolkrabbi/kol-pulse/program'
 import '@kolkrabbi/kol-terminal/kol-terminal.css'
 
 const RUN = 'npx @kolkrabbi/kol-pulse'
-const KEEP = 'kol-pulse-history'
+const KEEP = 'kol-pulse-settings'
 const PULSE = pulse({
   name: '',
-  load: () => { try { return JSON.parse(localStorage.getItem(KEEP) || '[]').slice(-500) } catch { return [] } },
-  save: (history) => { try { localStorage.setItem(KEEP, JSON.stringify(history)) } catch { return } },
+  load: () => { try { return JSON.parse(localStorage.getItem(KEEP) || '{}') } catch { return {} } },
+  save: (settings) => { try { localStorage.setItem(KEEP, JSON.stringify(settings)) } catch { return } },
 })
 
 const BRAILLE = [[0, 0], [0, 1], [0, 2], [1, 0], [1, 1], [1, 2], [0, 3], [1, 3]]
@@ -105,7 +105,7 @@ export default function App() {
         <header className="flex flex-col gap-3">
           <h1 className="font-bold">pulse</h1>
           <p className="max-w-2xl">A site&apos;s visitors and deploys, live in the terminal.</p>
-          <p className="max-w-2xl text-oq-64">One command draws today, who is on now, this week against the week before, each app&apos;s share and the last deploys. It reads the feed every 30 seconds and redraws.</p>
+          <p className="max-w-2xl text-oq-64">One command opens seven screens: overview, traffic, audience, apps, deploys, studio and live. The one on show is read again every 30 seconds.</p>
         </header>
         <RunLine />
         <section className="flex flex-col gap-3">
