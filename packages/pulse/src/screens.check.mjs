@@ -130,6 +130,11 @@ w.app.stop()
 w = open(); await w.until((t) => t.includes('No numbers to show.'), 'nothing to show says so'); w.app.stop()
 mode = 'full'
 w = open({ app: 'nope' }); await w.until((t) => t.includes('unknown app: nope'), 'a refused question says why'); w.app.key('esc'); await w.until((t) => t.includes('239'), 'and Esc leaves it'); w.app.stop()
+w = open({ name: 'x' })
+await w.until((t) => /[█▀▄]/.test(t) && t.includes('Reading the feed.'), 'the name is on the load screen')
+await w.until((t) => t.includes('239'), 'and the numbers follow')
+assert.equal(w.lines()[3].slice(0, 6), '┌─ now', 'with the name gone')
+w.app.stop()
 mode = 'old'
 w = open(); await w.until((t) => t.includes('an older feed') && t.includes('Website') && t.includes('this week by app'), 'an older feed draws its one screen')
 mode = 'full'; w.app.key('r'); await w.until((t) => t.includes('Traffic'), 'and the screens come when it is new'); w.app.stop()

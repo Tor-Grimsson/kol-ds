@@ -9,7 +9,7 @@ export { bannerLines }
  * @param {object} o
  * @param {string} o.url
  * @param {string} [o.key]
- * @param {string} o.name  the banner text
+ * @param {string} o.name  the word on the load screen
  * @param {string} [o.view]
  * @param {string} [o.range]
  * @param {string} [o.app]
@@ -25,6 +25,6 @@ export async function run({ url, key, name, view, range, app, once = false }) {
   await feed.read(st)
   const W = out.columns || Number(process.env.COLUMNS) || 100
   const H = (out.isTTY && out.rows) || Number(!out.isTTY ? 40 : process.env.LINES) || 40
-  out.write(show({ W, H, st, feed, banner: await bannerLines(name, W), host: new URL(url).host }).text + '\n')
+  out.write(show({ W, H, st, feed, host: new URL(url).host }).text + '\n')
   return feed.data(st) || feed.old ? 0 : 1
 }

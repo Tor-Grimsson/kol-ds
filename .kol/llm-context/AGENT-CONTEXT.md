@@ -24,7 +24,11 @@ KOL Figma pages follow `~/.claude/skills/kol-figma/PAGE-SETUP.md` (the kol-figma
 
 **Figma, his ruling 2026-12-09:** grab from fxr's Figma file `fxr--kol` (`uaSKxmR49yOgWg9c3fTwpi`), do not draw from scratch; correct against the code. Open from that session: empty Media states, the Folio landing, the variable and component sync since 12-05 (`session-log/2026-12-09-figma-media-folio-workshop.md`). LAW: dropping checks never drops a law; a brief holds only what was talked about.
 
-## Current state (2026-12-28, last: Pulse has seven screens; published)
+## Current state (2026-12-28, last: Pulse's large name on load only; published)
+
+kol-pulse 0.3.1 is on npm: the large name shows only on the load screen, for a second at least, and `--once` prints without it. No checks ran for the publish, on his word; pulse.kolkrabbi.io and the showcase change on their next deploy. Log: `session-log/2026-12-28-pulse-large-name-on-load-only.md`.
+
+## Before that (2026-12-28: Pulse has seven screens; published)
 
 `plan-2026-12-28-pulse-screens.md` W1 to W4 are BUILT and published: kol-pulse 0.3.0, kol-terminal 0.8.0. The feed is `/api/pulse?view=` in kol-website's `apps/metric`, live since a deploy of that app alone, from disk: the next kol-website push must hold its three files. Only the touched checks ran, on his word: a check covers what the code touched, never the hours-long run unasked. Log: `session-log/2026-12-28-pulse-seven-screens-published.md`.
 
@@ -39,10 +43,6 @@ KOL Figma pages follow `~/.claude/skills/kol-figma/PAGE-SETUP.md` (the kol-figma
 ## Current state (2026-12-27: Games cards, Icons page, no em dashes; all published)
 
 Sixteen packages published 2026-12-27 (kol-theme 0.309.0, kol-component 0.468.0, kol-shell 0.184.0, kol-framework 0.94.0, kol-chess 0.23.0 and kol-database 0.2.0 both breaking, kol-search 0.6.0, kol-icons 0.86.0, kol-dashboards 0.30.0, kol-folio 0.19.3, and patches of six more). That release carries both plans of the day: chess as one app with Docs, and `plan-2026-12-27-games-cards-icons-page-no-dashes.md`. No em dash anywhere: the gate `no-em-dashes` reads the whole repo and is at 0; write a colon, a comma or two sentences. `pnpm validate` is 59 of 59. Log: `session-log/2026-12-27-games-cards-icons-page-no-em-dashes-release.md`.
-
-## Current state (2026-12-27: chess is one app, Docs is a product; published with the entry above)
-
-`plan-2026-12-27-chess-one-app.md` is built and read true: chess stands at the root (no `/a`, no `/b`), with one Docs slot whose pages are markdown in `apps/chess/src/docs/`; `MarkdownBody` reads wikilinks, embeds and live blocks; the reader's right rail is whole; Games has one search and the hover board is a card fixed to its row; the database's Filter is the shipped search panel; the showcase has `/icons`; a folded `CodeBlock` fades; Docs is `10-products/08-docs/`. Named gates and `validate:render chess showcase folio` are clean. NOT published: the release waits on his word, with the full `pnpm validate` once and three peer ranges to raise. Breaking: `ChessHoverBoard` (`anchor`), `DatabaseLesson` retired. Next plan: `plan-2026-12-27-product-folders.md`. Log: `session-log/2026-12-27-chess-one-app-docs-product-one-search.md`.
 
 ## Repo standup (2026-06-15)
 

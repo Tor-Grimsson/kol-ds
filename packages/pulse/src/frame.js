@@ -62,7 +62,7 @@ export function place(rows, W, H, lit) {
  * @param {object|null} o.data  the view's answer
  * @param {string} o.err
  * @param {boolean} o.busy  a reading is on its way
- * @param {string[]} o.banner
+ * @param {string[]} o.banner  the name as ANSI lines, drawn only while there is no answer
  * @param {string} o.host
  * @param {Array<object>} o.keys
  * @param {Date} [o.now]
@@ -115,13 +115,14 @@ export function frameOf({ W, H, st, data, err, busy, banner, host, keys, now = n
       s.put(cy, cx + 13, k.about, C.dim, Math.min(W - cx - 15, half < list.length ? Math.floor(W / 2) - 16 : W))
     })
     hot(y0, 0, foot - y0, W, { do: 'help' })
-  } else if (!data) s.put(y0 + 1, 1, err ? 'No numbers to show.' : 'Reading the feed.', C.dim)
+  } else if (!data) {
+    banner.forEach((l, i) => s.raw(y0 + i, 0, l))
+    s.put(y0 + banner.length + 1, 1, err ? 'No numbers to show.' : 'Reading the feed.', C.dim)
+  }
   else {
     const rows = layoutOf(data, st, W, now.getTime())
     boxes = rows.flatMap((r) => r.boxes)
     lit = (boxes.find((b) => b.id === st.box) ?? boxes.find((b) => b.kind) ?? boxes[0]).id
-    const need = rows.reduce((n, r) => n + r.min, 0)
-    if (st.view === 'overview' && !st.zoom && banner.length && W >= NARROWEST * 3 && foot - y0 - banner.length >= need) { banner.forEach((l, i) => s.raw(y0 + i, 0, l)); y0 += banner.length }
     const shown = st.zoom ? [{ box: boxes.find((b) => b.id === lit), y: 0, x: 0, h: foot - y0, w: W }] : place(rows, W, foot - y0, st.box)
     for (const { box, ...p } of shown) {
       const at = { ...p, y: p.y + y0 }, on = box.id === lit

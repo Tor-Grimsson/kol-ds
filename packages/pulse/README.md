@@ -13,7 +13,7 @@ npx @kolkrabbi/kol-pulse
 | `--app` | | every app | One app alone, by its id: `media` |
 | `--url` | `KOL_PULSE_URL` | `https://metric.kolkrabbi.io/api/pulse` | The feed |
 | `--key` | `KOL_PULSE_KEY` | none | Sent as `Authorization: Bearer <key>`. What a key shows: [rules](https://github.com/Tor-Grimsson/kol-ds/blob/main/docs/documentation/10-products/07-pulse/01-overview.md). A refused key prints "that key is not valid" |
-| `--name` | | the feed's host | The banner text, in TG Gullhamrar 8 with the hatch shadow |
+| `--name` | | the feed's host | The word in large letters while it loads |
 | `--once` | | | Print one frame and exit (1 when the feed did not answer) |
 
 `NO_COLOR` turns the colours off.

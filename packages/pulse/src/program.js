@@ -7,6 +7,8 @@ import { COMPARES, METRICS, RANGES, VIEWS } from './views.js'
 
 export { COLOURS, COMPARES, DEFAULT_URL, METRICS, RANGES, VIEWS }
 export const EVERY = 30
+/** The shortest time the name stays on the load screen, in ms. */
+const HOLD = 1000
 
 /** The dashboard's keys, as `?`, the README and the showcase list them. `foot` is the word on the last row, `touch` the button on a phone. */
 export const KEYS = [
@@ -36,7 +38,7 @@ export const FLAGS = [
   { flag: '--app', about: 'One app alone, by its id: media' },
   { flag: '--url', env: 'KOL_PULSE_URL', about: `The feed. ${DEFAULT_URL} without it` },
   { flag: '--key', env: 'KOL_PULSE_KEY', about: 'Your key. It shows your sites alone' },
-  { flag: '--name', about: 'The word in the banner. The feed\'s host without it' },
+  { flag: '--name', about: 'The word in large letters while it loads. The feed\'s host without it' },
   { flag: '--once', about: 'Print one frame and exit' },
 ]
 
@@ -115,10 +117,10 @@ export function reader({ url, key }) {
   return me
 }
 
-/** The frame for a state: the view's, or an older feed's one screen. */
-export function show({ W, H, st, feed, busy = false, banner, host }) {
-  if (!feed.old) return frameOf({ W, H, st, data: feed.data(st), err: feed.err(st), busy, banner, host, keys: KEYS })
-  const text = frame({ W, H, data: feed.old, history: feed.history, err: feed.err(st), note: 'an older feed: one screen', banner, host, every: EVERY })
+/** The frame for a state: the load screen while `opening`, then the view's, or an older feed's one screen. */
+export function show({ W, H, st, feed, busy = false, opening = false, banner = [], host }) {
+  if (opening || !feed.old) return frameOf({ W, H, st, data: opening ? null : feed.data(st), err: feed.err(st), busy, banner, host, keys: KEYS })
+  const text = frame({ W, H, data: feed.old, history: feed.history, err: feed.err(st), note: 'an older feed: one screen', banner: [], host, every: EVERY })
   return { text: tint(text, st.colours), hots: [], boxes: [], lists: {} }
 }
 
@@ -128,7 +130,7 @@ export function show({ W, H, st, feed, busy = false, banner, host }) {
  * @param {object}   [o]
  * @param {string}   [o.url]
  * @param {string}   [o.key]
- * @param {string}   [o.name]  the banner's word; the feed's host without it, '' for no banner
+ * @param {string}   [o.name]  the word on the load screen; the feed's host without it, '' for none
  * @param {string}   [o.view]  one of `VIEWS`
  * @param {string}   [o.range]  one of `RANGES`
  * @param {string}   [o.app]
@@ -144,14 +146,16 @@ export function pulse({ url = DEFAULT_URL, key, name, view, range, app, colours,
     keys: KEYS,
     mouse: true,
     start({ cols, rows, draw, exit }) {
-      let W = cols, H = rows, banner = [], timer = null, over = false, paused = false, turn = 0, busy = false, last = { hots: [], boxes: [], lists: {} }
+      let W = cols, H = rows, banner = [], timer = null, over = false, paused = false, turn = 0, busy = false, opening = true, answered = false, hold = null, last = { hots: [], boxes: [], lists: {} }
       const st = openState({ view, range, app, colours }, load())
       const feed = reader({ url, key })
       const paint = () => {
         if (over) return
-        last = show({ W, H, st, feed, busy, banner, host })
+        last = show({ W, H, st, feed, busy, opening, banner, host })
         draw(last.text, { typing: st.typing })
       }
+      const open = () => { opening = false; banner = []; clearTimeout(hold) }
+      const held = () => { hold = null; if (answered) open(); paint() }
       const read = async () => {
         clearTimeout(timer)
         const mine = ++turn
@@ -160,6 +164,8 @@ export function pulse({ url = DEFAULT_URL, key, name, view, range, app, colours,
         try { await feed.read(st) } catch (e) { if (!over) exit(1, e); return }
         if (over || mine !== turn) return
         busy = false
+        answered = true
+        if (!hold) open()
         paint()
         if (!paused && st.view !== 'studio') timer = setTimeout(read, EVERY * 1000)
       }
@@ -167,8 +173,11 @@ export function pulse({ url = DEFAULT_URL, key, name, view, range, app, colours,
       const letter = async () => {
         const width = W
         const lines = await bannerLines(name ?? host, width)
-        if (width !== W) return
-        banner = lines
+        if (width !== W || !opening || over) return
+        clearTimeout(hold)
+        banner = lines.length + 6 <= H ? lines : []
+        if (!banner.length) { held(); return }
+        hold = setTimeout(held, HOLD)
         paint()
       }
       const keep = () => save({ range: st.range, compare: st.compare, metric: st.metric, colours: st.colours })
@@ -224,6 +233,7 @@ export function pulse({ url = DEFAULT_URL, key, name, view, range, app, colours,
       function press(k) {
         if (st.typing) { type(k); return }
         if (k === 'q') { exit(0); return }
+        if (opening) open()
         if (k === 'r') { read(); return }
         if (feed.old) { if (k === 'c') { st.colours = COLOURS[(COLOURS.indexOf(st.colours) + 1) % COLOURS.length]; keep(); paint() } return }
         if (k === '?') { st.help = !st.help; paint(); return }
@@ -257,15 +267,16 @@ export function pulse({ url = DEFAULT_URL, key, name, view, range, app, colours,
         key: press,
         paste(text) { if (st.typing) { st.find += text.replace(/[\x00-\x1f\x7f]/g, ' ').trim(); paint() } },
         click(col, row) {
+          if (opening) open()
           const at = last.hots.findLast((h) => row >= h.y && row < h.y + h.h && col >= h.x && col < h.x + h.w)
           if (st.typing) st.typing = false
           if (at) act(at.act); else paint()
         },
         wheel(by) { move(boxNow(), by) },
-        resize(c, r) { W = c; H = r; paint(); letter() },
+        resize(c, r) { W = c; H = r; paint(); if (opening) letter() },
         pause() { paused = true; clearTimeout(timer) },
         resume() { if (paused) { paused = false; read() } },
-        stop() { over = true; clearTimeout(timer) },
+        stop() { over = true; clearTimeout(timer); clearTimeout(hold) },
       }
     },
   }

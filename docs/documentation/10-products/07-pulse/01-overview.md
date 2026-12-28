@@ -26,7 +26,7 @@ related:
 | `kol-pulse` | the package's command | The dashboard in the terminal |
 | `fetchPulse`, `loadSettings`, `saveSettings` | `@kolkrabbi/kol-pulse` | Reading the feed and keeping the options |
 | `frame`, `screen`, `spark` | `@kolkrabbi/kol-pulse` | Drawing an older feed's one screen |
-| `run`, `bannerLines` | `@kolkrabbi/kol-pulse` | Running it in this terminal, and the banner |
+| `run`, `bannerLines` | `@kolkrabbi/kol-pulse` | Running it in this terminal, and the load screen's large letters |
 | `pulse`, `KEYS`, `FLAGS` | `@kolkrabbi/kol-pulse/program` | The dashboard as a program, for a terminal or a page, with its keys and flags |
 
 ## Running it
@@ -44,7 +44,7 @@ It runs in the terminal and needs Node 18 or newer. It reads `https://metric.kol
 | `--app` | One app alone |
 | `--url` | Another feed |
 | `--key` | A key for the feed |
-| `--name` | The banner text |
+| `--name` | The word in large letters on the load screen; it leaves when the numbers arrive |
 | `--once` | One frame, then exit |
 
 ## Screens

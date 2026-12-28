@@ -1,5 +1,9 @@
 # @kolkrabbi/kol-pulse
 
+## 0.3.1: 2026-12-28
+
+- The name in large letters is on the load screen only, for a second at least; a key or a click ends it. `--once` prints without it.
+
 ## 0.3.0: 2026-12-28
 
 - Seven screens: overview, traffic, audience, apps, deploys, studio and live, with charts, a heatmap, a year calendar and a world map. Keys and clicks for the period, the comparison, the number, filters, find, zoom and colours.
