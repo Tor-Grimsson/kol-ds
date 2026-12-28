@@ -2177,5 +2177,13 @@
   },
   "ZoomBar": {
     "verdict": "keep"
+  },
+  "Refused": {
+    "verdict": "no-drawing",
+    "reason": "an error class of kol-database-cli, nothing to draw"
+  },
+  "TerminalWindow": {
+    "verdict": "no-drawing",
+    "reason": "The terminal"
   }
 }

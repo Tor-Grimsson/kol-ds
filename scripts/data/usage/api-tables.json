@@ -2711,6 +2711,12 @@
       "desc": ""
     },
     {
+      "prop": "variant",
+      "type": "none",
+      "def": "'boxed'",
+      "desc": ""
+    },
+    {
       "prop": "onResize",
       "type": "none",
       "def": "none",
@@ -11749,7 +11755,19 @@
       "desc": ""
     },
     {
+      "prop": "columns",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
       "prop": "sort",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "onSort",
       "type": "none",
       "def": "none",
       "desc": ""
@@ -29565,6 +29583,18 @@
       "desc": ""
     },
     {
+      "prop": "resize",
+      "type": "none",
+      "def": "'edges'",
+      "desc": ""
+    },
+    {
+      "prop": "aspect",
+      "type": "none",
+      "def": "'locked'",
+      "desc": ""
+    },
+    {
       "prop": "label",
       "type": "none",
       "def": "none",
@@ -29584,6 +29614,12 @@
     },
     {
       "prop": "storageKey",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "handles",
       "type": "none",
       "def": "none",
       "desc": ""
@@ -30001,6 +30037,24 @@
       "desc": ""
     },
     {
+      "prop": "railKeys",
+      "type": "none",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "foldersOpen",
+      "type": "none",
+      "def": "'all'",
+      "desc": ""
+    },
+    {
+      "prop": "headingLevels",
+      "type": "none",
+      "def": "[2]",
+      "desc": ""
+    },
+    {
       "prop": "current",
       "type": "none",
       "def": "none",
@@ -30050,6 +30104,48 @@
     },
     {
       "prop": "meta",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "leftOpen",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "onLeftOpenChange",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "rightOpen",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "onRightOpenChange",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "openFolders",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "onOpenFoldersChange",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "renderRail",
       "type": "none",
       "def": "none",
       "desc": ""
@@ -34464,6 +34560,32 @@
     },
     {
       "prop": "inputId",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    }
+  ],
+  "TerminalWindow": [
+    {
+      "prop": "size",
+      "type": "none",
+      "def": "'m'",
+      "desc": ""
+    },
+    {
+      "prop": "theme",
+      "type": "none",
+      "def": "'kol'",
+      "desc": ""
+    },
+    {
+      "prop": "className",
+      "type": "none",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "program",
       "type": "none",
       "def": "none",
       "desc": ""

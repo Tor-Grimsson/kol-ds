@@ -9,6 +9,9 @@
   <url><loc>https://ui.kolkrabbi.io/blocks/terminal</loc></url>
   <url><loc>https://ui.kolkrabbi.io/charts</loc></url>
   <url><loc>https://ui.kolkrabbi.io/charts/chart</loc></url>
+  <url><loc>https://ui.kolkrabbi.io/cli</loc></url>
+  <url><loc>https://ui.kolkrabbi.io/cli/database</loc></url>
+  <url><loc>https://ui.kolkrabbi.io/cli/pulse</loc></url>
   <url><loc>https://ui.kolkrabbi.io/components</loc></url>
   <url><loc>https://ui.kolkrabbi.io/components/accordion</loc></url>
   <url><loc>https://ui.kolkrabbi.io/components/alert</loc></url>
@@ -35,6 +38,7 @@
   <url><loc>https://ui.kolkrabbi.io/components/date-picker</loc></url>
   <url><loc>https://ui.kolkrabbi.io/components/divider</loc></url>
   <url><loc>https://ui.kolkrabbi.io/components/empty-state</loc></url>
+  <url><loc>https://ui.kolkrabbi.io/components/file-table</loc></url>
   <url><loc>https://ui.kolkrabbi.io/components/files</loc></url>
   <url><loc>https://ui.kolkrabbi.io/components/icon-loader</loc></url>
   <url><loc>https://ui.kolkrabbi.io/components/input</loc></url>

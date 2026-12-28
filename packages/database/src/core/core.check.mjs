@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
 import {
   KEYMAP, NO_TABS, activeTab, cellOf, cellText, closeTab, completionsOf, createKept, entryTab, gridOf, keepFilter, keyFor, keyRows, keySections, kindOf, matchRows,
-  moveCell, opensList, openTab, orderBy, patchTab, queryTab, sortBy, sortOf, tableSql, tableTab,
+  moveCell, opensList, openTab, orderBy, patchTab, queryTab, sortBy, sortOf, tableSql, tableTab, createSession,
 } from './index.js'
 
 const asc = sortBy('SELECT * FROM books LIMIT 10', 'title')
@@ -85,6 +85,45 @@ assert.equal(keySections().flatMap((s) => s.items).length, KEYMAP.length)
 assert.equal(keyFor(press('/'), 'editor'), undefined)
 assert.equal(keyFor(press('/'), 'grid').id, 'filter')
 assert.ok(keyRows('grid').some(([, about]) => about === 'Peek row') && !keyRows('editor').some(([, about]) => about === 'Peek row'))
+
+const waits = []
+const shop = {
+  name: 'test',
+  listTables: async () => [{ name: 'books', schema: 'main' }, { name: 'authors', schema: 'main' }],
+  describeTable: async () => [{ name: 'id', type: 'BIGINT' }],
+  runQuery: (sql) => new Promise((resolve, reject) => waits.push({ sql, answer: (id) => resolve({ columns: ['id'], types: ['BIGINT'], rows: [{ id }], ms: 1 }), fail: (m) => reject(new Error(m)) })),
+}
+const soon = () => new Promise((r) => setTimeout(r))
+const memory = new Map()
+const session = createSession({ adapter: shop, store: { getItem: (k) => memory.get(k) ?? null, setItem: (k, v) => memory.set(k, v) } })
+let heard = 0
+session.subscribe(() => { heard += 1 })
+session.boot()
+await soon()
+assert.deepEqual([session.state().status, session.tab().label, waits.length, session.tab().busy], ['ready', 'books', 1, true])
+waits[0].answer(1)
+await soon()
+assert.deepEqual([session.tab().result.rows[0].id, session.tab().busy, session.state().history], [1, false, ['SELECT * FROM books']])
+session.sort('id')
+session.sort('id')
+waits[2].answer('second')
+await soon()
+waits[1].answer('first, late')
+await soon()
+assert.deepEqual([session.tab().text, session.tab().result.rows[0].id], ['SELECT * FROM books\nORDER BY id DESC', 'second'])
+session.save()
+assert.ok(session.isSaved() && JSON.parse(memory.get('kol-database-saved')).length === 1)
+session.unsave()
+assert.ok(!session.isSaved())
+session.openTable({ name: 'authors', schema: 'main' })
+waits[3].fail('no such table')
+await soon()
+assert.deepEqual([session.tab().error, session.state().tabs.list.length], ['no such table', 2])
+session.openKept('SELECT 9')
+session.openKept('SELECT 9')
+assert.equal(session.state().tabs.list.length, 3)
+session.close(session.tab().id)
+assert.deepEqual([session.tab().label, heard > 0], ['authors', true])
 
 const here = new URL('.', import.meta.url)
 for (const f of readdirSync(here).filter((n) => n.endsWith('.js'))) {

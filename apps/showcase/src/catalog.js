@@ -47,6 +47,11 @@ export const SECTIONS = [
     groups: built({ Charts: ['Chart'] }),
   },
   {
+    id: 'cli', label: 'CLI', path: '/cli', icon: 'terminal',
+    lead: 'Programs that run in the terminal, live on their pages.',
+    groups: { Programs: ['Pulse', 'Database'] },
+  },
+  {
     id: 'theme', label: 'Theme', path: '/theme', icon: 'palette',
     lead: 'The colours you can set.',
     groups: {},

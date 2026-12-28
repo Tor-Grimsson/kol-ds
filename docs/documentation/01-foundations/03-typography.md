@@ -47,7 +47,9 @@ The Style is Default or Kolbox (`data-theme-variant="kolbox"`). A set that follo
 |---|---|---|---|
 | `kol-helper-*` | **yes** | JetBrains Mono | Inter, the UI tracking |
 | `kol-mono-*`, `kol-mono-heading-*`, `kol-mono-display-*` | **yes** | JetBrains Mono | Inter |
-| `kol-sans-display-*`, `-heading-*`, `-body-*` | no | the font mode's face | the font mode's face |
+| `kol-sans-display-*` | no | the font mode's face (TG Rot Condensed) | the same |
+| `kol-sans-heading-*` | **yes** | the font mode's face (TG Rot) | Inter |
+| `kol-sans-body-*` | no | the font mode's face | the font mode's face |
 | `kol-sans-*` (the library's set: d, h, s, t, u, l) | no | the font mode's face (TG Rot) | the font mode's face (TG Rot) |
 | `kol-doc-*`, `kol-eyebrow` | **yes** for their mono roles; the sans ones (doc heading) follow the font mode | JetBrains Mono | Inter |
 | `kol-app-*` | timecode and ruler **yes**, the rest Inter in both | Inter, mono for timecode and ruler | Inter |

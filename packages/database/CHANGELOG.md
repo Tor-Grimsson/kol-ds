@@ -1,5 +1,11 @@
 # @kolkrabbi/kol-database
 
+## 0.3.0: 2026-12-28
+
+- `createSession` in `./core`: the viewer's state with no React. `useDatabase` stands on it, and its props and answers are unchanged.
+- `./sample`: boats and trips in memory, for an example.
+- React and the KOL parts are optional peers, so the core installs alone.
+
 ## 0.2.1: 2026-12-28
 
 - `DatabaseEditor`: the picked row in the completion list is `--kol-ui-field-deep`, so it shows on the menu's new ground (the kol-theme release after 0.309.0).

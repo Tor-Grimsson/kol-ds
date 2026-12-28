@@ -32,6 +32,7 @@
     "folio": "pnpm --filter folio dev",
     "docs:dev": "pnpm --filter docs dev",
     "media": "pnpm --filter media dev",
+    "pulse": "pnpm --filter pulse dev",
     "extract:figma-sync": "node scripts/extract-figma-sync.mjs",
     "extract:usage": "node scripts/extract-usage.mjs",
     "extract:docs": "node scripts/extract-docs-meta.mjs && node scripts/extract-api.mjs && node scripts/extract-origins.mjs && node scripts/extract-system.mjs",

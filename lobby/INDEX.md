@@ -36,7 +36,6 @@ Live work only: every row here is a file in `inbox/`.
 
 | | Entry | About | Staged | State |
 |---|---|---|---|---|
-| 🔵 | [ShowcaseCliTab](inbox/ShowcaseCliTab.md) | A CLI tab in the showcase, holding pulse and a shell version of the database viewer (the user, for a later session) | 2026-12-27 | 🔵 `filed` 2026-12-27 |
 | 🟢 | [FigmaLibraryForFxrScreens](done/FigmaLibraryForFxrScreens.md) | The Figma library parts and variants fxr's screens use and the library lacks: 34 parts, 22 variants (kol-fxr) | 2026-12-21 | 🔵 `filed` |
 | 🟢 | [KolPulse](done/KolPulse.md) | `@kolkrabbi/kol-pulse`: a client's live visitors and deploys as a terminal dashboard, `npx`-runnable, on kol-terminal's banner (kol-website) | 2026-12-21 | 🔵 `filed` |
 | 🟢 | [WindowNew](done/WindowNew.md) | The New file window with size presets, built in source through kol-fxr's link; publish it (kol-fxr) | 2026-12-21 | 🔵 `filed` |
@@ -71,10 +70,11 @@ Tickets this repo filed into another lobby, while they are waiting there. A fini
 
 | | Receipt | Destination | Last known | Remainder here |
 |---|---|---|---|---|
+| 🟠 | [PulseVercelToKolDsUi](outbox/PulseVercelToKolDsUi.md) | **kol-website**: `~/dev/projects/kol-website/lobby/INDEX.md` | 🟠 `addressed` 2026-12-28 | none until it returns |
 | 🔵 | [AppRailNewLook-mirror](outbox/AppRailNewLook-mirror.md) | **kol-mirror**: `~/dev/projects/kol-mirror/lobby/INDEX.md` | 🔵 `filed` 2026-12-28 | none until it returns |
 | 🔵 | [AppRailNewLook-branding](outbox/AppRailNewLook-branding.md) | **kol-branding**: `~/dev/projects/kol-branding/lobby/INDEX.md` | 🔵 `filed` 2026-12-28 | none until it returns |
 | 🔵 | [claude-speaks-asd-ste100](outbox/claude-speaks-asd-ste100.md) | dotfiles | 🔵 `filed` 2026-12-27 | none |
-| 🔵 | [DocsPageScrapingAndDataset](outbox/DocsPageScrapingAndDataset.md) | kol-chess | 🔵 `filed` 2026-12-27 | none |
+| 📌 | [DocsPageScrapingAndDataset](outbox/DocsPageScrapingAndDataset.md) | kol-chess | 🟢 `closed` 2026-12-28, `kol-chess/src/docs/00-general.md` | 📌 add General to chess's row in the Users table of `10-products/08-docs/01-overview.md` |
 | 🔵 | [claude-md-no-em-dash](outbox/claude-md-no-em-dash.md) | dotfiles | 🔵 `filed` 2026-12-27 | none |
 | 📌 | [KolRelease1217-atlas](outbox/KolRelease1217-atlas.md) | **kol-atlas** — `~/dev/projects/kol-atlas/lobby/INDEX.md` | ⚫ `retired` 2026-12-25, Atlas is frozen | 📌 take kol-atlas off the consumer list: no more tickets to it, no alias waits on it |
 | 🔵 | [CatalogPageBrowserToCatalogFrame-fxr](outbox/CatalogPageBrowserToCatalogFrame-fxr.md) | **kol-fxr** — `~/dev/projects/kol-fxr/lobby/INDEX.md` | 🔵 filed 2026-12-25 | publish kol-component 0.464.0, kol-shell 0.180.0, kol-folio 0.18.2 |
@@ -126,6 +126,7 @@ Tickets this repo filed into another lobby, while they are waiting there. A fini
 
 | Date | Event |
 |---|---|
+| 2026-12-28 | 🟢 **`ShowcaseCliTab` closed**: the CLI tab, kol-database-cli 0.1.0 |
 | 2026-12-28 | 🔵 **`FileTableColumnsAsData` filed from kol-monitor**: fileTable takes its columns as data, and draws Active in file |
 | 2026-12-28 | 🔵 **`DocsArticleRailsControlled` filed from kol-monitor**: docsArticle lets the app hold its rails and its folders |
 | 2026-12-28 | 🔵 **`FloatingResizeFromEdges` filed from kol-monitor**: a floating frame resizes from any edge or corner, with no grip |

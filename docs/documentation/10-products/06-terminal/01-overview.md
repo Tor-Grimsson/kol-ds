@@ -26,6 +26,9 @@ related:
 | `toggleTerminal`, `runInTerminal` | `@kolkrabbi/kol-terminal` | Opening it, and running a line, from code |
 | `TerminalHome` | `@kolkrabbi/kol-terminal` | The screen it opens on |
 | `@kolkrabbi/kol-terminal/core` | `@kolkrabbi/kol-terminal` | The shell alone, plain JS |
+| `TerminalWindow` | `@kolkrabbi/kol-terminal` | A program running on a page, in a window with stop, run and three sizes |
+| `run` | `@kolkrabbi/kol-terminal/run` | The same program in a real terminal, Node only |
+| `screen`, `fit`, `parseFrame` | `@kolkrabbi/kol-terminal/screen` | What a program draws with, plain JS |
 
 ## Adding it
 
@@ -44,6 +47,24 @@ const programs = { hello: (argv, io) => { io.out('hello'); return 0 } }
 
 It opens on Option+L, or `toggleTerminal()`. The consumer is Vite and Tailwind v4 with `@source` on the package's `src`; the peers, props and program contract are in `packages/terminal/README.md`.
 
+## Screen programs
+
+A program that draws its own screen is written once and runs in a terminal and on a page.
+
+```js
+const clock = {
+  title: 'clock',
+  start({ cols, rows, draw, exit }) {
+    const show = () => draw(new Date().toLocaleTimeString())
+    const timer = setInterval(show, 1000)
+    show()
+    return { key: (k) => k === 'q' && exit(0), resize: show, stop: () => clearInterval(timer) }
+  },
+}
+```
+
+`run(clock)` runs it in the terminal and `<TerminalWindow program={clock} />` on a page. Every field: `packages/terminal/README.md`. Pulse and the database viewer are made this way.
+
 ## Rules
 
 | Rule | Why |
@@ -51,6 +72,8 @@ It opens on Option+L, or `toggleTerminal()`. The consumer is Vite and Tailwind v
 | The terminal is a window, never an edge rail | A rail opens at 380 at most, and the terminal needs more room (2026-12-26) |
 | One `TerminalRail` per page, near the root | It is mounted once |
 | Esc never closes the terminal | The shell and its programs need it |
+| `TerminalWindow` takes keys only once it is clicked, and Ctrl+] gives them back | The page keeps its own keys, and Esc and Tab stay the program's |
+| A program cleans up in `stop` | Stop, a new size of page and leaving it all end there |
 | The core imports nothing outside itself | It runs in node, a worker or a test |
 
 ## Where
@@ -68,4 +91,6 @@ It opens on Option+L, or `toggleTerminal()`. The consumer is Vite and Tailwind v
 |---|---|
 | kol-website | The first consumer, `TerminalRail` on Option+L; a centred window since 2026-12-26, no longer an edge rail |
 | Showcase | A Terminal page under Components, Organisms |
-| Pulse | Its `/cells` and `/figlet` modules, see [[../07-pulse/INDEX\|Pulse]] |
+| Pulse | The program parts, `/cells` and `/figlet`, see [[../07-pulse/INDEX\|Pulse]] |
+| kol-database-cli | The program parts, see [[../01-database/01-overview\|Database overview]] |
+| Showcase, pulse.kolkrabbi.io | `TerminalWindow` |

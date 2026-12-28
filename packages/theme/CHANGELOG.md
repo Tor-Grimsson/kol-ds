@@ -1,5 +1,9 @@
 # @kolkrabbi/kol-theme
 
+## 0.310.1: 2026-12-28
+
+- Under Kolbox the display sizes (`kol-sans-display-*`) and the workshop wordmark are TG Rot Condensed again; 0.307.0 had set them in Inter. Headings stay Inter.
+
 ## 0.310.0: 2026-12-28
 
 - In Kolbox the eyebrow of a `data-markdown` text (`.kol-md-eyebrow`, as `ReaderPage` draws over its title and in its Previous and Next links) is set in the sans face, where it fell to the mono one.

@@ -2,28 +2,28 @@
  "generated": "2026-12-28",
  "snapshot": null,
  "counts": {
-  "parts": 614,
-  "names": 611,
+  "parts": 616,
+  "names": 613,
   "reExports": 7,
-  "helpers": 536,
+  "helpers": 546,
   "icons": 966,
   "masters": 354,
   "iconMasters": 890,
   "gaps": {
    "noMaster": 0,
-   "neither": 314,
+   "neither": 316,
    "noFile": 0,
    "noCode": 0,
    "iconNoMaster": 0,
    "iconNoFile": 0,
    "iconNoCode": 0
   },
-  "unused": 75,
+  "unused": 77,
   "verdicts": {
    "keep": 298,
    "merge": 0,
    "retire": 0,
-   "no-drawing": 316
+   "no-drawing": 318
   }
  },
  "parts": [
@@ -1616,7 +1616,7 @@
    "master": null,
    "file": null,
    "users": {
-    "packages": 1,
+    "packages": 0,
     "apps": 0,
     "showcase": 0,
     "outside": 0,
@@ -1630,14 +1630,12 @@
    },
    "usedBy": {
     "sameFile": [],
-    "packages": [
-     "packages/pulse/src/run.js"
-    ],
+    "packages": [],
     "apps": [],
     "showcase": [],
     "outside": {}
    },
-   "lines": 37,
+   "lines": 19,
    "props": 0,
    "propNames": [],
    "closest": [],
@@ -4704,7 +4702,7 @@
    "users": {
     "packages": 5,
     "apps": 1,
-    "showcase": 7,
+    "showcase": 8,
     "outside": 6,
     "fxr": 0,
     "website": 0,
@@ -4729,6 +4727,7 @@
     "showcase": [
      "apps/showcase/src/ComponentPage.jsx",
      "apps/showcase/src/blocks/BlockPage.jsx",
+     "apps/showcase/src/pages/CliPage.jsx",
      "apps/showcase/src/pages/DarkMode.jsx",
      "apps/showcase/src/pages/Installation.jsx",
      "apps/showcase/src/pages/Skills.jsx",
@@ -8525,7 +8524,7 @@
    "users": {
     "packages": 0,
     "apps": 0,
-    "showcase": 10,
+    "showcase": 11,
     "outside": 1,
     "fxr": 0,
     "website": 0,
@@ -8544,6 +8543,7 @@
      "apps/showcase/src/SectionPage.jsx",
      "apps/showcase/src/StatesPage.jsx",
      "apps/showcase/src/blocks/BlockPage.jsx",
+     "apps/showcase/src/pages/CliPage.jsx",
      "apps/showcase/src/pages/DarkMode.jsx",
      "apps/showcase/src/pages/Figma.jsx",
      "apps/showcase/src/pages/Installation.jsx",
@@ -8827,7 +8827,7 @@
    "users": {
     "packages": 0,
     "apps": 0,
-    "showcase": 9,
+    "showcase": 10,
     "outside": 1,
     "fxr": 0,
     "website": 0,
@@ -8845,6 +8845,7 @@
      "apps/showcase/src/SectionPage.jsx",
      "apps/showcase/src/StatesPage.jsx",
      "apps/showcase/src/blocks/BlockPage.jsx",
+     "apps/showcase/src/pages/CliPage.jsx",
      "apps/showcase/src/pages/DarkMode.jsx",
      "apps/showcase/src/pages/Figma.jsx",
      "apps/showcase/src/pages/Installation.jsx",
@@ -11254,13 +11255,13 @@
     "packages": 1,
     "apps": 0,
     "showcase": 0,
-    "outside": 0,
+    "outside": 1,
     "fxr": 0,
     "website": 0,
     "atlas": 0,
     "hq": 0,
     "mirror": 0,
-    "monitor": 0,
+    "monitor": 1,
     "branding": 0
    },
    "usedBy": {
@@ -11270,7 +11271,11 @@
     ],
     "apps": [],
     "showcase": [],
-    "outside": {}
+    "outside": {
+     "monitor": [
+      "src/pages/StagePage.jsx"
+     ]
+    }
    },
    "lines": 30,
    "props": 3,
@@ -17520,7 +17525,7 @@
    "closest": [
     {
      "name": "Spark",
-     "share": 37
+     "share": 36
     }
    ],
    "verdict": {
@@ -22326,13 +22331,13 @@
     "packages": 0,
     "apps": 0,
     "showcase": 0,
-    "outside": 3,
+    "outside": 2,
     "fxr": 1,
     "website": 0,
     "atlas": 0,
     "hq": 0,
     "mirror": 0,
-    "monitor": 2,
+    "monitor": 1,
     "branding": 0
    },
    "usedBy": {
@@ -22345,8 +22350,7 @@
       "src/monitor/modules/display/SlitEchoModule.jsx"
      ],
      "monitor": [
-      "src/modules/display/SlitEchoModule.jsx",
-      "src/modules/display/SlitEchoOld.jsx"
+      "src/modules/display/SlitEchoModule.jsx"
      ]
     }
    },
@@ -31397,6 +31401,46 @@
    }
   },
   {
+   "id": "Refused",
+   "name": "Refused",
+   "package": "database-cli",
+   "tier": "",
+   "family": "Core",
+   "kind": "component",
+   "source": "packages/database-cli/src/open.js",
+   "sharesFile": [],
+   "master": null,
+   "file": null,
+   "users": {
+    "packages": 0,
+    "apps": 0,
+    "showcase": 0,
+    "outside": 0,
+    "fxr": 0,
+    "website": 0,
+    "atlas": 0,
+    "hq": 0,
+    "mirror": 0,
+    "monitor": 0,
+    "branding": 0
+   },
+   "usedBy": {
+    "sameFile": [],
+    "packages": [],
+    "apps": [],
+    "showcase": [],
+    "outside": {}
+   },
+   "lines": 163,
+   "props": 0,
+   "propNames": [],
+   "closest": [],
+   "verdict": {
+    "verdict": "no-drawing",
+    "reason": "an error class of kol-database-cli, nothing to draw"
+   }
+  },
+  {
    "id": "ResizableGroup",
    "name": "ResizableGroup",
    "package": "component",
@@ -34214,7 +34258,7 @@
    "users": {
     "packages": 0,
     "apps": 0,
-    "showcase": 2,
+    "showcase": 3,
     "outside": 0,
     "fxr": 0,
     "website": 0,
@@ -34230,7 +34274,8 @@
     "apps": [],
     "showcase": [
      "apps/showcase/src/Home.jsx",
-     "apps/showcase/src/blocks/BlockPage.jsx"
+     "apps/showcase/src/blocks/BlockPage.jsx",
+     "apps/showcase/src/pages/CliPage.jsx"
     ],
     "outside": {}
    },
@@ -35284,7 +35329,7 @@
    "closest": [
     {
      "name": "Meter",
-     "share": 37
+     "share": 36
     }
    ],
    "verdict": {
@@ -36755,7 +36800,7 @@
    "users": {
     "packages": 11,
     "apps": 5,
-    "showcase": 1,
+    "showcase": 2,
     "outside": 19,
     "fxr": 0,
     "website": 2,
@@ -36788,7 +36833,8 @@
      "apps/metric/src/demo7/Sections11.jsx"
     ],
     "showcase": [
-     "apps/showcase/src/ComponentPage.jsx"
+     "apps/showcase/src/ComponentPage.jsx",
+     "apps/showcase/src/pages/CliPage.jsx"
     ],
     "outside": {
      "website": [
@@ -37830,6 +37876,55 @@
     "builtins",
     "inputId",
     "linesClassName",
+    "className"
+   ],
+   "closest": [],
+   "verdict": {
+    "verdict": "no-drawing",
+    "reason": "The terminal"
+   }
+  },
+  {
+   "id": "TerminalWindow",
+   "name": "TerminalWindow",
+   "package": "terminal",
+   "tier": "",
+   "family": "Organisms",
+   "kind": "component",
+   "source": "packages/terminal/src/TerminalWindow.jsx",
+   "sharesFile": [],
+   "master": null,
+   "file": null,
+   "users": {
+    "packages": 0,
+    "apps": 1,
+    "showcase": 1,
+    "outside": 0,
+    "fxr": 0,
+    "website": 0,
+    "atlas": 0,
+    "hq": 0,
+    "mirror": 0,
+    "monitor": 0,
+    "branding": 0
+   },
+   "usedBy": {
+    "sameFile": [],
+    "packages": [],
+    "apps": [
+     "apps/pulse/src/App.jsx"
+    ],
+    "showcase": [
+     "apps/showcase/src/pages/CliPage.jsx"
+    ],
+    "outside": {}
+   },
+   "lines": 204,
+   "props": 4,
+   "propNames": [
+    "program",
+    "size",
+    "theme",
     "className"
    ],
    "closest": [],
@@ -46016,7 +46111,7 @@
    },
    "users": {
     "in": 1,
-    "out": 5
+    "out": 6
    }
   },
   {
@@ -46069,8 +46164,8 @@
     "linked": true
    },
    "users": {
-    "in": 27,
-    "out": 26
+    "in": 28,
+    "out": 25
    }
   },
   {
@@ -46483,7 +46578,7 @@
     "linked": true
    },
    "users": {
-    "in": 6,
+    "in": 7,
     "out": 2
    }
   },
@@ -48427,7 +48522,7 @@
     "linked": true
    },
    "users": {
-    "in": 2,
+    "in": 3,
     "out": 8
    }
   },
@@ -50245,7 +50340,7 @@
     "linked": true
    },
    "users": {
-    "in": 74,
+    "in": 75,
     "out": 93
    }
   },
@@ -50443,8 +50538,8 @@
     "linked": true
    },
    "users": {
-    "in": 5,
-    "out": 2
+    "in": 6,
+    "out": 1
    }
   },
   {
@@ -50821,7 +50916,7 @@
     "linked": true
    },
    "users": {
-    "in": 18,
+    "in": 19,
     "out": 37
    }
   },
@@ -54313,7 +54408,7 @@
     "linked": true
    },
    "users": {
-    "in": 0,
+    "in": 1,
     "out": 11
    }
   },
@@ -55303,8 +55398,8 @@
     "linked": true
    },
    "users": {
-    "in": 4,
-    "out": 20
+    "in": 5,
+    "out": 19
    }
   },
   {
@@ -55537,8 +55632,8 @@
     "linked": true
    },
    "users": {
-    "in": 7,
-    "out": 45
+    "in": 8,
+    "out": 44
    }
   },
   {
@@ -55915,7 +56010,7 @@
     "linked": true
    },
    "users": {
-    "in": 63,
+    "in": 64,
     "out": 46
    }
   },
@@ -57409,7 +57504,7 @@
     "linked": true
    },
    "users": {
-    "in": 19,
+    "in": 20,
     "out": 60
    }
   },
@@ -58741,8 +58836,8 @@
     "linked": true
    },
    "users": {
-    "in": 8,
-    "out": 19
+    "in": 9,
+    "out": 18
    }
   },
   {
@@ -60480,6 +60575,11 @@
   },
   {
    "pkg": "database",
+   "name": "SCOPES",
+   "file": "packages/database/src/core/keymap.js"
+  },
+  {
+   "pkg": "database",
    "name": "matches",
    "file": "packages/database/src/core/keymap.js"
   },
@@ -60500,6 +60600,11 @@
   },
   {
    "pkg": "database",
+   "name": "createSession",
+   "file": "packages/database/src/core/session.js"
+  },
+  {
+   "pkg": "database",
    "name": "openDatabase",
    "file": "packages/database/src/DatabaseWindow.jsx"
   },
@@ -60517,6 +60622,31 @@
    "pkg": "database",
    "name": "useDatabase",
    "file": "packages/database/src/useDatabase.js"
+  },
+  {
+   "pkg": "database-cli",
+   "name": "FLAGS",
+   "file": "packages/database-cli/src/program.js"
+  },
+  {
+   "pkg": "database-cli",
+   "name": "KEYS",
+   "file": "packages/database-cli/src/program.js"
+  },
+  {
+   "pkg": "database-cli",
+   "name": "database",
+   "file": "packages/database-cli/src/program.js"
+  },
+  {
+   "pkg": "database-cli",
+   "name": "MAX_READ",
+   "file": "packages/database-cli/src/open.js"
+  },
+  {
+   "pkg": "database-cli",
+   "name": "openFile",
+   "file": "packages/database-cli/src/open.js"
   },
   {
    "pkg": "folio",
@@ -61462,6 +61592,21 @@
    "pkg": "pulse",
    "name": "run",
    "file": "packages/pulse/src/run.js"
+  },
+  {
+   "pkg": "pulse",
+   "name": "pulse",
+   "file": "packages/pulse/src/program.js"
+  },
+  {
+   "pkg": "pulse",
+   "name": "KEYS",
+   "file": "packages/pulse/src/program.js"
+  },
+  {
+   "pkg": "pulse",
+   "name": "FLAGS",
+   "file": "packages/pulse/src/program.js"
   },
   {
    "pkg": "search",

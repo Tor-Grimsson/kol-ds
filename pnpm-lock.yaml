@@ -346,6 +346,40 @@ importers:
         specifier: ^8.0.10
         version: 8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1)
 
+  apps/pulse:
+    dependencies:
+      '@kolkrabbi/kol-brand':
+        specifier: 0.4.0
+        version: 0.4.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+      '@kolkrabbi/kol-pulse':
+        specifier: workspace:*
+        version: link:../../packages/pulse
+      '@kolkrabbi/kol-terminal':
+        specifier: workspace:*
+        version: link:../../packages/terminal
+      '@kolkrabbi/kol-theme':
+        specifier: workspace:*
+        version: link:../../packages/theme
+      '@tailwindcss/vite':
+        specifier: ^4.2.4
+        version: 4.3.1(vite@8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1))
+      react:
+        specifier: ^19.2.0
+        version: 19.2.7
+      react-dom:
+        specifier: ^19.2.0
+        version: 19.2.7(react@19.2.7)
+      tailwindcss:
+        specifier: ^4.2.4
+        version: 4.3.1
+    devDependencies:
+      '@vitejs/plugin-react':
+        specifier: ^6.0.1
+        version: 6.0.2(vite@8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1))
+      vite:
+        specifier: ^8.0.10
+        version: 8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1)
+
   apps/showcase:
     dependencies:
       '@kolkrabbi/kol-component':
@@ -360,6 +394,9 @@ importers:
       '@kolkrabbi/kol-database':
         specifier: workspace:*
         version: link:../../packages/database
+      '@kolkrabbi/kol-database-cli':
+        specifier: workspace:*
+        version: link:../../packages/database-cli
       '@kolkrabbi/kol-framework':
         specifier: workspace:*
         version: link:../../packages/framework
@@ -375,6 +412,9 @@ importers:
       '@kolkrabbi/kol-markdown':
         specifier: workspace:*
         version: link:../../packages/markdown
+      '@kolkrabbi/kol-pulse':
+        specifier: workspace:*
+        version: link:../../packages/pulse
       '@kolkrabbi/kol-search':
         specifier: workspace:*
         version: link:../../packages/search
@@ -560,6 +600,18 @@ importers:
       '@kolkrabbi/kol-theme':
         specifier: workspace:^
         version: link:../theme
+
+  packages/database-cli:
+    dependencies:
+      '@kolkrabbi/kol-database':
+        specifier: workspace:^
+        version: link:../database
+      '@kolkrabbi/kol-search':
+        specifier: workspace:^
+        version: link:../search
+      '@kolkrabbi/kol-terminal':
+        specifier: workspace:^
+        version: link:../terminal
 
   packages/folio:
     dependencies:
@@ -1463,6 +1515,20 @@ packages:
 
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
+
+  '@kolkrabbi/kol-brand-template@0.6.0':
+    resolution: {integrity: sha512-lVUlY/PUsxHA8IluseE0bDr0tdr52GN7pKJ9AOv/tllbSoNTMFyIISgZhbc7+Rswg4twwZa2qRaWVvO4TBexjQ==}
+
+  '@kolkrabbi/kol-brand@0.4.0':
+    resolution: {integrity: sha512-myYenysh2kZUpFQdJ69lwdSQAD0GbrPUrcRqN0i+RG/vVqFhRmCH2f0UPSq4LCninH9Ika5Jr2h+dYM4DSICrA==}
+    peerDependencies:
+      react: ^18.3.0 || ^19.0.0
+      react-dom: ^18.3.0 || ^19.0.0
+    peerDependenciesMeta:
+      react:
+        optional: true
+      react-dom:
+        optional: true
 
   '@kolkrabbi/kol-identity@0.1.0':
     resolution: {integrity: sha512-8Y3nu94HNkAct711Y8Ma3FH/9Y3OEdIZKWuEpwgS6goNwo0ZJecYLADbJfl7dQBShj0CSAZIueBMRpYvqoWpXw==}
@@ -4254,6 +4320,15 @@ snapshots:
     dependencies:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.5.5
+
+  '@kolkrabbi/kol-brand-template@0.6.0': {}
+
+  '@kolkrabbi/kol-brand@0.4.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7)':
+    dependencies:
+      '@kolkrabbi/kol-brand-template': 0.6.0
+    optionalDependencies:
+      react: 19.2.7
+      react-dom: 19.2.7(react@19.2.7)
 
   '@kolkrabbi/kol-identity@0.1.0(react@19.2.7)':
     dependencies:

@@ -5,4 +5,5 @@ export { NO_TABS, openTab, closeTab, patchTab, keepFilter, activeTab, tableTab, 
 export { createKept } from './kept.js'
 export { completionsOf, opensList } from './complete.js'
 export { matchRows } from './search.js'
-export { KEYMAP, matches, keyFor, keyRows, keySections } from './keymap.js'
+export { KEYMAP, SCOPES, matches, keyFor, keyRows, keySections } from './keymap.js'
+export { createSession } from './session.js'

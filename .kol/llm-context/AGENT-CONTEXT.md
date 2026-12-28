@@ -24,7 +24,11 @@ KOL Figma pages follow `~/.claude/skills/kol-figma/PAGE-SETUP.md` (the kol-figma
 
 **Figma, his ruling 2026-12-09:** grab from fxr's Figma file `fxr--kol` (`uaSKxmR49yOgWg9c3fTwpi`), do not draw from scratch; correct against the code. Open from that session: empty Media states, the Folio landing, the variable and component sync since 12-05 (`session-log/2026-12-09-figma-media-folio-workshop.md`). LAW: dropping checks never drops a law; a brief holds only what was talked about.
 
-## Current state (2026-12-28: chess left, new side rail, old showcase retired; all published)
+## Current state (2026-12-28, later: the CLI tab; published)
+
+`plan-2026-12-28-cli-tab.md` is BUILT and published: the showcase's CLI tab runs Pulse and the database viewer in `TerminalWindow`; `apps/pulse` (pulse.kolkrabbi.io) lives here; new package `packages/database-cli`. Published: kol-theme 0.310.1, kol-terminal 0.7.0, kol-database 0.3.0, kol-pulse 0.2.0, kol-database-cli 0.1.0. `validate:render` was not rerun after two entries were added to its allowed lists, and the live sites change once this work is on GitHub. Log: `session-log/2026-12-28-cli-tab-pulse-moved-database-cli.md`.
+
+## Before that (2026-12-28: chess left, new side rail, old showcase retired; all published)
 
 `plan-2026-12-27-next-chess-move-side-rail-folders.md` is BUILT. Chess lives in `~/dev/projects/kol-chess` with its parts as its own source; kol-chess ended at 0.23.0 and must not come back as a KOL package. The workbench, `apps/tools` and the old root `showcase/` are retired (`_local/retired/384` to `391`); the data scripts read is in `scripts/data/`. Apps are stations: showcase, layouts (frames, `/tools`, `/views`), folio (Chassis, with a Docs slot), docs (`pnpm docs:dev`), media, metric. The app rail is 256 open, 48 folded, with `groups`, `account`, `defaultOpen`. Published: kol-theme 0.310.0, kol-component 0.470.0, kol-shell 0.186.0, kol-framework 0.95.0, kol-database 0.2.1, kol-folio 0.20.0. No middot in prose: the gate `no-middots` is back. Queue: `ShowcaseCliTab`, on his word. Log: `session-log/2026-12-28-chess-leaves-side-rail-old-showcase-retired.md`.
 
@@ -39,11 +43,6 @@ Sixteen packages published 2026-12-27 (kol-theme 0.309.0, kol-component 0.468.0,
 ## Current state (2026-12-27 — third pass and Monitor's tickets published; colours are their own switch)
 
 Published 2026-12-27: kol-theme 0.308.0, kol-component 0.467.0, kol-shell 0.183.0, kol-framework 0.93.0, kol-hardware 0.17.0, kol-chess 0.22.0, kol-terminal 0.6.0, kol-folio 0.19.2 (theme, hardware, terminal breaking: Bezel gone, the terminal home draws no picture by default). Colours are `data-theme-colors` and `useColors`, apart from the style word; a focus ring shows only once Tab is pressed; an app composes a Rail's sections as children; keys open in `CommandOverlay mode="shortcuts"`. `pnpm validate` is 58 of 58; `pnpm validate:render` is green in source but was not rerun in full after the last theme edits (run it app by app). The queue holds one ticket, `ShowcaseCliTab`, for a later session. How he wants answers: yes or no, short, no questions he already answered, start work he implied. Log: `session-log/2026-12-27-chess-third-pass-monitor-tickets-two-releases.md`.
-
-## Current state (2026-12-26 — chess second pass built; a rail opens at 380 at most)
-
-plan-2026-12-25-chess-second-pass is built in full and measured in dark; nothing is published and `pnpm validate` has not run (his yes). His ruling the same day: a rail opens at 380 at most, what needs more room is a window, so the database, the terminal and the table's record view are windows, and `pnpm validate:rail-width` is gate 57. How he wants answers: yes or no first, one logical suggestion stated as a decision, never a question or a list of leftovers after "done". Pictures for him: `_local/screenshots/916` to `926`. Next: his look, the gates, publish; then `plan-2026-12-26-blocks-toolbar.md`. Inbox: `CoreLacksAppAndUiType`. Log: `session-log/2026-12-26-chess-second-pass-and-rail-max.md`.
-
 
 ## Repo standup (2026-06-15)
 

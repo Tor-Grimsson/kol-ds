@@ -8,6 +8,7 @@ parts:
   - TerminalRail
   - TerminalHome
   - TerminalEditor
+  - TerminalWindow
   - Box
   - Tabs
   - KeyBar

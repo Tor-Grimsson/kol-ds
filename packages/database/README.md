@@ -99,7 +99,8 @@ A column's prefix is its name in small letters, with `_` for what a prefix canno
 
 | Layer | Holds |
 |---|---|
-| `@kolkrabbi/kol-database/core` | Plain JS over kol-search, runs in node: the query edits, the grid's rows and cells, the tab list, the key map, completion and search rows, the kept lists |
+| `@kolkrabbi/kol-database/core` | Plain JS over kol-search, runs in node: the query edits, the grid's rows and cells, the tab list, the key map, completion and search rows, the kept lists, and `createSession`, the viewer's state |
+| `@kolkrabbi/kol-database/sample` | A small adapter over boats and trips, for an example |
 | Views | `DatabaseSchema`, `DatabaseTabs`, `DatabaseEditor`, `DatabaseGrid`, `DatabasePeek`, `DatabaseHelp`, `DatabaseSearch` |
 | Frames | `DatabaseCanvas`, `DatabaseScreen`, `DatabaseWindow` |
 

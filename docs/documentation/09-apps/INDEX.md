@@ -16,6 +16,7 @@ related:
   - "[[../10-products/02-chassis/01-overview|Chassis overview]]"
   - "[[06-monitor/INDEX|Monitor]]"
   - "[[07-showcase/INDEX|Showcase]]"
+  - "[[08-pulse/INDEX|Pulse page]]"
   - "[[../10-products/08-docs/01-overview|Docs overview]]"
   - "[[../../operations/07-apps-tier/01-tier-rules|Tier rules]]"
 ---
@@ -34,6 +35,7 @@ An app here is a local dev station: the place where a part is tested as it is re
 | `apps/folio` | The [[../04-compositions/29-chassis\|Chassis]], through [[01-folio/INDEX\|Folio]], with Docs as one of its places | `pnpm folio` | 5217 | Folio: kol-website, kol-fxr (the writer). The Chassis: kol-fxr, kol-chess, kol-monitor. Docs in it: kol-chess |
 | `apps/metric` | The dashboards: [[03-dashboard/01-building-one\|Building one]] | `pnpm metric` | 5173 | kol-website, kol-chess |
 | `apps/docs` | Docs by itself, `ReaderPage` with `DocsRail`: [[../04-compositions/27-docs-set\|Docs set]] | `pnpm docs:dev` | 5220 | None yet |
+| `apps/pulse` | The page at pulse.kolkrabbi.io, with Pulse running in it: [[08-pulse/01-pulse\|Pulse app]] | `pnpm pulse` | 5199 | It is the site itself |
 
 A port that is taken moves to the next free one; the command prints it. The folders ending in `-fixture` hold made-up data for the stations and do not run. How an app is wired is on [[../../operations/07-apps-tier/01-tier-rules|Tier rules]].
 
@@ -57,6 +59,7 @@ Every app that stands in the [[../04-compositions/29-chassis|Chassis]], a page f
 | Media | none | [[04-media/01-media-library\|Media library]] |
 | Tools | none | [[05-tools/01-tool-pages\|Tool pages]] |
 | Showcase | none | [[07-showcase/01-showcase\|Showcase app]] |
+| Pulse | none | [[08-pulse/01-pulse\|Pulse app]] |
 | Monitor | Home, Library, Create, Rack, Stage, Field, Media, Settings | [[06-monitor/01-monitor\|Monitor app]] |
 
 Places are the tiles of the app's switcher, as it writes them. `pnpm validate` reads the switchers and fails on a tile with no row here.

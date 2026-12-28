@@ -44,7 +44,8 @@ UI packages, an engine tier and a clients tier. Every content/domain system that
 | | `@kolkrabbi/kol-content` | CMS: `/stack` (blog) + `/work` (portfolio) |
 | | `@kolkrabbi/kol-terminal` | the terminal: a line reader core (`./core`, plain JS: parse, shell, filters, fs, history, keymap) and `TerminalRail`, the shell in a window any app hosts with its own programs and mounts (a window since 2026-12-26, a rail opens at 380 at most); kol-website's Option+L terminal is its first consumer |
 | | `@kolkrabbi/kol-database` | a database viewer any app hosts: a core (`./core`, plain JS: the query edits, the grid, the tabs, the keys), views and two frames, `DatabaseScreen` and `DatabaseWindow`; the host hands it an adapter, it holds no engine; the chess app is its first consumer |
-| | `@kolkrabbi/kol-pulse` | a site's live visitors and deploys as a terminal dashboard (`npx @kolkrabbi/kol-pulse`), Node only, on kol-terminal's `/cells` and `/figlet` |
+| | `@kolkrabbi/kol-pulse` | a site's live visitors and deploys as a terminal dashboard (`npx @kolkrabbi/kol-pulse`), on kol-terminal's program parts; `./program` runs on a page too |
+| | `@kolkrabbi/kol-database-cli` | the database viewer in a terminal (`npx @kolkrabbi/kol-database-cli shop.db`), on kol-database's core and kol-terminal's program parts; `./program` runs on a page too |
 | **Engines** (plain JS) | `@kolkrabbi/kol-markdown` | markdown parser, frontmatter read + round-trip, inventory, tag counts: proved in `apps/layouts` (`/tools/markdown`) |
 | | `@kolkrabbi/kol-search` | query language, ranking with reasons, disjunctive facets: proved in `apps/layouts` (`/tools/search`) |
 | | `@kolkrabbi/kol-growth` | the growing line (differential growth into any shape), its seeded rng and shape sources; kol-component's `GrowthLineStage` draws it: proved in `apps/layouts` (`/tools/growth`) |

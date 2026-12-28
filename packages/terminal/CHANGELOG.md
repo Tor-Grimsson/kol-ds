@@ -1,5 +1,10 @@
 # @kolkrabbi/kol-terminal
 
+## 0.7.0: 2026-12-28
+
+- `TerminalWindow`: a terminal program running on a page, with stop, run and three sizes.
+- `./screen`, `./keys` and `./run`: what a program draws with, the key names, and running it in a real terminal.
+
 ## 0.6.1: 2026-12-27
 
 - `ref` and `note` read a card's title with a pattern in place of a built one. Nothing they print changes.

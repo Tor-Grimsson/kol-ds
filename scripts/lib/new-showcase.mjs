@@ -118,6 +118,7 @@ const off = (names, why) => Object.fromEntries(names.split(/\s+/).filter(Boolean
 /** Parts deliberately not on the new showcase, each with its reason. */
 export const OFF_SHOWCASE = {
   ...off('BadKey', 'kol-pulse: the error a refused key throws; a terminal program, nothing to draw'),
+  ...off('Refused', 'kol-database-cli: the error a file or a query it will not take throws; a terminal program, nothing to draw'),
   ...off('RailGrip', 'kol-terminal\'s grip for a host\'s own command line rail; kol-website\'s rail draws it'),
   ...off('A4Pages', 'a print part: content over A4 sheets, drawn by Folio\'s Resume and kol-branding\'s kit preview'),
   ...off(`ConstructionForm ConstructionFrameLine ConstructionAnchor ConstructionDimension ConstructionUnitBlock

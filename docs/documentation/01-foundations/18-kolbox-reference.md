@@ -101,7 +101,7 @@ A dimmed row is the muted ink, never opacity: Tune and Morph in Effects + are `#
 
 ## Type roles
 
-Every Kolbox text is Inter. Mono appears in fxr only where it is a defect (the Media window's count
+Every Kolbox text is Inter but the display sizes (`kol-sans-display-*`) and the wordmark, which are TG Rot Condensed. Mono appears in fxr only where it is a defect (the Media window's count
 line, P23) or a file key. Ordered so each reads below the one above; this is the map W6 reads.
 
 | # | Role | fxr | Read on | KOL variable | Media |

@@ -1,4 +1,5 @@
 export { TerminalRail, toggleTerminal, runInTerminal } from './TerminalRail.jsx'
+export { TerminalWindow } from './TerminalWindow.jsx'
 export { RailGrip, useRailWidth } from './grip.jsx'
 export { TerminalEditor } from './views.jsx'
 export { TerminalHome, HOME_LAYOUTS } from './home.jsx'

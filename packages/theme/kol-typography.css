@@ -210,7 +210,6 @@
 
 :is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) {
   --kol-font-family-sans-set: var(--kol-font-family-sans);
-  --kol-font-family-sans-condensed: var(--kol-font-family-sans);
   --kol-font-family-sans-semicondensed: var(--kol-font-family-sans);
   --kol-font-family-sans-semiexpanded: var(--kol-font-family-sans);
   --kol-font-family-sans-expanded: var(--kol-font-family-sans);

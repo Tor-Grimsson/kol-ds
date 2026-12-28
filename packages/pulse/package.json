@@ -1,12 +1,14 @@
 {
   "name": "@kolkrabbi/kol-pulse",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Live visitors and deploys as a terminal dashboard",
   "license": "MIT",
   "type": "module",
   "main": "./src/index.js",
   "exports": {
-    ".": "./src/index.js"
+    ".": "./src/index.js",
+    "./program": "./src/program.js",
+    "./draw": "./src/draw.js"
   },
   "bin": {
     "kol-pulse": "./bin/kol-pulse.mjs"

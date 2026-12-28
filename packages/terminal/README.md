@@ -219,6 +219,28 @@ Seven themes ship as `data-terminal-theme` (`THEMES`); `kol` is the block above,
 
 Type is `--kol-font-family-mono` at 13px.
 
+## Programs that draw their own screen
+
+A program written once for a terminal and a page: `{ title, about, keys, start({ cols, rows, draw, exit }) }`.
+
+| Field | What |
+|---|---|
+| `title`, `about` | Its name, and one sentence for a screen reader |
+| `keys` | `[{ key, label, about, touch }]`; one with `touch` is a button under the window on a phone |
+| `draw(frame, { typing })` | Shows a frame of ANSI text, one line a row. `typing` brings a phone's keyboard |
+| `exit(code, error)` | Ends it |
+| `start` answers with | `key(name)`, `paste(text)`, `click(col, row)`, `resize(cols, rows)`, `pause()`, `resume()`, `stop()`; all but `stop` may be left out |
+
+Keys arrive as `up`, `enter`, `esc`, `tab`, `ctrl+s`, `alt+z`, `f1`, or the character.
+
+| Import | What |
+|---|---|
+| `@kolkrabbi/kol-terminal/screen` | `screen(w, h)` with `put`, `box` and `toString`, the colours `C`, `fit`, `cellsOf`, `parseFrame`. Plain JS |
+| `@kolkrabbi/kol-terminal/run` | `run(program)`: Node only. It puts the terminal back on quit, Ctrl+C and a crash |
+| `TerminalWindow` | `program`, `size` (`s`, `m`, `l`), `theme`, `className`. Make `program` outside the component |
+
+The window starts when it is scrolled into view, takes keys once it is clicked, and gives them back on Ctrl+] or a click outside.
+
 ## Home screen and TUI parts
 
 `TerminalHome` is the screen the terminal opens on; its parts are exported for a host's own programs: `Box` (a panel, the title in its border), `Tabs`, `KeyBar`, `Facts`, `Actions`, `TuiTable` (one lit row), `Meter`, `Spark` (a braille line, `brailleLines`), `Banner` (figlet letters, full and half blocks drawn as solid cells, sized to its box, `shadow` `drop`, `hatch` or `shade`), `Art` (text art in the accent, sized to its box). `Banner under={text}` puts the word over text art the way a terminal must: one grid, the letters and shadow cutting their shape out of the picture (`composeUnder`); `cellsText` and `cellsAnsi` turn cells into a text or ANSI file. `node scripts/export-home-art.mjs <folder>` writes the banner, the octopus and the home screen as `.txt` and `.ans` files. Fonts: `FONTS`, `figletLines(text, font)`; `TG Gullhamrar` (12 rows), `TG Gullhamrar 8` and `TG Gullhamrar 16` are his typeface in blocks, made with `python3 scripts/figlet-from-font.py <font.otf> <name> <rows> <out.js>` (needs Pillow), which turns any font into a figlet font.

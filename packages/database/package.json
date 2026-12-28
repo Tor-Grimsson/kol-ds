@@ -1,6 +1,6 @@
 {
   "name": "@kolkrabbi/kol-database",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "private": false,
   "description": "A database viewer any app hosts",
   "license": "MIT",
@@ -13,7 +13,8 @@
   },
   "exports": {
     ".": "./src/index.js",
-    "./core": "./src/core/index.js"
+    "./core": "./src/core/index.js",
+    "./sample": "./src/core/sample.js"
   },
   "dependencies": {
     "@codemirror/autocomplete": "^6.20.4",
@@ -27,6 +28,23 @@
     "@kolkrabbi/kol-theme": ">=0.307.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@kolkrabbi/kol-component": {
+      "optional": true
+    },
+    "@kolkrabbi/kol-icons": {
+      "optional": true
+    },
+    "@kolkrabbi/kol-theme": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@kolkrabbi/kol-component": "workspace:^",

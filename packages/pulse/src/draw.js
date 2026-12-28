@@ -1,6 +1,8 @@
+import { C, screen } from '@kolkrabbi/kol-terminal/screen'
+
+export { C, screen }
+
 const TICKS = '▁▂▃▄▅▆▇█'
-const E = (c) => `\x1b[${c}m`
-export const C = { y: '33', g: '32', b: '34', r: '31', dim: '90', bold: '1', off: '0' }
 
 /** A sparkline of the last `width` values. */
 export function spark(values, width) {
@@ -22,34 +24,6 @@ export function change(week = {}) {
   if (!before) return 'new'
   const p = Math.round((((week.visitors || 0) - before) / before) * 100)
   return `${p >= 0 ? '+' : ''}${p}%`
-}
-
-/**
- * A screen of W×H cells. `put` writes text clipped to the screen and to `room`; `toString` gives the frame as ANSI.
- * @param {number} W
- * @param {number} H
- */
-export function screen(W, H) {
-  const rows = Array.from({ length: H }, () => Array.from({ length: W }, () => ({ ch: ' ', a: '' })))
-  const put = (y, x, s, a = '', room = W - x - 1) => {
-    if (y < 0 || y >= H) return
-    ;[...String(s)].slice(0, Math.max(0, room)).forEach((ch, i) => { if (x + i >= 0 && x + i < W) rows[y][x + i] = { ch, a } })
-  }
-  const raw = (y, x, line) => { if (y >= 0 && y < H) rows[y][x] = { ch: line, a: 'raw' } }
-  const box = (y, x, h, w, title) => {
-    if (h < 2 || w < 4) return
-    put(y, x, '┌' + '─'.repeat(w - 2) + '┐', C.dim, w)
-    for (let i = 1; i < h - 1; i++) { put(y + i, x, '│', C.dim, 1); put(y + i, x + w - 1, '│', C.dim, 1) }
-    put(y + h - 1, x, '└' + '─'.repeat(w - 2) + '┘', C.dim, w)
-    put(y, x + 2, ` ${title} `, C.bold, w - 4)
-  }
-  const toString = () => rows.map((r) => {
-    if (r[0]?.a === 'raw') return r[0].ch
-    let out = '', cur = null
-    for (const c of r) { if (c.a !== cur) { out += E(0) + (c.a ? E(c.a) : ''); cur = c.a } out += c.ch }
-    return out.replace(/\s+$/, '') + E(0)
-  }).join('\n')
-  return { W, H, put, raw, box, toString }
 }
 
 /**

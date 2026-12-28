@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+@import "@kolkrabbi/kol-theme/kol-base-tokens.css" layer(components);
+@import "@kolkrabbi/kol-brand/kol-color-ramps.css" layer(components);
+@import "@kolkrabbi/kol-theme/kol-color-bases.css" layer(components);
+@import "@kolkrabbi/kol-theme/kol-color.css" layer(components);
+@import "@kolkrabbi/kol-theme/kol-opacity.css" layer(components);
+@import "@kolkrabbi/kol-theme/kol-opaque.css" layer(components);
+@import "@kolkrabbi/kol-theme/kol-inverse-aliases.css" layer(components);
+@import "@kolkrabbi/kol-theme/kol-type-ramp.css" layer(components);
+@import "@kolkrabbi/kol-theme/kol-typography.css" layer(components);
+@import "@kolkrabbi/kol-theme/kol-typography-mono.css" layer(components);
+@import "@kolkrabbi/kol-theme/kol-typography-modes.css" layer(components);
+@import "@kolkrabbi/kol-theme/kol-type-mono-classes.css" layer(components);
+@import "@kolkrabbi/kol-theme/kol-type-sans-classes.css" layer(components);
+@import "@kolkrabbi/kol-theme/kol-type-roles.css" layer(components);
+@import "@kolkrabbi/kol-theme/kol-design-tokens.css" layer(components);
+@import "@kolkrabbi/kol-brand/kol-brand-color.css";

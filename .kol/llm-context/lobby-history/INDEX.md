@@ -28,6 +28,7 @@ Newest first, as they stood in the ledger. 39 tickets in `done/` never had a row
 |---|---|---|---|---|---|
 | 🟢 | [DocsArticleRailsControlled](done/DocsArticleRailsControlled.md) | **kol-monitor**: `DocsArticle`: the app holds its rails and its folders | 2026-12-28 | 2026-12-28 | `closed` 2026-12-28, kol-shell 0.186.0 |
 | 🟢 | [FileTableColumnsAsData](done/FileTableColumnsAsData.md) | **kol-monitor**: `FileTable`: its columns as data, and Active in file drawn | 2026-12-28 | 2026-12-28 | `closed` 2026-12-28, kol-component 0.470.0 |
+| 🟢 | [ShowcaseCliTab](done/ShowcaseCliTab.md) | A CLI tab in the showcase, holding Pulse and a shell version of the database viewer | 2026-12-27 | 2026-12-28 | 🟢 `closed`, kol-database-cli 0.1.0, kol-terminal 0.7.0 |
 | 🟢 | [FloatingResizeFromEdges](done/FloatingResizeFromEdges.md) | **kol-monitor**: a floating frame resizes from any edge or corner, with no grip | 2026-12-28 | 2026-12-28 | `closed` 2026-12-28, kol-component 0.470.0, kol-shell 0.186.0 |
 | 🟢 | [RailSwitcherFocusRingClipped](done/RailSwitcherFocusRingClipped.md) | **kol-monitor** — `RailSwitcher`'s focus ring was cut at the sides | 2026-12-27 | 2026-12-27 | `closed` 2026-12-27 — kol-component 0.467.0, kol-framework 0.93.0, kol-shell 0.183.0 |
 | 🟢 | [RailRackWithoutView](done/RailRackWithoutView.md) | **kol-monitor** — an app sets which sections its Rails hold | 2026-12-27 | 2026-12-27 | `closed` 2026-12-27 — kol-component 0.467.0 |

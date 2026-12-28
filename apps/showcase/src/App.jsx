@@ -9,6 +9,7 @@ import Shell from './Shell.jsx'
 import StatesPage from './StatesPage.jsx'
 import BlockPage from './blocks/BlockPage.jsx'
 import BlockView from './blocks/BlockView.jsx'
+import CliPage from './pages/CliPage.jsx'
 import DarkMode from './pages/DarkMode.jsx'
 import Figma from './pages/Figma.jsx'
 import IconsPage from './pages/IconsPage.jsx'
@@ -33,7 +34,7 @@ export default function App() {
           return <Route key={s.id} path={s.path} element={Landing ? <Landing /> : <SectionPage key={s.id} section={s} />} />
         })}
         {SECTIONS.flatMap((s) => [...pagesIn(s), ...laterIn(s)].map(({ name }) => {
-          const Page = s.components ? ComponentPage : s.id === 'blocks' ? BlockPage : OWN[name] ?? EmptyPage
+          const Page = s.components ? ComponentPage : s.id === 'blocks' ? BlockPage : s.id === 'cli' ? CliPage : OWN[name] ?? EmptyPage
           return <Route key={s.id + name} path={hrefOf(s, name)} element={<Page key={name} name={name} />} />
         }))}
         <Route path="*" element={<Navigate to="/" replace />} />

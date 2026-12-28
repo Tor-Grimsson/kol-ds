@@ -1,0 +1,48 @@
+{
+  "name": "@kolkrabbi/kol-database-cli",
+  "version": "0.1.0",
+  "description": "A database viewer in the terminal",
+  "license": "MIT",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./program": "./src/program.js"
+  },
+  "bin": {
+    "kol-database": "./bin/kol-database.mjs"
+  },
+  "files": [
+    "src",
+    "bin",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "test": "node src/program.check.mjs && node src/open.check.mjs",
+    "prepublishOnly": "node ../../scripts/validate-all.mjs"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "@kolkrabbi/kol-database": "workspace:^",
+    "@kolkrabbi/kol-search": "workspace:^",
+    "@kolkrabbi/kol-terminal": "workspace:^"
+  },
+  "keywords": [
+    "kol",
+    "kolkrabbi",
+    "terminal",
+    "database",
+    "sql"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Tor-Grimsson/kol-ds-ui.git",
+    "directory": "packages/database-cli"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

@@ -83,7 +83,7 @@ const ROUTES = {
   fixtures: ['#media/buckets', '#media/files', '#workshop/docs', '#workshop/components', '#voyager/files', '#voyager/brand', '#voyager/business'],
   showcase: [
     '', 'docs', 'docs/installation', 'docs/dark-mode', 'docs/states', 'docs/skills', 'docs/figma', 'components', 'components/button', 'components/table', 'components/rail',
-    'components/tabs-document', 'components/phone-screen', 'blocks', 'blocks/database', 'view/database', 'charts', 'charts/chart', 'theme', 'type',
+    'components/tabs-document', 'components/phone-screen', 'blocks', 'blocks/database', 'view/database', 'charts', 'charts/chart', 'cli', 'cli/pulse', 'cli/database', 'theme', 'type',
   ],
 }
 
@@ -95,6 +95,7 @@ const PAINT_SKIP = [
 const MONO = [
   ['code, pre, kbd, samp, .cm-editor, .cm-editor *', 'code'],
   ['.kol-codeblock *', "a code block's header, with the file's name, is part of the block and in its face (kol-components-molecules.css .kol-codeblock)"],
+  ['.kol-terminal *', 'the terminal is mono in both Styles, its head and buttons too (kol-terminal.css .kol-terminal, 10-products/06-terminal/03-look.md)'],
   ['[data-markdown] th', "a written page's table head is mono in both Styles (kol-markdown.css --kol-md-th-font, 04-compositions/27-docs-set.md Text style)"],
 ]
 
@@ -105,6 +106,7 @@ const FACE_SKIP = [
 const ALLOWED = [
   { match: /R5 paint: <span\.kol-badge\.kol-badge-(error|info|success|warning)>.* text /, why: "a status badge's ink is its status colour mixed 70% with the page's ink, written so in the theme (kol-components-molecules.css .kol-badge-*, 03-components/01-inventory.md Badge); R5 knows a token, not a mix of two" },
   { match: /R5 paint: <span\.token/, why: "CodeBlock (kol-component) colours its syntax with react-syntax-highlighter's oneDark, a third-party theme. KOL has no syntax colours yet; that set is a design ruling (plan-2026-12-13-checks-that-see W2.3)" },
+  { app: 'pulse', match: /R4 face: .* is set in "TG Rot Mono"$/, why: 'pulse.kolkrabbi.io is a page in the terminal\'s mono, with the style word classic in its index.html, moved here unchanged from kol-website (09-apps/08-pulse/01-pulse.md)' },
   { app: 'metric', match: /R4 face: <span> "[↗↘] /, why: "DeltaBadge variant=\"canvas\" (kol-dashboards) has no face of its own and falls to the browser's sans. Fix owed: a kol-theme rule for it (ARCHITECTURE 5: type in its own rule, not a utility on the element), with the face and size ruled (plan-2026-12-13-checks-that-see W2.2)" },
   { app: 'metric', match: /R5 paint: <span\.w-2\.5\.h-2\.5> background /, why: "the chart's series swatches: a data palette mixed per series, not chrome. Whether chart series take tokens is a ruling (plan-2026-12-13-checks-that-see W2.3)" },
   { app: 'showcase', vp: 'desktop', match: /components\/button .*R1 row height: 24=24 · 28=28 · 32=32 · 40=40$/, why: "Button's sizes example shows the four sizes side by side, each labelled with its height (apps/showcase examples/button)" },

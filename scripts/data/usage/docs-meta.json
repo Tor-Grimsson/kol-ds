@@ -447,6 +447,10 @@
       "IconLoader"
     ]
   },
+  "FloatingEdges": {
+    "typeClasses": [],
+    "composes": []
+  },
   "FieldPair": {
     "typeClasses": [],
     "composes": [
@@ -532,6 +536,10 @@
     ]
   },
   "SliderStops": {
+    "typeClasses": [],
+    "composes": []
+  },
+  "FLOATING_HANDLES": {
     "typeClasses": [],
     "composes": []
   },

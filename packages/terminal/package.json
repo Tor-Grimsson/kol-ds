@@ -1,13 +1,13 @@
 {
   "name": "@kolkrabbi/kol-terminal",
-  "version": "0.6.1",
+  "version": "0.7.0",
   "description": "A shell any KOL app can host",
   "license": "MIT",
   "type": "module",
   "main": "./src/index.js",
   "module": "./src/index.js",
   "scripts": {
-    "test": "node src/core/shell.check.mjs && node src/programs/builtins.check.mjs && node src/programs/games/games.check.mjs && node src/programs/art/art.check.mjs && node src/programs/desk.check.mjs && node src/core/width.check.mjs",
+    "test": "node src/core/shell.check.mjs && node src/programs/builtins.check.mjs && node src/programs/games/games.check.mjs && node src/programs/art/art.check.mjs && node src/programs/desk.check.mjs && node src/core/width.check.mjs && node src/screen.check.mjs",
     "prepublishOnly": "node ../../scripts/validate-all.mjs"
   },
   "exports": {
@@ -15,6 +15,9 @@
     "./core": "./src/core/index.js",
     "./cells": "./src/cells.js",
     "./figlet": "./src/figlet.js",
+    "./screen": "./src/screen.js",
+    "./keys": "./src/keys.js",
+    "./run": "./src/run.js",
     "./kol-terminal.css": "./kol-terminal.css"
   },
   "peerDependencies": {

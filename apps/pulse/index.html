@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-theme-variant="classic">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/pulse/favicon.svg" />
+    <link rel="apple-touch-icon" href="/pulse/apple-touch-icon-dark.png" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FAFAFA" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121215" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>pulse</title>
+    <meta name="description" content="A site's visitors and deploys, live in the terminal. One command: npx @kolkrabbi/kol-pulse." />
+    <link rel="canonical" href="https://pulse.kolkrabbi.io/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Kolkrabbi" />
+    <meta property="og:title" content="pulse" />
+    <meta property="og:description" content="A site's visitors and deploys, live in the terminal. One command: npx @kolkrabbi/kol-pulse." />
+    <meta property="og:url" content="https://pulse.kolkrabbi.io/" />
+    <!-- light or dark follows the system, before the first paint -->
+    <script>
+      (function () {
+        var m = matchMedia('(prefers-color-scheme: dark)')
+        var set = function () { document.documentElement.setAttribute('data-theme', m.matches ? 'dark' : 'light') }
+        set(); m.addEventListener('change', set)
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

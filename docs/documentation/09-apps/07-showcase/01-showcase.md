@@ -3,7 +3,7 @@ title: Showcase app
 type: reference
 status: active
 created: 2026-12-27
-updated: 2026-12-27
+updated: 2026-12-28
 description: Sections, parts and checks
 sources:
   - apps/showcase/src/App.jsx
@@ -38,6 +38,7 @@ The public KOL showcase: what KOL holds, live, with the code to copy. It becomes
 | Components | `/components` | a page for each part: Atoms, Molecules, Organisms, Charts, Files, Workbox |
 | Blocks | `/blocks` | standard layouts, ready to copy |
 | Charts | `/charts` | the charts a dashboard is built from |
+| CLI | `/cli` | the programs made for a terminal, running on their pages: Pulse, Database |
 | Theme | `/theme` | the colours you can set |
 | Type | `/type` | the fonts and text styles |
 | Icons | `/icons` | every icon, by group, with its own search and keylines; a press shows the icon in the right rail to copy it |
@@ -53,7 +54,7 @@ The frame is kol-shell's `ShellLayout` with `bar="site"`, not the Chassis.
 |---|---|
 | Top bar | the sections as tabs, search, GitHub, settings |
 | Left rail | the groups of the section you are in; on Icons, All and each icon group with its count, the brands last; a phone's menu lists every section |
-| Canvas | the page, one column 640 wide; a block page is the full width |
+| Canvas | the page, one column 640 wide; a block page and a CLI page are the full width |
 | Right rail | On This Page, with the skill card at its foot; on Icons, the pressed icon, and the skill card until one is pressed |
 | Switcher and dock | none |
 
@@ -70,6 +71,7 @@ What the app passes to KOL, and what it builds itself.
 | The component page: title row, Copy Page, the ties card (key F), the frontmatter (key Y) | `ComponentPage.jsx` |
 | The example frame: preview, Usage and Source | `ComponentPage.jsx` |
 | The block page: the preview frame with its width switch | `blocks/BlockPage.jsx` |
+| The CLI page: the program running, the line to run, its keys and flags read from its package | `pages/CliPage.jsx` |
 | The Home wall | `Home.jsx` |
 | The skill card, the rail's cleared dot | `Shell.jsx` |
 | The Docs, Theme and Type pages | `pages/`, `StatesPage.jsx` |
@@ -92,6 +94,8 @@ What the app passes to KOL, and what it builds itself.
 | `CatalogSearch`, `RightRail` with `children` | kol-shell | Icons: the results, the pressed icon |
 | `ToggleGroup`, `Toggle`, `Swatch`, `SectionHero` | kol-component | the width switch, States, Theme, Home |
 | `MarkdownBody`, `ThemeToggle`, `useTheme` | kol-framework | a page's Usage words, Dark mode |
+| `TerminalWindow` | kol-terminal | CLI: the window a program runs in |
+| `pulse`, `database` | kol-pulse, kol-database-cli | CLI: the programs |
 | `HeadingLink`, `DocHeader`, `DocSection` | kol-workshop | headings and written pages |
 | `parseFrontmatter` | kol-markdown | a page's frontmatter |
 
@@ -135,6 +139,8 @@ Chrome the showcase draws itself where KOL has a part that may serve. Read from 
 | `⌘,` | settings |
 | `[`, `]`, `\` | the left rail, the right rail, both |
 | `F`, `Y` | on a component page, the ties card and the frontmatter; Escape hides them |
+
+On a CLI page the window takes the keys once it is clicked; Ctrl+] gives them back.
 
 The rest are the shell's: [[../../04-compositions/11-shell-system|Shell system]].
 

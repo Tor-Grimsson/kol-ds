@@ -20,6 +20,10 @@ The user, 2026-12-27: "something for a future session is to add cli tab to showc
 
 ## Definition of done
 
-- [ ] The showcase has a CLI tab.
-- [ ] Pulse has a place in it.
-- [ ] A shell database viewer has a place in it.
+- [x] The showcase has a CLI tab.
+- [x] Pulse has a place in it.
+- [x] A shell database viewer has a place in it.
+
+## ✅ RESOLUTION: 2026-12-28
+
+The showcase has a CLI tab with Pulse and Database, each running in `TerminalWindow`. Pulse's site moved here from kol-website (`apps/pulse`). The shell database viewer is `@kolkrabbi/kol-database-cli` 0.1.0; with kol-terminal 0.7.0, kol-pulse 0.2.0 and kol-database 0.3.0.
