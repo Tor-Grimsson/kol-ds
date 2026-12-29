@@ -4,10 +4,10 @@
 - **Category:** atoms
 - **Family:** none
 - **Tags:** `used-by/kol-chess` `used-by/kol-fxr` `used-by/kol-website`
-- **Real-world usages found:** 65 across 19 files in 3 apps
-- **Weighted inbound:** 68★ across 19 edges: 1×5★ · 9×4★ · 9×3★
+- **Real-world usages found:** 67 across 20 files in 3 apps
+- **Weighted inbound:** 71★ across 20 edges: 1×5★ · 9×4★ · 10×3★
 - **Used in:** kol-chess, kol-fxr, kol-website
-- **Drawn by:** CardSection
+- **Drawn by:** CardSection, HomeSections, which reach kol-monitor
 
 ## Who depends on this
 
@@ -19,15 +19,15 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 4 | 11 | `kol-chess/src/screens/Home.jsx` |
 | 4 | 8 | `kol-chess/src/chess/apparatus/ChessGameCardFull.jsx` |
 | 4 | 6 | `kol-chess/src/screens/Play.jsx` |
+| 4 | 5 | `kol-chess/src/screens/Analysis.jsx` |
 | 4 | 5 | `kol-chess/src/screens/Explore.jsx` |
-| 4 | 4 | `kol-chess/src/screens/Analysis.jsx` |
 | 4 | 4 | `kol-website/apps/cli/src/versions/a/pages.jsx` |
 | 4 | 3 | `kol-chess/src/chess/apparatus/ChessExploreRow.jsx` |
 | 4 | 3 | `kol-chess/src/stats/StatsPage.jsx` |
 | 4 | 3 | `kol-website/apps/cli/src/versions/e/pages.jsx` |
 | 3 | 2 | `kol-chess/src/engine/ReviewPanel.jsx` |
 | 3 | 2 | `kol-chess/src/play/NewGame.jsx` |
-| … | | _7 more_ |
+| … | | _8 more_ |
 
 ## Import
 

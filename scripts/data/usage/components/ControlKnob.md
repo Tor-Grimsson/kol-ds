@@ -7,7 +7,7 @@
 - **Real-world usages found:** 38 across 12 files in 3 apps
 - **Weighted inbound:** 41★ across 12 edges: 5×4★ · 7×3★
 - **Used in:** kol-mirror, kol-monitor, kol-website
-- **Drawn by:** EnvelopeGenerator, EnvelopeModeToggle, KnobCv, Modulatable, which reach kol-fxr
+- **Drawn by:** EnvelopeGenerator, EnvelopeModeToggle, KnobCv, Modulatable
 
 ## Who depends on this
 

@@ -3,7 +3,7 @@ title: Terminal overview
 type: reference
 status: active
 created: 2026-12-26
-updated: 2026-12-28
+updated: 2026-12-29
 description: What Terminal is and where it is written
 tags:
   - domain/compositions
@@ -26,7 +26,7 @@ related:
 | `toggleTerminal`, `runInTerminal` | `@kolkrabbi/kol-terminal` | Opening it, and running a line, from code |
 | `TerminalHome` | `@kolkrabbi/kol-terminal` | The screen it opens on |
 | `@kolkrabbi/kol-terminal/core` | `@kolkrabbi/kol-terminal` | The shell alone, plain JS |
-| `TerminalWindow` | `@kolkrabbi/kol-terminal` | A program running on a page, in a window with stop, run and three sizes |
+| `TerminalWindow` | `@kolkrabbi/kol-terminal` | A program running on a page, in a window with stop, run and three sizes; `frameless`, the program alone in the box it is put in |
 | `run` | `@kolkrabbi/kol-terminal/run` | The same program in a real terminal, Node only |
 | `screen`, `fit`, `parseFrame` | `@kolkrabbi/kol-terminal/screen` | What a program draws with, plain JS |
 
@@ -69,11 +69,12 @@ const clock = {
 
 | Rule | Why |
 |---|---|
-| The terminal is a window, never an edge rail | A rail opens at 380 at most, and the terminal needs more room (2026-12-26) |
+| The terminal opens as a window | A rail opens at 380 at most, and the terminal needs more room (2026-12-26). An app that wants it to slide in from the right moves the same window there with `className`; the code is on the showcase's Terminal page |
 | One `TerminalRail` per page, near the root | It is mounted once |
-| Esc never closes the terminal | The shell and its programs need it |
+| Esc ends one thing at a time, innermost first: the editor, a question, the running program, a history search, an open app. With none of those it closes the terminal | His word 2026-12-29: "esc also should always close popovers". `overlay` and `inline` have no close of their own and stay with their host |
 | A program takes the mouse in the terminal only with `mouse: true` | A terminal that gives up its mouse needs Shift to select text |
 | `TerminalWindow` takes keys only once it is clicked, and Ctrl+] gives them back | The page keeps its own keys, and Esc and Tab stay the program's |
+| `frameless` keeps a program that asks to quit running | It has no Run to start it again |
 | A program cleans up in `stop` | Stop, a new size of page and leaving it all end there |
 | The core imports nothing outside itself | It runs in node, a worker or a test |
 
@@ -91,7 +92,7 @@ const clock = {
 | App | How |
 |---|---|
 | kol-website | The first consumer, `TerminalRail` on Option+L; a centred window since 2026-12-26, no longer an edge rail |
-| Showcase | A Terminal page under Components, Organisms |
+| Showcase | Terminal under Products, in four versions: floating, slide-in, whole screen, and the window with S, M and L; its parts on the Terminal page under Components, Organisms |
 | Pulse | The program parts, `/cells` and `/figlet`, see [[../07-pulse/INDEX\|Pulse]] |
 | kol-database-cli | The program parts, see [[../01-database/01-overview\|Database overview]] |
 | Showcase, pulse.kolkrabbi.io | `TerminalWindow` |

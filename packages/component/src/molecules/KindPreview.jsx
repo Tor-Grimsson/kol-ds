@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { Suspense, useEffect, useState } from 'react'
 import { AudioTile } from './PlayTile.jsx'
 import BackgroundVideo from '../utilities/BackgroundVideo.jsx'
 import CodeBlock from './CodeBlock.jsx'
@@ -6,8 +6,8 @@ import AssetPlaceholder from '../utilities/AssetPlaceholder.jsx'
 import FileIcon from '../atoms/FileIcon.jsx'
 import PdfPage, { PdfDocument } from './PdfPage.jsx'
 import { kindOf as defaultKindOf, extOf as defaultExtOf, KIND_LABEL } from '../utilities/mediaKinds.js'
-import markdownToHtml from '../utilities/markdownToHtml.js'
-import { parseFrontmatter } from '@kolkrabbi/kol-markdown'
+import { markdownPreview } from '../utilities/markdownPreview.js'
+import { parseFrontmatter, splitFrontmatter } from '@kolkrabbi/kol-markdown'
 import DocPage from './DocPage.jsx'
 import { credentialsFor } from '../utilities/credentials.js'
 
@@ -21,11 +21,11 @@ import { credentialsFor } from '../utilities/credentials.js'
  * video and audio → `AudioTile` (ColumnBrowserMediaFacts
  * 2026-08-27: the square column tile with one play/pause control; no Figure, no
  * border: Figure's border is why kol-r2b2 bypassed it; the overlay
- * player is `MediaPlayer`), markdown → rendered prose in `.kol-prose`
- * (markdownToHtml, KindPreviewMarkdown 2026-08-27), json / yaml / text / code →
+ * player is `MediaPlayer`), markdown → kol-framework's `MarkdownBody`
+ * in the `docs` style, handed over by `registerMarkdownPreview` when kol-framework loads, json / yaml / text / code →
  * `CodeBlock` (language by kind or extension): every document on ONE plate,
  * `DocPage` (DocPageAndKindShowcase 2026-08-27: the overlay's A-series page, the
- * column's zoomed frame; markdown's frontmatter rendered above the prose from
+ * column's zoomed frame; markdown's frontmatter rendered above the text from
  * the same fetch), the rest
  * → `FileIcon` (the generic document). Images are the caller's (ColumnBrowser keeps its own
  * `<img>` so it can read the dimensions). Text fetches cap at `textLimit`.
@@ -126,6 +126,7 @@ export default function KindPreview({
   if (o.size === 0) return <div className="w-full h-full flex items-center justify-center">{icon}</div>
 
   if (kind === 'playlist') {
+    if (fit === 'sheet') return <BackgroundVideo src={url} poster={poster} className="kol-quicklook-media" />
     if (fit !== 'pane') return <BackgroundVideo src={url} poster={poster} className="w-full h-full object-cover" />
     return (
       <div className="flex flex-col items-center gap-2">
@@ -142,9 +143,11 @@ export default function KindPreview({
     if (error) return <span className="kol-kind-preview-note kol-kind-preview-note--error">Couldn’t load: {error}</span>
     if (kind === 'markdown') {
       const meta = parseFrontmatter(text)
+      const { body } = splitFrontmatter(text)
+      const Body = markdownPreview()
       return picture(
         <DocPage frontmatter={Object.keys(meta).length ? meta : null}>
-          <div className="kol-prose" dangerouslySetInnerHTML={{ __html: markdownToHtml(text) }} />
+          {Body ? <Suspense fallback={<span className="kol-kind-preview-note">Loading…</span>}><Body source={body} /></Suspense> : <CodeBlock code={body} language="markdown" filename={name} copy={false} />}
           {truncated && <p className="kol-kind-preview-note">truncated at {textLimit / 1024} KB</p>}
         </DocPage>
       )

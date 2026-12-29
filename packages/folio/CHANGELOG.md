@@ -1,5 +1,26 @@
 # @kolkrabbi/kol-folio
 
+## 0.22.0: 2026-12-29
+
+- The writer on mobile has a screen of its own: one row of tools, and one button between Read and Edit.
+- Drawings in Text and Markdown: draw, save, and draw on again. The ground is transparent and the ink follows the page.
+- Preview on a desk opens the reader. A press on the document's name edits it.
+- A tablet held upright gets the mobile layout, and the dashboard's wall keeps the page's margin there.
+- Needs kol-component 0.473.0, kol-framework 0.96.0, kol-shell 0.189.0 and kol-theme 0.313.0.
+
+## 0.21.0: 2026-12-29
+
+- Under 768 Folio stands on `PhoneLayout`: Library, a shelf, search results, a document, Resume, Print, a host's page and Settings are phone pages. The library rail no longer stands over a page. From 768 nothing changes.
+- `places` (new, on `Folio`): the bar at a phone's foot, `[{ icon, label, path }]`, a shelf as `/?shelf=<id>`. Without it, the library and the switcher's places.
+- BREAKING: `shelfPictures` (new, on `Folio`): pictures for the front page's head. Folio no longer asks for `/samples/shelves/*`; without the prop there is no picture.
+- A document on a phone has a title bar with the way back and its own name, and Contents in the rail.
+- A document of one chapter takes the `docs` text style, as a book does.
+- A host's page on a phone stands under its place's name, with the pages under that place as pills: it brings no title of its own there. A `frame: false` page has the whole screen.
+- `FolioDashboard` on a phone: the tabs are pills over the board, the wall's too, and the lanes stand in one column.
+- A resume sheet and Print's sheets are drawn on the screen's width; the kit's options open in the rail.
+- `ResumeSource` takes `titled={false}`, for a page that has the title.
+- Needs kol-shell 0.188.0, kol-component 0.472.0 and kol-theme 0.312.0.
+
 ## 0.20.0: 2026-12-28
 
 - A page in `pages` takes `frame: false` when it draws its own rails and top bar, as kol-shell's `DocsArticle` does. It stands beside the switcher with nothing of Folio's round it; under 768 Folio's bar and library rail stay over it.

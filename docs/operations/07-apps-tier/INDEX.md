@@ -92,7 +92,7 @@ What lives here is this repo's depth: which app is being built, in what order, a
 
 A media feature ships in the DS and shows in the showcase's media page; the media hub (`apps/layouts`, `/app/media`) adds only the Shell and Hub around it. `apps/shell` and `apps/hub` are the references those layers are judged against.
 
-**Checked by rendering, not only by reading (2026-09-29):** `pnpm validate:render` serves every app here, opens its routes at 1440 and 390, and fails on a row of controls at two heights (R1), overlapping controls (R2), settings dropdowns at two tones (R3) or a page that throws (R0). Required before a publish.
+**Checked by rendering, not only by reading (2026-09-29):** `pnpm validate:render` serves the apps a change reaches, opens their routes in Kolbox dark at 1440 and 390, and fails on a row of controls at two heights (R1), overlapping controls (R2), settings dropdowns at two tones (R3) or a page that throws (R0). Once per job, on his yes ([[../01-release/INDEX|release pipeline]], step 3).
 
 **Nothing hidden (2026-09-29):** `pnpm validate:views` (in `pnpm validate`) fails on a view a package exports, a name ending View, Page, Screen, Layout, Editor, Library, Explorer, Dashboard, Book, Hub, Shell, Studio, that no app and no showcase page renders, directly or through a parent. design-editor's `LabsView` and `MobileView` went unmounted here for months; the bug that emptied their media picker had no page to show up on. Packages with no app of their own yet, kol-dashboards, kol-chess, kol-content, kol-foundry, kol-store, are reached through showcase pages and go to the showcase review.
 

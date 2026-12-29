@@ -7,7 +7,7 @@
 - **Real-world usages found:** 65 across 37 files in 7 apps
 - **Weighted inbound:** 117★ across 37 edges: 1×5★ · 4×4★ · 32×3★
 - **Used in:** kol-branding, kol-chess, kol-foundry, kol-fxr, kol-mirror, kol-monitor, kol-website
-- **Drawn by:** ContentFilters, DetailsOverlay, DocumentationReader, EditorShell, EnvelopeGenerator, EnvelopeModeToggle, HomePhone, HubSettings, LabeledControlSection, MediaInspector, MediaLibrary, MediaLibraryProvider and 53 more, which reach kol-hq
+- **Drawn by:** ContentFilters, DetailsOverlay, DocumentationReader, EditorShell, EnvelopeGenerator, EnvelopeModeToggle, HomePhone, HubSettings, LabeledControlSection, MediaInspector, MediaLibrary, MediaLibraryProvider and 51 more, which reach kol-hq
 
 ## Who depends on this
 

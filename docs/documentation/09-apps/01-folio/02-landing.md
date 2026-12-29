@@ -3,7 +3,7 @@ title: Landing
 type: reference
 status: active
 created: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-29
 description: A front page for the library
 sources:
   - packages/folio/src/LibraryFront.jsx
@@ -41,7 +41,7 @@ The frame's own rules are on [[../../04-compositions/29-chassis|Chassis]].
 
 ## Host
 
-`library`. A document is featured by `featured` in its own data; the rest are the newest, twelve in all.
+`library`. A document is featured by `featured` in its own data; the rest are the newest, twelve in all. `shelfPictures` is the picture; without it there is none.
 
 ## Parts
 
@@ -55,9 +55,9 @@ The frame's own rules are on [[../../04-compositions/29-chassis|Chassis]].
 
 None of its own. ⌘K searches the library from here, as on every Folio screen.
 
-## Phone
+## Mobile
 
-The same page, its type scaled to the screen.
+The same page, its type scaled to the screen. Nothing on mobile leads to it.
 
 ## States
 

@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { Navigate, useLocation, useNavigate } from 'react-router-dom'
-import { DocsCards, DocsRail, ReaderPage } from '@kolkrabbi/kol-shell'
+import { BrowserTopBar, DocsCards, DocsRail, ReaderPage } from '@kolkrabbi/kol-shell'
 import { MarkdownBody, headingId } from '@kolkrabbi/kol-framework'
-import { Button } from '@kolkrabbi/kol-component'
+import { Button, useMobile } from '@kolkrabbi/kol-component'
 import { PAGES, SECTIONS } from './docs/pages.js'
 
 const PICTURES = Object.fromEntries(Object.entries(import.meta.glob('./docs/_assets/*', { query: '?url', import: 'default', eager: true })).map(([file, url]) => [file.split('/').at(-1), url]))
@@ -20,6 +20,7 @@ export default function App() {
     if (hash) document.getElementById(hash.slice(1))?.scrollIntoView({ block: 'start' })
     else scroller.current?.scrollTo(0, 0)
   }, [pathname, hash, key])
+  const phone = useMobile()
   if (!page) return <Navigate to={PAGES[0].href} replace />
   const resolve = ({ name, heading, embed }) => {
     if (embed) return PICTURES[name]
@@ -31,12 +32,11 @@ export default function App() {
       const a = e.target.closest('a[href^="/"]')
       if (a && !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)) { e.preventDefault(); navigate(a.getAttribute('href')) }
     }}>
-      <div className="flex shrink-0 px-2 py-2 lg:hidden">
-        <Button variant="ghost" iconOnly={open ? 'close' : 'hamburger'} aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)} />
-      </div>
       <ReaderPage variant="docs" left={<DocsRail sections={SECTIONS} current={page.href} onPick={() => setOpen(false)} />}
         leftOpen={open} onLeftClose={() => setOpen(false)} scrollRef={scroller}
-        eyebrow="Docs" title={page.title} lede={page.description} toc={page.toc}
+        top={<BrowserTopBar crumbs={phone ? page.crumbs.slice(-1) : [{ label: 'Docs', onPress: () => navigate(PAGES[0].href) }, ...page.crumbs]}
+          lead={<Button size="xs" iconOnly="hamburger" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(true)} className="shrink-0 lg:hidden" />} />}
+        title={page.title} lede={page.description} toc={page.toc}
         prev={link(PAGES[i - 1], 'Previous')} next={link(PAGES[i + 1], 'Next')}>
         <MarkdownBody variant="docs" source={page.source} resolve={resolve} />
         <h2 id="more">More</h2>

@@ -28,11 +28,11 @@ import { PhoneCatalog } from '@kolkrabbi/kol-shell'
 From `kol-fxr/src/editor/pages/Labs.jsx`:
 
 ```jsx
-<PhoneCatalog rows={pickerRows} onPicked={() => setPicker(false)} onClose={() => setPicker(false)} />
+<PhoneCatalog title="Choose a piece" rows={pickerRows} onPicked={() => setPicker(false)} onClose={layer ? () => setPicker(false) : undefined} />
 ```
 
 From `kol-fxr/src/editor/pages/Morph.jsx`:
 
 ```jsx
-<PhoneCatalog rows={rows} onPicked={() => setCatalog(false)} onClose={() => setCatalog(false)} />
+<PhoneCatalog title="Choose a piece" rows={rows} onPicked={() => setCatalog(false)} onClose={() => setCatalog(false)} />
 ```

@@ -8,7 +8,7 @@ const TABS = [{ id: 'all', label: 'All' }, { id: 'files', label: 'Files' }, { id
 const ROWS = [
   { id: 'cover', label: 'Cover.png', tab: 'files', icon: 'image' },
   { id: 'notes', label: 'Notes.md', tab: 'files', icon: 'file' },
-  { id: 'nora', label: 'Nora', tab: 'people', icon: 'user' },
+  { id: 'nora', label: 'Nóra', tab: 'people', icon: 'user' },
   { id: 'jon', label: 'Jon', tab: 'people', icon: 'user' },
 ]
 

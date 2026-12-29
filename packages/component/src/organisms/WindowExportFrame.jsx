@@ -33,8 +33,19 @@ export default function WindowExportFrame({ form, name: formName, frame, tweaks,
       onClose()
     } finally { setBusy(false) }
   }
+  const formatField = <TabsRow variant="track" choice ariaLabel="Format" tabs={FORMATS} value={o.format} onChange={(v) => setO((x) => ({ ...x, format: v }))} className="w-full" data-control="Format" />
+  const nameField = (
+    <LabeledControl label="Name">
+      <Input size="xs" aria-label="File name" data-control="Name" value={name} onChange={(e) => setName(e.target.value)} suffix={`.${o.format}`} className="w-full" />
+    </LabeledControl>
+  )
   return (
     <WindowFrame movable="tune-export" onClose={onClose} title="Export" kind={o.ratio} dataWindow="tune-export" bodyKey="tune-export"
+      phone={<>
+        {formatField}
+        {nameField}
+        <Button variant="accent" iconLeft="download" className="w-full" disabled={!svg || busy} onClick={run}>Export</Button>
+      </>}
       aside={(
         <div className="flex flex-col" data-preview-column>
           <header className="flex items-baseline justify-between pb-4">
@@ -64,13 +75,8 @@ export default function WindowExportFrame({ form, name: formName, frame, tweaks,
       </div>
       <section className="mt-5 flex flex-col gap-4" data-group="Format">
         <h3 className="kol-ui-section text-surface-on-primary">Format</h3>
-        <TabsRow variant="track" choice ariaLabel="Format" tabs={FORMATS} value={o.format} onChange={(v) => setO((x) => ({ ...x, format: v }))} className="w-full" data-control="Format" />
-        <LabeledControl label="Name">
-          <div className="flex w-full items-center gap-2">
-            <Input size="xs" aria-label="File name" data-control="Name" value={name} onChange={(e) => setName(e.target.value)} className="min-w-0 flex-1" />
-            <span className="kol-ui-meta shrink-0 font-[family-name:var(--kol-type-text-font,var(--kol-font-family-mono))] text-oq-64">.{o.format}</span>
-          </div>
-        </LabeledControl>
+        {formatField}
+        {nameField}
       </section>
     </WindowFrame>
   )

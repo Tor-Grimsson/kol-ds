@@ -30,7 +30,7 @@ import { FileTable } from '@kolkrabbi/kol-component'
 From `kol-monitor/src/pages/HomePage.jsx`:
 
 ```jsx
-<FileTable rows={cards.map((c) => ({ ...c, icon: c.mark?.icon }))} sort={sort} {...verbs} />
+<FileTable rows={cards.map((c) => ({ ...c, size: formatSize(c.file.bytes) }))} sort={sort} onSort={setSort} {...verbs} />
 ```
 
 From `kol-fxr/src/editor/layout/Table.jsx`:
@@ -42,5 +42,5 @@ From `kol-fxr/src/editor/layout/Table.jsx`:
 From `kol-monitor/src/pages/LibraryPage.jsx`:
 
 ```jsx
-<FileTable rows={cards.map((c) => ({ ...c, icon: c.mark?.icon }))} sort={sort} {...v} />
+<FileTable rows={cards} sort={sort} {...v} />
 ```

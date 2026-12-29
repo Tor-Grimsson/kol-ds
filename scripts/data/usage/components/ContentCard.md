@@ -5,8 +5,8 @@
 - **Family:** Core
 - **Tags:** `family/core` `used-by/kol-branding` `used-by/kol-chess` `used-by/kol-fxr` `used-by/kol-website`
 - **Origin:** `kol-client-hrafn/apps/web/src/components/site/ProjectCard.jsx#L38-L52`
-- **Real-world usages found:** 16 across 15 files in 4 apps
-- **Weighted inbound:** 45★ across 15 edges: 15×3★
+- **Real-world usages found:** 15 across 14 files in 4 apps
+- **Weighted inbound:** 42★ across 14 edges: 14×3★
 - **Used in:** kol-branding, kol-chess, kol-fxr, kol-website
 - **Drawn by:** CatalogPage, CatalogSearch, CategoryPage, MediaInspector, StudioCreate, StudioCreateAction, which reach kol-hq, kol-mirror, kol-monitor
 
@@ -21,14 +21,14 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 3 | 1 | `kol-branding/apps/site/src/pages/BrandGuide.jsx` |
 | 3 | 1 | `kol-branding/packages/kol-resume/src/pages/ResumeLibrary.jsx` |
 | 3 | 1 | `kol-chess/src/screens/Games.jsx` |
-| 3 | 1 | `kol-fxr/src/pages/DevCards.jsx` |
 | 3 | 1 | `kol-website/apps/foundry/src-c/components/foundry/TypefaceLibraryGridWithVariables.jsx` |
 | 3 | 1 | `kol-website/apps/foundry/src-c/routes/foundry/FoundryInfo.jsx` |
 | 3 | 1 | `kol-website/apps/web/src/components/content/ParallaxShelf.jsx` |
 | 3 | 1 | `kol-website/apps/web/src/components/foundry/TypefaceLibraryGridWithVariables.jsx` |
 | 3 | 1 | `kol-website/apps/web/src/components/sections/shared/StackLatest.jsx` |
 | 3 | 1 | `kol-website/apps/web/src/routes/Stack.jsx` |
-| … | | _3 more_ |
+| 3 | 1 | `kol-website/apps/web/src/routes/Work.jsx` |
+| … | | _2 more_ |
 
 ## Import
 

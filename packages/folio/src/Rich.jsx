@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Button, CanvasRuler, MenuDropdown, Input, LabeledControl, LabeledControlSection, ModalShell, PickerFill, Stepper as KolStepper, Toggle, TreeRow } from '@kolkrabbi/kol-component'
 import { useSettings } from './settings.js'
+import { drawingOf, imageOf, inkDrawings } from './drawing.js'
 import GOOGLE from './google-fonts.json'
 
 const SYSTEM = [['Inter', 'Sans Serif', '400 400i 700 700i'], ['Arial', 'Sans Serif', '400 400i 700 700i'], ['Georgia', 'Serif', '400 400i 700 700i'], ['Helvetica', 'Sans Serif', '400 400i 700 700i'], ['Times New Roman', 'Serif', '400 400i 700 700i']]
@@ -36,6 +37,20 @@ function styleSelection(page, css) {
   page.dispatchEvent(new Event('input', { bubbles: true }))
 }
 const MARK = 'rgb(1, 2, 3)'
+const MARKER = 'rgba(245, 165, 36, 0.4)'
+export function caretOf(page) {
+  const sel = getSelection()
+  if (!page || !sel.rangeCount || !page.contains(sel.anchorNode)) return null
+  page.normalize()
+  const path = [sel.anchorOffset]
+  for (let n = sel.anchorNode; n !== page; n = n.parentNode) path.unshift([...n.parentNode.childNodes].indexOf(n))
+  return path
+}
+function toCaret(page, path) {
+  const steps = path.slice(0, -1)
+  const at = steps.reduce((n, i) => n?.childNodes[i], page)
+  if (at) getSelection().collapse(at, Math.min(path.at(-1), at.nodeType === 3 ? at.length : at.childNodes.length))
+}
 const blockOf = (page, node) => { let n = node?.nodeType === 1 ? node : node?.parentElement; while (n && n.parentElement !== page) n = n.parentElement; return n === page ? null : n }
 function blocksIn(page) {
   const sel = getSelection()
@@ -286,14 +301,15 @@ export const groundOf = (p) => {
   return { ...(theme ? { 'data-theme-variant': 'kolbox', 'data-theme': theme } : {}), style: { ...(p.paper ? { '--kol-surface-primary': p.paper } : {}), ...(p.ink ? { '--kol-surface-on-primary': p.ink } : {}) } }
 }
 
-export default function Rich({ source, sheet, onSheet, onInput, find, repl, matchCase, onFind, onSave, onPlain, urlOf = (f) => f?.url ?? '', ImagePicker, hideRuler, keptView, onKeepView, scrollerRef, children }) {
+export default function Rich({ source, sheet, onSheet, onInput, find, repl, matchCase, onFind, onSave, onPlain, urlOf = (f) => f?.url ?? '', ImagePicker, hideRuler, mobile = false, onDraw, drawFirst, ink, caret, keptView, onKeepView, scrollerRef, children }) {
   const page = useRef(null)
   const canvas = useRef(null)
   const { hidden: folioHidden = {} } = useSettings()
-  const hidden = { ...folioHidden, ...(hideRuler != null ? { ruler: hideRuler } : {}) }
+  const hidden = { ...folioHidden, ...(hideRuler != null || mobile ? { ruler: hideRuler || mobile } : {}) }
   const ground = groundOf(sheet)
   const [st, setSt] = useState({})
-  const [view, setView] = useState(() => { try { return localStorage.getItem('folio-rich-view') || 'wrap' } catch { return 'wrap' } })
+  const [keptPage, setView] = useState(() => { try { return localStorage.getItem('folio-rich-view') || 'wrap' } catch { return 'wrap' } })
+  const view = mobile ? 'wrap' : keptPage
   const [zoom, setZoomTo] = useState(keptView?.zoom ?? 100)
   const [fit, setFit] = useState(keptView?.fit ?? true)
   useEffect(() => { onKeepView?.({ zoom, fit }) }, [zoom, fit])
@@ -319,9 +335,13 @@ export default function Rich({ source, sheet, onSheet, onInput, find, repl, matc
     familiesIn(html).forEach(loadFont)
     document.execCommand('defaultParagraphSeparator', false, 'p')
     page.current.focus()
+    if (caret) toCaret(page.current, caret)
+    if (drawFirst?.()) onDraw({ put: putDrawing(null) })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
-  useEffect(() => { try { localStorage.setItem('folio-rich-view', view) } catch {   } }, [view])
+  const inkAll = () => page.current.querySelectorAll('img[src^="data:image/svg"]').forEach((x) => { const src = inkDrawings(x.src, ink); if (src !== x.src) x.src = src })
+  useEffect(inkAll, [ink])
+  useEffect(() => { try { localStorage.setItem('folio-rich-view', keptPage) } catch {   } }, [keptPage])
   const [room, setRoom] = useState(1440)
   useEffect(() => {
     const ro = new ResizeObserver(() => { if (canvas.current) setRoom(canvas.current.clientWidth) })
@@ -359,7 +379,7 @@ export default function Rich({ source, sheet, onSheet, onInput, find, repl, matc
       const q = (c) => document.queryCommandState(c)
       const block = blockOf(page.current, el)
       setSt({
-        bold: q('bold'), italic: q('italic'), underline: q('underline'), strike: q('strikeThrough'),
+        marked: document.queryCommandValue('backColor') === MARKER, linked: !!el.closest('a'), bold: q('bold'), italic: q('italic'), underline: q('underline'), strike: q('strikeThrough'),
         align: q('justifyCenter') ? 'center' : q('justifyRight') ? 'right' : q('justifyFull') ? 'justify' : 'left',
         list: q('insertUnorderedList') ? 'ul' : q('insertOrderedList') ? 'ol' : 'none',
         family: cs.fontFamily.split(',')[0].replace(/["']/g, '').trim(),
@@ -373,7 +393,7 @@ export default function Rich({ source, sheet, onSheet, onInput, find, repl, matc
     return () => document.removeEventListener('selectionchange', read)
   }, [])
 
-  const changed = () => { if (page.current) onInput(page.current.innerHTML) }
+  const changed = () => { if (page.current) { inkAll(); onInput(inkDrawings(page.current.innerHTML)) } }
   const act = (fn) => () => {
     const away = document.activeElement !== page.current
     page.current.focus()
@@ -419,12 +439,27 @@ export default function Rich({ source, sheet, onSheet, onInput, find, repl, matc
   })
   const pickImage = (f) => { setPicking(false); act(() => { run('insertImage', urlOf(f)); fitImages() })() }
   const onImage = (fn) => { fn(img); changed(); redraw((n) => n + 1) }
-  const pick = (e) => { if (e.target.tagName !== 'IMG') return; const r = document.createRange(); r.selectNode(e.target); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r) }
+  const putDrawing = (el) => (drawing, src) => act(() => {
+    const sel = getSelection(), r = document.createRange()
+    if (el && page.current.contains(el)) {
+      r.selectNode(el); sel.removeAllRanges(); sel.addRange(r)
+      if (!drawing) { run('delete'); return }
+      const next = el.cloneNode()
+      next.src = src
+      run('insertHTML', next.outerHTML)
+    } else if (drawing) {
+      if (!sel.rangeCount || !page.current.contains(sel.anchorNode)) { r.selectNodeContents(page.current); r.collapse(false); sel.removeAllRanges(); sel.addRange(r) }
+      run('insertHTML', `<p>${imageOf(src)}</p><p><br></p>`)
+    }
+    page.current.querySelectorAll('img[data-drawing]').forEach((x) => { if (x.style.maxWidth !== '100%') Object.assign(x.style, { display: x.style.display || (placeOf(x) === 'center' ? 'block' : ''), maxWidth: '100%', height: 'auto' }) })
+  })()
+  const pick = (e) => { if (e.target.tagName !== 'IMG') return; const drawing = onDraw && drawingOf(e.target.src); if (drawing) { onDraw({ drawing, put: putDrawing(e.target) }); return } const r = document.createRange(); r.selectNode(e.target); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r) }
   const variant = `${st.weight ?? 400}${st.ital ? 'i' : ''}`
   const setFont = (family, v = variant) => act(() => { loadFont(family); styleSelection(page.current, { fontFamily: `"${family}"`, fontWeight: parseInt(v, 10), fontStyle: v.endsWith('i') ? 'italic' : 'normal' }) })()
   const setStyle = (v) => act(() => styleSelection(page.current, { fontWeight: parseInt(v, 10), fontStyle: v.endsWith('i') ? 'italic' : 'normal' }))()
   const setSize = (px) => act(() => styleSelection(page.current, { fontSize: `${px}px` }))()
   const setSpacing = (s) => act(() => applySpacing(blocksIn(page.current).length ? blocksIn(page.current) : [blockOf(page.current, saved.current?.startContainer)].filter(Boolean), s))()
+  const marker = () => run('backColor', document.queryCommandValue('backColor') === MARKER ? 'unset' : MARKER)
   const text = page.current?.innerText ?? withoutFonts(source).replace(/<[^>]+>/g, ' ')
   const stats = { words: (text.match(/[\p{L}\p{N}’'-]+/gu) ?? []).length, chars: text.replace(/\n/g, '').length, lines: page.current ? page.current.children.length : 1 }
 
@@ -455,7 +490,7 @@ export default function Rich({ source, sheet, onSheet, onInput, find, repl, matc
   const styleOptions = [...new Set([...(FONTS.find(([f]) => f === st.family)?.[2] ?? '400 400i 700 700i').split(' '), variant])].map((v) => [v, styleName(v)])
   const menus = {
     edit: [['Cut', cmd('cut'), '⌘X'], ['Copy', cmd('copy'), '⌘C'], ['Select all', cmd('selectAll'), '⌘A']],
-    insert: [['Link…', link, '⌘K'], ['Image…', () => setPicking(true)], ['Image from a link…', act(() => { const u = prompt('Image link'); if (u) { run('insertImage', u); fitImages() } })], ['Horizontal rule', cmd('insertHorizontalRule')], '-', ['Bulleted list', cmd('insertUnorderedList')], ['Numbered list', cmd('insertOrderedList')], { heading: 'Placeholder text' }, ['A sentence', fill('sentence')], ['A paragraph', fill('paragraph')], ['A page', fill('page')]],
+    insert: [['Link…', link, '⌘K'], ['Image…', () => setPicking(true)], ...(onDraw ? [['Drawing', () => onDraw({ put: putDrawing(null) })]] : []), ['Image from a link…', act(() => { const u = prompt('Image link'); if (u) { run('insertImage', u); fitImages() } })], ['Horizontal rule', cmd('insertHorizontalRule')], '-', ['Bulleted list', cmd('insertUnorderedList')], ['Numbered list', cmd('insertOrderedList')], { heading: 'Placeholder text' }, ['A sentence', fill('sentence')], ['A paragraph', fill('paragraph')], ['A page', fill('page')]],
     format: [['Bold', cmd('bold'), '⌘B'], ['Italic', cmd('italic'), '⌘I'], ['Underline', cmd('underline'), '⌘U'], ['Strikethrough', cmd('strikeThrough')], '-', ['Heading 1', cmd('formatBlock', 'h1')], ['Heading 2', cmd('formatBlock', 'h2')], ['Heading 3', cmd('formatBlock', 'h3')], ['Heading 4', cmd('formatBlock', 'h4')], ['Paragraph', cmd('formatBlock', 'p')], ['Quote', cmd('formatBlock', 'blockquote')], '-', ['Align left', cmd('justifyLeft'), '', (st.align ?? 'left') === 'left'], ['Align center', cmd('justifyCenter'), '', st.align === 'center'], ['Align right', cmd('justifyRight'), '', st.align === 'right'], ['Align justify', cmd('justifyFull'), '', st.align === 'justify'], '-', ['Paragraph spacing…', () => setDialog('spacing')], ['Fonts…', () => setDialog('fonts')], ['Clear formatting', cmd('removeFormat')], '-', ['List level deeper', act(() => listLevel(page.current, true)), '⇥'], ['List level back', act(() => listLevel(page.current, false)), '⇧⇥'], '-', { label: 'Size', items: sizeOptions.map(([n, l]) => [l, () => setSize(n), '', (st.size ?? 16) === n]) }, { label: 'Style', items: styleOptions.map(([v, l]) => [l, () => setStyle(v), '', variant === v]) }, ['Text colour', () => setInkOpen(true)]],
     view: [...VIEWS.map(([v, l]) => [l, () => pickView(v), '', view === v]), '-', ['Zoom in', zoomIn], ['Zoom out', zoomOut], ['Actual size', () => setZoom(100)]],
     help: [['Bold, italic, underline', null, '⌘B ⌘I ⌘U']],
@@ -474,6 +509,7 @@ export default function Rich({ source, sheet, onSheet, onInput, find, repl, matc
       <Mark icon="underline" label="Underline" on={!!st.underline} onClick={cmd('underline')} />
       <Mark icon="strikethrough" label="Strikethrough" on={!!st.strike} onClick={cmd('strikeThrough')} />
     </div>
+    {onDraw && <Nav iconOnly="pen-scribble" aria-label="Drawing" onClick={() => onDraw({ put: putDrawing(null) })} />}
     <span ref={inkAt} className="flex shrink-0">
       <Button iconOnly="text-color" aria-label="Text colour" aria-expanded={inkOpen} onMouseDown={(e) => e.preventDefault()} onClick={() => setInkOpen((o) => !o)} data-write-ink style={{ '--kol-folio-write-ink': color }} />
     </span>
@@ -493,12 +529,13 @@ export default function Rich({ source, sheet, onSheet, onInput, find, repl, matc
     : view === 'one' ? 'mx-auto min-h-[1123px] border border-ui-line'
       : 'mx-auto h-[1123px] [column-count:2] [column-fill:auto]'
   const pageWidth = view === 'wrap' ? undefined : view === 'one' ? PAGE : PAGE * 2 + SHEETS
-  const scale = fit && pageWidth ? Math.min(1, (room - 48) / pageWidth) : zoom / 100
+  const scale = mobile ? 1 : fit && pageWidth ? Math.min(1, (room - 48) / pageWidth) : zoom / 100
   const pct = Math.round(scale * 100)
-  const ml = margins.l ?? (view === 'wrap' ? 56 : 80)
-  const mr = margins.r ?? (view === 'wrap' ? 56 : 80)
-  const mt = margins.t ?? (view === 'wrap' ? 32 : 80)
-  const mb = margins.b ?? (view === 'wrap' ? 32 : 80)
+  const margin = (k, wrap) => (mobile ? { l: 16, r: 16, t: 8, b: 48 }[k] : margins[k] ?? (view === 'wrap' ? wrap : 80))
+  const ml = margin('l', 56)
+  const mr = margin('r', 56)
+  const mt = margin('t', 32)
+  const mb = margin('b', 32)
 
   const rulerAt = useRef(null)
   const scroller = useRef(null)
@@ -533,7 +570,7 @@ export default function Rich({ source, sheet, onSheet, onInput, find, repl, matc
   const surface = (
     <div ref={canvas} className="flex min-h-0 flex-1 flex-col overflow-hidden">
       {!hidden.ruler && <PageRuler spans={geo} onDrag={dragMargin} />}
-      <div ref={(el) => { scroller.current = el; if (scrollerRef) scrollerRef.current = el }} {...ground} className="min-h-0 flex-1 overflow-auto bg-surface-primary p-6 text-surface-on-primary">
+      <div ref={(el) => { scroller.current = el; if (scrollerRef) scrollerRef.current = el }} {...ground} className={`min-h-0 flex-1 overflow-auto bg-surface-primary text-surface-on-primary ${mobile ? 'overscroll-contain' : 'p-6'}`}>
         <div ref={page} contentEditable suppressContentEditableWarning spellCheck aria-label="Document" role="textbox" aria-multiline
           onInput={changed} onKeyDown={onKey} onBlur={changed} onClick={pick}
           style={{ zoom: scale, width: pageWidth, paddingLeft: ml, paddingRight: mr, paddingTop: mt, paddingBottom: mb, ...(view === 'two' ? { ...sheetLines(Math.max(1, 1 / scale)), columnGap: mr + SHEETS + ml } : view === 'one' ? { borderWidth: Math.max(1, 1 / scale) } : {}) }}
@@ -558,8 +595,23 @@ export default function Rich({ source, sheet, onSheet, onInput, find, repl, matc
     <MenuDropdown tone="primary" size="xs" ariaLabel="Page view" value={view} onChange={pickView} options={VIEWS.map(([value, label]) => ({ value, label }))} />
   </>
 
+  const marks = [
+    { icon: 'bold', label: 'Bold', on: st.bold, run: cmd('bold') },
+    { icon: 'italic', label: 'Italic', on: st.italic, run: cmd('italic') },
+    { icon: 'underline', label: 'Underline', on: st.underline, run: cmd('underline') },
+    { icon: 'strikethrough', label: 'Strikethrough', on: st.strike, run: cmd('strikeThrough') },
+    { icon: 'highlighter', label: 'Highlight', on: st.marked, run: act(marker) },
+    { icon: 'link', label: 'Link', on: st.linked, run: link },
+    { icon: 'list-bullet', label: 'Bulleted list', on: st.list === 'ul', run: cmd('insertUnorderedList') },
+    { text: '1.', label: 'Numbered list', on: st.list === 'ol', run: cmd('insertOrderedList') },
+  ]
+  const phoneTools = {
+    marks, styles: BLOCKS.map(([t, label]) => ({ label, checked: (st.block ?? 'p') === t, run: cmd('formatBlock', t) })),
+    onImage: () => setPicking(true), onDraw: onDraw && (() => onDraw({ put: putDrawing(null) })),
+  }
+
   return <>
-    {children({ menus, toolbar, surface, rail, status, stats, zoom: { value: pct, set: setZoom, in: zoomIn, out: zoomOut, fit: pageWidth ? () => setFit(true) : null },
+    {children({ menus, phoneTools, toolbar, surface, rail, status, stats, zoom: { value: pct, set: setZoom, in: zoomIn, out: zoomOut, fit: pageWidth ? () => setFit(true) : null },
       margins: { l: ml, r: mr, t: mt, b: mb, sheet: view !== 'wrap' }, undo: cmd('undo'), redo: cmd('redo'), find: { count: find ? (found ? `${found} found` : 'none') : '', next: () => next(), prev: () => next(true), replaceOne, replaceAll } })}
     {picking && ImagePicker && <ImagePicker urlOf={urlOf} onPick={pickImage} onClose={() => setPicking(false)} />}
     {dialog === 'fonts' && <FontChooser family={st.family ?? 'Inter'} variant={variant} size={st.size ?? 16} onClose={() => setDialog(null)} onDone={(f, v) => { setDialog(null); setFont(f, v) }} />}

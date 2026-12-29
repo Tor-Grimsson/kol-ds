@@ -95,7 +95,7 @@ The rack's and the stage's own keys are in the app's shortcuts window.
 
 One kol-search model over saved patches, shipped patches, stages and modules. Home's field, the results place and ⌘K all read it. The rules are on [[../../04-compositions/30-search-system|Search system]].
 
-## Phone
+## Mobile
 
 Under 768 the switcher gives way to `PhoneNav` with every screen and Settings. The phone layout of the working screens is not built.
 

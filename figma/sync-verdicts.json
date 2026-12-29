@@ -322,6 +322,10 @@
     "reason": "his ruling 2026-12-25: stays",
     "ruled": true
   },
+  "DashboardBar": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
   "DashboardGrid": {
     "verdict": "no-drawing",
     "reason": "Motion and layout only"
@@ -569,6 +573,10 @@
   "FlipCard": {
     "verdict": "no-drawing",
     "reason": "Motion and layout only"
+  },
+  "FilledTriggers": {
+    "verdict": "no-drawing",
+    "reason": "Draws nothing: a context that fills the menu buttons under it"
   },
   "FloatingEdges": {
     "verdict": "no-drawing",
@@ -857,9 +865,6 @@
   "Meter": {
     "verdict": "no-drawing",
     "reason": "The terminal"
-  },
-  "MobileAnnouncementCard": {
-    "verdict": "keep"
   },
   "MobileFileRow": {
     "verdict": "keep"
@@ -1655,23 +1660,11 @@
     "verdict": "no-drawing",
     "reason": "Whole screens and frames of an app"
   },
-  "ScreenLanding": {
-    "verdict": "no-drawing",
-    "reason": "Whole screens and frames of an app"
-  },
-  "ScreenLogIn": {
-    "verdict": "no-drawing",
-    "reason": "Whole screens and frames of an app"
-  },
   "ScreenMirror": {
     "verdict": "no-drawing",
     "reason": "Whole screens and frames of an app"
   },
   "ScreenSearch": {
-    "verdict": "no-drawing",
-    "reason": "Whole screens and frames of an app"
-  },
-  "ScreenSettings": {
     "verdict": "no-drawing",
     "reason": "Whole screens and frames of an app"
   },
@@ -2185,5 +2178,13 @@
   "TerminalWindow": {
     "verdict": "no-drawing",
     "reason": "The terminal"
+  },
+  "HomeSections": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
+  "PhoneLayout": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
   }
 }

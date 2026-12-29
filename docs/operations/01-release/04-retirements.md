@@ -309,7 +309,7 @@ On 2026-12-25 22 inner parts lost their export and kept their code (plan-2026-12
 | component | `MenuLabel` | a `{ heading }` row in `Menu`'s or `MenuList`'s `items` |
 | component | `MenuScroll` | `Menu`, which draws it when the rows are taller than the window |
 | component | `SearchPopover` | `HomeRail` with `recent` |
-| shell | `AppCarousel` | `ScreenLanding`, the same `items` and `onOpen` |
+| shell | `AppCarousel` | nothing; it left with `ScreenLanding` on 2026-12-29 |
 | shell | `HubHome` | `AppHub`, its props in `home` |
 | shell | `HubLanding` | `AppHub` with `home.signedOut` |
 | shell | `RailTrigger` | AppShell's `railTrigger` |
@@ -367,6 +367,15 @@ On 2026-12-28 21 kol-theme classes nothing used left, BREAKING (`theme-unused`, 
 | theme | `kol-reveal-group` | `reveal-group`, the same rule |
 
 `PhoneNav` was AppFloatNav's old name until kol-shell 0.143.0, when that alias dropped. Since 0.179.0 it is a component of its own, the phone bar, and no alias.
+
+On 2026-12-29 four of the old mobile screens left (second round, P31 and P36): no app draws them. The code is in `_local/retired/395-screen-log-in/` and `_local/retired/396-old-mobile-screens/`.
+
+| Package | Name | Write instead |
+|---|---|---|
+| component | `MobileAnnouncementCard` | nothing; `Card` with `media` for a picture and words |
+| shell | `ScreenLanding` | `AppLanding` |
+| shell | `ScreenLogIn` | `WindowSignIn` |
+| shell | `ScreenSettings` | `HubSettingsRail frame="window"`, a page in the rail on mobile |
 
 ## kol-foundry leaves
 

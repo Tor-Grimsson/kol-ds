@@ -20,8 +20,8 @@ related:
 
 | Family | Components | Pictured | Belongs |
 |---|---|---|---|
-| [[01-core\|Core]] | 192 | 168 | The basics every family uses: buttons, fields, menus, rails, windows, layout. A part two families share is Core. |
-| [[02-editor\|Editor]] | 99 | 59 | kol-fxr's canvas editor: tools, layers, inspector, overlays, export. |
+| [[01-core\|Core]] | 191 | 167 | The basics every family uses: buttons, fields, menus, rails, windows, layout. A part two families share is Core. |
+| [[02-editor\|Editor]] | 96 | 56 | kol-fxr's canvas editor: tools, layers, inspector, overlays, export. |
 | [[03-type-lab\|Type lab]] | 10 | 5 | Font tools: glyph and kerning views, specimens drawn in a tool, the type tester. |
 | [[04-media\|Media]] | 14 | 14 | Pictures and video: viewers, galleries, the media window and library. |
 | [[05-timeline\|Timeline]] | 6 | 6 | Time-based parts: curves, keyframes, scrubbers, function plots, selection measures. |

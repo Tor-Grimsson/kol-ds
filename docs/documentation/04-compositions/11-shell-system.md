@@ -24,7 +24,7 @@ related:
   - "[[16-app-anatomy|app anatomy]]"
   - "[[26-kolbox-system|Kolbox style]]"
   - "[[29-chassis|Chassis]]"
-  - "[[../10-products/02-chassis/04-phone|Chassis on a phone]]"
+  - "[[../10-products/02-chassis/04-phone|Chassis on mobile]]"
 ---
 
 # Shell system: `@kolkrabbi/kol-shell`
@@ -247,7 +247,7 @@ A row lights by its `path` against `currentPath`; an app with no routes gives an
 Since 2026-09-29. Three decisions the apps review made once, in the Shell, so no app makes them again. The layers
 they sit in are [[16-app-anatomy|the app anatomy]]'s.
 
-An app in the Chassis: [[../10-products/02-chassis/04-phone|Chassis on a phone]].
+An app in the Chassis: [[../10-products/02-chassis/04-phone|Chassis on mobile]]. Mobile is under 768 and an upright tablet; one rule asks it, `useMobile()` and the `mobile:` and `desk:` variants.
 
 **The phone.** `AppShell touch` is the touch policy, and under `drawerBelow` (768) four of its
 values take the rail off the screen:

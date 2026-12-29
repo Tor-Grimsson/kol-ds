@@ -3,10 +3,10 @@
 - **Package:** `@kolkrabbi/kol-hardware`
 - **Category:** frames
 - **Family:** Hardware
-- **Tags:** `family/hardware` `used-by/kol-fxr` `used-by/kol-monitor`
-- **Real-world usages found:** 4 across 4 files in 2 apps
-- **Weighted inbound:** 12★ across 4 edges: 4×3★
-- **Used in:** kol-fxr, kol-monitor
+- **Tags:** `family/hardware` `used-by/kol-monitor`
+- **Real-world usages found:** 2 across 2 files in 1 apps
+- **Weighted inbound:** 6★ across 2 edges: 2×3★
+- **Used in:** kol-monitor
 
 ## Who depends on this
 
@@ -14,9 +14,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 3 | 1 | `kol-fxr/src/monitor/modules/utility/Module.jsx` |
 | 3 | 1 | `kol-monitor/src/modules/utility/Module.jsx` |
-| 3 | 1 | `kol-monitor/src/stage/StageMonitor.jsx` |
 | 3 | 1 | `kol-monitor/src/stage/StageParams.jsx` |
 
 ## Import
@@ -27,16 +25,7 @@ import { ModuleFrame } from '@kolkrabbi/kol-hardware'
 
 ## Real usage
 
-From `kol-monitor/src/stage/StageMonitor.jsx`:
-
-```jsx
-<ModuleFrame style={{ height: 'auto', ...style }}>
-      <div data-stage-screen className="relative w-full overflow-hidden" style={{ aspectRatio: aspect }}>{children}</div>
-      <div className="flex items-center justify-between px-2 pt-3">{jackIn}{jackOut}</div>
-    </ModuleFrame>
-```
-
-From `kol-fxr/src/monitor/modules/utility/Module.jsx`:
+From `kol-monitor/src/modules/utility/Module.jsx`:
 
 ```jsx
 <ModuleFrame powered={power} editMode={editCtx?.editMode} onRemove={editCtx?.onRemove} {...props} />

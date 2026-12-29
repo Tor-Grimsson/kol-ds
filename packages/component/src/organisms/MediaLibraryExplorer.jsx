@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { MediaLibraryBrowse } from './MediaLibraryPages.jsx'
 import { useModal } from '../molecules/Modal.jsx'
-import useMediaQuery from '../hooks/useMediaQuery.js'
+import useMobile from '../hooks/useMobile.js'
 
 /**
  * MediaLibraryExplorer: The media browser. the media surface, and since 2026-09-22 a thin name for it.
@@ -27,7 +27,7 @@ import useMediaQuery from '../hooks/useMediaQuery.js'
  * @param {boolean}  keys       the view keys, B browse · F files · R rows · C columns · G grid, and N
  *                              (new folder, when `fileActions.createFolder` is given), plus K → `onKinds`.
  *                              Ignored while typing and with ⌘ / Ctrl / ⌥ held
- * @param {boolean}  phoneTabs  below 768 the surface is three tabs: Browse · Files · Kinds (Kinds only
+ * @param {boolean}  phoneTabs  on mobile the surface is three tabs: Browse · Files · Kinds (Kinds only
  *                              with `onKinds`); a tab picks the view, Kinds opens the overview and leaves
  *                              the surface where it was. OFF in the apps since 2026-09-29 (the `···` menu
  *                              carries view, sort and File formats, as the Files app does); KEPT for a
@@ -47,7 +47,7 @@ export default function MediaLibraryExplorer({ view, onViewChange, defaultView, 
   const current = view ?? ownView
   const setView = (v) => { setOwnView(v); onViewChange?.(v) }
   const [tab, setTab] = useState('browse')
-  const phone = useMediaQuery('(max-width: 767px)')
+  const phone = useMobile()
   const modal = useModal()
 
   const live = useRef()

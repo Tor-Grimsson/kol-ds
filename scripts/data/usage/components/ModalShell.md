@@ -4,8 +4,8 @@
 - **Category:** molecules
 - **Family:** Core
 - **Tags:** `family/core` `used-by/kol-branding` `used-by/kol-chess` `used-by/kol-fxr`
-- **Real-world usages found:** 5 across 5 files in 3 apps
-- **Weighted inbound:** 15★ across 5 edges: 5×3★
+- **Real-world usages found:** 6 across 6 files in 3 apps
+- **Weighted inbound:** 18★ across 6 edges: 6×3★
 - **Used in:** kol-branding, kol-chess, kol-fxr
 - **Drawn by:** AlertDialog, CategoryScreen, DetailsOverlay, EffectScreen, EntryScreen, LabeledControlSection, MediaLibrary, MediaLibraryProvider, ModalColorModes, ModalDialog, ModalProvider, QuickLookFrame and 5 more, which reach kol-foundry, kol-hq, kol-mirror, kol-monitor, kol-website
 
@@ -19,6 +19,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 3 | 1 | `kol-branding/apps/brand/src/deck/DeckSettings.jsx` |
 | 3 | 1 | `kol-chess/src/chess/apparatus/ChessAnalysisLayout.jsx` |
 | 3 | 1 | `kol-fxr/src/editor/app/LabsStartPicker.jsx` |
+| 3 | 1 | `kol-fxr/src/editor/files/PatchHost.jsx` |
 | 3 | 1 | `kol-fxr/src/editor/library/FilesDialog.jsx` |
 
 ## Import
@@ -49,23 +50,15 @@ From `kol-chess/src/chess/apparatus/ChessAnalysisLayout.jsx`:
           <GameArchiveTable chessData={chessData} onGameLoad={handleGameLoad} />
 ```
 
-From `kol-fxr/src/editor/app/LabsStartPicker.jsx`:
+From `kol-fxr/src/editor/files/PatchHost.jsx`:
 
 ```jsx
-<ModalShell title={section ? section.label : 'Labs'} width="var(--spacing-modal)" aria-modal="true" data-labs-start-picker="">
-        <div className="flex flex-col gap-2 px-4 pb-4">
-          {list.map((row) => (
-            <Row
-              key={row.key}
-              icon={row.icon}
-              label={row.label}
-              onClick={() => {
-                if (!section && MEDIA_DOORS.has(row.key) && !hasMedia && onNeedMedia) { onNeedMedia(row.key); return }
-                if (!section && row.sub?.length) { setOpen(row.key); return }
-                row.run?.()
-                onPicked?.()
-              }}
-            />
+<ModalShell ref={box} title={file.name || 'Untitled'} width="var(--kol-modal-prompt-w)" onClose={() => setFile(null)} aria-modal="true" data-patch-window=""
+        footer={(
+          <>
+            <Button size="xs" href={MONITOR_URL} target="_blank" rel="noreferrer">Open Monitor</Button>
+            <Button size="xs" variant="accent" onClick={() => { downloadForMonitor([file]); setFile(null) }}>Download for Monitor</Button>
+          </>
 ```
 
 From `kol-branding/apps/brand/src/deck/DeckSettings.jsx`:
@@ -85,24 +78,21 @@ From `kol-branding/apps/brand/src/deck/DeckSettings.jsx`:
             <Input size="xs" className="w-full" value={name} onChange={(e) => setName(e.target.value)} />
 ```
 
-From `kol-fxr/src/editor/library/FilesDialog.jsx`:
+From `kol-fxr/src/editor/app/LabsStartPicker.jsx`:
 
 ```jsx
-<ModalShell className="kol-media-picker kol-files-dialog max-md:rounded-none gap-4">
-        <MediaLibrary
-          variant="browse"
-          client={client}
-          title="Files"
-          searchPlaceholder="Search files"
-          refreshKey={refreshKey}
-          prefix={prefix}
-          onPrefix={setPrefix}
-          view={view}
-          onViewChange={onViewChange}
-          settings={settings}
-          onSettingsChange={setSettings}
-          fileActions={fileActions}
-          onPickFile={setPicked}
-          thumbnailFor={thumbnailFor}
-        />
+<ModalShell title={section ? section.label : 'Labs'} width="var(--spacing-modal)" aria-modal="true" data-labs-start-picker="">
+        <div className="flex flex-col gap-2 px-4 pb-4">
+          {list.map((row) => (
+            <Row
+              key={row.key}
+              icon={row.icon}
+              label={row.label}
+              onClick={() => {
+                if (!section && MEDIA_DOORS.has(row.key) && !hasMedia && onNeedMedia) { onNeedMedia(row.key); return }
+                if (!section && row.sub?.length) { setOpen(row.key); return }
+                row.run?.()
+                onPicked?.()
+              }}
+            />
 ```

@@ -1,25 +1,29 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Rail, SectionText, useMediaQuery } from '@kolkrabbi/kol-component'
+import { createPortal } from 'react-dom'
+import { SectionText, useMobile } from '@kolkrabbi/kol-component'
 import CatalogListing from './CatalogListing.jsx'
+import HomeListPhone from './HomeListPhone.jsx'
+import HomeSections from './HomeSections.jsx'
 import { BrowseBar, BrowseControls } from './BrowseControls.jsx'
-import { BrowserMenuContext } from './browserMenu.js'
+import { PhoneWindowRail } from './PhoneScreen.jsx'
+import { BrowserMenuContext, useBrowserMenu } from './browserMenu.js'
 
 let arriving = null
 
 /**
  * CatalogFrame: The frame a file browser stands in. A rail beside the page.
  *
- * CatalogHome is drawn in it. Use it on its own for a page beside the same rail that is not a listing of files. Under 768
- * the page comes first and the rail opens from BrowserTopBar's Menu button; a tap on a row in it closes it and goes to the
+ * CatalogHome is drawn in it. Use it on its own for a page beside the same rail that is not a listing of files. On mobile
+ * the page comes first and BrowserTopBar's Menu button opens the rail from the foot (`PhoneWindowRail`); a tap on a row in it closes it and goes to the
  * top of the page.
  *
  * @param {ReactNode} [sidebar]     the rail
- * @param {boolean}   [home=false]  under 768 the rail stays in the column over the page, as on a home screen
+ * @param {boolean}   [home=false]  on mobile the rail stays in the column over the page, as on a home screen
  * @param {ReactNode} children      the page
  * @param {string}    [className]   extra classes
  */
 export function CatalogFrame({ sidebar, home = false, children, className = '' }) {
-  const phone = useMediaQuery('(max-width: 767px)')
+  const phone = useMobile()
   const railed = phone && !home && !!sidebar
   const [open, setOpen] = useState(false)
   const frame = useRef(null)
@@ -42,14 +46,14 @@ export function CatalogFrame({ sidebar, home = false, children, className = '' }
     if (!row) return
     const tap = arriving = { from: location.href }
     setTimeout(() => { if (arriving === tap) arriving = null }, 1000)
-    setOpen(false)
+    setTimeout(() => setOpen(false))
     if (row.getAttribute('aria-current') === 'page') requestAnimationFrame(toTop)
   }
   return (
     <BrowserMenuContext.Provider value={menu}>
-      <div ref={frame} tabIndex={phone && !railed ? -1 : undefined} className={`kol-catalog-page--browser flex h-full overflow-hidden max-md:flex-col max-md:overflow-y-auto max-md:outline-none ${className}`.trim()} data-browser onClickCapture={onTap}>
-        {railed ? <Rail open={open} onClose={() => setOpen(false)} side="left">{sidebar}</Rail> : sidebar}
-        <main ref={main} tabIndex={railed ? -1 : undefined} className={`flex min-w-0 flex-1 flex-col ${railed ? 'outline-none' : 'max-md:contents'}`} data-browser-main>{children}</main>
+      <div ref={frame} tabIndex={phone && !railed ? -1 : undefined} className={`kol-catalog-page--browser flex h-full overflow-hidden mobile:flex-col mobile:overflow-y-auto mobile:outline-none ${className}`.trim()} data-browser onClickCapture={onTap}>
+        {railed ? open && createPortal(<PhoneWindowRail title="Menu" onClose={() => setOpen(false)} flush>{sidebar}</PhoneWindowRail>, document.body) : sidebar}
+        <main ref={main} tabIndex={railed ? -1 : undefined} className={`flex min-w-0 flex-1 flex-col ${railed ? 'outline-none' : 'mobile:contents'}`} data-browser-main>{children}</main>
       </div>
     </BrowserMenuContext.Provider>
   )
@@ -70,6 +74,10 @@ export function CatalogFrame({ sidebar, home = false, children, className = '' }
  * or row drags the selection (or itself) as `dragType`; `onDropFolder(ids, folderId)`: a folder card takes it, lit while
  * it is over it. `onDelete(ids)`: Delete and Backspace hand the selection over, never while typing.
  *
+ * ON MOBILE it is a list on its own: the large title (`title`, else `topBar`'s last crumb), each of `cards` as its
+ * name over its date beside its glyph, `controls` behind one press, and the rail behind Menu, each in a rail from the foot. It needs `cards`; a host that
+ * passes `list` alone gets that node under the title.
+ *
  * @param {ReactNode} sidebar, topBar   the host's rail and top bar
  * @param {boolean}  listTop            the list's row in place of the title row
  * @param {ReactNode} [lead]            the list row's left (Trash's tabs)
@@ -84,16 +92,28 @@ export function CatalogFrame({ sidebar, home = false, children, className = '' }
  * @param {string}   [gridClassName]
  * @param {Set}      selected           `onSelect(next)`, `scope`
  * @param {string}   [dragType]  [draggable]  [onDropFolder]  [onDelete]
+ * @param {Array}    [sections]         HomeSections' `sections`, boxes above the head and its listing, which is then the last
+ *                                      run; all of it scrolls as one page. Unset, Home is the listing alone
  * @param {ReactNode} [children]        after the listing (the host's rail, menus, search)
  */
 export default function CatalogHome({
   sidebar, topBar, listTop = false, lead, controls, filters, title, glyph, mark, tag, titleMenu,
-  view = 'grid', cards = [], cardProps = {}, list, gridClassName,
-  selected = new Set(), onSelect, scope, dragType, draggable = false, onDropFolder, onDelete, children,
+  view = 'grid', cards, cardProps = {}, list, gridClassName,
+  selected = new Set(), onSelect, scope, dragType, draggable = false, onDropFolder, onDelete, sections, children,
 }) {
-  return (
-    <CatalogFrame sidebar={sidebar}>
-      {topBar}
+  const phone = useMobile()
+  const outer = useBrowserMenu()
+  if (phone) {
+    const page = (menu) => <HomeListPhone topBar={topBar} menu={menu} lead={lead} controls={controls} filters={filters} title={title} titleMenu={titleMenu} cards={cards} cardProps={cardProps} list={list} scope={scope} sections={sections} />
+    return (
+      <CatalogFrame sidebar={sidebar}>
+        <BrowserMenuContext.Consumer>{(own) => page(own ?? outer)}</BrowserMenuContext.Consumer>
+        {children}
+      </CatalogFrame>
+    )
+  }
+  const body = (
+    <>
       {listTop ? (
         <BrowseBar lead={lead} view={view} {...controls}>{filters}</BrowseBar>
       ) : (
@@ -106,6 +126,17 @@ export default function CatalogHome({
       )}
       <CatalogListing view={view} cards={cards} cardProps={cardProps} list={list} gridClassName={gridClassName}
         selected={selected} onSelect={onSelect} scope={scope} dragType={dragType} draggable={draggable} onDropFolder={onDropFolder} onDelete={onDelete} />
+    </>
+  )
+  return (
+    <CatalogFrame sidebar={sidebar}>
+      {topBar}
+      {sections?.length > 0 ? (
+        <div className="min-h-0 flex-1 overflow-y-auto mobile:flex-none mobile:overflow-visible" data-home-page>
+          <HomeSections sections={sections} />
+          {body}
+        </div>
+      ) : body}
       {children}
     </CatalogFrame>
   )

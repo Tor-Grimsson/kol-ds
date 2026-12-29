@@ -1,6 +1,7 @@
 import Input from '../atoms/Input.jsx'
 import { Fragment, useMemo, useRef, useState } from 'react'
 import { IconLoader } from '@kolkrabbi/kol-icons'
+import IconGlyph from '../utilities/IconGlyph.jsx'
 import Rail from './Rail.jsx'
 import RailHeader from '../molecules/RailHeader.jsx'
 import NavRow from '../molecules/NavRow.jsx'
@@ -61,8 +62,8 @@ function Group({ label, open, onToggle, children }) {
   return (
     <>
       <div className="flex h-8 items-center justify-between">
-        <button type="button" aria-expanded={open} onClick={onToggle} className="kol-home-rail-group -ml-2 flex h-8 items-center rounded-[var(--kol-radius-4)] text-left antialiased">
-          <span className="kol-home-rail-group-chevron flex size-4 items-center justify-center"><IconLoader name="chevron-down" size={12} className={open ? '' : '-rotate-90'} /></span>{label}
+        <button type="button" aria-expanded={open} onClick={onToggle} className="kol-home-rail-group -ml-2 mobile:ml-2 flex h-8 items-center rounded-[var(--kol-radius-4)] text-left antialiased">
+          <span className="kol-home-rail-group-chevron flex size-4 items-center justify-center"><IconGlyph name="chevron-down" className={`kol-rail-chevron ${open ? '' : '-rotate-90'}`} /></span>{label}
         </button>
       </div>
       {open && children}
@@ -75,12 +76,12 @@ const at = (mark, size) => (typeof mark === 'function' ? mark(size) : mark)
 function HomeHead({ title, mark, groups, action }) {
   if (!groups?.length) return <RailHeader docked title={title} />
   return (
-    <div className="flex h-12 items-center gap-2 px-2" data-rail-header data-home-head>
+    <div className="flex h-12 items-center gap-2 px-2 mobile:px-(--kol-phone-margin)" data-rail-header data-home-head>
       <Menu aria-label={title} rootClassName="flex min-w-0 flex-1" minWidth={224} offset={4} onSelect={(r) => r.run?.()} groups={groups}
         head={<MenuHead className="mt-2 mb-2" avatar={<Avatar size="md" ring className="mb-1" initial={at(mark, 24)} />} label={title} />}
         trigger={({ open, props }) => (
           <MenuTrigger open={open} size="md" chevron leading={<Avatar size="24" ring initial={at(mark, 16)} />} {...props} data-home-menu
-            className="kol-home-rail-trigger w-full min-w-0 !justify-start"><span className="kol-home-rail-title kol-ui-document">{title}</span></MenuTrigger>
+            className="kol-home-rail-trigger w-full min-w-0 !justify-start mobile:pl-2!"><span className="kol-home-rail-title kol-ui-document">{title}</span></MenuTrigger>
         )} />
       {action && <Button size="md" iconOnly={action.icon} iconSize={16} aria-label={action.label} onClick={action.onClick} data-home-inbox className="shrink-0" />}
     </div>
@@ -109,7 +110,7 @@ export default function HomeRail({ title = 'Home', mark, homeMenu, headAction, a
     <Rail mode="docked" side="left" aria-label={title} className="kol-home-rail"
       header={<HomeHead title={title} mark={mark} groups={homeMenu} action={headAction} />}
       footer={account !== null && (
-        <div className="kol-home-rail-foot relative flex h-12 items-center gap-2 px-3" data-rail-account>
+        <div className="kol-home-rail-foot relative flex h-12 items-center gap-2 px-3 mobile:px-[calc(var(--kol-phone-margin)+8px)]" data-rail-account>
           {accountMenu.flat().length > 0 ? (
             <>
               <Tooltip asChild label={accountLabel}>
@@ -128,7 +129,7 @@ export default function HomeRail({ title = 'Home', mark, homeMenu, headAction, a
         </div>
       )}
     >
-      <div className="flex flex-col gap-1 px-2 pb-3">
+      <div className="flex flex-col gap-1 px-2 pb-3 mobile:px-(--kol-phone-margin)">
         <div ref={field} onFocus={() => recent && setPanel(true)}>
           <Input type="search" size="md" placeholder={searchLabel} aria-label={searchLabel} value={query} onChange={(e) => onQueryChange?.(e.target.value)} onClear={clear} className="mb-1.5" />
         </div>

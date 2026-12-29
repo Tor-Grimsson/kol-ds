@@ -30,17 +30,17 @@ import { MarkdownBody } from '@kolkrabbi/kol-framework'
 From `kol-chess/src/screens/Docs.jsx`:
 
 ```jsx
-<MarkdownBody variant="article" source={page.source} resolve={resolve} blocks={BLOCKS} renderLink={renderLink} />
+<MarkdownBody variant="docs" source={page.source} resolve={resolve} blocks={BLOCKS} renderLink={renderLink} />
 ```
 
 From `kol-fxr/src/docs/DocsPage.jsx`:
 
 ```jsx
-<MarkdownBody variant="docs" source={source} featureOf={featureOf} />
+<MarkdownBody key={pathname} variant="docs" source={page ? source : 'No doc lives at this address. [Back to the docs](/docs).'} featureOf={featureOf} />
 ```
 
 From `kol-monitor/src/docs/DocsPage.jsx`:
 
 ```jsx
-<MarkdownBody variant="article" source={textOf(page)} resolve={resolverOf(page, headingId)} blocks={BLOCKS} renderLink={renderLink} />
+<MarkdownBody key={page.route} variant="docs" className={page.module ? PICTURE : ''} source={textOf(page)} resolve={resolverOf(page, headingId)} blocks={BLOCKS} renderLink={renderLink} />
 ```

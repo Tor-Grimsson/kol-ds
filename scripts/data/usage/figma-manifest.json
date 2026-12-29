@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-28",
+  "generated": "2026-12-29",
   "counts": {
     "atoms": 57,
-    "molecules": 149,
-    "organisms": 252,
+    "molecules": 148,
+    "organisms": 249,
     "modules": 6,
-    "utilities": 28
+    "utilities": 29
   },
   "components": [
     {
@@ -444,6 +444,7 @@
       ],
       "usedBy": [
         "DashChartCard",
+        "HomeSections",
         "VariablePlayer"
       ],
       "textStyles": []
@@ -595,6 +596,7 @@
         "CodeBlock",
         "CollectionTable",
         "ColumnBrowser",
+        "CommandOverlay",
         "ContentCard",
         "DECK_SWITCHER_TOOLS",
         "DashboardWall",
@@ -617,6 +619,7 @@
         "FontWindow",
         "FullscreenOverlay",
         "HomeRail",
+        "HomeSections",
         "HubSettingsRail",
         "InTooltip",
         "Kanban",
@@ -631,7 +634,6 @@
         "MediaViewer",
         "MenuMore",
         "MenuSelect",
-        "MobileAnnouncementCard",
         "MobileNavBar",
         "MobileSettingsRow",
         "ModalColorModes",
@@ -685,6 +687,7 @@
         "Stroke",
         "StudioCreateAction",
         "StudioDetail",
+        "THIN_SCROLL",
         "TIMELINE_EASINGS",
         "TabsDocument",
         "TabsRow",
@@ -793,13 +796,13 @@
         "DemoBar",
         "DetailsOverlay",
         "GlyphMetrics",
+        "HomeSections",
         "Input",
         "Item",
         "JourneyExplorer",
         "MediaInspector",
         "MenuFlyout",
         "MenuNavigation",
-        "MobileSettingsRow",
         "NavGroup",
         "NavRow",
         "OptionRow",
@@ -1283,7 +1286,6 @@
         }
       ],
       "usedBy": [
-        "DocsArticle",
         "MarkdownPage",
         "ReaderPage"
       ],
@@ -3544,6 +3546,12 @@
           "desc": ""
         },
         {
+          "prop": "variant",
+          "type": "none",
+          "def": "'boxed'",
+          "desc": ""
+        },
+        {
           "prop": "onResize",
           "type": "none",
           "def": "none",
@@ -3553,6 +3561,19 @@
       "usedBy": [
         "FLOATING_MAX_SCALE",
         "ModuleFrame",
+        "OutputFrame"
+      ],
+      "textStyles": []
+    },
+    {
+      "name": "FloatingEdges",
+      "pkg": "@kolkrabbi/kol-component",
+      "tier": "utilities",
+      "function": null,
+      "description": "The edges and corners you drag to resize, with nothing drawn.",
+      "props": [],
+      "usedBy": [
+        "FLOATING_MAX_SCALE",
         "OutputFrame"
       ],
       "textStyles": []
@@ -4364,7 +4385,6 @@
       ],
       "usedBy": [
         "ColumnBrowser",
-        "MobileSettingsRow",
         "PickerFill",
         "PopoverStyles",
         "StatusChip",
@@ -4668,7 +4688,8 @@
         }
       ],
       "usedBy": [
-        "CardSection"
+        "CardSection",
+        "HomeSections"
       ],
       "textStyles": [
         "kol-mono-12"
@@ -6027,7 +6048,6 @@
         "EffectSourceCard",
         "KineticPanel",
         "MediaInspector",
-        "MobileSettingsRow",
         "PaletteGenerator",
         "RailCameraPoses",
         "RailFind",
@@ -6047,6 +6067,12 @@
       "function": "structure",
       "description": "A title and a body on one fill.",
       "props": [
+        {
+          "prop": "mediaLeft",
+          "type": "none",
+          "def": "false",
+          "desc": ""
+        },
         {
           "prop": "size",
           "type": "none",
@@ -6134,7 +6160,9 @@
           "desc": ""
         }
       ],
-      "usedBy": [],
+      "usedBy": [
+        "HomeSections"
+      ],
       "textStyles": []
     },
     {
@@ -7408,7 +7436,6 @@
         }
       ],
       "usedBy": [
-        "ColumnBrowser",
         "ContentCard",
         "ContentRow",
         "LinkPreview"
@@ -7824,7 +7851,6 @@
         }
       ],
       "usedBy": [
-        "MediaInspector",
         "MediaLibraryProvider",
         "ModuleOscilloscope"
       ],
@@ -8031,6 +8057,7 @@
         "DocumentHeader",
         "HomeRail",
         "KineticPanel",
+        "MediaInspector",
         "MenuBar",
         "MenuDropdown",
         "MenuFlyout",
@@ -8098,6 +8125,12 @@
           "desc": ""
         },
         {
+          "prop": "filled",
+          "type": "none",
+          "def": "false",
+          "desc": ""
+        },
+        {
           "prop": "onPick",
           "type": "none",
           "def": "none",
@@ -8144,6 +8177,12 @@
           "prop": "minWidth",
           "type": "none",
           "def": "224",
+          "desc": ""
+        },
+        {
+          "prop": "filled",
+          "type": "none",
+          "def": "false",
           "desc": ""
         },
         {
@@ -8572,14 +8611,12 @@
       ],
       "usedBy": [
         "AppShell",
-        "CatalogFrame",
         "DECK_SWITCHER_TOOLS",
         "DocsRail",
         "EditorShell",
         "FONT_TAB",
         "HomeRail",
         "MODULE_DRAG",
-        "MobileSettingsRow",
         "RAIL_ZOOM",
         "RackSlot",
         "RailFileDetails",
@@ -8590,7 +8627,8 @@
         "ReaderPage",
         "SHELL_SCROLL_ROOT",
         "SettingsFooter",
-        "SourceScreen"
+        "SourceScreen",
+        "THIN_SCROLL"
       ],
       "textStyles": []
     },
@@ -12057,7 +12095,6 @@
         "DECK_SWITCHER_TOOLS",
         "RAIL_ZOOM",
         "RailStrokeLine",
-        "ScreenLanding",
         "ToolRail",
         "Transport"
       ],
@@ -12316,7 +12353,6 @@
         "MediaInspector"
       ],
       "textStyles": [
-        "kol-helper-10",
         "kol-mono-12"
       ]
     },
@@ -13605,7 +13641,19 @@
           "desc": ""
         },
         {
+          "prop": "columns",
+          "type": "none",
+          "def": "none",
+          "desc": ""
+        },
+        {
           "prop": "sort",
+          "type": "none",
+          "def": "none",
+          "desc": ""
+        },
+        {
+          "prop": "onSort",
           "type": "none",
           "def": "none",
           "desc": ""
@@ -13798,6 +13846,12 @@
         },
         {
           "prop": "dock",
+          "type": "none",
+          "def": "none",
+          "desc": ""
+        },
+        {
+          "prop": "phone",
           "type": "none",
           "def": "none",
           "desc": ""
@@ -15433,6 +15487,12 @@
           "prop": "previewOn",
           "type": "none",
           "def": "false",
+          "desc": ""
+        },
+        {
+          "prop": "onRename",
+          "type": "none",
+          "def": "none",
           "desc": ""
         },
         {
@@ -18943,7 +19003,6 @@
         }
       ],
       "usedBy": [
-        "MobileSettingsRow",
         "PhoneDeskOnly"
       ],
       "textStyles": []
@@ -19042,9 +19101,7 @@
           "desc": ""
         }
       ],
-      "usedBy": [
-        "MobileSettingsRow"
-      ],
+      "usedBy": [],
       "textStyles": []
     },
     {
@@ -19110,6 +19167,7 @@
         }
       ],
       "usedBy": [
+        "HomeSections",
         "MobileSettingsRow"
       ],
       "textStyles": []
@@ -19147,61 +19205,6 @@
         },
         {
           "prop": "what",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        }
-      ],
-      "usedBy": [
-        "MobileSettingsRow"
-      ],
-      "textStyles": []
-    },
-    {
-      "name": "MobileAnnouncementCard",
-      "pkg": "@kolkrabbi/kol-component",
-      "tier": "molecules",
-      "function": "feedback",
-      "description": "A phone's what's-new card.",
-      "props": [
-        {
-          "prop": "compact",
-          "type": "none",
-          "def": "false",
-          "desc": ""
-        },
-        {
-          "prop": "className",
-          "type": "none",
-          "def": "''",
-          "desc": ""
-        },
-        {
-          "prop": "picture",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "title",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "line",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "action",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "onAction",
           "type": "none",
           "def": "none",
           "desc": ""
@@ -19311,6 +19314,12 @@
         },
         {
           "prop": "size",
+          "type": "none",
+          "def": "none",
+          "desc": ""
+        },
+        {
+          "prop": "filled",
           "type": "none",
           "def": "none",
           "desc": ""
@@ -20509,7 +20518,7 @@
       "pkg": "@kolkrabbi/kol-dashboards",
       "tier": "molecules",
       "function": "structure",
-      "description": "",
+      "description": "The row over a chart.",
       "props": [
         {
           "prop": "seriesOptions",
@@ -20521,6 +20530,12 @@
           "prop": "picked",
           "type": "none",
           "def": "[]",
+          "desc": ""
+        },
+        {
+          "prop": "seriesView",
+          "type": "none",
+          "def": "'combined'",
           "desc": ""
         },
         {
@@ -21374,6 +21389,18 @@
         },
         {
           "prop": "print",
+          "type": "none",
+          "def": "none",
+          "desc": ""
+        },
+        {
+          "prop": "places",
+          "type": "none",
+          "def": "none",
+          "desc": ""
+        },
+        {
+          "prop": "shelfPictures",
           "type": "none",
           "def": "none",
           "desc": ""
@@ -33038,12 +33065,6 @@
           "desc": ""
         },
         {
-          "prop": "railHeader",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
           "prop": "prev",
           "type": "none",
           "def": "none",
@@ -33174,7 +33195,7 @@
       "pkg": "@kolkrabbi/kol-shell",
       "tier": "organisms",
       "function": "navigation",
-      "description": "The docs site's top bar.",
+      "description": "The docs site's top bar, 49 high as BrowserTopBar.",
       "props": [
         {
           "prop": "home",
@@ -33356,8 +33377,7 @@
         }
       ],
       "usedBy": [
-        "MobileSettingsRow",
-        "ScreenLanding"
+        "MobileSettingsRow"
       ],
       "textStyles": []
     },
@@ -33387,9 +33407,7 @@
           "desc": ""
         }
       ],
-      "usedBy": [
-        "MobileSettingsRow"
-      ],
+      "usedBy": [],
       "textStyles": []
     },
     {
@@ -33437,67 +33455,9 @@
         }
       ],
       "usedBy": [
-        "AppShell"
+        "AppShell",
+        "PhoneLayout"
       ],
-      "textStyles": []
-    },
-    {
-      "name": "ScreenLanding",
-      "pkg": "@kolkrabbi/kol-shell",
-      "tier": "organisms",
-      "function": "navigation",
-      "description": "The landing.",
-      "props": [
-        {
-          "prop": "items",
-          "type": "none",
-          "def": "[]",
-          "desc": ""
-        },
-        {
-          "prop": "groups",
-          "type": "none",
-          "def": "[]",
-          "desc": ""
-        },
-        {
-          "prop": "crumb",
-          "type": "none",
-          "def": "[]",
-          "desc": ""
-        },
-        {
-          "prop": "desk",
-          "type": "none",
-          "def": "false",
-          "desc": ""
-        },
-        {
-          "prop": "onOpen",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "menu",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "onLeave",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "rowKey",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        }
-      ],
-      "usedBy": [],
       "textStyles": []
     },
     {
@@ -33505,72 +33465,12 @@
       "pkg": "@kolkrabbi/kol-shell",
       "tier": "organisms",
       "function": "structure",
-      "description": "An app's signed-out page.",
+      "description": "An app's signed-out page, in four variants.",
       "props": [
         {
-          "prop": "actions",
+          "prop": "variant",
           "type": "none",
-          "def": "[]",
-          "desc": ""
-        },
-        {
-          "prop": "stills",
-          "type": "none",
-          "def": "[]",
-          "desc": ""
-        },
-        {
-          "prop": "mark",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "name",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "headerAction",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "title",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "lede",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "note",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "picture",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "footer",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "children",
-          "type": "none",
-          "def": "none",
+          "def": "'split'",
           "desc": ""
         }
       ],
@@ -33623,8 +33523,14 @@
       "pkg": "@kolkrabbi/kol-shell",
       "tier": "organisms",
       "function": "structure",
-      "description": "Recents on a phone.",
+      "description": "Home on mobile.",
       "props": [
+        {
+          "prop": "title",
+          "type": "none",
+          "def": "'Home'",
+          "desc": ""
+        },
         {
           "prop": "files",
           "type": "none",
@@ -33635,6 +33541,12 @@
           "prop": "createRows",
           "type": "none",
           "def": "[]",
+          "desc": ""
+        },
+        {
+          "prop": "sections",
+          "type": "none",
+          "def": "none",
           "desc": ""
         },
         {
@@ -33657,18 +33569,6 @@
         },
         {
           "prop": "verbs",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "card",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "onGotIt",
           "type": "none",
           "def": "none",
           "desc": ""
@@ -33752,123 +33652,11 @@
       "textStyles": []
     },
     {
-      "name": "ScreenSettings",
-      "pkg": "@kolkrabbi/kol-shell",
-      "tier": "organisms",
-      "function": "structure",
-      "description": "Settings on a phone.",
-      "props": [
-        {
-          "prop": "sections",
-          "type": "none",
-          "def": "[]",
-          "desc": ""
-        },
-        {
-          "prop": "toAccount",
-          "type": "none",
-          "def": "false",
-          "desc": ""
-        },
-        {
-          "prop": "account",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "accountRows",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "onClose",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "onProfile",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        }
-      ],
-      "usedBy": [],
-      "textStyles": []
-    },
-    {
-      "name": "ScreenLogIn",
-      "pkg": "@kolkrabbi/kol-shell",
-      "tier": "organisms",
-      "function": "structure",
-      "description": "Log in on a phone.",
-      "props": [
-        {
-          "prop": "lines",
-          "type": "none",
-          "def": "[]",
-          "desc": ""
-        },
-        {
-          "prop": "onRequest",
-          "type": "none",
-          "def": "onSignUp",
-          "desc": ""
-        },
-        {
-          "prop": "signIn",
-          "type": "none",
-          "def": "'Sign in'",
-          "desc": ""
-        },
-        {
-          "prop": "signUp",
-          "type": "none",
-          "def": "'Sign up'",
-          "desc": ""
-        },
-        {
-          "prop": "request",
-          "type": "none",
-          "def": "'Request an invite'",
-          "desc": ""
-        },
-        {
-          "prop": "onClose",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "picture",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "onSignIn",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "onSignUp",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        }
-      ],
-      "usedBy": [],
-      "textStyles": []
-    },
-    {
       "name": "ScreenFile",
       "pkg": "@kolkrabbi/kol-shell",
       "tier": "organisms",
       "function": "structure",
-      "description": "A design opened on a phone.",
+      "description": "A file opened on mobile, to look at.",
       "props": [
         {
           "prop": "pages",
@@ -33923,12 +33711,6 @@
           "type": "none",
           "def": "none",
           "desc": ""
-        },
-        {
-          "prop": "comments",
-          "type": "none",
-          "def": "none",
-          "desc": ""
         }
       ],
       "usedBy": [],
@@ -33961,7 +33743,6 @@
         }
       ],
       "usedBy": [
-        "MobileSettingsRow",
         "SettingsAccount"
       ],
       "textStyles": []
@@ -34083,6 +33864,12 @@
         },
         {
           "prop": "name",
+          "type": "none",
+          "def": "none",
+          "desc": ""
+        },
+        {
+          "prop": "onRename",
           "type": "none",
           "def": "none",
           "desc": ""
@@ -34722,12 +34509,6 @@
           "desc": ""
         },
         {
-          "prop": "cards",
-          "type": "none",
-          "def": "[]",
-          "desc": ""
-        },
-        {
           "prop": "cardProps",
           "type": "none",
           "def": "{}",
@@ -34806,6 +34587,12 @@
           "desc": ""
         },
         {
+          "prop": "cards",
+          "type": "none",
+          "def": "none",
+          "desc": ""
+        },
+        {
           "prop": "list",
           "type": "none",
           "def": "none",
@@ -34843,6 +34630,12 @@
         },
         {
           "prop": "onDelete",
+          "type": "none",
+          "def": "none",
+          "desc": ""
+        },
+        {
+          "prop": "sections",
           "type": "none",
           "def": "none",
           "desc": ""

@@ -75,7 +75,7 @@ export function RackSlot({ hp = 8, u = 3, overflow = false, style, children, ...
  * RackCase: The case a rack is built in. the eurorack case: two side cheeks and the rows stacked between them
  * (kol-monitor's `Case.jsx`, lifted 2026-10-01). A frame like `ModuleFrame`: slots and a shape.
  * What is in the rows, where each module sits, routing, power and the edit mode stay in the
- * consumer.
+ * consumer. It carries `data-density="desk"`: a phone's touch sizes leave the rack alone.
  *
  * @param {number}    hp       the case's width in HP (default 104); its rows read it
  * @param {ReactNode} children `RackRow`s
@@ -83,7 +83,7 @@ export function RackSlot({ hp = 8, u = 3, overflow = false, style, children, ...
 export default memo(function RackCase({ hp = TOTAL_HP, children }) {
   return (
     <RackHpContext.Provider value={hp}>
-      <div className="py-0.75" style={{ display: 'flex', flexDirection: 'row' }}>
+      <div data-density="desk" className="py-0.75" style={{ display: 'flex', flexDirection: 'row' }}>
         <div className="bg-oq-12 -my-0.75" style={{ width: 24, flexShrink: 0, borderRadius: 4 }} />
         <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }} className="px-0.5">
           {children}

@@ -15,7 +15,7 @@ import { LabeledControl } from '@kolkrabbi/kol-component'
  * the width: two at 390, six on the desk, where the sixth-share clears the
  * floor so nothing moves. Below `md` the grid flows by ROW: the two-row
  * column-first shape is a desk ruling and would overflow implicit columns
- * off the right edge on a phone. Gap is `gap-x-6 md:gap-x-12`, the step
+ * off the right edge on a phone. Gap is `gap-x-6 desk:gap-x-12`, the step
  * ContentFiltersMobileGaps set for this shape (48px was 17% of the row). A combo is one
  * token by nature: the value cell is `whitespace-nowrap` and the label yields
  * (SettingsShortcutsComboWrap, kol-monitor 2026-08-27: `⌘ K` broke as `⌘` over
@@ -33,7 +33,7 @@ import { LabeledControl } from '@kolkrabbi/kol-component'
 export default function SettingsShortcuts({ sections = [], comboLabel = (c) => c, className = '' }) {
   return (
     <div
-      className={`grid md:grid-rows-[auto_auto] md:grid-flow-col gap-x-6 md:gap-x-12 gap-y-6 ${className}`.trim()}
+      className={`grid desk:grid-rows-[auto_auto] desk:grid-flow-col gap-x-6 desk:gap-x-12 gap-y-6 ${className}`.trim()}
       style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, max(150px, calc((100% - 5 * 48px) / 6))), 1fr))' }}
     >
       {sections.map(({ section, items }) => (

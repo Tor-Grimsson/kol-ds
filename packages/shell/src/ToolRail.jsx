@@ -67,7 +67,7 @@ export default function ToolRail({ tools = [], value, onChange, orientation = 'h
   const words = labels && !vertical
   const size = small ? 'xs' : 'md'
   const rule = (key) => <ToolRailRule key={key} vertical={vertical} small={small} />
-  const row = vertical ? 'flex-col' : 'max-md:flex-wrap max-md:justify-center'
+  const row = vertical ? 'flex-col' : 'mobile:flex-wrap mobile:justify-center'
   const hosted = !!onVariants
   const isOpen = (t) => (hosted ? variantsOpen === t.id : open?.id === t.id)
   const openGroup = (t, anchor) => (hosted ? onVariants(t, anchor) : setOpen((was) => (was?.id === t.id ? null : { id: t.id, anchor })))
@@ -98,7 +98,7 @@ export default function ToolRail({ tools = [], value, onChange, orientation = 'h
   }
 
   return (
-    <div data-kol-dock className={`kol-tool-rail--dock kol-overlay-surface inline-flex items-center gap-2 p-2 ${vertical ? '' : 'max-md:max-w-full'} ${row} ${words ? '[--kol-btn-gap:4px] [--kol-btn-px:7px] [&_.kol-toggle]:[--kol-btn-px:8px]' : ''} ${className}`.trim()}>
+    <div data-kol-dock className={`kol-tool-rail--dock kol-overlay-surface inline-flex items-center gap-2 p-2 ${vertical ? '' : 'mobile:max-w-full'} ${row} ${words ? '[--kol-btn-gap:4px] [--kol-btn-px:7px] [&_.kol-toggle]:[--kol-btn-px:8px]' : ''} ${className}`.trim()}>
       <div className={`flex items-center gap-2 ${row}`}>
         {children ?? tools.map((t, i) => (t.divider ? rule(`d${i}`) : words ? word(t) : tool(t)))}
       </div>

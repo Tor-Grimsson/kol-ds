@@ -20,4 +20,4 @@ import { CommandOverlay } from '@kolkrabbi/kol-component'
   results={rows.filter((r) => r.label.toLowerCase().includes(query.toLowerCase()))} onSelect={go} />
 ```
 
-You filter the rows; it draws them, moves the lit row with the arrows and hands the pick to `onSelect`. Bind ⌘K to open it.
+You filter the rows; it draws them, moves the lit row with the arrows and hands the pick to `onSelect`. Bind ⌘K to open it. On a phone it is a full page with a close button beside the field.

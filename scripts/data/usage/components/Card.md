@@ -3,10 +3,10 @@
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** molecules
 - **Family:** Dashboard
-- **Tags:** `family/dashboard` `used-by/kol-branding` `used-by/kol-chess` `used-by/kol-foundry` `used-by/kol-website`
-- **Real-world usages found:** 43 across 16 files in 4 apps
-- **Weighted inbound:** 52★ across 16 edges: 4×4★ · 12×3★
-- **Used in:** kol-branding, kol-chess, kol-foundry, kol-website
+- **Tags:** `family/dashboard` `used-by/kol-branding` `used-by/kol-chess` `used-by/kol-foundry` `used-by/kol-fxr` `used-by/kol-monitor` `used-by/kol-website`
+- **Real-world usages found:** 45 across 18 files in 6 apps
+- **Weighted inbound:** 58★ across 18 edges: 4×4★ · 14×3★
+- **Used in:** kol-branding, kol-chess, kol-foundry, kol-fxr, kol-monitor, kol-website
 - **Drawn by:** Behaviours, ChartHead
 
 ## Who depends on this
@@ -22,12 +22,12 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 3 | 2 | `kol-foundry/tg-tools/kol-typelab/src/pages/Home.jsx` |
 | 3 | 1 | `kol-branding/packages/kol-resume/src/pages/Portfolio.jsx` |
 | 3 | 1 | `kol-chess/src/chess/apparatus/ChessGameCardFull.jsx` |
+| 3 | 1 | `kol-fxr/src/editor/app/CardGate.jsx` |
+| 3 | 1 | `kol-monitor/src/docs/ModuleCards.jsx` |
+| 3 | 1 | `kol-monitor/src/docs/PatchBlock.jsx` |
 | 3 | 1 | `kol-website/apps/foundry/src/FoundryNextHome.jsx` |
 | 3 | 1 | `kol-website/apps/foundry/src-a/FoundryNextHome.jsx` |
-| 3 | 1 | `kol-website/apps/metric/src/dashboard/AppsCard.jsx` |
-| 3 | 1 | `kol-website/apps/metric/src/dashboard/Behaviours.jsx` |
-| 3 | 1 | `kol-website/apps/metric/src/dashboard/Recap.jsx` |
-| … | | _4 more_ |
+| … | | _6 more_ |
 
 ## Import
 
@@ -62,17 +62,16 @@ From `kol-foundry/tg-tools/kol-typelab/src/pages/Home.jsx`:
                   <Specimen data-project={p.id} text={specimenText(p)} params={p.params} locks={p.locks} overrides={p.overrides} className="h-[100px] max-w-[270px] text-oq-96" data-card-specimen={specimenText(p)} />
 ```
 
-From `kol-website/apps/foundry/src-c/routes/foundry/FoundryInfo.jsx`:
+From `kol-fxr/src/editor/app/CardGate.jsx`:
 
 ```jsx
-<Card>
-        <Row label="Typeface">
-          <MenuDropdown ariaLabel="Typeface" value={face} onChange={setFace} options={FACES.map((t) => ({ value: t.id, label: t.displayName }))} className="w-full" />
+<Card role="dialog" aria-label={title} className="w-full max-w-sm" title={title}
+        description={upright ? 'Turn the tablet on its side' : `Needs a window at least ${width} wide`}>
 ```
 
-From `kol-chess/src/stats/StatsPage.jsx`:
+From `kol-monitor/src/docs/ModuleCards.jsx`:
 
 ```jsx
-<Card title="Results" className="h-full" footLeft={`score ${formatPercent(totals.scorePct)} (draws = ½)`} footRight={`all ${totals.games.toLocaleString()} games`}>
-          <div className="pt-6"><ChessResultBar label="Total Games" {...totals} count={totals.games} labels={RESULT_LABEL} />
+<Card size="sm" title={label} className="h-full" media={(
+            <div className="aspect-square p-4"><img src={PICTURES[`module-${type}.png`]} alt="" loading="lazy" className="size-full object-contain" />
 ```

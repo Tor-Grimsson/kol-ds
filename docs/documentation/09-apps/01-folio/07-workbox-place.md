@@ -3,7 +3,7 @@ title: Workbox
 type: reference
 status: active
 created: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-29
 description: A to-do and planning board
 sources:
   - packages/folio/src/Folio.jsx
@@ -56,9 +56,9 @@ The board's parts are in [[../../03-components/families/07-workbox|the Workbox f
 
 None of its own. ⌘K searches the library from here, as on every Folio screen.
 
-## Phone
+## Mobile
 
-The library's rail stands over the page in place of the switcher, so every page is reached from every page.
+The place's name as the page's title, then the host's board.
 
 ## States
 

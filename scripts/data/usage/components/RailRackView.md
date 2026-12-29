@@ -7,7 +7,7 @@
 - **Real-world usages found:** 0 across 0 files in 0 apps
 - **Weighted inbound:** 0★ across 0 edges
 - **Used in:** none (no consumer usage found)
-- **Drawn by:** RailRack, RailRackPresets, which reach kol-fxr, kol-monitor
+- **Drawn by:** RailRack, RailRackPresets, which reach kol-monitor
 
 ## Import
 

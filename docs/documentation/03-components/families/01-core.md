@@ -25,7 +25,7 @@ related:
 
 The basics every family uses: buttons, fields, menus, rails, windows, layout. A part two families share is Core.
 
-192 components, 168 pictured. Default on the left, Kolbox on the right.
+191 components, 167 pictured. Default on the left, Kolbox on the right.
 
 | Component | Drawn |
 |---|---|
@@ -103,12 +103,11 @@ The basics every family uses: buttons, fields, menus, rails, windows, layout. A 
 | MenuPanel | inside another part on the showcase |
 | MenuRow | inside another part on the showcase |
 | MobileActionsPill | not on the showcase: no package exports it |
-| MobileAnnouncementCard | not on the showcase: a phone app's own screen part; the phone apps draw it, PhoneRail shows the phone's rail |
-| MobileFileRow | not on the showcase: a phone app's own screen part; the phone apps draw it, PhoneRail shows the phone's rail |
+| MobileFileRow | inside another part on the showcase |
 | MobileLargeTitle | inside another part on the showcase |
 | MobileNotification | not on the showcase: a phone app's own screen part; the phone apps draw it, PhoneRail shows the phone's rail |
 | MobileSectionHeader | not on the showcase: a phone app's own screen part; the phone apps draw it, PhoneRail shows the phone's rail |
-| MobileThumbnail | not on the showcase: a phone app's own screen part; the phone apps draw it, PhoneRail shows the phone's rail |
+| MobileThumbnail | inside another part on the showcase |
 | MobileTitlePill | not on the showcase: a phone app's own screen part; the phone apps draw it, PhoneRail shows the phone's rail |
 | ModalDialog | inside another part on the showcase |
 | ModalHeader | inside another part on the showcase |
@@ -164,7 +163,7 @@ The basics every family uses: buttons, fields, menus, rails, windows, layout. A 
 | SBSquare | inside another part on the showcase |
 | SearchInput | not on the showcase: no package exports it |
 | SectionCardItem | not on the showcase: a website or content part (kol-website and the site layouts); Blocks shows whole layouts, not these (plan 3.2) |
-| SectionSplit | not on the showcase: a website or content part (kol-website and the site layouts); Blocks shows whole layouts, not these (plan 3.2) |
+| SectionSplit | inside another part on the showcase |
 | SectionText | inside another part on the showcase |
 | SelectionOverlay | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
 | SettingsChoice | not on the showcase: no package exports it |
@@ -689,12 +688,6 @@ Pictured in ContextMenu.
 
 
 ![[../_assets/families/core/mobile-actions-pill--default.png|320]] ![[../_assets/families/core/mobile-actions-pill--kolbox.png|320]]
-
-## MobileAnnouncementCard
-
-A phone's what's-new card.
-
-![[../_assets/families/core/mobile-announcement-card--default.png|320]] ![[../_assets/families/core/mobile-announcement-card--kolbox.png|320]]
 
 ## MobileFileRow
 

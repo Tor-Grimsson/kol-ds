@@ -4833,6 +4833,12 @@
   ],
   "Card": [
     {
+      "prop": "mediaLeft",
+      "type": "none",
+      "def": "false",
+      "desc": ""
+    },
+    {
       "prop": "size",
       "type": "none",
       "def": "'md'",
@@ -6761,6 +6767,12 @@
       "desc": ""
     },
     {
+      "prop": "filled",
+      "type": "none",
+      "def": "false",
+      "desc": ""
+    },
+    {
       "prop": "onPick",
       "type": "none",
       "def": "none",
@@ -6796,6 +6808,12 @@
       "prop": "minWidth",
       "type": "none",
       "def": "224",
+      "desc": ""
+    },
+    {
+      "prop": "filled",
+      "type": "none",
+      "def": "false",
       "desc": ""
     },
     {
@@ -11945,6 +11963,12 @@
       "desc": ""
     },
     {
+      "prop": "phone",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
       "prop": "children",
       "type": "none",
       "def": "none",
@@ -13280,6 +13304,12 @@
       "prop": "previewOn",
       "type": "none",
       "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "onRename",
+      "type": "none",
+      "def": "none",
       "desc": ""
     },
     {
@@ -16389,50 +16419,6 @@
       "desc": ""
     }
   ],
-  "MobileAnnouncementCard": [
-    {
-      "prop": "compact",
-      "type": "none",
-      "def": "false",
-      "desc": ""
-    },
-    {
-      "prop": "className",
-      "type": "none",
-      "def": "''",
-      "desc": ""
-    },
-    {
-      "prop": "picture",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "title",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "line",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "action",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "onAction",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    }
-  ],
   "DatePicker": [
     {
       "prop": "groups",
@@ -16526,6 +16512,12 @@
     },
     {
       "prop": "size",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "filled",
       "type": "none",
       "def": "none",
       "desc": ""
@@ -17499,6 +17491,12 @@
       "desc": ""
     },
     {
+      "prop": "seriesView",
+      "type": "none",
+      "def": "'combined'",
+      "desc": ""
+    },
+    {
       "prop": "title",
       "type": "none",
       "def": "none",
@@ -18103,6 +18101,32 @@
       "desc": ""
     }
   ],
+  "DashboardBar": [
+    {
+      "prop": "scroll",
+      "type": "none",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "className",
+      "type": "none",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "lead",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "children",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    }
+  ],
   "DashboardGrid": [
     {
       "prop": "layout",
@@ -18598,6 +18622,18 @@
     },
     {
       "prop": "print",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "places",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "shelfPictures",
       "type": "none",
       "def": "none",
       "desc": ""
@@ -29203,12 +29239,6 @@
       "desc": ""
     },
     {
-      "prop": "drawerBelow",
-      "type": "none",
-      "def": "768",
-      "desc": ""
-    },
-    {
       "prop": "drawerOpenOn",
       "type": "none",
       "def": "[]",
@@ -29324,6 +29354,12 @@
     },
     {
       "prop": "settingsKey",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "drawerBelow",
       "type": "none",
       "def": "none",
       "desc": ""
@@ -29925,12 +29961,6 @@
       "desc": ""
     },
     {
-      "prop": "railHeader",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
       "prop": "prev",
       "type": "none",
       "def": "none",
@@ -30385,6 +30415,12 @@
   ],
   "PhoneTopBar": [
     {
+      "prop": "backLabel",
+      "type": "none",
+      "def": "'Back'",
+      "desc": ""
+    },
+    {
       "prop": "prevLabel",
       "type": "none",
       "def": "'Previous'",
@@ -30415,6 +30451,12 @@
       "desc": ""
     },
     {
+      "prop": "onBack",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
       "prop": "onName",
       "type": "none",
       "def": "none",
@@ -30434,6 +30476,104 @@
     },
     {
       "prop": "primary",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    }
+  ],
+  "PhoneLayout": [
+    {
+      "prop": "places",
+      "type": "none",
+      "def": "[]",
+      "desc": ""
+    },
+    {
+      "prop": "currentPath",
+      "type": "none",
+      "def": "'/'",
+      "desc": ""
+    },
+    {
+      "prop": "more",
+      "type": "none",
+      "def": "'list'",
+      "desc": ""
+    },
+    {
+      "prop": "nav",
+      "type": "none",
+      "def": "true",
+      "desc": ""
+    },
+    {
+      "prop": "bleed",
+      "type": "none",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "wide",
+      "type": "none",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "className",
+      "type": "none",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "onNavigate",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "title",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "end",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "action",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "bar",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "under",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "foot",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "rail",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "children",
       "type": "none",
       "def": "none",
       "desc": ""
@@ -30494,6 +30634,12 @@
       "prop": "bottomClear",
       "type": "none",
       "def": "91",
+      "desc": ""
+    },
+    {
+      "prop": "fit",
+      "type": "none",
+      "def": "false",
       "desc": ""
     },
     {
@@ -30592,6 +30738,12 @@
     },
     {
       "prop": "bleed",
+      "type": "none",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "wide",
       "type": "none",
       "def": "false",
       "desc": ""
@@ -31249,6 +31401,12 @@
   ],
   "PhoneWindowRail": [
     {
+      "prop": "fit",
+      "type": "none",
+      "def": "false",
+      "desc": ""
+    },
+    {
       "prop": "title",
       "type": "none",
       "def": "none",
@@ -31279,121 +31437,11 @@
       "desc": ""
     }
   ],
-  "ScreenLanding": [
-    {
-      "prop": "items",
-      "type": "none",
-      "def": "[]",
-      "desc": ""
-    },
-    {
-      "prop": "groups",
-      "type": "none",
-      "def": "[]",
-      "desc": ""
-    },
-    {
-      "prop": "crumb",
-      "type": "none",
-      "def": "[]",
-      "desc": ""
-    },
-    {
-      "prop": "desk",
-      "type": "none",
-      "def": "false",
-      "desc": ""
-    },
-    {
-      "prop": "onOpen",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "menu",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "onLeave",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "rowKey",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    }
-  ],
   "AppLanding": [
     {
-      "prop": "actions",
+      "prop": "variant",
       "type": "none",
-      "def": "[]",
-      "desc": ""
-    },
-    {
-      "prop": "stills",
-      "type": "none",
-      "def": "[]",
-      "desc": ""
-    },
-    {
-      "prop": "mark",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "name",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "headerAction",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "title",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "lede",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "note",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "picture",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "footer",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "children",
-      "type": "none",
-      "def": "none",
+      "def": "'split'",
       "desc": ""
     }
   ],
@@ -31431,6 +31479,12 @@
   ],
   "HomePhone": [
     {
+      "prop": "title",
+      "type": "none",
+      "def": "'Home'",
+      "desc": ""
+    },
+    {
       "prop": "files",
       "type": "none",
       "def": "[]",
@@ -31440,6 +31494,12 @@
       "prop": "createRows",
       "type": "none",
       "def": "[]",
+      "desc": ""
+    },
+    {
+      "prop": "sections",
+      "type": "none",
+      "def": "none",
       "desc": ""
     },
     {
@@ -31462,18 +31522,6 @@
     },
     {
       "prop": "verbs",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "card",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "onGotIt",
       "type": "none",
       "def": "none",
       "desc": ""
@@ -31545,100 +31593,6 @@
       "desc": ""
     }
   ],
-  "ScreenSettings": [
-    {
-      "prop": "sections",
-      "type": "none",
-      "def": "[]",
-      "desc": ""
-    },
-    {
-      "prop": "toAccount",
-      "type": "none",
-      "def": "false",
-      "desc": ""
-    },
-    {
-      "prop": "account",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "accountRows",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "onClose",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "onProfile",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    }
-  ],
-  "ScreenLogIn": [
-    {
-      "prop": "lines",
-      "type": "none",
-      "def": "[]",
-      "desc": ""
-    },
-    {
-      "prop": "onRequest",
-      "type": "none",
-      "def": "onSignUp",
-      "desc": ""
-    },
-    {
-      "prop": "signIn",
-      "type": "none",
-      "def": "'Sign in'",
-      "desc": ""
-    },
-    {
-      "prop": "signUp",
-      "type": "none",
-      "def": "'Sign up'",
-      "desc": ""
-    },
-    {
-      "prop": "request",
-      "type": "none",
-      "def": "'Request an invite'",
-      "desc": ""
-    },
-    {
-      "prop": "onClose",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "picture",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "onSignIn",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "onSignUp",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    }
-  ],
   "ScreenFile": [
     {
       "prop": "pages",
@@ -31690,12 +31644,6 @@
     },
     {
       "prop": "onDevice",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "comments",
       "type": "none",
       "def": "none",
       "desc": ""
@@ -31812,6 +31760,12 @@
     },
     {
       "prop": "name",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "onRename",
       "type": "none",
       "def": "none",
       "desc": ""
@@ -32427,12 +32381,6 @@
       "desc": ""
     },
     {
-      "prop": "cards",
-      "type": "none",
-      "def": "[]",
-      "desc": ""
-    },
-    {
       "prop": "cardProps",
       "type": "none",
       "def": "{}",
@@ -32511,6 +32459,12 @@
       "desc": ""
     },
     {
+      "prop": "cards",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
       "prop": "list",
       "type": "none",
       "def": "none",
@@ -32553,7 +32507,27 @@
       "desc": ""
     },
     {
+      "prop": "sections",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
       "prop": "children",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    }
+  ],
+  "HomeSections": [
+    {
+      "prop": "phone",
+      "type": "none",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "sections",
       "type": "none",
       "def": "none",
       "desc": ""
@@ -34570,6 +34544,12 @@
       "prop": "size",
       "type": "none",
       "def": "'m'",
+      "desc": ""
+    },
+    {
+      "prop": "frameless",
+      "type": "none",
+      "def": "false",
       "desc": ""
     },
     {

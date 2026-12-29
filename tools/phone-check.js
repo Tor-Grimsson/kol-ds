@@ -5,7 +5,9 @@
  * showcase's. It returns one entry per screen and per opened state, and a total; a phone picture is shown only at total
  * 0. A screen the phone does not carry is not counted by a rule of its own: it is checked as any other screen. A part
  * that runs edge to edge carries `data-bleed`; text outside the type scale (a clock's digits, a page's one large title)
- * carries `data-type-free`. */
+ * carries `data-type-free`. A subtree with `data-density="desk"` is not phone chrome (a rack, a module's front): it is
+ * left out of the margin, type, weight and clipped rules, and what stands in `data-bleed` is left out of clipped too. A
+ * full page over the screen (`data-phone-full`, the search) is not counted as floating. */
 async (shared) => {
   const argv = typeof process === 'undefined' ? [] : process.argv
   const address = argv.find((a) => /^https?:/.test(a))
@@ -47,11 +49,12 @@ async (shared) => {
       const vis = (e) => { const b = e.getBoundingClientRect(); const c = getComputedStyle(e); return b.width > 0 && b.height > 0 && c.visibility !== 'hidden' && c.opacity !== '0' && b.bottom > 0 && b.top < H }
       const within = (e, sel) => !!e.closest(sel)
       const tag = (e) => (e.getAttribute('aria-label') || e.textContent || e.tagName).trim().replace(/\s+/g, ' ').slice(0, 24)
-      const BLEED = '[data-bleed], [data-mobile-tab-bar], [role="menu"], .kol-menu-panel'
-      const FREE = '[data-type-free], [data-bleed], [data-mobile-large-title], [data-clock], .kol-avatar'
+      const BLEED = '[data-bleed], [data-density="desk"], [data-mobile-tab-bar], [role="menu"], .kol-menu-panel'
+      const CANVAS = '[data-bleed], [data-density="desk"]'
+      const FREE = '[data-type-free], [data-bleed], [data-density="desk"], [data-mobile-large-title], [data-clock], .kol-avatar'
       const runsSideways = (e) => { for (let p = e; p && p !== document.body; p = p.parentElement) { const o = getComputedStyle(p).overflowX; if ((o === 'auto' || o === 'scroll') && p.scrollWidth > p.clientWidth + 1) return true } return false }
       /* a bar's presses are finger-sized boxes that run to the screen's edge; what they draw is held to the margin by the words rule */
-      const BARS = '[data-phone-title], [data-phone-foot], [data-phone-tabs]'
+      const BARS = '[data-phone-top], [data-phone-title], [data-phone-head] :not([data-phone-filled]), [data-phone-foot], [data-phone-tabs]'
       const sizes = new Set(), weights = new Set()
       const texts = []
       const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
@@ -74,8 +77,8 @@ async (shared) => {
           if (!['450', '600'].includes(c.fontWeight)) (out.who ??= []).push(`${c.fontWeight} ${tag(e)} <${e.className.toString().slice(0, 40)}> in <${(e.parentElement?.closest('[class*="kol-"]')?.className.toString() ?? '').slice(0, 40)}>`)
           if (!SIZES.includes(px)) out.type.push(`${tag(e)} ${px} <${e.className.toString().slice(0, 40)}>`)
         }
-        if (!sideways && (b.right > W + 0.5 || b.left < -0.5)) out.clipped.push(`${tag(e)} off the side`)
-        for (let p = e; p && p !== document.body; p = p.parentElement) {
+        if (!within(e, CANVAS) && !sideways && (b.right > W + 0.5 || b.left < -0.5)) out.clipped.push(`${tag(e)} off the side`)
+        for (let p = within(e, CANVAS) ? null : e; p && p !== document.body; p = p.parentElement) {
           const pc = getComputedStyle(p)
           if (pc.overflowY === 'hidden' || pc.overflowX === 'hidden') {
             const pb = p.getBoundingClientRect()
@@ -99,7 +102,7 @@ async (shared) => {
       })
       document.querySelectorAll('[data-density="phone"]').forEach(() => {})
       document.querySelectorAll('.kol-rail, [data-shell-rails] > *, [data-rail-drawer], .kol-topbar, [data-topbar]').forEach((e) => { if (vis(e)) out.desk.push(`${e.className.toString().slice(0, 30) || e.tagName}`) })
-      document.querySelectorAll('[role="dialog"], [data-kolbox-popover], .kol-popover').forEach((e) => { if (vis(e) && !within(e, '[data-phone-rail], [data-mobile-screen]') && !e.matches('[data-phone-rail], [data-mobile-screen]')) out.desk.push(`floating ${tag(e)}`) })
+      document.querySelectorAll('[role="dialog"], [data-kolbox-popover], .kol-popover').forEach((e) => { if (vis(e) && !within(e, '[data-phone-rail], [data-mobile-screen], [data-phone-full]')) out.desk.push(`floating ${tag(e)}`) })
       { const rails = [...document.querySelectorAll('[data-phone-rail]')].filter(vis); if (rails.length > 1) out.rail.push(`${rails.length} rails open`) }
       const lit = [...document.querySelectorAll('[data-mobile-tab-bar] [aria-current="page"], [data-mobile-tab-bar] [aria-pressed="true"]')]
       const bar = document.querySelector('[data-mobile-tab-bar]')

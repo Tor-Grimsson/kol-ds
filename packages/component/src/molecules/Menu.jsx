@@ -9,6 +9,9 @@ import { TONE_VARS } from '../utilities/tone.js'
 
 const MORE = <IconLoader name="more-vertical" size={16} />
 
+/** FilledTriggers: Fills every MenuTrigger under it. A context: `<FilledTriggers.Provider value>` around a row of them; a trigger's own `filled` comes first. */
+export const FilledTriggers = (globalThis[Symbol.for('@kolkrabbi/kol-component/FilledTriggers')] ??= createContext(false))
+
 /**
  * MenuTrigger: The button that opens a menu.
  *
@@ -18,11 +21,12 @@ const MORE = <IconLoader name="more-vertical" size={16} />
  * @param {ElementType} [iconComponent] draws the icons in place of IconLoader
  * @param {ReactNode} [leading] a node before the text, such as an Avatar, in place of `icon`
  * @param {boolean} [chevron=false] a small chevron after the text
- * @param {boolean} [filled=false] a grey fill at rest, for a button that stands on the page
+ * @param {boolean} [filled] a grey fill at rest, for a button that stands on the page; unset, what `FilledTriggers` says
  * @param {'xs'|'sm'|'md'|'lg'} [size=xs] the button's height
  */
-export function MenuTrigger({ open = false, iconOnly, icon, iconComponent, leading, chevron = false, filled = false, size = 'xs', children, ...rest }) {
-  const look = filled ? 'kol-btn-tab-filled' : 'kol-btn-tab'
+export function MenuTrigger({ open = false, iconOnly, icon, iconComponent, leading, chevron = false, filled, size = 'xs', children, ...rest }) {
+  const host = useContext(FilledTriggers)
+  const look = (filled ?? host) ? 'kol-btn-tab-filled' : 'kol-btn-tab'
   const lit = open ? ' kol-btn-pressed' : ''
   if (iconOnly) {
     return <Button size={size} aria-expanded={open} iconOnly={iconOnly === true ? 'more-vertical' : iconOnly} iconComponent={iconOnly === true ? MORE : iconComponent} {...rest} className={`${look} kol-menu-trigger${lit} ${rest.className ?? ''}`.trim()} />
@@ -336,9 +340,9 @@ export function Menu({
  * of them; a `more` group with none is disabled with ›; a disabled group shows its reason. `onPick({ group, field? })`.
  * `active` (`[{ key, label, group, field? }]`): metric Round 6 (user: *"dont put this tag there, it breaks the layout"*):
  * the active filters live INSIDE the menu, an "Active" section on top (a row's click is `onPick` to edit it, its × is
- * `onRemove(f)`, "Clear all" at 2+ is `onClear`), and the trigger holds its pressed ground while any is set. No count.
+ * `onRemove(f)`, "Clear all" at 2+ is `onClear`), and the trigger holds its pressed ground while any is set. No count. `filled` gives the trigger a grey fill at rest, as `MenuTrigger`'s.
  */
-export function MenuFilter({ groups = [], onPick, active = [], onRemove, onClear, label = 'Filter', icon = 'filter-lines', align = 'end', minWidth = 224 }) {
+export function MenuFilter({ groups = [], onPick, active = [], onRemove, onClear, label = 'Filter', icon = 'filter-lines', align = 'end', minWidth = 224, filled }) {
   const items = groups.map((g) => {
     if (g.divider) return g
     const one = g.fields?.length === 1 && !g.disabled
@@ -352,7 +356,7 @@ export function MenuFilter({ groups = [], onPick, active = [], onRemove, onClear
   const rowCls = 'kol-menu-row kol-helper-12'
   return (
     <Menu align={align} minWidth={minWidth} offset={8} items={items}
-      trigger={({ open, props }) => <MenuTrigger open={open || active.length > 0} icon={icon} {...props}>{label}</MenuTrigger>}>
+      trigger={({ open, props }) => <MenuTrigger open={open || active.length > 0} icon={icon} filled={filled} {...props}>{label}</MenuTrigger>}>
       {active.length > 0 && (
         <>
           <MenuLabel>Active</MenuLabel>
@@ -372,11 +376,11 @@ export function MenuFilter({ groups = [], onPick, active = [], onRemove, onClear
   )
 }
 
-/** MenuMore: The more chip and its menu rows. the ⋮ chip and its rows (`items`, as `Menu`'s); `label` names it for a screen reader. */
-export function MenuMore({ label, items = [], align = 'end', minWidth = 224, defaultOpen, stayOpen }) {
+/** MenuMore: The more chip and its menu rows. the ⋮ chip and its rows (`items`, as `Menu`'s); `label` names it for a screen reader; `filled` is `MenuTrigger`'s. */
+export function MenuMore({ label, items = [], align = 'end', minWidth = 224, defaultOpen, stayOpen, filled }) {
   return (
     <Menu align={align} minWidth={minWidth} offset={8} items={items} defaultOpen={defaultOpen} stayOpen={stayOpen}
-      trigger={({ open, props }) => <MenuTrigger open={open} iconOnly aria-label={label} {...props} />} />
+      trigger={({ open, props }) => <MenuTrigger open={open} iconOnly filled={filled} aria-label={label} {...props} />} />
   )
 }
 

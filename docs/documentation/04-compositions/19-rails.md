@@ -50,7 +50,7 @@ Every tool has the same four rails (RailRoles, user 2026-10-25: *"they keep maki
 
 **Rails stack.** P, then H, then `,`: three rails open, the later over the earlier, Escape closing the top one first (`layerStack`), one scroll lock counted across them.
 
-**The phone rule** is one rule for every role, so a tool gets it by naming the role: a side rail turns into a bottom rail (the thumb's reach) with its top edge drawn, the settings rail fills the screen, the bottom rail stands at half the height. Labs and randomiser are its test cases; their rails live in the design editor's source, developed in kol-fxr, so their adoption is fxr's step.
+**The phone rule** is one rule for every role, so a tool gets it by naming the role: a side rail turns into a bottom rail (the thumb's reach) with its top edge drawn, the settings rail fills the screen, the bottom rail stands at half the height. An upright tablet has the mobile layout with the rail at its right side, 360 wide: [[../10-products/02-chassis/04-phone|Chassis on mobile]]. Labs and randomiser are its test cases; their rails live in the design editor's source, developed in kol-fxr, so their adoption is fxr's step.
 
 **Adoption.** Monitor's patch table passes `side="right" variant="app" backdrop={false} edge={false} shadow={false} closeHover={false}`: that is `role="patch"`; its Stage and Rack rails are `SettingsPanel role="page"`; its Workbench is `role="bottom"` and drops its `besideSidebar` class. Mirror's patch table is 440 wide with a hand-made header: `role="patch"` and `RailHeader`. A tool's own key handler for P, H, E becomes `useRailKey`. Filed: `RailRolesOnMonitor` (2026-10-25).
 

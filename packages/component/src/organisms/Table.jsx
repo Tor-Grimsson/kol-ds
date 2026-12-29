@@ -94,11 +94,11 @@ const TableDefault = ({ caption, columns, rows, footer, variant = 'default', cla
 function TableList({ columns = [], rows = [], rowKey = (r) => r.id, onOpen, rowHref, linkComponent, sort, dir = 'desc', onSort, className = '' }) {
   const track = (list) => list.map((c) => (c.width ? `${c.width}px` : 'minmax(0,1fr)')).join(' ')
   const phone = columns.filter((c) => c.phone !== false)
-  const grid = 'grid grid-cols-(--kol-table-cols) gap-x-6 max-md:grid-cols-(--kol-table-cols-phone)'
-  const hide = (c) => (c.phone === false ? 'max-md:hidden' : '')
+  const grid = 'grid grid-cols-(--kol-table-cols) gap-x-6 mobile:grid-cols-(--kol-table-cols-phone)'
+  const hide = (c) => (c.phone === false ? 'mobile:hidden' : '')
   const Link = linkComponent ?? 'a'
   return (
-    <div role="table" className={`kol-table--list -mx-3 min-h-0 flex-1 overflow-y-auto pt-5 max-md:flex-none max-md:overflow-visible ${className}`.trim()} style={{ '--kol-table-cols': track(columns), '--kol-table-cols-phone': track(phone) }} data-file-list>
+    <div role="table" className={`kol-table--list -mx-3 min-h-0 flex-1 overflow-y-auto pt-5 mobile:flex-none mobile:overflow-visible ${className}`.trim()} style={{ '--kol-table-cols': track(columns), '--kol-table-cols-phone': track(phone) }} data-file-list>
       <div role="row" className={`kol-table-head ${grid} mx-3 h-10 shrink-0 items-center border-b border-(--kol-oq-08)`} data-file-list-header>
         {columns.map((c, i) => {
           const on = c.sortKey != null && c.sortKey === sort

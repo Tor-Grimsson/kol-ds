@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
-import { useMediaQuery } from '@kolkrabbi/kol-component'
+import { useMobile } from '@kolkrabbi/kol-component'
 import { MarkdownBody, headingId } from '@kolkrabbi/kol-framework'
 import { DocsArticle } from '@kolkrabbi/kol-shell'
 import { BLOCKS } from './blocks.jsx'
@@ -12,7 +12,7 @@ const renderLink = ({ href, children }) => (href.startsWith('/') ? <Link to={hre
 
 /** Folio's Docs: the markdown file at this address, drawn as a written page (docs/documentation/10-products/08-docs). */
 export default function Docs() {
-  const phone = useMediaQuery('(max-width: 767px)')
+  const phone = useMobile()
   const navigate = useNavigate()
   const { pathname, hash, key } = useLocation()
   const page = DOCS.find((p) => p.href === pathname.replace(/\/$/, ''))
@@ -26,7 +26,7 @@ export default function Docs() {
   return (
     <DocsArticle key={page.at} current={page.at} file="Folio" pages={DOCS} onNavigate={(href) => navigate(href)} phone={phone}
       title={page.title} lede={page.lede} crumbs={[{ label: 'Folio', onPress: () => navigate('/') }, 'Docs', page.label]}>
-      <MarkdownBody variant="article" source={page.source} resolve={resolve} blocks={BLOCKS} renderLink={renderLink} />
+      <MarkdownBody variant="docs" source={page.source} resolve={resolve} blocks={BLOCKS} renderLink={renderLink} />
     </DocsArticle>
   )
 }

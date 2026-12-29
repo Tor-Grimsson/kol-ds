@@ -4,6 +4,7 @@ import { MarkdownBody } from '@kolkrabbi/kol-framework'
 import { Link as RouterLink, useLocation, useNavigate } from 'react-router-dom'
 import { HeadingLink } from '@kolkrabbi/kol-workshop'
 import { groupOf, hrefOfName, neighboursOf, slugOf } from './catalog.js'
+import PreviewBar, { codeAt, pickedOf } from './PreviewBar.jsx'
 import { drawnIn, installOf, markdownOf, pageOf, tiesOf } from './content.js'
 
 /** Words with `code` in them. */
@@ -101,8 +102,12 @@ const CODE_TABS = [{ id: 'usage', label: 'Usage' }, { id: 'source', label: 'Sour
 /** The part live, its code under it: the first lines fade out until View Code slides them open, then they scroll.
  *  Usage is the example, Source the package file of the part it shows, with its path and the parts it draws over it.
  *  The preview is the example's `height`, 288, 384 or 480, and nothing that opens in it changes that; a part taller than 480 scrolls in it.
+ *  An example's `choices` are picked in a bar over the frame, and the part gets each as a prop.
  *  Below 768 wide the height is a least height, and a part wider than the screen scrolls sideways. */
-function Example({ Demo, code: usage, source, page, fill, height: preview = 288 }) {
+function Example({ Demo, code: written, source, page, fill, choices = [], height: preview = 288 }) {
+  const [picks, setPicks] = useState({})
+  const picked = pickedOf(choices, picks)
+  const usage = codeAt(written, picked)
   const [tab, setTab] = useState('usage')
   const [own, setOwn] = useState('')
   const code = tab === 'source' && own ? own : usage
@@ -112,23 +117,26 @@ function Example({ Demo, code: usage, source, page, fill, height: preview = 288 
     if (id === 'source' && !own) source.load().then(setOwn)
   }
   return (
-    <div className="overflow-hidden rounded-[var(--kol-radius-12)] border border-fg-08">
-      <div style={{ '--preview-h': `${preview}px` }} className={`flex min-h-(--preview-h) flex-col justify-center-safe overflow-x-auto md:h-(--preview-h) ${preview === 480 ? 'md:overflow-y-auto' : 'md:overflow-x-visible'} ${fill ? '' : 'p-8'}`}>
-        <div className="flex w-full justify-center-safe"><Demo /></div>
-      </div>
-      {source && (
-        <div className="flex flex-col gap-3 border-t border-fg-08 bg-(--kol-codeblock-bg) px-4 pt-3">
-          <TabsRow variant="text" size="md" className="gap-4" tabs={CODE_TABS} value={tab} onChange={pick} />
-          {tab === 'source' && (
-            <dl className="m-0 grid grid-cols-[max-content_minmax(0,1fr)] gap-x-6 gap-y-1">
-              <TieRow label="File" names={[source.path]} />
-              {uses.length > 0 && <TieRow label="Drawn with" names={uses} />}
-            </dl>
-          )}
+    <div className="flex flex-col gap-3">
+      <PreviewBar choices={choices} picked={picked} onPick={(name, value) => setPicks({ ...picks, [name]: value })} />
+      <div className="overflow-hidden rounded-[var(--kol-radius-12)] border border-fg-08">
+        <div style={{ '--preview-h': `${preview}px` }} className={`flex min-h-(--preview-h) flex-col justify-center-safe overflow-x-auto md:h-(--preview-h) ${preview === 480 ? 'md:overflow-y-auto' : 'md:overflow-x-visible'} ${fill ? '' : 'p-8'}`}>
+          <div className={`flex w-full justify-center-safe ${fill ? 'min-h-(--preview-h) md:h-(--preview-h)' : ''}`}><Demo {...picked} /></div>
         </div>
-      )}
-      <div className={`${source ? '' : 'border-t border-fg-08'} [&_.kol-codeblock-float]:top-2.5 [&_.kol-codeblock-float]:right-2.5`}>
-        <CodeBlock bare numbers actions={false} fold={CODE_LINES} foldLabel="View Code" maxHeight={CODE_MAX} language="jsx" code={code} />
+        {source && (
+          <div className="flex flex-col gap-3 border-t border-fg-08 bg-(--kol-codeblock-bg) px-4 pt-3">
+            <TabsRow variant="text" size="md" className="gap-4" tabs={CODE_TABS} value={tab} onChange={pick} />
+            {tab === 'source' && (
+              <dl className="m-0 grid grid-cols-[max-content_minmax(0,1fr)] gap-x-6 gap-y-1">
+                <TieRow label="File" names={[source.path]} />
+                {uses.length > 0 && <TieRow label="Drawn with" names={uses} />}
+              </dl>
+            )}
+          </div>
+        )}
+        <div className={`${source ? '' : 'border-t border-fg-08'} [&_.kol-codeblock-float]:top-2.5 [&_.kol-codeblock-float]:right-2.5`}>
+          <CodeBlock bare numbers actions={false} fold={CODE_LINES} foldLabel="View Code" maxHeight={CODE_MAX} language="jsx" code={code} />
+        </div>
       </div>
     </div>
   )

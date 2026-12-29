@@ -28,19 +28,19 @@ kol-fxr's canvas editor: tools, layers, inspector, overlays, export. Alias: `fxr
 
 How the family works together: [[../../04-compositions/29-chassis|Chassis]].
 
-99 components, 59 pictured. Default on the left, Kolbox on the right.
+96 components, 56 pictured. Default on the left, Kolbox on the right.
 
 | Component | Drawn |
 |---|---|
 | AccountMenu | the avatar page |
 | AlignmentGrid | the alignment-grid page |
-| AppLanding | not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them |
+| AppLanding | the app-landing page |
 | Avatar | the avatar page |
 | Bezier | the bezier page |
 | Breadcrumb | the breadcrumb page |
 | BrowseBar | inside another part on the showcase |
 | BrowseControls | inside another part on the showcase |
-| BrowserTopBar | not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them |
+| BrowserTopBar | inside another part on the showcase |
 | Button | the button page |
 | ButtonGrip | inside another part on the showcase |
 | ButtonSplit | the button-group page |
@@ -49,7 +49,7 @@ How the family works together: [[../../04-compositions/29-chassis|Chassis]].
 | CanvasRuler | the canvas-ruler page |
 | CanvasStudio | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
 | CatalogFile | not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them |
-| CatalogFrame | not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them |
+| CatalogFrame | inside another part on the showcase |
 | CatalogLibrary | not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them |
 | CloseButton | not on the showcase: no package exports it |
 | ColorSwatch | not on the showcase: no package exports it |
@@ -58,7 +58,7 @@ How the family works together: [[../../04-compositions/29-chassis|Chassis]].
 | DeckSections | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
 | DemoBar | not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them |
 | EditBar | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
-| EditorRightRail | not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them |
+| EditorRightRail | inside another part on the showcase |
 | EffectBody | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
 | EffectChips | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
 | EffectSourceCard | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
@@ -68,7 +68,7 @@ How the family works together: [[../../04-compositions/29-chassis|Chassis]].
 | FullscreenOverlay | inside another part on the showcase |
 | GrowthLineStage | not on the showcase: a website or content part (kol-website and the site layouts); Blocks shows whole layouts, not these (plan 3.2) |
 | HomePhone | not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them |
-| HomeRail | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| HomeRail | inside another part on the showcase |
 | IconFrame | the icon-loader page |
 | Input | the input page |
 | KineticPanel | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
@@ -99,17 +99,14 @@ How the family works together: [[../../04-compositions/29-chassis|Chassis]].
 | RailPillRight | not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them |
 | RailRack | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
 | RailRandomiser | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
-| RailSwitcher | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| RailSwitcher | inside another part on the showcase |
 | RailTop | not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them |
-| RailTweaks | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| RailTweaks | inside another part on the showcase |
 | RightRailTop | not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them |
 | ScreenActivity | not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them |
 | ScreenFile | not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them |
-| ScreenLanding | not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them |
-| ScreenLogIn | not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them |
 | ScreenMirror | not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them |
 | ScreenSearch | not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them |
-| ScreenSettings | not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them |
 | SettingsAccount | not on the showcase: a layout's own part: Blocks drew it in its settings window and media grid until Blocks kept the two sidebars only (plan-2026-12-20-menu-parts 4.4); the apps draw it |
 | SliderStops | the picker-fill page |
 | StackCards | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
@@ -148,7 +145,7 @@ Align the selection on both axes.
 
 ## AppLanding
 
-An app's signed-out page.
+An app's signed-out page, in four variants.
 
 ![[../_assets/families/editor/app-landing--default.png|320]] ![[../_assets/families/editor/app-landing--kolbox.png|320]]
 
@@ -186,7 +183,7 @@ Inside another part on the showcase.
 
 A browser page's top bar.
 
-Not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them.
+Inside another part on the showcase.
 
 ## Button
 
@@ -244,7 +241,7 @@ One file's own page in a catalog.
 
 The frame a file browser stands in.
 
-Not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them.
+Inside another part on the showcase.
 
 ## CatalogLibrary
 
@@ -350,7 +347,7 @@ A sheet over the whole page.
 
 ## HomePhone
 
-Recents on a phone.
+Home on mobile.
 
 ![[../_assets/families/editor/home-phone--default.png|320]] ![[../_assets/families/editor/home-phone--kolbox.png|320]]
 
@@ -576,21 +573,9 @@ The Activity tab.
 
 ## ScreenFile
 
-A design opened on a phone.
+A file opened on mobile, to look at.
 
 ![[../_assets/families/editor/screen-file--default.png|320]] ![[../_assets/families/editor/screen-file--kolbox.png|320]]
-
-## ScreenLanding
-
-The landing.
-
-![[../_assets/families/editor/screen-landing--default.png|320]] ![[../_assets/families/editor/screen-landing--kolbox.png|320]]
-
-## ScreenLogIn
-
-Log in on a phone.
-
-![[../_assets/families/editor/screen-log-in--default.png|320]] ![[../_assets/families/editor/screen-log-in--kolbox.png|320]]
 
 ## ScreenMirror
 
@@ -603,12 +588,6 @@ The Mirror tab.
 The Search tab.
 
 ![[../_assets/families/editor/screen-search--default.png|320]] ![[../_assets/families/editor/screen-search--kolbox.png|320]]
-
-## ScreenSettings
-
-Settings on a phone.
-
-![[../_assets/families/editor/screen-settings--default.png|320]] ![[../_assets/families/editor/screen-settings--kolbox.png|320]]
 
 ## SettingsAccount
 

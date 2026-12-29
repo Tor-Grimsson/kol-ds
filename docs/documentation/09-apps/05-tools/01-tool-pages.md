@@ -56,7 +56,7 @@ kol-markdown, kol-search, kol-growth and kol-shell's `CatalogPage`. The frame is
 
 `/tools/search` is where kol-search's reading of words is tried. The extreme cases are at `/app/search`.
 
-## Phone
+## Mobile
 
 One column.
 

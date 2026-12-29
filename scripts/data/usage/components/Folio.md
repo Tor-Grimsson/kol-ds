@@ -28,5 +28,5 @@ import { Folio } from '@kolkrabbi/kol-folio'
 From `kol-website/apps/record/src/app.jsx`:
 
 ```jsx
-<Folio client={folioClient} library={{ BOOKS, DOCS, SHELVES, SUBSHELVES, keyOf, findDoc, relatedOf, tagsOfBook, fmtDate }} base="/" pages={PAGES} account={account} />
+<Folio client={folioClient} library={{ BOOKS, DOCS, SHELVES, SUBSHELVES, keyOf, findDoc, relatedOf, tagsOfBook, fmtDate }} pages={PAGES} places={PLACES} account={account} />
 ```

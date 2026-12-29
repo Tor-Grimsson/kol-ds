@@ -4,7 +4,7 @@ export const title = 'Avatar'
 export const text = 'Put an Avatar in `media` for a person.'
 
 const PEOPLE = [
-  { name: 'Nora Berg', mail: 'nora@example.com', src: '/samples/photos/tt-01.jpg', initial: 'NB' },
+  { name: 'Nóra Berg', mail: 'nora@example.com', src: '/samples/photos/tt-01.jpg', initial: 'NB' },
   { name: 'Jon Sund', mail: 'jon@example.com', initial: 'JS' },
 ]
 

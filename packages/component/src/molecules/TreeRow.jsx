@@ -44,7 +44,7 @@ export default function TreeRow({ size, icon, label, count, active = false, expa
   const hangs = style?.paddingLeft == null
   const width = hangs ? OUT : 'w-full'
   const alone = !arrow && leading == null
-  const chevron = <IconGlyph name="chevron-right" className={`kol-tree-row-chevron ${expanded ? 'rotate-90' : ''}`} />
+  const chevron = <IconGlyph name="chevron-right" className={`kol-rail-chevron kol-tree-row-chevron ${expanded ? 'rotate-90' : ''}`} />
   const faded = dimmed ? 'opacity-40' : ''
   const row = (
     <ButtonBase

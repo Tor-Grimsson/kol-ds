@@ -30,14 +30,14 @@ From `kol-website/apps/metric/src/dashboard/Recap.jsx`:
 
 ```jsx
 <MenuTrigger open={open} chevron {...props}>{who}</MenuTrigger>}
-              items={[{ key: 'all', label: 'All sites', checked: !app, current: !app, onClick: () => setApp(null) }, { divider: true }, ...appsOfRows(hosts.data).map((a) => ({ key: a.id, label: a.label, checked: a.id === app?.id, current: a.id === app?.id, onClick: () => setApp(a) }))]} />
+        items={[{ key: 'all', label: 'All sites', checked: !app, current: !app, onClick: () => setApp(null) }, { divider: true }, ...appsOfRows(hosts.data).map((a) => ({ key: a.id, label: a.label, checked: a.id === app?.id, current: a.id === app?.id, onClick: () => setApp(a) }))]} />
 ```
 
 From `kol-website/apps/metric/src/dashboard/Recap.jsx`:
 
 ```jsx
 <MenuTrigger open={open} chevron {...props}>Parts</MenuTrigger>}
-              items={PARTS.map(([id, label]) => ({ key: id, label, checked: on(id), onClick: () => toggle(id) }))} />
+        items={PARTS.map(([id, label]) => ({ key: id, label, checked: on(id), onClick: () => toggle(id) }))} />
 ```
 
 From `kol-website/apps/metric/src/dashboard/Recap.jsx`:

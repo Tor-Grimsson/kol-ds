@@ -10,7 +10,7 @@ export default function Example() {
     <>
       <Button size="md" variant="primary" onClick={() => setOpen(true)}>Show it big</Button>
       <FullscreenOverlay open={open} onClose={() => setOpen(false)} scrim>
-        <div className="flex h-[60vh] items-center justify-center rounded-[var(--kol-radius-16)] bg-ui-field text-body">Press Escape or outside to close.</div>
+        <div className="flex h-[60vh] w-[min(640px,calc(100vw-48px))] items-center justify-center rounded-[var(--kol-radius-16)] bg-ui-field p-6 text-body">Press Escape or outside to close.</div>
       </FullscreenOverlay>
     </>
   )

@@ -3,9 +3,10 @@ title: Reader
 type: reference
 status: active
 created: 2026-12-15
-updated: 2026-12-27
+updated: 2026-12-29
 description: One document
 sources:
+  - packages/folio/src/FolioPhone.jsx
   - packages/folio/src/FolioDocument.jsx
   - packages/folio/src/related.js
 tags:
@@ -60,10 +61,14 @@ The frame's own rules are on [[../../04-compositions/29-chassis|Chassis]].
 
 None of its own. A tag opens the library's results for it; ⌘K searches every text.
 
-## Phone
+## Mobile
 
-The library's rail stands over the page in place of the switcher, so every page is reached from every page.
+A title bar with the way back to the shelf, the page's own name, Contents and More; no places bar. Under it the book and the page's number, the title, the text in one column, the pages before and after, and the cross references.
+
+Contents opens the rail from the foot: a book's chapters with the open one lit, how far through the book, the headings, the reading notes, the originals and the tags. A document of one chapter has its headings there. More holds Save to my library, Copy article link and Print.
 
 ## States
+
+A document with no name and no heading has no title over it.
 
 No such document: one line and the way back to the library. Originals you are not signed in for: a button that signs you in. A place in the text is kept in the browser and comes back on a reload. Highlights are kept in the browser, by chapter.

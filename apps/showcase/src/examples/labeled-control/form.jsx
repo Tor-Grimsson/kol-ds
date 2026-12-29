@@ -18,7 +18,7 @@ export default function Example() {
           <FieldLegend>Contact</FieldLegend>
           <div className="grid grid-cols-2 items-start gap-4">
             <LabeledControl size="md" label="Name">
-              <Input {...field('name')} placeholder="Nora Jónsdóttir" />
+              <Input {...field('name')} placeholder="Nóra Jónsdóttir" />
             </LabeledControl>
             <LabeledControl size="md" label="Email" description="Only for the receipt.">
               <Input {...field('email')} type="email" placeholder="nora@studio.com" />

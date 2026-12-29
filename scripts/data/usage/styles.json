@@ -1367,12 +1367,12 @@
    "allowed": "CSS written into the print preview frame, which loads no theme"
   },
   {
-   "at": "packages/theme/kol-components-atoms.css:975",
+   "at": "packages/theme/kol-components-atoms.css:977",
    "text": "box-shadow: 0 0 4px 3.5px rgba(0, 0, 0, 0.4);",
    "allowed": "the play disc sits on media, so its halo is black on any page"
   },
   {
-   "at": "packages/theme/kol-components-organisms.css:1160",
+   "at": "packages/theme/kol-components-organisms.css:1164",
    "text": "box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);",
    "allowed": "a sheet of paper on the desk, white with a black shadow in either mode, as kol-styleguide drew it"
   }

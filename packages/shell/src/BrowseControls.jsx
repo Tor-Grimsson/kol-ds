@@ -19,7 +19,7 @@ import { ToggleGroup, MenuDropdown, Menu } from '@kolkrabbi/kol-component'
 export function BrowseControls({ filters = [], sort, view = 'grid', onView }) {
   if (!filters.length && !sort && !onView) return null
   return (
-    <div className="flex min-w-0 shrink-0 items-center gap-2 max-md:flex-wrap" data-browse-controls>
+    <div className="flex min-w-0 shrink-0 items-center gap-2 mobile:flex-wrap" data-browse-controls>
       {filters.map((f) => (
         <MenuDropdown key={f.id} fused={false} variant="primary" size="xs" ariaLabel={f.label} value={f.value} options={f.options} onChange={f.onChange} data-browse-filter={f.id} />
       ))}
@@ -55,7 +55,7 @@ export function BrowseControls({ filters = [], sort, view = 'grid', onView }) {
  */
 export function BrowseBar({ lead, count, children, ...controls }) {
   return (
-    <div className="mt-5 flex h-6 shrink-0 items-center justify-end gap-2 pl-8 pr-[34px] max-md:h-auto max-md:flex-wrap max-md:px-4" data-browser-list-row>
+    <div className="mt-5 flex h-6 shrink-0 items-center justify-end gap-2 pl-8 pr-[34px] mobile:h-auto mobile:flex-wrap mobile:px-4" data-browser-list-row>
       {lead && <div className="mr-auto flex" data-trash-tabs>{lead}</div>}
       {count != null && <span className="kol-ui-help mr-auto text-oq-64" data-browse-count>{count}</span>}
       <BrowseControls {...controls} />

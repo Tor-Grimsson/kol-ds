@@ -30,7 +30,7 @@ function NotesBlock({ width, height, resize, value, onChange, onFocus, onBlur })
 }
 
 export default function DeckScreenChrome({
-  name, failed = false, savedAgo = null, projectMenuRef, projectMenuOpen = false, onProjectMenu,
+  name, onRename, failed = false, savedAgo = null, projectMenuRef, projectMenuOpen = false, onProjectMenu,
   view = 'slide', onView, left = true, right = true, tool = 'select', onTool,
   panel = null, onPanel, panelContent,
   newSlideOpen = false, onNewSlide, onAddBlank, newSlideWindow,
@@ -48,7 +48,7 @@ export default function DeckScreenChrome({
       title={(
         <span ref={projectMenuRef} className="-my-px -ml-1.5 flex min-w-0 max-w-[calc(100%+0.375rem)]">
           <ButtonSplit variant="ghost" menuLabel="Project menu" aria-expanded={projectMenuOpen}
-            onClick={onProjectMenu} onMenu={onProjectMenu}
+            onClick={onProjectMenu} onMenu={onProjectMenu} onRename={onRename} renameValue={onRename && name}
             className={`min-w-0 [&>button]:px-[5px]! [&>button:first-child]:min-w-0 ${projectMenuOpen ? 'is-open' : ''}`}>
             <span className="truncate">{name}</span>
           </ButtonSplit>

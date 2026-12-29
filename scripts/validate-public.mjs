@@ -8,6 +8,8 @@
  * public text file (a manifest loads its icons). Template paths count: `/previews/modules/${id}.webp` loads
  * every file it can match.
  *
+ * A video's segment passes when the playlist beside it lists it.
+ *
  * Two exceptions, both checked another way:
  *   public/identity/<id>/   the identity set's rendered files, copied by `pnpm identity:copy`. They must be
  *                           byte-equal to their source in @kolkrabbi/kol-identity's src/kol-icon-set-identity/<id>/
@@ -53,7 +55,11 @@ for (const { text } of corpus) {
   }
 }
 
+const playlists = files => files.filter((f) => f.endsWith('.m3u8'))
+const inPlaylist = (rel, files) => playlists(files).some((f) => dirname(f) === dirname(rel) && readFileSync(join(PUBLIC, f), 'utf8').split('\n').includes(rel.slice(dirname(rel).length + 1)))
+
 const isLoaded = (rel, files) => {
+  if (inPlaylist(rel, files)) return true
   const served = `/${rel}`
   const needle = new RegExp(`(?:${[served, encodeURI(served)].map((n) => n.replace(/[.*+?^$()|[\]\\{}]/g, '\\$&')).join('|')})(?![\\w.-])`)
   if (corpus.some(({ p, text }) => p !== `public/${rel}` && needle.test(text))) return true

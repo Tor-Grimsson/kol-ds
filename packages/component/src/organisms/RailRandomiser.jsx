@@ -140,7 +140,7 @@ export default function RailRandomiser({ engine: e, onSwitchCategory, onInsert, 
         <div className="pointer-events-none fixed inset-x-0 bottom-3 z-10 flex items-center gap-2 px-4 *:pointer-events-auto" data-randomiser-pills>
           <Button onClick={() => setOpen(true)} className="min-w-0 shrink">
             <span className="truncate">{subtitle ?? 'Media'}</span>
-            <IconGlyph name="chevron-down" className="rotate-180" />
+            <IconGlyph name="chevron-down" className="kol-rail-chevron rotate-180" />
           </Button>
           {(isLoop || isGen || chain.length > 0) && <Tip label="Randomize all"><Button iconLeft="bolt" aria-label="Randomize all" onClick={e.rollAll} /></Tip>}
           <Tip label="Download"><Button iconLeft="download" aria-label="Download" onClick={e.download} /></Tip>
@@ -164,7 +164,7 @@ export default function RailRandomiser({ engine: e, onSwitchCategory, onInsert, 
           <span className="kol-ui-section truncate text-surface-on-primary">{title}</span>
           {subtitle && <span className="kol-ui-meta truncate font-[family-name:var(--kol-type-text-font,var(--kol-font-family-mono))] text-oq-64">{subtitle}</span>}
         </span>
-        <IconGlyph name="chevron-down" className="text-oq-64" />
+        <IconGlyph name="chevron-down" className="kol-rail-chevron text-oq-64" />
       </button>
       <Button variant="ghost" onClick={onRestart}>Start over</Button>
     </div>

@@ -7,7 +7,7 @@
 - **Real-world usages found:** 1 across 1 files in 1 apps
 - **Weighted inbound:** 3★ across 1 edges: 1×3★
 - **Used in:** kol-mirror
-- **Drawn by:** ModuleDither, ModuleFilter, ModuleGenHifi, ModuleGenLofi, ModuleMagneto, ModuleS2V, ModuleWaveshaper, which reach kol-fxr, kol-monitor
+- **Drawn by:** ModuleDither, ModuleFilter, ModuleGenHifi, ModuleGenLofi, ModuleMagneto, ModuleS2V, ModuleWaveshaper, which reach kol-monitor
 
 ## Who depends on this
 

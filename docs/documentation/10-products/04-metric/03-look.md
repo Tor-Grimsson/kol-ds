@@ -3,7 +3,7 @@ title: Metric look
 type: reference
 status: active
 created: 2026-12-26
-updated: 2026-12-28
+updated: 2026-12-29
 description: How Metric looks
 tags:
   - domain/compositions
@@ -23,7 +23,9 @@ related:
 | Card | One card set for every dashboard: title or tabs on the header's rule, controls right, a body that fills, a foot |
 | Charts | Hand-drawn SVG, no d3 |
 | Type | Follows the Style (`.kol-dash-text`, `.kol-dash-figure`) |
-| Phone | One column, in the same order |
+| Mobile | The title with Settings beside it, the site picker under it, then one column in the same order. A tablet held upright is mobile too, its figures three in a row |
+| Mobile's row | `DashboardBar`: the dot and the number alone at the left, Filter, the date and ⋮ as chips at the right, never two rows. The steps back and forward and the comparison's period are in ⋮ |
+| Mobile's chart | `ChartHead`: the title, and at its right end one ⋮ with the views and the series |
 
 ## Type
 

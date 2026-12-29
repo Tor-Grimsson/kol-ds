@@ -6,6 +6,7 @@ import { Avatar, Button, HomeRail, Menu, MenuTrigger, NavRow, Rail, RailHeader, 
 import { SHELVES, VOLUMES } from './shelf.js'
 import { useNarrow, useShell } from './Shell.jsx'
 import { Mark } from './parts.jsx'
+import { FolioPagePhone } from './FolioPhone.jsx'
 import { useSettings } from './settings.js'
 import { useFolioSearch } from './search.js'
 
@@ -115,7 +116,8 @@ export default function FolioBrowser({ place, crumbs = [], actions, rail, bar = 
   const narrow = useNarrow()
   const params = new URLSearchParams(search)
   const trail = place ? [] : trailOf(pathname)
-  const sidebar = narrow || isHome(pathname) ? <LibraryRail place={place} trail={trail}>{rail}</LibraryRail>
+  if (narrow) return <FolioPagePhone title={crumbs.at(-1)?.label ?? crumbs.at(-1)}>{children}</FolioPagePhone>
+  const sidebar = isHome(pathname) ? <LibraryRail place={place} trail={trail}>{rail}</LibraryRail>
     : rail ? <Rail mode="docked" side="left" aria-label="Book"><div className="flex flex-col gap-1 px-2 pb-3 pt-2">{rail}</div></Rail>
       : trail[0]?.children ? <PlaceRail place={trail[0]} trail={trail} /> : null
 

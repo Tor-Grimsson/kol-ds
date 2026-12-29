@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
-import { HubSettingsRail, PageShell, useStyle } from '@kolkrabbi/kol-shell';
+import { HubSettingsRail, PageShell, PhoneLayout, useStyle } from '@kolkrabbi/kol-shell';
 import MediaLibrary from '@kolkrabbi/kol-component/organisms/MediaLibrary';
 import MediaPicker from '@kolkrabbi/kol-component/organisms/MediaPicker';
-import IconFrame from '@kolkrabbi/kol-component/atoms/IconFrame';
+import Button from '@kolkrabbi/kol-component/atoms/Button';
+import useMobile from '@kolkrabbi/kol-component/hooks/useMobile';
 import { Tooltip } from '@kolkrabbi/kol-component/utilities/Popover';
 import { kindOf } from '@kolkrabbi/kol-component/utilities/mediaKinds';
 import { useModal } from '@kolkrabbi/kol-component/molecules/Modal';
@@ -48,6 +49,7 @@ const initialBucket = () => {
 };
 
 export default function App() {
+  const phone = useMobile();
   const [signed, setSigned] = useState(false);
   const [shown, setShown] = useState(null);
   useEffect(() => {
@@ -212,23 +214,23 @@ export default function App() {
   const settingsFooter = (
     <>
       <Tooltip label={signed ? 'Sign out' : 'Sign in'}>
-        <IconFrame name={signed ? 'user' : 'lock'} variant="nav" size="sm" onClick={onLock} aria-label={signed ? 'Sign out' : 'Sign in'} />
+        <Button iconOnly={signed ? 'user' : 'lock'} onClick={onLock} aria-label={signed ? 'Sign out' : 'Sign in'} />
       </Tooltip>
       {signed && (
         <Tooltip label="Store">
-          <IconFrame name="database" variant="nav" size="sm" onClick={onStores} aria-label="Store" />
+          <Button iconOnly="database" onClick={onStores} aria-label="Store" />
         </Tooltip>
       )}
       <Tooltip label="What is in this bucket">
-        <IconFrame name="grid" variant="nav" size="sm" onClick={() => setOverviewOpen(true)} aria-label="What is in this bucket" />
+        <Button iconOnly="grid" onClick={() => { if (phone) setRailTab(null); setOverviewOpen(true); }} aria-label="What is in this bucket" />
       </Tooltip>
     </>
   );
 
-  return (
-    <PageShell mode="fixed" className="gap-10 [--kol-shell-page-wash:var(--kol-page-ground)]">
+  const library = (
       <MediaLibrary
         variant="explorer"
+        titled={!phone}
         client={client}
         title={TITLE}
         bucket={bucketId}
@@ -253,16 +255,20 @@ export default function App() {
         autoFocus
         className="gap-10 r2b2-browse"
       />
-
+  );
+  const windows = (
+    <>
       <MediaPicker open={pickerOpen} onClose={() => setPickerOpen(false)} client={client} accept={() => true}
         onSelect={(url) => navigator.clipboard?.writeText(url)} />
 
-      <KindOverview
-        open={overviewOpen}
-        onClose={() => setOverviewOpen(false)}
-        client={client}
-        buckets={visible}
-      />
+      {!phone && (
+        <KindOverview
+          open={overviewOpen}
+          onClose={() => setOverviewOpen(false)}
+          client={client}
+          buckets={visible}
+        />
+      )}
 
       <HubSettingsRail
         frame="window"
@@ -276,6 +282,22 @@ export default function App() {
         onReset={() => applySettings(null)}
         foot={settingsFooter}
       />
+    </>
+  );
+
+  if (phone) return (
+    <>
+      <PhoneLayout title={TITLE} data-app="media"
+        rail={overviewOpen ? { title: 'What is in the buckets', onClose: () => setOverviewOpen(false), content: <KindOverview phone open client={client} buckets={visible} /> } : undefined}>
+        {library}
+      </PhoneLayout>
+      {windows}
+    </>
+  );
+  return (
+    <PageShell mode="fixed" className="gap-10 [--kol-shell-page-wash:var(--kol-page-ground)]">
+      {library}
+      {windows}
     </PageShell>
   );
 }

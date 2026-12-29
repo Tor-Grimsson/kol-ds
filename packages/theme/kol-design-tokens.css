@@ -109,7 +109,8 @@
   --kol-app-menu-r: 20px;
   --kol-app-list-r: 8px;
   --kol-app-inset: 6px;
-  --kol-app-chev-sm: 12px;
+  --kol-rail-chevron: 6px;
+  --kol-rail-chevron-stroke: 3.75;
   --kol-rail-docked-w: 240px;
   --kol-docs-rail-w: 264px;
   --kol-rail-docked-w-collapsed: 49px;
@@ -198,7 +199,6 @@
     --kol-app-gap-ic: 12px;
     --kol-app-menu-r: 24px;
     --kol-app-list-r: 10px;
-    --kol-app-chev-sm: 14px;
   }
 }
 
@@ -295,7 +295,7 @@
   --kol-slider-value-lh: var(--kol-ramp-line-height-l6);
 }
 
-:is([data-density="phone"], :root:has([data-density="phone"]) :is([role="dialog"], .kol-panel-shell)) {
+:is([data-density="phone"], :root:has([data-density="phone"]) :is([role="dialog"], .kol-panel-shell)):where(:not([data-density="desk"], [data-density="desk"] *)) {
   --kol-kolbox-ctl: var(--kol-ctl-44);
   --kol-rail-row-h: var(--kol-ctl-44);
   --kol-ui-text: 16px;
@@ -309,6 +309,8 @@
   --kol-btn-chevron-glyph: 16px;
   --kol-chevron: 16px;
   --kol-chevron-glyph: 16px;
+  --kol-rail-chevron: 12px;
+  --kol-rail-chevron-stroke: 2.25;
   --kol-dd-caret: 16px;
   --kol-dd-field-h: var(--kol-ctl-44);
   --kol-input-h: var(--kol-ctl-44);
@@ -321,40 +323,92 @@
   --kol-tabs-track-size: 14px;
   --kol-tabs-track-lh: 20px;
 }
-:is([data-density="phone"], :root:has([data-density="phone"]) :is([role="dialog"], .kol-panel-shell)) .kol-btn { height: var(--kol-ctl-44); min-width: var(--kol-ctl-44); font-size: 16px; line-height: 20px; border-radius: var(--kol-phone-ctl-radius); }
-:is([data-density="phone"], :root:has([data-density="phone"]) :is([role="dialog"], .kol-panel-shell)) .kol-btn:not(.kol-btn-icon) { padding-inline: var(--kol-spacing-4); }
-[data-density="phone"] :is(.kol-ui-title, .kol-ui-row, .kol-ui-body, .kol-ui-label, .kol-ui-value, .kol-table-name, .kol-mono-14, .kol-section-title--rail) { font-family: var(--kol-font-family-sans); font-size: var(--kol-phone-text-1); line-height: var(--kol-phone-text-1-lh); letter-spacing: 0; font-weight: var(--kol-phone-weight); }
-[data-density="phone"] :is(.kol-ui-title, .kol-section-title--rail) { font-weight: var(--kol-phone-weight-strong); }
-[data-density="phone"] :is(.kol-ui-help, .kol-ui-meta, .kol-mono-12) { font-family: var(--kol-font-family-sans); font-size: var(--kol-phone-text-2); line-height: var(--kol-phone-text-2-lh); letter-spacing: 0; font-weight: var(--kol-phone-weight); }
-[data-density="phone"] :is(.kol-btn, .kol-input, .kol-dd-trigger, .kol-dd-field, .kol-tabs-tab, .kol-toggle-group-cell, .kol-labeled-control-label, .kol-badge, .kol-menu-btn) { font-weight: var(--kol-phone-weight); }
-[data-density="phone"] :is(.kol-toggle-group-cell, .kol-labeled-control-label) { font-family: var(--kol-font-family-sans); font-size: var(--kol-phone-text-1); line-height: var(--kol-phone-text-1-lh); letter-spacing: 0; text-transform: none; }
-:is([data-density="phone"], :root:has([data-density="phone"]) :is([role="dialog"], .kol-panel-shell)) .kol-btn.kol-phone-press { height: 56px; font-weight: var(--kol-phone-weight-strong); }
+:is([data-density="phone"], :root:has([data-density="phone"]) :is([role="dialog"], .kol-panel-shell)) .kol-btn:where(:not([data-density="desk"], [data-density="desk"] *)) { height: var(--kol-ctl-44); min-width: var(--kol-ctl-44); font-size: 16px; line-height: 20px; border-radius: var(--kol-phone-ctl-radius); }
+:is([data-density="phone"], :root:has([data-density="phone"]) :is([role="dialog"], .kol-panel-shell)) .kol-btn:not(.kol-btn-icon):where(:not([data-density="desk"], [data-density="desk"] *)) { padding-inline: var(--kol-spacing-4); }
+[data-density="phone"] :is(.kol-ui-title, .kol-ui-row, .kol-ui-body, .kol-ui-label, .kol-ui-value, .kol-table-name, .kol-mono-14, .kol-mono-16, .kol-field-label, .kol-section-title--rail):where(:not([data-density="desk"], [data-density="desk"] *)) { font-family: var(--kol-font-family-sans); font-size: var(--kol-phone-text-1); line-height: var(--kol-phone-text-1-lh); letter-spacing: 0; font-weight: var(--kol-phone-weight); }
+[data-density="phone"] :is(.kol-ui-title, .kol-section-title--rail, .kol-rail-header-title--md):where(:not([data-density="desk"], [data-density="desk"] *)) { font-weight: var(--kol-phone-weight-strong); }
+[data-density="phone"] :is(.kol-ui-help, .kol-ui-meta, .kol-mono-12):where(:not([data-density="desk"], [data-density="desk"] *)) { font-family: var(--kol-font-family-sans); font-size: var(--kol-phone-text-2); line-height: var(--kol-phone-text-2-lh); letter-spacing: 0; font-weight: var(--kol-phone-weight); }
+[data-density="phone"] .kol-mono-10:where(:not([data-density="desk"], [data-density="desk"] *)) { font-weight: var(--kol-phone-weight); }
+[data-density="phone"] :is(.kol-btn, .kol-input, .kol-dd-trigger, .kol-dd-field, .kol-tabs-tab, .kol-toggle-group-cell, .kol-labeled-control-label, .kol-badge, .kol-menu-btn, .kol-nav-row, .kol-nav-row-count, .kol-tree-row--list, .kol-tree-row-count--list, .kol-account-name):where(:not([data-density="desk"], [data-density="desk"] *)) { font-weight: var(--kol-phone-weight); }
+[data-density="phone"] :is(.kol-toggle-group-cell, .kol-labeled-control-label):where(:not([data-density="desk"], [data-density="desk"] *)) { font-family: var(--kol-font-family-sans); font-size: var(--kol-phone-text-1); line-height: var(--kol-phone-text-1-lh); letter-spacing: 0; text-transform: none; }
+:is([data-density="phone"], :root:has([data-density="phone"]) :is([role="dialog"], .kol-panel-shell)) .kol-btn.kol-phone-press:where(:not([data-density="desk"], [data-density="desk"] *)) { height: 56px; font-weight: var(--kol-phone-weight-strong); }
 .kol-btn.kol-phone-press--field { position: relative; }
 .kol-btn.kol-phone-press--field > span > :last-child { position: absolute; right: var(--kol-spacing-4); }
-:root:has([data-density="phone"]) .kol-menu-panel { --kol-menu-row-h: var(--kol-ctl-44); --kol-menu-row-size: var(--kol-phone-text-1); --kol-menu-row-lh: var(--kol-phone-text-1-lh); }
-:root:has([data-density="phone"]) .kol-menu-panel .kol-menu-btn { font-weight: var(--kol-phone-weight); }
-[data-density="phone"] .kol-tabs-track .kol-tabs-tab { font-size: var(--kol-phone-text-1); line-height: var(--kol-phone-text-1-lh); }
-:is([data-density="phone"], :root:has([data-density="phone"]) :is([role="dialog"], .kol-panel-shell)) .kol-btn.kol-btn-radius-full { border-radius: var(--kol-radius-full); }
-:is([data-density="phone"], :root:has([data-density="phone"]) :is([role="dialog"], .kol-panel-shell)) .kol-btn.kol-btn-icon { width: var(--kol-ctl-44); flex: none; --kol-btn-icon: 20px; }
-:is([data-density="phone"], :root:has([data-density="phone"]) :is([role="dialog"], .kol-panel-shell)) .kol-btn.kol-dd-trigger { padding-inline: var(--kol-spacing-3); border-radius: var(--kol-radius-8); border-color: transparent; background-color: var(--kol-ui-field); }
-:is([data-density="phone"], :root:has([data-density="phone"]) :is([role="dialog"], .kol-panel-shell)) .kol-dd-field { height: var(--kol-ctl-44); border-radius: var(--kol-radius-8); border-color: transparent; background-color: var(--kol-ui-field); padding-inline: var(--kol-spacing-3); font-size: 16px; line-height: 20px; }
-:is([data-density="phone"], :root:has([data-density="phone"]) :is([role="dialog"], .kol-panel-shell)) .kol-input { border-radius: var(--kol-radius-8); }
-:is([data-density="phone"], :root:has([data-density="phone"]) :is([role="dialog"], .kol-panel-shell)) .kol-nav-row { height: var(--kol-spacing-12); font-size: 16px; line-height: 20px; border-radius: var(--kol-radius-8); }
-:is([data-density="phone"], :root:has([data-density="phone"]) :is([role="dialog"], .kol-panel-shell)) .kol-tabs-track .kol-tabs-tab { border-radius: var(--kol-radius-6); }
-:is([data-density="phone"], :root:has([data-density="phone"]) :is([role="dialog"], .kol-panel-shell)) .kol-toggle-group { --kol-toggle-group-h: var(--kol-ctl-44); --kol-toggle-group-r: var(--kol-radius-8); }
-:is([data-density="phone"], :root:has([data-density="phone"]) :is([role="dialog"], .kol-panel-shell)) .kol-labeled-control-row > span:first-child { white-space: normal; overflow: visible; text-overflow: clip; }
-:is([data-density="phone"], :root:has([data-density="phone"]) :is([role="dialog"], .kol-panel-shell)) :is(.text-meta, .text-help, .kol-input-suffix, .kol-slider-value) { font-size: 14px; line-height: 20px; }
-:is([data-density="phone"], :root:has([data-density="phone"]) :is([role="dialog"], .kol-panel-shell)) .kol-color-swatch.kol-color-row-swatch { width: 24px !important; height: 24px !important; overflow: visible; border-radius: var(--kol-radius-4); }
-:is([data-density="phone"], :root:has([data-density="phone"]) :is([role="dialog"], .kol-panel-shell)) .kol-color-row-swatch::before { content: ''; position: absolute; inset: -10px; }
-:is([data-density="phone"], :root:has([data-density="phone"]) :is([role="dialog"], .kol-panel-shell)) .kol-labeled-control-row[data-slider-touch] { flex-direction: column; align-items: stretch; row-gap: 0; }
-:is([data-density="phone"], :root:has([data-density="phone"]) :is([role="dialog"], .kol-panel-shell)) .kol-labeled-control-row[data-slider-touch] > :first-child { align-self: flex-start; font-size: var(--kol-ui-text); line-height: var(--kol-ui-text-lh); }
-:is([data-density="phone"], :root:has([data-density="phone"]) :is([role="dialog"], .kol-panel-shell)) .kol-labeled-control-row[data-slider-touch] > :last-child { width: 100%; }
-:is([data-density="phone"], :root:has([data-density="phone"]) :is([role="dialog"], .kol-panel-shell)) :is(.control-slider, .slider-black) { --kol-slider-field: transparent; --kol-slider-field-px: 0px; --kol-slider-hit: var(--kol-ctl-44); }
-:is([data-density="phone"], :root:has([data-density="phone"]) :is([role="dialog"], .kol-panel-shell)) .slider-black::-webkit-slider-thumb { width: 20px; height: 20px; margin-top: -8px; }
-:is([data-density="phone"], :root:has([data-density="phone"]) :is([role="dialog"], .kol-panel-shell)) .slider-black::-moz-range-thumb { width: 20px; height: 20px; }
-:is([data-density="phone"], [data-density="phone"] *).kol-menu-panel:not(.kol-menu-panel--fused) { --kol-menu-row-h: var(--kol-ctl-44); --kol-menu-row-px: var(--kol-spacing-3); --kol-menu-row-size: var(--kol-ui-text); --kol-menu-row-lh: var(--kol-ui-text-lh); --kol-menu-icon-w: 20px; --kol-menu-glyph: 20px; }
+:root:has([data-density="phone"]) .kol-menu-panel:where(:not([data-density="desk"], [data-density="desk"] *)) { --kol-menu-row-h: var(--kol-ctl-44); --kol-menu-row-size: var(--kol-phone-text-1); --kol-menu-row-lh: var(--kol-phone-text-1-lh); }
+:root:has([data-density="phone"]) .kol-menu-panel .kol-menu-btn:where(:not([data-density="desk"], [data-density="desk"] *)) { font-weight: var(--kol-phone-weight); }
+[data-density="phone"] .kol-tabs-track .kol-tabs-tab:where(:not([data-density="desk"], [data-density="desk"] *)) { font-size: var(--kol-phone-text-1); line-height: var(--kol-phone-text-1-lh); }
+[data-density="phone"] [data-phone-tabs] .kol-tabs-track .kol-tabs-tab, [data-density="phone"][data-phone-tabs] .kol-tabs-track .kol-tabs-tab { font-size: var(--kol-phone-text-2); line-height: var(--kol-phone-text-2-lh); }
+:is([data-density="phone"], :root:has([data-density="phone"]) :is([role="dialog"], .kol-panel-shell)) .kol-btn.kol-btn-radius-full:where(:not([data-density="desk"], [data-density="desk"] *)) { border-radius: var(--kol-radius-full); }
+:is([data-density="phone"], :root:has([data-density="phone"]) :is([role="dialog"], .kol-panel-shell)) .kol-btn.kol-btn-icon:where(:not([data-density="desk"], [data-density="desk"] *)) { width: var(--kol-ctl-44); flex: none; --kol-btn-icon: 20px; }
+:is([data-density="phone"], :root:has([data-density="phone"]) :is([role="dialog"], .kol-panel-shell)) .kol-btn.kol-dd-trigger:where(:not([data-density="desk"], [data-density="desk"] *)) { padding-inline: var(--kol-spacing-3); border-radius: var(--kol-radius-8); border-color: transparent; background-color: var(--kol-ui-field); }
+:is([data-density="phone"], :root:has([data-density="phone"]) :is([role="dialog"], .kol-panel-shell)) .kol-dd-field:where(:not([data-density="desk"], [data-density="desk"] *)) { height: var(--kol-ctl-44); border-radius: var(--kol-radius-8); border-color: transparent; background-color: var(--kol-ui-field); padding-inline: var(--kol-spacing-3); font-size: 16px; line-height: 20px; }
+:is([data-density="phone"], :root:has([data-density="phone"]) :is([role="dialog"], .kol-panel-shell)) .kol-input:where(:not([data-density="desk"], [data-density="desk"] *)) { border-radius: var(--kol-radius-8); }
+:is([data-density="phone"], :root:has([data-density="phone"]) :is([role="dialog"], .kol-panel-shell)) .kol-nav-row:where(:not([data-density="desk"], [data-density="desk"] *)) { height: var(--kol-spacing-12); font-size: 16px; line-height: 20px; border-radius: var(--kol-radius-8); }
+:is([data-density="phone"], :root:has([data-density="phone"]) :is([role="dialog"], .kol-panel-shell)) .kol-tabs-track .kol-tabs-tab:where(:not([data-density="desk"], [data-density="desk"] *)) { border-radius: var(--kol-radius-6); }
+[data-density="phone"]:not([data-phone-tabs]) .kol-tabs--kolbox-sm:where(:not([data-density="desk"], [data-density="desk"] *)) { height: calc(var(--kol-ctl-44) + 4px); }
+:is([data-density="phone"], :root:has([data-density="phone"]) :is([role="dialog"], .kol-panel-shell)) .kol-toggle-group:where(:not([data-density="desk"], [data-density="desk"] *)) { --kol-toggle-group-h: var(--kol-ctl-44); --kol-toggle-group-r: var(--kol-radius-8); }
+:is([data-density="phone"], :root:has([data-density="phone"]) :is([role="dialog"], .kol-panel-shell)) .kol-labeled-control-row > span:first-child:where(:not([data-density="desk"], [data-density="desk"] *)) { white-space: normal; overflow: visible; text-overflow: clip; }
+:is([data-density="phone"], :root:has([data-density="phone"]) :is([role="dialog"], .kol-panel-shell)) :is(.kol-input-suffix, .kol-slider-value):where(:not([data-density="desk"], [data-density="desk"] *)) { font-size: 14px; line-height: 20px; }
+:is([data-density="phone"], :root:has([data-density="phone"]) :is([role="dialog"], .kol-panel-shell)) :is(.text-meta, .text-help):where(:not([data-density="desk"], [data-density="desk"] *)) { font-size: var(--kol-phone-text-2); line-height: var(--kol-phone-text-2-lh); }
+:is([data-density="phone"], :root:has([data-density="phone"]) :is([role="dialog"], .kol-panel-shell)) .kol-color-swatch.kol-color-row-swatch:where(:not([data-density="desk"], [data-density="desk"] *)) { width: 24px !important; height: 24px !important; overflow: visible; border-radius: var(--kol-radius-4); }
+:is([data-density="phone"], :root:has([data-density="phone"]) :is([role="dialog"], .kol-panel-shell)) .kol-color-row-swatch:where(:not([data-density="desk"], [data-density="desk"] *))::before { content: ''; position: absolute; inset: -10px; }
+:is([data-density="phone"], :root:has([data-density="phone"]) :is([role="dialog"], .kol-panel-shell)) .kol-labeled-control-row[data-slider-touch]:where(:not([data-density="desk"], [data-density="desk"] *)) { flex-direction: column; align-items: stretch; row-gap: 0; }
+:is([data-density="phone"], :root:has([data-density="phone"]) :is([role="dialog"], .kol-panel-shell)) .kol-labeled-control-row[data-slider-touch] > :first-child:where(:not([data-density="desk"], [data-density="desk"] *)) { align-self: flex-start; font-size: var(--kol-ui-text); line-height: var(--kol-ui-text-lh); }
+:is([data-density="phone"], :root:has([data-density="phone"]) :is([role="dialog"], .kol-panel-shell)) .kol-labeled-control-row[data-slider-touch] > :last-child:where(:not([data-density="desk"], [data-density="desk"] *)) { width: 100%; }
+:is([data-density="phone"], :root:has([data-density="phone"]) :is([role="dialog"], .kol-panel-shell)) :is(.control-slider, .slider-black):where(:not([data-density="desk"], [data-density="desk"] *)) { --kol-slider-field: transparent; --kol-slider-field-px: 0px; --kol-slider-hit: var(--kol-ctl-44); }
+:is([data-density="phone"], :root:has([data-density="phone"]) :is([role="dialog"], .kol-panel-shell)) .slider-black:where(:not([data-density="desk"], [data-density="desk"] *))::-webkit-slider-thumb { width: 20px; height: 20px; margin-top: -8px; }
+:is([data-density="phone"], :root:has([data-density="phone"]) :is([role="dialog"], .kol-panel-shell)) .slider-black:where(:not([data-density="desk"], [data-density="desk"] *))::-moz-range-thumb { width: 20px; height: 20px; }
+:is([data-density="phone"], [data-density="phone"] *).kol-menu-panel:not(.kol-menu-panel--fused):where(:not([data-density="desk"], [data-density="desk"] *)) { --kol-menu-row-h: var(--kol-ctl-44); --kol-menu-row-px: var(--kol-spacing-3); --kol-menu-row-size: var(--kol-ui-text); --kol-menu-row-lh: var(--kol-ui-text-lh); --kol-menu-icon-w: 20px; --kol-menu-glyph: 20px; }
+[data-density="phone"].kol-command-panel.kol-command-panel--md {
+  --kol-command-label-text: var(--kol-phone-text-2); --kol-command-label-lh: var(--kol-phone-text-2-lh); --kol-command-label-weight: var(--kol-phone-weight);
+  --kol-command-row-text: var(--kol-phone-text-1); --kol-command-row-lh: var(--kol-phone-text-1-lh); --kol-command-row-weight: var(--kol-phone-weight);
+  --kol-command-field-text: var(--kol-phone-text-1); --kol-command-field-lh: var(--kol-phone-text-1-lh); --kol-command-in-r: var(--kol-phone-ctl-radius);
+}
+[data-density="phone"].kol-command-panel.kol-command-panel--md .kol-input.kol-control-md { --kol-input-h: var(--kol-ctl-44); --kol-input-px: var(--kol-spacing-3); }
+[data-density="phone"].kol-command-panel.kol-command-panel--md :is(.kol-command-hint, .kol-command-body) { font-size: var(--kol-phone-text-2); line-height: var(--kol-phone-text-2-lh); font-weight: var(--kol-phone-weight); }
+[data-density="phone"].kol-command-panel.kol-command-panel--md .kol-tabs-tab.is-active.is-active { font-weight: var(--kol-phone-weight); }
+[data-density="phone"] .kol-input.kol-search-field.kol-control-md:where(:not([data-density="desk"], [data-density="desk"] *)) { --kol-input-h: var(--kol-ctl-44); }
+[data-density="phone"] .kol-table--list :is(.kol-table-row, .kol-table-name):where(:not([data-density="desk"], [data-density="desk"] *)) { font-size: var(--kol-phone-text-1); line-height: var(--kol-phone-text-1-lh); letter-spacing: 0; font-weight: var(--kol-phone-weight); }
+[data-density="phone"] .kol-table--list :is(.kol-table-head, .kol-table-size):where(:not([data-density="desk"], [data-density="desk"] *)) { font-family: var(--kol-font-family-sans); font-size: var(--kol-phone-text-2); line-height: var(--kol-phone-text-2-lh); letter-spacing: 0; font-weight: var(--kol-phone-weight); }
 
-@media (max-width: 767px), (pointer: coarse) {
+@media (min-width: 768px) and (max-width: 1100px) and (orientation: portrait) {
+  [data-phone-page=""] { --kol-phone-margin: max(16px, calc((100vw - var(--kol-phone-rail-w) - 680px) / 2)); }
+  [data-phone-page] [data-phone-rail] { --kol-phone-margin: 16px; }
+}
+:root { --kol-phone-rail-w: 0px; }
+:root:has([data-phone-rail][data-side]) { --kol-phone-rail-w: 360px; }
+
+[data-density="phone"] :where([data-density="desk"]) {
+  --kol-kolbox-ctl: var(--kol-ctl-24);
+  --kol-rail-row-h: 28px;
+  --kol-ui-text: 11px;
+  --kol-ui-text-lh: 16px;
+  --kol-kolbox-text: var(--kol-ui-text);
+  --kol-kolbox-text-lh: var(--kol-ui-text-lh);
+  --kol-label-w: 76px;
+  --kol-btn-h: initial;
+  --kol-btn-icon: initial;
+  --kol-btn-chevron: initial;
+  --kol-btn-chevron-glyph: initial;
+  --kol-chevron: initial;
+  --kol-chevron-glyph: initial;
+  --kol-rail-chevron: 6px;
+  --kol-rail-chevron-stroke: 3.75;
+  --kol-dd-caret: initial;
+  --kol-dd-field-h: var(--kol-ctl);
+  --kol-input-h: initial;
+  --kol-input-r: initial;
+  --kol-input-px: initial;
+  --kol-input-size: initial;
+  --kol-input-lh: initial;
+  --kol-slider-number-min: initial;
+  --kol-tabs-track-r: initial;
+  --kol-tabs-track-size: initial;
+  --kol-tabs-track-lh: initial;
+}
+:root[data-density="comfortable"] [data-density="phone"] :where([data-density="desk"]) { --kol-ui-text: 12px; }
+
+@media (max-width: 767px), (max-width: 1100px) and (orientation: portrait), (pointer: coarse) {
   body:not(:has([data-kolbox-screen="/editor"], [data-mobile-screen])),
   [data-kolbox-popover]:has([data-window="settings"]) {
     --kol-kolbox-ctl: var(--kol-ctl-44);
@@ -363,22 +417,40 @@
     --kol-ui-text: 16px;
     --kol-ui-text-lh: 20px;
   }
-  body:not(:has([data-kolbox-screen="/editor"], [data-mobile-screen])) .kol-tabs--kolbox-sm,
-  [data-kolbox-popover]:has([data-window="settings"]) .kol-tabs--kolbox-sm {
+  body:not(:has([data-kolbox-screen="/editor"], [data-mobile-screen])) .kol-tabs--kolbox-sm:where(:not([data-density="desk"], [data-density="desk"] *)),
+  [data-kolbox-popover]:has([data-window="settings"]) .kol-tabs--kolbox-sm:where(:not([data-density="desk"], [data-density="desk"] *)) {
     height: calc(var(--kol-kolbox-ctl) + 4px);
   }
-  body:not(:has([data-kolbox-screen="/editor"], [data-mobile-screen])) :is(.kol-tree-row--kolbox, .kol-menu-row--kolbox, .kol-btn--kolbox, .kol-dd--kolbox, .kol-kolbox-section, .kol-input--kolbox, [data-rail-account] button, .kol-table-head),
-  [data-kolbox-popover]:has([data-window="settings"]) :is(.kol-tree-row--kolbox, .kol-menu-row--kolbox, .kol-btn--kolbox, .kol-dd--kolbox, .kol-kolbox-section, .kol-input--kolbox, [data-rail-account] button, .kol-table-head) {
+  body:not(:has([data-kolbox-screen="/editor"], [data-mobile-screen])) :is(.kol-tree-row--kolbox, .kol-menu-row--kolbox, .kol-btn--kolbox, .kol-dd--kolbox, .kol-kolbox-section, .kol-input--kolbox, [data-rail-account] button, .kol-table-head):where(:not([data-density="desk"], [data-density="desk"] *)),
+  [data-kolbox-popover]:has([data-window="settings"]) :is(.kol-tree-row--kolbox, .kol-menu-row--kolbox, .kol-btn--kolbox, .kol-dd--kolbox, .kol-kolbox-section, .kol-input--kolbox, [data-rail-account] button, .kol-table-head):where(:not([data-density="desk"], [data-density="desk"] *)) {
     min-height: var(--kol-kolbox-ctl) !important;
   }
-  body:not(:has([data-kolbox-screen="/editor"], [data-mobile-screen])) :is(.kol-btn, [data-rail-top] button) {
+  body:not(:has([data-kolbox-screen="/editor"], [data-mobile-screen])) :is(.kol-btn, [data-rail-top] button):where(:not([data-density="desk"], [data-density="desk"] *)) {
     min-height: var(--kol-kolbox-ctl) !important;
   }
-  body:not(:has([data-kolbox-screen="/editor"], [data-mobile-screen])) :is(.kol-btn-split--single .kol-btn-split-main, .kol-icon-btn--kolbox),
-  [data-kolbox-popover]:has([data-window="settings"]) :is(.kol-btn-split--single .kol-btn-split-main, .kol-icon-btn--kolbox) {
+  body:not(:has([data-kolbox-screen="/editor"], [data-mobile-screen])) :is(.kol-btn-split--single .kol-btn-split-main, .kol-icon-btn--kolbox):where(:not([data-density="desk"], [data-density="desk"] *)),
+  [data-kolbox-popover]:has([data-window="settings"]) :is(.kol-btn-split--single .kol-btn-split-main, .kol-icon-btn--kolbox):where(:not([data-density="desk"], [data-density="desk"] *)) {
     min-width: var(--kol-kolbox-ctl) !important;
     min-height: var(--kol-kolbox-ctl) !important;
   }
+  :where([data-density="desk"]) {
+    --kol-kolbox-ctl: var(--kol-ctl-24);
+    --kol-ui-text: 11px;
+    --kol-ui-text-lh: 16px;
+    --kol-kolbox-text: var(--kol-ui-text);
+    --kol-kolbox-text-lh: var(--kol-ui-text-lh);
+  }
+  :where([data-theme-variant="kolbox"], html:not([data-theme-variant])) :where([data-density="desk"]):not(:where([data-theme-variant]:not(html, [data-theme-variant="kolbox"]) *)) {
+    --kol-ui-meta-text: var(--kol-ui-text); --kol-ui-meta-text-lh: var(--kol-ui-text-lh);
+    --kol-ui-label-text: var(--kol-ui-text); --kol-ui-label-text-lh: var(--kol-ui-text-lh);
+    --kol-hw-label-text: var(--kol-ui-text); --kol-hw-tip-text: var(--kol-ui-text); --kol-hw-head-text: var(--kol-ui-text);
+    --kol-hw-scope-font: var(--kol-ui-text) var(--kol-ui-label-font);
+    --kol-ctl-text-xs: var(--kol-ui-text); --kol-ctl-text-lh-xs: var(--kol-ui-text-lh);
+    --kol-ctl-text-sm: var(--kol-ui-text); --kol-ctl-text-lh-sm: var(--kol-ui-text-lh);
+    --kol-ctl-text-md: var(--kol-ui-text); --kol-ctl-text-lh-md: var(--kol-ui-text-lh);
+    --kol-ctl-text-lg: var(--kol-ui-text); --kol-ctl-text-lh-lg: var(--kol-ui-text-lh);
+  }
+  :root[data-density="comfortable"] :where([data-density="desk"]) { --kol-ui-text: 12px; }
 }
 
 :root, [data-theme], .dark, .light {

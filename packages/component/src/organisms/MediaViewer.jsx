@@ -46,7 +46,7 @@ import { kindOf, extOf, KIND_LABEL } from '../utilities/mediaKinds.js'
  */
 
 const CHIP =
-  'dark kol-embla-btn fixed top-1/2 z-10 hidden -translate-y-1/2 items-center justify-center border border-ui-line text-emphasis hover:border-ui-line-strong md:flex'
+  'dark kol-embla-btn fixed top-1/2 z-10 hidden -translate-y-1/2 items-center justify-center border border-ui-line text-emphasis hover:border-ui-line-strong desk:flex'
 
 function ViewerStage({ media, index, onIndexChange }) {
   const [options] = useState(() => ({ loop: true, startIndex: index }))
@@ -238,7 +238,7 @@ function ViewerGallery({ open, media = [], index = 0, onIndexChange, onClose, ac
     <FullscreenOverlay open scrim onClose={onClose}>
       <ViewerStage media={media} index={index} onIndexChange={onIndexChange} />
       {media.length > 1 && (
-        <div className="dark md:hidden mt-3 text-center kol-media-viewer-caption" aria-live="polite">{index + 1} / {media.length}</div>
+        <div className="dark desk:hidden mt-3 text-center kol-media-viewer-caption" aria-live="polite">{index + 1} / {media.length}</div>
       )}
       {actionRow && (
         <div className="mt-4 flex items-center justify-center gap-2">{actionRow}</div>

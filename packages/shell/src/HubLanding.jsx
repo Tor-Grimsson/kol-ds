@@ -1,5 +1,5 @@
 import { cloneElement, isValidElement, useEffect, useState } from 'react'
-import { useMediaQuery, usePrefersReducedMotion, VectorLoader } from '@kolkrabbi/kol-component'
+import { useMobile, usePrefersReducedMotion, VectorLoader } from '@kolkrabbi/kol-component'
 import PhoneNav from './PhoneNav.jsx'
 import WalkthroughPanel from './WalkthroughPanel.jsx'
 import FloatActionMenu from './FloatActionMenu.jsx'
@@ -53,38 +53,38 @@ export default function HubLanding({
     const t = setTimeout(() => setChrome(null), 1500)
     return () => clearTimeout(t)
   }, [chrome])
-  const narrow = useMediaQuery('(max-width: 767px)')
+  const narrow = useMobile()
   const { touring, steps, close, actions } = useHubTour({ walkthrough, action, touring: touringProp, onTouringChange })
   const outDefaults = [...actions, ...(signInAction ? [signInAction] : [])]
   const outActions = typeof signedOutActions === 'function' ? signedOutActions(outDefaults) ?? [] : outDefaults
   const { open: _o, onClose: _c, ...form } = signInForm ?? {}
   return (
     <div className={`fixed inset-y-0 right-0 left-[var(--kol-shell-rail-width)] overflow-hidden${chrome ? ` ${CHROME_FADE[chrome]}` : ''}`} data-hub-signed-out>
-      <div className={`absolute inset-0 bg-surface-secondary transition-opacity duration-300 max-md:hidden ${formOpen ? 'opacity-100' : 'opacity-0'}`} aria-hidden="true" />
-      {stage && <div className={`absolute inset-0 transition-transform duration-300 ${formOpen ? 'md:translate-x-[336px]' : ''}`} aria-hidden="true" data-hub-stage>{introStage
+      <div className={`absolute inset-0 bg-surface-secondary transition-opacity duration-300 mobile:hidden ${formOpen ? 'opacity-100' : 'opacity-0'}`} aria-hidden="true" />
+      {stage && <div className={`absolute inset-0 transition-transform duration-300 ${formOpen ? 'desk:translate-x-[336px]' : ''}`} aria-hidden="true" data-hub-stage>{introStage
         ? cloneElement(stage, { onIntroBreath: () => { stage.props.onIntroBreath?.(); setChrome((c) => (c === 'hold' ? 'show' : c)) } })
         : stage}</div>}
       {signInForm && (
-        <aside aria-label={form.title} aria-hidden={!formOpen} inert={!formOpen} className={`absolute inset-y-0 left-0 w-[672px] px-16 flex flex-col justify-center bg-surface-primary transition-transform duration-300 max-md:hidden ${formOpen ? 'translate-x-0' : '-translate-x-full'}`}>
+        <aside aria-label={form.title} aria-hidden={!formOpen} inert={!formOpen} className={`absolute inset-y-0 left-0 w-[672px] px-16 flex flex-col justify-center bg-surface-primary transition-transform duration-300 mobile:hidden ${formOpen ? 'translate-x-0' : '-translate-x-full'}`}>
           {formOpen && <AccountForm {...form} />}
         </aside>
       )}
       {formOpen && (
-        <div className="md:hidden absolute inset-x-4 top-1/2 -translate-y-1/2">
+        <div className="desk:hidden absolute inset-x-4 top-1/2 -translate-y-1/2">
           <div className="kol-overlay-surface w-[340px] max-w-full rounded-[var(--kol-radius-12)] bg-surface-secondary p-5">
             <AccountForm {...form} />
           </div>
         </div>
       )}
       {app.logomark && (
-        <div className="absolute z-10 left-4 top-6 w-12 h-12 md:left-16 md:top-16 md:w-28 md:h-28 text-emphasis">
+        <div className="absolute z-10 left-4 top-6 w-12 h-12 desk:left-16 desk:top-16 desk:w-28 desk:h-28 text-emphasis">
           <VectorLoader src={app.logomark} size="100%" role="img" aria-label={app.name} />
         </div>
       )}
-      {outActions.length > 0 && <FloatActionMenu actions={outActions} icon="plus" className="absolute z-10 right-4 top-6 md:right-16 md:top-16" />}
+      {outActions.length > 0 && <FloatActionMenu actions={outActions} icon="plus" className="absolute z-10 right-4 top-6 desk:right-16 desk:top-16" />}
       {narrow && !actionsInBar && chromes.length > 0 && <PhoneNav items={[...chromes.map((c) => ({ id: c.label, label: c.label, icon: c.icon, onPress: c.onPress })), ...(dockMore ?? [])]} iconComponent={iconComponent} />}
       {touring && steps.length > 0 && (
-        <div className="absolute inset-x-4 top-24 md:left-16 md:right-auto md:top-52 md:w-[560px]">
+        <div className="absolute inset-x-4 top-24 desk:left-16 desk:right-auto desk:top-52 desk:w-[560px]">
           <WalkthroughPanel steps={steps} iconComponent={iconComponent} onClose={close} />
         </div>
       )}

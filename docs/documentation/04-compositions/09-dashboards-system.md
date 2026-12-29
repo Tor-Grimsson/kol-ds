@@ -3,7 +3,7 @@ title: Dashboards system
 type: reference
 status: canonical
 created: 2026-07-31
-updated: 2026-12-28
+updated: 2026-12-29
 verified: 2026-07-09
 description: Hand-rolled SVG charts and the dashboard grid
 aliases:
@@ -58,7 +58,7 @@ What apps/metric drew itself, now exported with props for its data and no baked 
 | Component | Main props | What it is |
 |-----------|-----------|-----------|
 | `TopStats` | `variant` plausible \| colour, `columns` (colour: the tiles' own grid classes), `items`, `selected` + `onSelect`, `children` (the chart), `foot` (colour: a quiet line under the chart) | a section's head card: `StatTiles variant="metric"` (plausible) or `StatTiles size="lg"` flush to the top (colour) over the selected metric's chart |
-| `ChartHead` | `title`, `view` + `views` + `onView`, `seriesOptions` (`{ key, label, color }`) + `picked` + `onPicked` | a TopStats chart's header: the title on the rule, a chip row for the views, a ⋮ picking the combined series |
+| `ChartHead` | `title`, `view` + `views` + `onView`, `seriesOptions` (`{ key, label, color }`) + `picked` + `onPicked`, `seriesView` | a TopStats chart's header: the title on the rule, a chip row for the views, a ⋮ picking the combined series. On mobile the title keeps its row and one ⋮ at its right end holds the views, and the series while `seriesView` (`combined`) is open |
 | `DeltaBadge` | `kind` count \| duration \| rate, `now`, `then`, `lowerIsBetter`, `variant="canvas"` | a tile's change: % for counts, seconds for a session, points for a rate |
 | `Behaviours` | `propertyOptions`, `funnels`, `children({ tab, property, funnel })` | the Goals / Properties / Funnels / Explore card; it owns the tab, the function returns the body |
 | `TrendChart` | `metric` (`{ key, label, fmt }`), `series` (`[cur, prev]`), `multi`, `unit`, `period`, `onPick`, `color`, `height` (number or `fill`), `fit`, `loading` | a trend over time buckets: fitted y axis, faint comparison line, dotted unfinished period, tooltip (right click pins); without `onPick` a point is not a button |
@@ -114,6 +114,7 @@ The number on a mark is kol-component's `Tooltip`, standing 18 from the pointer 
 
 | Export | What |
 |--------|------|
+| `DashboardBar` | the row over the cards: `lead` at the left, the filter, date and menu buttons as children at the right. On mobile it is always one row, each button a chip with a fill, 36 to the eye and 44 to the finger; `scroll` starts them at the left and scrolls sideways with a fade |
 | `DashboardGrid`, `GridCard` | responsive grid (container queries) + grid cell |
 | `useCountUp` | count-up animation hook |
 | `formatMetric`, `formatCompact`, `formatPercent`, `formatDelta` | number formatters |

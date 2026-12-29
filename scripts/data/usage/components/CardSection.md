@@ -7,6 +7,7 @@
 - **Real-world usages found:** 4 across 1 files in 1 apps
 - **Weighted inbound:** 4★ across 1 edges: 1×4★
 - **Used in:** kol-chess
+- **Drawn by:** HomeSections, which reach kol-fxr, kol-monitor, kol-website
 
 ## Who depends on this
 
@@ -23,16 +24,6 @@ import { CardSection } from '@kolkrabbi/kol-component'
 ```
 
 ## Real usage
-
-From `kol-chess/src/screens/Home.jsx`:
-
-```jsx
-<CardSection>
-                  <div className="grid gap-6 md:grid-cols-[240px_repeat(3,minmax(0,1fr))]">
-                    <div className="flex flex-col gap-3">
-                      <Text as="h2" variant="title" ink="emphasis">Play</Text>
-                      <ToggleGroup ariaLabel="Time control" options={CONTROLS.map((id) => ({ value: id, label: id }))} value={control} onChange={setControl} />
-```
 
 From `kol-chess/src/screens/Home.jsx`:
 
@@ -55,4 +46,15 @@ From `kol-chess/src/screens/Home.jsx`:
 
 ```jsx
 <CardSection title="Stats" action={<Button iconOnly="chevron-right" aria-label="Statistics" onClick={() => go('stats')} />
+```
+
+From `kol-chess/src/screens/Home.jsx`:
+
+```jsx
+<CardSection>
+                  <div className="@container">
+                  <div className="grid grid-cols-3 gap-6 @2xl:grid-cols-[240px_repeat(3,minmax(0,1fr))]">
+                    <div className="col-span-3 flex flex-col gap-3 @2xl:col-span-1">
+                      <Text as="h2" variant="title" ink="emphasis">Play</Text>
+                      <ToggleGroup ariaLabel="Time control" options={CONTROLS.map((id) => ({ value: id, label: id }))} value={control} onChange={setControl} />
 ```

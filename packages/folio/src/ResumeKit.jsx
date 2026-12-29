@@ -6,6 +6,9 @@ import { RESUME } from './resumeData.js'
 const LAYOUTS = { marginalia: ResumeMarginalia, rail: ResumeRail, grid: ResumeGrid }
 const assetUrl = (key) => client().assetUrl(key)
 
+/** On a phone a sheet is drawn whole, an A4's 794 on the screen's width less its margins. */
+export const sheetZoom = (narrow) => (narrow ? { zoom: (innerWidth - 32) / 794, paddingInline: 16 / ((innerWidth - 32) / 794) } : undefined)
+
 /** The kit for one treatment with everything handed to it: `letters` in place of the shelf's letters. */
 export default function ResumeKit({ treatment, lang, parts, role, company, letters }) {
   const t = TREATMENTS.find((x) => x.slug === treatment)

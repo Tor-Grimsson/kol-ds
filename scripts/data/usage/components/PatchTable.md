@@ -7,7 +7,7 @@
 - **Real-world usages found:** 2 across 2 files in 1 apps
 - **Weighted inbound:** 6★ across 2 edges: 2×3★
 - **Used in:** kol-monitor
-- **Drawn by:** RailRack, RailRackPresets, RailRackView, which reach kol-fxr
+- **Drawn by:** RailRack, RailRackPresets, RailRackView
 
 ## Who depends on this
 

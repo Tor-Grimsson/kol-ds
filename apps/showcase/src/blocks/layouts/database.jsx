@@ -3,8 +3,6 @@ import { BIG_CATCHES, TABLES, adapter, groups } from '@kolkrabbi/kol-database/sa
 
 export { BIG_CATCHES, TABLES, adapter, groups }
 
-export const text = 'A database viewer: the tables and their columns on a rail, a query editor and the result.'
-
 export default function Database() {
   return (
     <div className="h-screen">

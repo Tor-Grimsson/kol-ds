@@ -15,9 +15,10 @@ icon: grid
 | `eyebrow`, `title`, `lede`, `meta` | The page head |
 | `source` | The markdown. Or pass `children` to draw the text yourself |
 | `toc` | `[{ id, label }]` for On this page |
-| `aside` | More of the right rail, under On this page |
+| `top` | A bar over the text and On this page: `BrowserTopBar`, with the breadcrumb |
+| `aside` | More under On this page |
 | `prev`, `next` | `{ label, title, href, onClick }` for the foot |
 
 ## Narrower
 
-Under 1024 the right rail hides and On this page is one bar at the head of the column.
+Under 1024 On this page is one bar at the head of the column.

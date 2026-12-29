@@ -8,7 +8,7 @@ import MobileThumbnail from '../atoms/MobileThumbnail.jsx'
  * opens; a press held 500 ms asks for the row's menu (`onLongPress(rect)`, the row's box) and the tap that ends it opens
  * nothing.
  *
- * `variant="card"` stands it up: 162 wide, the 92 high cover over the name (13 / 16) and its folder (12 / 15, muted).
+ * `variant="card"` stands it up: 162 wide, the 92 high cover over the name (13 / 16) and its folder (13 / 16, muted).
  *
  * @param {'card'}  [variant]  a card in place of a row; no star
  * @param {string}  [src]
@@ -34,8 +34,8 @@ export default function MobileFileRow({ variant, src, glyph, folder = false, nam
         onClick={() => { if (!held.current) onClick?.() }}
         className={`flex w-[162px] shrink-0 flex-col items-start text-left font-[family-name:var(--kol-font-family-sans)] outline-none ${sub ? 'gap-1' : 'gap-2'}`} {...rest}>
         <MobileThumbnail src={src} glyph={glyph} folder={folder} wide />
-        <span className="w-full truncate text-[13px] leading-[16px] text-surface-on-primary" data-name>{name}</span>
-        {sub && <span className="w-full truncate text-[12px] leading-[15px] text-oq-64">{sub}</span>}
+        <span className="w-full truncate text-(length:--kol-phone-text-2) leading-(--kol-phone-text-2-lh) [font-weight:var(--kol-phone-weight)] text-surface-on-primary" data-name>{name}</span>
+        {sub && <span className="w-full truncate text-(length:--kol-phone-text-2) leading-(--kol-phone-text-2-lh) [font-weight:var(--kol-phone-weight)] text-oq-64">{sub}</span>}
       </button>
     )
   }

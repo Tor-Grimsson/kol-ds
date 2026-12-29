@@ -86,7 +86,7 @@ export default function SearchPopover({ anchor, open, onClose, query = '', onQue
               <div key={q} className="group relative flex *:flex-1">
                 <OptionRow {...of(`q:${q}`)} className={onForget ? 'pr-9!' : ''} leading={<IconLoader name="clock" size={16} />} label={q} />
                 {onForget && <Button size="xs" iconOnly="x" iconSize={12} aria-label={`Forget ${q}`} onClick={() => { onForget(q); input.current?.focus() }}
-                  className="absolute! top-2 right-2 flex-none! opacity-0 group-hover:opacity-100 focus-visible:opacity-100 max-md:opacity-100" />}
+                  className="absolute! top-2 right-2 flex-none! opacity-0 group-hover:opacity-100 focus-visible:opacity-100 mobile:opacity-100" />}
               </div>
             ))}
             {files.map((f) => (

@@ -4,10 +4,10 @@
 - **Category:** flat
 - **Family:** none
 - **Tags:** `used-by/kol-chess`
-- **Real-world usages found:** 11 across 6 files in 1 apps
-- **Weighted inbound:** 20★ across 6 edges: 2×4★ · 4×3★
+- **Real-world usages found:** 12 across 7 files in 1 apps
+- **Weighted inbound:** 23★ across 7 edges: 2×4★ · 5×3★
 - **Used in:** kol-chess
-- **Drawn by:** DocsArticle, HomePhone, MobileSettingsRow, PhoneNav, ScreenActivity, ScreenFile, ScreenLogIn, ScreenMirror, ScreenSearch, ScreenSettings, which reach kol-branding, kol-fxr, kol-mirror, kol-monitor, kol-website
+- **Drawn by:** CatalogFrame, CatalogHome, DocsArticle, HomePhone, HubSettingsRail, MobileSettingsRow, PhoneLayout, PhoneNav, ScreenActivity, ScreenFile, ScreenMirror, ScreenSearch and 1 more, which reach kol-branding, kol-fxr, kol-hq, kol-mirror, kol-monitor, kol-website
 
 ## Who depends on this
 
@@ -19,6 +19,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 4 | 3 | `kol-chess/src/screens/Analysis.jsx` |
 | 3 | 1 | `kol-chess/src/database/DatabaseHome.jsx` |
 | 3 | 1 | `kol-chess/src/screens/FilterPhone.jsx` |
+| 3 | 1 | `kol-chess/src/screens/Frame.jsx` |
 | 3 | 1 | `kol-chess/src/screens/Play.jsx` |
 | 3 | 1 | `kol-chess/src/stats/StatsScope.jsx` |
 
@@ -56,7 +57,7 @@ From `kol-chess/src/play/NewGamePhone.jsx`:
 ```jsx
 <PhoneWindowRail title="New game" onClose={onClose} flush>{form}</PhoneWindowRail>
   return (
-    <PhoneScreen nav bar={{ title: 'Play' }} data-b-region="play">
+    <PhonePage title="Play" bleed data-b-region="play">
       <PhoneHero icon="chess-pawn" />
 ```
 

@@ -4,9 +4,9 @@ import { Badge, Button, Input, MenuDropdown, Pagination, Table, TabsRow } from '
 import { Jacket } from './parts.jsx'
 import { VOLUMES, SHELVES } from './shelf.js'
 import { fmtDate } from './library.js'
-import { FEATURED, FRAUNCES, LandingHero, ORDER, SHELF_IMAGES } from './LibraryFront.jsx'
+import { FEATURED, FRAUNCES, LandingHero, ORDER } from './LibraryFront.jsx'
 import { useReading } from './Browser.jsx'
-import { isListedShelf } from './features.js'
+import { isListedShelf, shelfPicture } from './features.js'
 
 const FRESH = 6
 const FRESH_PAGES = 8
@@ -35,7 +35,7 @@ const hasPdf = (book) => book.originals.some((f) => /\.pdf$/i.test(f.key))
 
 function Watercooler() {
   const navigate = useNavigate()
-  const [image] = useState(() => SHELF_IMAGES[Math.floor(Math.random() * SHELF_IMAGES.length)])
+  const [image] = useState(shelfPicture)
   const [page, setPage] = useState(0)
   const pages = Math.ceil(FEATURED.length / FEATURED_PAGE)
   return (
@@ -45,7 +45,7 @@ function Watercooler() {
           <span className="font-black">WATERCOOLER</span><br />
           <span className="font-normal italic">Library of </span><span className="font-bold italic">tortoro</span>
         </h1>}
-        media={<img data-part="front-pile" src={image} alt="Books, leaning and stacked, an open book among them" className="block h-auto max-h-[40vh] w-auto max-w-[min(100%,var(--kol-content-panel))] object-contain" />}
+        media={image && <img data-part="front-pile" src={image} alt="Books, leaning and stacked, an open book among them" className="block h-auto max-h-[40vh] w-auto max-w-[min(100%,var(--kol-content-panel))] object-contain" />}
         body={<p data-part="front-line" className="text-[clamp(16px,2.2vw,28px)] italic leading-none" style={FRAUNCES}>Library of Internal behaviour, workplace etiquette &amp; watercooler romance</p>} />
       <section data-part="front-featured" aria-label="Featured stories" className="flex flex-col gap-4">
         <div className="flex items-end justify-between border-b border-folio-rule pb-2">
@@ -154,8 +154,8 @@ export default function FolioLibrary() {
       <Watercooler />
       <div className="flex flex-col gap-16 px-(--kol-shell-page-pad) pb-12 pt-16">
         <header className="flex flex-col gap-8">
-          <div className="flex items-end justify-between gap-8 max-md:flex-col max-md:items-start">
-            <div className="flex min-w-0 flex-col gap-4">
+          <div className="flex flex-wrap items-end justify-between gap-8">
+            <div className="flex min-w-70 flex-1 flex-col gap-4">
               <Apart parts={['KOLKRABBI', "THE STUDIO'S DOCUMENTS"]} className="kol-ui-help text-oq-64" data-part="library-eyebrow" />
               <h1 data-part="library-title" className="kol-reader-title">The Library</h1>
               <p data-part="library-intro" className="kol-ui-body text-oq-80">Every document the studio keeps, shelved by what it is.</p>

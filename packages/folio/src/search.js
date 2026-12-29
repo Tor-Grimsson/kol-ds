@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom'
 import { useSearch } from '@kolkrabbi/kol-component'
 import { createSearch, dateFilter } from '@kolkrabbi/kol-search'
 import { DOCS, SHELVES, VOLUMES, bodyOf } from './shelf.js'
+import { splitDrawings } from './drawing.js'
 import { fmtDate } from './library.js'
 import { setSettings, useSettings, SORTS, ORDERS } from './settings.js'
 import { ORDER } from './LibraryFront.jsx'
@@ -13,7 +14,7 @@ const docItem = (d) => ({
   tags: [...new Set([d.code, d.origin, ...d.langs, ...(d.tags ?? [])].filter(Boolean))],
   keywords: [d.call, d.title].filter(Boolean),
   headings: [...(d.source ?? '').matchAll(/^#{2,3}\s+(.+)$/gm)].map((m) => m[1]),
-  description: d.book?.title ?? '', body: plain(bodyOf(d)), date: d.date, href: d.href, doc: d, book: d.book,
+  description: d.book?.title ?? '', body: plain(splitDrawings(bodyOf(d)).text), date: d.date, href: d.href, doc: d, book: d.book,
 })
 
 let made = null

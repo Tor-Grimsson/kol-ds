@@ -3,7 +3,7 @@ title: Resume
 type: reference
 status: active
 created: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-29
 description: The resume, built from its records
 sources:
   - packages/folio/src/FolioResume.jsx
@@ -57,9 +57,9 @@ The resume builder's parts, in kol-folio since 0.18.0 (`@kolkrabbi/kol-folio/res
 
 None of its own. ⌘K searches the library from here, as on every Folio screen.
 
-## Phone
+## Mobile
 
-The library's rail stands over the page in place of the switcher, so every page is reached from every page. A treatment wider than the screen scrolls sideways in its own box.
+The page "Resume" with Source, Library and Applications as pills. The treatments and the applications are rows. A sheet is drawn whole, on the screen's width, and its options open in the rail.
 
 ## States
 

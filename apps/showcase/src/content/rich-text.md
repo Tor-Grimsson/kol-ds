@@ -36,4 +36,4 @@ import { CodeBlock, Figure } from '@kolkrabbi/kol-component'
 <CodeBlock language="bash" code="pnpm add @kolkrabbi/kol-component" />
 ```
 
-MarkdownBody draws a whole text from markdown, and puts its code in a CodeBlock and its pictures in a Figure. Use CodeBlock and Figure alone where there is no markdown.
+MarkdownBody draws a whole text from markdown, and puts its code in a CodeBlock and its pictures in a Figure. Use CodeBlock and Figure alone where there is no markdown. A markdown file in a preview is drawn by it too, in the `docs` style.

@@ -3,7 +3,7 @@ title: Hardware system
 type: reference
 status: canonical
 created: 2026-09-01
-updated: 2026-12-27
+updated: 2026-12-29
 verified: 2026-09-27
 description: Hardware panel controls and the signal engine
 aliases:
@@ -70,7 +70,7 @@ The package is grouped (user ruling 2026-09-27), one folder per group under `src
 | `SignalScope` | the oscilloscope: a trace of any `sample(t)`, the knob range dashed, a live playhead; zoom, pan, clock `rate`, `loop` / one-shot `trigger`, `height="fill"` |
 | `PanelLabel` | label wrapper, four positions |
 | `SignalReference` | the reference for an expression or envelope tool: `variant` panel (mirror's box), tabs, popover (monitor's EX / REF), sheet (labs' shortcuts) |
-| `ModuleFrame` | a module's front panel: header pinned (enable dot, name, remove / bypass dot), body below (kol-monitor's `Module.jsx`). `variant="outline"` (0.16.0) has no plate: the name over a 1px outline, and every control inside drawn as an outline; `onGrab` makes the name its handle, `onResize` draws a grip at the bottom right |
+| `ModuleFrame` | a module's front panel: header pinned (enable dot, name, remove / bypass dot), body below (kol-monitor's `Module.jsx`). `variant="outline"` (0.16.0) has no plate: the name over a 1px outline, and every control inside drawn as an outline; `onGrab` makes the name its handle, `onResize` draws a grip at the bottom right. It, `RackCase` and `ModuleUnit` carry `data-density="desk"`, so a phone's touch sizes leave them alone |
 | `ModuleBody` | a module's body from a list of its parts: inputs left, outputs right, controls between, a screen above (0.16.0, kol-monitor's open field) |
 | `ModuleUnit` | several modules closed into one dashed card, with an anchor each side for its cables (0.16.0, kol-monitor's open field) |
 | `RackSlotArrows` | the four move keys on a slot in edit mode (kol-fxr's RackView) |

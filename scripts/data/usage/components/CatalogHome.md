@@ -31,7 +31,7 @@ From `kol-monitor/src/pages/HomePage.jsx`:
 ```jsx
 <CatalogHome
         topBar={<BrowserTopBar nav={nav(navigate)} crumbs={[view === 'recent' ? 'Recents' : 'Saved']}
-          actions={<Button size="md" radius="full" iconLeft="plus" onClick={home.action.onClick} data-create-pill="new">{home.action.label}</Button>} />
+          actions={!start && home.actions.map((a) => <Button key={a.id} size="md" radius={phone ? undefined : 'full'} onClick={a.onClick} data-create-pill={a.id}>{a.label}</Button>)} />
 ```
 
 From `kol-fxr/src/editor/pages/Home.jsx`:

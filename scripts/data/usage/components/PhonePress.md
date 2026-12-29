@@ -7,6 +7,7 @@
 - **Real-world usages found:** 7 across 3 files in 1 apps
 - **Weighted inbound:** 10★ across 3 edges: 1×4★ · 2×3★
 - **Used in:** kol-chess
+- **Drawn by:** HomeSections, which reach kol-fxr, kol-monitor, kol-website
 
 ## Who depends on this
 

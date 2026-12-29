@@ -17,7 +17,7 @@ import { unresolvedForms } from '../packages/framework/src/markdownForms.js'
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..')
 const DOCS = join(REPO, 'docs/documentation/09-apps')
-const SECTIONS = ['Address', 'Regions', 'Host', 'Parts', 'Keys', 'Search', 'Phone', 'States']
+const SECTIONS = ['Address', 'Regions', 'Host', 'Parts', 'Keys', 'Search', 'Mobile', 'States']
 const read = (p) => readFileSync(join(REPO, p), 'utf8')
 const labels = (text, re) => [...text.matchAll(re)].map((m) => m[1])
 const PLACE = /\{ id: '[^']+', icon: '[^']+', label: '([^']+)'/g

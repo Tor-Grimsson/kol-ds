@@ -108,7 +108,7 @@ export function Jacket({ book, width }) {
   const size = width === 'fill' ? w : width
   const s = size / J.w
   return (
-    <div ref={box} data-jacket className="relative shrink-0 overflow-hidden rounded-[1px]" style={{ width: size, height: J.h * s }}>
+    <div ref={box} data-jacket data-density="desk" className="relative shrink-0 overflow-hidden rounded-[1px]" style={{ width: size, height: J.h * s }}>
       <div className="absolute left-0 top-0 origin-top-left" style={{ width: J.w, height: J.h, background: book.bg, color: book.ink, transform: `scale(${s})` }}>
         <p className="absolute left-[14.99px] top-[262.37px] w-[176.699px] truncate text-[6.961px] font-semibold tracking-[0.1606px]">{book.foot ?? book.author.toUpperCase()}</p>
         <div className="absolute left-[14.99px] top-[38.55px] w-[175.628px] font-bold leading-[1.02] tracking-[-0.8567px]" style={{ fontSize: book.titleSize ?? 25.702 }}>

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Button } from '@kolkrabbi/kol-component'
-import { NavRail, useRailKeys } from '@kolkrabbi/kol-component'
+import { MOBILE_QUERY, NavRail, useMediaQuery, useRailKeys } from '@kolkrabbi/kol-component'
 import { NavHiddenContext } from './navHidden.js'
 import { SettingsToggleContext } from './settingsToggle.js'
 import TouchDeviceOverlay, { useTouchPrimary } from './TouchDeviceOverlay.jsx'
@@ -102,7 +102,7 @@ import { MastheadContext, RAIL_PRESETS } from '@kolkrabbi/kol-component'
  *                                        for a tool (studio-hub review 2, § 7.1: *"or we have to hide show the bottom
  *                                        when you're in labs or randomiser or morph?"*): on one, the bar unmounts and
  *                                        `--kol-shell-bar-h` is 0, so the tool takes the full height
- * @param {number} [props.drawerBelow=768]  viewport width under which `touch="drawer"` takes the rail off-canvas. A width, not a
+ * @param {number} [props.drawerBelow]      a width of its own under which `touch="drawer"` takes the rail off-canvas; unset, the mobile rule (`MOBILE_QUERY`). Not a
  *                                        pointer test: an iPad is coarse and has room, a narrow desktop window is
  *                                        fine-pointered and does not.
  *                                        `bare` renders the children with NO shell on a coarse-pointer device unless
@@ -175,7 +175,7 @@ export default function AppShell({
   navKeys = false,
   settingsPath,
   settingsKey,
-  drawerBelow = 768,
+  drawerBelow,
   drawerOpenOn = NO_PATHS,
   barItems,
   barActions,
@@ -187,17 +187,7 @@ export default function AppShell({
   const [navHidden, setNavHidden] = useState(!!railHidden)
   const coarse = useTouchPrimary()
 
-  const [narrow, setNarrow] = useState(
-    () => typeof window !== 'undefined' && window.matchMedia(`(max-width: ${drawerBelow - 1}px)`).matches,
-  )
-  useEffect(() => {
-    if (typeof window === 'undefined') return undefined
-    const mq = window.matchMedia(`(max-width: ${drawerBelow - 1}px)`)
-    const on = (e) => setNarrow(e.matches)
-    setNarrow(mq.matches)
-    mq.addEventListener('change', on)
-    return () => mq.removeEventListener('change', on)
-  }, [drawerBelow])
+  const narrow = useMediaQuery(drawerBelow == null ? MOBILE_QUERY : `(max-width: ${drawerBelow - 1}px)`)
   const touch = touchProp ?? 'shell'
   const drawer = touch === 'drawer' && narrow
   const barLike = touch === 'bar' || touch === 'pill'
@@ -351,7 +341,7 @@ export default function AppShell({
         />
       )}
       <div className="bg-surface-primary min-w-0" style={{ marginLeft: `var(--kol-shell-rail-width)`, '--kol-shell-page-wash': pageWash,
-      ...(bar && { '--kol-shell-bar-h': '0px', '--kol-shell-bar-clear': 'calc(var(--kol-phone-nav-clear, 91px) + env(safe-area-inset-bottom, 0px))' }), ...(barAside && { '--kol-shell-bar-h': '0px' }) }}>
+      ...(bar && { '--kol-shell-page-safe': 'var(--kol-safe-top)', '--kol-shell-bar-h': '0px', '--kol-shell-bar-clear': 'calc(var(--kol-phone-nav-clear, 91px) + env(safe-area-inset-bottom, 0px))' }), ...(barAside && { '--kol-shell-bar-h': '0px' }) }}>
         {children}
       </div>
       </div>

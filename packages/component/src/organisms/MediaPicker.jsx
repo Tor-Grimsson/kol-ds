@@ -5,7 +5,7 @@ import Button from '../atoms/Button.jsx'
 import Slot from '../atoms/Slot.jsx'
 import ToggleGroup from '../molecules/ToggleGroup.jsx'
 import { Tooltip } from '../utilities/Popover.jsx'
-import useMediaQuery from '../hooks/useMediaQuery.js'
+import useMobile from '../hooks/useMobile.js'
 import { PickerBrowse } from './MediaLibrary.jsx'
 import { MediaLibraryBrowse, SETTINGS_BASE } from './MediaLibraryPages.jsx'
 
@@ -81,7 +81,7 @@ function CompactPicker({ open, onClose, onSelect, client, accept = ['image', 'vi
   const settings = { ...own, columnHeight: room }
   const view = settings.view
   const setView = (v) => setSettings((s) => ({ ...s, view: v }))
-  const phone = useMediaQuery('(max-width: 767px)')
+  const phone = useMobile()
 
   useEffect(() => { if (open) { setPrefix(''); setFile(null) } }, [open, bucket])
 

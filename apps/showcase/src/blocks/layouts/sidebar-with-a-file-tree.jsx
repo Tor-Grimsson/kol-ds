@@ -2,8 +2,6 @@ import { useState } from 'react'
 import { Badge, Skeleton, Tree } from '@kolkrabbi/kol-component'
 import { AppShell } from '@kolkrabbi/kol-shell'
 
-export const text = 'A rail with the files that changed, each with its status letter, over the whole project as a tree whose folders open in place.'
-
 const letter = (status) => <Badge variant="secondary" size="sm">{status}</Badge>
 
 const CHANGES = [

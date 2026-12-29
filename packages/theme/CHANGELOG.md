@@ -1,5 +1,32 @@
 # @kolkrabbi/kol-theme
 
+## 0.313.0: 2026-12-29
+
+- BREAKING: the mobile styles also apply on a tablet held upright, `(max-width: 1100px) and (orientation: portrait)`. They stopped at 767.
+- Tailwind variants `mobile:` and `desk:` (new, `kol-variants.css`, imported by `kol-theme.css` and `kol-core.css`).
+- `--kol-phone-rail-w` (new): 360 while a `PhoneRail` stands at the side of an upright tablet, else 0.
+- The file preview fills the screen on mobile.
+- Small Kolbox tabs on mobile are 48 high.
+- A menu button with a fill keeps it, pressed too.
+
+## 0.312.0: 2026-12-29
+
+- `data-density="desk"` (new): on any part inside a phone screen it turns the phone's text and touch sizes off there, the ones every screen under 768 gets included. Nothing changes on a desk.
+- `CommandOverlay` on a phone has the phone's text, 16 for rows and field, 13 for the rest.
+- A list `Table` on a phone has 16 rows under a 13 head; it was 11.
+- Nav rows, tree rows, their counts, a docked rail's title and the account's name take the phone's weights, and the `md` search field is 44 high there.
+- Tabs in a `PhoneRail` are 13, so four names fit at 390; pass `fill` for equal widths.
+- A slider dragged in a `PhoneRail` keeps its label in sight, and the speed stands clear of the knob.
+
+## 0.311.0: 2026-12-29
+
+- BREAKING: `--kol-figure-rule` is out. A picture in a page has no border.
+- BREAKING: `--kol-app-chev-sm` is out. Read `--kol-rail-chevron`.
+- `--kol-rail-chevron` and `.kol-rail-chevron` (new): the chevron in every rail, 6 on a desk and 12 on a phone.
+- `FullscreenOverlay`'s close button keeps the top right corner, 12 in.
+- On a phone, help and meta text is 13 on 16, and `.kol-mono-16`, `.kol-mono-10` and `.kol-field-label` take the phone's weight, the first and last its size too.
+- `.kol-shell-page` takes `--kol-shell-page-safe`, added over its top padding.
+
 ## 0.310.1: 2026-12-28
 
 - Under Kolbox the display sizes (`kol-sans-display-*`) and the workshop wordmark are TG Rot Condensed again; 0.307.0 had set them in Inter. Headings stay Inter.

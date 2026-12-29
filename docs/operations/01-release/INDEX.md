@@ -3,7 +3,7 @@ title: Release pipeline
 type: playbook
 status: active
 created: 2026-07-31
-updated: 2026-12-27
+updated: 2026-12-29
 audience: internal
 description: How to ship a new package version
 providers:
@@ -42,13 +42,15 @@ skippable**:
    paths**) as **BREAKING**: a flipped default is invisible at the call site and silent
    at build time, and it is the class of change that has repeatedly bitten consumers
    (ThemeToggle `icon`→`button`, Pill `size`→`sm`, component 0.28.0's broken publish).
-3. **`pnpm validate:render` from the repo root, green, before the first publish of the wave.** The source
-   gates read text; this one opens every app in Default and Kolbox, light and dark, and reads what the
-   page draws (faces, paint, row heights, overlaps). It starts and stops its own servers, two apps at a
-   time, and an app that measured clean is not measured again until its files, a package or a script
-   changes. A red line
-   stops the wave (plan-2026-12-13-checks-that-see W2.4: four publishes shipped without it, and the
-   chess page drew off-system in Kolbox).
+3. **Try it in the apps before the release, and release once.** The apps that take the change run on the local
+   packages first; what they turn up is fixed in the same release.
+   `node tools/try.mjs fxr` starts an app of another repo on the packages here, with nothing changed in the app; it
+   also takes `monitor`, `chess`, `media`, `metric` and `record`, and prints the address. Two releases in one job is a mistake
+   (2026-12-29: the apps were tried after the first one, and everything ran twice).
+   Then `pnpm validate:render`, **once per job and on his yes**. It opens only the apps the change reaches, in Kolbox
+   dark, and measures an app at most once a day after a clean run. A red line stops the release: fix it and run it
+   again, and only the app that failed is opened. `--force` and `--every-look` (Classic and light too) are his to
+   ask for. Screenshots follow the same rule: Kolbox dark, and only the ones he has to judge.
 4. `pnpm publish --no-git-checks` from the package dir. Every package runs `pnpm validate` first (`prepublishOnly`, since 2026-12-06): a failing gate stops the publish. The gates run once for the wave: a clean run is remembered against the tree, so the second package onward gets its answer at once.
 5. **Verify on the registry**: `npm view @kolkrabbi/kol-<name> version`.
 6. **Update [[02-shipped-packages|SHIPPED-PACKAGES.md]]** in the same pass, and where

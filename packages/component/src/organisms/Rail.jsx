@@ -5,7 +5,7 @@ import { createPortal } from 'react-dom'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import Divider from '../atoms/Divider.jsx'
 import usePrefersReducedMotion from '../hooks/usePrefersReducedMotion.js'
-import useMediaQuery from '../hooks/useMediaQuery.js'
+import useMobile from '../hooks/useMobile.js'
 import { ResizableHandle } from '../molecules/Resizable.jsx'
 import { settleRail } from '../utilities/resizable.js'
 
@@ -83,7 +83,7 @@ function RailDocked({ side = 'left', 'aria-label': ariaLabel, header, footer, co
       aria-label={ariaLabel}
       data-rail={side}
       data-collapsed={collapsed || undefined}
-      className={`kol-rail--docked${collapsed ? ' is-collapsed' : ''} relative flex h-full shrink-0 flex-col overflow-hidden max-md:h-auto before:absolute before:inset-y-0 before:z-10 before:w-px ${side === 'left' ? 'before:right-0' : 'before:left-0'} max-md:before:inset-x-0 max-md:before:top-0 max-md:before:bottom-auto max-md:before:h-px max-md:before:w-auto ${className}`.trim()}
+      className={`kol-rail--docked${collapsed ? ' is-collapsed' : ''} relative flex h-full shrink-0 flex-col overflow-hidden mobile:h-auto before:absolute before:inset-y-0 before:z-10 before:w-px ${side === 'left' ? 'before:right-0' : 'before:left-0'} mobile:before:inset-x-0 mobile:before:top-0 mobile:before:bottom-auto mobile:before:h-px mobile:before:w-auto ${className}`.trim()}
     >
       {header && <div className="shrink-0">{header}</div>}
       <div className="min-h-0 flex-1 overflow-y-auto" data-rail-body>{children}</div>
@@ -93,7 +93,7 @@ function RailDocked({ side = 'left', 'aria-label': ariaLabel, header, footer, co
 }
 
 export default function Rail({ role, ...props }) {
-  const phone = useMediaQuery('(max-width: 767px)')
+  const phone = useMobile()
   if (props.mode === 'docked') return <RailDocked {...props} />
   const r = role ? RAIL_ROLES[role] : null
   if (role && !r && import.meta.env?.DEV) console.warn(`Rail: no role "${role}": patch · page · settings · bottom`)

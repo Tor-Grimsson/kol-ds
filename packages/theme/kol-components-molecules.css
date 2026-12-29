@@ -854,14 +854,9 @@
   min-width: 0;
   overflow-wrap: anywhere;
 }
-.kol-doc-page .kol-codeblock-wrapper { margin: 0; }
-.kol-doc-page .kol-codeblock { background: transparent; border: 0; width: 100%; padding: 0; }
-.kol-doc-page .kol-codeblock-filename { display: none; }
-.kol-doc-page .kol-prose { max-width: none; margin: 0; padding: 0; }
-.kol-doc-page .kol-prose table { max-width: 100%; }
-.kol-doc-page .kol-prose td,
-.kol-doc-page .kol-prose th { overflow-wrap: anywhere; word-break: break-word; }
-.kol-doc-page .kol-prose pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.kol-doc-page > .kol-codeblock-wrapper { margin: 0; }
+.kol-doc-page > .kol-codeblock-wrapper .kol-codeblock { background: transparent; border: 0; width: 100%; padding: 0; }
+.kol-doc-page > .kol-codeblock-wrapper .kol-codeblock-filename { display: none; }
 .kol-quicklook {
   --kol-ql-header-h: 44px;
   --kol-ql-footer-h: 0px;
@@ -894,6 +889,21 @@
   touch-action: none;
 }
 .kol-quicklook--footer { --kol-ql-footer-h: 64px; }
+@media (max-width: 767px), (max-width: 1100px) and (orientation: portrait) {
+  .kol-overlay:has(.kol-quicklook) { padding: 0; }
+  .kol-quicklook.kol-quicklook:not(.kol-quicklook--inline) {
+    --kol-ql-max-w: 100vw;
+    --kol-ql-frame-h: calc(100dvh - var(--kol-safe-top, 0px) - var(--kol-safe-bottom, 0px));
+    width: 100vw !important;
+    height: 100dvh !important;
+    max-width: none;
+    padding-block: var(--kol-safe-top, 0px) var(--kol-safe-bottom, 0px);
+    border: 0;
+    border-radius: 0 !important;
+  }
+  .kol-quicklook:not(.kol-quicklook--inline) .kol-quicklook-body { flex: 1 1 auto; }
+  .kol-quicklook-grip { display: none; }
+}
 .kol-quicklook-header {
   height: var(--kol-ql-header-h, 44px);
   display: flex;
@@ -1360,7 +1370,6 @@ circle.kol-control-gradient-line { filter: none; }
   margin-inline: auto;
   padding: 24px;
 }
-.kol-overlay .kol-doc-page .kol-prose { max-width: none; margin-inline: 0; padding: 0; }
 
 .kol-tone-primary,
 :where(.kol-btn-primary, .kol-control--filled, .kol-icon-frame-primary, .kol-dd-panel--primary) {
@@ -1868,6 +1877,8 @@ article[role="button"]:focus-visible {
 .kol-btn-split--icon.is-filled:not(.is-pressed) .kol-btn-split-main,
 .kol-btn-split--icon.is-filled .kol-btn-split-menu { background-color: var(--kol-btn-split-fill, var(--kol-ui-field-hover)); }
 .kol-btn-split--icon.is-filled:not(.is-pressed, .is-lit) .kol-btn-split-main:enabled:hover { background-color: var(--kol-btn-split-fill-strong, var(--kol-ui-field-deep)); }
+.kol-rail-header-title--sm .kol-btn-split--narrow .kol-input { min-width: 0; padding-inline: 5px !important; }
+.kol-rail-header-title--sm .kol-btn-split--narrow .kol-input .kol-input-value { font-family: inherit; font-size: inherit; line-height: inherit; letter-spacing: inherit; font-weight: inherit; text-overflow: ellipsis; }
 .kol-rail-header-title--sm .kol-btn-split--narrow .kol-btn { font-size: inherit; line-height: inherit; letter-spacing: inherit; font-weight: inherit; min-width: 0; }
 .kol-btn-split--action .kol-btn-split-main { border-radius: var(--kol-btn-split-radius, var(--kol-radius-4)) 0 0 var(--kol-btn-split-radius, var(--kol-radius-4)); }
 .kol-btn-split--action .kol-btn-split-menu { border-radius: 0 var(--kol-btn-split-radius, var(--kol-radius-4)) var(--kol-btn-split-radius, var(--kol-radius-4)) 0; }
@@ -1945,7 +1956,7 @@ article[role="button"]:focus-visible {
 .kol-toggle-starred[aria-pressed="true"] .kol-btn-svg { color: var(--kol-status-starred); }
 .kol-btn-group--icons { height: var(--kol-btn-group-h, var(--kol-ctl-24)); border-radius: var(--kol-btn-group-r, var(--kol-radius-4)); --kol-btn-icon: 14px; --kol-btn-h: var(--kol-btn-group-h, var(--kol-ctl-24)); }
 .kol-btn-group--icons { --kol-btn-icon-border-w: 0px; --kol-btn-pressed-border-w: 0px; --kol-btn-layer: 100%; }
-@media (pointer: coarse) { .kol-btn-group--icons { --kol-btn-group-h: 44px; } }
+@media (pointer: coarse) { .kol-btn-group--icons:where(:not([data-density="desk"], [data-density="desk"] *)) { --kol-btn-group-h: 44px; } }
 .kol-btn-group--icons:not(.kol-btn-group--icons-sunken) { height: auto; min-height: var(--kol-btn-group-h, var(--kol-ctl-24)); }
 .kol-btn-group--icons:not(.kol-btn-group--icons-sunken) > .kol-btn-icon.kol-btn-pressed { background-color: var(--kol-state-on); }
 .kol-btn-group--icons:not(.kol-btn-group--icons-sunken) { gap: 1px; }

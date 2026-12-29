@@ -13,3 +13,5 @@ A silent log. Never raised with him; he says when Figma work starts.
 - **Surface colors, the greyscale, measured against Figma** (2026-11-14, parked: after the type work). His words: "future issue after type, def for sure our surface colors greysccale, relative to figma." KOL's surface and neutral steps compared with Figma's own greys; its own session, nothing started.
 
 - 2026-12-28: `FloatingEdges` (kol-component 0.470.0) added to `figma/sync-verdicts.json` as `no-drawing` by the agent, since the part draws nothing. His to overrule.
+- 2026-12-29: the master `MobileAnnouncementCard` (618:33629) goes to the library's trash; its code part is retired (`_local/retired/396-old-mobile-screens`). Named in `figma/masters-owed.json` until then, so the check passes; take it out of both when it is done.
+- 2026-12-29: `FilledTriggers` added to `figma/sync-verdicts.json` as `no-drawing` by the agent, since it draws nothing. His to overrule.

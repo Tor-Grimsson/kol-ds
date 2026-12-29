@@ -180,7 +180,7 @@
   "Collapsible": {
     "typeClasses": [],
     "composes": [
-      "IconLoader"
+      "IconGlyph"
     ]
   },
   "ScrollArea": {
@@ -485,6 +485,7 @@
   "NavRow": {
     "typeClasses": [],
     "composes": [
+      "IconGlyph",
       "ButtonBase",
       "IconLoader"
     ]
@@ -492,9 +493,9 @@
   "NavGroup": {
     "typeClasses": [],
     "composes": [
+      "IconGlyph",
       "ButtonBase",
-      "NavRow",
-      "IconLoader"
+      "NavRow"
     ]
   },
   "LayerRow": {
@@ -1124,6 +1125,7 @@
     "typeClasses": [],
     "composes": [
       "Input",
+      "IconGlyph",
       "Rail",
       "RailHeader",
       "NavRow",
@@ -1219,6 +1221,7 @@
       "kol-helper-10"
     ],
     "composes": [
+      "Button",
       "Input",
       "KbdKeys",
       "TreeRow",
@@ -1622,6 +1625,7 @@
       "SETTINGS_BASE",
       "MediaLibraryExplorer",
       "MastheadContext",
+      "IconGlyph",
       "SettingsMulti",
       "IconLoader"
     ]
@@ -1651,6 +1655,7 @@
       "SETTINGS_BASE",
       "MediaLibraryExplorer",
       "MastheadContext",
+      "IconGlyph",
       "SettingsMulti",
       "IconLoader"
     ]
@@ -1700,7 +1705,7 @@
       "InputSuggest",
       "ButtonBase",
       "RAIL_ROW",
-      "MenuItem",
+      "Menu",
       "MenuList",
       "Tooltip",
       "BucketSplit",
@@ -1741,6 +1746,7 @@
       "kol-mono-12"
     ],
     "composes": [
+      "IconGlyph",
       "Button",
       "MenuDropdown",
       "Divider",
@@ -1749,8 +1755,7 @@
       "FullscreenOverlay",
       "ModalShell",
       "Tooltip",
-      "RailHeader",
-      "IconLoader"
+      "RailHeader"
     ]
   },
   "LabeledControlSection": {
@@ -1759,6 +1764,7 @@
       "kol-mono-12"
     ],
     "composes": [
+      "IconGlyph",
       "Button",
       "MenuDropdown",
       "Divider",
@@ -1767,8 +1773,7 @@
       "FullscreenOverlay",
       "ModalShell",
       "Tooltip",
-      "RailHeader",
-      "IconLoader"
+      "RailHeader"
     ]
   },
   "SettingsMulti": {
@@ -1777,6 +1782,7 @@
       "kol-mono-12"
     ],
     "composes": [
+      "IconGlyph",
       "Button",
       "MenuDropdown",
       "Divider",
@@ -1785,8 +1791,7 @@
       "FullscreenOverlay",
       "ModalShell",
       "Tooltip",
-      "RailHeader",
-      "IconLoader"
+      "RailHeader"
     ]
   },
   "SettingsFooter": {
@@ -1795,6 +1800,7 @@
       "kol-mono-12"
     ],
     "composes": [
+      "IconGlyph",
       "Button",
       "MenuDropdown",
       "Divider",
@@ -1803,8 +1809,7 @@
       "FullscreenOverlay",
       "ModalShell",
       "Tooltip",
-      "RailHeader",
-      "IconLoader"
+      "RailHeader"
     ]
   },
   "SettingsSections": {
@@ -1888,16 +1893,15 @@
   },
   "ColumnBrowser": {
     "typeClasses": [
-      "kol-helper-10",
       "kol-mono-12"
     ],
     "composes": [
       "Button",
+      "IconGlyph",
       "KIND_GLYPH",
       "MediaViewer",
       "FileIcon",
       "OptionRow",
-      "ContentText",
       "KIND_LABEL",
       "ResizableHandle",
       "GRAB_COLUMN",
@@ -1923,9 +1927,7 @@
     ]
   },
   "KindPreview": {
-    "typeClasses": [
-      "kol-prose"
-    ],
+    "typeClasses": [],
     "composes": [
       "AudioTile",
       "BackgroundVideo",
@@ -2038,6 +2040,10 @@
     "typeClasses": [],
     "composes": []
   },
+  "EXT_KINDS": {
+    "typeClasses": [],
+    "composes": []
+  },
   "KINDS": {
     "typeClasses": [],
     "composes": []
@@ -2105,6 +2111,10 @@
     "typeClasses": [],
     "composes": []
   },
+  "MOBILE_QUERY": {
+    "typeClasses": [],
+    "composes": []
+  },
   "RAIL_KEYS": {
     "typeClasses": [],
     "composes": []
@@ -2116,17 +2126,21 @@
   "WindowFrame": {
     "typeClasses": [],
     "composes": [
+      "Button",
       "ModalDialog",
       "Steps",
-      "THIN_SCROLL"
+      "THIN_SCROLL",
+      "Rail"
     ]
   },
   "THIN_SCROLL": {
     "typeClasses": [],
     "composes": [
+      "Button",
       "ModalDialog",
       "Steps",
-      "THIN_SCROLL"
+      "THIN_SCROLL",
+      "Rail"
     ]
   },
   "WindowGenerator": {
@@ -2564,7 +2578,8 @@
       "Button",
       "ModalShell",
       "IconGlyph",
-      "Rail"
+      "Rail",
+      "MOBILE_QUERY"
     ]
   },
   "CategoryScreen": {
@@ -2573,7 +2588,8 @@
       "Button",
       "ModalShell",
       "IconGlyph",
-      "Rail"
+      "Rail",
+      "MOBILE_QUERY"
     ]
   },
   "EffectScreen": {
@@ -2582,7 +2598,8 @@
       "Button",
       "ModalShell",
       "IconGlyph",
-      "Rail"
+      "Rail",
+      "MOBILE_QUERY"
     ]
   },
   "SourceScreen": {
@@ -2591,7 +2608,8 @@
       "Button",
       "ModalShell",
       "IconGlyph",
-      "Rail"
+      "Rail",
+      "MOBILE_QUERY"
     ]
   },
   "RailRandomiser": {
@@ -3300,12 +3318,6 @@
     "typeClasses": [],
     "composes": [
       "Avatar"
-    ]
-  },
-  "MobileAnnouncementCard": {
-    "typeClasses": [],
-    "composes": [
-      "Button"
     ]
   },
   "DatePicker": {

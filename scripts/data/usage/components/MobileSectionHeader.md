@@ -3,19 +3,11 @@
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** atoms
 - **Family:** Core
-- **Tags:** `family/core` `used-by/kol-fxr`
-- **Real-world usages found:** 2 across 1 files in 1 apps
-- **Weighted inbound:** 3★ across 1 edges: 1×3★
-- **Used in:** kol-fxr
-- **Drawn by:** HomePhone, MobileSettingsRow, ScreenActivity, ScreenFile, ScreenLogIn, ScreenMirror, ScreenSearch, ScreenSettings, which reach kol-chess
-
-## Who depends on this
-
-Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is removed; a 3★ dependent loses one element.
-
-| ★ | uses | file |
-|---|---|---|
-| 3 | 2 | `kol-fxr/src/editor/mobile/screens/DevMobile.jsx` |
+- **Tags:** `family/core`
+- **Real-world usages found:** 0 across 0 files in 0 apps
+- **Weighted inbound:** 0★ across 0 edges
+- **Used in:** none (no consumer usage found)
+- **Drawn by:** HomePhone, MobileSettingsRow, ScreenActivity, ScreenFile, ScreenMirror, ScreenSearch, which reach kol-fxr
 
 ## Import
 
@@ -23,18 +15,4 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 import { MobileSectionHeader } from '@kolkrabbi/kol-component'
 ```
 
-## Real usage
-
-From `kol-fxr/src/editor/mobile/screens/DevMobile.jsx`:
-
-```jsx
-<MobileSectionHeader onClick={noop}>Drafts</MobileSectionHeader><MobileSectionHeader large>Your plans</MobileSectionHeader></Part>
-      <Part name="SearchInput" className="px-5"><Input type="search" value="" onChange={noop} placeholder="Find files or folders" aria-label="Find files or folders" />
-```
-
-From `kol-fxr/src/editor/mobile/screens/DevMobile.jsx`:
-
-```jsx
-<MobileSectionHeader large>Your plans</MobileSectionHeader></Part>
-      <Part name="SearchInput" className="px-5"><Input type="search" value="" onChange={noop} placeholder="Find files or folders" aria-label="Find files or folders" />
-```
+_No consumer usage mined yet: component is published but unused across the scanned apps._

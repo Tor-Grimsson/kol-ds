@@ -14,7 +14,7 @@ tags:
 related:
   - "[[INDEX|research]]"
   - "[[../08-breakpoints/02-best-practices|breakpoint practices]]"
-  - "[[../10-products/02-chassis/04-phone|Chassis on a phone]]"
+  - "[[../10-products/02-chassis/04-phone|Chassis on mobile]]"
 ---
 
 # Tools on a phone

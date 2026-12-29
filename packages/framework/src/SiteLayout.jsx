@@ -1,7 +1,7 @@
 import { createContext, useEffect, useRef, useState } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import SideNav from './SideNav.jsx'
-import { Button, ModalProvider, Tooltip, useRailKeys } from '@kolkrabbi/kol-component'
+import { Button, ModalProvider, Tooltip, useMobile, useRailKeys } from '@kolkrabbi/kol-component'
 
 export const ShellTocContext = (globalThis[Symbol.for('@kolkrabbi/kol-framework/ShellTocContext')] ??= createContext(null))
 
@@ -18,7 +18,7 @@ export const ShellTocCollapsedContext = (globalThis[Symbol.for('@kolkrabbi/kol-f
  * `PageLayout` stays an alias on the retirements ledger, as `AppShell` already was.
  *
  * THE PHONE MODE IS THE APP RAIL'S DRAWER (user 2026-10-24: "I think we should use that hamburger
- * siderail"): below 768 the rail goes off-canvas and slides in from the left on the shell's 220ms
+ * siderail"): on mobile the rail goes off-canvas and slides in from the left on the shell's 220ms
  * curve, a 32px nav Button pinned top-right swaps hamburger for × (`.kol-shell-drawer-trigger`,
  * kol-theme), a scrim BUTTON closes on tap (`.kol-shell-drawer-scrim`; iOS Safari does not bubble
  * taps from a div), Escape closes, and a tap on a destination closes. The round top-left hamburger
@@ -57,17 +57,9 @@ export const ShellTocCollapsedContext = (globalThis[Symbol.for('@kolkrabbi/kol-f
  *                                       it (kept under `kol-sidenav-hidden`; the phone drawer ignores it): kol-component's
  *                                       `useRailKeys`, the same prop on AppShell and FloatLayout; `false` off, `{ collapse, hide }` rebinds
  */
-const NARROW = '(max-width: 767px)'
-
 export default function SiteLayout({ navTree = [], header, footer, defaultTocContent, sideNav, pageWash, bare = false, railKeys }) {
   const [drawerOpen, setDrawerOpen] = useState(false)
-  const [narrow, setNarrow] = useState(() => typeof window !== 'undefined' && window.matchMedia(NARROW).matches)
-  useEffect(() => {
-    const mq = window.matchMedia(NARROW)
-    const on = () => setNarrow(mq.matches)
-    mq.addEventListener('change', on)
-    return () => mq.removeEventListener('change', on)
-  }, [])
+  const narrow = useMobile()
   useEffect(() => { if (!narrow) setDrawerOpen(false) }, [narrow])
   const railToggle = useRef(null)
   const [railHidden, setRailHidden] = useState(() => { try { return localStorage.getItem('kol-sidenav-hidden') === '1' } catch { return false } })

@@ -18,7 +18,7 @@ description: A page from parts
 
 ```jsx
 <ReaderPage variant="docs" left={<DocsRail sections={sections} current={href} />}
-  eyebrow="Guide" title="Install" lede="Add the packages." source={markdown} toc={toc}
+  top={<BrowserTopBar crumbs={['Docs', 'Guide', 'Install']} />} title="Install" lede="Add the packages." source={markdown} toc={toc}
   prev={{ label: 'Previous', title: 'Overview', href: '/docs' }} />
 ```
 

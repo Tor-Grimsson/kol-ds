@@ -67,7 +67,7 @@ let nextId = 100
 
 function Lanes({ lanes }) {
   return (
-    <div className="grid grid-cols-4 gap-4 items-start p-6">
+    <div className="grid grid-cols-4 gap-4 items-start p-6 max-md:grid-cols-1 max-md:p-0">
       {lanes.map((l) => (
         <KanbanColumn key={l.id} title={l.title} count={l.tasks.length}>
           {l.tasks.map((t) => <TaskCard key={t.id} size="sm" title={t.title} done={!!t.done} />)}
@@ -98,7 +98,7 @@ export default function FixtureDashboard() {
   const tabs = [
     { value: 'wall', label: 'Wall', icon: 'layout-dashboard' },
     { value: 'projects', label: 'Projects', icon: 'folder', element: <Lanes lanes={lanes} /> },
-    { value: 'calendar', label: 'Calendar', icon: 'calendar', element: <div className="p-6"><Schedule date={TODAY} today={iso(TODAY)} events={events.map((e) => ({ date: e.date, label: e.label, time: e.time }))} /></div> },
+    { value: 'calendar', label: 'Calendar', icon: 'calendar', element: <div className="p-6 max-md:p-0"><Schedule date={TODAY} today={iso(TODAY)} events={events.map((e) => ({ date: e.date, label: e.label, time: e.time }))} /></div> },
   ]
 
   return (

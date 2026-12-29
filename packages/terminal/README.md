@@ -178,7 +178,7 @@ Matched on `e.code`, so a layout change does not move them. `Option` reads `Alt`
 | Ctrl+Y | Put back what was cut |
 | Tab | Complete a command, alias or path; a second Tab lists up to 60 choices |
 | Up, Down | Walk the kept history (500 lines; never a secret or `login <x>`) |
-| Esc | Innermost first: the editor (its own Esc), then a question, then the running program, then an open app. Closing: see the [rules](https://github.com/Tor-Grimsson/kol-ds/blob/main/docs/documentation/10-products/06-terminal/01-overview.md) |
+| Esc | Innermost first: the editor (its own Esc), then a question, then the running program, then a history search, then an open app; with none of those it closes the terminal (`overlay` and `inline` stay with their host) |
 
 A host with its own rail can take the grip alone: `<RailGrip getWidth onWidth onSettle onClose />` on the rail's inner edge, and `useRailWidth(key, open)` for the kept width, written to `--kol-terminal-w` while open.
 
@@ -238,9 +238,11 @@ Keys arrive as `up`, `enter`, `esc`, `tab`, `ctrl+s`, `alt+z`, `f1`, or the char
 |---|---|
 | `@kolkrabbi/kol-terminal/screen` | `screen(w, h)` with `put`, `box` and `toString`, the colours `C`, `fit`, `cellsOf`, `parseFrame`. Plain JS |
 | `@kolkrabbi/kol-terminal/run` | `run(program)`: Node only. It puts the terminal back on quit, Ctrl+C and a crash |
-| `TerminalWindow` | `program`, `size` (`s`, `m`, `l`), `theme`, `className`. Make `program` outside the component |
+| `TerminalWindow` | `program`, `size` (`s`, `m`, `l`), `frameless`, `theme`, `className`. Make `program` outside the component |
 
 The window starts when it is scrolled into view, takes keys once it is clicked, and gives them back on Ctrl+] or a click outside.
+
+`frameless` is the program alone, filling the box it is put in: no head, no sizes, no line round it. The box sets the columns and the rows. There is no Run to press again, so a program that asks to quit stays on.
 
 ## Home screen and TUI parts
 

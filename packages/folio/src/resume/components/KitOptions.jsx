@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { Button, Input, PopoverPanel, Checkbox, usePopover } from '@kolkrabbi/kol-component'
+import { Button, Input, PopoverPanel, Checkbox, useMobile, usePopover } from '@kolkrabbi/kol-component'
+import { PhoneWindowRail } from '@kolkrabbi/kol-shell'
 import { KIT_PAGES, KIT_PAGE_IDS, readKitOptions } from '../lib/kitOptions.js'
 import LangToggle from './LangToggle.jsx'
 
@@ -14,7 +15,7 @@ import LangToggle from './LangToggle.jsx'
  * exactly what compiles. `kit` = false (a layout treatment) shows language only.
  *
  * Two shells: `KitOptionsFields` is the bare form (the Library renders it
- * inline); the default export is its button and popover, in a treatment's toolbar.
+ * inline); the default export is its button and popover, in a treatment's toolbar. Under 768 the button opens the phone's rail.
  *
  * ON THE SYSTEM'S PARTS (LayoutsAppPages, 2026-10-29, user: *"nothing here is DS, all inline"*): record had hand-built
  * the checkboxes, inputs and the floating panel; they are `Checkbox`, `Input`, `Button` and the `PopoverPanel` now.
@@ -36,7 +37,8 @@ export function KitOptionsFields({ kit = true }) {
   const togglePage = (id) =>
     set({ pages: KIT_PAGE_IDS.filter((p) => (p === id ? !pages.includes(id) : pages.includes(p))) })
 
-  const head = 'kol-helper-10 text-meta uppercase'
+  const phone = useMobile()
+  const head = phone ? 'kol-ui-help text-oq-64' : 'kol-helper-10 text-meta uppercase'
 
   return (
     <div className="flex flex-col gap-4">
@@ -69,7 +71,19 @@ export default function KitOptions({ kit = true }) {
   const [params] = useSearchParams()
   const { pages } = readKitOptions(params)
   const [open, setOpen] = useState(false)
+  const phone = useMobile()
   const popover = usePopover({ open, onOpenChange: setOpen, placement: 'bottom-start', offset: 8 })
+
+  if (phone) {
+    return (
+      <>
+        <Button size="xs" variant="outline" aria-expanded={open} onClick={() => setOpen(true)}>
+          {kit ? `Options · ${pages.length}/${KIT_PAGE_IDS.length}` : 'Options'}
+        </Button>
+        {open && <PhoneWindowRail title="Options" onClose={() => setOpen(false)}><KitOptionsFields kit={kit} /></PhoneWindowRail>}
+      </>
+    )
+  }
 
   return (
     <>

@@ -18,12 +18,12 @@ export const SECTIONS = [
     groups: built({
       Atoms: ['Avatar', 'Badge', 'Button', 'Checkbox', 'ControlSlider', 'Divider', 'IconLoader', 'Kbd', 'Progress', 'Switch', 'Text', 'Textarea', 'Toggle'],
       Molecules: ['Accordion', 'Alert', 'Breadcrumb', 'ButtonGroup', 'Card', 'CardSection', 'Carousel', 'CodeBlock', 'Collapsible', 'ContextMenu', 'ControlGroup', 'ControlSliderGroup', 'ControlsCard', 'MenuDropdown', 'EmptyState', 'Input', 'SegmentedField', 'InputGroup', 'InputSuggest', 'Item', 'LabeledControl', 'LinkPreview', 'Media', 'Menu', 'MenuBar', 'MenuNavigation', 'MenuSelect', 'NavGroup', 'NavRow', 'Pagination', 'PopoverPanel', 'RadioGroup', 'Resizable', 'Rich text', 'ScrollArea', 'Skeleton', 'Stepper', 'TabsRow', 'Toast', 'ToggleGroup', 'Tooltip', 'Tree'],
-      Organisms: ['AlertDialog', 'CommandOverlay', 'Database', 'DatePicker', 'ModalShell', 'Questionnaire', 'Rail', 'Table', 'Terminal'],
+      Organisms: ['AlertDialog', 'AppLanding', 'CommandOverlay', 'Database', 'DatePicker', 'ModalShell', 'Questionnaire', 'Rail', 'Table', 'Terminal'],
       Charts: ['Chart'],
       Files: ['Files', 'FileTable'],
-      Workbox: ['Schedule'],
     }),
     later: built({
+      Workbox: ['Schedule'],
       Alignment: ['AlignmentGrid', 'OriginPicker', 'TransformationsPanel'],
       Bezier: ['Bezier', 'PathNodeOverlay'],
       Canvas: ['Canvas', 'CanvasGuides', 'CanvasRuler', 'OutputFrame', 'SelectionMeasure', 'TabsDocument', 'ToolRail', 'ZoomBar'],
@@ -39,7 +39,15 @@ export const SECTIONS = [
   {
     id: 'blocks', label: 'Blocks', path: '/blocks', icon: 'layout',
     lead: 'Standard layouts, ready to copy.',
-    groups: { Layouts: ['Sidebar to icons', 'Sidebar with sections', 'Sidebar with a file tree', 'Database', 'Terminal'] },
+    groups: { Layouts: ['Sidebar to icons', 'Sidebar with sections', 'Sidebar with a file tree'] },
+  },
+  {
+    id: 'products', label: 'Products', path: '/products', icon: 'package',
+    lead: 'Whole apps and frames, live at three widths.',
+    groups: {
+      Products: ['Chassis', 'Mobile', 'Folio', 'App hub', 'Docs', 'Media', 'File types', 'Metric', 'Database', 'Terminal', 'Schedule'],
+      Frames: ['App shell', 'App studio', 'Site layout', 'Shell layout', 'Website layout'],
+    },
   },
   {
     id: 'charts', label: 'Charts', path: '/charts', icon: 'chart-bars', components: true,

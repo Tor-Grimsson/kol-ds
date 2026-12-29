@@ -15,7 +15,7 @@ import useMediaQuery from '../hooks/useMediaQuery.js'
  *
  * Columns (measured: plan-2026-11-23 W6): the star's 33, Name at half the row, then Last modified,
  * Created and Active in file (and Size) sharing the rest; the head 39, the cells full height; the row inset 32 at the
- * right as a margin, so its hover ends there; under 768 Created and Active in file give way. The look is kol-theme
+ * right as a margin, so its hover ends there; on mobile Created and Active in file give way. The look is kol-theme
  * `.kol-table--list`, the one Table's list look.
  *
  * @param {Array}    rows        the files: { id, name, modified, created, size, starred, icon, iconColor }; `icon` a
@@ -38,7 +38,7 @@ import useMediaQuery from '../hooks/useMediaQuery.js'
  * @param {Function} [onMenu]    (file, event) right click
  * @param {string}   [className] on the list
  */
-const GRID = 'grid grid-cols-(--kol-table-cols) ml-2 mr-8 max-md:grid-cols-(--kol-table-cols-phone) max-md:mr-4'
+const GRID = 'grid grid-cols-(--kol-table-cols) ml-2 mr-8 mobile:grid-cols-(--kol-table-cols-phone) mobile:mr-4'
 const SHARE = 'minmax(0,1fr)'
 
 const FILE_COLUMNS = {
@@ -54,7 +54,7 @@ const DEFAULT_COLUMNS_SIZE = [...DEFAULT_COLUMNS, { accessor: 'size' }]
 const trackOf = (c) => (c.width ? `${c.width}px` : c.track ?? SHARE)
 const phoneTrackOf = (c) => (c.width ? `${c.width}px` : c.phoneTrack ?? '104px')
 const gridOf = (tracks, actions) => ['25px', ...tracks, ...(actions ? ['64px'] : [])].join(' ')
-const hideOf = (c) => (c.phone === false ? 'max-md:hidden' : '')
+const hideOf = (c) => (c.phone === false ? 'mobile:hidden' : '')
 
 function FileTableHead({ columns, sort, onSort, actions = false }) {
   return (
@@ -132,7 +132,7 @@ export default function FileTable({ rows = [], columns, sort, onSort, onOpen, on
     '--kol-table-cols-phone': gridOf(drawn.filter((c) => c.phone !== false).map(phoneTrackOf), actions),
   }
   return (
-    <div role="table" className={`kol-table--list min-h-0 flex-1 overflow-y-auto pt-5 max-md:flex-none max-md:overflow-visible max-md:pb-28 ${className}`.trim()} style={tracks} data-file-list>
+    <div role="table" className={`kol-table--list min-h-0 flex-1 overflow-y-auto pt-5 mobile:flex-none mobile:overflow-visible mobile:pb-28 ${className}`.trim()} style={tracks} data-file-list>
       <FileTableHead columns={drawn} sort={sort} onSort={onSort} actions={actions} />
       {rows.map((f) => <FileTableRow key={f.id} file={f} columns={drawn} onOpen={onOpen} actions={actions} onStar={onStar} onSettings={onSettings} onRemove={onRemove} onMenu={onMenu} />)}
     </div>

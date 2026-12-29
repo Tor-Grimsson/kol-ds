@@ -3,7 +3,7 @@ title: System tracker
 type: reference
 status: active
 created: 2026-12-13
-updated: 2026-12-28
+updated: 2026-12-29
 description: Every component against the one-system test
 covers:
   - how many components are on the system, failing, or unknown
@@ -30,7 +30,7 @@ control that takes `size`: height, text, geometry.
 
 ## Totals
 
-**430 of 466 components on the system (92%).** 4 failing, 32 unknown.
+**424 of 462 components on the system (92%).** 6 failing, 32 unknown.
 
 Not counted: 25 pages, 17 with no UI, 30 aliases (`scripts/data/nav/kinds.js`).
 
@@ -38,8 +38,8 @@ Not counted: 25 pages, 17 with no UI, 30 aliases (`scripts/data/nav/kinds.js`).
 
 | Family | Components | On | Failing | Unknown |
 |---|---|---|---|---|
-| Core | 192 | 164 | 3 | 25 |
-| Editor | 99 | 94 | 1 | 4 |
+| Core | 191 | 163 | 3 | 25 |
+| Editor | 96 | 89 | 3 | 4 |
 | Type lab | 10 | 10 | 0 | 0 |
 | Media | 14 | 14 | 0 | 0 |
 | Timeline | 6 | 6 | 0 | 0 |
@@ -130,7 +130,6 @@ Not counted: 25 pages, 17 with no UI, 30 aliases (`scripts/data/nav/kinds.js`).
 | `MenuPanel` | on |  |
 | `MenuRow` | on |  |
 | `MobileActionsPill` | unknown | source: can't tell, no file defines it |
-| `MobileAnnouncementCard` | on |  |
 | `MobileFileRow` | on |  |
 | `MobileLargeTitle` | on |  |
 | `MobileNotification` | on |  |
@@ -255,7 +254,7 @@ Not counted: 25 pages, 17 with no UI, 30 aliases (`scripts/data/nav/kinds.js`).
 |---|---|---|
 | `AccountMenu` | on |  |
 | `AlignmentGrid` | on |  |
-| `AppLanding` | on |  |
+| `AppLanding` | failing | face: the mono face typed in place (packages/shell/src/AppLanding.jsx:46) |
 | `Avatar` | on | size: ruled its own scale, a picture (09-sizes § Sweep) |
 | `Bezier` | on |  |
 | `Breadcrumb` | on | size: n/a, ruled not a ladder control, a line of links: its size is its type, there is no box |
@@ -277,7 +276,7 @@ Not counted: 25 pages, 17 with no UI, 30 aliases (`scripts/data/nav/kinds.js`).
 | `CommandOverlay` | on |  |
 | `DeckScreenChrome` | on |  |
 | `DeckSections` | on |  |
-| `DemoBar` | on |  |
+| `DemoBar` | failing | face: the mono face typed in place (packages/shell/src/AppLanding.jsx:46) |
 | `EditBar` | on |  |
 | `EditorRightRail` | on |  |
 | `EffectBody` | on |  |
@@ -326,11 +325,8 @@ Not counted: 25 pages, 17 with no UI, 30 aliases (`scripts/data/nav/kinds.js`).
 | `RightRailTop` | on |  |
 | `ScreenActivity` | on |  |
 | `ScreenFile` | on |  |
-| `ScreenLanding` | on |  |
-| `ScreenLogIn` | on |  |
 | `ScreenMirror` | on |  |
 | `ScreenSearch` | on |  |
-| `ScreenSettings` | on |  |
 | `SettingsAccount` | on |  |
 | `SliderStops` | on |  |
 | `StackCards` | on |  |
@@ -588,3 +584,4 @@ Not counted: 25 pages, 17 with no UI, 30 aliases (`scripts/data/nav/kinds.js`).
 | 2026-12-26 | 487 | 453 | 2 | 32 | plan-2026-12-13-family-pages, plan-2026-12-13-tracker-to-green W3 |
 | 2026-12-27 | 488 | 455 | 1 | 32 | plan-2026-12-13-family-pages, plan-2026-12-13-tracker-to-green W3 |
 | 2026-12-28 | 466 | 430 | 4 | 32 | plan-2026-12-13-family-pages, plan-2026-12-13-tracker-to-green W3 |
+| 2026-12-29 | 462 | 424 | 6 | 32 | plan-2026-12-13-family-pages, plan-2026-12-13-tracker-to-green W3 |

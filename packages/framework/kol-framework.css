@@ -242,7 +242,7 @@ body {
   .kol-sidenav-grab { display: none; }
 }
 
-@media (max-width: 767px) {
+@media (max-width: 767px), (max-width: 1100px) and (orientation: portrait) {
   .kol-brand-layout { grid-template-columns: minmax(0, 1fr); }
   .kol-sidenav {
     position: fixed;
@@ -456,7 +456,7 @@ body {
   }
 }
 
-@media (max-width: 767px) {
+@media (max-width: 767px), (max-width: 1100px) and (orientation: portrait) {
   .kol-sidenav.is-drawer-open .kol-sidenav-hop-count { display: inline; }
   .kol-sidenav.is-drawer-open .kol-sidenav-section-toggle { display: inline-flex; }
 }
@@ -527,4 +527,12 @@ body {
   }
 }
 
+}
+
+@property --kol-cut-fade { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@keyframes kol-cut-fade { 0%, 85% { --kol-cut-fade: 40px; } 100% { --kol-cut-fade: 0px; } }
+[data-markdown] [data-wide] > .kol-table-wrapper {
+  mask-image: linear-gradient(to right, #000 calc(100% - var(--kol-cut-fade)), transparent);
+  animation: kol-cut-fade linear both;
+  animation-timeline: scroll(self inline);
 }

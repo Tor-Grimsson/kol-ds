@@ -3,8 +3,8 @@ import { useNavigate } from 'react-router-dom'
 import { Button, TabsRow, useDragResize } from '@kolkrabbi/kol-component'
 import { VOLUMES } from './shelf.js'
 import { Jacket } from './parts.jsx'
+import { shelfPicture } from './features.js'
 
-export const SHELF_IMAGES = ['/samples/shelves/shelf-1.webp', '/samples/shelves/shelf-2.webp', '/samples/shelves/shelf-3.webp']
 export const FRAUNCES = { fontFamily: "'Fraunces', serif", fontVariationSettings: '"SOFT" 0, "WONK" 1' }
 
 export const FEATURED = [...VOLUMES].sort((a, b) => Number(Boolean(b.chapters[0]?.own?.featured)) - Number(Boolean(a.chapters[0]?.own?.featured)) || (b.date || '').localeCompare(a.date || '')).slice(0, 12)
@@ -28,7 +28,7 @@ export const sortRows = (rows, sort, dir = sort === 'recent' ? 'desc' : 'asc') =
 
 export default function LibraryFront({ sort, onSort }) {
   const navigate = useNavigate()
-  const [image] = useState(() => SHELF_IMAGES[Math.floor(Math.random() * SHELF_IMAGES.length)])
+  const [image] = useState(shelfPicture)
   const [page, setPage] = useState(0)
   const pages = Math.ceil(FEATURED.length / PAGE)
   const [jacket, setJacket] = useState(() => jacketWidth())
@@ -49,7 +49,7 @@ export default function LibraryFront({ sort, onSort }) {
           <span className="font-black">WATERCOOLER</span><br />
           <span className="font-normal italic">Library of </span><span className="font-bold italic">tortoro</span>
         </h1>}
-        media={<img src={image} alt="Books, leaning and stacked, an open book among them" className="block h-auto min-h-0 w-auto max-w-[min(100%,var(--kol-content-panel))] object-contain" />}
+        media={image && <img src={image} alt="Books, leaning and stacked, an open book among them" className="block h-auto min-h-0 w-auto max-w-[min(100%,var(--kol-content-panel))] object-contain" />}
         body={<p className="text-[clamp(16px,min(2.2vw,3vh),28px)] italic leading-none" style={FRAUNCES}>Library of Internal behaviour, workplace etiquette &amp; watercooler romance</p>}
       />
 
@@ -89,7 +89,7 @@ export function LandingHero({ headline, media, body, className = '' }) {
   return (
     <section data-theme="light" className={`flex flex-col items-center bg-surface-primary text-center text-(--kol-surface-on-primary) ${className}`}>
       {headline}
-      <div className="mt-2 flex min-h-0 justify-center">{media}</div>
+      {media && <div className="mt-2 flex min-h-0 justify-center">{media}</div>}
       <div className="mt-6 shrink-0">{body}</div>
     </section>
   )

@@ -1,5 +1,12 @@
 # @kolkrabbi/kol-dashboards
 
+## 0.31.0: 2026-12-29
+
+- `DashboardBar` (new): a dashboard's count, filter, dates and menu on one row, each button with a fill.
+- `ChartHead` on mobile is the chart's title with one menu for the views and the series. It takes `seriesView`.
+- `formatRange` takes a second argument; `false` leaves the years out.
+- Needs kol-component 0.473.0 and kol-theme 0.313.0.
+
 ## 0.30.0: 2026-12-27
 
 - `StatTiles` takes `size="xl"`, a page's headline figures at 32 with no lines between, and a tile takes `mark`, a node in the dot's place.

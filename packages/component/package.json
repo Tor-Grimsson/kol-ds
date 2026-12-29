@@ -1,6 +1,6 @@
 {
   "name": "@kolkrabbi/kol-component",
-  "version": "0.470.0",
+  "version": "0.473.0",
   "description": "The core component library",
   "license": "MIT",
   "type": "module",
@@ -18,7 +18,7 @@
     "./utilities/*": "./src/utilities/*.jsx",
     "./utilities/id3": "./src/utilities/id3.js",
     "./utilities/frontmatter": "./src/utilities/frontmatter.js",
-    "./utilities/markdownToHtml": "./src/utilities/markdownToHtml.js",
+    "./utilities/markdownPreview": "./src/utilities/markdownPreview.js",
     "./utilities/mediaKinds": "./src/utilities/mediaKinds.js",
     "./utilities/ratios": "./src/utilities/ratios.js",
     "./utilities/motion": "./src/utilities/motion.js",

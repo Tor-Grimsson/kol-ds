@@ -13,7 +13,7 @@ export const PAGES = Object.keys(FILES).sort().map((file) => {
   const { title, description, icon } = Object.fromEntries([...head.matchAll(/^(\w+): (.+)$/gm)].map(([, key, value]) => [key, value]))
   const [section, group, name] = file.slice(2, -3).split('/').map(bare)
   const toc = [...source.matchAll(/^#{2,3} (.+)$/gm)].map((m) => ({ id: headingId(m[1]), label: m[1] }))
-  return { href: `/${section}/${group}/${name}`, name, section, group, title, description, icon, source, toc }
+  return { href: `/${section}/${group}/${name}`, crumbs: [nameOf(section), nameOf(group), title], name, section, group, title, description, icon, source, toc }
 })
 
 /** DocsRail's `sections`: the folders of this folder, each with its folders of pages. */

@@ -4,8 +4,8 @@
 - **Category:** organisms
 - **Family:** Core
 - **Tags:** `family/core` `used-by/kol-branding` `used-by/kol-mirror` `used-by/kol-website`
-- **Real-world usages found:** 16 across 8 files in 3 apps
-- **Weighted inbound:** 28★ across 8 edges: 1×5★ · 2×4★ · 5×3★
+- **Real-world usages found:** 14 across 7 files in 3 apps
+- **Weighted inbound:** 25★ across 7 edges: 1×5★ · 2×4★ · 4×3★
 - **Used in:** kol-branding, kol-mirror, kol-website
 - **Drawn by:** AppItemMenuProvider, HubSettings, HubSettingsRail, MediaInspector, which reach kol-chess, kol-fxr, kol-hq, kol-monitor
 
@@ -19,7 +19,6 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 4 | 3 | `kol-branding/packages/kol-styleguide/src/ColorLab.jsx` |
 | 4 | 3 | `kol-branding/packages/kol-styleguide/src/LockupLab.jsx` |
 | 3 | 2 | `kol-branding/packages/kol-styleguide/src/ComboLab.jsx` |
-| 3 | 2 | `kol-website/apps/media/src/App.jsx` |
 | 3 | 1 | `kol-branding/apps/brand/src/hub/App.jsx` |
 | 3 | 1 | `kol-mirror/src/components/mirror/StudioRail.jsx` |
 | 3 | 1 | `kol-website/apps/metric/src/dashboard/Dashboard.jsx` |

@@ -3,7 +3,7 @@ title: Markdown page
 type: reference
 status: active
 created: 2026-12-05
-updated: 2026-12-28
+updated: 2026-12-29
 verified: 2026-12-05
 description: A markdown file as a document page
 aliases:
@@ -46,6 +46,7 @@ related:
 |---|---|---|
 | `MarkdownPage` | `@kolkrabbi/kol-framework` | The page. `source` in; headings with their numbers and marks, meta lines, notes under their passage, tables on `Table`, fences on `CodeBlock`, the figure grid, quotes with their cite |
 | `MarkdownBody` | `@kolkrabbi/kol-framework` | A text's blocks alone, no head or contents, for an app that draws its own page (folio's reader). Reads GFM (nested lists, task items, a fence in an item, bare addresses), where `MarkdownPage` reads kol-markdown's dialect. `variant` is the `data-markdown` set; a link to an audio, video or PDF file draws its player; `renderLink` keeps a link in the app's routes |
+| `MarkdownPreview` | kol-framework, not exported | A markdown file in `KindPreview` (Media, `MediaViewer`): `MarkdownBody` in the `docs` style, the frontmatter above it. A `[[link]]` shows its label and opens nothing. `registerMarkdownPreview(Part)` (kol-component) hands over another part |
 | `parseDocsMarkdown`, `splitFrontmatter` | `@kolkrabbi/kol-markdown` | The one parser and the frontmatter split. `{ numbered: true }` lets a `###` carry a bare integer |
 | `markdownVariants.js` | kol-framework | The block to class map for the variants. |
 | `DocsToc`, `ShellTocContext` | kol-component, kol-framework | The TOC. Published to the frame's rail through the context, or drawn as `DocsToc variant="rail"` |

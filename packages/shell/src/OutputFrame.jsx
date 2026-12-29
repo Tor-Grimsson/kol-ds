@@ -19,10 +19,10 @@ import { FloatingEdges, FloatingGrip, Tooltip, useFloating } from '@kolkrabbi/ko
  * @param {string[]} [handles]  which of `n e s w ne nw se sw` resize; all eight when unset
  */
 const AT = {
-  'bottom-right': 'right-4 bottom-4 max-md:right-2 max-md:bottom-2',
-  'bottom-left': 'bottom-4 left-4 max-md:bottom-2 max-md:left-2',
-  'top-left': 'top-4 left-4 max-md:top-2 max-md:left-2',
-  'top-right': 'top-4 right-4 max-md:top-2 max-md:right-2',
+  'bottom-right': 'right-4 bottom-4 mobile:right-2 mobile:bottom-2',
+  'bottom-left': 'bottom-4 left-4 mobile:bottom-2 mobile:left-2',
+  'top-left': 'top-4 left-4 mobile:top-2 mobile:left-2',
+  'top-right': 'top-4 right-4 mobile:top-2 mobile:right-2',
 }
 
 export default function OutputFrame({ label, onGo, canvasRef, corner = 'bottom-right', storageKey, resize = 'edges', aspect = 'locked', handles }) {
@@ -30,7 +30,7 @@ export default function OutputFrame({ label, onGo, canvasRef, corner = 'bottom-r
   const sized = box.height !== undefined
   return (
     <div data-output-place onPointerDown={onDrag} style={{ translate: `${box.x}px ${box.y}px`, '--output-scale': box.scale, width: box.width, height: box.height }}
-      className={`absolute z-10 w-[calc(200px*var(--output-scale))] max-md:w-[calc(120px*var(--output-scale))] ${AT[corner] ?? AT['bottom-right']}`}>
+      className={`absolute z-10 w-[calc(200px*var(--output-scale))] mobile:w-[calc(120px*var(--output-scale))] ${AT[corner] ?? AT['bottom-right']}`}>
       <Tooltip label={`Go to ${label}`} asChild>
         <button type="button" data-output-frame aria-label={`Go to ${label}`} onClick={() => { if (!dragged()) onGo?.() }}
           className={`block w-full ${sized ? 'h-full' : ''} cursor-grab touch-none overflow-hidden rounded-[var(--kol-radius-4)] bg-black shadow-[var(--kol-shadow-float)] outline outline-1 outline-ui-line hover:outline-accent-primary focus-visible:outline-2 focus-visible:outline-accent-primary`}>

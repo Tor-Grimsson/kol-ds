@@ -1,23 +1,31 @@
-import { Link, Navigate, Route, Routes, useParams } from 'react-router-dom'
-import { SectionText, Table } from '@kolkrabbi/kol-component'
+import { Link, Navigate, Route, Routes, useNavigate, useParams } from 'react-router-dom'
+import { SectionText, Table, useMobile } from '@kolkrabbi/kol-component'
 import { COLLABORATIONS, COMPANIES, OPEN_QUESTIONS } from './data/business-data.js'
 import { TIMELINE, TIMELINE_KINDS } from './data/records/index.js'
+import { PhoneRow } from '@kolkrabbi/kol-shell'
 import CATALOGUE from './data/prints/02-catalogue.md?raw'
 import FixtureDashboard from './dashboard.jsx'
 import Docs from '../docs/Docs.jsx'
 
-const text = (key, header, width) => ({ header, width, render: (r) => <span className="truncate">{r[key]}</span> })
+const text = (key, header, width) => ({ key, header, width, render: (r) => <span className="truncate">{r[key]}</span> })
 
 function Page({ eyebrow, headline, body, children }) {
+  const phone = useMobile()
   return (
-    <main className="flex flex-col gap-8 p-8 md:p-12" data-host-page={headline}>
-      <SectionText variant="page" eyebrow={eyebrow} headline={headline} body={body} />
+    <main className="flex flex-col gap-8 p-8 md:p-12 max-md:gap-4 max-md:px-(--kol-phone-margin) max-md:py-2" data-host-page={headline}>
+      {phone ? <p className="kol-ui-body m-0 text-oq-64">{body}</p> : <SectionText variant="page" eyebrow={eyebrow} headline={headline} body={body} />}
       {children}
     </main>
   )
 }
 
-const Rows = ({ rows, columns, href }) => <Table variant="list" rows={rows.map((r, i) => ({ id: i, ...r }))} columns={columns} linkComponent={Link} rowHref={href} />
+function Rows({ rows, columns, href }) {
+  const navigate = useNavigate()
+  const phone = useMobile()
+  const [first, ...rest] = columns
+  if (phone) return <div className="flex flex-col">{rows.map((r, i) => <PhoneRow key={i} title={r[first.key]} sub={rest.map((c) => r[c.key]).filter((v) => v != null).join(', ')} onClick={href && (() => navigate(href(r)))} />)}</div>
+  return <Table variant="list" rows={rows.map((r, i) => ({ id: i, ...r }))} columns={columns} linkComponent={Link} rowHref={href} />
+}
 
 const About = () => <Page eyebrow="Studio" headline="About" body="The companies the studio has been."><Rows rows={COMPANIES} columns={[text('name', 'Name'), text('role', 'Role', 240), text('years', 'Years', 144), text('status', 'Status', 112)]} /></Page>
 const Clients = () => <Page eyebrow="Studio" headline="Clients" body="Every client, newest first."><Rows rows={COLLABORATIONS} columns={[text('client', 'Client'), text('type', 'Work', 240), text('year', 'Year', 96)]} /></Page>

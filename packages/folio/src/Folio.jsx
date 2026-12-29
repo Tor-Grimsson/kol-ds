@@ -2,7 +2,7 @@ import { lazy, Suspense } from 'react'
 import { BrowserRouter } from 'react-router-dom'
 import { installPointerFocus } from '@kolkrabbi/kol-framework/src/theme.js'
 import { setClient, setLibrary } from './client.js'
-import { setAccount, setPlaces, setPrintConfig } from './features.js'
+import { setAccount, setPhonePlaces, setPlaces, setPrintConfig, setShelfPictures } from './features.js'
 
 installPointerFocus()
 
@@ -25,20 +25,25 @@ const Resume = lazy(() => import('./FolioResume.jsx'))
  *                          `${path}/*` and may hold its own nested `<Routes>`; `children` are pages under it, two levels
  *                          deep; a page with no `element` opens its first child; `frame: false` on one that draws its own
  *                          rails and top bar (kol-shell's DocsArticle): it stands beside the switcher with nothing of Folio's
- *                          round it, and under 768 Folio's bar and library rail stay over it. A string moves one of Folio's own
+ *                          round it, and under 768 it draws its own phone page. A string moves one of Folio's own
  *                          places into the list (`'resume'`, `'print'`, `'workbox'`) or a shelf, by its id; `{ id, children }` with no
  *                          `path` moves one of Folio's places in with the host's pages after its own rows. A document's
  *                          address wins over a page's
  * @param {Object} [account] `{ name, initial, picture }`, the chip at the rail's foot; none, no foot
  * @param {Object} [print]  the studio's details for the Print place: `{ studio, logoSvg, logoPngUrl, meta, templates }`,
  *                          kol-print's PrintStudio props (Folio ships no studio's details)
+ * @param {Array}  [places]  the bar at a phone's foot, under 768: `[{ icon, label, path }]`, kol-shell's PhoneLayout `places`; a shelf's
+ *                          path is `/?shelf=<id>`. None, the library and the places of the switcher
+ * @param {Array}  [shelfPictures]  addresses of pictures of a bookshelf; one of them stands in the front page's head, a new one each visit. None, no picture
  * ponytail: its links are written from `/`, so inside a host router it must own the root; relative links when a host
  * needs it under its own routes. One client a page (client.js), and fixed storage keys.
  */
-export default function Folio({ client, library, base, workbox, dashboard, pages, account, print }) {
+export default function Folio({ client, library, base, workbox, dashboard, pages, account, print, places, shelfPictures }) {
   workbox ??= dashboard
   setPrintConfig(print)
   setAccount(account)
+  setPhonePlaces(places)
+  setShelfPictures(shelfPictures)
   setClient(client)
   setLibrary(library)
   setPlaces([

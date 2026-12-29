@@ -40,7 +40,7 @@ import '@kolkrabbi/kol-terminal/kol-terminal.css'
 <TerminalRail programs={programs} />
 ```
 
-Mount one TerminalRail near the root of the app. It is a window in the middle of the screen: Option+L opens and closes it, and Escape stays with the shell. `runInTerminal('ls')` opens it and runs the line.
+Mount one TerminalRail near the root of the app. It is a window in the middle of the screen: Option+L opens and closes it. Escape ends what is running or asked, and with nothing of that it closes the window. `runInTerminal('ls')` opens it and runs the line.
 
 `programs` adds commands of your own, each `(argv, io) => code`. A program draws its screen from the parts below with `io.view`.
 

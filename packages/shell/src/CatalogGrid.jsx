@@ -58,8 +58,8 @@ function CatalogGridDefault({ layout = 'grid', minColumn = 160, maxColumns = 6, 
 
 function CatalogGridBrowser({ children, className, stacked = false }) {
     return (
-      <div className={`min-h-0 flex-1 overflow-y-auto max-md:flex-none max-md:overflow-visible ${className ?? ''}`.trim()} data-file-grid>
-        <div role="list" className={`grid ${stacked ? 'grid-cols-1 gap-2' : 'grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-x-8 gap-y-8'} px-[34px] pt-[22px] pb-8 max-md:grid-cols-1 max-md:px-4 max-md:pb-28`}>{children}</div>
+      <div className={`min-h-0 flex-1 overflow-y-auto mobile:flex-none mobile:overflow-visible ${className ?? ''}`.trim()} data-file-grid>
+        <div role="list" className={`grid ${stacked ? 'grid-cols-1 gap-2' : 'grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-x-8 gap-y-8'} px-[34px] pt-[22px] pb-8 mobile:grid-cols-1 mobile:px-4 mobile:pb-28`}>{children}</div>
       </div>
     )
 }

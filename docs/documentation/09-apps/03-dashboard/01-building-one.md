@@ -3,7 +3,7 @@ title: Building one
 type: reference
 status: active
 created: 2026-12-15
-updated: 2026-12-17
+updated: 2026-12-29
 description: Figures and charts over one period
 sources:
   - apps/metric/src/demo7/DemoSeven.jsx
@@ -57,9 +57,9 @@ Every chart and card: [[../../04-compositions/09-dashboards-system|Dashboards sy
 
 metric searches its own pages and sources with kol-search. A dashboard with a list of things takes [[../../04-compositions/30-search-system|Search system]].
 
-## Phone
+## Mobile
 
-One column, in the same order.
+One column, in the same order. `FolioDashboard`'s wall stands on the page's own ground with the 16 margin, and 32 over Projects.
 
 ## States
 

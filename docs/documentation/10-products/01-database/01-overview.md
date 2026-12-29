@@ -3,7 +3,7 @@ title: Database overview
 type: reference
 status: active
 created: 2026-12-26
-updated: 2026-12-28
+updated: 2026-12-29
 description: What the database viewer is, and its versions
 tags:
   - domain/compositions
@@ -101,5 +101,5 @@ It opens SQLite with the reader built into Node (22.13 or newer), and DuckDB, Pa
 | App | Frame |
 |---|---|
 | Chess | `DatabaseScreen`, over its games |
-| The showcase, on Blocks | `DatabaseScreen`, over two small made-up tables |
+| The showcase, on Products | `DatabaseScreen`, over two small made-up tables |
 | The showcase, on CLI | The terminal viewer, over the same tables |

@@ -33,7 +33,7 @@ A green gate proves only what it reads. **Source** gates read text (code, CSS, d
 files): a class that exists, a tone that exists and a third-party theme prop all pass, whatever the page
 then draws. **Page** gates open the page in Chrome and read what it computes. `pnpm validate` runs the
 53 gates in the first table, all of them source but `folio-parts`; the page gates run on their own, and
-`pnpm validate:render` runs before every publish wave (release pipeline, step 3). How often each runs, and what it costs, is in Running them.
+`pnpm validate:render` runs once per job, on his yes (release pipeline, step 3). How often each runs, and what it costs, is in Running them.
 
 Written after the 50 source gates and the old render check passed a chess page that drew off-system in
 Kolbox (plan-2026-12-13-checks-that-see W4).
@@ -47,8 +47,8 @@ A check is run as often as the table says and no more (his word, 2026-12-27: *"I
 | `pnpm validate <gate> <gate>` | The session that edits, or an agent whose brief names them, after the last edit: only the gates that read the files touched | A second or two a gate; `folio-parts` 20, `icon-duplicates` 12 |
 | `pnpm validate` | The session that publishes, once per wave | 26 seconds (the gates run at once, one per core) |
 | `pnpm validate`, nothing changed since a clean run | Each package's `prepublishOnly` in a wave | At once: the clean run is remembered against the tree |
-| `pnpm validate:render` | The session that publishes, once per wave, before the first publish | Two apps at a time; an app that measured clean is not measured again until its files, a package or a script changes |
-| `pnpm validate --force`, `pnpm validate:render --force` | When a remembered clean run is doubted | The full run |
+| `pnpm validate:render` | The session that publishes, once per job, on his yes | Only the apps whose files or used packages changed, in Kolbox dark, each at most once a day after a clean run; a changelog or a version number is no change |
+| `pnpm validate --force`, `pnpm validate:render --force` | Only when he asks; `validate:render --every-look` adds Classic and light | The full run |
 
 - A build agent runs no gate on its own (its own rule). Its brief names the gates its files touch and never the full set; the full set is the publishing session's.
 - Nothing runs per phase, per edit or per ticket.
@@ -121,7 +121,7 @@ Run on their own, never by `pnpm validate`.
 
 | Gate | Reads | Holds |
 |---|---|---|
-| `validate:render` | page | every app route in Default and Kolbox, light and dark: the Style proven first (STYLE), no throw (R0), one row one height (R1), no overlap (R2), dropdown siblings paint alike (R3); at desktop, faces of the Style's type set (R4), paint from its tokens (R5) and, on a route that declares an fxr screen (none does today), that screen's regions (R6) |
+| `validate:render` | page | every route of a changed app in Kolbox dark (`--every-look`: Classic and light too): the Style proven first (STYLE), no throw (R0), one row one height (R1), no overlap (R2), dropdown siblings paint alike (R3); at desktop, faces of the Style's type set (R4), paint from its tokens (R5) and, on a route that declares an fxr screen (none does today), that screen's regions (R6) |
 | `validate:open` | page | every route of the apps opens without throwing |
 
 ## Blind spots

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { AppStudio, CatalogPage, StudioCreate, StudioCreateAction, StudioDetail } from '@kolkrabbi/kol-shell'
-import { Button, CanvasStudio, GrowthLineStage, downloadBlob, useMediaQuery } from '@kolkrabbi/kol-component'
+import { Button, CanvasStudio, GrowthLineStage, downloadBlob, useMobile } from '@kolkrabbi/kol-component'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import logomark from '@kolkrabbi/kol-identity/svg/kolkrabbi/kolkrabbi-logomark.svg?url'
 import { createFixtureClient } from 'media-fixture'
@@ -136,7 +136,7 @@ export default function App() {
   const [tier, setTier] = useState({ page: false, filters: false })
   const [phoneNav, setPhoneNavState] = useState(() => { try { const v = localStorage.getItem('studio-hub:phone-nav'); return ['bar', 'pill', 'drawer'].includes(v) ? v : 'pill' } catch { return 'pill' } })
   const setPhoneNav = (v) => { setPhoneNavState(v); try { localStorage.setItem('studio-hub:phone-nav', v) } catch {   } }
-  const phone = useMediaQuery('(max-width: 767px)')
+  const phone = useMobile()
   const [railSections, setRailSectionsState] = useState(() => { try { return localStorage.getItem('studio-hub:rail-sections') === 'fold' ? 'fold' : 'enter' } catch { return 'enter' } })
   const setRailSections = (v) => { setRailSectionsState(v); try { localStorage.setItem('studio-hub:rail-sections', v) } catch {   } }
   const [quickLinks, setQuickLinks] = useState(false)

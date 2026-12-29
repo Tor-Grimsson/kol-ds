@@ -9,11 +9,11 @@ import { useBrowserMenu } from './browserMenu.js'
    its one menu, round 4 W12: Home has no top rail, so the way out sits here).
    nav { back, forward } (plan 93 2.2, his pictures 08 to 10 measured): Figma's two arrows before the breadcrumb, each a
    24 button, the first 20 in, touching, the breadcrumb 8 after them (76 in); a missing handler dims its arrow.
-   Under 768 in CatalogPage's browser frame it leads with the Menu button that opens the frame's sidebar as a Rail. */
+   On mobile, in CatalogPage's browser frame it leads with the Menu button that opens the frame's sidebar as a rail from the foot. */
 export default function BrowserTopBar({ crumbs = [], lead, nav, actions }) {
   const menu = useBrowserMenu()
   return (
-    <header className={`flex h-[49px] shrink-0 items-center gap-4 ${nav ? 'pl-5' : 'pl-8'} pr-8 max-md:order-first max-md:gap-2 max-md:px-4`} data-browser-top-bar>
+    <header className={`flex h-[49px] shrink-0 items-center gap-4 ${nav ? 'pl-5' : 'pl-8'} pr-8 mobile:order-first mobile:h-[calc(49px+var(--kol-safe-top))] mobile:gap-2 mobile:px-4 mobile:pt-(--kol-safe-top) mobile:[&~*_[data-docs-article]]:pt-0!`} data-browser-top-bar>
       {menu && <Button size="xs" iconOnly="hamburger" aria-label="Menu" aria-expanded={menu.open} onClick={menu.onOpen} className="shrink-0" />}
       {lead}
       <div className="flex min-w-0 flex-1 items-center gap-2">

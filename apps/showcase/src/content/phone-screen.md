@@ -5,6 +5,7 @@ related: [PhoneRail, MobileScreen, Table]
 source: packages/shell/src/PhoneScreen.jsx
 parts:
   - PhoneScreen
+  - PhoneLayout
   - PhoneTitleBar
   - PhoneFootBar
   - PhoneHero
@@ -26,6 +27,7 @@ parts:
 examples:
   - phone-data
   - phone-start
+  - phone-layout
 tags:
   - domain/components
 ---
@@ -42,6 +44,8 @@ import { PhoneScreen, PhoneTabs, PhoneCard, PhoneTable } from '@kolkrabbi/kol-sh
 PhoneScreen is a screen that owns the whole phone: the title bar under the status band, the page, and a foot bar of its own. A screen with a foot bar does not show the app's places; one without passes `nav` and clears them.
 
 An app's screen wires its data to these parts and holds no layout of its own. Every part stands on the phone's margin of 16 and its type scale, so two screens built from them line up without either naming a size.
+
+PhoneLayout is the frame round an app's screens: its title or title bar, the places bar at the foot, and one rail for menus and settings. The app passes its places and its content.
 
 PhoneTitleBar is 44 high: the title centred, back or close at the left, a press or a menu at the right. PhoneFootBar is a row of presses, the icon over its name, or icons alone with `footLabels={false}`.
 

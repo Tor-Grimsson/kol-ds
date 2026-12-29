@@ -47,6 +47,6 @@ From `kol-fxr/src/editor/pages/Home.jsx`:
 From `kol-monitor/src/pages/HomePage.jsx`:
 
 ```jsx
-<CatalogSearch {...find.results} defaultView="list" onOpen={openItem}
-        columns={[{ header: 'Name', render: (i) => i.title }, { header: 'Kind', render: (i) => i.kind }]} />
+<CatalogSearch {...find.results} defaultView="list" onOpen={openItem} flow={phone} listing={phone ? rowsOf(openItem) : undefined}
+      columns={[{ header: 'Name', render: (i) => i.title }, { header: 'Kind', render: (i) => i.kind }]} />
 ```

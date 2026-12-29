@@ -79,7 +79,7 @@
   overflow-y: auto;
   scrollbar-width: none;
 }
-@media (max-width: 767px) {
+@media (max-width: 767px), (max-width: 1100px) and (orientation: portrait) {
   .shell-tree {
     grid-auto-flow: row;
     grid-auto-columns: auto;

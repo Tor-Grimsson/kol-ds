@@ -116,7 +116,7 @@ const MainColumn = ({ children, fullHeight, width = 'canvas', padStart, padEnd, 
   >
     {fullHeight
       ? children
-      : <div className={`${cap} pt-6 md:pt-6 ${plain ? 'lg:pt-10' : 'lg:pt-8'} pb-16`}>{children}</div>
+      : <div className={`${cap} pt-6 desk:pt-6 ${plain ? 'lg:pt-10' : 'lg:pt-8'} pb-16`}>{children}</div>
     }
   </main>
   )
@@ -384,7 +384,7 @@ const ShellLayout = ({ bar = 'tabs', display, routes = [], basePath = '/', brand
 
   const site = bar === 'site'
   const themeLabel = theme.theme === 'dark' ? 'Light mode' : 'Dark mode'
-  const siteRule = <Divider variant="vertical" opacity="12" className="max-md:hidden" />
+  const siteRule = <Divider variant="vertical" opacity="12" className="mobile:hidden" />
   const isActive = isActiveProp ?? ((href) => location.pathname === href || location.pathname.startsWith(`${href}/`))
   const joinPath = (p) => `${basePath.replace(/\/$/, '')}/${String(p ?? '').replace(/^\//, '')}`
   const activeRoute = routes.find((r) => r.path && isActive(joinPath(r.path))) ?? null
@@ -426,7 +426,7 @@ const ShellLayout = ({ bar = 'tabs', display, routes = [], basePath = '/', brand
     </Link>
   ) : (
     <>
-      <Link to="/" className="shell-header-logo hidden md:flex shrink-0 items-center text-emphasis lg:w-[calc(var(--kol-shell-nav-w)_+_var(--kol-pad-section-x)_-_32px)]">
+      <Link to="/" className="shell-header-logo hidden desk:flex shrink-0 items-center text-emphasis lg:w-[calc(var(--kol-shell-nav-w)_+_var(--kol-pad-section-x)_-_32px)]">
         {siteMark}
       </Link>
       <Link to={basePath} className="shell-header-logo flex items-center text-emphasis">
@@ -503,7 +503,7 @@ const ShellLayout = ({ bar = 'tabs', display, routes = [], basePath = '/', brand
         <ShellNavCollapsedContext.Provider value={setNavCollapsed}>
         <div className="fixed inset-0 flex flex-col bg-[var(--kol-page-ground,var(--kol-surface-primary))] text-auto">
           {bar === 'docs' || bar === 'site' ? (!topHidden && (
-            <header className={`shell-docs-bar z-50 flex h-16 shrink-0 items-center gap-6 ${site ? '' : 'border-b border-[color:var(--kol-ui-line)]'} bg-[var(--kol-page-ground,var(--kol-surface-primary))] px-6 max-md:gap-3 max-md:px-4`}>
+            <header className={`shell-docs-bar z-50 flex h-16 shrink-0 items-center gap-6 ${site ? '' : 'border-b border-[color:var(--kol-ui-line)]'} bg-[var(--kol-page-ground,var(--kol-surface-primary))] px-6 mobile:gap-3 mobile:px-4`}>
               {(siteMark ?? mark) && (
                 <Link to="/" aria-label="Home" className="flex shrink-0 items-center gap-3 text-emphasis no-underline">
                   {siteMark ?? mark}
@@ -518,8 +518,8 @@ const ShellLayout = ({ bar = 'tabs', display, routes = [], basePath = '/', brand
               <div className="ml-auto flex shrink-0 items-center gap-2">
                 {site ? (
                   <>
-                    <Input type="search" size="md" readOnly placeholder="Search" aria-label="Search" aria-keyshortcuts="Meta+K" className="w-64 max-md:hidden" onClick={() => setIsSearchOpen(true)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setIsSearchOpen(true) } }} />
-                    <SiteButton icon="search" ariaLabel="Search" onPress={() => setIsSearchOpen(true)} className="md:hidden" />
+                    <Input type="search" size="md" readOnly placeholder="Search" aria-label="Search" aria-keyshortcuts="Meta+K" className="w-64 mobile:hidden" onClick={() => setIsSearchOpen(true)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setIsSearchOpen(true) } }} />
+                    <SiteButton icon="search" ariaLabel="Search" onPress={() => setIsSearchOpen(true)} className="desk:hidden" />
                     {barTools.map((t) => (
                       <Fragment key={t.ariaLabel}>
                         {siteRule}

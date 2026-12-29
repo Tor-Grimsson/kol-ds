@@ -31,6 +31,8 @@ related:
 | `xl` | 1280px |
 | `2xl` | 1536px |
 
+**Mobile or desktop** (2026-12-29) is one question with one answer: `(max-width: 767px), (max-width: 1100px) and (orientation: portrait)`. An upright tablet is mobile, a tablet on its side is desktop. In code `useMobile()` (kol-component), in classes `mobile:` and `desk:` (kol-theme's `kol-variants.css`). No part or app writes the query itself: [[../10-products/02-chassis/04-phone|Chassis on mobile]].
+
 ## Content-width tokens
 
 Five tokens, `packages/theme/kol-theme.css` content-widths block. The old `page`

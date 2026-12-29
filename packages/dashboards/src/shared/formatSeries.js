@@ -16,8 +16,8 @@ export const formatDuration = (s) => {
 const dayFmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short' })
 const dayYearFmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
 const sod = (t) => { const d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime() }
-export const formatRange = ({ start, end }) => {
-  const y = new Date(start).getFullYear() !== new Date(end).getFullYear()
+export const formatRange = ({ start, end }, years = true) => {
+  const y = years && new Date(start).getFullYear() !== new Date(end).getFullYear()
   const f = y ? dayYearFmt : dayFmt
   return sod(start) === sod(end) ? f.format(start) : `${f.format(start)} - ${f.format(end)}`
 }

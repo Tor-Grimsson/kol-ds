@@ -12,7 +12,7 @@ related:
   - "[[INDEX|Chassis]]"
   - "[[01-overview|Overview]]"
   - "[[03-look|Look]]"
-  - "[[04-phone|Chassis on a phone]]"
+  - "[[04-phone|Chassis on mobile]]"
 ---
 
 # Chassis references
@@ -27,7 +27,7 @@ Sources: [[../../04-compositions/29-chassis|Chassis]]. Its pictures of fxr, Foli
 
 ## Phone
 
-Used on [[04-phone|Chassis on a phone]].
+Used on [[04-phone|Chassis on mobile]].
 
 ![[_assets/chassis-phone-landing.png|300]]
 *fxr, the phone's landing.*

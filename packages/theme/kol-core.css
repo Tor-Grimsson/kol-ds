@@ -22,3 +22,4 @@
 @import "./kol-design-tokens.css" layer(components);
 
 @import "./kol-animation.css" layer(components);
+@import "./kol-variants.css";

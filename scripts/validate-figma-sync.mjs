@@ -6,7 +6,7 @@
  * It reruns `extract-figma-sync.mjs`, so the table is fresh, then fails on:
  *   a code export with no verdict in `figma/sync-verdicts.json` (a new part: give it a master, or `no-drawing`)
  *   a part ruled `keep` with no master in `figma/masters.json`
- *   a master with no code part
+ *   a master with no code part, unless `figma/masters-owed.json` names it: it waits in the library until he starts Figma work
  *   a drawn part with no linked Code Connect file
  *   an icon in the icon set with no master, or an icon master with no drawing
  *   an icon file that `write-figma-icons.mjs` would write differently
@@ -33,6 +33,7 @@ if (extract.status !== 0) {
 
 const sync = JSON.parse(readFileSync(join(REPO, 'scripts/data/usage/figma-sync.json'), 'utf8'))
 const verdicts = JSON.parse(readFileSync(join(REPO, 'figma/sync-verdicts.json'), 'utf8'))
+const owed = JSON.parse(readFileSync(join(REPO, 'figma/masters-owed.json'), 'utf8'))
 const verdictOf = (id) => verdicts[id]?.verdict
 
 const found = []
@@ -41,7 +42,7 @@ const add = (what, names) => { if (names.length) found.push([what, names]) }
 add('code export with no verdict (draw it, or rule it no-drawing)', sync.parts.filter((p) => !verdictOf(p.id)).map((p) => p.id))
 add('verdict that is not keep or no-drawing (finish the merge or the retirement)', sync.parts.filter((p) => ['merge', 'retire'].includes(verdictOf(p.id))).map((p) => p.id))
 add('kept part with no master', sync.parts.filter((p) => verdictOf(p.id) === 'keep' && !p.master).map((p) => p.id))
-add('master with no code part', sync.mastersWithoutCode.map((m) => m.name))
+add('master with no code part', sync.mastersWithoutCode.map((m) => m.name).filter((name) => !owed.includes(name)))
 add('drawn part with no linked Code Connect file', sync.parts.filter((p) => p.master && !p.file?.linked).map((p) => p.id))
 add('icon with no master (a `-solid` drawing counts under its base icon\'s set)', sync.icons.filter((i) => !i.master).map((i) => i.name))
 add('icon master with no drawing in the icon set', sync.iconMastersWithoutCode.map((m) => m.name))

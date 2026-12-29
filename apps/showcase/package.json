@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "description": "The public KOL showcase: Get Started, Core, Tools and Blocks.",
+  "description": "The public KOL showcase: Docs, Components, Blocks, Products, Charts, CLI, Theme, Type and Icons.",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

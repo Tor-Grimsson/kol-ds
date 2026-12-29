@@ -39,6 +39,9 @@ From `kol-website/apps/media/src/App.jsx`:
 
 ```jsx
 <PageShell mode="fixed" className="gap-10">
+      {library}
+      {windows}
+    </PageShell>
 ```
 
 From `kol-branding/apps/brand/src/hub/App.jsx`:

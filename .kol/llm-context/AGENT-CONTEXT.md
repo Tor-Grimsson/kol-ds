@@ -24,7 +24,11 @@ KOL Figma pages follow `~/.claude/skills/kol-figma/PAGE-SETUP.md` (the kol-figma
 
 **Figma, his ruling 2026-12-09:** grab from fxr's Figma file `fxr--kol` (`uaSKxmR49yOgWg9c3fTwpi`), do not draw from scratch; correct against the code. Open from that session: empty Media states, the Folio landing, the variable and component sync since 12-05 (`session-log/2026-12-09-figma-media-folio-workshop.md`). LAW: dropping checks never drops a law; a brief holds only what was talked about.
 
-## Current state (2026-12-28, last: Pulse's large name on load only; published)
+## Current state (2026-12-29, last: the second round, built and published)
+
+P10 and P24 to P48 are built and on npm (kol-theme 0.313.0, kol-component 0.473.0, kol-framework 0.96.0, kol-shell 0.189.0, kol-dashboards 0.31.0, kol-folio 0.22.0, kol-terminal 0.10.0); fxr, Monitor, chess, Media, Metric and Record are on them. Open, logged only until he says go: P49, P51 and P52; P50 is parked. His next wishes for chess are logged in `kol-chess/docs/operations/03-play-coach-and-database.md`, not started. Document: `docs/operations/14-reviews/02-2026-12-29-second-round.md`. Log: `session-log/2026-12-29-second-round-built-and-published.md`.
+
+## Before that (2026-12-28: Pulse's large name on load only; published)
 
 kol-pulse 0.3.1 is on npm: the large name shows only on the load screen, for a second at least, and `--once` prints without it. No checks ran for the publish, on his word; pulse.kolkrabbi.io and the showcase change on their next deploy. Log: `session-log/2026-12-28-pulse-large-name-on-load-only.md`.
 

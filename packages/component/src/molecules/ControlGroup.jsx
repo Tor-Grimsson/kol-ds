@@ -10,7 +10,7 @@ export const readNumber = (v, { step = 1, formatValue } = {}) => {
 
 /** The label's size and the field's width at each size, as on `/demo/button`. The type is the ramp's 12, 12, 14 and 16. */
 const GROUP_TEXT = { xs: 'text-(length:--kol-ramp-size-l6)', sm: 'text-(length:--kol-ramp-size-l6)', md: 'text-(length:--kol-ramp-size-l5)', lg: 'text-(length:--kol-ramp-size-l4)' }
-const FIELD_W = { xs: 'w-[43px]', sm: 'w-[47px]', md: 'w-[54px]', lg: 'w-[62px]' }
+const FIELD_W = { xs: 'w-[43px] px-1! mobile:w-[68px]', sm: 'w-[47px]', md: 'w-[54px]', lg: 'w-[62px]' }
 /** A ghost field above a lying control hangs out by its own padding, so its number ends where the control does. */
 const HANG = { xs: '[&_.kol-input]:-mr-(--kol-ctl-px-xs)', sm: '[&_.kol-input]:-mr-(--kol-ctl-px-sm)', md: '[&_.kol-input]:-mr-(--kol-ctl-px-md)', lg: '[&_.kol-input]:-mr-(--kol-ctl-px-lg)' }
 /** A slider has two sizes. This is the one that goes with a field of each size. */

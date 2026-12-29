@@ -23,9 +23,9 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 3 | 1 | `kol-branding/apps/site/src/App.jsx` |
 | 3 | 1 | `kol-chess/src/screens/Analysis.jsx` |
 | 3 | 1 | `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx` |
+| 3 | 1 | `kol-fxr/src/docs/DocsPage.jsx` |
 | 3 | 1 | `kol-fxr/src/editor/search/ModalSearchHost.jsx` |
 | 3 | 1 | `kol-fxr/src/editor/shell/windows/WindowShortcuts.jsx` |
-| 3 | 1 | `kol-fxr/src/monitor/rack/ModalSearchModules.jsx` |
 | 3 | 1 | `kol-mirror/src/pages/MirrorPlayground.jsx` |
 | 3 | 1 | `kol-monitor/src/rack/ModuleSearch.jsx` |
 
@@ -59,23 +59,11 @@ From `kol-chess/src/screens/Analysis.jsx`:
         placeholder="Find a game by name or opening…" selectLabel="Load game" aria-label="Find a game" />
 ```
 
-From `kol-fxr/src/editor/search/ModalSearchHost.jsx`:
+From `kol-fxr/src/docs/DocsPage.jsx`:
 
 ```jsx
-<CommandOverlay size="md"
-      open={open}
-      onClose={() => setOpen(false)}
-      query={query}
-      onQueryChange={setQuery}
-      tabs={TABS}
-      tab={tab}
-      onTab={setTab}
-      groups={groups}
-      active={active}
-      onActive={setActive}
-      onSelect={run}
-      empty={mode === 'editor' ? 'Search files, layers, pages, tools, menu actions and shortcuts by name.' : 'Search files, pages, menu actions and shortcuts by name.'}
-    />
+<CommandOverlay open={find} onClose={() => { setFind(false); setQuery('') }} aria-label="Search the docs" placeholder="Search the docs" query={query} onQueryChange={setQuery}
+        suggestions={FOUND} results={FOUND.filter((r) => words.every((w) => r.words.includes(w)))} onSelect={(r) => navigate(r.id)} />
 ```
 
 From `kol-mirror/src/pages/MirrorPlayground.jsx`:

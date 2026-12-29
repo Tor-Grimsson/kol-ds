@@ -1,5 +1,36 @@
 # @kolkrabbi/kol-component
 
+## 0.473.0: 2026-12-29
+
+- BREAKING: `MobileAnnouncementCard`, `markdownToHtml` and `inlineToHtml` are gone. Draw markdown with kol-framework's `MarkdownBody`.
+- `useMobile` and `MOBILE_QUERY` (new): a window under 768, or a tablet held upright. The parts that changed at 768 follow it.
+- `registerMarkdownPreview` and `markdownPreview` (new): `KindPreview` draws markdown with `MarkdownBody`, handed over when kol-framework loads.
+- `FilledTriggers` (new): a provider that gives the menu buttons inside it a fill. `MenuFilter`, `MenuMore` and `DatePicker` take `filled`.
+- `Card` takes `mediaLeft`, the picture at the left.
+- `WindowExport` on mobile opens in the rail, with the extension inside the name field.
+- `ButtonSplit` and the type screen's chrome take `onRename`: a press on the name edits it.
+- `LeftRail`'s Minimize UI is called Dock / undock.
+- `EXT_KINDS` (new): the file extensions and their kinds.
+- Needs kol-theme 0.313.0.
+
+## 0.472.0: 2026-12-29
+
+- `CommandOverlay` under 768 is a full page: a close button beside the field, rows 44 high, All results and Expand all as buttons at the foot, no key legend.
+- A rail `LabeledControlSection` under 768 keeps the 16 margin on both sides; its rows and end buttons ran to 382 of 390.
+- `HomeRail` under 768 keeps the same margin.
+- `ControlSlider` in a phone screen drags slower off the track by mouse and pen as well as by finger; it took a finger on a touch screen only. The desk is unchanged.
+- `StepList variant="rail"` in a section starts on the 16 margin under 768, with the section's fix above.
+- Needs kol-theme 0.312.0.
+
+## 0.471.0: 2026-12-29
+
+- `MediaLibrary` on a phone: the title has a row of its own, the breadcrumb line is gone, and its menus and settings are the phone's. Its choice of every bucket is written with a comma.
+- `MediaLibrary` takes `titled`; `false` leaves the title to the page around it, on a phone.
+- `Schedule` on a phone: Today and the views have a row of their own and stay inside the page.
+- `ControlGroup`: the `xs` number box shows `100%` whole. It is 68 wide on a phone.
+- `Figure`: a picture has no border. `ModalHeader`: the avatar is 24, was 20.
+- Needs kol-theme 0.311.0.
+
 ## 0.470.0: 2026-12-28
 
 - `HomeRail`: an `account` with no `accountMenu` draws its picture and name alone. It was a button with a chevron that opened an empty menu.

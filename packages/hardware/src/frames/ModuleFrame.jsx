@@ -12,6 +12,8 @@ import ModuleHeader from '../panel/ModuleHeader.jsx'
  * `variant="outline"` is the module with no plate, for a module that stands free on a canvas (kol-monitor's open field):
  * the name above a 1px outline, and every hardware control inside drawn as an outline, the LEDs as they are.
  *
+ * It carries `data-density="desk"`: a phone's touch sizes leave the panel and everything on it alone.
+ *
  * @param {'plate'|'outline'} variant  the plate of a rack (default), or the outline
  * @param {Function} onGrab       outline: `(event) => void`, a press on the name, which is what the module is dragged by
  * @param {Function} onResize     `(event) => void`, a press on the grip it then draws at its bottom right (`useFloating`)
@@ -28,7 +30,7 @@ const PAD = 12
 
 function ModuleFrameOutline({ label, enabled, onToggle, powered, bypass, onBypass, onGrab, onResize, compact, style, children }) {
   return (
-    <div data-module-frame="outline" className="kol-hw-panel kol-hw-panel--outline flex h-full w-full select-none flex-col gap-1.5" style={onResize ? { position: 'relative', ...style } : style}>
+    <div data-module-frame="outline" data-density="desk" className="kol-hw-panel kol-hw-panel--outline flex h-full w-full select-none flex-col gap-1.5" style={onResize ? { position: 'relative', ...style } : style}>
       {label && (
         <div className="flex shrink-0 items-center gap-1.5 px-0.5">
           <span onClick={() => onToggle?.()} className={compact ? 'hidden' : 'inline-flex cursor-pointer'}>
@@ -58,6 +60,7 @@ export default function ModuleFrame({
   if (variant === 'outline') return <ModuleFrameOutline {...{ label, enabled, onToggle, powered, bypass, onBypass, onGrab, onResize, compact, style }}>{children}</ModuleFrameOutline>
   return (
     <div
+      data-density="desk"
       className={`kol-hw-panel ${className}`}
       style={{
         width: '100%', height: '100%', display: 'flex', flexDirection: 'column',

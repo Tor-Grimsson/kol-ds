@@ -12,8 +12,8 @@ import DocFrontmatter from './DocFrontmatter.jsx'
  *                                     `fg-04`, radius sm, padding 24, scrolls inside
  *   in `.kol-column-browser-preview`  the same document zoomed 0.5 on the frame, padding 24
  *
- * The code block INSIDE the page is transparent, borderless and full width, so
- * YAML scales like JSON; prose is bounded by the page, not by its own measure.
+ * A code block that is the whole document is transparent, borderless and full width,
+ * so YAML scales like JSON; one inside markdown keeps its own ground.
  * `KindPreview` reaches for this for every document kind, so consumers pass
  * nothing; `frontmatter` (markdown only) renders `DocFrontmatter` above the body.
  *

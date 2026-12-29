@@ -3,7 +3,7 @@ title: Operations
 type: index
 status: active
 created: 2026-08-01
-updated: 2026-11-20
+updated: 2026-12-29
 description: Repo machinery for the KOL packages
 tags:
   - domain/workflow
@@ -32,6 +32,7 @@ Repo machinery: how the KOL packages get versioned, published, eyeballed, and ho
 | [[11-development-rules/INDEX\|11: Development rules]] | **How code is written here**, no comments in code, a correction becomes a check that fails, and the rollout that puts both in force. |
 | [[12-archive/INDEX\|12: Archive]] | **What left this machine**: every archive of `_local/retired/` with what is in it and where it is kept, and where files outside git live. |
 | [[13-new-showcase/INDEX\|13: New showcase]] | **The small showcase** in `apps/showcase`: how a page is made, and his walk of the Tools parts. |
+| [[14-reviews/INDEX\|14: Reviews]] | His reviews, each point with its pictures, what is done about it and when it closes. |
 
 ## Folder shape
 

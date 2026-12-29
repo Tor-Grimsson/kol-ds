@@ -4,8 +4,8 @@
 - **Category:** utilities
 - **Family:** Core
 - **Tags:** `family/core` `used-by/kol-branding` `used-by/kol-chess` `used-by/kol-foundry` `used-by/kol-fxr` `used-by/kol-mirror` `used-by/kol-monitor` `used-by/kol-website`
-- **Real-world usages found:** 64 across 35 files in 7 apps
-- **Weighted inbound:** 112★ across 35 edges: 7×4★ · 28×3★
+- **Real-world usages found:** 65 across 36 files in 7 apps
+- **Weighted inbound:** 115★ across 36 edges: 7×4★ · 29×3★
 - **Used in:** kol-branding, kol-chess, kol-foundry, kol-fxr, kol-mirror, kol-monitor, kol-website
 - **Drawn by:** AppItemMenuProvider, Button, ButtonSplit, CanvasEditor, CanvasFrame, CanvasGuides, CanvasRuler, CanvasStudio, CanvasZoomContext, CatalogSearch, CollectionTable, ColorInputRow and 91 more, which reach kol-hq
 
@@ -27,7 +27,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 3 | 2 | `kol-branding/apps/lab/src/IconBrowser.jsx` |
 | 3 | 2 | `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx` |
 | 3 | 2 | `kol-fxr/src/editor/library/FilesDialog.jsx` |
-| … | | _23 more_ |
+| … | | _24 more_ |
 
 ## Import
 
@@ -72,5 +72,5 @@ From `kol-website/apps/media/src/App.jsx`:
 
 ```jsx
 <Tooltip label={signed ? 'Sign out' : 'Sign in'}>
-        <IconFrame name={signed ? 'user' : 'lock'} variant="nav" size="sm" onClick={onLock} aria-label={signed ? 'Sign out' : 'Sign in'} />
+        <Button iconOnly={signed ? 'user' : 'lock'} onClick={signed ? onLock : fromSettings(onLock)} aria-label={signed ? 'Sign out' : 'Sign in'} />
 ```

@@ -16,7 +16,7 @@ import {LabeledControlSection } from './SettingsPanel.jsx'
  *
  * variant editor: the file header (the title, and under it `place`, the folder the open file lives in or "Draft saved"
  *   or "Not saved", the app's words), Pages, the Layers tree.
- *   file, onCollapse (the header's Minimize UI button); collapsed: nothing (the screen draws RailPill over the canvas);
+ *   file, onCollapse (the header's Dock / undock button); collapsed: nothing (the screen draws RailPill over the canvas);
  *   pages [{ id, label, selected, onClick, onContextMenu }], onAddPage, onMovePage(id, delta) (a page row dragged, one
  *   undo step); layers [{ id, label, icon, depth, open, selected, onClick }] (open undefined for a layer with no
  *   children). list: a node drawn in the Layers section in the place of those rows. float { pages, layers }: draws only
@@ -68,7 +68,7 @@ function Document({
     <Rail mode="docked"
       side="left"
       aria-label="Layers"
-      header={<RailHeader docked size="sm" title={file} subtitle={<span data-file-place>{place}</span>} actions={onCollapse && <Tooltip label="Minimize UI" shortcut={shortcuts.minimize} triggerClassName="mt-1 mr-2 inline-flex"><Button iconOnly="panel-left" aria-label="Minimize UI" onClick={onCollapse} iconSize={16} /></Tooltip>} />}
+      header={<RailHeader docked size="sm" title={file} subtitle={<span data-file-place>{place}</span>} actions={onCollapse && <Tooltip label="Dock / undock" shortcut={shortcuts.minimize} triggerClassName="mt-1 mr-2 inline-flex"><Button iconOnly="panel-left" aria-label="Dock / undock" onClick={onCollapse} iconSize={16} /></Tooltip>} />}
     >
       <SwitcherTools items={inserts ? tools : []} value={tool} onSelect={(r) => onTool?.(tool === r.value ? null : r.value)} />
       {tool === 'inserts' ? inserts : sections && findSection ? findSection : sections ? sections.map((sec) => (

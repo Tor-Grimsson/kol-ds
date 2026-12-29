@@ -3,7 +3,7 @@ title: Chassis
 type: reference
 status: active
 created: 2026-12-15
-updated: 2026-12-28
+updated: 2026-12-29
 description: The app frame that began in fxr
 aliases:
   - chassis
@@ -36,11 +36,12 @@ related:
   - "[[../09-apps/06-monitor/INDEX|Monitor]]"
   - "[[../09-apps/06-monitor/01-monitor|Monitor app]]"
   - "[[31-sign-in|Sign-in]]"
+  - "[[33-landing-pages|Landing pages]]"
   - "[[../10-products/02-chassis/INDEX|Chassis product]]"
   - "[[../10-products/02-chassis/01-overview|Chassis overview]]"
   - "[[../10-products/05-chess/INDEX|Chess product]]"
   - "[[../10-products/05-chess/01-overview|Chess overview]]"
-  - "[[../10-products/02-chassis/04-phone|Chassis on a phone]]"
+  - "[[../10-products/02-chassis/04-phone|Chassis on mobile]]"
   - "[[../10-products/02-chassis/05-the-middle|What the middle may hold]]"
   - "[[../03-components/05-control-chrome|Control chrome]]"
   - "[[20-markdown-page|Markdown page]]"
@@ -74,11 +75,11 @@ fxr is the origin (ARCHITECTURE §12). Its files are under `kol-fxr/src/editor/`
 | Dock | The tools in hand | Tools, or a transport's play and step buttons | Settings, menus of files | `ToolRail`, `Transport` (kol-shell) | `shell/tools/ToolDockEditor.jsx` |
 | Timeline | Time, at the canvas's foot | Tracks, keys, the playhead; it covers the dock | Anything with no time in it | `TimelineDock` (kol-component) | `pages/Morph.jsx` |
 | Search | Reaching anything by name | The field on Home's rail and its panel, the results in the canvas, a place's own field in the top bar, ⌘K, and the app's keys on `S` in the same window | Two searches that answer differently, being the only way to a thing | `useSearch`, `SearchPopover`, `CommandOverlay` (kol-component), `CatalogSearch` (kol-shell). The same field and panel serve Home's rail, the showcase's icon page and the database's Filter: [[30-search-system\|Search system]] | `search/ModalSearchHost.jsx` |
-| Docs | The app's written pages | One Docs slot in the switcher, the pages in `DocsArticle`, the right rail whole with the page's action in its head. The pages are markdown files ([[20-markdown-page\|the forms]]): [[../10-products/08-docs/01-overview\|Docs]] | A slot for each written page, a top bar over the right rail | `DocsArticle` (kol-shell), `MarkdownBody` (kol-framework) | `src/docs/`, outside `editor/` |
+| Docs | The app's written pages | One Docs slot in the switcher, the pages in `DocsArticle`, On this page beside the text with no line and no head, the page's action at the top bar's right. The pages are markdown files ([[20-markdown-page\|the forms]]): [[../10-products/08-docs/01-overview\|Docs]] | A slot for each written page, a right rail for On this page | `DocsArticle` (kol-shell), `MarkdownBody` (kol-framework) | `src/docs/`, outside `editor/` |
 | Windows | Work that floats over a live canvas | Settings, one effect, one generator | An address; a window is never a page | `HubSettingsRail frame="window"`, `PopoverPanel` | `shell/windows/WindowSettings.jsx` |
 | Main menu | Every command, from the mark | Home, Actions, the screen's own menus, Settings | A row that repeats the rail beside it | `Menu`, `MenuTrigger` (kol-component) | `ui/MenuMain.jsx` |
-| Phone | The same app under 768 | Home's rail over its list; a bottom bar in place of the switcher. Region by region: [[../10-products/02-chassis/04-phone\|Chassis on a phone]] | The switcher, two rails side by side | `PhoneNav` (kol-shell) | `app/PhoneNav.jsx`, `app/GateNarrow.jsx` |
-| Signed out | What an open app shows before sign-in | The app's mark and name, Sign in once, a hero with one picture and one action, the header and the hero filling the first screen, the app's screens to step through below | The app itself, a second Sign in | `AppLanding` and `DemoBar` (kol-shell) | `landing/Landing.jsx` |
+| Mobile | The same app on mobile, a tablet upright included | Home's rail over its list; a bottom bar in place of the switcher. Region by region: [[../10-products/02-chassis/04-phone\|Chassis on mobile]] | The switcher, two rails side by side | `PhoneNav` (kol-shell) | `app/PhoneNav.jsx`, `app/GateNarrow.jsx` |
+| Signed out | What an open app shows before sign-in | One of `AppLanding`'s four variants, `window`, `stage`, `sentence` or `split`: the app's mark and name, Sign in once, and the app's own work. Which one: [[33-landing-pages\|Landing pages]] | The app itself, a second Sign in | `AppLanding` and `DemoBar` (kol-shell) | `landing/Landing.jsx` |
 | Sign in | Getting in | A locked app's full page or an open app's window, over one account connection | A password in `modal.prompt` | `SignInPage`, `WindowSignIn`, `useSession` (kol-shell): [[31-sign-in\|Sign-in]] | `app/WindowSignIn.jsx` |
 
 ## The flow
@@ -174,6 +175,8 @@ chess, the same two:
      topBar={bar} view="grid" cards={files} />
    ```
 
+   A Home with more than its files takes `sections`, boxes drawn over Recents: `{ title, count, more, cards }`, `presses` in place of `cards` for buttons, or `content` for the app's own. Under 768 the same props give the phone's Home.
+
 4. Draw one editor screen: `EditorShell docked`, navigation in `left`, settings in `right`, tools in `toolbar`.
 
    ```jsx
@@ -239,10 +242,10 @@ top rail: its file is in `kol-ds-ui-retired-001-122-2026-12-03.zip/retired/024-r
 | Part | What it is | Where |
 |---|---|---|
 | `RailSwitcher variant="kolbox"` | The narrow rail at the far left on every screen but Home: the mark (opens the screen's main menu), a divider, File, Home, the open screen's own tools, and Settings at the foot. 49 wide (48 and its edge line), each space a 32 tile 8 apart by a gap, 18 glyphs drawing 14 tall (the 24 set fills 18 of its box, so 18 is what draws 14), the lit space on the accent tint with the accent glyph; each row has its tooltip. Under 768 it steps aside for the phone's bottom bar | kol-component `organisms/RailSwitcher.jsx`; mounted by `KolboxView.jsx` |
-| The left rail's top | The file name (its split button and menu) and the Minimize UI toggle | `ui/LeftRail.jsx`, `pages/Editor.jsx` |
+| The left rail's top | The file name (its split button and menu) and the Dock / undock toggle | `ui/LeftRail.jsx`, `pages/Editor.jsx` |
 | The right rail's top | Row one the account, Preview and Export; row two the zoom at the right | `ui/RightRail.jsx` (`RightRailTop`, through `RailTop`) |
 | Docked | RailSwitcher, both rails at the edges, the dock | `app/chrome.js` `ui: 'docked'` |
-| Undocked (Minimize UI, ⇧⌘§) | As Figma's minimized UI (plan-2026-12-16-minimized-ui W2, KOL's parts; kol-fxr draws the older form until its ticket): the canvas edge to edge, the dock stays. Left, `RailPill`, 48 high at radius 12 (the mark opens the main menu, the file name, the toggle that docks again), with `LeftRail float`'s Pages and Layers pieces under it: KOL keeps Layers in view, where Figma floats none (his ruling 2026-12-16). Right, `RailPillRight` holding the screen's `EditorRightRail` whole as one floating card at radius 12: the rail's top (account, play, Export; Design and Prototype with the zoom), the selection's header, its sections; as tall as its content, at most the canvas less 12 top and foot, the body scrolling; its top level with the pill's. Both stacks sit 12 inside the rulers when they show and 12 from the canvas's edge when not: `EditorShell docked rulers` sets `--kol-canvas-ruler` (18) on the canvas, which they read. The dock stays 12 from the foot; there is no bottom ruler | kol-component `organisms/LeftRail.jsx`, `utilities/EditorShell.jsx`; kol-shell `RightRail.jsx` |
+| Undocked (Dock / undock, ⇧⌘§) | As Figma's minimized UI (plan-2026-12-16-minimized-ui W2, KOL's parts; kol-fxr draws the older form until its ticket): the canvas edge to edge, the dock stays. Left, `RailPill`, 48 high at radius 12 (the mark opens the main menu, the file name, the toggle that docks again), with `LeftRail float`'s Pages and Layers pieces under it: KOL keeps Layers in view, where Figma floats none (his ruling 2026-12-16). Right, `RailPillRight` holding the screen's `EditorRightRail` whole as one floating card at radius 12: the rail's top (account, play, Export; Design and Prototype with the zoom), the selection's header, its sections; as tall as its content, at most the canvas less 12 top and foot, the body scrolling; its top level with the pill's. Both stacks sit 12 inside the rulers when they show and 12 from the canvas's edge when not: `EditorShell docked rulers` sets `--kol-canvas-ruler` (18) on the canvas, which they read. The dock stays 12 from the foot; there is no bottom ruler | kol-component `organisms/LeftRail.jsx`, `utilities/EditorShell.jsx`; kol-shell `RightRail.jsx` |
 | Hidden (Show/Hide UI, §) | The canvas alone; the key returns to the state it was pressed in | `app/chrome.js` |
 | Minimize left navigation bar (`\`) | RailSwitcher goes on every screen, the left rail moves to the edge; on the editor the mark then stands before the file name. In kolbox the rails' own key is ⇧\ (the editor's left rail, Labs' rails, Home's rail) | View menu, `app/chrome.js` `useSwitcherKey` |
 | Media | Opens from the main menu, the Library on its MEDIA tab: the host's media client, or the editor's sample library with its one line | kol-fxr `src/editor/pages/Library.jsx`, `app/sampleMedia.js` |
@@ -250,7 +253,7 @@ top rail: its file is in `kol-ds-ui-retired-001-122-2026-12-03.zip/retired/024-r
 | Rail sizes | Each rail resizes by a drag on its canvas-side edge (`col-resize`), the Pages and Layers line by a drag (`row-resize`); floor 240 for the rails, 96 for Pages, the kit's ceiling three times the default; a double press puts it back; remembered | `app/RailResize.jsx` on the kit's `useDragResize`, the sizes in `kolbox.css` |
 
 The state, the floating choice and the sizes are kept in this browser profile's storage, as the rulers are. The View
-menu's rows are [35]: Minimize left navigation bar, Minimize UI, Show/Hide UI, Panels.
+menu's rows are [35]: Minimize left navigation bar, Dock / undock, Show/Hide UI, Panels.
 
 ## Behaviour
 

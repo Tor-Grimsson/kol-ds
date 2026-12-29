@@ -89,7 +89,7 @@ A title and a body on one fill.
 
 ## ChartHead
 
-
+The row over a chart.
 
 ![[../_assets/families/dashboard/chart-head--default.png|320]] ![[../_assets/families/dashboard/chart-head--kolbox.png|320]]
 

@@ -16,7 +16,7 @@ related:
   - "[[../../04-compositions/29-chassis|Chassis]]"
   - "[[../../04-compositions/26-kolbox-system|Kolbox style]]"
   - "[[../../09-apps/INDEX|Apps]]"
-  - "[[04-phone|Chassis on a phone]]"
+  - "[[04-phone|Chassis on mobile]]"
   - "[[05-the-middle|What the middle may hold]]"
 ---
 
@@ -29,5 +29,5 @@ The Chassis is the frame an app stands in: Home, the rails, the switcher, the do
 | [[01-overview\|Overview]] | Its parts, how to add it and its rules |
 | [[02-references\|References]] | The apps and shells it is taken from |
 | [[03-look\|Look]] | The house rules |
-| [[04-phone\|On a phone]] | What each region becomes under 768, and how to build it |
+| [[04-phone\|On mobile]] | What each region becomes on mobile and on a tablet, and how to build it |
 | [[05-the-middle\|What the middle may hold]] | What the app may put in the canvas, and the check |

@@ -11,7 +11,7 @@ export default function Example() {
   return (
     <LabeledControl size="md" label="Picture">
       <div className="flex items-center gap-4">
-        <Avatar initial="N" src={src ?? undefined} alt="Nora" size="md" />
+        <Avatar initial="N" src={src ?? undefined} alt="Nóra" size="md" />
         <Button size="md" onClick={() => file.current?.click()}>Upload</Button>
         <input ref={file} type="file" accept="image/*" className="hidden" onChange={pick} />
       </div>

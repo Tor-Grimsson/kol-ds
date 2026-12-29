@@ -1,5 +1,5 @@
 import { useCallback, useRef, useState } from 'react'
-import { AppItemMenuProvider, Button, CanvasStudio, ContentCard, ContentFilters, ContentRow, Divider, IconFrame, SectionText, SECTION_TEXT_LEVELS, ZoomBar, useMediaQuery } from '@kolkrabbi/kol-component'
+import { AppItemMenuProvider, Button, CanvasStudio, ContentCard, ContentFilters, ContentRow, Divider, IconFrame, SectionText, SECTION_TEXT_LEVELS, ZoomBar, useMobile } from '@kolkrabbi/kol-component'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import PageShell from './PageShell.jsx'
 import CatalogGrid from './CatalogGrid.jsx'
@@ -115,7 +115,7 @@ export default function StudioCreate({
     <Button variant="ghost" iconOnly="plus" aria-label="Insert" onClick={(e) => { e?.stopPropagation(); onPlace(part) }} />
   ) : undefined
   const [cols, setCols] = useState(null)
-  const phoneRows = useMediaQuery('(max-width: 767px)')
+  const phoneRows = useMobile()
 
   return (
     <PageShell mode="fixed" className={className} style={{ '--kol-shell-page-wash': 'var(--kol-fg-02)', '--kol-catalog-n': cols ?? undefined, position: 'relative', isolation: 'isolate', ...style }}>

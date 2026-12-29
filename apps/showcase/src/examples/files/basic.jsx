@@ -1,13 +1,8 @@
-import { useState } from 'react'
-import { Files, ToggleGroup } from '@kolkrabbi/kol-component'
+import { Files } from '@kolkrabbi/kol-component'
 import { OBJECTS } from './data.js'
 
-export default function Example() {
-  const [view, setView] = useState('rows')
-  return (
-    <div className="flex w-full flex-col gap-4">
-      <ToggleGroup size="md" value={view} onChange={setView} options={[{ value: 'columns', label: 'Columns' }, { value: 'rows', label: 'Rows' }, { value: 'grid', label: 'Grid' }]} />
-      <Files size="md" objects={OBJECTS} view={view} />
-    </div>
-  )
+export const height = 480
+
+export default function Example({ view = 'rows' }) {
+  return <Files size="md" objects={OBJECTS} view={view} className="w-full" />
 }

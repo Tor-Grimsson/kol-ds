@@ -11,6 +11,7 @@
   min-height: calc(100vh - var(--kol-shell-bar-h, 0px));
   min-height: calc(100dvh - var(--kol-shell-bar-h, 0px));
   padding: var(--kol-shell-page-pad);
+  padding-top: calc(var(--kol-shell-page-pad) + var(--kol-shell-page-safe, 0px));
   scrollbar-gutter: stable;
   background: var(--kol-shell-page-wash, var(--kol-surface-primary));
 }
@@ -250,6 +251,6 @@
 @media (prefers-reduced-motion: reduce) { [data-phone-rail] { transition: none; } }
 [data-phone-rail]:has([data-slider-drag]) :is([data-phone-grab], [data-phone-tabs]) { visibility: hidden; }
 [data-phone-rail]:has([data-slider-drag]) [data-phone-body] * { visibility: hidden; }
-[data-phone-rail]:has([data-slider-drag]) [data-phone-body] :is([data-slider-drag], [data-slider-drag] *, [data-control-group]:has([data-slider-drag]), [data-control-group]:has([data-slider-drag]) *, [data-slider-touch]:has([data-slider-drag]), [data-slider-touch]:has([data-slider-drag]) *) { visibility: visible; }
-[data-phone-rail] :is([data-control-group] [data-slider-drag], [data-slider-touch] [data-slider-drag]) { position: static; background: none; box-shadow: none; }
-[data-phone-rail] :is([data-slider-drag], [data-control-group]:has([data-slider-drag]), [data-slider-touch]:has([data-slider-drag])) { position: relative; border-radius: var(--kol-radius-4); background-color: var(--kol-surface-secondary); box-shadow: 0 0 0 8px var(--kol-surface-secondary); }
+[data-phone-rail]:has([data-slider-drag]) [data-phone-body] :is([data-labeled-control]:has([data-slider-drag]):not(:has([data-labeled-control] [data-slider-drag])), [data-labeled-control]:has([data-slider-drag]):not(:has([data-labeled-control] [data-slider-drag])) *, [data-slider-drag], [data-slider-drag] *, [data-control-group]:has([data-slider-drag]), [data-control-group]:has([data-slider-drag]) *, [data-slider-touch]:has([data-slider-drag]), [data-slider-touch]:has([data-slider-drag]) *) { visibility: visible; }
+[data-phone-rail] :where([data-labeled-control]:has([data-slider-drag]):not(:has([data-labeled-control] [data-slider-drag])), [data-slider-drag], [data-control-group]:has([data-slider-drag]), [data-slider-touch]:has([data-slider-drag])) { position: relative; border-radius: var(--kol-radius-4); background-color: var(--kol-surface-secondary); box-shadow: 0 0 0 8px var(--kol-surface-secondary); }
+[data-phone-rail] :is([data-labeled-control], [data-control-group], [data-slider-touch]) :is([data-slider-drag], [data-control-group]:has([data-slider-drag]), [data-slider-touch]:has([data-slider-drag])) { background: none; box-shadow: none; }

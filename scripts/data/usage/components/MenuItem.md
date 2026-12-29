@@ -7,7 +7,7 @@
 - **Real-world usages found:** 5 across 3 files in 2 apps
 - **Weighted inbound:** 10★ across 3 edges: 1×4★ · 2×3★
 - **Used in:** kol-branding, kol-website
-- **Drawn by:** MediaInspector, MediaLibrary, MediaLibraryProvider, ModuleOscilloscope, which reach kol-fxr, kol-mirror, kol-monitor
+- **Drawn by:** MediaLibrary, MediaLibraryProvider, ModuleOscilloscope, which reach kol-fxr, kol-mirror, kol-monitor
 
 ## Who depends on this
 

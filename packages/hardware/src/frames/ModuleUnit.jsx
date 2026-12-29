@@ -1,7 +1,7 @@
 /**
  * ModuleUnit: Several modules closed into one card. A group of modules closed into one card on a canvas: its name over a
  * dashed outline. You lay the modules' shown parts over it, each in a `ModuleFrame variant="outline" compact`. A cable to a
- * part that is not shown ends at the anchor on that side (`data-unit-anchor` `in` or `out`). From kol-monitor's open field.
+ * part that is not shown ends at the anchor on that side (`data-unit-anchor` `in` or `out`). A phone's touch sizes leave it alone (`data-density="desk"`). From kol-monitor's open field.
  *
  * @param {string}   id        the unit's id, on the card as `data-unit-card`
  * @param {string}   label     the unit's name
@@ -17,7 +17,7 @@
  */
 export default function ModuleUnit({ id, label, count, x = 0, y = 0, width, height, selected = false, onGrab, onEnter, children }) {
   return (
-    <div data-unit-card={id} className="absolute flex select-none flex-col gap-1.5" style={{ left: x, top: y }}>
+    <div data-unit-card={id} data-density="desk" className="absolute flex select-none flex-col gap-1.5" style={{ left: x, top: y }}>
       <div className="flex h-4 items-center gap-1.5 px-0.5">
         <span data-unit-handle onPointerDown={onGrab} onDoubleClick={onEnter} className="kol-hw-name kol-hw-name--unit flex-1 cursor-grab touch-none whitespace-nowrap">{label}</span>
         {count != null && <span className="kol-hw-word kol-hw-word--quiet tabular-nums">{count}</span>}

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { IconLoader } from '@kolkrabbi/kol-icons'
+import IconGlyph from '../utilities/IconGlyph.jsx'
 import ButtonBase from '../atoms/ButtonBase.jsx'
 
 /**
@@ -47,7 +48,7 @@ function NavRowGroup({ size, icon, label, count, href, linkComponent: Link = 'a'
       ) : (
         <div className="shell-rail-group">
           <Row as="div" size={size} icon={icon} label={name} count={count} {...press} className={fold ? 'cursor-pointer' : ''}
-            trailing={fold && <IconLoader name="chevron-right" size="var(--kol-app-chev-sm)" className={`kol-motion-turn shrink-0 ${shown ? 'rotate-90' : ''}`} />} />
+            trailing={fold && <IconGlyph name="chevron-right" className={`kol-rail-chevron kol-motion-turn ${shown ? 'rotate-90' : ''}`} />} />
         </div>
       )}
       {shown && children}
@@ -64,7 +65,7 @@ function Row({ as, size = 'sm', icon, iconColor, label, selected = false, lit = 
   return (
     <ButtonBase as={as} href={href} linkComponent={Link} disabled={disabled} {...rest} hover={!selected && (!as || rest.role === 'button')} aria-current={selected ? 'page' : undefined} onClick={onClick}
       className={`kol-nav-row flex ${v.row} ml-[calc(var(--kol-rail-row-out,0px)*-1)] w-[calc(100%+var(--kol-rail-row-out,0px)+var(--kol-rail-row-out-end,0px))] min-w-0 shrink-0 items-center pr-2 text-left antialiased ${selected ? 'is-selected' : ''} ${lit && !selected ? 'is-lit' : ''} ${className}`.trim()}>
-      {icon && typeof icon !== 'string' ? icon : icon && /^chevrons?-/.test(icon) ? <span className="flex shrink-0 items-center justify-center" style={{ width: v.icon, height: v.icon, color: iconColor }}><IconLoader name={icon} size="var(--kol-app-chev-sm)" /></span>
+      {icon && typeof icon !== 'string' ? icon : icon && /^chevrons?-/.test(icon) ? <span className="flex shrink-0 items-center justify-center" style={{ width: v.icon, height: v.icon, color: iconColor }}><IconLoader name={icon} size={12} className="kol-chevron kol-rail-chevron" /></span>
         : icon && (iconColor ? <span className="flex" style={{ color: iconColor }}><IconLoader name={icon} size={v.icon} /></span> : <IconLoader name={icon} size={v.icon} />)}
       <span className="min-w-0 flex-1 truncate">{label}</span>
       {count != null && <span className="kol-nav-row-count shrink-0 tabular-nums">{count}</span>}

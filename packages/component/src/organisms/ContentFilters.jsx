@@ -262,13 +262,13 @@ const ContentFilters = ({
   return (
     <div className={`w-full ${className}`.trim()} style={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0 }}>
       <div className="flex items-center justify-between" style={{ marginBottom: 'var(--kol-spacing-3)' }}>
-        <div className="group flex items-center gap-3 md:gap-6">
-          <h2 className="flex items-center gap-2 md:gap-4 max-md:group-has-[.kol-motion-open[data-state=open]]:hidden">
+        <div className="group flex items-center gap-3 desk:gap-6">
+          <h2 className="flex items-center gap-2 desk:gap-4 mobile:group-has-[.kol-motion-open[data-state=open]]:hidden">
             {titleIcon && <IconFrame name={titleIcon} variant="secondary" size="sm" />}
-            <span className={`${titleClassName} pr-2 md:pr-4`} style={titleUppercase ? { textTransform: 'uppercase', letterSpacing: 1 } : undefined}>{title}</span>
+            <span className={`${titleClassName} pr-2 desk:pr-4`} style={titleUppercase ? { textTransform: 'uppercase', letterSpacing: 1 } : undefined}>{title}</span>
           </h2>
-          <Divider variant="vertical" className="max-md:group-has-[.kol-motion-open[data-state=open]]:hidden" />
-          <div className="flex items-center gap-1 min-w-0 max-md:flex-1">
+          <Divider variant="vertical" className="mobile:group-has-[.kol-motion-open[data-state=open]]:hidden" />
+          <div className="flex items-center gap-1 min-w-0 mobile:flex-1">
             <IconFrame
               name="filter"
               variant="nav"
@@ -293,13 +293,13 @@ const ContentFilters = ({
 
         <div className="flex items-center gap-6">
           {trailingActions && trailingPlacement !== 'below' && (
-            <div className={`${trailingPlacement === 'auto' ? 'hidden md:flex' : 'flex'} items-center gap-6`}>
+            <div className={`${trailingPlacement === 'auto' ? 'hidden desk:flex' : 'flex'} items-center gap-6`}>
               {trailingActions}
               {layoutPlacement === 'header' && layoutStrip && <Divider variant="vertical" />}
             </div>
           )}
           {layoutPlacement === 'header' && layoutStrip}
-          {viewModeOptions && viewPlacement !== 'below' && viewStrip(viewPlacement === 'auto' ? 'hidden md:flex' : 'flex')}
+          {viewModeOptions && viewPlacement !== 'below' && viewStrip(viewPlacement === 'auto' ? 'hidden desk:flex' : 'flex')}
         </div>
       </div>
 
@@ -310,7 +310,7 @@ const ContentFilters = ({
         const trail = trailingActions && trailingPlacement !== 'header'
         const shared = view && trail && viewPlacement === 'auto' && trailingPlacement === 'auto'
         if (shared) return (
-          <div className="md:hidden mb-3 flex flex-wrap items-center gap-6 gap-y-2">
+          <div className="desk:hidden mb-3 flex flex-wrap items-center gap-6 gap-y-2">
             {trailingActions}
             {viewStrip('flex flex-wrap gap-y-2')}
           </div>
@@ -318,12 +318,12 @@ const ContentFilters = ({
         return (
           <>
             {view && (
-              <div className={`${viewPlacement === 'auto' ? 'md:hidden ' : ''}mb-3`}>
+              <div className={`${viewPlacement === 'auto' ? 'desk:hidden ' : ''}mb-3`}>
                 {viewStrip('flex flex-wrap gap-y-2')}
               </div>
             )}
             {trail && (
-              <div className={`${trailingPlacement === 'auto' ? 'md:hidden ' : ''}mb-3 flex flex-wrap items-center gap-6 gap-y-2`}>
+              <div className={`${trailingPlacement === 'auto' ? 'desk:hidden ' : ''}mb-3 flex flex-wrap items-center gap-6 gap-y-2`}>
                 {trailingActions}
               </div>
             )}
@@ -332,8 +332,8 @@ const ContentFilters = ({
       })()}
 
       {(isExpanded || (layoutPlacement === 'below' && layoutStrip) || leadingActions || belowActions) && (
-        <div className="kol-filters-row flex items-start justify-between gap-8 md:gap-16">
-          <div className="flex min-w-0 flex-1 items-start gap-8 md:gap-16">
+        <div className="kol-filters-row flex items-start justify-between gap-8 desk:gap-16">
+          <div className="flex min-w-0 flex-1 items-start gap-8 desk:gap-16">
             {leadingActions}
             {isExpanded && filterGroups.map((group, i) => renderFilterGroup(group, i))}
             {isExpanded && liveFilters.size > 0 && (

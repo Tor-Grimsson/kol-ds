@@ -353,7 +353,7 @@ function TimelineLayers({
                     iconOnly={folded.has(t.id) ? 'chevron-right' : 'chevron-down'}
                     aria-label={folded.has(t.id) ? 'Show the morph’s tracks' : 'Hide the morph’s tracks'}
                     onClick={(e) => { e.stopPropagation(); fold(t.id) }}
-                    className="size-5!"
+                    className="size-5! [--kol-btn-chevron-glyph:var(--kol-rail-chevron)]"
                   />
                 )}
                 {t.visible !== undefined && <TimelineRowToggle icon={t.visible ? 'eye-on' : 'eye-off'} label={t.visible ? 'Hide layer' : 'Show layer'} on={false} onClick={() => onToggleVisible?.(t)} />}

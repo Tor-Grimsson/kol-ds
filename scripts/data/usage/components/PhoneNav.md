@@ -3,11 +3,11 @@
 - **Package:** `@kolkrabbi/kol-shell`
 - **Category:** flat
 - **Family:** Core
-- **Tags:** `family/core` `used-by/kol-chess` `used-by/kol-fxr` `used-by/kol-monitor`
-- **Real-world usages found:** 4 across 4 files in 3 apps
-- **Weighted inbound:** 12★ across 4 edges: 4×3★
-- **Used in:** kol-chess, kol-fxr, kol-monitor
-- **Drawn by:** AppShell, which reach kol-branding, kol-mirror
+- **Tags:** `family/core` `used-by/kol-chess` `used-by/kol-fxr`
+- **Real-world usages found:** 3 across 3 files in 2 apps
+- **Weighted inbound:** 9★ across 3 edges: 3×3★
+- **Used in:** kol-chess, kol-fxr
+- **Drawn by:** AppShell, PhoneLayout, which reach kol-branding, kol-mirror, kol-monitor, kol-website
 
 ## Who depends on this
 
@@ -16,9 +16,8 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | ★ | uses | file |
 |---|---|---|
 | 3 | 1 | `kol-chess/src/screens/Frame.jsx` |
+| 3 | 1 | `kol-fxr/src/docs/DocsPage.jsx` |
 | 3 | 1 | `kol-fxr/src/editor/KolboxView.jsx` |
-| 3 | 1 | `kol-fxr/src/editor/mobile/screens/DevMobile.jsx` |
-| 3 | 1 | `kol-monitor/src/chassis/AppFrame.jsx` |
 
 ## Import
 
@@ -31,25 +30,21 @@ import { PhoneNav } from '@kolkrabbi/kol-shell'
 From `kol-chess/src/screens/Frame.jsx`:
 
 ```jsx
-<PhoneNav ariaLabel="Places" more="list" currentPath={pathname.replace(/\/$/, '') || path('')} onNavigate={(to) => navigate(to)}
-            items={[...SCREENS.map((s) => ({ path: path(s.at), label: s.label, icon: s.icon })), { id: 'settings', label: 'Settings', icon: 'nav-settings', onPress: () => openSettings() }]} />
+<PhoneNav ariaLabel="Places" onNavigate={(to) => { setMore(false); go(to) }}
+            items={[
+              ...SCREENS.slice(0, IN_BAR).map((s) => ({ path: path(s.at), label: s.label, icon: s.icon, selected: !more && s.at === placeOf(screen) })),
+              { id: 'more', label: 'More', icon: 'more', selected: more || SCREENS.slice(IN_BAR).some((s) => s.at === screen), onPress: () => setMore((o) => !o) },
+            ]} />
 ```
 
-From `kol-monitor/src/chassis/AppFrame.jsx`:
+From `kol-fxr/src/docs/DocsPage.jsx`:
 
 ```jsx
-<PhoneNav ariaLabel="Places" currentPath={screen?.path ?? pathname} onNavigate={(to) => navigate(to)}
-            items={[...SCREENS.map((s) => ({ path: s.path, label: s.label, icon: s.icon })), { id: 'settings', label: 'Settings', icon: 'nav-settings', onPress: () => openSettings() }]} />
-```
-
-From `kol-fxr/src/editor/mobile/screens/DevMobile.jsx`:
-
-```jsx
-<PhoneNav items={TABS} currentPath="/home" onNavigate={noop} />
+<PhoneNav items={places()} currentPath={FRONT} onNavigate={go} />
 ```
 
 From `kol-fxr/src/editor/KolboxView.jsx`:
 
 ```jsx
-<PhoneNav path={path} shown={shown} />
+<PhoneNav shown={shown} />
 ```

@@ -78,7 +78,7 @@ class Guard extends ReactComponent {
   }
 }
 
-function Page() {
+function Page({ chooser }) {
   const { frame, page } = useParams()
   const { hash } = useLocation()
   const f = frameOf(frame)
@@ -99,11 +99,11 @@ function Page() {
   if (page?.startsWith('~')) { const g = f?.groups.find((x) => x.id === page.slice(1)); return <Navigate to={g ? `/${frame}/${g.pages[0]}` : first(FRAMES[0])} replace /> }
   if (!f?.pages.includes(page)) return <Navigate to={f ? first(f) : first(FRAMES[0])} replace />
   const { name, entry } = shown
-  if (!entry) return <div className="min-h-dvh"><Chooser /></div>
+  if (!entry) return <div className="min-h-dvh">{chooser && <Chooser />}</div>
   const { Component, note } = entry
   return (
     <>
-      <Chooser />
+      {chooser && <Chooser />}
       <Guard name={name}>
       <div data-layouts-page={name} data-frame={f.name}>
         {Component ? <Component /> : <p className="kol-sans-body-02 text-meta max-w-prose p-8">{note}</p>}
@@ -184,9 +184,9 @@ function Root() {
   return <Frame />
 }
 
-export default function App() {
+export default function App({ base = import.meta.env.BASE_URL.replace(/\/$/, ''), chooser = true }) {
   return (
-    <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '')}>
+    <BrowserRouter basename={base}>
       <Routes>
         <Route path="/site/hub/*" element={folded(SiteHub)} />
         <Route path="/app/studio/*" element={folded(StudioHub)} />
@@ -200,8 +200,8 @@ export default function App() {
         <Route path="/tools/growth/*" element={folded(GrowthTool)} />
         <Route path="/tools/catalog" element={folded(CatalogTool)} />
         <Route path="/:frame" element={<Root />}>
-          <Route path=":page" element={<Page />} />
-          <Route index element={<Page />} />
+          <Route path=":page" element={<Page chooser={chooser} />} />
+          <Route index element={<Page chooser={chooser} />} />
         </Route>
         <Route path="*" element={<Navigate to={first(FRAMES[0])} replace />} />
       </Routes>

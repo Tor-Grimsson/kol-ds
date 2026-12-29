@@ -23,7 +23,7 @@ export default function PhoneCatalog({ rows, title, onPicked, onClose, backLabel
       className={`flex min-h-(--kol-phone-row) w-full shrink-0 items-center gap-3 text-left text-(length:--kol-phone-text-1) leading-(--kol-phone-text-1-lh) outline-none active:opacity-70 ${r.active ? '[font-weight:var(--kol-phone-weight-strong)] text-accent-primary' : '[font-weight:var(--kol-phone-weight)] text-surface-on-primary'}`}>
       {r.icon && <Icon name={r.icon} size={20} />}
       <span className="min-w-0 flex-1 truncate">{r.label}</span>
-      {!back && !section && (r.sub?.length > 0 || r.page) && <Icon name="chevron-right" />}
+      {!back && !section && (r.sub?.length > 0 || r.page) && <Icon name="chevron-right" size={12} className="kol-chevron kol-rail-chevron text-oq-64" />}
     </button>
   )
   return (
@@ -31,7 +31,7 @@ export default function PhoneCatalog({ rows, title, onPicked, onClose, backLabel
       <div className="sticky top-0 z-1 flex touch-none flex-col gap-1 bg-surface-secondary pt-1" data-catalog-head>
         <div className="flex h-(--kol-ctl) items-center justify-between">
           <span className="text-(length:--kol-phone-title) leading-(--kol-phone-title-lh) [font-weight:var(--kol-phone-weight-strong)] text-surface-on-primary">{section ? section.label : title}</span>
-          {onClose && <Button variant="ghost" onClick={onClose}>{closeLabel}</Button>}
+          {onClose && <Button variant="ghost" className="-mr-(--kol-btn-pad)" onClick={onClose}>{closeLabel}</Button>}
         </div>
         {section && row({ key: 'back', icon: 'arrow-left', label: backLabel }, () => setOpen(null), true)}
       </div>

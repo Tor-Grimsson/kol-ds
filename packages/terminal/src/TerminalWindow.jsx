@@ -7,21 +7,25 @@ import { DEFAULT_THEME } from './themes.js'
 const ROWS = { s: 22, m: 32, l: 42 }
 const NAMES = { s: 'Small', m: 'Medium', l: 'Large' }
 const INKS = ['ground', 'ink', 'dim', 'red', 'green', 'yellow', 'blue', 'purple', 'cyan', 'black']
-const LINE = 18
+const LINE = 18 / 13
 
 /**
- * TerminalWindow: A terminal program running on the page, in a window with its name, stop and run, and three sizes.
+ * TerminalWindow: A terminal program running on the page. It stands in a window with its name, stop and run, and three sizes.
  *
  * The program is the one a terminal runs (`@kolkrabbi/kol-terminal/run`): it draws frames of text and answers keys. It starts
  * when the window is scrolled into view, pauses when it leaves, and takes keys only while the window has the focus:
  * a click gives it, Ctrl+] or a click outside gives the keys back to the page.
  *
+ * `frameless` is the program alone, filling the box it is put in: no head, no sizes, no line round it. With no Run to press
+ * again, a program that asks to quit stays on.
+ *
  * @param {object}   program             `{ title, about, keys, start({ cols, rows, draw, exit }) }`; make it outside the component or in a `useMemo`, a new object starts again
  * @param {'s'|'m'|'l'} [size='m']       the size it opens at: more columns and rows, the letters the same
+ * @param {boolean}  [frameless=false]   the program alone, as wide and as high as its box
  * @param {string}   [theme='kol']       one of `THEMES`
  * @param {string}   [className]         extra classes on the window
  */
-export function TerminalWindow({ program, size: first = 'm', theme = DEFAULT_THEME, className = '' }) {
+export function TerminalWindow({ program, size: first = 'm', frameless = false, theme = DEFAULT_THEME, className = '' }) {
   const hint = useId()
   const stage = useRef(null)
   const canvas = useRef(null)
@@ -51,8 +55,8 @@ export function TerminalWindow({ program, size: first = 'm', theme = DEFAULT_THE
     const ctx = cv.getContext('2d')
     const px = parseFloat(fontSize) * dpr
     ctx.font = `400 ${px}px ${fontFamily}`
-    const w = Math.max(1, Math.round(ctx.measureText('0').width)), h = Math.round(LINE * dpr)
-    const cols = Math.max(20, Math.floor((box.clientWidth * dpr) / w)), rows = ROWS[size]
+    const w = Math.max(1, Math.round(ctx.measureText('0').width)), h = Math.round(Math.round(parseFloat(fontSize) * LINE) * dpr)
+    const cols = Math.max(20, Math.floor((box.clientWidth * dpr) / w)), rows = frameless ? Math.max(4, Math.floor((box.clientHeight * dpr) / h)) : ROWS[size]
     const was = grid.current
     grid.current = { cols, rows, w, h, line: Math.max(1, Math.round(dpr)), size: px, family: fontFamily }
     if (cv.width !== cols * w || cv.height !== rows * h) {
@@ -63,7 +67,7 @@ export function TerminalWindow({ program, size: first = 'm', theme = DEFAULT_THE
     }
     if (was && (was.cols !== cols || was.rows !== rows)) app.current?.resize?.(cols, rows)
     redraw()
-  }, [size, redraw])
+  }, [size, frameless, redraw])
 
   useLayoutEffect(() => {
     measure()
@@ -91,7 +95,7 @@ export function TerminalWindow({ program, size: first = 'm', theme = DEFAULT_THE
     if (!seen || run < 0) return undefined
     let mine = null, over = false
     const end = (code = 0, e = null) => {
-      if (over) return
+      if (over || (frameless && !e)) return
       over = true
       mine?.stop?.()
       app.current = null
@@ -113,7 +117,7 @@ export function TerminalWindow({ program, size: first = 'm', theme = DEFAULT_THE
       else app.current = mine
     } catch (e) { end(1, e) }
     return () => { if (!over) { over = true; mine?.stop?.(); app.current = null } }
-  }, [program, seen, run, redraw])
+  }, [program, seen, run, frameless, redraw])
 
   const send = (key) => { try { app.current?.key?.(key) } catch (e) { stop(e) } }
   const stop = (e) => {
@@ -127,8 +131,8 @@ export function TerminalWindow({ program, size: first = 'm', theme = DEFAULT_THE
   const running = state === 'running'
 
   return (
-    <section className={`kol-terminal kol-terminal-window ${className}`.trim()} data-variant="window" data-open="true" data-size={size} data-held={held} data-terminal-theme={theme} aria-label={`${program.title}, running in a terminal`}>
-      <header className="kol-terminal-head">
+    <section className={`kol-terminal kol-terminal-window ${className}`.trim()} data-variant="window" data-frameless={frameless} data-open="true" data-size={size} data-held={held} data-terminal-theme={theme} aria-label={`${program.title}, running in a terminal`}>
+      {!frameless && <header className="kol-terminal-head">
         <p className="kol-terminal-window-name">
           <b>{program.title}</b>
           <span className="kol-terminal-dim" role="status">{error || (running ? 'Running' : state === 'stopped' ? 'Stopped' : '')}</span>
@@ -141,7 +145,7 @@ export function TerminalWindow({ program, size: first = 'm', theme = DEFAULT_THE
             <button key={s} type="button" data-on={size === s} aria-pressed={size === s} aria-label={NAMES[s]} onClick={() => setSize(s)}>{s.toUpperCase()}</button>
           ))}
         </div>
-      </header>
+      </header>}
       <div
         ref={stage}
         className="kol-terminal-window-stage"
@@ -191,6 +195,7 @@ export function TerminalWindow({ program, size: first = 'm', theme = DEFAULT_THE
             else for (const key of keysOf(text)) send(key)
           }}
         />
+        {frameless && <p className="kol-terminal-window-aside" role="status" data-on={held || !!error} data-error={!!error}><span id={hint}>{error || 'Ctrl+] leaves'}</span></p>}
         <span ref={inks} aria-hidden="true" hidden>{INKS.map((name) => <i key={name} data-ink={name} />)}</span>
       </div>
       {program.keys?.some((k) => k.touch) && (

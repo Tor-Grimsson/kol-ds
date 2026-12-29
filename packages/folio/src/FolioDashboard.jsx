@@ -1,5 +1,6 @@
 import { createElement, isValidElement, useState } from 'react'
-import { Button, Card, Menu, MenuTrigger, Progress, RailHeader, Schedule, StatusBar, TabsRow, Tag } from '@kolkrabbi/kol-component'
+import { Button, Card, Menu, MenuTrigger, Progress, RailHeader, Schedule, StatusBar, TabsRow, Tag, useMobile } from '@kolkrabbi/kol-component'
+import { PhoneChips } from '@kolkrabbi/kol-shell'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import { KanbanColumn, TaskCard, DashboardWall } from '@kolkrabbi/kol-dashboards'
 
@@ -8,6 +9,8 @@ const TABS = [
   { value: 'projects', label: 'Projects', icon: 'folder' },
   { value: 'calendar', label: 'Calendar', icon: 'calendar' },
 ]
+
+const WALL = 'mobile:bg-transparent! mobile:[&_.kol-dash-wall-grid]:px-(--kol-phone-margin)! mobile:[&_.kol-dash-wall-foot>section+section]:mt-8'
 
 const menuRows = (items) => items.map(({ onPress, sub, ...row }) => ({ ...row, items: sub?.length ? menuRows(sub) : undefined, onClick: onPress }))
 const words = (x) => (Array.isArray(x) ? x.join('  /  ') : x)
@@ -37,6 +40,9 @@ const toDate = (d) => (d instanceof Date ? d : new Date(d ?? Date.now()))
  *   `onAdd`, `onEdit`, `onMove` and `onRemove` take `(kind, next, prev)`, the item as it becomes; an event takes `end`,
  *   a task `source`; `pulse`, `projects`, `late`, `signedOut`, `onSignIn`, `working`, `done`, `wallMode`,
  *   `onWallMode` and `now` are DashboardWall's
+ *
+ * On mobile the tabs are a row of pills over the board, the wall's pages too, and the lanes stand in one column. The wall
+ * stands on the page's own ground with the 16 margin, and 32 over Projects.
  */
 export default function FolioDashboard({
   name, status, menuItems, lanes = [], onToggle, project, week, today, onWeek, events = [], running = [],
@@ -49,31 +55,35 @@ export default function FolioDashboard({
   const pickTab = (v) => { if (tab === undefined) setOwnTab(v); onTab?.(v) }
   const goWeek = (d) => { if (week === undefined) setOwnWeek(d); onWeek?.(d) }
   const host = tabs.find((t) => t.value === current)?.element
-  const cols = `repeat(${Math.max(lanes.length, 1)}, minmax(0, 1fr))${project ? ' 320px' : ''}`
+  const phone = useMobile()
+  const chips = (flush) => phone && tabs.length > 1 && <PhoneChips ariaLabel="Dashboard pages" chips={tabs.map(({ value, label }) => ({ value, label }))} value={current} onChange={pickTab} flush={flush} />
+  const cols = phone ? 'minmax(0, 1fr)' : `repeat(${Math.max(lanes.length, 1)}, minmax(0, 1fr))${project ? ' 320px' : ''}`
+
+  const heading = menuItems?.length > 0 ? (
+    <Menu offset={8} minWidth={220} items={[{ heading: name }, ...menuRows(menuItems)]}
+      trigger={({ open, props }) => <MenuTrigger open={open} iconRight="chevron-down" aria-haspopup="menu" {...props}>{name}</MenuTrigger>} />
+  ) : name
+  const saved = status?.label && (
+    <span className="inline-flex items-center gap-1">{status.icon && <IconLoader name={status.icon} size={16} />}{status.label}</span>
+  )
 
   if (wall && host == null) {
-    return (
-      <DashboardWall {...wallProps} lanes={lanes} events={events} status={status} onToggle={onToggle} className={className}
+    const board = (
+      <DashboardWall {...wallProps} lanes={lanes} events={events} status={status} onToggle={onToggle} className={`${WALL} ${className}`.trim()}
         pages={tabs.filter((t) => t.element).map(({ value, label }) => ({ value, label }))} onPage={pickTab} />
     )
+    return phone ? <>{chips(false)}<div data-density="desk" className="[&_.kol-dash-wall-grid]:[--u:8px]!">{board}</div></> : board
   }
 
   return (
-    <div className={`flex flex-col gap-6 p-6 ${className}`.trim()} data-workbox-board>
-      <div className="flex h-16 items-center gap-4">
-        {name != null && (
-          <RailHeader
-            title={menuItems?.length > 0 ? (
-              <Menu offset={8} minWidth={220} items={[{ heading: name }, ...menuRows(menuItems)]}
-                trigger={({ open, props }) => <MenuTrigger open={open} iconRight="chevron-down" aria-haspopup="menu" {...props}>{name}</MenuTrigger>} />
-            ) : name}
-            subtitle={status?.label && (
-              <span className="inline-flex items-center gap-1">{status.icon && <IconLoader name={status.icon} size={16} />}{status.label}</span>
-            )}
-          />
-        )}
+    <div className={`flex flex-col gap-6 p-6 mobile:gap-4 mobile:px-(--kol-phone-margin) mobile:py-0 ${className}`.trim()} data-workbox-board>
+      {chips(true)}
+      <div className="flex h-16 items-center gap-4 mobile:h-auto">
+        {name != null && (phone
+          ? <div className="flex min-w-0 flex-col gap-0.5"><span className="kol-ui-title truncate">{heading}</span>{saved && <span className="kol-ui-help text-oq-64">{saved}</span>}</div>
+          : <RailHeader title={heading} subtitle={saved} />)}
         <div className="flex min-w-0 flex-1 justify-center">
-          <TabsRow tabs={tabs.map(({ element, ...t }) => t)} value={current} onChange={pickTab} />
+          {!phone && <TabsRow tabs={tabs.map(({ element, ...t }) => t)} value={current} onChange={pickTab} />}
         </div>
         {action && <Button size="md" iconLeft={action.icon ?? 'plus'} onClick={action.onPress}>{action.label}</Button>}
       </div>

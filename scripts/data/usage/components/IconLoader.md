@@ -4,10 +4,10 @@
 - **Category:** flat
 - **Family:** Core
 - **Tags:** `family/core` `used-by/kol-branding` `used-by/kol-chess` `used-by/kol-foundry` `used-by/kol-fxr` `used-by/kol-mirror` `used-by/kol-monitor` `used-by/kol-website`
-- **Real-world usages found:** 100 across 48 files in 7 apps
-- **Weighted inbound:** 159★ across 48 edges: 2×5★ · 11×4★ · 35×3★
+- **Real-world usages found:** 102 across 50 files in 7 apps
+- **Weighted inbound:** 165★ across 50 edges: 2×5★ · 11×4★ · 37×3★
 - **Used in:** kol-branding, kol-chess, kol-foundry, kol-fxr, kol-mirror, kol-monitor, kol-website
-- **Drawn by:** Accordion, AccordionPanel, Alert, AppItemMenuProvider, Avatar, AvatarGroup, Badge, Breadcrumb, ButtonBase, ButtonGrip, CatalogSearch, CodeBlock and 126 more, which reach kol-hq
+- **Drawn by:** Accordion, AccordionPanel, Alert, AppItemMenuProvider, Avatar, AvatarGroup, Badge, Breadcrumb, ButtonBase, ButtonGrip, CatalogSearch, CodeBlock and 118 more, which reach kol-hq
 
 ## Who depends on this
 
@@ -27,7 +27,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 4 | 3 | `kol-fxr/src/fx/FxScreen.jsx` |
 | 4 | 3 | `kol-website/apps/web/src/components/sections/foundry/TypefacePageNextKol.jsx` |
 | 4 | 3 | `kol-website/apps/web/src/components/ui/ImageLightbox.jsx` |
-| … | | _36 more_ |
+| … | | _38 more_ |
 
 ## Import
 

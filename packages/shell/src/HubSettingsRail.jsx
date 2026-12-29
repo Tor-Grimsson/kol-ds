@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import ThemeToggle from '@kolkrabbi/kol-framework/src/ThemeToggle.jsx'
 import { useTheme } from '@kolkrabbi/kol-framework/src/theme.js'
-import { Button, LabeledControlSection, ModalDialog, RailFoot, SettingsFooter, SettingsPanel, SettingsSections, TabsRow, Tooltip } from '@kolkrabbi/kol-component'
+import { Button, LabeledControlSection, ModalDialog, RailFoot, SettingsFooter, SettingsPanel, SettingsSections, TabsRow, Tooltip, useMobile } from '@kolkrabbi/kol-component'
+import { PhoneWindowRail } from './PhoneScreen.jsx'
 import { COLORS_OPTIONS, STYLE_OPTIONS, resetColors, resetStyle, useColors, useStyle } from './style.js'
 import SettingsLinks, { SettingsColophon } from './SettingsLinks.jsx'
 import About from './About.jsx'
@@ -32,7 +33,8 @@ import About from './About.jsx'
  * @param {'rail'|'window'} frame  `rail` (default) the right rail; `window` kol-fxr's settings window, the same tabs and
  *                               rows in a centred `ModalDialog`: the tabs a full-width track under the title, one height
  *                               for every tab so a tab never moves the window, the reset a key in the foot
- *                               (plan-2026-12-08-ds-owns-the-ui 2.1)
+ *                               (plan-2026-12-08-ds-owns-the-ui 2.1). On mobile the window is a page in the rail:
+ *                               the same tabs and rows, then the foot's keys under them
  * @param {Object|false} display  the window's Display section, which the app does not build (2.2): Mode (dark, light,
  *                               system), Style (Classic, Kolbox) and Colours (As the style, Classic, Kolbox). `{ style: false }`
  *                               leaves Style out and `{ colors: false }` Colours; `{ mode, onMode, modes }`, `{ style, onStyle }`
@@ -92,6 +94,7 @@ export default function HubSettingsRail({ open, onClose, title = 'Settings', sec
     return () => window.removeEventListener('keydown', onKey)
   }, [owns])
   const window_ = frame === 'window'
+  const phone = useMobile()
   const [ownTab, setOwnTab] = useState('settings')
   const theme = useTheme()
   const [ownStyle, setOwnStyle] = useStyle(display?.styleDefault)
@@ -140,6 +143,18 @@ export default function HubSettingsRail({ open, onClose, title = 'Settings', sec
     : tab === 'settings'
       ? (sections?.length > 0 && <SettingsSections sections={sections} divided />)
       : railTabs.find((x) => x.value === tab)?.named?.draw({ app, shortcuts })
+
+  if (window_ && phone) return open ? (
+    <PhoneWindowRail title={title} onClose={onClose} flush>
+      {tabs.length > 1 && <div className="px-(--kol-phone-margin) pb-4"><TabsRow variant="track" tabs={tabs.map((t) => ({ value: t.id, label: t.label }))} value={tab} onChange={setTab} className="w-full [&>button]:flex-1" ariaLabel="Settings tabs" /></div>}
+      <div className={tab === 'settings' || tab === 'account' ? '' : 'px-(--kol-phone-margin)'} data-settings-window={tab}>{body}</div>
+      <div className="flex items-center gap-2 px-(--kol-phone-margin) pt-6">
+        {tab === 'account' && account?.footer && <Button className="flex-1" onClick={account.footer.onPress}>{account.footer.label}</Button>}
+        {foot}
+        <Button iconOnly="refresh" aria-label="Reset to defaults" onClick={reset} className="ml-auto" />
+      </div>
+    </PhoneWindowRail>
+  ) : null
 
   if (window_) return (
     <ModalDialog

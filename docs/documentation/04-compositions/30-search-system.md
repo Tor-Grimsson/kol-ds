@@ -3,7 +3,7 @@ title: Search system
 type: reference
 status: active
 created: 2026-12-15
-updated: 2026-12-28
+updated: 2026-12-29
 description: One search, and every place it shows
 aliases:
   - search
@@ -139,7 +139,7 @@ Each has a case at `/app/search` in `apps/layouts`.
 | More than the server sent | The count reads with a plus |
 | An old or wrong address | What it does not know is ignored |
 | One type | No tabs, a plain count |
-| A phone | The rail stands over the page; a new search scrolls to its results |
+| A phone | The rail opens from the foot, ⌘K's window is a full page, the results' table takes the phone's text; a new search scrolls to its results |
 
 ## Users
 

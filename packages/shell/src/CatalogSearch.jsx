@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { Button, ContentCard, MenuDropdown, Menu, MenuFilter, Table, TabsRow, Tooltip } from '@kolkrabbi/kol-component'
+import { Button, ContentCard, MOBILE_QUERY, MenuDropdown, Menu, MenuFilter, Table, TabsRow, Tooltip, useMobile } from '@kolkrabbi/kol-component'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import CatalogGrid from './CatalogGrid.jsx'
 import { BrowseControls } from './BrowseControls.jsx'
@@ -13,6 +13,8 @@ import { BrowseControls } from './BrowseControls.jsx'
  *
  *   const s = useSearch(model, …)
  *   <CatalogSearch {...s.results} card={(item) => <ContentCard file={…} />} columns={COLUMNS} rowHref={(item) => item.href} />
+ *
+ * On mobile it takes the phone's text and touch sizes on its own (`data-density="phone"`).
  *
  * Everything but these comes from `useSearch`:
  * @param {Function}  [card]      `(item, hit) => node`, a result on the grid (default a record ContentCard)
@@ -85,6 +87,7 @@ export default function CatalogSearch({
   card = (item) => <ContentCard file={{ id: item.id, name: item.title, icon: item.icon }} meta={<span>{item.description ?? item.date}</span>} onOpen={() => onOpen?.(item)} />,
   columns = DEFAULT_COLUMNS, rowHref, linkComponent, onOpen, listing, related = [], relatedLabel = 'Related', defaultView = 'grid', stacked = false, foldFilters = false, flow = false, className = '',
 }) {
+  const phone = useMobile()
   const head = useRef(null)
   const [room, setRoom] = useState(filters.length)
   const [drawn, setDrawn] = useState(PAGE)
@@ -92,7 +95,7 @@ export default function CatalogSearch({
   const key = [query, tab, sort, dir, scopeLabel, filters.map((f) => f.value).join('|')].join('\n')
   useEffect(() => { setDrawn(PAGE) }, [key])
   useEffect(() => {
-    if (!flow && (query || scopeLabel) && window.matchMedia('(max-width: 767px)').matches) head.current?.parentElement.scrollIntoView({ block: 'start' })
+    if (!flow && (query || scopeLabel) && window.matchMedia(MOBILE_QUERY).matches) head.current?.parentElement.scrollIntoView({ block: 'start' })
   }, [query, scopeLabel, flow])
   useEffect(() => {
     if (drawn >= items.length) return undefined
@@ -125,12 +128,12 @@ export default function CatalogSearch({
 
   const now = sorts.find((s) => s.value === sort) ?? sorts[0]
   const slice = items.slice(0, drawn)
-  const pad = flow ? '' : 'px-[34px] max-md:px-4'
+  const pad = flow ? '' : 'px-[34px] mobile:px-4'
   const cols = Array.isArray(columns) ? columns : columns[tab] ?? DEFAULT_COLUMNS
   const none = !items.length
   const said = query ? `Nothing here matches “${query}”.` : 'Nothing here.'
   return (
-    <section aria-label="Search results" aria-busy={status === 'loading' || undefined} className={`flex flex-col ${flow ? '' : 'min-h-0 flex-1 max-md:flex-none'} ${className}`.trim()} data-catalog-search>
+    <section aria-label="Search results" aria-busy={status === 'loading' || undefined} className={`flex flex-col ${flow ? '' : 'min-h-0 flex-1 mobile:flex-none'} ${className}`.trim()} data-density={phone ? 'phone' : undefined} data-catalog-search>
       {(scopeLabel || related.length > 0) && (
         <div className={`flex shrink-0 flex-col gap-3 pt-5 ${pad}`}>
           {scopeLabel && (
@@ -147,14 +150,14 @@ export default function CatalogSearch({
           )}
         </div>
       )}
-      <div ref={head} className={`${flow ? '' : 'mt-5'} flex shrink-0 items-center gap-x-4 gap-y-2 max-md:flex-wrap ${pad}`} data-search-head>
-        <div className="min-w-0 flex-1 max-md:basis-full">
+      <div ref={head} className={`${flow ? '' : 'mt-5'} flex shrink-0 items-center gap-x-4 gap-y-2 mobile:flex-wrap ${pad}`} data-search-head>
+        <div className="min-w-0 flex-1 mobile:basis-full">
           {tabs.length > 1
             ? <TabsRow variant="chip" size="xs" ariaLabel="Results" value={tab} onChange={onTab}
                 tabs={tabs.map((t) => ({ id: t.id, ariaLabel: `${t.label}, ${t.count}${t.more ? ' or more' : ''}`, label: <span className={t.count ? '' : 'opacity-50'}>{t.label} ({t.count}{t.more ? '+' : ''})</span> }))} />
             : <span className="kol-ui-help text-oq-64" role="status">{`${tabs[0]?.count ?? items.length}${tabs[0]?.more ? '+' : ''} ${(tabs[0]?.count ?? items.length) === 1 ? 'result' : 'results'}`}</span>}
         </div>
-        <div className="flex min-w-0 shrink-0 items-center gap-2 max-md:flex-wrap">
+        <div className="flex min-w-0 shrink-0 items-center gap-2 mobile:flex-wrap">
           {filters.length > 0 && <Filters filters={filters} room={foldFilters ? 0 : room} onClear={onClearFilters} />}
           <BrowseControls view={shownView} onView={listing ? undefined : onView}
             sort={sorts.length > 1 ? {
@@ -178,11 +181,11 @@ export default function CatalogSearch({
         </div>
       )}
       {!none && (
-        <div className={`${flow ? 'pt-6' : 'flex min-h-0 flex-1 flex-col max-md:flex-none'} transition-opacity ${status === 'loading' ? 'opacity-50' : ''}`} data-search-listing>
+        <div className={`${flow ? 'pt-6' : 'flex min-h-0 flex-1 flex-col mobile:flex-none'} transition-opacity ${status === 'loading' ? 'opacity-50' : ''}`} data-search-listing>
           {listing ? listing(slice, hits.slice(0, drawn))
             : shownView === 'grid'
               ? <CatalogGrid browser stacked={stacked}>{slice.map((item, i) => <div key={item.id}>{card(item, hits[i])}</div>)}</CatalogGrid>
-              : <Table variant="list" linkComponent={linkComponent} rows={slice} rowHref={rowHref} onOpen={onOpen} columns={cols} sort={sort} dir={dir} onSort={(id) => onSort(id)} className="px-[34px] max-md:px-4" />}
+              : <Table variant="list" linkComponent={linkComponent} rows={slice} rowHref={rowHref} onOpen={onOpen} columns={cols} sort={sort} dir={dir} onSort={(id) => onSort(id)} className={`px-[34px] ${flow ? 'mobile:px-0' : 'mobile:px-4'}`} />}
         </div>
       )}
     </section>

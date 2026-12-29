@@ -1,6 +1,9 @@
 import { useState } from 'react'
+import Button from '../atoms/Button.jsx'
+import useMobile from '../hooks/useMobile.js'
 import { ModalDialog } from '../molecules/Modal.jsx'
 import { Steps, THIN_SCROLL } from '../molecules/Steps.jsx'
+import Rail from './Rail.jsx'
 
 export { Steps, THIN_SCROLL }
 
@@ -11,9 +14,21 @@ const dockAt = (rows = []) => {
   return { right: rail.getBoundingClientRect().left - 8, y: (row ?? rail).getBoundingClientRect().top }
 }
 
-export default function WindowFrame({ movable, title, kind, actions, footer, steps = [], step, onStep, params, aside, onClose, bodyKey, dataWindow, tool, dock, wide = false, children, ...modal }) {
+function WindowRail({ title, onClose, dataWindow, children }) {
+  return (
+    <Rail open side="bottom" grabber onClose={onClose} header={title} backdrop="dim" edge={false} shadow={false}
+      className="[&>header]:gap-3! mobile:md:[&_[data-rail-grabber]]:invisible rounded-t-[16px]! mobile:md:left-auto! mobile:md:h-full mobile:md:w-[360px] mobile:md:rounded-none!">
+      <Button variant="ghost" iconOnly="close" iconSize={20} aria-label="Close" className="absolute! top-[14px] left-1" onClick={onClose} />
+      <div data-density="phone" data-window={dataWindow} className="flex flex-col gap-4 px-(--kol-phone-margin) pt-6 pb-[max(16px,var(--kol-safe-bottom))]">{children}</div>
+    </Rail>
+  )
+}
+
+export default function WindowFrame({ movable, title, kind, actions, footer, steps = [], step, onStep, params, aside, onClose, bodyKey, dataWindow, tool, dock, wide = false, phone, children, ...modal }) {
+  const mobile = useMobile()
   const listed = steps.length > 0
   const [place] = useState(() => (dock ? dockAt(dock) : undefined))
+  if (mobile && phone) return <WindowRail title={title} onClose={onClose} dataWindow={dataWindow}>{phone}</WindowRail>
   return (
     <ModalDialog
       open

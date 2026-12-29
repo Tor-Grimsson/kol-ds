@@ -32,8 +32,8 @@ Same consumer contract as every KOL package, raw `.jsx` source, so:
 | `ContentFilters` | The catalog organism: chips, expanding pill search, view/layout strips, render-prop |
 | `TabStrip` | The flat text-tab idiom (view modes, settings tabs) |
 | `GridCard` | A4 card + `list` row + monitor's `expanded` 2×2; preview fits via `.kol-shell-card-preview--*` |
-| `ReaderPage` | A document as a reading page: a left rail slot, the reading column, the right rail. `top` is a bar over the text column only, so the right rail runs the page's full height beside it; `railHeader` is that rail's head |
-| `DocsArticle` | An app's written page, whole: the rail of pages and chapters, the breadcrumb, the text, On this page. A row of `pages` with `pages` of its own is a folder. `actions` stands at the right of On this page's head, and in the top bar with no chapters or under 1024 |
+| `ReaderPage` | A document as a reading page: a left rail slot, the reading column, On this page beside it. `top` is a bar over both. `aside` with no `toc` is a right rail the page's full height |
+| `DocsArticle` | An app's written page, whole: the rail of pages and chapters, the breadcrumb, the text, On this page. A row of `pages` with `pages` of its own is a folder. `actions` stands at the right of the top bar. Its text is `MarkdownBody variant="docs"` |
 | `CatalogSearch` | The results of a search: tabs, filters, order, grid or list. `{...useSearch(model).results}` from kol-component, inside a `CatalogFrame` |
 | `SettingsScaffold` / `SettingsSection` / `LabelRow` | The settings idiom: tabs feed the header; 160px label rows |
 | `WalkthroughPanel` | Centred stepped intro card; steps/illustrations/actions are content |

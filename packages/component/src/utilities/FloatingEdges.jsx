@@ -1,5 +1,5 @@
 /**
- * FloatingEdges: The edges and corners you drag to resize, with nothing drawn. It goes in a part that floats, with
+ * FloatingEdges: Invisible edges and corners that resize a window. It goes in a part that floats, with
  * `useFloating`'s `edges`: `<FloatingEdges {...edges} />`. The part it stands in needs a position of its own.
  *
  * @param {Function} onResize  `(event, handle) => void`, the press that starts the resize

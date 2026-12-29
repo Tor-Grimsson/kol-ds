@@ -30,7 +30,7 @@ function TypeRuler({ font }) {
 }
 
 export default function TypeScreenChrome({ rulers = true,
-  projectName = '', projectMenuOpen = false, onProjectMenu, projectMenuRef, place, savedAgo = null, saveFailed = false,
+  projectName = '', onRename, projectMenuOpen = false, onProjectMenu, projectMenuRef, place, savedAgo = null, saveFailed = false,
   left = true, onLeft, right = true, leftBar, rightRail, rightTop = (row) => row, tuning = false, tuneRail, code, railTokens = RAIL_TOKENS,
   tabs = [], tab, onTab, onCloseTab, onNewTab, onMoveTab,
   inFont = false, inMotion = false, propTab = 'design', onPropTab,
@@ -44,7 +44,7 @@ export default function TypeScreenChrome({ rulers = true,
       title={(
         <span ref={projectMenuRef} className="-my-px -ml-1.5 flex min-w-0 max-w-[calc(100%+0.375rem)]">
           <ButtonSplit variant="ghost" menuLabel="Project menu" aria-expanded={projectMenuOpen}
-            onClick={onProjectMenu} onMenu={onProjectMenu}
+            onClick={onProjectMenu} onMenu={onProjectMenu} onRename={onRename} renameValue={onRename && projectName}
             className={`min-w-0 [&>button]:px-[5px]! [&>button:first-child]:min-w-0 ${projectMenuOpen ? 'is-open' : ''}`}>
             <span className="truncate">{projectName}</span>
           </ButtonSplit>

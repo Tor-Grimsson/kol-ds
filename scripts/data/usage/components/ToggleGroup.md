@@ -4,8 +4,8 @@
 - **Category:** molecules
 - **Family:** none
 - **Tags:** `used-by/kol-branding` `used-by/kol-chess` `used-by/kol-fxr` `used-by/kol-website`
-- **Real-world usages found:** 53 across 42 files in 4 apps
-- **Weighted inbound:** 129★ across 42 edges: 3×4★ · 39×3★
+- **Real-world usages found:** 52 across 41 files in 4 apps
+- **Weighted inbound:** 126★ across 41 edges: 3×4★ · 38×3★
 - **Used in:** kol-branding, kol-chess, kol-fxr, kol-website
 - **Drawn by:** Bezier, BrowseBar, BrowseControls, ButtonGroup, DocumentEditor, EditBar, EndPointSelect, EnvelopeGenerator, EnvelopeModeToggle, FontBar, HubSettings, MediaInspector and 13 more, which reach kol-foundry, kol-hq, kol-mirror, kol-monitor
 
@@ -27,7 +27,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 3 | 1 | `kol-branding/apps/brand/src/studiolab/components/backgrounds/generator-controls.jsx` |
 | 3 | 1 | `kol-branding/apps/brand/src/studiolab/components/brand/brand-preview.jsx` |
 | 3 | 1 | `kol-branding/apps/brand/src/studiolab/components/canvas/svg-preview-canvas.jsx` |
-| … | | _30 more_ |
+| … | | _29 more_ |
 
 ## Import
 

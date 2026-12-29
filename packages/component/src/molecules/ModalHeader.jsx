@@ -60,7 +60,7 @@ export default function ModalHeader(props) {
   }
   const cls = `${ROW} ${className}`.trim()
   const lead = avatar != null
-    ? (typeof avatar === 'string' ? <Avatar {...(isSrc(avatar) ? { src: avatar } : { initial: avatar })} alt="" size="xs" /> : avatar)
+    ? (typeof avatar === 'string' ? <Avatar {...(isSrc(avatar) ? { src: avatar } : { initial: avatar })} alt="" size="24" /> : avatar)
     : icon && <IconLoader name={icon} size={22} />
   const body = <>{lead}{actions ? <span className="flex-1 text-left">{title}</span> : title}{actions && <span className="ml-auto flex shrink-0 items-center pointer-events-auto">{actions}</span>}</>
   if (onClick) return <Button variant="ghost" size="md" className={cls} onClick={onClick}>{body}</Button>

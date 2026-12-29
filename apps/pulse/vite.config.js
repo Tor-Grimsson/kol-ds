@@ -16,9 +16,11 @@ const ownRobots = {
 export default defineConfig({
   plugins: [react(), tailwindcss(), ownRobots],
   publicDir: '../../public',
-  resolve: { dedupe: ['react', 'react-dom'] },
+  resolve: {
+    dedupe: ['react', 'react-dom'],
+  },
   // KOL ships raw source that updates often: never pre-bundle it
-  optimizeDeps: { exclude: ['@kolkrabbi/kol-theme', '@kolkrabbi/kol-terminal', '@kolkrabbi/kol-pulse'] },
+  optimizeDeps: { exclude: ['@kolkrabbi/kol-component', '@kolkrabbi/kol-icons', '@kolkrabbi/kol-theme', '@kolkrabbi/kol-terminal', '@kolkrabbi/kol-pulse', '@kolkrabbi/kol-shell'] },
   server: {
     // Listen on the LAN so a phone on the same wifi opens it
     host: true,

@@ -3,7 +3,7 @@ title: Database system
 type: reference
 status: active
 created: 2026-12-25
-updated: 2026-12-28
+updated: 2026-12-29
 description: A database viewer over a host's own engine
 aliases:
   - database viewer
@@ -91,4 +91,4 @@ The field over the result keeps its rows; `/` focuses it and Escape clears it. I
 | App | Frame |
 |---|---|
 | chess, `kol-chess/docs/documentation/05-app/05-database.md` | `DatabaseScreen`, over its games |
-| The showcase, on Blocks | `DatabaseScreen`, over two small made-up tables |
+| The showcase, on Products | `DatabaseScreen`, over two small made-up tables |

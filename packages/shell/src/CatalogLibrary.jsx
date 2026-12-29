@@ -7,7 +7,7 @@ import { BrowseControls } from './BrowseControls.jsx'
 /**
  * CatalogLibrary: A catalog's Library list. a catalog's Library list, the body of a `CatalogFrame` under the top bar, from kol-fxr's
  * `editor/pages/Library.jsx` (kol-ds-ui plan-2026-12-09-fxr-forks-home 3.13): the head (`title`, the `subtitle` beside
- * it, the `tabs` at the right; under 768 the strip scrolls sideways), the 48 bar (the tab's `label`, the filter toggle,
+ * it, the `tabs` at the right; on mobile the strip scrolls sideways), the 48 bar (the tab's `label`, the filter toggle,
  * Search, the `count`, grid or list), the group chips while the filters are on, then the `cards` on the grid or the
  * host's `list`. A tab press closes the search. The listing's scroll is handed back by `onScroll` and put back from
  * `scroll` when the page mounts or the view changes. Every word and file is the host's.
@@ -42,21 +42,21 @@ export default function CatalogLibrary({
     <>
       <SectionText pageHeader
         headline={title}
-        menu={subtitle != null && <span className="ml-3 truncate text-[12px] leading-4 text-oq-64 max-md:ml-0 max-md:basis-full max-md:whitespace-normal">{subtitle}</span>}
-        actions={<TabsRow variant="track" tabs={tabs} value={tab} onChange={setTab} className="w-136 max-md:w-full max-md:overflow-x-auto [&>.kol-tabs-tab]:flex-auto max-md:[&>.kol-tabs-tab]:shrink-0" />}
+        menu={subtitle != null && <span className="ml-3 truncate text-[12px] leading-4 text-oq-64 mobile:ml-0 mobile:basis-full mobile:whitespace-normal">{subtitle}</span>}
+        actions={<TabsRow variant="track" tabs={tabs} value={tab} onChange={setTab} className="w-136 mobile:w-full mobile:overflow-x-auto [&>.kol-tabs-tab]:flex-auto mobile:[&>.kol-tabs-tab]:shrink-0" />}
       />
-      <div className="flex h-12 shrink-0 items-center gap-2 px-8 max-md:px-4" data-library-filters>
+      <div className="flex h-12 shrink-0 items-center gap-2 px-8 mobile:px-4" data-library-filters>
         <span className="text-[length:var(--kol-kolbox-text)] leading-[var(--kol-kolbox-text-lh)] tracking-[var(--kol-kolbox-text-ls)] font-[var(--kol-kolbox-label-weight,500)] text-surface-on-primary">{label}</span>
         <span aria-hidden className="mx-2 h-4 w-px bg-ui-line" />
         <Button iconOnly="filter" aria-label="Toggle filters" aria-expanded={!!filters} onClick={() => onFilters?.(!filters)}/>
         {searching || query
-          ? <Input type="search" aria-label="Search" autoFocus={!query} value={query} onChange={(e) => onQuery?.(e.target.value)} onBlur={() => !query && setSearching(false)} onKeyDown={(e) => { if (e.key === 'Escape') { onQuery?.(''); setSearching(false) } }} className="w-56 max-md:w-auto max-md:min-w-0 max-md:flex-1 [&_.kol-input-value]:font-sans" />
+          ? <Input type="search" aria-label="Search" autoFocus={!query} value={query} onChange={(e) => onQuery?.(e.target.value)} onBlur={() => !query && setSearching(false)} onKeyDown={(e) => { if (e.key === 'Escape') { onQuery?.(''); setSearching(false) } }} className="w-56 mobile:w-auto mobile:min-w-0 mobile:flex-1 [&_.kol-input-value]:font-sans" />
           : <Button iconOnly="search" aria-label="Search" onClick={() => setSearching(true)}/>}
         <span className="ml-auto font-[family-name:var(--kol-type-text-font,var(--kol-font-family-mono))] text-[10px] leading-[14px] text-oq-64" data-file-count>{count}</span>
         <BrowseControls view={view} onView={(v) => onView?.(v)} />
       </div>
       {filters && groups && (
-        <div className="flex shrink-0 items-start gap-3 px-8 pb-3 max-md:px-4" data-library-groups>
+        <div className="flex shrink-0 items-start gap-3 px-8 pb-3 mobile:px-4" data-library-groups>
           <span className="flex h-(--kol-kolbox-ctl) shrink-0 items-center text-[11px] leading-[15px] text-oq-64">{groups.label}</span>
           <div className="flex flex-wrap gap-1">
             {groups.options.map((g) => {

@@ -67,7 +67,7 @@ function useHeadings() {
   useEffect(() => {
     const main = document.getElementById('main')
     if (!main) return undefined
-    const read = () => setItems([...main.querySelectorAll('h1, section[id] > h2, section[id] > h3[id]')].map((h) => {
+    const read = () => setItems([main.querySelector('h1'), ...main.querySelectorAll('section[id] > h2, section[id] > h3[id]')].filter(Boolean).map((h) => {
       if (h.tagName === 'H1' && !h.id) h.id = 'page-top'
       return { id: h.id || h.parentElement.id, label: h.textContent.trim(), sub: h.tagName === 'H3' }
     }))

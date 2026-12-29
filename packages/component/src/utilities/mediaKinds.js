@@ -1,5 +1,6 @@
 
-const EXT_KINDS = {
+/** The kind of each extension. Pictures, video and sound are known by their content type. */
+export const EXT_KINDS = {
   md: 'markdown', json: 'json', yaml: 'yaml', yml: 'yaml',
   txt: 'text', csv: 'text', tsv: 'text', pgn: 'text', xml: 'text', svg: 'image',
   js: 'code', mjs: 'code', cjs: 'code', ts: 'code', jsx: 'code', tsx: 'code',

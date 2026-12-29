@@ -2,15 +2,15 @@ import useCoarsePointer from '../hooks/useCoarsePointer.js'
 import Button from '../atoms/Button.jsx'
 import { Fragment, useEffect, useRef, useState } from 'react'
 import { IconLoader } from '@kolkrabbi/kol-icons'
+import IconGlyph from '../utilities/IconGlyph.jsx'
 import { KIND_GLYPH } from '../molecules/KindPreview.jsx'
 import MediaViewer from './MediaViewer.jsx'
 import FileIcon from '../atoms/FileIcon.jsx'
 import OptionRow from '../molecules/OptionRow.jsx'
-import ContentText from '../molecules/ContentText.jsx'
 import { formatLength } from '../molecules/PlayTile.jsx'
 import { kindOf as dsKindOf, KIND_LABEL as DS_KIND_LABEL } from '../utilities/mediaKinds.js'
 import { ResizableHandle } from '../molecules/Resizable.jsx'
-import useMediaQuery from '../hooks/useMediaQuery.js'
+import useMobile from '../hooks/useMobile.js'
 import useMarquee from '../hooks/useMarquee.js'
 import { GRAB_COLUMN } from '../utilities/motion.js'
 
@@ -64,11 +64,9 @@ const COL_ICON = { image: 'image', video: 'video', audio: 'file', playlist: 'vid
 
 const INDENT_CAP = 3
 
-const ZONE_BOX = 44
-
 function Row({
   icon, label, active, trail = false, cursor = false, trailing, onClick, muted = false, size = 'md',
-  indent = 0, meta, zones = false, thumb, onDisclose, disclosed, onContextMenu, drop, dropFiles, markKey,
+  indent = 0, meta, onContextMenu, drop, dropFiles, markKey,
 }) {
   const touch = useCoarsePointer()
   const [over, setOver] = useState(false)
@@ -86,7 +84,7 @@ function Row({
       drop.onDrop(drop.path)
     },
   } : {}
-  if (!zones) return (
+  return (
     <OptionRow
       as="li"
       size={size}
@@ -108,61 +106,35 @@ function Row({
       style={indent ? { paddingLeft: `calc(var(--kol-spacing-4) + ${indent} * var(--kol-spacing-5))` } : undefined}
     />
   )
+}
+
+function StackRow({ icon, thumb, label, meta, indent = 0, active = false, disclosed, onDisclose, onClick, onContextMenu }) {
   return (
     <li
       onContextMenu={onContextMenu}
-      {...dropProps}
-      data-marquee-key={markKey}
-      data-drop-over={over || undefined}
-      className={`kol-column-browser-row flex items-center gap-2 cursor-pointer transition-colors${
-        zones ? ' kol-column-browser-row--zones px-4' : ' px-4 py-3'}${
-        active ? ' is-selected' : ''}${cursor ? ' is-cursor' : ''} ${
-        active || cursor || !muted ? 'text-fg-default' : 'text-meta'
-      }`}
       onClick={onClick}
-      style={indent ? { paddingLeft: `calc(var(--kol-spacing-4) + ${indent} * var(--kol-spacing-5))` } : undefined}
+      className={`kol-column-browser-row kol-column-browser-row--zones flex items-center gap-2 cursor-pointer text-surface-on-primary${active ? ' is-selected' : ''}`}
+      style={{ '--kol-row-indent': `calc(${indent} * var(--kol-spacing-5))` }}
     >
-      {zones && (onDisclose ? (
+      {onDisclose ? (
         <button
           type="button"
           onClick={(e) => { e.stopPropagation(); onDisclose() }}
           aria-expanded={!!disclosed}
           aria-label={disclosed ? 'Collapse folder' : 'Expand folder'}
-          className="kol-column-browser-disclose shrink-0 inline-flex items-center justify-center"
-          style={{ width: 14, alignSelf: 'stretch', color: 'var(--kol-accent-primary)' }}
+          className="kol-column-browser-disclose inline-flex w-4 shrink-0 items-center justify-center self-stretch text-oq-64"
         >
-          <IconLoader name={disclosed ? 'chevron-down' : 'chevron-right'} size={12} />
+          <IconGlyph name={disclosed ? 'chevron-down' : 'chevron-right'} className="kol-rail-chevron" />
         </button>
-      ) : (
-        <span aria-hidden="true" className="shrink-0" style={{ width: 14 }} />
-      ))}
-
-      {zones ? (
-        <span
-          className="kol-column-browser-thumb shrink-0 inline-flex items-center justify-center overflow-hidden"
-          style={{ width: ZONE_BOX, height: ZONE_BOX, borderRadius: 5, background: thumb ? 'var(--kol-oq-04)' : 'transparent' }}
-        >
-          {thumb ?? <IconLoader name={icon} size={ZONE_BOX} className="text-oq-48" />}
-        </span>
-      ) : (
-        <span className="w-5 shrink-0 flex items-center justify-center text-oq-48">
-          <IconLoader name={icon} size={18} />
-        </span>
-      )}
-
-      <ContentText
-        form="row"
-        title={label}
-        {...(typeof meta === 'object' && meta ? meta : { date: meta || null })}
-        gap={2}
-        titleClass="kol-mono-12 truncate"
-        dateClass="kol-helper-10 text-meta truncate"
-        sizeClass="kol-helper-10 text-meta truncate"
-        className="flex-1"
-      />
-
-      {zones ? <span className="shrink-0 inline-flex justify-end" style={{ width: 20 }}>{trailing}</span> : trailing}
-      {touch && onContextMenu && <Button variant="ghost" iconOnly="more" aria-label="More actions" onClick={onContextMenu} className="shrink-0 -my-2 -mr-2" />}
+      ) : <span aria-hidden="true" className="w-4 shrink-0" />}
+      <span className="kol-column-browser-thumb inline-flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-(--kol-radius-4)">
+        {thumb ?? <IconLoader name={icon} size={44} className="text-oq-48" />}
+      </span>
+      <span className="flex min-w-0 flex-1 flex-col gap-0.5 font-[family-name:var(--kol-font-family-sans)] [font-weight:var(--kol-phone-weight)]">
+        <span className="truncate text-(length:--kol-phone-text-1) leading-(--kol-phone-text-1-lh)">{label}</span>
+        {meta && <span className="truncate text-(length:--kol-phone-text-2) leading-(--kol-phone-text-2-lh) text-oq-64">{meta}</span>}
+      </span>
+      {onContextMenu && <Button variant="ghost" iconOnly="more" aria-label="More actions" onClick={(e) => { e.stopPropagation(); onContextMenu(e) }} className="shrink-0" />}
     </li>
   )
 }
@@ -322,7 +294,7 @@ const PREVIEW_W = 320
  * @param {boolean} tapSelects  below the breakpoint a file tap selects only, no Quick Look (a picker)
  * @param {'list'|'grid'} stackView  the mobile view below the breakpoint (default 'list'); `grid` is 3-up tiles, flat: a grid has nowhere to put an inline child list
  *
- * BELOW `md` (768) THIS IS A DIFFERENT TREE: one full-width inline-expanding
+ * ON MOBILE THIS IS A DIFFERENT TREE: one full-width inline-expanding
  * list, not columns (`ColumnBrowserStackMode`, kol-r2b2 2026-09-03, user-ruled
  * inline expand over push). `height` / `defaultHeight` / `onHeightChange`,
  * `columnWidth` / `columnWidths` / `onColumnResize` and the resize handles are
@@ -375,7 +347,6 @@ export default function ColumnBrowser({
   autoFocus = false,
   className = '',
 }) {
-  const touch = useCoarsePointer()
   const [ownH, setOwnH] = useState(defaultHeight)
   const h = height ?? ownH
   const [widths, setWidths] = useState({})
@@ -545,7 +516,7 @@ export default function ColumnBrowser({
   const shown = quickLook ? quickLook.files[quickLook.index] : picked
   const folderPane = !shown && renderFolderPreview ? renderFolderPreview(prefix, widthOf('preview')) : null
 
-  const stack = useMediaQuery('(max-width: 767px)')
+  const stack = useMobile()
   const marquee = useMarquee({
     enabled: !!onSelectKeys,
     onSelect: (keys, additive) => onSelectKeys?.(keys, additive),
@@ -571,7 +542,7 @@ export default function ColumnBrowser({
 
     const rows = stackRows(objects, base, stackView === 'grid' ? () => false : (path) => expanded.has(path), partition)
 
-    const metaOf = (o) => ({ date: formatDate(o.uploaded) || null, size: o.size != null ? formatSize(o.size) : null })
+    const metaOf = (o) => [formatDate(o.uploaded), o.size != null && formatSize(o.size)].filter(Boolean).join(', ')
 
     return (
       <div
@@ -581,10 +552,9 @@ export default function ColumnBrowser({
           <button
             type="button"
             onClick={() => onPrefix(parent)}
-            className="kol-column-browser-back flex items-center gap-2 px-4 py-3 border-b text-fg-default"
-            style={{ borderColor: 'var(--kol-oq-08)' }}
+            className="kol-column-browser-back flex h-11 items-center gap-2 text-surface-on-primary"
           >
-            <IconLoader name="chevron-left" size={14} className="text-oq-48" />
+            <IconGlyph name="chevron-left" className="kol-rail-chevron text-oq-64" />
             <span className="kol-mono-12 truncate">
               {parent === '' ? 'All files' : parent.replace(/\/$/, '').split('/').pop()}
             </span>
@@ -616,11 +586,11 @@ export default function ColumnBrowser({
                       : (thumbnailFor?.(o) ?? <IconLoader name={COL_ICON[kindOf(o)] || 'file'} size={28} className="text-oq-48" />)}
                   </span>
                   <span className="kol-mono-12 truncate">{isFolder ? r.name.replace(/\/$/, '') : (o.displayKey ?? o.key)}</span>
-                  <span className="kol-helper-10 text-meta truncate">
+                  <span className="kol-mono-12 text-oq-64 truncate">
                     {isFolder ? folderMeta?.(r.level + r.name, 'grid') : (o.size != null ? formatSize(o.size) : '')}
                   </span>
                 </button>
-                {touch && menu && <Button variant="primary" iconOnly="more" aria-label="More actions" onClick={menu} className="shrink-0 absolute top-1 right-1" />}
+                {menu && <Button variant="primary" iconOnly="more" aria-label="More actions" onClick={menu} className="shrink-0 absolute top-1 right-1" />}
                 </div>
               )
             })}
@@ -632,13 +602,11 @@ export default function ColumnBrowser({
             r.kind === 'empty' ? (
               <li key={r.key} className="min-h-12" />
             ) : r.kind === 'folder' ? (
-              <Row
+              <StackRow
                 key={r.key}
-                zones
                 icon={folderIcon?.(r.level + r.name) ?? 'folder-solid'}
                 label={r.name.replace(/\/$/, '')}
                 indent={r.depth}
-                active={r.open}
                 meta={folderMeta?.(r.level + r.name)}
                 disclosed={r.open}
                 onDisclose={r.depth < INDENT_CAP ? () => toggleExpanded(r.key) : undefined}
@@ -646,9 +614,8 @@ export default function ColumnBrowser({
                 onClick={() => onPrefix(r.level + r.name)}
               />
             ) : (
-              <Row
+              <StackRow
                 key={r.key}
-                zones
                 icon={COL_ICON[kindOf(r.o)] || 'file'}
                 thumb={thumbnailFor?.(r.o)}
                 label={r.o.displayKey ?? r.o.key}
@@ -720,7 +687,7 @@ export default function ColumnBrowser({
                 active={f === activeFolder || isPicked(level + f)}
                 trail={f === activeFolder && !isPicked(level + f) && (!!shown || k < levels.length - 2)}
                 cursor={cursorActive && cursor.col === k && cursor.idx === i}
-                trailing={<IconLoader name="chevron-right" size={12} className={f === activeFolder && !shown && k === levels.length - 2 ? '' : 'text-oq-32'} />}
+                trailing={<IconGlyph name="chevron-right" className={`kol-rail-chevron ${f === activeFolder && !shown && k === levels.length - 2 ? '' : 'text-oq-32'}`} />}
                 onContextMenu={onRowContextMenu && ((e) => onRowContextMenu(e, { type: 'folder', path: level + f }))}
                 drop={dragFor?.(level + f)}
                 dropFiles={onDropFiles ? (list) => onDropFiles(list, level + f) : undefined}

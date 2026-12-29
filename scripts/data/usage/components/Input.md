@@ -5,10 +5,10 @@
 - **Family:** Editor
 - **Tags:** `family/editor` `used-by/kol-branding` `used-by/kol-chess` `used-by/kol-foundry` `used-by/kol-fxr` `used-by/kol-mirror` `used-by/kol-monitor` `used-by/kol-website`
 - **Origin:** `kol-fxr/src/editor/ui/HomeRail.jsx#L86-L87`
-- **Real-world usages found:** 125 across 79 files in 7 apps
-- **Weighted inbound:** 245★ across 79 edges: 8×4★ · 71×3★
+- **Real-world usages found:** 119 across 75 files in 7 apps
+- **Weighted inbound:** 233★ across 75 edges: 8×4★ · 67×3★
 - **Used in:** kol-branding, kol-chess, kol-foundry, kol-fxr, kol-mirror, kol-monitor, kol-website
-- **Drawn by:** AccountForm, AppItemMenuProvider, ButtonSplit, CatalogLibrary, CollectionTable, ColorInputRow, CommandOverlay, ContentFilters, ControlGroup, CurveEditor, DeckSections, DetailsOverlay and 101 more, which reach kol-hq
+- **Drawn by:** AccountForm, AppItemMenuProvider, ButtonSplit, CatalogLibrary, CollectionTable, ColorInputRow, CommandOverlay, ContentFilters, ControlGroup, CurveEditor, DeckSections, DetailsOverlay and 99 more, which reach kol-hq
 
 ## Who depends on this
 
@@ -28,7 +28,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 3 | 2 | `kol-branding/apps/brand/src/studiolab/components/accessibility/targets-panel.jsx` |
 | 3 | 2 | `kol-branding/apps/brand/src/studiolab/components/export/token-settings.jsx` |
 | 3 | 2 | `kol-branding/apps/brand/src/studiolab/components/svg/paint-editor.jsx` |
-| … | | _67 more_ |
+| … | | _63 more_ |
 
 ## Import
 

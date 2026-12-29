@@ -56,8 +56,8 @@ export const TIERS = {
   SettingsScaffold: 'organisms', HubSettings: 'organisms', HubSettingsRail: 'organisms', ReaderPage: 'organisms', DocsRail: 'organisms', DocsCards: 'molecules', HubDev: 'organisms',  DeckScreenChrome: 'organisms',
   CatalogPage: 'organisms', CatalogFile: 'organisms', CatalogLibrary: 'organisms', CatalogHome: 'organisms', CatalogFrame: 'organisms', CatalogSearch: 'organisms', BrowseControls: 'molecules', BrowseBar: 'molecules', BrowserTopBar: 'organisms', AppHub: 'modules', AppStudio: 'modules', StudioCreate: 'organisms', StudioDetail: 'organisms', StudioCreateAction: 'atoms', CatalogGrid: 'molecules',
   PageShell: 'modules',
-  MobileScreen: 'organisms', MobileNavBar: 'molecules', MobileSettingsRow: 'molecules', ScreenLanding: 'organisms',
-  HomePhone: 'organisms', ScreenActivity: 'organisms', ScreenMirror: 'organisms', ScreenSearch: 'organisms', ScreenSettings: 'organisms', ScreenLogIn: 'organisms', ScreenFile: 'organisms',
+  MobileScreen: 'organisms', MobileNavBar: 'molecules', MobileSettingsRow: 'molecules',
+  HomePhone: 'organisms', ScreenActivity: 'organisms', ScreenMirror: 'organisms', ScreenSearch: 'organisms', ScreenFile: 'organisms',
   SiteLayout: 'modules', WebsiteLayout: 'modules',
   Fader: 'molecules', LedToggle: 'atoms', RockerSwitch: 'atoms', FlipToggle: 'atoms',
   LedKey: 'atoms', JackSocket: 'atoms', PanelLabel: 'atoms',
@@ -245,9 +245,9 @@ export const FUNCTIONS_BY_NAME = {
   EffectBody: 'input', EFFECT_TABS: 'utility', StackCards: 'input', EffectChips: 'input', EffectSourceCard: 'media',
   RailModules: 'navigation', RailRack: 'input',
   MobileLargeTitle: 'display', MobileThumbnail: 'media', MobileSectionHeader: 'wayfinding', MobileTitlePill: 'action',
-  MobileFileRow: 'navigation', MobileNotification: 'display', MobileAnnouncementCard: 'feedback',
-  MobileActionsPill: 'action', MobileScreen: 'structure', MobileNavBar: 'navigation', MobileSettingsRow: 'input',  ScreenLanding: 'navigation', HomePhone: 'structure', ScreenActivity: 'structure', ScreenMirror: 'structure', ScreenSearch: 'structure',
-  ScreenSettings: 'structure', ScreenLogIn: 'structure', ScreenFile: 'structure',
+  MobileFileRow: 'navigation', MobileNotification: 'display',
+  MobileActionsPill: 'action', MobileScreen: 'structure', MobileNavBar: 'navigation', MobileSettingsRow: 'input', HomePhone: 'structure', ScreenActivity: 'structure', ScreenMirror: 'structure', ScreenSearch: 'structure',
+  ScreenFile: 'structure',
 }
 
 export const EXEMPT = {

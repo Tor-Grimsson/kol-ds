@@ -3,10 +3,10 @@
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** organisms
 - **Family:** Editor
-- **Tags:** `family/editor` `used-by/kol-fxr` `used-by/kol-monitor`
-- **Real-world usages found:** 5 across 5 files in 2 apps
-- **Weighted inbound:** 15★ across 5 edges: 5×3★
-- **Used in:** kol-fxr, kol-monitor
+- **Tags:** `family/editor` `used-by/kol-monitor`
+- **Real-world usages found:** 4 across 4 files in 1 apps
+- **Weighted inbound:** 12★ across 4 edges: 4×3★
+- **Used in:** kol-monitor
 
 ## Who depends on this
 
@@ -14,7 +14,6 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 3 | 1 | `kol-fxr/src/monitor/rack/VideoModulo.jsx` |
 | 3 | 1 | `kol-monitor/src/field/FieldPage.jsx` |
 | 3 | 1 | `kol-monitor/src/pages/CreatePage.jsx` |
 | 3 | 1 | `kol-monitor/src/pages/StagePage.jsx` |
@@ -28,10 +27,11 @@ import { RailModules } from '@kolkrabbi/kol-component'
 
 ## Real usage
 
-From `kol-fxr/src/monitor/rack/VideoModulo.jsx`:
+From `kol-monitor/src/field/FieldPage.jsx`:
 
 ```jsx
 <RailModules
+          side={rack.side}
           modules={rack.workbench}
           rows={rack.rows}
           caseHp={rack.caseHp}
@@ -46,13 +46,12 @@ From `kol-fxr/src/monitor/rack/VideoModulo.jsx`:
         />
 ```
 
-From `kol-monitor/src/pages/CreatePage.jsx`:
+From `kol-monitor/src/pages/StagePage.jsx`:
 
 ```jsx
 <RailModules
-            draggable
             modules={rack.workbench}
-            rows={rows}
+            rows={rack.rows}
             caseHp={rack.caseHp}
             onSetCaseHp={rack.setCaseHp}
             onAddModule={rack.addModule}
@@ -65,12 +64,14 @@ From `kol-monitor/src/pages/CreatePage.jsx`:
           />
 ```
 
-From `kol-monitor/src/pages/StagePage.jsx`:
+From `kol-monitor/src/pages/CreatePage.jsx`:
 
 ```jsx
 <RailModules
+            side={rack.side}
+            draggable
             modules={rack.workbench}
-            rows={rack.rows}
+            rows={rows}
             caseHp={rack.caseHp}
             onSetCaseHp={rack.setCaseHp}
             onAddModule={rack.addModule}

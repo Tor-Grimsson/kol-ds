@@ -15,7 +15,7 @@ const ITEMS = [
     name: 'note',
     prompt: 'A note for the card?',
     description: 'Leave it empty and the card is blank.',
-    input: 'For Nora, on her birthday',
+    input: 'For Nóra, on her birthday',
   },
 ]
 

@@ -12,7 +12,7 @@ tags:
   - domain/docs
 related:
   - "[[../INDEX|docs home]]"
-  - "[[10-products/02-chassis/04-phone|Chassis on a phone]]"
+  - "[[10-products/02-chassis/04-phone|Chassis on mobile]]"
   - "[[10-products/02-chassis/05-the-middle|What the middle may hold]]"
 ---
 
@@ -29,7 +29,7 @@ proposal came from grepping code for something already written down.
 | If you are about to touch… | The law is at | It already says |
 |---|---|---|
 | an app's Home, rail, switcher, dock or window; a whole new app screen | [[04-compositions/29-chassis\|Chassis]] | the frame that began in fxr, region by region: what goes where, the KOL part and fxr's file. Kolbox is only its Style |
-| an app on a phone; any screen under 768 | [[10-products/02-chassis/04-phone\|Chassis on a phone]] | region by region: the foot bar, one rail over the work, the desk-only card, touch sizes; a new screen is planned at phone width with its desk width |
+| an app on mobile or a tablet; any screen under 768 | [[10-products/02-chassis/04-phone\|Chassis on mobile]] | region by region: the foot bar, one rail over the work, the desk-only card, touch sizes; a new screen is planned at phone width with its desk width |
 | a board, a card grid, a written page or any part bigger than a rail in an app's canvas | [[10-products/02-chassis/05-the-middle\|What the middle may hold]] | the frame is the Chassis's, the middle the app's; a big part is a KOL part in a package; the count of hand-made markup in an app file is 0 |
 | a search field, its filters, its results, ⌘K | [[04-compositions/30-search-system\|Search system]] | one model per app; what it passes, the address, and what happens at every extreme |
 | a sign-in, sign-out or a locked app | [[04-compositions/31-sign-in\|Sign-in]] | one account connection; a locked app redirects to `SignInPage`, an open app opens `WindowSignIn`, never `modal.prompt`; sign-out awaits and never reloads on failure; the server checklist |

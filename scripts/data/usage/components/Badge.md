@@ -7,7 +7,7 @@
 - **Real-world usages found:** 59 across 41 files in 3 apps
 - **Weighted inbound:** 126★ across 41 edges: 3×4★ · 38×3★
 - **Used in:** kol-branding, kol-chess, kol-website
-- **Drawn by:** DashChartCard, VariablePlayer
+- **Drawn by:** DashChartCard, HomeSections, VariablePlayer, which reach kol-fxr, kol-monitor
 
 ## Who depends on this
 

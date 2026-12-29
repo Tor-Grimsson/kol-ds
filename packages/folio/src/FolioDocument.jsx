@@ -1,13 +1,17 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { Button, CodeBlock, DocsToc, MediaViewer, NavRow, Progress, Tag, useScrollSpy } from '@kolkrabbi/kol-component'
-import { MarkdownBody, headingId as slug } from '@kolkrabbi/kol-framework'
+import { headingId as slug } from '@kolkrabbi/kol-framework'
 import { BrowserTopBar, ReaderPage } from '@kolkrabbi/kol-shell'
 import { VOLUMES, findDoc, bodyOf, urlOf, docByKey } from './shelf.js'
 import { fmtDate, tagsOfBook } from './library.js'
 import { Flags, LangToggle } from './Chrome.jsx'
 import FolioBrowser from './Browser.jsx'
+import { FolioDocumentPhone } from './FolioPhone.jsx'
+import { useNarrow } from './Shell.jsx'
 import MarkdownBrandBook from './MarkdownBrandBook.jsx'
+import { inkDrawings, splitDrawings } from './drawing.js'
+import { DrawnMarkdown, useDrawingInk } from './WriterReader.jsx'
 import { isBrandBook } from './brandBook.js'
 import { prismOf } from './Fence.jsx'
 import { setSettings, useSettings, saveReading } from './settings.js'
@@ -23,7 +27,7 @@ const pad = (n) => String(n).padStart(2, '0')
 const HIGHLIGHT = 'kol-folio-highlight'
 const NONE = []
 
-const plain = (md = '') => md.replace(/^---\n[\s\S]*?\n---\n?/, '').replace(/!?\[\[[^\]]*\]\]/g, '').replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[*_`>#|]/g, '').replace(/\s+/g, ' ').trim()
+const plain = (md = '') => splitDrawings(md.replace(/^---\n[\s\S]*?\n---\n?/, '')).text.replace(/!\[[^\]\n]*\]\[drawing-[\w-]+\]/g, '').replace(/<\/?[a-z][^>]*>/gi, ' ').replace(/!?\[\[[^\]]*\]\]/g, '').replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[*_`>#|]/g, '').replace(/\s+/g, ' ').trim()
 const minutesOf = (book) => Math.max(1, Math.round(book.chapters.reduce((n, d) => n + plain(d.source).split(' ').length, 0) / 220))
 const firstSentence = (text) => /^.*?[.!?](?=\s|$)/.exec(text)?.[0] ?? text
 const frontOf = (source = '', field) => new RegExp(`^${field}:\\s*"?(.*?)"?\\s*$`, 'm').exec(/^---\n([\s\S]*?)\n---/.exec(source)?.[1] ?? '')?.[1]
@@ -41,7 +45,7 @@ function useSignedIn(url) {
   return state
 }
 
-function useReadingPosition(doc, article, scroller) {
+function useReadingPosition(doc, article, scroller, narrow) {
   const { hash } = useLocation()
   useEffect(() => {
     if (!doc) return
@@ -69,7 +73,7 @@ function useReadingPosition(doc, article, scroller) {
     box?.addEventListener('scroll', onScroll, { passive: true })
     return () => { clearTimeout(t); box?.removeEventListener('scroll', onScroll) }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [doc?.key])
+  }, [doc?.key, narrow])
 }
 
 function rangeOf(root, text) {
@@ -161,7 +165,7 @@ function Originals({ book, signed, onOpen }) {
 }
 
 /**
- * FolioDocument: A document at `/<collection>/<id>`, in one of his two readers (docs/documentation/09-apps/01-folio/10-design-reference.md):
+ * FolioDocument: A document at `/<collection>/<id>`, in one of his two readers, both in the `docs` text style (docs/documentation/09-apps/01-folio/10-design-reference.md):
  * a book of two or more chapters in the ebook reader (Contents and progress on the left, the chapter, the cover, reading
  * notes and Originals on the right), a document of one chapter in the article reader (headline, lede, byline, lead
  * image, "In this article" on the left, "The idea in brief" on the right). Both end on its cross references.
@@ -178,8 +182,10 @@ export default function FolioDocument() {
   const article = useRef(null)
   const scroller = useRef(null)
   const textRef = useRef(null)
-  useReadingPosition(doc, article, scroller)
+  const narrow = useNarrow()
+  useReadingPosition(doc, article, scroller, narrow)
   const { reading } = useSettings()
+  const ink = useDrawingInk()
   const book = doc?.book
   const ebook = (book?.chapters.length ?? 0) > 1
   const marks = useHighlights(ebook ? doc : null, textRef)
@@ -227,19 +233,22 @@ export default function FolioDocument() {
   const text = ledeBlock && !frontOf(shown.source, 'description') ? blocks.slice(1).join('\n\n') : source
   const textPart = ebook ? `ebook-text${marks.painted ? ' ebook-highlights' : ''}` : 'article-text'
   const body = doc.format === 'code' ? <div data-part={textPart} ref={textRef}><CodeBlock language={prismOf(doc.ext)} code={doc.source} /></div>
-    : doc.format === 'rich' ? <div data-part={textPart} ref={textRef} data-markdown="docs" className="break-words" dangerouslySetInnerHTML={{ __html: doc.source }} />
+    : doc.format === 'rich' ? <div data-part={textPart} ref={textRef} data-markdown="docs" className="break-words" dangerouslySetInnerHTML={{ __html: inkDrawings(doc.source, ink) }} />
       : doc.format === 'txt' ? <div data-part={textPart} ref={textRef} data-markdown="docs" data-family={family} className="break-words"><p className="whitespace-pre-wrap">{doc.source}</p></div>
         : isBrandBook(shown.source) ? <div data-part={textPart} ref={textRef}><MarkdownBrandBook source={source} data-family={family} renderLink={libraryLink} /></div>
-          : <div data-part={textPart} ref={textRef}><MarkdownBody variant={ebook ? 'docs' : 'article'} source={text} data-family={family} renderLink={libraryLink} /></div>
+          : <div data-part={textPart} ref={textRef}><DrawnMarkdown source={text} data-family={family} renderLink={libraryLink} /></div>
 
+  const signIn = () => { location.href = `${SIGNIN()}?next=${encodeURIComponent(location.href)}` }
+  const save = () => setSettings((s) => ({ starred: { ...s.starred, [book.id]: !s.starred?.[book.id] } }))
+  const copyLink = () => { navigator.clipboard?.writeText(location.href); setCopied(true); setTimeout(() => setCopied(false), 1500) }
   const actions = (
     <>
       <LangToggle langs={langs} lang={shownLang} onLang={setLang} />
       {!ebook && book.originals.length > 0 && (signed === 'out'
-        ? <Button variant="outline" size="xs" onClick={() => { location.href = `${SIGNIN()}?next=${encodeURIComponent(location.href)}` }}>Sign in for the originals</Button>
+        ? <Button variant="outline" size="xs" onClick={signIn}>Sign in for the originals</Button>
         : <Button variant="outline" size="xs" onClick={() => setOpen(0)}>Originals<span className="text-oq-64">{book.originals.length}</span></Button>)}
       <Button variant="outline" size="xs" iconLeft="file-text" onClick={() => navigate(`/print?doc=${doc.collection}/${doc.id}`)}>Print</Button>
-      {import.meta.env.DEV && <Button variant="accent" size="xs" onClick={() => navigate(`/edit/${doc.collection}/${doc.id}`)}>Edit</Button>}
+      {import.meta.env.DEV && <Button variant="accent" size="xs" onClick={() => navigate(`/edit/${doc.collection}/${doc.id}`, { state: { edit: true } })}>Edit</Button>}
     </>
   )
 
@@ -272,9 +281,9 @@ export default function FolioDocument() {
         ))}
         <div className="mt-4 flex flex-col gap-2 border-t border-folio-rule px-2 pt-4">
           <Button variant={starred?.[book.id] ? 'accent' : 'secondary'} size="sm" iconLeft="bookmark" className="justify-start"
-            onClick={() => setSettings((s) => ({ starred: { ...s.starred, [book.id]: !s.starred?.[book.id] } }))}>Save to my library</Button>
+            onClick={save}>Save to my library</Button>
           <Button variant="outline" size="sm" iconLeft={copied ? 'check' : 'link'} className="justify-start"
-            onClick={() => { navigator.clipboard?.writeText(location.href); setCopied(true); setTimeout(() => setCopied(false), 1500) }}>Copy article link</Button>
+            onClick={copyLink}>Copy article link</Button>
         </div>
       </nav>
     </>
@@ -310,55 +319,74 @@ export default function FolioDocument() {
     </div>
   )
 
+  const unnamed = !ebook && doc.title === 'Untitled' && !/^#+\s+Untitled\s*$|<h\d[^>]*>\s*Untitled\s*</m.test(doc.source ?? '')
   const image = /!\[([^\]]*)\]\(([^)\s]+)\)/.exec(text)
   const lead = !ebook && (
     <figure data-part="article-lead" className="m-0 mb-8 flex flex-col gap-3">
       {image
         ? <img src={image[2]} alt={image[1]} className="block max-h-[420px] w-full object-cover" />
         : (
-          <div aria-hidden className="relative h-[280px] overflow-hidden" style={{ background: book.colours?.bg ?? book.bg, color: book.colours?.ink ?? book.ink }}>
+          <div aria-hidden data-density="desk" className="relative h-[280px] overflow-hidden" style={{ background: book.colours?.bg ?? book.bg, color: book.colours?.ink ?? book.ink }}>
             {[0.18, 0.48, 0.78].map((t) => <div key={t} className="absolute inset-x-0 h-[14%]" style={{ top: `${t * 100}%`, background: book.colours?.paper }} />)}
             <div className="absolute right-[12%] top-[10%] size-[60%] rounded-full blur-2xl" style={{ background: book.colours?.field }} />
             <p className="kol-ui-help absolute left-6 top-5 uppercase tracking-wide">{book.shelfLabel} / {book.code}</p>
-            <p className="kol-reader-figure absolute left-6 top-[38%] max-w-[60%]">{book.coverTitle ?? book.title}</p>
+            <p className="kol-reader-figure absolute left-6 top-[38%] max-w-[60%]">{unnamed ? '' : book.coverTitle ?? book.title}</p>
           </div>
         )}
-      <figcaption className="kol-ui-help flex justify-between gap-6 text-oq-64"><span>Fig. 01: {image?.[1] || book.title}</span><span>{book.shelfLabel} / {book.call}</span></figcaption>
+      <figcaption className="kol-ui-help flex justify-between gap-6 text-oq-64"><span>Fig. 01{image?.[1] || !unnamed ? `: ${image?.[1] || book.title}` : ''}</span><span>{book.shelfLabel} / {book.call}</span></figcaption>
     </figure>
   )
 
-  const footnotes = ebook && marks.list.length > 0 && (
+  const footnotes = ebook && marks.list.length > 0 && ((view) => (
     <ol data-part="ebook-footnotes" className="kol-ui-help m-0 mt-8 flex list-none flex-col gap-2 border-t border-folio-rule p-0 pt-4 text-oq-64">
       {marks.list.map((h, n) => (
-        <li key={h.at}><b>{n + 1}.</b> {h.text} <button type="button" className="text-accent-primary underline" onClick={() => document.getElementById(`note-${n + 1}`)?.scrollIntoView({ block: 'center' })}>View in highlights ↗</button></li>
+        <li key={h.at}><b className="max-md:[font-weight:var(--kol-phone-weight-strong)]">{n + 1}.</b> {h.text} <button type="button" className="text-accent-primary underline" onClick={() => view(n)}>View in highlights ↗</button></li>
       ))}
     </ol>
-  )
+  ))
+
+  const eyebrow = ebook
+    ? <span data-part="ebook-label" className="flex justify-between gap-4"><span>{book.title} / {pad(i + 1)}</span><span className="tabular-nums">{i + 1} / {chapters.length}</span></span>
+    : `${book.shelfLabel}${doc.kind && doc.kind !== book.shelfLabel ? ` / ${doc.kind}` : ''}`
+  const title = !unnamed && <span data-part={ebook ? 'ebook-title' : 'article-headline'}>{ebook ? doc.chapter : doc.title}</span>
+  const ledeLine = !ebook && lede && <span data-part="article-lede">{lede}</span>
+  const meta = ebook
+    ? <p className="kol-ui-help flex items-center gap-2.5 text-oq-64">{fmtDate(doc.date) || 'n.d.'}<Flags langs={doc.langs} />{doc.origin && <span>{doc.origin}</span>}</p>
+    : (
+      <div data-part="article-byline" className="kol-ui-help flex flex-col gap-1 text-oq-64">
+        <span className="text-surface-on-primary">By {frontOf(doc.source, 'author') ?? printConfig().studio?.designer ?? book.shelfLabel}</span>
+        <span className="inline-flex flex-wrap items-center gap-x-3">{fmtDate(doc.date) || 'n.d.'}<span>{minutesOf(book)} min read</span><Flags langs={doc.langs} />{doc.origin && <span>{doc.origin}</span>}</span>
+      </div>
+    )
+  const before = (prev || prevBook) && { label: <span data-part="ebook-prevnext article-prevnext">{prev ? 'Previous chapter' : 'Previous on the shelf'}</span>, title: prev ? prev.chapter : prevBook.title, href: (prev || prevBook).href }
+  const after = (next || nextBook) && { label: <span data-part="ebook-prevnext article-prevnext">{next ? 'Next chapter' : 'Next on the shelf'}</span>, title: next ? next.chapter : nextBook.title, href: (next || nextBook).href }
+  const viewer = open != null && <MediaViewer variant="window" files={book.originals} index={open} onIndex={setOpen} onClose={() => setOpen(null)} urlOf={urlOf} />
+
+  if (narrow) {
+    return (
+      <FolioDocumentPhone key={doc.key} book={book} doc={doc} ebook={ebook} scroller={scroller} eyebrow={eyebrow} title={title} lede={ledeLine} meta={meta}
+        langs={langs.length > 1 && <LangToggle langs={langs} lang={shownLang} onLang={setLang} />} lead={lead} body={body} footnotes={footnotes} related={crossRefs(book)} prev={before} next={after}
+        headings={headings} onHeading={toHeading} through={through} notes={marks.list} onRemoveNote={marks.remove} tags={tags}
+        originals={signed === 'out' && book.originals.length ? [{ icon: 'log-in', label: 'Sign in for the originals', onClick: signIn }] : book.originals.map((f, n) => ({ icon: 'file-text', label: f.name ?? f.key.split('/').pop(), onClick: () => setOpen(n) }))}
+        more={[
+          [{ label: 'Save to my library', icon: 'bookmark', checked: !!starred?.[book.id], run: save }, { label: 'Copy article link', icon: 'link', run: copyLink }],
+          [{ label: 'Print', icon: 'file-text', run: () => navigate(`/print?doc=${doc.collection}/${doc.id}`) }, ...(import.meta.env.DEV ? [{ label: 'Edit', icon: 'edit', run: () => navigate(`/edit/${doc.collection}/${doc.id}`, { state: { edit: true } }) }] : [])],
+        ]}>
+        {viewer}
+      </FolioDocumentPhone>
+    )
+  }
 
   return (
     <FolioBrowser place="document" rail={rail} bar={false}>
-      <ReaderPage ground={false} variant={ebook ? 'docs' : 'article'} scrollRef={scroller} articleRef={article} linkComponent={Link}
+      <ReaderPage ground={false} variant="docs" scrollRef={scroller} articleRef={article} linkComponent={Link}
         top={<BrowserTopBar actions={actions}
-          crumbs={[{ label: 'Library', onPress: () => navigate('/') }, { label: book.shelfLabel, onPress: () => navigate(`/?shelf=${book.shelf}`) }, ...(ebook ? [{ label: book.title, onPress: () => navigate(chapters[0].href) }, doc.chapter] : [doc.title])]} />}
-        eyebrow={ebook
-          ? <span data-part="ebook-label" className="flex justify-between gap-4"><span>{book.title} / {pad(i + 1)}</span><span className="tabular-nums">{i + 1} / {chapters.length}</span></span>
-          : `${book.shelfLabel}${doc.kind && doc.kind !== book.shelfLabel ? ` / ${doc.kind}` : ''}`}
-        title={<span data-part={ebook ? 'ebook-title' : 'article-headline'}>{ebook ? doc.chapter : doc.title}</span>}
-        lede={!ebook && lede && <span data-part="article-lede">{lede}</span>}
-        meta={ebook
-          ? <p className="kol-ui-help flex items-center gap-2.5 text-oq-64">{fmtDate(doc.date) || 'n.d.'}<Flags langs={doc.langs} />{doc.origin && <span>{doc.origin}</span>}</p>
-          : (
-            <div data-part="article-byline" className="kol-ui-help flex flex-col gap-1 text-oq-64">
-              <span className="text-surface-on-primary">By {frontOf(doc.source, 'author') ?? printConfig().studio?.designer ?? book.shelfLabel}</span>
-              <span className="inline-flex flex-wrap items-center gap-x-3">{fmtDate(doc.date) || 'n.d.'}<span>{minutesOf(book)} min read</span><Flags langs={doc.langs} />{doc.origin && <span>{doc.origin}</span>}</span>
-            </div>
-          )}
-        toc={[]} aside={aside}
-        prev={(prev || prevBook) && { label: <span data-part="ebook-prevnext article-prevnext">{prev ? 'Previous chapter' : 'Previous on the shelf'}</span>, title: prev ? prev.chapter : prevBook.title, href: (prev || prevBook).href }}
-        next={(next || nextBook) && { label: <span data-part="ebook-prevnext article-prevnext">{next ? 'Next chapter' : 'Next on the shelf'}</span>, title: next ? next.chapter : nextBook.title, href: (next || nextBook).href }}>
+          crumbs={[{ label: 'Library', onPress: () => navigate('/') }, { label: book.shelfLabel, onPress: () => navigate(`/?shelf=${book.shelf}`) }, ...(ebook ? [{ label: book.title, onPress: () => navigate(chapters[0].href) }, doc.chapter] : unnamed ? [] : [doc.title])]} />}
+        eyebrow={eyebrow} title={title} lede={ledeLine} meta={meta}
+        toc={[]} aside={aside} prev={before} next={after}>
         {lead}
         {body}
-        {footnotes}
+        {footnotes && footnotes((n) => document.getElementById(`note-${n + 1}`)?.scrollIntoView({ block: 'center' }))}
         <Related book={book} />
       </ReaderPage>
       {ebook && headings.length > 1 && (
@@ -371,7 +399,7 @@ export default function FolioDocument() {
           <Button variant="primary" size="xs" onClick={marks.add}>Highlight</Button>
         </div>
       )}
-      {open != null && <MediaViewer variant="window" files={book.originals} index={open} onIndex={setOpen} onClose={() => setOpen(null)} urlOf={urlOf} />}
+      {viewer}
     </FolioBrowser>
   )
 }

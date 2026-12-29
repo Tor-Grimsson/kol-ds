@@ -3,7 +3,7 @@ title: Print
 type: reference
 status: active
 created: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-29
 description: Setting a document as printed sheets
 sources:
   - packages/folio/src/Print.jsx
@@ -56,9 +56,9 @@ kol-print's `PrintStudio`. Its sheets are written in kol-branding: `docs/documen
 
 None of its own. ⌘K searches the library from here, as on every Folio screen.
 
-## Phone
+## Mobile
 
-The library's rail stands over the page in place of the switcher, so every page is reached from every page.
+The page "Print": the fields, the text, the buttons, then the sheets on the screen's width.
 
 ## States
 

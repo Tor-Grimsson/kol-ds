@@ -1,5 +1,16 @@
 # @kolkrabbi/kol-framework
 
+## 0.96.0: 2026-12-29
+
+- `MarkdownBody` draws the markdown preview in kol-component's `KindPreview`; importing the package is enough.
+- `SiteLayout` uses the mobile layout on a tablet held upright.
+- A docs table wider than its column fades at the edge it is cut at.
+- Needs kol-component 0.473.0 and kol-theme 0.313.0.
+
+## 0.95.1: 2026-12-29
+
+- `applyTheme('system')` saves the word `system`, and `THEME_BOOT_SCRIPT` reads it, so System is still System after a reload.
+
 ## 0.95.0: 2026-12-28
 
 - BREAKING: `MarkdownPage` has no `variant="site"`; the word now draws `research`, as any unknown one does. Write `variant="article"`, or compose `PageHero` and `PageSection` with `MarkdownBody`.

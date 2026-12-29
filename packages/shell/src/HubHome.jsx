@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Button, useMediaQuery } from '@kolkrabbi/kol-component'
+import { Button, useMobile } from '@kolkrabbi/kol-component'
 import FloatActionMenu from './FloatActionMenu.jsx'
 import CatalogPage from './CatalogPage.jsx'
 import { useHubTour } from './hubTour.js'
@@ -151,7 +151,7 @@ export default function HubHome({
 }) {
   if (import.meta.env.DEV) warnUnknown(unknown)
   const coarse = useTouchPrimary()
-  const narrow = useMediaQuery('(max-width: 767px)')
+  const narrow = useMobile()
   const [view, setView] = useState(defaultView ?? views?.[0]?.value)
   const { touring, steps, close, actions } = useHubTour({ walkthrough, action, touring: touringProp, onTouringChange })
 
@@ -196,7 +196,7 @@ export default function HubHome({
 
   const menuDefaults = [...actions, ...(accountAction ? [accountAction] : [])]
   const menuActions = typeof menu === 'function' ? menu(menuDefaults) ?? [] : menuDefaults
-  const headerMenu = menuActions.length ? <FloatActionMenu actions={menuActions} className={actionsInBar ? 'max-md:hidden' : 'max-md:mr-11'} /> : undefined
+  const headerMenu = menuActions.length ? <FloatActionMenu actions={menuActions} className={actionsInBar ? 'mobile:hidden' : 'mobile:mr-11'} /> : undefined
 
   const doors = touch?.doors?.length && (coarse || narrow) ? (
     <div className="flex flex-col gap-6 mb-8" data-hub-doors>

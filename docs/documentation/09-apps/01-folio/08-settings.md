@@ -3,7 +3,7 @@ title: Settings
 type: reference
 status: active
 created: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-29
 description: The choices that hold for the whole app
 sources:
   - packages/folio/src/Chrome.jsx
@@ -56,9 +56,9 @@ Nothing. They are kept in the browser.
 
 None.
 
-## Phone
+## Mobile
 
-The same window, as wide as the screen allows.
+The same rows as a page in the rail from the foot, from More on Home.
 
 ## States
 

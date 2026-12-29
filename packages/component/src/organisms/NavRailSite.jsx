@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { IconLoader } from '@kolkrabbi/kol-icons'
+import IconGlyph from '../utilities/IconGlyph.jsx'
 import { Tooltip } from '../utilities/Popover.jsx'
 import useDragResize from '../hooks/useDragResize.js'
 import useScrollFade from '../hooks/useScrollFade.js'
@@ -437,7 +438,7 @@ export default function NavRailSite({
                     aria-label={isOpen ? `Collapse ${cat.label}` : `Expand ${cat.label}`}
                     onClick={() => (collapsed ? (expandOnSelect && toggleCollapsed(), discloseCat(cat.id)) : toggleCat(cat.id))}
                   >
-                    <span className={`kol-sidenav-hop-chevron${isOpen ? '' : ' -rotate-90'}`}><IconLoader name="chevron-down" size={12} /></span>
+                    <span className={`kol-sidenav-hop-chevron${isOpen ? '' : ' -rotate-90'}`}><IconGlyph name="chevron-down" className="kol-rail-chevron" /></span>
                   </button>
                   <RouteLeaf {...leafProps(cat.to)} onPress={discloseOnTitle ? () => discloseCat(cat.id) : undefined} className={(active) => `${rowCls} kol-sidenav-hop--split${(active || isActiveCat(cat)) ? ' is-active' : ''}`}>
                     {glyph}
@@ -495,7 +496,7 @@ export default function NavRailSite({
                     className={`kol-sidenav-hop-caret${isOpen ? '' : ' -rotate-90'}`}
                     aria-hidden="true"
                   >
-                    <IconLoader name="chevron-down" size={12} />
+                    <IconGlyph name="chevron-down" className="kol-rail-chevron" />
                   </span>
                 </button>
               )

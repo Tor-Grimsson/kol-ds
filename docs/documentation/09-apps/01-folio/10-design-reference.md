@@ -3,7 +3,7 @@ title: Design reference
 type: reference
 status: active
 created: 2026-12-21
-updated: 2026-12-21
+updated: 2026-12-29
 description: Every part of the front and readers
 sources:
   - packages/folio/src/FolioLibrary.jsx
@@ -109,7 +109,7 @@ For a book of two or more chapters.
 
 ### 4. The article reader
 
-For a document of one chapter.
+For a document of one chapter. The text is in the `docs` style, the ebook's.
 
 ![[../_assets/folio/reference/09-article-reader.png]]
 
@@ -144,7 +144,7 @@ As on [[01-library|Library]] and [[03-reader|Reader]].
 
 As on [[01-library|Library]].
 
-## Phone
+## Mobile
 
 As on [[01-library|Library]] and [[03-reader|Reader]].
 

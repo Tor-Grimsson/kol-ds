@@ -1,5 +1,4 @@
-import { useState } from 'react'
-import { CodeBlock, MenuDropdown } from '@kolkrabbi/kol-component'
+import { CodeBlock } from '@kolkrabbi/kol-component'
 
 export const title = 'Languages'
 export const text = 'Ten languages are colored. Pick one to see it.'
@@ -7,7 +6,7 @@ export const fill = true
 export const height = 384
 
 const LANGUAGES = {
-  markdown: { label: 'Markdown', filename: 'README.md', language: 'markdown', code: `# The prints
+  markdown: { filename: 'README.md', language: 'markdown', code: `# The prints
 
 Seven photographs from the **small room**, printed on cotton paper.
 
@@ -17,7 +16,7 @@ Seven photographs from the **small room**, printed on cotton paper.
 > Each one is printed when it is ordered.
 
 \`pnpm dev\` starts the shop.` },
-  jsx: { label: 'JSX', filename: 'Save.jsx', language: 'jsx', code: `import { Button } from '@kolkrabbi/kol-component'
+  jsx: { filename: 'Save.jsx', language: 'jsx', code: `import { Button } from '@kolkrabbi/kol-component'
 
 export default function Example({ onSave, saving }) {
   return (
@@ -26,7 +25,7 @@ export default function Example({ onSave, saving }) {
     </Button>
   )
 }` },
-  bash: { label: 'Bash', filename: 'export.sh', language: 'bash', code: `#!/usr/bin/env bash
+  bash: { filename: 'export.sh', language: 'bash', code: `#!/usr/bin/env bash
 set -euo pipefail
 
 for f in prints/*.tif; do
@@ -34,7 +33,7 @@ for f in prints/*.tif; do
   magick "$f" -resize 2400x -quality 86 "web/$name.jpg"
   echo "done: $name"
 done` },
-  zsh: { label: 'Zsh', filename: '.zshrc', language: 'zsh', code: `# ~/.zshrc
+  zsh: { filename: '.zshrc', language: 'zsh', code: `# ~/.zshrc
 export EDITOR=nvim
 path=(~/.local/bin $path)
 
@@ -43,14 +42,14 @@ alias ll='eza -la --git'
 proj() { cd ~/dev/projects/\${1:-kol-ds-ui} && ls }
 
 autoload -Uz compinit && compinit` },
-  javascript: { label: 'JavaScript', filename: 'prints.js', language: 'js', code: `const prints = await fetch('/api/prints').then((r) => r.json())
+  javascript: { filename: 'prints.js', language: 'js', code: `const prints = await fetch('/api/prints').then((r) => r.json())
 
 export const unsold = prints
   .filter((p) => !p.sold)
   .map(({ id, title, price }) => ({ id, title, price: price / 100 }))
 
 console.log(\`\${unsold.length} prints left\`)` },
-  typescript: { label: 'TypeScript', filename: 'total.ts', language: 'ts', code: `type Size = 'sm' | 'md' | 'lg'
+  typescript: { filename: 'total.ts', language: 'ts', code: `type Size = 'sm' | 'md' | 'lg'
 
 interface Print {
   id: string
@@ -64,7 +63,7 @@ export function total(prints: Print[], size?: Size): number {
     .filter((p) => !size || p.size === size)
     .reduce((sum, p) => sum + p.price, 0)
 }` },
-  python: { label: 'Python', filename: 'export.py', language: 'python', code: `from pathlib import Path
+  python: { filename: 'export.py', language: 'python', code: `from pathlib import Path
 from PIL import Image
 
 SIZES = {"sm": 800, "md": 1600, "lg": 2400}
@@ -76,7 +75,7 @@ def export(src: Path, out: Path) -> None:
         for name, width in SIZES.items():
             h = round(im.height * width / im.width)
             im.resize((width, h)).save(out / f"{src.stem}-{name}.jpg", quality=86)` },
-  cpp: { label: 'C++', filename: 'total.cpp', language: 'c++', code: `#include <iostream>
+  cpp: { filename: 'total.cpp', language: 'c++', code: `#include <iostream>
 #include <vector>
 
 struct Print {
@@ -91,7 +90,7 @@ int main() {
   std::cout << "Total: " << sum << "\\n";
   return 0;
 }` },
-  go: { label: 'Go', filename: 'main.go', language: 'go', code: `package main
+  go: { filename: 'main.go', language: 'go', code: `package main
 
 import (
 	"fmt"
@@ -104,7 +103,7 @@ func main() {
 	})
 	http.ListenAndServe(":8080", nil)
 }` },
-  rust: { label: 'Rust', filename: 'main.rs', language: 'rust', code: `#[derive(Debug)]
+  rust: { filename: 'main.rs', language: 'rust', code: `#[derive(Debug)]
 struct Print {
     title: String,
     price: u32,
@@ -120,15 +119,10 @@ fn main() {
 }` },
 }
 
-export default function CodeBlockLanguages() {
-  const [id, setId] = useState('markdown')
-  const lang = LANGUAGES[id]
+export default function Example({ language = 'markdown' }) {
+  const lang = LANGUAGES[language]
   return (
     <div className="flex min-w-0 flex-1 flex-col self-stretch bg-(--kol-codeblock-bg)">
-      <div className="p-4">
-        <MenuDropdown size="md" className="w-40" ariaLabel="Language" value={id} onChange={setId}
-          options={Object.entries(LANGUAGES).map(([value, { label }]) => ({ value, label }))} />
-      </div>
       <CodeBlock bare fold={false} filename={lang.filename} language={lang.language} code={lang.code} />
     </div>
   )

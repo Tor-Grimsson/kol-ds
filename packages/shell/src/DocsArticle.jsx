@@ -1,18 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
-import { Button, DocsToc, EDITOR_RAIL_KEYS, LeftRail, NavGroup, NavRow, useMediaQuery, useRailKeys, useScrollSpy } from '@kolkrabbi/kol-component'
+import { Button, EDITOR_RAIL_KEYS, LeftRail, NavGroup, NavRow, useMediaQuery, useMobile, useRailKeys, useScrollSpy } from '@kolkrabbi/kol-component'
 import BrowserTopBar from './BrowserTopBar.jsx'
 import PhonePage from './PhonePage.jsx'
 import { PhoneListRow, PhoneSection, PhoneWindowRail } from './PhoneScreen.jsx'
 import { CatalogFrame } from './CatalogHome.jsx'
 import ReaderPage from './ReaderPage.jsx'
-import { RailHeadEditor } from './RightRail.jsx'
 
 /* taxonomy-ok: organism, a whole page: a written page beside the rail of its chapters, its top bar and On this page */
-
-const goTo = (e) => {
-  e.preventDefault()
-  document.getElementById(e.currentTarget.getAttribute('href').slice(1))?.scrollIntoView({ block: 'start' })
-}
 
 const INDENT = ['', 'pl-3', 'pl-6', 'pl-9', 'pl-12', 'pl-15']
 const indented = (h, className = '') => (h.depth ? <span className={`${INDENT[h.depth]} ${className}`.trim()}>{h.text}</span> : h.text)
@@ -60,7 +54,8 @@ function ArticleRail({ file, place, icon, pages, current, headings, folders, onN
 
 /**
  * DocsArticle: An app's written page. Drawn as Folio draws a document: the pages and the open page's chapters at the
- * left, the breadcrumb over the text, the chapters again at the right (On this page), all on one ground. Lifted from
+ * left, the breadcrumb and the page's action over the text, the chapters again beside it (On this page), all on one ground.
+ * The title and the lede are in the `docs` text style: give MarkdownBody `variant="docs"`. Lifted from
  * apps/chess (`DocsFrame.jsx` and `RailArticle.jsx`, plan-2026-12-26-chess-phone-and-parts 3.1). It reads the chapters
  * (each `h2` with an `id`, or the levels in `headingLevels`) and the reading time off the text itself, and reads them again when the text changes. A docs
  * site of many pages is `ReaderPage` with `DocsRail`.
@@ -72,18 +67,17 @@ function ArticleRail({ file, place, icon, pages, current, headings, folders, onN
  * @param {string}    [place='Docs']  under the rail's title, and its section's name
  * @param {string}    [icon='book-open']  the root's icon
  * @param {Array}     crumbs     BrowserTopBar's `crumbs`
- * @param {ReactNode} [actions]  the page's action, at the right of On this page's head; at the top bar's right when there is no
- *                               right rail (no chapters, or under 1024)
+ * @param {ReactNode} [actions]  the page's action, at the right of the top bar
  * @param {string}    title      the page's h1
  * @param {string}    [lede]     under the title
  * @param {ReactNode} [byline]   over the reading time
  * @param {ReactNode} [meta]     under the reading time
  * @param {boolean}   [phone=false]  a phone: the page alone in one column under the status band, and a round button that opens a window in the rail: every page, the open one lit, a folder's pages under its name, then the open page's chapters
- * @param {boolean}   [leftOpen]   the left rail is shown; without it the page keeps count itself, open at the start. Under 768 the rail opens from the top bar's Menu button whatever this says
+ * @param {boolean}   [leftOpen]   the left rail is shown; without it the page keeps count itself, open at the start. On mobile the rail opens from the top bar's Menu button whatever this says
  * @param {Function}  [onLeftOpenChange]   `(open) => void`, from `railKeys`
- * @param {boolean}   [rightOpen]  the same for the right rail; shut, `actions` are at the top bar's right
+ * @param {boolean}   [rightOpen]  On this page is shown, from 1024; without it the page keeps count itself, open at the start
  * @param {Function}  [onRightOpenChange]  `(open) => void`, from `railKeys`
- * @param {boolean}   [railKeys=false]  `[` opens and shuts the left rail, `]` the right; not while typing, and not when that side has no rail
+ * @param {boolean}   [railKeys=false]  `[` opens and shuts the left rail, `]` On this page; not while typing, and not when that side has no rail
  * @param {'all'|'current'|'none'|Function} [foldersOpen='all']  the folders open until one is pressed: every one, the one that holds the open page, none, or `(folder) => boolean`
  * @param {Array}     [openFolders]  the open folders' `at`s, when the app holds them
  * @param {Function}  [onOpenFoldersChange]  `(ats) => void`, every open folder after a press
@@ -114,11 +108,10 @@ export default function DocsArticle({ pages = [], current, onNavigate, file, pla
     watch.observe(article.current, { subtree: true, childList: true })
     return () => watch.disconnect()
   }, [current, levels])
-  const narrow = useMediaQuery('(max-width: 767px)')
+  const narrow = useMobile()
   const hasRight = useMediaQuery('(min-width: 1024px)') && read.headings.length > 0
   const left = leftOpen ?? own.left
   const right = rightOpen ?? own.right
-  const railed = hasRight && right
   useRailKeys(railKeys && !phone ? EDITOR_RAIL_KEYS : false, {
     onLeft: narrow ? null : () => { setOwn((was) => ({ ...was, left: !left })); onLeftOpenChange?.(!left) },
     onRight: hasRight ? () => { setOwn((was) => ({ ...was, right: !right })); onRightOpenChange?.(!right) } : null,
@@ -141,7 +134,7 @@ export default function DocsArticle({ pages = [], current, onNavigate, file, pla
           {lede && <p className="m-0 text-(length:--kol-phone-title) leading-(--kol-phone-title-lh) [font-weight:var(--kol-phone-weight)] text-oq-64">{lede}</p>}
           {about}
         </div>
-        <article ref={article} data-markdown="article" className="flex w-full flex-col" data-type-free>{children}</article>
+        <article ref={article} data-markdown="docs" className="flex w-full flex-col" data-type-free>{children}</article>
         {chapters && (
           <PhoneWindowRail title={place} onClose={() => setChapters(false)} flush>
             {pages.filter((p) => !p.pages).map(pageRow)}
@@ -162,15 +155,10 @@ export default function DocsArticle({ pages = [], current, onNavigate, file, pla
   return (
     <div className="h-dvh" data-docs-article={current}>
       <CatalogFrame sidebar={(left || narrow) && rail}>
-        <ReaderPage ground={false} variant="article" articleRef={article} title={title} lede={lede}
+        <ReaderPage ground={false} variant="docs" articleRef={article} title={title} lede={lede}
           meta={about}
-          top={<BrowserTopBar crumbs={crumbs} actions={!railed && actions} />}
-          railHeader={<RailHeadEditor title="On this page" actions={railed && actions} />}
-          aside={right && read.headings.length > 0 && (
-            <div className="flex flex-col gap-1" data-on-this-page>
-              <DocsToc toc={read.headings.map((h) => ({ id: h.id, label: indented(h, 'block') }))} root="[data-reader-text]" onNavigate={goTo} />
-            </div>
-          )}>
+          top={<BrowserTopBar crumbs={crumbs} actions={actions} />}
+          toc={hasRight && right ? read.headings.map((h) => ({ id: h.id, label: indented(h, 'block') })) : []}>
           {children}
         </ReaderPage>
       </CatalogFrame>

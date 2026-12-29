@@ -6,7 +6,7 @@ icon: file-text
 
 ## What a page holds
 
-A docs page is a **left rail** to move between pages, a reading column, and a right rail for the page in view. The text is markdown, drawn in the `docs` style; see [[text-styles|text styles]].
+A docs page is a **left rail** to move between pages, a reading column, and On this page beside it. The text is markdown, drawn in the `docs` style; see [[text-styles|text styles]].
 
 - Titles in the compact face, text in the sans, code and labels in mono
 - Links are the text's ink over an accent rule

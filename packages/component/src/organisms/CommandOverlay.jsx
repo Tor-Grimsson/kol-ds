@@ -1,4 +1,5 @@
 import { Fragment, useEffect, useId, useRef, useState } from 'react'
+import Button from '../atoms/Button.jsx'
 import Input from '../atoms/Input.jsx'
 import { KbdKeys } from '../atoms/Kbd.jsx'
 import TreeRow from '../molecules/TreeRow.jsx'
@@ -6,6 +7,7 @@ import { PopoverLayer } from '../utilities/Popover.jsx'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import Tag from '../atoms/Tag.jsx'
 import TabsRow from '../molecules/TabsRow.jsx'
+import useMobile from '../hooks/useMobile.js'
 import { shortcutInScope } from './ShortcutsOverlay.jsx'
 import { createIndex, search } from '@kolkrabbi/kol-search'
 
@@ -70,6 +72,9 @@ function shortcutFolds(shortcuts, path) {
  * You filter the rows and pass them in; picking one hands it to `onSelect`. The ⌘K key that opens it is yours to bind.
  * The arrows move the lit row, Enter picks it, ⌘Enter opens every result, Escape closes. A row with `items` is a
  * group that opens in place: ArrowRight or Enter opens it, ArrowLeft closes it.
+ *
+ * On mobile it is a full page: the field with a close button beside it, the rows 44 high under it, and every result or
+ * Expand all as a button at the foot in place of the keys.
  *
  * @param {boolean} open shows it
  * @param {Function} onClose on Escape, a press outside, and after a pick
@@ -194,7 +199,8 @@ function CommandOverlayGrouped({ open, onClose, mode = 'search', query = '', onQ
   if (keymap && !onQueryChange) query = ownQuery
   const setQuery = keymap && !onQueryChange ? (v) => { setOwnQuery(v); onActive?.(0) } : onQueryChange
   useEffect(() => { if (!open) setOwnQuery('') }, [open])
-  const md = size === 'md'
+  const phone = useMobile()
+  const md = phone || size === 'md'
   const input = useRef(null)
   const panel = useRef(null)
   const list = useRef(null)
@@ -277,16 +283,20 @@ function CommandOverlayGrouped({ open, onClose, mode = 'search', query = '', onQ
         aria-label={ariaLabel ?? (keymap ? 'Shortcuts' : 'Search')}
         data-search-panel=""
         data-kolbox-search=""
+        data-phone-full={phone ? '' : undefined}
+        data-density={phone ? 'phone' : undefined}
         tabIndex={field ? undefined : -1}
         onKeyDown={field ? undefined : key}
-        className={`kol-command-panel${md ? ' kol-command-panel--md' : ''}${body != null ? ' w-[var(--kol-content-panel)]!' : ''} kol-overlay-surface mt-[20vh] flex max-w-[calc(100vw-var(--kol-spacing-8))] flex-col self-start overflow-hidden outline-none`}
+        className={`kol-command-panel${md ? ' kol-command-panel--md' : ''}${body != null && !phone ? ' w-[var(--kol-content-panel)]!' : ''} ${phone ? 'h-full w-full! rounded-none!' : 'kol-overlay-surface mt-[20vh] max-w-[calc(100vw-var(--kol-spacing-8))] self-start'} flex flex-col overflow-hidden outline-none`}
       >
         {field && (
-          <div className="flex flex-col gap-2 p-2">
+          <div className={`flex flex-col gap-2 ${phone ? 'px-(--kol-phone-margin) pt-[calc(var(--kol-safe-top)+var(--kol-spacing-2))] pb-2' : 'p-2'}`}>
             {head}
+            <div className={phone ? 'flex items-center gap-2' : 'contents'}>
             <Input
               ref={input}
               size="md"
+              className={phone ? 'min-w-0 flex-1' : undefined}
               iconLeft={onBack ? undefined : 'search'}
               slotLeft={onBack && (
                 <button type="button" aria-label={backLabel} onMouseDown={(e) => e.preventDefault()} onClick={onBack} className="flex shrink-0 cursor-pointer items-center text-oq-64 transition-colors hover:text-oq-96">
@@ -302,25 +312,27 @@ function CommandOverlayGrouped({ open, onClose, mode = 'search', query = '', onQ
               value={query}
               onChange={(e) => setQuery?.(e.target.value)}
               onKeyDown={key}
-              slotRight={!query && !keymap && mark && <KbdKeys size="sm" keys={mark} />} />
+              slotRight={!query && !keymap && !phone && mark && <KbdKeys size="sm" keys={mark} />} />
+            {phone && <Button variant="ghost" iconOnly="x" aria-label="Close" onClick={onClose} className="shrink-0" />}
+            </div>
             {tabs.length > 0 && <TabsRow variant="track" tabs={tabs} value={tab} onChange={(v) => { onTab?.(v); input.current?.focus()   }} className={`${md ? '' : 'h-10! '}w-full overflow-x-auto [scrollbar-width:none] [&>button]:flex-1 [&>button]:shrink-0 [&>button]:px-4`} />}
           </div>
         )}
         {body != null && (
           <>
             <div role="separator" className="kol-command-rule h-px shrink-0" />
-            <div className="max-h-[70vh] overflow-y-auto">{body}</div>
+            <div className={phone ? 'min-h-0 flex-1 overflow-y-auto px-(--kol-phone-margin) pb-[max(16px,var(--kol-safe-bottom))]' : 'max-h-[70vh] overflow-y-auto'}>{body}</div>
           </>
         )}
         {body == null && (rows.length > 0 || field) && (
           <>
             {rows.length === 0 && (
-              <div className="flex h-80 flex-col items-center justify-center gap-2 px-8 text-center" data-search-empty="">
+              <div className={`flex ${phone ? 'flex-1' : 'h-80'} flex-col items-center justify-center gap-2 px-8 text-center`} data-search-empty="">
                 <span className="kol-command-group">{query ? `Nothing found for “${query}”` : 'Nothing to show'}</span>
                 {empty && <span className="kol-command-group">{empty}</span>}
               </div>
             )}
-            {rows.length > 0 && <div ref={list} id={listId} role="listbox" className={`flex h-80 flex-col ${md ? '' : 'gap-0.5 '}overflow-y-auto px-2 ${field ? '' : 'pt-2'}`}>
+            {rows.length > 0 && <div ref={list} id={listId} role="listbox" className={`flex flex-col ${md ? '' : 'gap-0.5 '}overflow-y-auto ${phone ? 'min-h-0 flex-1 overscroll-contain px-(--kol-phone-margin) pb-[max(16px,var(--kol-safe-bottom))]' : 'h-80 px-2'} ${field ? '' : 'pt-2'}`}>
               {shown.map((g, gi) => (
                 <Fragment key={gi}>
                   {g.title && g.rows.length > 0 && <div className={`kol-command-group shrink-0 ${md ? 'px-2' : 'px-3'} pt-3 pb-2 uppercase`}>{g.title}</div>}
@@ -343,7 +355,7 @@ function CommandOverlayGrouped({ open, onClose, mode = 'search', query = '', onQ
                         label={r.body
                           ? <span className="flex min-w-0 flex-col"><span className="truncate"><MatchLabel label={r.label} query={query} ranges={r.highlights} /></span><span className="kol-command-body truncate"><MatchLabel label={r.body} ranges={r.bodyHighlights ?? []} /></span></span>
                           : <MatchLabel label={r.label} query={query} ranges={r.highlights} />}
-                        className={r.body ? `h-auto! ${md ? 'min-h-8' : 'min-h-10'} py-1.5${md ? ' gap-2!' : ''}` : md ? 'h-8! gap-2!' : undefined}
+                        className={r.body ? `h-auto! ${phone ? 'min-h-(--kol-phone-row)' : md ? 'min-h-8' : 'min-h-10'} py-1.5${md ? ' gap-2!' : ''}` : phone ? 'h-11! gap-2!' : md ? 'h-8! gap-2!' : undefined}
                         active={i === active}
                         disabled={r.disabled}
                         onMouseDown={(e) => e.preventDefault()}
@@ -357,8 +369,14 @@ function CommandOverlayGrouped({ open, onClose, mode = 'search', query = '', onQ
                 </Fragment>
               ))}
             </div>}
-            <div role="separator" className="kol-command-rule mt-2 h-px shrink-0" />
-            <footer className="kol-command-foot flex h-10 shrink-0 items-center gap-4 px-4">
+            {phone && (more || (folds.length > 0 && !query)) && (
+              <div className="flex shrink-0 gap-2 px-(--kol-phone-margin) pt-2 pb-[max(16px,var(--kol-safe-bottom))]" data-search-foot="">
+                {more && <Button variant="primary" onMouseDown={(e) => e.preventDefault()} onClick={more.run} className="min-w-0 flex-1" data-more>{more.label}</Button>}
+                {folds.length > 0 && !query && <Button variant="primary" onMouseDown={(e) => e.preventDefault()} onClick={toggleAll} className="min-w-0 flex-1" data-fold-all>{allOpen ? 'Collapse all' : 'Expand all'}</Button>}
+              </div>
+            )}
+            {!phone && <div role="separator" className="kol-command-rule mt-2 h-px shrink-0" />}
+            {!phone && <footer className="kol-command-foot flex h-10 shrink-0 items-center gap-4 px-4">
               {rows.length > 1 && <FootKey k="↑↓">Navigate</FootKey>}
               {rows.length > 0 && enter && <FootKey k="↵">{enter}</FootKey>}
               {rows.length === 0 && query && emptyEnterWord && <FootKey k="↵">{emptyEnterWord}</FootKey>}
@@ -375,7 +393,7 @@ function CommandOverlayGrouped({ open, onClose, mode = 'search', query = '', onQ
                   <FootKey k="⌘↵">{allOpen ? 'Collapse all' : 'Expand all'}</FootKey>
                 </button>
               )}
-            </footer>
+            </footer>}
           </>
         )}
       </section>

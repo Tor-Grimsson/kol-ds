@@ -2,8 +2,6 @@ import { useState } from 'react'
 import { Skeleton, Tree } from '@kolkrabbi/kol-component'
 import { AppShell } from '@kolkrabbi/kol-shell'
 
-export const text = 'A rail with its places in named sections and a file tree under them, that slides over the page on a phone.'
-
 const FILES = [
   { id: 'brand', label: 'Brand', children: [
     { id: 'logo', label: 'logo.svg' },

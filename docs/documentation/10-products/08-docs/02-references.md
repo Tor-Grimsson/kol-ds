@@ -3,7 +3,7 @@ title: Docs references
 type: reference
 status: active
 created: 2026-12-27
-updated: 2026-12-27
+updated: 2026-12-29
 description: What Docs follows
 tags:
   - domain/compositions
@@ -19,10 +19,6 @@ related:
 
 | Reference | What it gives |
 |---|---|
-| Folio's document ([[../../09-apps/01-folio/03-reader\|Reader]]) | The drawing of a written page: chapters at the left, the breadcrumb over the text, the chapters again at the right, all on one ground |
+| Folio's document ([[../../09-apps/01-folio/03-reader\|Reader]]) | The drawing of a written page: chapters at the left, the breadcrumb over the text, the chapters again beside it, all on one ground |
 | kol-fxr's docs page (`src/docs/`) | The reading page `ReaderPage` was lifted from |
-| kol-fxr's editor right rail (`src/editor/ui/RightRail.jsx`) | The rail's head: the title at the left, the actions at the right |
-| His pictures, Images 96 and 97 of 2026-12-27 | The right rail running whole, with no bar over it |
-| His picture, Image 98 of 2026-12-27 | An editor's right rail |
-
-His pictures were given in the conversation and are not saved in this folder.
+| The showcase's right column ([[../../../operations/14-reviews/01-2026-12-29-apps-and-showcase\|the review of 2026-12-29]], P1, picture 1) | On this page: a small title over the links, beside the text, with no line |

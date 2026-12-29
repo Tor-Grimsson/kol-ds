@@ -132,11 +132,11 @@ export const OFF_SHOWCASE = {
     WindowStroke ModalRollScopes StepPicker EntryScreen CategoryScreen EffectScreen SourceScreen RailRandomiser WindowLineSwell
     LineSwellSettings PopoverEffect PopoverStyles PopoverTypeSettings RailFind RailFile RailFileInfo RailFileImages RailFileDetails PresentFrame
     RailPosition RailLayout RailAppearance RailHeaderActions RailPaintField RailForms RailCameraPoses RailEffectRow
-    RailTweaks KineticPanel EffectBody StackCards EffectChips EffectSourceCard RailModules RailModulesCase RailModulesParked PatchTable RailRack RailRackView RailRackPresets HomeRail
-    FolderCard RailSwitcher MediaPicker`,
+    KineticPanel EffectBody StackCards EffectChips EffectSourceCard RailModules RailModulesCase RailModulesParked PatchTable RailRack RailRackView RailRackPresets
+    FolderCard MediaPicker`,
   'a part of the design tools or of kol-fxr\'s screens taken into KOL; it comes with the tools, after Core (plan 2.53)'),
   ...off(`AnimatedTitle AssetGrid ProsePreview TiltCard SectionCardItem ContentRow ContentCollection
-    AsciiCursor GrowthLineStage SectionSplit FlipCard ProfileCard
+    AsciiCursor GrowthLineStage FlipCard ProfileCard
     SizeOrDownload`,
   'a website or content part (kol-website and the site layouts); Blocks shows whole layouts, not these (plan 3.2)'),
   ...off(`MediaLibrary MediaInspector SettingsMulti Kanban SortableGrid CollectionTable
@@ -144,8 +144,8 @@ export const OFF_SHOWCASE = {
   'an app\'s own panel or rail (media library, settings, boards, collections, the nav rail, the older calendar views); the apps draw it'),
   ...off('SettingsAccount',
     'a layout\'s own part: Blocks drew it in its settings window and media grid until Blocks kept the two sidebars only (plan-2026-12-20-menu-parts 4.4); the apps draw it'),
-  ...off(`MobileScreen MobileNavBar MobileSettingsRow MobileThumbnail MobileSectionHeader MobileTitlePill
-    MobileFileRow MobileNotification MobileAnnouncementCard`,
+  ...off(`MobileScreen MobileNavBar MobileSettingsRow MobileSectionHeader MobileTitlePill
+    MobileNotification`,
     'a phone app\'s own screen part; the phone apps draw it, PhoneRail shows the phone\'s rail'),
   ...off('RailHint RailNav',
     'a member of a part on the showcase (Menu, Rail) that none of its examples uses yet'),
@@ -153,7 +153,7 @@ export const OFF_SHOWCASE = {
     'a context, provider, loader or slot: draws nothing of its own'),
   ...off(`DashMetricCard DashStackedBarCard DashChartCard RankedList
     DetailsOverlay DeltaBadge Behaviours TaskCard
-    KanbanColumn DashboardGrid GridCard`,
+    KanbanColumn DashboardGrid DashboardBar GridCard`,
   'kol-dashboards: a dashboard\'s cards and frame; apps/metric draws them, the Chart page shows the charts'),
   ...off('DashboardWall', 'kol-dashboards: a whole screen for a big monitor; the Folio demo draws it at /dashboard (plan 6.4)'),
   ...off('Folio', 'kol-folio: the texts app and its writer; apps/folio runs it'),
@@ -172,10 +172,10 @@ export const OFF_SHOWCASE = {
     EnvelopeModeToggle`,
   'kol-hardware: the instrument rack, its frames and modules; the Analog page shows its panel controls, the rest comes with the tools'),
   ...off('Notes', 'kol-notes: the notes tool; it reads its own client, so the app draws it'),
-  ...off(`EditorRightRail RailTop RightRailTop RailPillRight
-    ReaderPage DocsArticle DocsRail DocsCards DocsTopRail DocsSearchField DocsHome DocsCopyPage ScreenLanding AppLanding DemoBar HomePhone
-    ScreenActivity ScreenMirror ScreenSearch ScreenSettings ScreenLogIn ScreenFile DeckScreenChrome FloatActionMenu
-    PageBleed PageDocked WalkthroughPanel CatalogFile CatalogLibrary CatalogHome CatalogFrame BrowserTopBar
+  ...off(` RailTop RightRailTop RailPillRight
+    ReaderPage DocsArticle DocsRail DocsCards DocsTopRail DocsSearchField DocsHome DocsCopyPage DemoBar HomePhone
+    ScreenActivity ScreenMirror ScreenSearch ScreenFile DeckScreenChrome FloatActionMenu
+    PageBleed PageDocked WalkthroughPanel CatalogFile CatalogLibrary
     CatalogPage SettingsShortcuts AppHub AccountForm SignInPage HubSettings HubDev AppStudio StudioCreate
     StudioCreateAction StudioDetail`,
   'kol-shell: an app\'s own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them'),

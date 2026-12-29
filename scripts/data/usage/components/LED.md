@@ -7,7 +7,7 @@
 - **Real-world usages found:** 17 across 11 files in 3 apps
 - **Weighted inbound:** 36★ across 11 edges: 3×4★ · 8×3★
 - **Used in:** kol-mirror, kol-monitor, kol-website
-- **Drawn by:** ModuleBody, ModuleClock, ModuleMaths, ModuleNoise, ModuleQuadVCA, ModuleSequencer, which reach kol-fxr
+- **Drawn by:** ModuleBody, ModuleClock, ModuleMaths, ModuleNoise, ModuleQuadVCA, ModuleSequencer
 
 ## Who depends on this
 

@@ -18,7 +18,7 @@ tags:
   - domain/app-shell
 related:
   - "[[INDEX|Chassis]]"
-  - "[[04-phone|Chassis on a phone]]"
+  - "[[04-phone|Chassis on mobile]]"
   - "[[../INDEX|Products]]"
   - "[[../../INDEX|KOL documentation]]"
   - "[[../../04-compositions/29-chassis|Chassis]]"
@@ -39,7 +39,7 @@ The [[../../04-compositions/29-chassis|Chassis]] owns the frame. The canvas in t
 | A rail's limits: 380 wide, rail rows | The rails | They hold on rails only; nothing in the middle is squeezed to them | the board is 756 wide at 1440 by 900 |
 | An app file | The app | It lays parts out and draws nothing itself | `kol-chess/src/screens` |
 
-The phone side is [[04-phone|Chassis on a phone]].
+The phone side is [[04-phone|Chassis on mobile]].
 
 ## Worked case
 

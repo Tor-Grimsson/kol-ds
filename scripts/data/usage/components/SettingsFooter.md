@@ -3,11 +3,11 @@
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** organisms
 - **Family:** Core
-- **Tags:** `family/core` `used-by/kol-mirror` `used-by/kol-website`
-- **Real-world usages found:** 3 across 3 files in 2 apps
-- **Weighted inbound:** 9★ across 3 edges: 3×3★
-- **Used in:** kol-mirror, kol-website
-- **Drawn by:** AppItemMenuProvider, HubSettings, HubSettingsRail, MediaInspector, which reach kol-branding, kol-chess, kol-fxr, kol-hq, kol-monitor
+- **Tags:** `family/core` `used-by/kol-mirror`
+- **Real-world usages found:** 2 across 2 files in 1 apps
+- **Weighted inbound:** 6★ across 2 edges: 2×3★
+- **Used in:** kol-mirror
+- **Drawn by:** AppItemMenuProvider, HubSettings, HubSettingsRail, MediaInspector, which reach kol-branding, kol-chess, kol-fxr, kol-hq, kol-monitor, kol-website
 
 ## Who depends on this
 
@@ -17,7 +17,6 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 |---|---|---|
 | 3 | 1 | `kol-mirror/src/components/hall-of-mirrors/PatchTableOverlay.jsx` |
 | 3 | 1 | `kol-mirror/src/components/mirror/StudioRail.jsx` |
-| 3 | 1 | `kol-website/apps/media/src/App.jsx` |
 
 ## Import
 
@@ -26,13 +25,6 @@ import { SettingsFooter } from '@kolkrabbi/kol-component'
 ```
 
 ## Real usage
-
-From `kol-website/apps/media/src/App.jsx`:
-
-```jsx
-<SettingsFooter onReset={onReset} resetLabel="Reset preferences">{footer}</SettingsFooter>}>
-      <TabsRow look="text" size={12} tracked overflow="wrap" className="gap-x-6" tabs={RAIL_TABS} value={tab} onChange={onTab} ariaLabel="Settings tabs" />
-```
 
 From `kol-mirror/src/components/hall-of-mirrors/PatchTableOverlay.jsx`:
 

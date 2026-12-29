@@ -4,8 +4,8 @@
 - **Category:** atoms
 - **Family:** none
 - **Tags:** `used-by/kol-branding` `used-by/kol-chess` `used-by/kol-fxr` `used-by/kol-monitor`
-- **Real-world usages found:** 33 across 28 files in 4 apps
-- **Weighted inbound:** 84★ across 28 edges: 28×3★
+- **Real-world usages found:** 30 across 25 files in 4 apps
+- **Weighted inbound:** 75★ across 25 edges: 25×3★
 - **Used in:** kol-branding, kol-chess, kol-fxr, kol-monitor
 - **Drawn by:** FontWindow, MediaInspector, ModalRollScopes, MotionWindow, PopoverEffect, RailTweaks, SettingsSections, WindowExport, WindowGenerator, WindowNew, which reach kol-hq, kol-mirror, kol-website
 
@@ -27,7 +27,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 3 | 1 | `kol-branding/apps/brand/src/studiolab/components/effects/fields.jsx` |
 | 3 | 1 | `kol-branding/apps/brand/src/studiolab/components/export/token-settings.jsx` |
 | 3 | 1 | `kol-branding/apps/brand/src/studiolab/components/logo/logo-export-panel.jsx` |
-| … | | _16 more_ |
+| … | | _13 more_ |
 
 ## Import
 

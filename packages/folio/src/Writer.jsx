@@ -1,15 +1,14 @@
 import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import Rich, { withFonts, withoutFonts, lorem, LOREM_SENTENCE, LOREM_PARAGRAPH, LOREM_WRAP, CANVASES, groundOf, paperTheme } from './Rich.jsx'
+import Rich, { caretOf, withFonts, withoutFonts, lorem, LOREM_SENTENCE, LOREM_PARAGRAPH, LOREM_WRAP, CANVASES, groundOf, paperTheme } from './Rich.jsx'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import { Icon } from './parts.jsx'
 import { writerHost } from './host.js'
-import { MarkdownBody } from '@kolkrabbi/kol-framework'
 import { useTheme } from '@kolkrabbi/kol-framework/src/theme.js'
 
 import { ago, useSettings, setSettings, useSKey, CanvasTheme } from './settings.js'
 import { CodeLine, CODE_LANGS, prismOf, useCodeTheme } from './Fence.jsx'
-import { Button, ButtonSplit, ColorInputRow, MenuDropdown, EditorShell, FindBar, Input, LabeledControl, LabeledControlSection, Menu, PickerFill, Rail, RailHeader, ShortcutsOverlay, StatusBar, TabsRow, Textarea, ToolSplit, Tooltip, useDragResize, Toggle } from '@kolkrabbi/kol-component'
-import { RailLibrary, CommandPalette, ToolRow, menuItems, barMenus } from './EditorChrome.jsx'
+import { Button, ButtonSplit, ColorInputRow, MenuDropdown, EditorShell, FindBar, Input, LabeledControl, LabeledControlSection, Menu, PickerFill, Rail, RailHeader, ShortcutsOverlay, StatusBar, TabsRow, Textarea, ToolSplit, Tooltip, useDragResize, useMobile, Toggle } from '@kolkrabbi/kol-component'
+import { RailLibrary, CommandPalette, ToolRow, mainMenus, menuItems } from './EditorChrome.jsx'
 import CodeEditor, { formatDocument } from './CodeEditor.jsx'
 import { undo as cmUndo, redo as cmRedo, toggleComment, selectAll as cmSelectAll } from '@codemirror/commands'
 import { foldAll, unfoldAll } from '@codemirror/language'
@@ -17,6 +16,10 @@ import { nextDiagnostic, openLintPanel } from '@codemirror/lint'
 import { ImagePicker, embeds, pastedImage, MEDIA_LISTED } from './Media.jsx'
 import { client } from './client.js'
 import { mdOf } from './toMd.js'
+import { drawingAt, drawingOf, drawingsFromRich, drawingsToRich, hexOfCss, inkDrawings, joinDrawings, nextDrawing, pictureOf, splitDrawings, usedDrawings } from './drawing.js'
+import DrawingPad from './DrawingPad.jsx'
+import WriterPhone from './WriterPhone.jsx'
+import WriterReader, { DrawnMarkdown } from './WriterReader.jsx'
 
 const post = (verb, body) => client()[verb](body)
 
@@ -25,6 +28,7 @@ const TOKEN = /(`[^`]+`|\*\*[^*]+\*\*|\*[^*\s][^*]*\*|\[[^\]]+\]\([^)]*\))/g
 const Tokens = ({ line }) => line.split(TOKEN).map((part, i) => (i % 2 ? <span key={i} className="text-accent-primary">{part}</span> : part))
 const STARTER = '# Untitled\n\nA first line.\n'
 const BUCKET_LABEL = { r2: 'Media', private: 'Private' }
+const RAIL_FIELDS = '-mx-(--kol-phone-margin) flex flex-col [--kol-tabs-track-h:var(--kol-ctl)] [&_.kol-control:not(.kol-control--textarea)]:h-(--kol-ctl)'
 const FORMATS = [['text', 'Text'], ['code', 'Code']]
 const kindOf = (f) => (f === 'rich' || f === 'txt' ? 'text' : 'code')
 const LANGUAGES = [['md', 'Markdown'], ...CODE_LANGS.map(([e, , label]) => [e, label])]
@@ -58,9 +62,13 @@ const SHORTCUTS = [
   { label: 'Code block', icon: 'code', block: true },
 ]
 
-function Preview({ body }) {
-  return <MarkdownBody variant="docs" source={body} codeDark={useCodeTheme() === 'dark'} />
+function Preview({ body, ink }) {
+  return <DrawnMarkdown source={body} ink={ink} codeDark={useCodeTheme() === 'dark'} />
 }
+const count = (n, one) => `${n} ${one}${n === 1 ? '' : 's'}`
+const headingOf = (format, source) => (format === 'md' && /^#\s+(.+)$/m.exec(source)?.[1]?.trim()) || (format === 'rich' && /<h1[^>]*>([\s\S]*?)<\/h1>/i.exec(source)?.[1]?.replace(/<[^>]+>/g, '').trim()) || ''
+const isEmpty = (format, source, ext) => !source.trim() || source === starterOf(format, ext) || (format === 'rich' && !/<img/i.test(source) && !source.replace(/<[^>]+>|&nbsp;/g, '').trim())
+const namedApart = (doc) => { if (!doc) return ''; if (doc.own) return doc.own.title ?? ''; const heading = headingOf(doc.format ?? 'md', doc.source); return heading && doc.title && doc.title !== heading ? doc.title : '' }
 
 const Field = (props) => <Input size="xs" {...props} />
 const Tool = ({ icon, children, ...rest }) => (
@@ -115,17 +123,19 @@ function writeFm(src, fields) {
 }
 const LANGS = ['is', 'en', 'de']
 
+const Part = ({ bare, children, ...rest }) => (bare ? <div className="flex flex-col gap-2 px-(--kol-phone-margin)">{children}</div> : <LabeledControlSection variant="editor" {...rest}>{children}</LabeledControlSection>)
 const NEW_PLACE = 'kol-folio-new-place'
-function DocumentSections({ source, onApply, isMd, shelf, onShelf, format, fileName, words, lines }) {
+function DocumentSections({ source, onApply, isMd, shelf, onShelf, format, fileName, words, lines, unit = 'line', bare = false, children }) {
   const { library, place = {} } = writerHost()
   const label = place.label ?? 'Shelf'
   const fm = readFm(source)
   const langs = (fm.lang ?? '').toLowerCase().split(/[-,\s]+/).filter(Boolean)
   const set = (fields) => onApply(writeFm(source, { date: fm.date ?? '', lang: langs.join(', '), description: fm.description ?? '', ...fields }))
-  const Value = ({ children }) => <span className="min-w-0 flex-1 truncate border border-transparent px-2 text-surface-on-primary">{children}</span>
+  const Value = ({ wrap, children }) => <span className={`min-w-0 flex-1 border border-transparent px-2 text-surface-on-primary ${wrap ? 'block' : 'truncate'}`}>{children}</span>
   return (
     <>
-      <LabeledControlSection variant="editor" label="Document">
+      <Part bare={bare} label="Document">
+        {children}
         <LabeledControl horizontal label={label}>
           <MenuDropdown size="xs" ariaLabel={label} className="min-w-0 flex-1" value={shelf}
             options={[...library.shelves().map((x) => ({ value: x.id, label: x.label })), ...(place.create ? [{ value: NEW_PLACE, label: place.create.label }] : [])]}
@@ -137,8 +147,8 @@ function DocumentSections({ source, onApply, isMd, shelf, onShelf, format, fileN
         </LabeledControl>
         <LabeledControl horizontal label="Format"><Value>{format}</Value></LabeledControl>
         <LabeledControl horizontal label="File"><Value>{fileName}</Value></LabeledControl>
-        <LabeledControl horizontal label="Length"><Value>{words} words, {lines} lines</Value></LabeledControl>
-      </LabeledControlSection>
+        <LabeledControl horizontal label="Length"><Value wrap>{count(words, 'word')}, {count(lines, unit)}</Value></LabeledControl>
+      </Part>
       {isMd && (
         <LabeledControlSection variant="editor" label="Details">
           <LabeledControl label="Date">
@@ -194,28 +204,39 @@ function ZoomMenu({ anchor, open, onClose, zoom = 1, onZoom, rows, groups = [] }
 }
 
 const hexOf = (c) => (c ? `#${String(c).replace('#', '').slice(0, 6).toUpperCase()}` : null)
-export function ColorRow({ label, value, onChange }) {
+const groundNow = () => {
+  const css = getComputedStyle(document.querySelector('[data-writer-canvas]'))
+  return { paper: hexOfCss(css.getPropertyValue('--kol-surface-primary')), ink: hexOfCss(css.getPropertyValue('--kol-surface-on-primary')) }
+}
+export function ColorRow({ label, value, fallback, onChange }) {
+  const shown = hexOf(value ?? fallback)
   return (
     <LabeledControl horizontal label={label}>
       <div className="min-w-0 flex-1">
-        <ColorInputRow variant="joined" picker={PickerFill} clearable label={label} value={hexOf(value)} resolved={hexOf(value)} opacity={null} onChange={(v) => onChange(hexOf(v))} />
+        <ColorInputRow variant="joined" picker={PickerFill} clearable label={label} value={shown} resolved={shown} opacity={null} onChange={(v) => onChange(hexOf(v))} />
       </div>
     </LabeledControl>
   )
 }
 export const MARGINS = [['l', 'Left'], ['r', 'Right'], ['t', 'Top'], ['b', 'Bottom']]
-function PageSection({ page, onPage, margins, defaults }) {
+function PageSection({ page, onPage, margins, defaults, bare = false }) {
+  const { theme } = useTheme()
+  const [ground, setGround] = useState({})
+  useEffect(() => {
+    const id = requestAnimationFrame(() => setGround(groundNow()))
+    return () => cancelAnimationFrame(id)
+  }, [theme])
   const set = (k) => (v) => onPage((p) => { const n = { ...p }; if (v) n[k] = v; else delete n[k]; return n })
   return (
-    <LabeledControlSection variant="editor" label="Page" end={margins && <Button size="xs" iconOnly="refresh" aria-label="Reset margins" onClick={() => onPage((p) => { const { margins: _m, ...rest } = p; return defaults ? { ...rest, margins: { ...defaults } } : rest })} className="size-4! rounded-xs" />}>
-      <ColorRow label="Paper" value={page.paper} onChange={set('paper')} />
-      <ColorRow label="Ink" value={page.ink} onChange={set('ink')} />
+    <Part bare={bare} label="Page" end={margins && <Button size="xs" iconOnly="refresh" aria-label="Reset margins" onClick={() => onPage((p) => { const { margins: _m, ...rest } = p; return defaults ? { ...rest, margins: { ...defaults } } : rest })} className="size-4! rounded-xs" />}>
+      <ColorRow label="Paper" value={page.paper} fallback={ground.paper} onChange={set('paper')} />
+      <ColorRow label="Ink" value={page.ink} fallback={ground.ink} onChange={set('ink')} />
       {margins && MARGINS.map(([k, label]) => (
         <LabeledControl key={k} horizontal label={label}>
           <Input size="xs" hug aria-label={`${label} margin`} value={Math.round(margins[k])} onCommit={(text) => { const n = parseFloat(text); if (Number.isFinite(n)) onPage((p) => ({ ...p, margins: { ...p.margins, [k]: Math.max(0, Math.min(400, Math.round(n))) } })) }} className="w-full" />
         </LabeledControl>
       ))}
-    </LabeledControlSection>
+    </Part>
   )
 }
 
@@ -301,9 +322,14 @@ function WriterDocument({ routeKey }) {
   const [file, setFile] = useState(memory?.file ?? existing?.file ?? null)
   const [where, setWhere] = useState(memory?.where ?? (existing ? { collection: existing.collection, id: existing.id } : null))
   const [source, setSource] = useState(memory?.source ?? existing?.source ?? starterOf('rich'))
-  const [name, setName] = useState(memory?.name ?? '')
+  const [name, setName] = useState(memory?.name ?? namedApart(existing))
   const [shelf, setShelf] = useState(existing?.own?.shelf ?? existing?.shelf ?? memory?.shelf ?? host.place?.initial ?? 'self')
   const [mode, setMode] = useState('split')
+  const mobile = useMobile()
+  const [moved] = useState(() => ALIAS.to === location.pathname && Date.now() - ALIAS.at < 2000)
+  const [reading, setReading] = useState(() => mobile && !location.state?.edit && !moved && !!existing && !isEmpty(existing.format ?? 'md', memory?.source ?? existing.source ?? '', existing.ext))
+  const [pad, setPad] = useState(null)
+  const [railOpen, setRailOpen] = useState(null)
   const { editorRail: rail, editorTree: tree, editorPair: pair, palette, accent, hidden = {}, writing, codeZoom = 100, codeMap = false } = useSettings()
   const { theme } = useTheme()
   const writePage = (host.useWritePage ?? noHook)()
@@ -346,20 +372,33 @@ function WriterDocument({ routeKey }) {
   const scroller = useRef(null)
   const dirty = useRef(false)
 
-  const heading1 = (isMd && /^#\s+(.+)$/m.exec(source)?.[1]?.trim()) || (isRich && /<h1[^>]*>([\s\S]*?)<\/h1>/i.exec(source)?.[1]?.replace(/<[^>]+>/g, '').trim()) || ''
-  const title = heading1 || (name ? name.replace(/\.\w+$/, '') : '') || existing?.title || 'Untitled'
-  const lines = source.split('\n')
-  const words = (source.match(/[\p{L}\p{N}’'-]+/gu) ?? []).length
+  const drawn = useMemo(() => (isMd ? splitDrawings(source) : { text: source, tail: '', drawings: {} }), [isMd, source])
+  const { text } = drawn
+  const heading1 = headingOf(format, source)
+  const title = (name ? name.replace(/\.\w+$/, '') : '') || heading1 || existing?.title || 'Untitled'
+  const lines = text.split('\n')
+  const words = (text.match(/[\p{L}\p{N}’'-]+/gu) ?? []).length
     const fileName = `${(name || title).toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/\.\w+$/, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'untitled'}.${extension}`
+  const label = file && !name ? file.split('/').pop() : fileName
+  const rename = (next) => { if (!next?.trim() || next.trim() === label) return; dirty.current = true; setName(next.trim()) }
+  const kept = isRich ? withFonts(source) : isMd ? usedDrawings(source) : source
+  const metaKept = useRef({ shelf: existing?.own?.shelf ?? existing?.shelf ?? null, title: existing?.own?.title ?? null })
 
-  const save = async () => {
+  const creating = useRef(null)
+  const save = () => {
+    if (file) return write()
+    creating.current ??= write().finally(() => { creating.current = null })
+    return creating.current
+  }
+  const write = async () => {
     setState('Saving…')
     try {
       if (!file) {
-        const made = await post('create', { name: fileName, ext: extension, title, shelf, page, source: isRich ? withFonts(source) : source })
+        const made = await post('create', { name: fileName, ext: extension, title, shelf, page, source: kept })
+        metaKept.current = { shelf, title }
         setFile(made.file); setWhere({ collection: made.collection, id: made.id })
         const to = `/edit/${made.collection}/${made.id}`
-        ALIAS.from = location.pathname; ALIAS.to = to; ALIAS.keys[to] = routeKey
+        ALIAS.from = location.pathname; ALIAS.to = to; ALIAS.at = Date.now(); ALIAS.caret = isRich ? caretOf(document.querySelector('[data-folio-write] .rich-page')) : null; ALIAS.keys[to] = routeKey
         MOVED.add(here)
         SESSION.set(to, { source, page, file: made.file, where: { collection: made.collection, id: made.id }, hist: hist.current, format, ext, name, shelf, sel: caret() })
         setSettings((st) => {
@@ -368,20 +407,24 @@ function WriterDocument({ routeKey }) {
         })
         navigate(to, { replace: true })
       } else {
-        const made = await post('save', { file, page, title, source: isRich ? withFonts(source) : source })
+        const made = await post('save', { file, page, title, source: kept })
         if (made?.file && made.file !== file) setFile(made.file)
-        if (where && shelf !== existing?.shelf) await post('meta', { key: `${where.collection}/${where.id}`, ...(existing?.own ?? {}), shelf })
+        const was = metaKept.current
+        if (where && (shelf !== was.shelf || (name && title !== was.title))) {
+          await post('meta', { key: `${where.collection}/${where.id}`, ...(existing?.own ?? {}), ...(name ? { title } : was.title ? { title: was.title } : {}), shelf })
+          metaKept.current = { shelf, title: name ? title : was.title }
+        }
       }
       dirty.current = false
       setSaved(Date.now()); setState('')
     } catch (e) { setState(`Not saved: ${e.message}`) }
   }
   useEffect(() => {
-    if (!dirty.current) return
+    if (!dirty.current || pad) return
     const t = setTimeout(save, 1000)
     return () => clearTimeout(t)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [source, shelf, page, name])
+  }, [source, shelf, page, name, pad])
   useEffect(() => { const t = setInterval(() => tick((n) => n + 1), 30000); return () => clearInterval(t) }, [])
 
   const hist = useRef(memory?.hist ?? { past: [], future: [], at: 0 })
@@ -418,8 +461,8 @@ function WriterDocument({ routeKey }) {
   useEffect(() => { if (memory?.sel) requestAnimationFrame(() => { area.current?.focus(); area.current?.setSelectionRange(...memory.sel) }) }, [])
   const shortcut = (s) => {
     const el = area.current
-    const a = el?.selectionStart ?? source.length
-    const b = el?.selectionEnd ?? source.length
+    const a = el?.selectionStart ?? text.length
+    const b = el?.selectionEnd ?? text.length
     if (s.line) {
       const start = source.lastIndexOf('\n', a - 1) + 1
       edit(source.slice(0, start) + s.line + source.slice(start), a + s.line.length, b + s.line.length)
@@ -522,9 +565,46 @@ function WriterDocument({ routeKey }) {
   const insertImage = (f) => {
     setPicking(false)
     const el = area.current
-    const a = el?.selectionStart ?? source.length, b = el?.selectionEnd ?? source.length
+    const a = el?.selectionStart ?? text.length, b = el?.selectionEnd ?? text.length
     const md = f.url ? `![](${f.url})` : `![[${f.key}]]`
     edit(source.slice(0, a) + md + source.slice(b), a + md.length)
+  }
+  const openPad = async (next) => {
+    if (!file) {
+      ALIAS.draw = true
+      await save()
+      await new Promise((ok) => setTimeout(ok, 100))
+      if (!ALIAS.draw) return
+      ALIAS.draw = false
+    }
+    setPad(next)
+  }
+  const drawFirst = () => { const on = moved && ALIAS.draw; if (on) ALIAS.draw = false; return on }
+  const draw = (name) => setPad({
+    drawing: name ? drawingOf(drawn.drawings[name]) : null,
+    put: (drawing, src) => {
+      if (name) {
+        const { [name]: _was, ...rest } = drawn.drawings
+        if (drawing) return edit(joinDrawings(text, { ...drawn.drawings, [name]: src }))
+        return edit(joinDrawings(text.replace(new RegExp(`!\\[[^\\]\\n]*\\]\\[${name}\\]\\n{0,2}`, 'g'), ''), rest))
+      }
+      if (!drawing) return undefined
+      const next = nextDrawing(drawn)
+      const a = area.current?.selectionStart ?? text.length, b = area.current?.selectionEnd ?? text.length
+      const before = text.slice(0, a), after = text.slice(b)
+      const lead = !before || before.endsWith('\n\n') ? '' : before.endsWith('\n') ? '\n' : '\n\n'
+      const line = `${lead}![Drawing][${next}]${after.startsWith('\n\n') ? '' : after.startsWith('\n') ? '\n' : '\n\n'}`
+      return edit(joinDrawings(before + line + after, { ...drawn.drawings, [next]: src }), a + line.length)
+    },
+  })
+  const onSourceClick = (e) => {
+    const { selectionStart: a, selectionEnd: b } = e.target
+    const name = isMd && a === b && drawingAt(text, a)?.[1]
+    if (name && drawn.drawings[name]) draw(name)
+  }
+  const onPreviewClick = (e) => {
+    const name = e.target.tagName === 'IMG' && Object.keys(drawn.drawings).find((k) => inkDrawings(drawn.drawings[k]) === inkDrawings(e.target.src))
+    if (name) draw(name)
   }
   const [finding, setFinding] = useState(false)
   const [find, setFind] = useState('')
@@ -532,7 +612,7 @@ function WriterDocument({ routeKey }) {
   const [matchCase, setMatchCase] = useState(false)
   const [hit, setHit] = useState(0)
   const finder = useMemo(() => (find ? new RegExp(find.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), matchCase ? 'g' : 'gi') : null), [find, matchCase])
-  const hits = useMemo(() => (finder ? [...source.matchAll(finder)].map((m) => m.index) : []), [finder, source])
+  const hits = useMemo(() => (finder ? [...text.matchAll(finder)].map((m) => m.index) : []), [finder, text])
   const goTo = (n) => {
     if (!hits.length) return
     const i = (n + hits.length) % hits.length
@@ -550,9 +630,9 @@ function WriterDocument({ routeKey }) {
     const a = hits[hit % hits.length]
     edit(source.slice(0, a) + repl + source.slice(a + find.length), a, a + repl.length)
   }
-  const replaceAll = () => { if (finder && hits.length) edit(source.replace(finder, () => repl), 0, 0) }
+  const replaceAll = () => { if (finder && hits.length) edit(text.replace(finder, () => repl) + drawn.tail, 0, 0) }
 
-  const tabLabel = file ? file.split('/').pop() : fileName
+  const tabLabel = label
   const tabs = useTabs(pane ? null : here, tabLabel)
   const openTab = async (path) => { if (path === here) return; if (dirty.current) await save(); navigate(path) }
   const closeTab = (path) => {
@@ -572,15 +652,35 @@ function WriterDocument({ routeKey }) {
   const rightHalf = (e) => { const r = e.currentTarget.getBoundingClientRect(); return e.clientX > r.left + r.width / 2 }
 
   const bodyStyle = [page.paper && `background-color: ${page.paper}`, page.ink && `color: ${page.ink}`].filter(Boolean).join('; ')
-  const exported = () => new Blob([isRich ? `<!doctype html>\n<html><head><meta charset="utf-8"><title>${title}</title></head><body${bodyStyle ? ` style="${bodyStyle}"` : ''}>\n${withFonts(source)}\n</body></html>\n` : source], { type: isRich ? 'text/html' : isMd ? 'text/markdown' : 'text/plain' })
+  const exported = () => new Blob([isRich ? `<!doctype html>\n<html><head><meta charset="utf-8"><title>${title}</title></head><body${bodyStyle ? ` style="${bodyStyle}"` : ''}>\n${inkDrawings(withFonts(source), page.ink ?? CANVASES[paperTheme(page) ?? 'light'].ink)}\n</body></html>\n` : kept], { type: isRich ? 'text/html' : isMd ? 'text/markdown' : 'text/plain' })
   const exportMd = () => {
     const url = URL.createObjectURL(exported())
     Object.assign(document.createElement('a'), { href: url, download: fileName }).click()
     URL.revokeObjectURL(url)
   }
   const preview = () => {
-    if (isMd) { setMode((v) => (v === 'preview' ? 'split' : 'preview')); return }
-    window.open(URL.createObjectURL(exported()), '_blank', 'noopener')
+    if (finding) setFinding(false)
+    setReading((v) => !v)
+  }
+  const pickMode = (v) => (v === 'preview' ? preview() : setMode(v))
+  useEffect(() => {
+    if (!reading || mobile) return undefined
+    const on = (e) => { if (e.key === 'Escape' && !e.defaultPrevented && !document.querySelector('[role=dialog], [role=menu]')) setReading(false) }
+    addEventListener('keydown', on)
+    return () => removeEventListener('keydown', on)
+  }, [reading, mobile])
+  const shareable = () => new File([exported()], fileName, { type: isRich ? 'text/html' : isMd ? 'text/markdown' : 'text/plain' })
+  const padGround = () => { const now = groundNow(); return { paper: page.paper ?? now.paper, ink: page.ink ?? now.ink } }
+  const canShare = mobile && !!navigator.canShare?.({ files: [shareable()] })
+  const share = () => navigator.share({ files: [shareable()], title }).catch(() => {})
+  const leave = async () => {
+    if (dirty.current) await save()
+    navigate(existing ? `/${where.collection}/${where.id}` : home)
+  }
+  const trash = async () => {
+    dirty.current = false
+    await host.remove(where.id)
+    navigate(home)
   }
 
   const [shared, setShared] = useState(null)
@@ -588,7 +688,7 @@ function WriterDocument({ routeKey }) {
     if (dirty.current || !file) await save()
     setState(`Saving to ${BUCKET_LABEL[bucket]}…`)
     try {
-      const out = await post('upload', { bucket, name: file ? file.split('/').pop() : fileName, source: isRich ? withFonts(source) : source, type: isRich ? 'text/html' : isMd ? 'text/markdown' : 'text/plain' })
+      const out = await post('upload', { bucket, name: label, source: kept, type: isRich ? 'text/html' : isMd ? 'text/markdown' : 'text/plain' })
       setShared({ bucket, url: out.url }); setState('')
     } catch (e) { setState(`Not in ${BUCKET_LABEL[bucket]}: ${e.message}`) }
   }
@@ -611,8 +711,8 @@ function WriterDocument({ routeKey }) {
     if (to === format && toExt === extension) return
     const fresh = !source.trim() || source === starterOf(format, ext)
     const next = fresh ? starterOf(to, toExt)
-      : to === 'rich' ? (format === 'rich' ? source : toRich(source))
-        : format === 'rich' ? (to === 'md' ? toMd(withoutFonts(source)) : toPlain(withoutFonts(source))) : source
+      : to === 'rich' ? (format === 'rich' ? source : isMd ? drawingsToRich(source, toRich) : toRich(source))
+        : format === 'rich' ? (to === 'md' ? drawingsFromRich(toMd(withoutFonts(source))) : toPlain(withoutFonts(source))) : source
     hist.current = { past: [], future: [], at: 0 }
     const nextExt = to === 'code' || to === 'md' ? toExt : ext
     if (file) {
@@ -643,14 +743,13 @@ function WriterDocument({ routeKey }) {
     setSaved(Date.now()); setRev((n) => n + 1)
   }
 
-  const showSource = !isMd || mode !== 'preview'
-  const showPreview = isMd && mode !== 'write'
+  const showPreview = isMd && !mobile && mode !== 'write'
   const langLabel = CODE_LANGS.find(([e]) => e === ext)?.[2] ?? ext
   const formatLabel = { md: 'Markdown', rich: 'Rich text', txt: 'Plain text', code: `${langLabel} code` }[format]
-  const insertText = (t) => { if (codeView.current) { codeView.current.dispatch(codeView.current.state.replaceSelection(t)); codeView.current.focus(); return } const a = area.current?.selectionStart ?? source.length, b = area.current?.selectionEnd ?? source.length; edit(source.slice(0, a) + t + source.slice(b), a + t.length) }
+  const insertText = (t) => { if (codeView.current) { codeView.current.dispatch(codeView.current.state.replaceSelection(t)); codeView.current.focus(); return } const a = area.current?.selectionStart ?? text.length, b = area.current?.selectionEnd ?? text.length; edit(source.slice(0, a) + t + source.slice(b), a + t.length) }
   const today = () => new Date().toISOString().slice(0, 10)
   const fillMd = (n) => {
-    const a = area.current?.selectionStart ?? source.length, b = area.current?.selectionEnd ?? source.length
+    const a = area.current?.selectionStart ?? text.length, b = area.current?.selectionEnd ?? text.length
     if (n === LOREM_SENTENCE) return insertText(`${a && !/\s/.test(source[a - 1]) ? ' ' : ''}${lorem(n)}`)
     const pre = source.slice(0, a), post = source.slice(b)
     insertText(`${!pre || pre.endsWith('\n\n') ? '' : pre.endsWith('\n') ? '\n' : '\n\n'}${lorem(n).replace(/\n/g, '\n\n')}${!post || post.startsWith('\n\n') ? '' : post.startsWith('\n') ? '\n' : '\n\n'}`)
@@ -669,7 +768,7 @@ function WriterDocument({ routeKey }) {
   ]
 
   const shell = (m) => {
-    const fileRows = [['New document…', () => navigate('/new')], ['Rename…', heading1 ? null : () => { const n = prompt('File name', name || fileName); if (n != null && n.trim()) { dirty.current = true; setName(n.trim()) } }], ['Save', save, '⌘S'], [`Export .${extension}`, exportMd], ...(host.buckets ? ['-', ['Save to Media', () => toBucket('r2')], ['Save to Private', () => toBucket('private')]] : []), ...(versions ? ['-', ['Version history…', file ? versions.open : null]] : []), '-', ['Back to library', done]]
+    const fileRows = [['New document…', () => navigate('/new')], ['Rename…', () => rename(prompt('File name', label))], ['Save', save, '⌘S'], [`Export .${extension}`, exportMd], ...(host.buckets ? ['-', ['Save to Media', () => toBucket('r2')], ['Save to Private', () => toBucket('private')]] : []), ...(versions ? ['-', ['Version history…', file ? versions.open : null]] : []), '-', ['Back to library', done]]
     const menus = [
       ['File', fileRows],
       ['Edit', [['Undo', m.undo, '⌘Z'], ['Redo', m.redo, '⇧⌘Z'], '-', ...m.edit, '-', ['Find & replace', () => setFinding(true), '⌘F']]],
@@ -680,24 +779,80 @@ function WriterDocument({ routeKey }) {
         ...(m.format.length ? ['-', ...m.format] : []),
       ]],
       ['View', [...m.view, ...(m.view.length ? ['-'] : []), ...[['match', 'Canvas matches the theme'], ['light', 'Light canvas'], ['dark', 'Dark canvas']].map(([v, l]) => [l, () => onPage((p) => { const { paper: _p, ink: _i, ...rest } = p; return v === 'match' ? rest : { ...rest, ...CANVASES[v] } }), '', canvas === v]), '-', ...bandItems, ...(splitItems().length ? ['-', ...splitItems()] : [])]],
-      ['Tools', [[`${m.stats.words} words, ${m.stats.chars} characters`], '-', ['Find & replace', () => setFinding(true), '⌘F'], ...(m.tools ?? []), '-', ['Command list…', () => setCommands(true), '⇧⌘P']]],
+      ['Tools', [[`${count(m.stats.words, 'word')}, ${count(m.stats.chars, 'character')}`], '-', ['Find & replace', () => setFinding(true), '⌘F'], ...(m.tools ?? []), '-', ['Command list…', () => setCommands(true), '⇧⌘P']]],
       ['Help', [['Shortcuts…', () => setKeysOpen(true)], '-', ['Undo, redo', null, '⌘Z ⇧⌘Z'], ['Save, find', null, '⌘S ⌘F'], ...m.help, ['Library, Rail', null, '[ ]'], ['Writing mode', null, 'W'], ['Show or hide a band', null, 'B F [ ] R'], ['Command list', null, '⇧⌘P or F1']]],
     ]
     const fileHeader = (
       <RailHeader docked size="sm"
         title={(
           <span ref={fileAt} className="-my-px -ml-1.5 flex min-w-0 max-w-[calc(100%+0.375rem)]">
-            <ButtonSplit size="xs" variant="ghost" menuLabel="File menu" aria-expanded={fileOpen}
-              onClick={() => setFileOpen((o) => !o)} onMenu={() => setFileOpen((o) => !o)}
-              className={`min-w-0 [&>button]:px-[5px]! [&>button:first-child]:min-w-0 ${fileOpen ? 'is-open' : ''}`}>
-              <span className="truncate">{file ? file.split('/').pop() : fileName}</span>
-            </ButtonSplit>
+            <ButtonSplit size="xs" variant="ghost" menuLabel="File menu" 
+              onMenu={() => setFileOpen((o) => !o)} menuOpen={fileOpen} onRename={rename} renameValue={label} renameLabel="File name" className="min-w-0" />
           </span>
         )}
         subtitle={<span role="status" className="flex items-center gap-1">{state || (saved ? <><Icon name="check" size={14} />Saved {ago(saved)}</> : 'Not saved yet')}{shared && <a href={shared.url} target="_blank" rel="noreferrer" className="ml-1 text-accent-primary underline">In {BUCKET_LABEL[shared.bucket]} ↗</a>}</span>}
         actions={<Tooltip label="Hide the library" shortcut="[" triggerClassName="mt-1 mr-2 inline-flex"><Button size="xs" iconOnly="panel-left" aria-label="Hide the library" onClick={() => flipBand('tree')} iconSize={16} /></Tooltip>} />
     )
     const kind = kindOf(format)
+    const findBar = finding && <FindBar query={find} onQueryChange={(v) => { setFind(v); setHit(0) }} replacement={repl} onReplacementChange={setRepl} matchCase={matchCase} onMatchCase={setMatchCase}
+      count={m.find.count} onPrev={m.find.prev} onNext={m.find.next} onReplace={m.find.replaceOne} onReplaceAll={m.find.replaceAll} onClose={() => setFinding(false)} />
+    const documentRows = {
+      source, onApply: (next) => edit(next), isMd, shelf, onShelf: (v) => { dirty.current = true; setShelf(v) },
+      format: formatLabel, fileName: label, words: m.stats.words, lines: m.stats.lines, unit: isRich ? 'paragraph' : 'line',
+    }
+    const drawingPad = (className) => pad && (
+      <DrawingPad drawing={pad.drawing} {...padGround()} className={className}
+        onDone={(drawing) => { setPad(null); pad.put(drawing, drawing && pictureOf(drawing)) }} />
+    )
+    const reader = (props) => <WriterReader format={format} source={isMd ? body : isRich ? withoutFonts(source) : source} ext={ext} name={title === 'Untitled' ? '' : title} ground={ground} ink={page.ink} {...props} />
+    if (mobile) {
+      const rails = {
+        document: { title: 'Document', content: (
+          <div className={RAIL_FIELDS}>
+            {m.rail}
+            <DocumentSections bare {...documentRows}>
+              {canConvert && <LabeledControl horizontal label="Kind"><TabsRow variant="track" tabs={FORMATS.map(([value, name]) => ({ value, label: name }))} value={kind} onChange={(v) => v !== kind && convertTo(v)} className="min-w-0 flex-1" /></LabeledControl>}
+              {kind === 'code' && <LabeledControl horizontal label="Language"><MenuDropdown size="xs" ariaLabel="Language" className="min-w-0 flex-1" value={isMd ? 'md' : ext} disabled={!canConvert} onChange={(e) => convertTo('code', e)} options={LANGUAGES.map(([value, name]) => ({ value, label: name }))} /></LabeledControl>}
+            </DocumentSections>
+          </div>
+        ) },
+        page: { title: 'Page', content: <div className={RAIL_FIELDS}><PageSection bare page={page} onPage={onPage} /></div> },
+        export: { title: 'Export', content: (
+          <div className="flex flex-col">
+            <LabeledControl horizontal label="Name"><Input size="xs" aria-label="File name" value={label.replace(/\.\w+$/, '')} suffix={`.${extension}`} onCommit={(v) => rename(`${v}.${extension}`)} className="min-w-0 flex-1" /></LabeledControl>
+            <Button variant="accent" className="mt-4 w-full" onClick={() => { setRailOpen(null); exportMd() }}>Export</Button>
+          </div>
+        ) },
+      }
+      const toolMenus = mainMenus([['Insert', m.insert], ['Format', m.format]]).filter((g) => g.groups.length)
+      const status = state || (shared ? <a href={shared.url} target="_blank" rel="noreferrer" className="text-accent-primary underline">In {BUCKET_LABEL[shared.bucket]} ↗</a> : saved ? `Saved ${ago(saved)}` : 'Not saved yet')
+      return (
+        <WriterPhone name={label} onRename={rename} status={status} onBack={leave} reading={reading} onReading={(v) => { setFinding(false); setReading(v) }} tools={{ ...m.phoneTools, onUndo: m.undo, onRedo: m.redo, canUndo: m.canUndo, canRedo: m.canRedo }}
+          rail={railOpen && { ...rails[railOpen], onClose: () => setRailOpen(null) }}
+          more={[
+            [{ label: 'Document', icon: 'file-text', run: () => setRailOpen('document') }, { label: 'Page', icon: 'a-framed', run: () => setRailOpen('page') }],
+            [
+              { label: 'Export', icon: 'export', run: () => setRailOpen('export') },
+              ...(canShare ? [{ label: 'Share', icon: 'share', run: share }] : []),
+              ...(host.buckets ? [{ label: 'Save to Media', icon: 'cloud-upload', run: () => toBucket('r2') }, { label: 'Save to Private', icon: 'lock', run: () => toBucket('private') }] : []),
+              ...(versions ? [{ label: 'Version history', icon: 'history', disabled: !file, run: versions.open }] : []),
+            ],
+            [
+              ...(reading ? [] : toolMenus.map((g) => ({ label: g.label, icon: g.label === 'Insert' ? 'plus' : 'type', submenu: g.groups }))),
+              { label: 'Find & replace', icon: 'search', run: () => { setReading(false); setFinding(true) } },
+              { label: 'New document', icon: 'file-plus', run: () => navigate('/new') },
+            ],
+            ...(host.remove && file ? [[{ label: 'Delete', icon: 'trash', tone: 'danger', run: trash }]] : []),
+          ]}>
+          {!reading && findBar}
+          <CanvasTheme.Provider value={canvasTheme}>
+            {reading && reader({ mobile: true })}
+            <div data-writer-canvas className={`min-h-0 flex-1 flex-col ${reading ? 'hidden' : 'flex'}`}>{m.surface}</div>
+          </CanvasTheme.Provider>
+          {drawingPad('absolute inset-0 z-50 pt-(--kol-safe-top)')}
+        </WriterPhone>
+      )
+    }
     const steps = m.zoom ? [...new Set([50, 75, 100, 125, 150, 200, m.zoom.value])].sort((a, b) => a - b) : []
     const zoomRows = m.zoom?.in && [
       { label: 'Zoom in', shortcut: '⌘+', run: m.zoom.in },
@@ -724,7 +879,7 @@ function WriterDocument({ routeKey }) {
           <span className="ml-auto flex items-center gap-1">
             <span className="contents" data-rail-preview>
               <ToolSplit size="xs" variant="action" icon={<IconLoader name="play" scale="large" />} iconSize={22} label="Preview" onClick={preview} menuLabel="Preview options"
-                onSelect={(r) => r.run?.()} groups={[[{ label: 'Preview', icon: <IconLoader name="play" scale="large" />, check: true, run: preview }]]} />
+                onSelect={(r) => r.run?.()} groups={[[{ label: 'Preview', icon: <IconLoader name="play" scale="large" />, check: reading, run: preview }]]} />
             </span>
             <Button variant="accent" size="xs" onClick={exportMd}>Export</Button>
           </span>
@@ -744,8 +899,7 @@ function WriterDocument({ routeKey }) {
           <RailSize token={`${rails}-right`} side="right">
             <Rail mode="docked" side="right" aria-label="Document" header={railTop}>
               {m.rail}
-              <DocumentSections source={source} onApply={(next) => edit(next)} isMd={isMd} shelf={shelf} onShelf={(v) => { dirty.current = true; setShelf(v) }}
-                format={formatLabel} fileName={file ? file.split('/').pop() : fileName} words={m.stats.words} lines={m.stats.lines} />
+              <DocumentSections {...documentRows} />
               <PageSection page={page} onPage={onPage} margins={m.margins} defaults={writePage?.margins} />
             </Rail>
           </RailSize>
@@ -753,9 +907,9 @@ function WriterDocument({ routeKey }) {
         {Menus ? <Menus menus={menus} fileRows={fileRows} anchor={fileAt} open={fileOpen} onClose={() => setFileOpen(false)} />
           : fileOpen && <Menu open anchor={fileAt} aria-label="File" items={[...menuItems(fileRows), { divider: true }, ...menus.slice(1).map(([label, items]) => ({ label, items: menuItems(items) }))]} onClose={() => setFileOpen(false)} />}
         {commands && <CommandPalette menus={menus} onClose={() => setCommands(false)} />}
-        <div className="flex h-full min-h-0 flex-col"
+        <div className="relative flex h-full min-h-0 flex-col"
           onContextMenu={(e) => openCtx(e, [['Undo', m.undo, '⌘Z'], ['Redo', m.redo, '⇧⌘Z'], '-', ...m.edit, ...(m.context ?? (m.format.length && format !== 'code' ? ['-', ...m.format] : [])), '-', ['Find & replace', () => setFinding(true), '⌘F']])}>
-          {!hidden.tools && (
+          {!hidden.tools && !reading && (
             <ToolRow more={[...m.format, ...(m.format.length && m.insert.length ? ['-'] : []), ...m.insert, ...(m.tools?.length ? ['-', ...m.tools] : [])]}
               end={<div className="flex shrink-0 items-center gap-1">
                 <Tooltip asChild label="Undo ⌘Z"><Button size="xs" iconOnly="undo" aria-label="Undo" disabled={m.canUndo === false} onMouseDown={(e) => e.preventDefault()} onClick={m.undo} /></Tooltip>
@@ -764,12 +918,13 @@ function WriterDocument({ routeKey }) {
               {m.toolbar}
             </ToolRow>
           )}
-          {finding && <FindBar query={find} onQueryChange={(v) => { setFind(v); setHit(0) }} replacement={repl} onReplacementChange={setRepl} matchCase={matchCase} onMatchCase={setMatchCase}
-            count={m.find.count} onPrev={m.find.prev} onNext={m.find.next} onReplace={m.find.replaceOne} onReplaceAll={m.find.replaceAll} onClose={() => setFinding(false)} />}
+          {!reading && findBar}
           <CanvasTheme.Provider value={canvasTheme}>
-            <div className="flex min-h-0 flex-1 flex-col">{m.surface}</div>
+            {reading && reader({ top: <div className="flex h-12 shrink-0 items-center bg-surface-secondary px-6"><Button size="xs" iconLeft="arrow-left" onClick={() => setReading(false)}>Back to editing</Button></div> })}
+            <div data-writer-canvas className={`min-h-0 flex-1 flex-col ${reading ? 'hidden' : 'flex'}`}>{m.surface}</div>
           </CanvasTheme.Provider>
-          {!hidden.foot && <StatusBar variant="page" left={`${m.stats.words} words      ${m.stats.chars} characters      ${m.stats.lines} ${isRich ? 'paragraphs' : 'lines'}`}>
+          {drawingPad('absolute inset-0 z-30')}
+          {!hidden.foot && <StatusBar variant="page" left={[count(m.stats.words, 'word'), count(m.stats.chars, 'character'), count(m.stats.lines, isRich ? 'paragraph' : 'line')].join('      ')}>
             {kindOf(format) === 'code' && <MenuDropdown tone="primary" size="xs" ariaLabel="Language" value={isMd ? 'md' : ext} disabled={!canConvert} onChange={(e) => convertTo('code', e)} options={LANGUAGES.map(([value, label]) => ({ value, label }))} />}
             {m.status}
           </StatusBar>}
@@ -786,26 +941,37 @@ function WriterDocument({ routeKey }) {
     undo: isCode ? cm(cmUndo) : undo, redo: isCode ? cm(cmRedo) : redo,
     canUndo: isCode ? undefined : hist.current.past.length > 0, canRedo: isCode ? undefined : hist.current.future.length > 0,
     tools: isCode ? codeTools : [],
+    phoneTools: isMd ? {
+      marks: [
+        { icon: 'bold', label: 'Bold', run: () => shortcut(SHORTCUTS[1]) }, { icon: 'italic', label: 'Italic', run: () => shortcut(SHORTCUTS[2]) },
+        { icon: 'strikethrough', label: 'Strikethrough', run: () => shortcut({ wrap: ['~~', '~~'] }) }, { icon: 'code', label: 'Inline code', run: () => shortcut(SHORTCUTS[5]) },
+        { icon: 'link', label: 'Link', run: () => shortcut(SHORTCUTS[3]) },
+        { icon: 'list-bullet', label: 'Bulleted list', run: () => shortcut(SHORTCUTS[4]) }, { text: '1.', label: 'Numbered list', run: () => shortcut({ line: '1. ' }) },
+      ],
+      styles: [{ label: 'Body text', run: () => heading(0) }, ...[1, 2, 3, 4].map((n) => ({ label: `Heading ${n}`, run: () => heading(n) }))],
+      onImage: () => setPicking(true), onDraw: () => draw(),
+    } : {},
     zoom: isCode ? { value: codeZoom, set: zoomTo } : undefined,
     context: isCode ? ['-', ...codeTools] : undefined,
-    stats: { words, chars: source.length, lines: lines.length },
+    stats: { words, chars: text.length, lines: lines.length },
     find: { count: find ? (hits.length ? `${Math.min(hit + 1, hits.length)} of ${hits.length}` : 'none') : '', next: () => goTo(hit + 1), prev: () => goTo(hit - 1), replaceOne, replaceAll },
     edit: [['Cut', () => clip('cut'), '⌘X'], ['Copy', () => clip('copy'), '⌘C'], ['Paste', () => clip('paste'), '⌘V'], ['Select all', isCode ? cm(cmSelectAll) : () => { area.current?.focus(); area.current?.select() }, '⌘A']],
     insert: isMd
-      ? [['Image…', () => setPicking(true)], ['Link', () => shortcut(SHORTCUTS[3]), '⌘K'], ['Code block', () => shortcut(SHORTCUTS[6])], ['Horizontal rule', () => insertText('\n---\n')], '-', ['Date', () => insertText(today())],
+      ? [['Image…', () => setPicking(true)], ['Drawing', () => draw()], ['Link', () => shortcut(SHORTCUTS[3]), '⌘K'], ['Code block', () => shortcut(SHORTCUTS[6])], ['Horizontal rule', () => insertText('\n---\n')], '-', ['Date', () => insertText(today())],
         { heading: 'Placeholder text' }, ['A sentence', () => fillMd(LOREM_SENTENCE)], ['A paragraph', () => fillMd(LOREM_PARAGRAPH)], ['A page', () => fillMd(LOREM_WRAP)]]
       : [['Date', () => insertText(today())], ['Date and time', () => insertText(new Date().toLocaleString('en-GB'))]],
     format: isMd ? [...[1, 2, 3, 4, 5, 6].map((n) => [`Heading ${n}`, () => heading(n)]), ['Body text', () => heading(0)], '-', ['Bold', () => shortcut(SHORTCUTS[1]), '⌘B'], ['Italic', () => shortcut(SHORTCUTS[2]), '⌘I'], ['Inline code', () => shortcut(SHORTCUTS[5])], ['List', () => shortcut(SHORTCUTS[4])], ['Quote', () => shortcut({ line: '> ' })]]
       : format === 'code' ? LANGUAGES.map(([e, label]) => [label, canConvert ? () => convertTo('code', e) : null, '', ext === e]) : [],
-    view: isMd ? [['Write', () => setMode('write'), '', mode === 'write'], ['Split', () => setMode('split'), '', mode === 'split'], ['Preview', () => setMode('preview'), '', mode === 'preview']]
+    view: isMd ? [['Write', () => setMode('write'), '', mode === 'write'], ['Split', () => setMode('split'), '', mode === 'split'], ['Preview', preview, '', reading]]
       : isCode ? [['Minimap', () => setSettings({ codeMap: !codeMap }), '', codeMap], '-', ['Zoom in', () => zoomTo(codeZoom + 10)], ['Zoom out', () => zoomTo(codeZoom - 10)], ['Actual size', () => zoomTo(100)]] : [],
     help: isMd ? [['Bold, italic, link', null, '⌘B ⌘I ⌘K']] : format === 'code' ? [['Indent, outdent', null, 'Tab ⇧Tab'], ['Comment line', null, '⌘/'], ['Fold, unfold here', null, '⌥⌘[ ⌥⌘]']] : [['Make Rich Text', null, '⇧⌘T']],
     toolbar: isMd ? <>
-      <TabsRow variant="track" tabs={[{ value: 'write', label: 'Write' }, { value: 'split', label: 'Split' }, { value: 'preview', label: 'Preview' }]} value={mode} onChange={setMode} className="mr-8 shrink-0" />
+      <TabsRow variant="track" tabs={[{ value: 'write', label: 'Write' }, { value: 'split', label: 'Split' }, { value: 'preview', label: 'Preview' }]} value={mode} onChange={pickMode} className="mr-8 shrink-0" />
       <MenuDropdown fused={false} size="xs" variant="primary" ariaLabel="Heading" value={<span className="flex items-center gap-2"><Icon name="heading-6" />Heading</span>} onChange={heading} options={[...[1, 2, 3, 4, 5, 6].map((n) => ({ value: n, label: `Heading ${n}` })), { value: 0, label: 'Body text' }]}
         className="shrink-0" />
       {SHORTCUTS.slice(1).map((sc) => <Tool key={sc.label} icon={sc.icon} onMouseDown={(e) => e.preventDefault()} onClick={() => shortcut(sc)}>{sc.label}</Tool>)}
       <Tool icon="image" onClick={() => setPicking(true)}>Image</Tool>
+      <Tool icon="pen-scribble" onClick={() => draw()}>Drawing</Tool>
     </> : format === 'txt' ? <>
       <Tool onClick={switchText}>Make Rich Text</Tool>
       <p className="ml-2 kol-ui-help text-oq-64">Plain text: no formatting, nothing to preview.</p>
@@ -821,48 +987,46 @@ function WriterDocument({ routeKey }) {
       <span className="text-oq-64">{'UTF-8      LF'}</span>
     </> : <span className="text-oq-64">{'UTF-8      LF'}</span>,
     surface: isCode ? (
-      <div {...ground} className="flex min-h-0 flex-1 bg-surface-primary p-6 text-surface-on-primary"><section className="flex min-h-0 min-w-0 flex-1 flex-col bg-surface-primary pt-6" onKeyDown={(e) => {
+      <div {...ground} className={`flex min-h-0 flex-1 bg-surface-primary text-surface-on-primary ${mobile ? '' : 'p-6'}`}><section className={`flex min-h-0 min-w-0 flex-1 flex-col bg-surface-primary ${mobile ? '' : 'pt-6'}`} onKeyDown={(e) => {
         if (e.code === 'KeyF' && e.altKey && e.shiftKey && !e.metaKey) { e.preventDefault(); cm(formatDocument)(); return }
         if (!(e.metaKey || e.ctrlKey)) return
         const k = e.key.toLowerCase()
         if (k === 's') { e.preventDefault(); save() }
         if (k === 'f') { e.preventDefault(); setFinding(true) }
       }}>
-        <div className="flex items-baseline justify-between px-14 pb-4.5">
+        {!mobile && <div className="flex items-baseline justify-between px-14 pb-4.5">
           <p className="kol-helper-12 text-oq-64">Source</p>
           <p className="kol-ui-help text-oq-64">{tabLabel}</p>
-        </div>
-        <CodeEditor value={source} onChange={(v) => { if (v === source) return; dirty.current = true; setSource(v) }} ext={ext} dark={canvasTheme === 'dark'} zoom={codeZoom} minimap={codeMap} viewRef={codeView} onProblems={setProblems} />
+        </div>}
+        <CodeEditor value={source} onChange={(v) => { if (v === source) return; dirty.current = true; setSource(v) }} ext={ext} dark={canvasTheme === 'dark'} zoom={mobile ? 115 : codeZoom} minimap={codeMap && !mobile} viewRef={codeView} onProblems={setProblems} />
       </section></div>
     ) : (
-      <div {...ground} className="flex min-h-0 flex-1 bg-surface-primary p-6 text-surface-on-primary"><div className="grid min-h-0 flex-1 bg-surface-primary" style={{ gridTemplateColumns: showSource && showPreview ? '1fr 1fr' : '1fr' }}>
-        {showSource && (
-          <section className="flex min-h-0 min-w-0 flex-col overflow-y-auto overscroll-contain px-14 pt-6 pb-10">
-            <div className="flex items-baseline justify-between pb-8.5">
+      <div {...ground} className={`flex min-h-0 flex-1 bg-surface-primary text-surface-on-primary ${mobile ? '' : 'p-6'}`}><div className="grid min-h-0 flex-1 bg-surface-primary" style={{ gridTemplateColumns: showPreview ? '1fr 1fr' : 'minmax(0, 1fr)' }}>
+          <section className={`flex min-h-0 min-w-0 flex-col overflow-y-auto overscroll-contain ${mobile ? 'px-(--kol-phone-margin) pt-2 pb-12' : 'px-14 pt-6 pb-10'}`}>
+            {!mobile && <div className="flex items-baseline justify-between pb-8.5">
               <p className="kol-helper-12 text-oq-64">Source</p>
               <p className="kol-ui-help text-oq-64">{isMd ? 'Plain text, with a little structure.' : tabLabel}</p>
-            </div>
-            <div ref={scroller} className="relative font-mono text-sm/6">
+            </div>}
+            <div ref={scroller} className={`relative font-mono ${mobile ? 'min-h-full text-base/7' : 'text-sm/6'}`}>
               <div aria-hidden className="pointer-events-none">
                 {lines.map((line, n) => (
-                  <div key={n} className="grid grid-cols-[3rem_1fr]">
-                    <span className="select-none text-xs/6 tabular-nums text-oq-64">{String(n + 1).padStart(2, ' ')}</span>
+                  <div key={n} className={mobile ? '' : 'grid grid-cols-[3rem_1fr]'}>
+                    <span className={mobile ? 'hidden' : 'select-none text-xs/6 tabular-nums text-oq-64'}>{String(n + 1).padStart(2, ' ')}</span>
                     <span className={`whitespace-pre-wrap break-words ${isMd && MARKED.test(line) ? 'text-accent-primary' : ''}`}>{line ? (finding && finder && line.search(finder) >= 0 ? <Found line={line} finder={finder} /> : format === 'code' ? <CodeLine language={prismOf(ext)} line={line} /> : !isMd ? line : MARKED.test(line) ? line : <Tokens line={line} />) : '​'}</span>
                   </div>
                 ))}
               </div>
-              <textarea ref={area} data-source value={source} onChange={(e) => edit(e.target.value)} onKeyDown={onKey} onPaste={onPaste} spellCheck={format !== 'code'} aria-label="Source"
-                className="absolute inset-y-0 right-0 left-12 resize-none overflow-hidden whitespace-pre-wrap break-words bg-transparent p-0 text-transparent caret-surface-on-primary outline-none selection:bg-accent-tint selection:text-transparent" />
+              <textarea ref={area} data-source value={text} onChange={(e) => edit(e.target.value + drawn.tail)} onClick={onSourceClick} onKeyDown={onKey} onPaste={onPaste} spellCheck={format !== 'code'} aria-label="Source"
+                className={`absolute inset-y-0 right-0 resize-none overflow-hidden whitespace-pre-wrap break-words bg-transparent p-0 text-transparent caret-surface-on-primary outline-none selection:bg-accent-tint selection:text-transparent ${mobile ? 'left-0' : 'left-12'}`} />
             </div>
           </section>
-        )}
         {showPreview && (
           <section className="min-h-0 min-w-0 overflow-y-auto overscroll-contain border-l border-ui-line px-14 pt-6 pb-10">
             <div className="flex items-baseline justify-between pb-7.5">
               <p className="kol-helper-12 text-oq-64">Preview</p>
               <p className="kol-ui-help text-oq-64">How your document reads</p>
             </div>
-            <div className="max-w-152"><Preview body={body} /></div>
+            <div className="max-w-152 [&_img]:cursor-pointer" onClick={onPreviewClick}><Preview ink={page.ink} body={body} /></div>
           </section>
         )}
       </div></div>
@@ -873,7 +1037,7 @@ function WriterDocument({ routeKey }) {
 
   const editor = <>
     {isRich
-      ? <Rich urlOf={library.urlOf} ImagePicker={ImagePicker} hideRuler={!!hidden.ruler} {...richProps} key={`${routeKey}:${rev}`} source={source} sheet={page} onSheet={onPage} find={find} repl={repl} matchCase={matchCase} onFind={() => setFinding(true)} onSave={save} onPlain={switchText}
+      ? <Rich urlOf={library.urlOf} ImagePicker={ImagePicker} hideRuler={!!hidden.ruler} mobile={mobile} onDraw={openPad} drawFirst={drawFirst} ink={page.ink ?? CANVASES[canvasTheme]?.ink} caret={moved && !rev ? ALIAS.caret : null} {...richProps} key={`${routeKey}:${rev}`} source={source} sheet={page} onSheet={onPage} find={find} repl={repl} matchCase={matchCase} onFind={() => setFinding(true)} onSave={save} onPlain={switchText}
           onInput={(html) => { if (html === source || (!source && html === '<p><br></p>')) return; dirty.current = true; setSource(html) }}>
           {(r) => shell({ ...r, edit: r.menus.edit, insert: r.menus.insert, format: r.menus.format, view: r.menus.view, help: [...r.menus.help, ['Make Plain Text', null, '⇧⌘T']] })}
         </Rich>

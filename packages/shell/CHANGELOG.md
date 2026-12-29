@@ -1,5 +1,41 @@
 # @kolkrabbi/kol-shell
 
+## 0.189.0: 2026-12-29
+
+- BREAKING: `ScreenLanding`, `ScreenSettings` and `ScreenLogIn` are gone. Use `AppLanding`, `HubSettingsRail frame="window"` and `WindowSignIn`.
+- BREAKING: `HomePhone` has no `card` and `onGotIt`; `ScreenFile` has no `comments`.
+- `AppLanding` takes `variant`: `window`, `stage`, `sentence` or `split` (the default).
+- A tablet held upright gets the mobile layout, with `PhoneRail` 360 wide at the right. `PhonePage` and `PhoneLayout` take `wide`; `PhoneRail` and `PhoneWindowRail` take `fit`.
+- `PhoneNav` has a fill that stands off the page. `PhoneTopBar`'s More closes on a second press.
+- `HomePhone` lists the files as rows down the page. A section's `strip` puts its cards in a row that scrolls sideways.
+- `AppShell`'s `drawerBelow` follows the mobile rule when it is not set; it was 768.
+- Needs kol-component 0.473.0, kol-framework 0.96.0 and kol-theme 0.313.0.
+
+## 0.188.0: 2026-12-29
+
+- `CatalogFrame` and `CatalogHome` under 768 open the Menu rail from the foot, where it floated at the left. `DocsArticle` and Folio's browser get it too.
+- `CatalogHome`'s Filter and sort under 768 opens a rail from the foot, where it was a menu.
+- `CatalogSearch` under 768 carries `data-density="phone"` on its own, so its table and controls have the phone's text and sizes; with `flow` its table stands on the page's margin.
+- `WindowSignIn` under 768 stands in a rail from the foot, its fields and buttons 44 high; it floated as a window.
+- `DocsArticle`'s usage comment: the text variant is `docs` on a phone too.
+- `PhoneTopBar`: the name starts on the margin and has 27 more room, so "Packing + Lloyd" shows whole at 390. The filled button and `PhoneHoldButton` take the phone's strong weight, 600.
+- A `PhoneRail` head's filled button ends on the 16 margin; it ended at 382 of 390.
+- Needs kol-component 0.472.0 and kol-theme 0.312.0.
+
+## 0.187.0: 2026-12-29
+
+- `PhoneLayout` (new): an app's frame on a phone: its places, a title or a bar, and one rail.
+- `HomeSections` (new): a Home's sections. `CatalogHome` and `HomePhone` take `sections`; `HomePhone` takes `title`.
+- CHANGE OF LOOK: `CatalogHome` draws its own phone page under 768: a large title and one list, the name over its date.
+- `CatalogHome`: `cards` no longer defaults to an empty list. Leave it out and `list` is drawn.
+- CHANGE OF LOOK: `PhoneNav` has the tool rail's ground, corner and lit square.
+- `HubSettingsRail frame="window"` is a phone rail page under 768.
+- BREAKING: `ReaderPage` has no `railHeader`. `toc` is a plain column beside the text, and `top` spans both.
+- CHANGE OF LOOK: `DocsArticle` has no line and no head on On this page, `actions` stand in the top bar, and the title is 32, was 64. Pass `MarkdownBody variant="docs"`.
+- `DocsTopRail` is 49 high with no line. `DocsHome`'s title is 32.
+- `BrowserTopBar` and a page in `AppShell` with the phone's bar stand clear of the phone's status bar.
+- Needs kol-component 0.471.0 and kol-theme 0.311.0.
+
 ## 0.186.0: 2026-12-28
 
 - `OutputFrame` resizes from any edge or corner, with nothing drawn; the pointer changes. `resize="grip"` is the grip as before, `"both"` has the two, `false` neither. Needs the kol-component release after 0.469.0.

@@ -12,14 +12,14 @@ tags:
 related:
   - "[[../INDEX|Apps]]"
   - "[[../../04-compositions/29-chassis|Chassis]]"
-  - "[[../../10-products/02-chassis/04-phone|Chassis on a phone]]"
+  - "[[../../10-products/02-chassis/04-phone|Chassis on mobile]]"
 ---
 
 # Folio
 
 A library of texts, its reader and its writer.
 
-On a phone: [[../../10-products/02-chassis/04-phone|Chassis on a phone]].
+On a phone: [[../../10-products/02-chassis/04-phone|Chassis on mobile]].
 
 | Page | What it is for |
 |---|---|

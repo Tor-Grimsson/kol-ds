@@ -3,7 +3,7 @@ title: Settings
 type: reference
 status: active
 created: 2026-10-24
-updated: 2026-12-27
+updated: 2026-12-29
 description: The three settings tiers
 tags:
   - domain/app-shell
@@ -29,7 +29,7 @@ Three tiers, opt-in, the first one studio-hub's (his ruling 2026-10-23: *"most o
 | 2. the page | Settings at a route, two columns from `lg`: sections left, shortcuts, About and Repo right, no filter bar; its gear opens tier 1 | `HubSettings` (`SettingsScaffold` underneath) | `settings.page: true` |
 | 3. the filtered page | the page with its filter bar, tabs (SETTINGS, the app's, ABOUT, REPO) and search | `HubSettings filters` | `settings.filters: true` with `page` |
 
-**The window** (2026-12-09, plan-2026-12-08-ds-owns-the-ui 2.1): `HubSettingsRail frame="window"` draws tier 1's tabs and rows in kol-fxr's settings window, centred, 480 by 656, the tabs a full-width track, the reset key in the foot. It adds a Display section of its own: Mode, Style (Classic or Kolbox, saved as `kol-style` through kol-shell's `useStyle`) and Colours (As the style, Classic or Kolbox, saved as `kol-colors` through `useColors`; [[29-chassis|Chassis]], Three switches). `display={{ colors: false }}` leaves Colours out, `{ colorsDefault }` is the app's own default. Media and folio open it.
+**The window** (2026-12-09, plan-2026-12-08-ds-owns-the-ui 2.1): `HubSettingsRail frame="window"` draws tier 1's tabs and rows in kol-fxr's settings window, centred, 480 by 656, the tabs a full-width track, the reset key in the foot. It adds a Display section of its own: Mode, Style (Classic or Kolbox, saved as `kol-style` through kol-shell's `useStyle`) and Colours (As the style, Classic or Kolbox, saved as `kol-colors` through `useColors`; [[29-chassis|Chassis]], Three switches). `display={{ colors: false }}` leaves Colours out, `{ colorsDefault }` is the app's own default. Media and folio open it. Under 768 the same window is a page in the phone's rail, its reset key after the rows.
 
 **Which tier.** The rail, until the content outgrows one column; then tabs in the rail; a page only when a settings surface is itself a destination (fxr's settings page with its chrome picker was one). Three tiers, not a fourth.
 

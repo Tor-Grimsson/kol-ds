@@ -4,8 +4,8 @@
 - **Category:** flat
 - **Family:** Editor
 - **Tags:** `family/editor` `used-by/kol-fxr`
-- **Real-world usages found:** 8 across 7 files in 1 apps
-- **Weighted inbound:** 21★ across 7 edges: 7×3★
+- **Real-world usages found:** 7 across 6 files in 1 apps
+- **Weighted inbound:** 18★ across 6 edges: 6×3★
 - **Used in:** kol-fxr
 
 ## Who depends on this
@@ -19,7 +19,6 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 3 | 1 | `kol-fxr/src/editor/pages/Labs.jsx` |
 | 3 | 1 | `kol-fxr/src/editor/pages/Morph.jsx` |
 | 3 | 1 | `kol-fxr/src/fx/FxScreen.jsx` |
-| 3 | 1 | `kol-fxr/src/pages/DevWriteTop.jsx` |
 | 3 | 1 | `kol-fxr/src/typelab/TypeScreen.jsx` |
 
 ## Import

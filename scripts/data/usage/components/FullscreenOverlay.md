@@ -56,10 +56,10 @@ From `kol-chess/src/chess/apparatus/GameArchiveOverlay.jsx`:
         <GameArchiveTable chessData={chessData} onGameLoad={onGameLoad} />
 ```
 
-From `kol-website/apps/web/src/components/workshop/shell/ShellLayout.jsx`:
+From `kol-website/apps/media/src/KindOverview.jsx`:
 
 ```jsx
-<FullscreenOverlay open={isTreeOpen} onClose={() =>
+<FullscreenOverlay open onClose={onClose}>{page}</FullscreenOverlay>
 ```
 
 From `kol-fxr/src/editor/library/FilesDialog.jsx`:

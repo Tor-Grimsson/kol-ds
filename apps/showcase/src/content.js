@@ -5,6 +5,7 @@ import { SECTIONS, hrefOf, hrefOfName, pagesIn, slugOf } from './catalog.js'
 
 const PAGES = import.meta.glob('./content/*.md', { query: '?raw', import: 'default', eager: true })
 const DEMOS = import.meta.glob('./examples/*/*.jsx', { eager: true })
+const CHOICES = import.meta.glob('./examples/*/choices.js', { import: 'default', eager: true })
 const CODE = import.meta.glob('./examples/*/*.jsx', { query: '?raw', import: 'default', eager: true })
 
 /** Everything a component page shows, by the component's name. */
@@ -16,7 +17,7 @@ export function pageOf(name) {
   const demo = (id) => {
     const path = `./examples/${slug}/${id}.jsx`
     if (!DEMOS[path]) return null
-    return { id, title: DEMOS[path].title, text: DEMOS[path].text, fill: DEMOS[path].fill, height: DEMOS[path].height, Demo: DEMOS[path].default, source: sources[`${slug}/${id}`], code: CODE[path].replace(/^export const (title|text|fill|height) = .*\n+/gm, '').trim() }
+    return { id, title: DEMOS[path].title, text: DEMOS[path].text, fill: DEMOS[path].fill, height: DEMOS[path].height, choices: CHOICES[`./examples/${slug}/choices.js`]?.[id] ?? [], Demo: DEMOS[path].default, source: sources[`${slug}/${id}`], code: CODE[path].replace(/^export const (title|text|fill|height) = .*\n+/gm, '').trim() }
   }
   return {
     name,

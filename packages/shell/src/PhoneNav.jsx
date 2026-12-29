@@ -12,7 +12,7 @@ const activePath = (items, path) => items
 /**
  * PhoneNav: An app's places on a phone. As a bar at the foot of the screen.
  *
- * Up to five places stand in the bar, the icon over its name. With more, the first four stand there and More lists the rest.
+ * It wears the tool rail's shape on a fill that stands off the page, with every place's name under its icon. Up to five places stand in the bar. With more, the first four stand there and More lists the rest.
  *
  * @param {Array}       items           `{ path, label, icon }` for each place; `size` is its icon's, `onPress` runs in place of going there, and `selected` lights it whatever the path is
  * @param {string}      [currentPath=/] the path that is open; the longest match is lit
@@ -32,14 +32,14 @@ export default function PhoneNav({ items = [], currentPath = '/', onNavigate, ic
   const go = (i) => { setOpen(false); if (i.onPress) i.onPress(); else onNavigate?.(i.path) }
   const tab = ({ key, icon, size = 28, label, lit, onClick, refEl }) => (
     <button key={key} ref={refEl} type="button" aria-label={label} aria-current={lit ? 'page' : undefined} onClick={onClick} data-mobile-tab={label}
-      className={`flex h-[52px] max-w-[91px] min-w-0 flex-1 flex-col items-center justify-center gap-[2px] rounded-full outline-none ${lit ? 'bg-surface-primary text-surface-on-primary' : 'text-oq-64'}`}>
+      className={`flex h-[52px] max-w-[91px] min-w-0 flex-1 flex-col items-center justify-center gap-[2px] rounded-(--kol-radius-4) outline-none ${lit ? 'bg-(--kol-accent-primary) text-(--kol-accent-on-primary)' : 'text-surface-on-primary'}`}>
       <span className="flex size-7 items-center justify-center" data-tab-icon><Glyph name={icon} variant={lit ? 'solid' : 'outline'} size={size} /></span>
       <span className="text-(length:--kol-phone-label) leading-(--kol-phone-label-lh) [font-weight:var(--kol-phone-weight)] whitespace-nowrap" data-tab-name>{label}</span>
     </button>
   )
   return (
     <nav aria-label={ariaLabel} data-mobile-tab-bar
-      className="kol-phone-tabs fixed inset-x-[21px] bottom-[max(21px,var(--kol-safe-bottom))] z-40 flex h-[62px] items-center justify-between overflow-hidden rounded-full border border-(--kol-fg-08) bg-(--kol-oq-16) px-[6px] font-[family-name:var(--kol-font-family-sans)] text-surface-on-primary">
+      className="kol-phone-tabs kol-tool-rail--dock kol-overlay-surface fixed right-[calc(21px+var(--kol-phone-rail-w))] left-[21px] mx-auto max-w-[476px] bg-(--kol-oq-08) bottom-[max(21px,var(--kol-safe-bottom))] z-40 flex h-[62px] items-center justify-around overflow-hidden px-[5px] font-[family-name:var(--kol-font-family-sans)] text-surface-on-primary">
       {inBar.map((i) => tab({ key: i.path ?? i.id ?? i.label, icon: i.icon, size: i.size, label: i.label, lit: !open && isLit(i), onClick: () => go(i) }))}
       {overflow && tab({ key: '__more', icon: 'more', label: 'More', lit: open || rest.some(isLit), onClick: () => setOpen((o) => !o), refEl: moreRef })}
       {overflow && more === 'list' && open && (

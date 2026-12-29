@@ -42,7 +42,7 @@ export function PhoneTitleBar({ title, start, onStart, startLabel, end = null, m
         <span className={`pointer-events-none absolute inset-x-14 truncate text-center text-(length:--kol-phone-title) leading-(--kol-phone-title-lh) ${W2}`}>{title}</span>
         <span className="flex min-w-11 shrink-0 items-center justify-end">
           {end}
-          {more && <button ref={at} type="button" aria-label={moreLabel} aria-expanded={open} onClick={() => setOpen(true)} className="flex size-11 items-center justify-center outline-none active:opacity-70"><IconLoader name="more" size={20} /></button>}
+          {more && <button ref={at} type="button" aria-label={moreLabel} aria-expanded={open} onClick={() => setOpen((o) => !o)} className="flex size-11 items-center justify-center outline-none active:opacity-70"><IconLoader name="more" size={20} /></button>}
         </span>
       </div>
       {more && <Menu aria-label={moreLabel} anchor={at} open={open} onClose={() => setOpen(false)} onSelect={(row) => row.run?.()} size="lg" groups={more} />}
@@ -62,11 +62,11 @@ export function PhoneFootBar({ items = [], labels = true, className = '' }) {
   const [open, setOpen] = useState(null)
   const menu = items.find((i) => i.label === open)?.menu
   return (
-    <nav data-density="phone" data-phone-foot className={`shrink-0 border-t ${HAIR} bg-surface-secondary pb-(--kol-safe-bottom) text-surface-on-primary ${SANS} ${className}`.trim()}>
+    <nav data-density="phone" data-phone-foot className={`shrink-0 border-t ${HAIR} bg-surface-secondary pr-(--kol-phone-rail-w) pb-(--kol-safe-bottom) text-surface-on-primary ${SANS} ${className}`.trim()}>
       <div className={`flex items-stretch ${labels ? 'h-[47px]' : 'h-[63px]'}`}>
         {items.map((i) => (
           <button key={i.label} ref={i.label === open || (!open && i.menu) ? at : undefined} type="button" aria-label={i.label} aria-pressed={i.lit || undefined} aria-expanded={i.menu ? i.label === open : undefined}
-            disabled={i.disabled} onClick={i.menu ? () => setOpen(i.label) : i.onClick}
+            disabled={i.disabled} onClick={i.menu ? () => setOpen((o) => (o === i.label ? null : i.label)) : i.onClick}
             className={`flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 outline-none active:opacity-70 disabled:opacity-40 ${i.lit ? 'text-accent-primary' : ''}`}>
             <IconLoader name={i.icon} size={24} />
             {labels && <span className={`${LABEL} ${W2} whitespace-nowrap`}>{i.label}</span>}
@@ -104,7 +104,7 @@ export default function PhoneScreen({ bar, under = null, foot, footLabels = true
     <div data-density="phone" data-phone-screen {...rest} className={`flex h-full flex-col text-surface-on-primary ${SANS} ${className}`.trim()}>
       {bar && <PhoneTitleBar {...bar} />}
       {under}
-      <div className={`min-h-0 flex-1 ${scroll ? 'overflow-x-hidden overflow-y-auto overscroll-contain' : 'flex flex-col'} ${nav ? 'pb-[calc(104px+var(--kol-safe-bottom))]' : ''}`} data-phone-screen-body>{children}</div>
+      <div className={`min-h-0 flex-1 ${scroll ? 'overflow-x-hidden overflow-y-auto overscroll-contain' : 'flex flex-col'} pr-(--kol-phone-rail-w) ${nav ? 'pb-[calc(104px+var(--kol-safe-bottom))]' : ''}`} data-phone-screen-body>{children}</div>
       {foot && <PhoneFootBar items={foot} labels={footLabels} />}
     </div>
   )
@@ -231,7 +231,7 @@ export function PhoneValueRow({ label, value, onClick, ...rest }) {
     <Tag {...(onClick ? { type: 'button', onClick } : {})} data-phone-value-row {...rest}
       className={`flex h-12 w-full items-center justify-between gap-4 border-b ${HAIR} text-left outline-none last:border-b-0 ${SANS} ${onClick ? 'active:opacity-70' : ''}`}>
       <span className={`min-w-0 truncate ${LINE_1} ${W1} text-oq-64`}>{label}</span>
-      <span className={`flex shrink-0 items-center gap-1 ${LINE_1} ${W2} text-surface-on-primary`}>{value}{onClick && <IconLoader name="chevron-right" size={14} className="text-oq-64" />}</span>
+      <span className={`flex shrink-0 items-center gap-1 ${LINE_1} ${W2} text-surface-on-primary`}>{value}{onClick && <IconLoader name="chevron-right" size={12} className="kol-chevron kol-rail-chevron text-oq-64" />}</span>
     </Tag>
   )
 }
@@ -322,12 +322,12 @@ export function PhoneStrip({ children }) {
 }
 
 /**
- * PhoneStack: Full-width presses stacked on a phone. Full-width presses stacked 8 apart on the phone's margin (chess.com's Play).
+ * PhoneStack: Full-width presses stacked on a phone. Full-width presses stacked 8 apart on the phone's margin (chess.com's Play); side by side on a tablet held upright.
  *
  * @param {ReactNode} children
  */
 export function PhoneStack({ children, className = '' }) {
-  return <div data-phone-stack className={`flex flex-col gap-2 px-(--kol-phone-margin) ${className}`.trim()}>{children}</div>
+  return <div data-phone-stack className={`flex flex-col gap-2 px-(--kol-phone-margin) mobile:md:grid mobile:md:grid-cols-[repeat(auto-fit,minmax(200px,1fr))] ${className}`.trim()}>{children}</div>
 }
 
 /**
@@ -402,16 +402,18 @@ export function PhoneWindow({ title, onClose, end = null, flush = false, childre
 
 /**
  * PhoneWindowRail: A window that rises from the foot. A window over a phone's screen: it comes up from the foot to just under the status band, and a swipe
- * down or its cross closes it. Draw it only while it is open.
+ * down or its cross closes it. On a tablet held upright it stands at the right side, as tall as the screen. Draw it only while it is open.
  *
  * @param {ReactNode} title
  * @param {Function}  onClose
- * @param {ReactNode} [end] · [flush]  PhoneWindow's
+ * @param {ReactNode} [end]          PhoneWindow's
+ * @param {boolean}   [flush]        PhoneWindow's
+ * @param {boolean}   [fit=false]    as tall as what is in it (a short form)
  * @param {ReactNode} children
  */
-export function PhoneWindowRail({ title, onClose, end, flush, children }) {
+export function PhoneWindowRail({ title, onClose, end, flush, fit = false, children }) {
   return (
-    <PhoneRail label={typeof title === 'string' ? title : 'Window'} rest="full" top="safe" bottomClear={0} onRest={(r) => r === 'min' && onClose?.()} onCloseCatalog={onClose}
+    <PhoneRail label={typeof title === 'string' ? title : 'Window'} rest="full" top="safe" fit={fit} bottomClear={0} onRest={(r) => r === 'min' && onClose?.()} onCloseCatalog={onClose}
       catalog={<PhoneWindow title={title} onClose={onClose} end={end} flush={flush}>{children}</PhoneWindow>} />
   )
 }

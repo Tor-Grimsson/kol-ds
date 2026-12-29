@@ -7,7 +7,7 @@
 - **Real-world usages found:** 3 across 2 files in 1 apps
 - **Weighted inbound:** 6★ across 2 edges: 2×3★
 - **Used in:** kol-monitor
-- **Drawn by:** ModuleAttenuator, ModuleBody, ModuleClock, ModuleMagneto, ModuleMonitor, ModuleNoise, ModuleQuadVCA, ModuleRecorder, ModuleSequencer, ModuleSlitEcho, which reach kol-fxr
+- **Drawn by:** ModuleAttenuator, ModuleBody, ModuleClock, ModuleMagneto, ModuleMonitor, ModuleNoise, ModuleQuadVCA, ModuleRecorder, ModuleSequencer, ModuleSlitEcho
 
 ## Who depends on this
 

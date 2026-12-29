@@ -32,7 +32,7 @@ related:
   - "[[17-rail-and-overlay|rail and overlay]]"
   - "[[29-chassis|Chassis]]"
   - "[[31-sign-in|Sign-in]]"
-  - "[[../10-products/02-chassis/04-phone|Chassis on a phone]]"
+  - "[[../10-products/02-chassis/04-phone|Chassis on mobile]]"
 ---
 
 # App anatomy
@@ -54,7 +54,7 @@ The vocabulary for talking about a KOL app (user ruling 2026-09-26). Four layers
 
 **One app, one masthead (ruling D3, 2026-09-29).** `AppShell masthead`, **no default** (user, 2026-09-29: unset, every page keeps its own props, so a consumer's bump moves nothing), `display` (the display voice, uppercase as a role, no description, MEDIA, CURVES) or `mono` (the mono title with its description), is read by every page inside: `PageHeader`, the Hub's pages, `CatalogPage` and a tool's own title (`utilities/masthead.js` in kol-component). A Catalog with no Shell sets `header.masthead` itself. Before this, media-hub wore both voices, one per page. **Superseded for `PageHeader` 2026-10-18** (kol-component 0.276.0): it is one header (Round 11) and ignores the masthead, app pages take its `app` level (kol-shell 0.72.0); only a tool's own title (media's library header) still reads it.
 
-**The phone bar (2026-09-29).** `AppShell touch="bar"`, `AppHub`'s default, takes the rail off below 768 and puts it in a bottom bar (`PhoneNav`): up to five destinations, else four + **More**, a sheet with the rest and Settings. The page runs under the bar, and a scroll region's end and a fixed foot clear it by `--kol-shell-bar-clear`. `touch="drawer"` (the hamburger) still exists; its fixed trigger sat over the masthead's controls, which is why the Hub left it. Both ship (2026-10-23): `shell.touch` picks, and `barHiddenOn` lets the bar step aside on a tool's paths. A phone gets the catalog as rows with no LIST / GRID strip; `home.touch.doors` puts quick links above them: `touch.label` as the eyebrow, then one full-width button per door, the icon on both ends (fxr's chromes, its original chooser, 2026-10-28; monitor and mirror pass none). More lists the whole nav, then the page's actions; the bar has one look. In the Chassis: [[../10-products/02-chassis/04-phone|Chassis on a phone]].
+**The phone bar (2026-09-29).** `AppShell touch="bar"`, `AppHub`'s default, takes the rail off below 768 and puts it in a bottom bar (`PhoneNav`): up to five destinations, else four + **More**, a menu with the rest and Settings. The page runs under the bar, and a scroll region's end and a fixed foot clear it by `--kol-shell-bar-clear`. `touch="drawer"` (the hamburger) still exists; its fixed trigger sat over the masthead's controls, which is why the Hub left it. Both ship (2026-10-23): `shell.touch` picks, and `barHiddenOn` lets the bar step aside on a tool's paths. A phone gets the catalog as rows with no LIST / GRID strip; `home.touch.doors` puts quick links above them: `touch.label` as the eyebrow, then one full-width button per door, the icon on both ends (fxr's chromes, its original chooser, 2026-10-28; monitor and mirror pass none). More lists the whole nav, then the page's actions; the bar has one look. In the Chassis: [[../10-products/02-chassis/04-phone|Chassis on mobile]].
 
 ## The Hub
 

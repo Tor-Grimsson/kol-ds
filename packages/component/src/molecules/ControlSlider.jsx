@@ -29,7 +29,7 @@ const HANDLE = { sm: 12, lg: 16 }
  * @param {Function}                            [onPlayheadChange]         two knobs only: `(next) => void`; set, the marker can be dragged and a press on the track moves it
  * @param {string}                              [label]                    panel only: the words before the track
  * @param {Function}                            [onHold]                   panel only: a long press on a touch screen, `({ label, value, min, max, step }) => void`
- * @param {Function}                            [onDragState]              `(on) => void`, a finger's drag starting and ending; a finger moves it slower the further it is off the track
+ * @param {Function}                            [onDragState]              `(on) => void`, a finger's drag starting and ending; a finger moves it slower the further it is off the track, and in a phone screen so does a mouse
  * @param {Object}                              [style]                    on the outer box; set `--kol-slider-track` or `--kol-slider-playhead` here
  * @param {string}                              [id]                       the track's id, so a label elsewhere reaches it; with two knobs, the low end's
  * @param {string}                              [aria-label]               its name
@@ -64,8 +64,9 @@ function Single({ value = 0, onChange, min = 0, max = 100, step = 1, stops, defa
   live.current = { min, max, step, onChange, onDragState }
 
   const onTouchDown = (e) => {
-    if (e.pointerType !== 'touch' || touch.current || disabled || !onChange) return
-    if (!window.matchMedia('(pointer: coarse)').matches) return
+    if (touch.current || disabled || !onChange || e.button > 0) return
+    const phone = e.currentTarget.closest('[data-density]')?.dataset.density === 'phone'
+    if (!phone && (e.pointerType !== 'touch' || !window.matchMedia('(pointer: coarse)').matches)) return
     const input = rangeRef.current
     if (!input) return
     const r = input.getBoundingClientRect()
@@ -73,6 +74,7 @@ function Single({ value = 0, onChange, min = 0, max = 100, step = 1, stops, defa
     const pad = parseFloat(getComputedStyle(input).paddingLeft) || 0
     const s = { id: e.pointerId, x: e.clientX, x0: e.clientX, y0: e.clientY, left: r.left + pad, width: r.width - 2 * pad, mid: r.top + r.height / 2, at: value, on: false }
     touch.current = s
+    if (e.pointerType !== 'touch') e.preventDefault()
     const put = (v) => {
       const { min: lo, max: hi, step: st, onChange: set } = live.current
       const dec = String(st).split('.')[1]?.length ?? 0
@@ -142,6 +144,7 @@ function Single({ value = 0, onChange, min = 0, max = 100, step = 1, stops, defa
     'data-slider-touch': '',
     'data-slider-drag': drag ? '' : undefined,
     'data-slider-speed': drag && drag.speed < 1 ? `${Math.round(drag.speed * 100)} %` : undefined,
+    'data-slider-high': drag && at(value, min, max) > 0.5 ? '' : undefined,
     onPointerDown: onTouchDown,
   }
   return (

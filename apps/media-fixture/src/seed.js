@@ -2,9 +2,9 @@
 import { SEED_FILES } from './assets.js'
 
 export const BUCKETS = [
-  { id: 'r2', label: 'R2 · kol-media', publicBase: 'fixture://r2', writable: true },
-  { id: 'b2', label: 'B2 · website', publicBase: 'fixture://b2', writable: false },
-  { id: 'private', label: 'R2 · private', publicBase: 'fixture://private', writable: true, signedIn: true },
+  { id: 'r2', label: 'R2 kol-media', publicBase: 'fixture://r2', writable: true },
+  { id: 'b2', label: 'B2 website', publicBase: 'fixture://b2', writable: false },
+  { id: 'private', label: 'R2 private', publicBase: 'fixture://private', writable: true, signedIn: true },
 ]
 
 export const SEED = {

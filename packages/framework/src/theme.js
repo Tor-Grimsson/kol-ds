@@ -10,6 +10,7 @@ export const THEME_BOOT_SCRIPT = `try {
   }
   var t = localStorage.getItem('kol-theme')
   if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t
+  else if (t === 'system') delete document.documentElement.dataset.theme
 } catch (e) {}`
 
 function getExplicitTheme() {
@@ -34,15 +35,19 @@ export function getInitialTheme() {
   return resolveThemeState().theme
 }
 
-/** Stamp + persist an explicit theme choice, or 'system' to clear both and
+/** Stamp + persist an explicit theme choice, or 'system', saved by that word, to
  * hand the page back to prefers-color-scheme. */
 export function applyTheme(theme) {
   installPointerFocus()
   if (theme === 'system') {
     delete document.documentElement.dataset.theme
-    try { localStorage.removeItem(THEME_STORAGE_KEY) } catch {   }
     const fallback = document.documentElement.dataset.themeDefault
-    if (fallback === 'light' || fallback === 'dark') document.documentElement.dataset.theme = fallback
+    const hasFallback = fallback === 'light' || fallback === 'dark'
+    try {
+      if (hasFallback) localStorage.removeItem(THEME_STORAGE_KEY)
+      else localStorage.setItem(THEME_STORAGE_KEY, 'system')
+    } catch {   }
+    if (hasFallback) document.documentElement.dataset.theme = fallback
     return
   }
   document.documentElement.dataset.theme = theme

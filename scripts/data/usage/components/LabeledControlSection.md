@@ -5,8 +5,8 @@
 - **Family:** Core
 - **Tags:** `family/core` `used-by/kol-branding` `used-by/kol-chess` `used-by/kol-foundry` `used-by/kol-fxr` `used-by/kol-mirror` `used-by/kol-monitor`
 - **Origin:** `kol-fxr/src/editor/nav/LabeledControlSection.jsx`
-- **Real-world usages found:** 171 across 49 files in 6 apps
-- **Weighted inbound:** 169★ across 49 edges: 22×4★ · 27×3★
+- **Real-world usages found:** 173 across 50 files in 6 apps
+- **Weighted inbound:** 172★ across 50 edges: 22×4★ · 28×3★
 - **Used in:** kol-branding, kol-chess, kol-foundry, kol-fxr, kol-mirror, kol-monitor
 - **Drawn by:** AppItemMenuProvider, DeckSections, EditBar, EffectBody, EffectChips, EffectSourceCard, EndPointSelect, FontBar, FontWindow, HubSettings, HubSettingsRail, KineticPanel and 37 more, which reach kol-hq, kol-website
 
@@ -28,7 +28,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 4 | 6 | `kol-fxr/src/editor/pages/Morph.jsx` |
 | 4 | 6 | `kol-fxr/src/editor/shell/properties/Canvas.jsx` |
 | 4 | 5 | `kol-fxr/src/editor/labs/Parts.jsx` |
-| … | | _37 more_ |
+| … | | _38 more_ |
 
 ## Import
 

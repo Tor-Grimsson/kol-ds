@@ -10,7 +10,7 @@ import { Folio } from '@kolkrabbi/kol-folio'
 
 `base` is the path Folio is mounted at. With it, Folio brings its own router, so it sits outside the host's. Without it, Folio uses the host's router and owns its root.
 
-`pages` puts the host's own pages inside Folio: a list in the sidebar under Shelves, in the order given, so an app that is a library needs no frame of its own. On every screen but Home the same pages are the switcher at the far left, between Home and Print, and the page's own children are its left rail; a shelf in `pages` stays on Home. `icon` is the switcher's tile (`file` when unset). Under 768 the sidebar takes the switcher's place.
+`pages` puts the host's own pages inside Folio: a list in the sidebar under Shelves, in the order given, so an app that is a library needs no frame of its own. On every screen but Home the same pages are the switcher at the far left, between Home and Print, and the page's own children are its left rail; a shelf in `pages` stays on Home. `icon` is the switcher's tile (`file` when unset). On mobile there is no sidebar: `places`, `[{ icon, label, path }]`, is the bar at the foot (a shelf is `/?shelf=<id>`); without it, the library and the switcher's places.
 
 ```jsx
 <Folio client={client} library={library} base="/" account={{ name: 'Ada Voyager', initial: 'A' }} pages={[
@@ -27,7 +27,7 @@ import { Folio } from '@kolkrabbi/kol-folio'
 ```
 
 - A page's `element` is a component or a node, drawn at `${path}/*`. It may hold its own nested `<Routes>`, with paths relative to the page's.
-- `frame: false` is for a page that draws its own rails and top bar, as kol-shell's `DocsArticle` does: it stands beside the switcher with nothing of Folio's round it. Under 768 Folio's bar and library rail stay over it.
+- `frame: false` is for a page that draws its own rails and top bar, as kol-shell's `DocsArticle` does: it stands beside the switcher with nothing of Folio's round it. On mobile it draws its own phone page.
 - `children` are rows under it, two levels deep. A page with no `element` opens its first child; a child with no `element` is a route inside its parent's.
 - A string is one of Folio's own places (`'resume'`, `'print'`, `'workbox'`) or a shelf's id; it moves into the list. An id the library does not have is left out. Folio's Resume and a `resume` shelf share an id: the string means the place, and the shelf stays under Shelves.
 - One of Folio's own places with `children` is `{ id, children }`, no `path`: it moves into the list as the string does, and the host's pages follow its own rows. `{ id: 'resume', children: [{ label: 'Applications', path: '/resume/applications', element: Applications }] }` puts Applications under Resume.
@@ -38,6 +38,8 @@ The frame is the Chassis: `docs/documentation/04-compositions/29-chassis.md` in 
 `library` is the host's own reading of its corpus: `{ BOOKS, DOCS, SHELVES, SUBSHELVES, keyOf, findDoc, relatedOf, tagsOfBook, fmtDate }` (`apps/folio/src/lib` in kol-ds-ui is one).
 
 `account` is `{ name, initial, picture, menu }`: the chip at the rail's foot. `menu` is the host's rows, `[{ label, icon?, onPress }]`, drawn in the chip's menu after Folio's own (Sign out is one); Folio does no signing in.
+
+`shelfPictures` is a list of addresses of pictures of a bookshelf; the front page's head shows one of them. Without it there is no picture.
 
 `@kolkrabbi/kol-folio/dashboard` is Folio's dashboard as one component taking data: `name`, `status`, `lanes`, `onToggle`, `project`, `week`, `onWeek`, `today`, `events`, `running`, `footer`, `tabs` (a tab with `element` draws the host's body under the bar), `tab`, `onTab`, `action`, and `wall`, which draws the board as kol-dashboards' `DashboardWall` (one screen for a big monitor; its props pass through). It fetches nothing and needs `@kolkrabbi/kol-dashboards` installed; the props are documented in `src/FolioDashboard.jsx`.
 

@@ -13,14 +13,14 @@ export function DocsSearchField({ onSearch, className = '' }) {
   )
 }
 
-/** DocsTopRail: the docs site's top bar. The mark (an SVG's markup), the name and a Docs tag linking `home`; the sections as tabs (from 1024);
+/** DocsTopRail: The docs site's top bar. 49 high, as BrowserTopBar. The mark (an SVG's markup), the name and a Docs tag linking `home`; the sections as tabs (from 1024);
  * search; the way back to the app (from 1280); under 1024 the Menu button.
  * @param {string} markSvg  @param {string} name  @param {string} [home='/docs']  @param {Array} sections [[label, href]]
  * @param {string} [current]  @param {Function} onGo (href)  @param {Function} onSearch  @param {boolean} menuOpen
  * @param {Function} onMenu  @param {Object} [back] { label, href } */
 export function DocsTopRail({ markSvg, name, home = '/docs', sections = [], current, onGo, onSearch, menuOpen, onMenu, back }) {
   return (
-    <header className="fixed inset-x-0 top-0 z-40 flex h-18 items-center gap-6 border-b border-(--kol-ui-line) bg-surface-secondary px-4 max-md:gap-3 md:px-6">
+    <header className="fixed inset-x-0 top-0 z-40 flex h-[49px] items-center gap-6 bg-(--kol-ui-canvas) px-4 mobile:gap-3 desk:px-8">
       <a href={home} aria-label={`${name} docs, home`} className="flex shrink-0 items-center gap-3 text-surface-on-primary no-underline">
         {markSvg && <span aria-hidden="true" className="size-8 [&>svg]:size-full" dangerouslySetInnerHTML={{ __html: markSvg }} />}
         <span className="font-[family-name:var(--kol-font-family-sans-set)] text-xl leading-none font-medium">{name}</span>
@@ -30,9 +30,9 @@ export function DocsTopRail({ markSvg, name, home = '/docs', sections = [], curr
         <TabsRow variant="track" size="md" tabs={sections.map(([label]) => ({ value: label, label }))} value={current}
           onChange={(v) => onGo?.(sections.find(([label]) => label === v)[1])} className="bg-transparent!" />
       </nav>
-      <div className="ml-auto flex items-center gap-4 max-md:gap-2">
-        <DocsSearchField onSearch={onSearch} className="max-md:hidden md:w-60 lg:w-44 xl:w-60" />
-        <Button variant="ghost" iconOnly="search" aria-label="Search the docs" onClick={onSearch} className="md:hidden" />
+      <div className="ml-auto flex items-center gap-4 mobile:gap-2">
+        <DocsSearchField onSearch={onSearch} className="mobile:hidden desk:w-60 lg:w-44 xl:w-60" />
+        <Button variant="ghost" iconOnly="search" aria-label="Search the docs" onClick={onSearch} className="desk:hidden" />
         {back && <Button variant="ghost" href={back.href} iconRight="arrow-right" className="max-xl:hidden">{back.label}</Button>}
         <Button variant="ghost" iconOnly={menuOpen ? 'close' : 'hamburger'} aria-label="Menu" aria-expanded={menuOpen} aria-controls="docs-rail" onClick={onMenu} className="lg:hidden" />
       </div>
@@ -48,7 +48,7 @@ export function DocsHome({ eyebrow = 'Docs', title, line, onSearch, sections = [
     <div data-markdown="docs">
       <section className="flex flex-col gap-5 py-12">
         <p className="m-0 font-[family-name:var(--kol-type-text-font,var(--kol-font-family-mono))] text-[11px] tracking-wider text-oq-64 uppercase">{eyebrow}</p>
-        <h1 id="page-top" className="m-0 font-[family-name:var(--kol-font-family-sans-set)] text-5xl leading-none font-medium text-balance">{title}</h1>
+        <h1 id="page-top" className="m-0">{title}</h1>
         {line && <p className="m-0 max-w-120 text-base text-oq-64">{line}</p>}
         {onSearch && <DocsSearchField onSearch={onSearch} className="w-full max-w-90" />}
       </section>

@@ -3,7 +3,7 @@ title: Docs set
 type: reference
 status: active
 created: 2026-12-09
-updated: 2026-12-28
+updated: 2026-12-29
 description: The docs page and its text style
 aliases:
   - docs-set
@@ -48,7 +48,7 @@ One page, three pieces. The station `apps/docs` draws it: `pnpm docs:dev`, port 
 
 ```jsx
 <ReaderPage variant="docs" left={<DocsRail sections={sections} current={href} />}
-  eyebrow="Guide" title="Install" lede="Add the packages." source={markdown} toc={toc}
+  top={<BrowserTopBar crumbs={['Docs', 'Guide', 'Install']} />} title="Install" lede="Add the packages." source={markdown} toc={toc}
   prev={{ label: 'Previous', title: 'Overview', href: '/docs' }} />
 ```
 
@@ -66,12 +66,11 @@ The parent is a flex column with a height. The page scrolls its own column.
 | `ground` | The page's ground, see [Ground](#ground). On for `docs`, off for `article`. `false` when the app paints its own |
 | `crumbs` | Over the title, drawn as given: a breadcrumb `nav` of links |
 | `eyebrow`, `title`, `lede`, `meta` | The page head |
-| `top` | A bar over the text column only (`BrowserTopBar`). It ends where the right rail begins and stays while the text scrolls |
+| `top` | A bar over the text and On this page (`BrowserTopBar`). It stays while the text scrolls. It ends where a right rail of `aside` alone begins |
 | `source` | The markdown. Or pass `children` to draw the text yourself |
-| `toc` | `[{ id, label }]` for On this page |
-| `tocMode` | `list` (default, in the right rail) or `rail` (the tick rail) |
-| `aside` | More of the right rail, under On this page |
-| `railHeader` | The right rail's head, over what scrolls in it. Drawn only with the rail (`toc` or `aside`, from 1024) |
+| `toc` | `[{ id, label }]` for On this page, which stands beside the text from 1024: no line, no head, no ground of its own |
+| `tocMode` | `list` (default, beside the text) or `rail` (the tick rail) |
+| `aside` | More under On this page. With no `toc` it is a right rail of its own, the page's height (Folio's reader) |
 | `prev`, `next` | `{ label, title, href, onClick }` for the foot |
 | `linkComponent` | A router's Link for `prev` and `next` |
 | `onHeading` | `(id) =>` a press in On this page. Default scrolls to it |
@@ -96,7 +95,7 @@ Under 1024 the host draws the key that opens the rail (fxr's top rail Menu key) 
 
 How an app's written pages are kept and added is on [[../10-products/08-docs/01-overview|the Docs product]].
 
-An app's own written page, for an app with a few of them (chess's The bot, `kol-chess/docs/documentation/05-app/08-the-bot.md`, and Insights, `kol-chess/docs/documentation/05-app/07-insights.md`). It draws `CatalogFrame`, `BrowserTopBar` and `ReaderPage variant="article"`, and fills its parent's width at the window's height. The rail is a `LeftRail`: one root, the pages as its branches, the open page's chapters under it. A docs site of many pages is `ReaderPage` with `DocsRail`.
+An app's own written page, for an app with a few of them (chess's The bot, `kol-chess/docs/documentation/05-app/08-the-bot.md`, and Insights, `kol-chess/docs/documentation/05-app/07-insights.md`). It draws `CatalogFrame`, `BrowserTopBar` and `ReaderPage variant="docs"`, so its text is `MarkdownBody variant="docs"`, and fills its parent's width at the window's height. The rail is a `LeftRail`: one root, the pages as its branches, the open page's chapters under it. A docs site of many pages is `ReaderPage` with `DocsRail`.
 
 | Prop | Use |
 |---|---|
@@ -104,14 +103,14 @@ An app's own written page, for an app with a few of them (chess's The bot, `kol-
 | `current` | The open page's `at` |
 | `onNavigate` | `(href) =>` the router's navigate |
 | `file`, `place`, `icon` | The rail's title and root (the app's name), the line under it (default `Docs`), the root's icon (default `book-open`) |
-| `crumbs` | The top bar's breadcrumb. The bar ends where the right rail begins |
-| `actions` | The page's action, at the right of On this page's head. With no chapters, or under 1024, at the top bar's right |
+| `crumbs` | The top bar's breadcrumb |
+| `actions` | The page's action, at the top bar's right |
 | `title`, `lede` | The page head |
 | `byline`, `meta` | Over the reading time, and under it |
 | `children` | The text. Each `h2` with an `id` is a chapter, in the rail and in On this page. `headingLevels` adds other levels |
 | `leftOpen`, `onLeftOpenChange` | The left rail's state, when the app holds it. Left out, the page holds it, open at the start. Under 768 the rail opens from the top bar's Menu button whatever `leftOpen` says |
-| `rightOpen`, `onRightOpenChange` | The same for the right rail. Shut, `actions` stand at the top bar's right |
-| `railKeys` | `[` opens and shuts the left rail, `]` the right, through `useRailKeys`: not while typing, not with ⌘, ⌃ or ⌥, and not when that side has no rail. Default `false`: an app with keys of its own uses the four props above |
+| `rightOpen`, `onRightOpenChange` | The same for On this page, from 1024 |
+| `railKeys` | `[` opens and shuts the left rail, `]` On this page, through `useRailKeys`: not while typing, not with ⌘, ⌃ or ⌥, and not when that side has no rail. Default `false`: an app with keys of its own uses the four props above |
 | `foldersOpen` | The folders open until one is pressed: `'all'` (default), `'current'` (the one that holds the open page), `'none'`, or `(folder) => boolean`. A folder opened or shut by hand stays so while the page is mounted: an app that gives `DocsArticle` a `key` per page holds them itself |
 | `openFolders`, `onOpenFoldersChange` | The open folders as an array of their `at`s, when the app holds them; `(ats) =>` every open folder after a press |
 | `headingLevels` | The heading levels that are chapters. Default `[2]`. With `[2, 3]` the h3s stand indented under the h2s, in the rail and in On this page |
@@ -144,7 +143,7 @@ A quote that opens with `[!NOTE]`, `[!TIP]` or `[!WARNING]` is a filled block wi
 > Three kinds: note, tip and warning.
 ```
 
-Under 1024 the right rail hides and On this page is one bar at the head of the column.
+Under 1024 On this page is one bar at the head of the column.
 
 ## Text style
 
@@ -172,9 +171,11 @@ The two grounds are the [[29-chassis|Chassis]]'s: the rails one tone, the page t
 
 | Region | Token |
 |---|---|
-| Top rail, left rail, On this page rail | `--kol-surface-secondary` |
-| Page, On this page bar | `--kol-ui-canvas` |
+| Left rail | `--kol-surface-secondary` |
+| Page, top bar, On this page | `--kol-ui-canvas` |
 | Cards, fields and code blocks on the page | `--kol-surface-secondary` |
+
+`DocsArticle` stands on one ground, its frame's `--kol-surface-secondary`.
 
 ## Showcase classes
 

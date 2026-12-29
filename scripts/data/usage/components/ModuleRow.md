@@ -7,7 +7,7 @@
 - **Real-world usages found:** 0 across 0 files in 0 apps
 - **Weighted inbound:** 0★ across 0 edges
 - **Used in:** none (no consumer usage found)
-- **Drawn by:** ModuleComparator, ModuleLFO, ModuleReverb, which reach kol-fxr, kol-monitor
+- **Drawn by:** ModuleComparator, ModuleLFO, ModuleReverb, which reach kol-monitor
 
 ## Import
 

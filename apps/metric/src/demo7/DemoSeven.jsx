@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Button, ButtonBase, Checkbox, CommandOverlay, MenuDropdown, IconFrame, Input, LabeledControl, DatePicker, MenuFilter, MenuMore, SettingsMulti, SettingsPanel, SettingsSections, ShortcutsOverlay, Tooltip } from '@kolkrabbi/kol-component'
+import { Button, ButtonBase, Checkbox, CommandOverlay, MenuDropdown, IconFrame, Input, LabeledControl, DatePicker, MenuFilter, MenuMore, SettingsMulti, SettingsPanel, SettingsSections, ShortcutsOverlay, Tooltip, useMobile } from '@kolkrabbi/kol-component'
 import { ModalDialog } from '@kolkrabbi/kol-component'
 import { IconIdentity } from '@kolkrabbi/kol-identity'
 import MetricStats, { seriesFor, METRICS } from './TopStats.jsx'
@@ -7,9 +7,9 @@ import { SourcesCard, PagesCard, LocationsCard, DevicesCard } from './Cards.jsx'
 import BehavioursCard from './Behaviours.jsx'
 import { Nine, Ten, Eleven } from './nine.js'
 import { CodeSection11, DeploysSection11, StorageSection11, WeekdayGrid11 } from './Sections11.jsx'
-import { HubSettingsRail } from '@kolkrabbi/kol-shell'
+import { HubSettingsRail, PhoneLayout } from '@kolkrabbi/kol-shell'
 import { createIndex, search as searchIndex } from '@kolkrabbi/kol-search'
-import { DEPLOY_STATE_LABELS, timeAgo, TrendChart, TopStats } from '@kolkrabbi/kol-dashboards'
+import { DashboardBar, DEPLOY_STATE_LABELS, timeAgo, TrendChart, TopStats } from '@kolkrabbi/kol-dashboards'
 import { MILESTONES } from '../milestones.js'
 import { useLive, Editing, Sized } from './Sections.jsx'
 import {
@@ -32,6 +32,7 @@ const STEPPED = new Set(['day', 'yesterday', 'month', 'lastmonth', 'year'])
 const dayStart = (t) => { const d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime() }
 
 export default function DemoSeven({ eight = false, nine = false, ten = false, eleven = false }) {
+  const mobile = useMobile()
   const [timezone, setTimezone] = useState(() => Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC')
   const [section, setSection] = useState('site')
   const [sites, setSites] = useState([])
@@ -128,34 +129,20 @@ export default function DemoSeven({ eight = false, nine = false, ten = false, el
   const visitors = total.data?.visitors || 0
   const cardProps = { period, comparison, filters: allFilters, total: visitors, onFilter: addFilter }
 
-  const page = (lv) => (
-    <>
-    <div className={eleven ? 'kol-shell-page text-fg-88 flex flex-col' : 'min-h-screen bg-surface-primary text-fg-88 p-4 md:p-10 flex flex-col'} style={{ gap: eleven ? 24 : 'var(--kol-gap-wall-grid)' }}>
+  const current = live.data?.visitors ?? live.data?.x ?? 0
+  const liveLabel = `${fmtNum(current)} CURRENT VISITOR${current === 1 ? '' : 'S'}`
+  const page = (lv) => {
+    const body = (
+      <div className={eleven ? 'flex flex-col gap-3' : 'contents'}>
 
-      <div className={`flex items-center justify-between gap-4 `}>
-        <h1>
-          <a href="https://kolkrabbi.io" className={`kol-sans-display-03 text-auto no-underline hover:opacity-80 transition-opacity ${eleven ? 'block leading-none' : ''}`}>METRICS</a>
-        </h1>
-        {eleven && (
-          <div className="kol-tone-primary flex items-center gap-2 min-w-0">
-          <SitesPicker period={period} sites={sites} setSites={setSites} />
-          <Tooltip label="Settings">
-            <IconFrame name="settings-01" size="sm" onClick={() => setSettings(true)} aria-label="Settings" />
-          </Tooltip>
-          </div>
-        )}
-      </div>
-      {(<div className={eleven ? 'flex flex-col gap-3' : 'contents'}>
-
-      <div id="section-site" className="flex flex-wrap items-center gap-2">
-        {eleven ? (
-          <div className="flex items-center gap-2 kol-ui-value">
-            <span className="text-[var(--kol-ui-meta-ink,var(--kol-oq-48))]">{(sites.length === 1 ? sites[0] : sites.length > 1 ? `${sites.length} sites` : 'kolkrabbi.io').toUpperCase()}</span>
-            <span className="text-[var(--kol-oq-32)]">/</span>
+      <DashboardBar id="section-site" lead={eleven ? (
+          <div className={`flex items-center gap-2 ${mobile ? 'kol-mono-12' : 'kol-ui-value'}`}>
+            {!mobile && <span className="text-[var(--kol-ui-meta-ink,var(--kol-oq-48))]">{(sites.length === 1 ? sites[0] : sites.length > 1 ? `${sites.length} sites` : 'kolkrabbi.io').toUpperCase()}</span>}
+            {!mobile && <span className="text-[var(--kol-oq-32)]">/</span>}
             <Tooltip label="Click to view realtime dashboard" placement="top">
-              <ButtonBase hover={false} onClick={() => pickRange('realtime')} className="inline-flex items-center gap-2 cursor-pointer select-none text-[var(--kol-ui-row-ink,var(--kol-oq-96))] hover:text-[var(--kol-oq-64)] transition-colors">
+              <ButtonBase hover={false} onClick={() => pickRange('realtime')} aria-label={liveLabel} className="inline-flex items-center gap-2 mobile:h-11 cursor-pointer select-none text-[var(--kol-ui-row-ink,var(--kol-oq-96))] hover:text-[var(--kol-oq-64)] transition-colors">
                 <span className="w-2 h-2 rounded-full animate-pulse" style={{ background: 'var(--ui-success)' }} />
-                {`${fmtNum(live.data?.visitors ?? live.data?.x ?? 0)} CURRENT VISITOR${(live.data?.visitors ?? live.data?.x) === 1 ? '' : 'S'}`}
+                {mobile ? fmtNum(current) : liveLabel}
               </ButtonBase>
             </Tooltip>
           </div>
@@ -169,8 +156,7 @@ export default function DemoSeven({ eight = false, nine = false, ten = false, el
           </span>
         </Button>
         </Tooltip>
-        </>)}
-        <div className="flex flex-wrap items-center justify-end gap-2 ml-auto">
+        </>)}>
         <MenuFilter onPick={setFilterOpen} onClear={() => setFilters([])} onRemove={(c) => setFilters((fs) => fs.filter((x) => x.key !== c.key))}
           groups={Object.entries(FILTER_GROUPS).flatMap(([key, g], i) => {
             const row = { key, label: g.label, icon: g.icon, more: g.more, fields: g.fields, disabled: !g.fields.length && FILTER_WHY(key) }
@@ -180,17 +166,17 @@ export default function DemoSeven({ eight = false, nine = false, ten = false, el
             const [group, g] = Object.entries(FILTER_GROUPS).find(([, x]) => x.fields.some((y) => y.key === f.key)) || []
             return { key: f.key, group, field: g?.fields.length > 1 ? f.key : undefined, label: `${FILTER_LABEL[f.key]} ${OPS.find((o) => o.value === f.op).label} ${f.key === 'country' ? countryName(f.value) : f.value}` }
           })} />
-        {STEPPED.has(range) && (
+        {!mobile && STEPPED.has(range) && (
           <span className="inline-flex items-center">
             <Button variant="ghost" size="xs" iconOnly="chevron-left" aria-label="Previous period" onClick={() => movePeriod(-1)} />
             <Button variant="ghost" size="xs" iconOnly="chevron-right" aria-label="Next period" onClick={() => movePeriod(1)} disabled={!canForward} />
           </span>
         )}
         <DatePicker value={range} onChange={pickRange}
-          label={RANGES.find((r) => r.key === range)?.key === 'custom' && custom ? fmtRange(custom) : RANGES.find((r) => r.key === range)?.label}
+          label={mobile ? <span className="truncate">{range === 'custom' && custom ? fmtRange(custom, false) : RANGES.find((r) => r.key === range)?.label}</span> : range === 'custom' && custom ? fmtRange(custom) : RANGES.find((r) => r.key === range)?.label}
           groups={RANGE_GROUPS.map((g) => g.map((r) => ({ key: r.key, label: r.key === 'custom' && custom ? fmtRange(custom) : r.label, kbd: r.k })))}
           compare={{ label: compare === 'off' ? 'Compare' : 'Disable comparison', kbd: 'X', onClick: toggleCompare }} />
-        {comparison && (
+        {!mobile && comparison && (
           <span className="inline-flex items-center gap-2">
             <span className="kol-helper-12 text-fg-64 px-1">vs</span>
             <DatePicker value={compare}
@@ -202,6 +188,17 @@ export default function DemoSeven({ eight = false, nine = false, ten = false, el
         <MenuMore label="Graph settings" items={[
           { heading: 'Graph interval' },
           ...intervals.map((u) => ({ key: u, label: UNIT_LABEL[u], current: u === unit, indicator: u === unit ? 'dot' : undefined, onClick: () => setInterval_(u) })),
+          ...(mobile && STEPPED.has(range) ? [
+            { divider: true },
+            { heading: 'Dates' },
+            { key: 'back', label: 'Previous period', onClick: () => movePeriod(-1) },
+            { key: 'forward', label: 'Next period', disabled: !canForward, onClick: () => movePeriod(1) },
+          ] : []),
+          ...(mobile && comparison ? [
+            { divider: true },
+            { heading: 'Compare with' },
+            ...COMPARE.map((c) => ({ key: `vs-${c.key}`, label: c.key === 'custom' && customCompare ? fmtRange(customCompare) : c.label, current: c.key === compare, checked: c.key === compare, onClick: () => (c.key === 'custom' ? setDates('compare') : setCompare(c.key)) })),
+          ] : []),
           { divider: true },
           { key: 'export', label: 'Export stats', trailing: 'download', onClick: exportStats },
         ]} />
@@ -211,8 +208,7 @@ export default function DemoSeven({ eight = false, nine = false, ten = false, el
         {eight && !eleven && (
           <Button variant="ghost" size="xs" iconOnly="settings-01" aria-label="Settings" onClick={() => setSettings(true)} />
         )}
-        </div>
-      </div>
+      </DashboardBar>
 
       <div className={eleven ? 'flex flex-col' : 'contents'} style={eleven ? { gap: 'var(--kol-gap-wall-grid)' } : undefined}>
       {realtime
@@ -235,8 +231,10 @@ export default function DemoSeven({ eight = false, nine = false, ten = false, el
         </section>
       ))}
       </div>
-      </div>)}
-
+      </div>
+    )
+    const windows = (
+      <>
       <DatesDialog
         open={dates != null}
         title={dates === 'compare' ? 'Compare with' : 'Custom range'}
@@ -266,9 +264,43 @@ export default function DemoSeven({ eight = false, nine = false, ten = false, el
       <SettingsDialog open={settings} onClose={() => setSettings(false)} weekStart={weekStart} setWeekStart={setWeekStart}
         eight={eight} nine={nine} period={period} site={site} setSite={setSite} sites={sites} setSites={setSites} tiles={tiles} setTiles={setTiles} />
       )}
+      </>
+    )
+    if (mobile) return (
+      <>
+        <PhoneLayout wide title={<a href="https://kolkrabbi.io" className="text-auto no-underline">METRIC</a>} data-app="metric"
+          end={<Button variant="ghost" iconOnly="settings-01" aria-label="Settings" onClick={() => setSettings(true)} />}>
+          <div className="flex flex-col gap-6 text-fg-88" data-type-free>
+            <SitesPicker period={period} sites={sites} setSites={setSites} className="w-full" />
+            {body}
+          </div>
+        </PhoneLayout>
+        {windows}
+      </>
+    )
+    return (
+    <>
+    <div className={eleven ? 'kol-shell-page text-fg-88 flex flex-col' : 'min-h-screen bg-surface-primary text-fg-88 p-4 md:p-10 flex flex-col'} style={{ gap: eleven ? 24 : 'var(--kol-gap-wall-grid)' }}>
+
+      <div className={`flex items-center justify-between gap-4 `}>
+        <h1>
+          <a href="https://kolkrabbi.io" className={`kol-sans-display-03 text-auto no-underline hover:opacity-80 transition-opacity ${eleven ? 'block leading-none' : ''}`}>METRIC</a>
+        </h1>
+        {eleven && (
+          <div className="kol-tone-primary flex items-center gap-2 min-w-0">
+          <SitesPicker period={period} sites={sites} setSites={setSites} />
+          <Tooltip label="Settings">
+            <IconFrame name="settings-01" size="sm" onClick={() => setSettings(true)} aria-label="Settings" />
+          </Tooltip>
+          </div>
+        )}
+      </div>
+      {body}
+      {windows}
     </div>
     </>
-  )
+    )
+  }
   return nine ? <Nine.Provider value><Ten.Provider value={ten}><Eleven.Provider value={eleven}><Editing.Provider value={editing}><WithLive render={page} /></Editing.Provider></Eleven.Provider></Ten.Provider></Nine.Provider> : page(null)
 }
 
@@ -451,11 +483,11 @@ const SHORTCUTS = [
   ] },
 ]
 
-function SitesPicker({ period, sites, setSites }) {
+function SitesPicker({ period, sites, setSites, className = 'min-w-0 max-w-[45vw] md:w-48 md:max-w-none' }) {
   const hosts = useAsync(() => umami('/metrics', { startAt: period.start, endAt: period.end, type: 'hostname' }), JSON.stringify(period))
   const list = (Array.isArray(hosts.data) ? hosts.data : []).map((h) => h.x).filter((h) => !isDevHost(h))
   return (
-    <SettingsMulti noun="sites" className="min-w-0 max-w-[45vw] md:w-48 md:max-w-none" options={list.map((h) => ({ value: h, label: h }))} selected={sites}
+    <SettingsMulti noun="sites" className={className} options={list.map((h) => ({ value: h, label: h }))} selected={sites}
       onToggle={(h) => setSites((s) => (s.includes(h) ? s.filter((x) => x !== h) : [...s, h]))} />
   )
 }

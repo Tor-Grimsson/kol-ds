@@ -50,7 +50,7 @@ const BY_REPO = {
   'kol-foundry': 'Type lab', 'kol-r2b2': 'Media',
 }
 const BY_NAME = [
-  [/^(Media|Image|Video|Audio|Gallery|Carousel|AppCarousel|FeaturedCarousel|Lightbox|Photo)/, 'Media'],
+  [/^(Media|Image|Video|Audio|Gallery|Carousel|FeaturedCarousel|Lightbox|Photo)/, 'Media'],
   [/^(Doc|Docs|Document|Markdown|Toc|ShellToc|Prose)/, 'Docs'],
   [/^(Glyph|Font|Type(Info|Tester|Screen|Settings)|PopoverTypeSettings|Kern|OverlayLetter)/, 'Type lab'],
   [/^(Curve|Keyframe|Timeline|Timecode|TimeStrip|Playhead)/, 'Timeline'],

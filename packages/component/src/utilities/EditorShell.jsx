@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import Divider from '../atoms/Divider.jsx'
 import useDragResize from '../hooks/useDragResize.js'
-import useMediaQuery from '../hooks/useMediaQuery.js'
+import useMobile from '../hooks/useMobile.js'
 import { RULER } from '../hooks/canvasViewport.js'
 import useRailKeys, { EDITOR_RAIL_KEYS } from '../hooks/useRailKeys.js'
 
@@ -212,7 +212,7 @@ function Rail({ side, header, footer, width, resizable, children }) {
 }
 
 function EditorShellDocked({ topbar, left, right, canvasFooter, toolbar, rulers = false, canvasBg, children, className = '', hidden = {} }) {
-  const phone = useMediaQuery('(max-width: 767px)')
+  const phone = useMobile()
   const canvas = (
     <main className="kol-editor-canvas--docked relative min-w-0 flex-1 overflow-hidden" style={{ ...(rulers && { '--kol-canvas-ruler': `${RULER}px` }), ...(canvasBg && { background: canvasBg }) }} data-canvas>
       {children}

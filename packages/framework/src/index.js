@@ -6,6 +6,8 @@
  * app-local. CSS lives in kol-framework.css.
  */
 
+import './registerMarkdownPreview.js'
+
 export { default as SiteLayout } from './SiteLayout.jsx'
 export { ShellTocContext, ShellTocCollapsedContext } from './SiteLayout.jsx'
 

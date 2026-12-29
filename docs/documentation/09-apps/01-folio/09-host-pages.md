@@ -3,9 +3,10 @@ title: Host pages
 type: reference
 status: active
 created: 2026-12-15
-updated: 2026-12-28
+updated: 2026-12-29
 description: The pages an app adds to Folio
 sources:
+  - packages/folio/src/FolioPhone.jsx
   - packages/folio/src/features.js
   - packages/folio/src/FolioRoutes.jsx
   - apps/folio/src/fixture/pages.jsx
@@ -62,9 +63,9 @@ Whatever the page draws. For a Dashboard see [[../03-dashboard/01-building-one|B
 
 None of its own. ⌘K searches the library from here, as on every Folio screen.
 
-## Phone
+## Mobile
 
-The library's rail stands over the page in place of the switcher, so every page is reached from every page. That holds for a page with `frame: false` too: Folio's bar and rail stay over it.
+The page stands under its place's name as the large title, with the pages under that place as one row of pills. It brings no title of its own there, and keeps the side margin (`--kol-phone-margin`) itself. A page with `frame: false` has the screen to itself and draws its own phone page, as `DocsArticle` with `phone` does.
 
 ## States
 

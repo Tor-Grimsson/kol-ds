@@ -12,6 +12,7 @@
   "dependencies": {
     "@kolkrabbi/kol-brand": "0.4.0",
     "@kolkrabbi/kol-pulse": "workspace:*",
+    "@kolkrabbi/kol-shell": "workspace:*",
     "@kolkrabbi/kol-terminal": "workspace:*",
     "@kolkrabbi/kol-theme": "workspace:*",
     "@tailwindcss/vite": "^4.2.4",

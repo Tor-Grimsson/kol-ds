@@ -3,7 +3,7 @@ title: Pulse app
 type: reference
 status: active
 created: 2026-12-28
-updated: 2026-12-28
+updated: 2026-12-29
 description: The page at pulse.kolkrabbi.io
 sources:
   - apps/pulse/src/App.jsx
@@ -17,6 +17,7 @@ related:
   - "[[../INDEX|Apps]]"
   - "[[../../10-products/07-pulse/01-overview|Pulse overview]]"
   - "[[../../10-products/06-terminal/01-overview|Terminal overview]]"
+  - "[[../../04-compositions/33-landing-pages|Landing pages]]"
 ---
 
 # Pulse app
@@ -32,13 +33,13 @@ The page for `npx @kolkrabbi/kol-pulse`. Run it with `pnpm pulse` (port 5199). I
 
 ## Regions
 
-One column, in this order: the banner, what it is, the line to run with a copy button, the dashboard running, and how a client gets a key.
+One screen, nothing scrolls: [[../../04-compositions/33-landing-pages|Landing pages]], Stage (B). The mark, what it is with the line to run and a copy button, the dashboard running the full width, and in the footer how a client gets a key and the Node version.
 
 ## Host
 
 | Its own | File |
 |---|---|
-| The banner: Kolkrabbi in TG Gullhamrar 16, cut out of the octopus, on a canvas | `src/App.jsx` |
+| The words, and its mark | `src/App.jsx` |
 | The period, comparison, number and colours this browser keeps, under `kol-pulse-settings` | `src/App.jsx` |
 | Light or dark from the system, before the first paint | `index.html` |
 | Its icons | `public/pulse/` at the repo root |
@@ -46,25 +47,25 @@ One column, in this order: the banner, what it is, the line to run with a copy b
 
 Its numbers come from `https://metric.kolkrabbi.io/api/pulse`, read with no key. The feed is kol-website's, `apps/metric/api/pulse.js`.
 
-The banner is on a canvas because a browser's font does not join block characters. Each cell is one column wide and two half-block pixels high, and a braille cell is its 2 by 4 dots. The page takes KOL's colours and text styles only (`src/index.css`): the order of its imports matters, and the component styles stay out.
+The page takes KOL's colours, text styles and the styles of the small parts, file by file (`src/index.css`): the order of its imports matters. `vite.config.js` points `@kolkrabbi/kol-shell` at `packages/shell`, until it is in `package.json`.
 
 ## Parts
 
 | KOL part | Package | Where it draws |
 |---|---|---|
 | `pulse` | kol-pulse | the dashboard, the same program the terminal runs |
-| `TerminalWindow` | kol-terminal | the window it runs in |
-| `figletLines`, `shadowCells`, `composeUnder`, `OCTOPUS` | kol-terminal | the banner |
+| `AppLanding` | kol-shell | the page |
+| `TerminalWindow` `frameless` | kol-terminal | the box the dashboard runs in |
 
 ## Keys
 
-In the window, once it is clicked: `?` lists them, `q` quits, Ctrl+] gives the keys back to the page. A click works on every tab, box and row.
+Once the dashboard is clicked: `?` lists them, `q` does nothing here, Ctrl+] gives the keys back to the page. A click works on every tab, box and row.
 
 ## Search
 
 None.
 
-## Phone
+## Mobile
 
 The dashboard takes the columns that fit, and Screen, Box, Tab, Period and Back are buttons under it.
 

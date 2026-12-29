@@ -3,7 +3,7 @@ title: Sizes
 type: reference
 status: canonical
 created: 2026-09-03
-updated: 2026-12-28
+updated: 2026-12-29
 verified: 2026-09-03
 description: One height per size, every family
 aliases:
@@ -26,7 +26,7 @@ tags:
   - domain/tokens
   - domain/components
 related:
-  - "[[../10-products/02-chassis/04-phone|Chassis on a phone]]"
+  - "[[../10-products/02-chassis/04-phone|Chassis on mobile]]"
   - "[[19-styles|The two Styles]]"
   - "[[01-tokens|tokens]]"
   - "[[03-typography|type classes]]"
@@ -149,7 +149,7 @@ size in kolbox: the top rail (56), the tab windows (320), the Layer Effects wind
 | `--kol-glyph-adj-*` | 16 at every step | 16 at every step | a Button's glyph beside a label |
 | `--kol-ctl-px-*` | 10, 12, 14, 16 | 10, 12, 14, 16 | a Button's inset at the sides |
 
-**Phone density** (Unreleased, PhoneControlSizes, kol-fxr 2026-12-17): `data-density="phone"` on any container, beside the root's `comfortable`, sizes the controls inside it and the windows (`[role=dialog]`, `.kol-panel-shell`) opened while one is on the page: a control 44 (button, field, dropdown, icon button), a menu row 44 with an icon of 20 (kol-theme 0.305.0), a list row 48, type 16 / 20, a small label 14 / 20, a track tab 16 / 20, an icon 20, a chevron and a caret 16 (`--kol-chevron`, `--kol-chevron-glyph`, `--kol-dd-caret`, `--kol-btn-chevron`), a button's corner `--kol-phone-ctl-radius` (8, round only with `radius="full"`), a field's and a dropdown's corner 8 on `--kol-ui-field` with no line and 12 in, the label column 96 and wrapping. It sits in `kol-design-tokens.css` beside `comfortable`, with no `!important`. PhoneRail sets it on its head, tabs and body; PhonePage, PhoneRailPage, PhoneCatalog, PhoneTopBar and ChessPhoneSet set it on themselves. The shared text classes take the phone scale and its weights (450 and 600) under it; the tokens are on [[../10-products/02-chassis/04-phone|Chassis on a phone]].
+**Phone density** (Unreleased, PhoneControlSizes, kol-fxr 2026-12-17): `data-density="phone"` on any container, beside the root's `comfortable`, sizes the controls inside it and the windows (`[role=dialog]`, `.kol-panel-shell`) opened while one is on the page: a control 44 (button, field, dropdown, icon button), a menu row 44 with an icon of 20 (kol-theme 0.305.0), a list row 48, type 16 / 20, a small label 13 / 16, a track tab 16 / 20, an icon 20, a chevron and a caret 16 (`--kol-chevron`, `--kol-chevron-glyph`, `--kol-dd-caret`, `--kol-btn-chevron`), a button's corner `--kol-phone-ctl-radius` (8, round only with `radius="full"`), a field's and a dropdown's corner 8 on `--kol-ui-field` with no line and 12 in, the label column 96 and wrapping. It sits in `kol-design-tokens.css` beside `comfortable`, with no `!important`. PhoneRail sets it on its head, tabs and body; PhonePage, PhoneRailPage, PhoneCatalog, PhoneTopBar and ChessPhoneSet set it on themselves. The shared text classes take the phone scale and its weights (450 and 600) under it; the tokens are on [[../10-products/02-chassis/04-phone|Chassis on mobile]]. `data-density="desk"` on a part inside takes it, and all it holds, out of the phone's sizes; kol-hardware's rack and module frames carry it on their own.
 
 `--kol-ctl-*` stays the fixed ladder for everything else, the same in both skins. The one named exception is Tag: Kolbox's is fxr's control-height chip and Default's a four-size pill, so its box stays the skin's.
 

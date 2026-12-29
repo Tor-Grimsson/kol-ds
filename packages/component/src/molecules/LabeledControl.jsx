@@ -136,7 +136,7 @@ export default function LabeledControl({
       <div {...mark} className={`${display} ${labelAuto ? `flex-col items-start gap-1 sm:flex-row ${text ? 'sm:items-baseline' : 'sm:items-center'} sm:gap-3` : `kol-labeled-control-row ${text ? 'items-baseline' : 'items-center'} ${ownGap ? '' : gapClass ?? ''}`}${className}`}>
         {showLabel && (
           <Label {...(htmlFor && { htmlFor })}
-            className={`${labelType} whitespace-nowrap truncate${text ? ' leading-4' : ''} ${labelAuto ? 'max-w-full min-w-0 sm:flex-1' : 'shrink-0'}`}
+            className={`${labelType} whitespace-nowrap truncate${text ? ' leading-[max(16px,1.25em)]' : ''} ${labelAuto ? 'max-w-full min-w-0 sm:flex-1' : 'shrink-0'}`}
             style={labelAuto ? undefined : { width: lw }}
           >
             {labelInner}

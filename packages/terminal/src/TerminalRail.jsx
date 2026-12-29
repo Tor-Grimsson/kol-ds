@@ -44,7 +44,8 @@ const shown = (cwd) => (cwd == null || cwd === HOME ? '~' : cwd.startsWith(`${HO
 const defaultPrompt = (cwd) => `guest@host ${shown(cwd).split('/').pop() || '/'} %`
 
 /**
- * The KOL terminal: a real line reader in a window. Option+L opens it, takes focus and closes it. A rail opens at 380
+ * The KOL terminal: a real line reader in a window. Option+L opens it, takes focus and closes it. Escape ends what is
+ * running, asked, searched or edited, then closes an app opened in it, and with none of those it closes the terminal. A rail opens at 380
  * at most, so the terminal is a centred window, never an edge rail (plan-2026-12-25-chess-second-pass 3.4).
  *
  * @param {object} props
@@ -158,7 +159,8 @@ export function TerminalRail({
         if (s.editing) return
         if (s.asking) { (s.asking.cancel ?? s.asking.resolve)(''); setAsking(null); return }
         if (s.running && stop.current) { stop.current.abort(); return }
-        if (s.app) setApp(null)
+        if (s.app) { setApp(null); return }
+        if (s.open && !overlay && !e.defaultPrevented) setOpen(false)
       }
     }
     const ev = (e) => setOpen((o) => (typeof e.detail === 'boolean' ? e.detail : !o))
@@ -277,7 +279,7 @@ export function TerminalRail({
   const keys = (e) => {
     if (e.key !== 'Tab') tabs.current = { value: '', n: 0 }
     const k = keyFor(e, 'prompt', table)
-    if (!k) { if (rsearch && e.key !== 'Enter' && e.key.length > 1 && !MODIFIERS.has(e.key)) { setValue(history.list()[rsearch.i] ?? value); setRsearch(null) } return }
+    if (!k) { if (rsearch && e.key !== 'Enter' && e.key.length > 1 && !MODIFIERS.has(e.key)) { setValue(history.list()[rsearch.i] ?? value); setRsearch(null); if (e.key === 'Escape') e.preventDefault() } return }
     const el = e.currentTarget
     const s = el.selectionStart ?? 0
     const end = el.selectionEnd ?? 0

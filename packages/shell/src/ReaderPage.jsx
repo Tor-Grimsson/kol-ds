@@ -3,7 +3,7 @@ import { DocsToc, NavRow, Rail } from '@kolkrabbi/kol-component'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import { MarkdownBody } from '@kolkrabbi/kol-framework'
 
-/* taxonomy-ok: organism, the reading page: a left rail slot, the reading column, the right rail */
+/* taxonomy-ok: organism, the reading page: a left rail slot, the reading column, On this page */
 
 /**
  * ReaderPage: A document as a reading page. THE reading page (plan-2026-12-08-ds-owns-the-ui 3.1, his rulings 2026-12-09):
@@ -26,8 +26,8 @@ import { MarkdownBody } from '@kolkrabbi/kol-framework'
  *                                article, title or 760 measure (a docs home of cards); the rails stay around it
  * @param {boolean}   [ground]    the page stands on the Chassis's canvas ground, and its cards, fields and code blocks on the
  *                                rails' ground. On for `docs`, off for `article`; `false` when the app paints its own (Folio)
- * @param {ReactNode} [top]       a bar over the text column only (BrowserTopBar): it ends where the right rail begins, and stays
- *                                while the text scrolls
+ * @param {ReactNode} [top]       a bar over the text and On this page (BrowserTopBar), which stays while the text scrolls; it ends
+ *                                where a right rail of `aside` alone begins
  * @param {ReactNode} [crumbs]    over the title, drawn as given: a breadcrumb `<nav>` of links (fxr's docs head)
  * @param {ReactNode} [eyebrow]   the small label over the title (the book and chapter number, a section's name)
  * @param {ReactNode} title       the page's h1
@@ -35,11 +35,10 @@ import { MarkdownBody } from '@kolkrabbi/kol-framework'
  * @param {ReactNode} [meta]      under the lede: a date, languages
  * @param {string}    [source]    the document as markdown; or pass `children` to draw the text yourself
  * @param {Function}  [renderLink]  MarkdownBody's, for links that stay in the app
- * @param {Array}     [toc]       `[{ id, label }]`, the headings; fewer than 1 draws no On this page
- * @param {'list'|'rail'} [tocMode]  `list` (default) in the right rail; `rail` the tick rail at the page's edge
- * @param {ReactNode} [aside]     more of the right rail, under On this page (tags, related, a Copy page key); under 1024
- *                                it is in the opened On this page bar, under the headings
- * @param {ReactNode} [railHeader]  the right rail's head, over what scrolls in it; drawn only with the rail (`toc` or `aside`, from 1024)
+ * @param {Array}     [toc]       `[{ id, label }]`, the headings, listed beside the text as On this page: no line, no head, no ground of its own; fewer than 1 draws none
+ * @param {'list'|'rail'} [tocMode]  `list` (default) beside the text; `rail` the tick rail at the page's edge
+ * @param {ReactNode} [aside]     more under On this page (tags, related, a Copy page key); under 1024 it is in the opened
+ *                                On this page bar, under the headings. With no `toc` it is a right rail of its own, the page's height
  * @param {{label, title, href, onClick}} [prev] · [next]  the foot's two links
  * @param {Function}  [linkComponent]  a router's Link for prev and next (given `to`); else an anchor
  * @param {Function}  [onHeading] (id) => void, a press on a heading in On this page; default scrolls it into view
@@ -47,7 +46,7 @@ import { MarkdownBody } from '@kolkrabbi/kol-framework'
  * @param {string}    [className]
  */
 export default function ReaderPage({
-  variant = 'docs', left, leftOpen, onLeftClose, bare = false, ground = variant !== 'article', top, crumbs, eyebrow, title, lede, meta, source, renderLink, children, toc = [], tocMode = 'list', aside, railHeader,
+  variant = 'docs', left, leftOpen, onLeftClose, bare = false, ground = variant !== 'article', top, crumbs, eyebrow, title, lede, meta, source, renderLink, children, toc = [], tocMode = 'list', aside,
   prev, next, linkComponent: LinkComponent, onHeading, scrollRef, articleRef, className = '', ...rest
 }) {
   const go = onHeading ?? ((id) => document.getElementById(id)?.scrollIntoView({ block: 'start' }))
@@ -63,7 +62,7 @@ export default function ReaderPage({
   }, [leftOpen])
   const paint = ground ? 'bg-[color:var(--kol-ui-canvas)]' : ''
   const onPaint = ground ? '[--kol-codeblock-bg:var(--kol-surface-secondary)] [--kol-ui-field:var(--kol-surface-secondary)]' : ''
-  const hasRail = (tocMode === 'list' && toc.length > 0) || !!aside
+  const listed = tocMode === 'list' && toc.length > 0
   const foot = (p, end) => {
     const inner = (
       <>
@@ -81,18 +80,19 @@ export default function ReaderPage({
       : <a href={p.href} onClick={p.onClick} className={cls}>{inner}</a>
   }
   return (
-    <div className={`kol-reader-page relative flex min-h-0 flex-1 max-md:flex-col ${paint} ${className}`.trim()} data-reader-page {...rest}>
+    <div className={`kol-reader-page relative flex min-h-0 flex-1 mobile:flex-col ${paint} ${className}`.trim()} data-reader-page {...rest}>
       {leftOpen === undefined ? left : (
         <>
           {leftOpen && <button type="button" aria-label="Close" onClick={onLeftClose} className="kol-overlay-scrim absolute inset-0 z-20 lg:hidden" />}
           <div className={`flex max-lg:absolute max-lg:inset-y-0 max-lg:left-0 max-lg:z-30 ${leftOpen ? '' : 'max-lg:hidden'}`} data-reader-left>{left}</div>
         </>
       )}
-      <div className="flex min-h-0 min-w-0 flex-1 flex-col max-md:flex-none">
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col mobile:flex-none">
       {top}
-      <div ref={scrollRef} className={`min-h-0 min-w-0 flex-1 overflow-y-auto px-8 max-md:flex-none max-md:overflow-visible max-md:px-4 max-lg:[&_:is(h1,h2,h3)]:scroll-mt-16 ${paint} ${onPaint}`.trim()} data-reader-text>
-        {tocMode === 'list' && toc.length > 0 && (
-          <div className={`sticky top-0 z-10 -mx-8 border-b border-[color:var(--kol-ui-line)] ${paint || 'bg-[color:var(--kol-surface-primary)]'} px-6 py-2 max-md:-mx-4 max-md:px-2 lg:hidden`}>
+      <div className="flex min-h-0 flex-1 mobile:flex-none mobile:flex-col">
+      <div ref={scrollRef} className={`min-h-0 min-w-0 flex-1 overflow-y-auto px-8 mobile:flex-none mobile:overflow-visible mobile:px-4 max-lg:[&_:is(h1,h2,h3)]:scroll-mt-16 ${paint} ${onPaint}`.trim()} data-reader-text>
+        {listed && (
+          <div className={`sticky top-0 z-10 -mx-8 border-b border-[color:var(--kol-ui-line)] ${paint || 'bg-[color:var(--kol-surface-primary)]'} px-6 py-2 mobile:-mx-4 mobile:px-2 lg:hidden`}>
             <NavRow icon="text-align-left" label="On this page" aria-expanded={bar} onClick={() => setBar(!bar)}
               trailing={<IconLoader name={bar ? 'chevron-down' : 'chevron-right'} size={16} />} />
             {bar && (
@@ -122,18 +122,18 @@ export default function ReaderPage({
         </article>
         )}
       </div>
+      {listed && (
+        <aside aria-label="On this page" className="flex w-(--kol-rail-docked-w) shrink-0 flex-col gap-1 overflow-y-auto px-2 pb-3 max-lg:hidden" data-on-this-page>
+          <p className="kol-ui-help px-2 pb-1 pt-8 text-oq-64">On this page</p>
+          <DocsToc toc={toc} root="[data-reader-text]" onNavigate={onNavigate} />
+          {aside}
+        </aside>
+      )}
       </div>
-      {hasRail && (
-        <Rail mode="docked" side="right" aria-label="On this page" header={railHeader} className="max-lg:hidden">
-          <div className="flex flex-col gap-1 px-2 pb-3">
-            {tocMode === 'list' && toc.length > 0 && (
-              <>
-                <p className="kol-ui-help px-2 pb-1 pt-4 text-oq-64">On this page</p>
-                <DocsToc toc={toc} root="[data-reader-text]" onNavigate={onNavigate} />
-              </>
-            )}
-            {aside}
-          </div>
+      </div>
+      {aside && !listed && (
+        <Rail mode="docked" side="right" aria-label="On this page" className="max-lg:hidden">
+          <div className="flex flex-col gap-1 px-2 pb-3">{aside}</div>
         </Rail>
       )}
       {tocMode === 'rail' && toc.length > 0 && <DocsToc variant="rail" toc={toc} root="[data-reader-text]" onNavigate={onNavigate} className="max-xl:hidden" />}

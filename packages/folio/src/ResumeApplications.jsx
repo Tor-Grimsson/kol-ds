@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { Button, MenuDropdown, EmptyState, Input, LabeledControl, Badge, SectionText, Table, Checkbox } from '@kolkrabbi/kol-component'
+import { PhoneRow } from '@kolkrabbi/kol-shell'
+import { useNarrow } from './Shell.jsx'
 import { KIT_PAGES, KIT_PAGE_IDS, TREATMENTS } from './resume/index.js'
-import ResumeKit from './ResumeKit.jsx'
+import ResumeKit, { sheetZoom } from './ResumeKit.jsx'
 import ResumePdf from './ResumePdf.jsx'
 import { client } from './client.js'
 import { STATUS, applications, canWrite, createApplication, letterOf, onApplications, pdfName, starts, updateApplication } from './resumeData.js'
@@ -42,12 +44,16 @@ function New({ onMade, onCancel }) {
 
 function List({ all, open }) {
   const [adding, setAdding] = useState(false)
+  const narrow = useNarrow()
   return (
-    <main className="max-w-5xl p-8 md:p-12">
-      <SectionText variant="page" eyebrow="Resume" headline="Applications" body="One file per job. Open one to see the kit that goes out." />
+    <main className="max-w-5xl p-8 md:p-12 mobile:px-(--kol-phone-margin) mobile:pt-2 mobile:pb-0">
+      {narrow ? <p className="kol-ui-body m-0 pb-4 text-oq-64">One file per job. Open one to see the kit that goes out.</p>
+        : <SectionText variant="page" eyebrow="Resume" headline="Applications" body="One file per job. Open one to see the kit that goes out." />}
       {canWrite() && !adding && <div className="mb-8"><Button size="xs" onClick={() => setAdding(true)}>New application</Button></div>}
       {adding && <New onMade={open} onCancel={() => setAdding(false)} />}
-      {all.length === 0 ? <EmptyState title="No applications yet" /> : (
+      {all.length === 0 ? <EmptyState title="No applications yet" /> : narrow ? all.map((a) => (
+        <PhoneRow key={a.key} title={a.company} sub={[a.role, a.due].filter(Boolean).join(', ')} end={STATUS[a.status]} onClick={() => open(a.key)} />
+      )) : (
         <Table width="column" variant="simple" rows={all} onOpen={(a) => open(a.key)} columns={[
           { header: 'Company', accessor: 'company', sortable: true, render: (a) => <a href={`?open=${encodeURIComponent(a.key)}`} onClick={(e) => { e.preventDefault(); e.stopPropagation(); open(a.key) }} className="underline-offset-2 hover:underline">{a.company}</a> },
           { header: 'Role', accessor: 'role', sortable: true, wrap: true },
@@ -62,6 +68,7 @@ function List({ all, open }) {
 
 function One({ a, back }) {
   const navigate = useNavigate()
+  const narrow = useNarrow()
   const [made, setMade] = useState(null)
   const [error, setError] = useState(null)
   const write = canWrite()
@@ -76,7 +83,7 @@ function One({ a, back }) {
   })
   return (
     <>
-      <div className="sticky top-0 z-20 flex flex-wrap items-center gap-2 border-b border-fg-08 bg-surface-primary px-6 py-3 print:hidden">
+      <div className="sticky top-0 z-20 flex flex-wrap items-center gap-2 border-b border-fg-08 bg-surface-primary px-6 py-3 mobile:static mobile:border-0 mobile:bg-transparent mobile:px-(--kol-phone-margin) print:hidden">
         <Button size="xs" variant="outline" onClick={back}>Applications</Button>
         {write ? (
           <>
@@ -97,7 +104,7 @@ function One({ a, back }) {
         )}
         {error && <p role="alert" className="basis-full kol-sans-body-03 text-emphasis">{error}</p>}
       </div>
-      <div className="overflow-x-auto"><ResumeKit treatment={a.treatment} lang={a.language} parts={a.parts} role={a.role} company={a.company} letters={letterOf(a)} /></div>
+      <div className="overflow-x-auto" data-density="desk" style={sheetZoom(narrow)}><ResumeKit treatment={a.treatment} lang={a.language} parts={a.parts} role={a.role} company={a.company} letters={letterOf(a)} /></div>
     </>
   )
 }

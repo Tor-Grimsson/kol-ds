@@ -28,6 +28,7 @@ export { default as WorldMap } from './charts/WorldMap.jsx'
 export { default as Legend } from './charts/Legend.jsx'
 export { default as ProportionBar } from './charts/ProportionBar.jsx'
 
+export { default as DashboardBar } from './layout/DashboardBar.jsx'
 export { default as DashboardGrid } from './layout/DashboardGrid.jsx'
 export { default as GridCard } from './layout/GridCard.jsx'
 

@@ -88,9 +88,9 @@ export default function Schedule({ events = [], view, onView, views = ['day', 'w
           <Button variant="ghost" size="xs" iconOnly="chevron-right" aria-label="After" onClick={() => go(step[shown](d, 1))} />
           <span className="kol-field-label px-2" aria-live="polite">{titleOf(shown, d)}</span>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 mobile:w-full">
           <Button size="xs" disabled={sameDay(d, t)} onClick={() => go(t)}>Today</Button>
-          <ToggleGroup size="xs" ariaLabel="View" options={views.map((v) => ({ value: v, label: LABELS[v] }))} value={shown} onChange={pick} />
+          <ToggleGroup size="xs" className="mobile:min-w-0 mobile:flex-1! mobile:*:min-w-0 mobile:*:flex-1 mobile:*:px-1!" ariaLabel="View" options={views.map((v) => ({ value: v, label: LABELS[v] }))} value={shown} onChange={pick} />
         </div>
       </div>
       {body}

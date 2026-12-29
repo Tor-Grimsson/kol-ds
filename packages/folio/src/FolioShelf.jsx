@@ -11,6 +11,8 @@ import { setSettings, useSettings, SORTS, ORDERS } from './settings.js'
 import FolioBrowser, { useReading } from './Browser.jsx'
 import { useFolioSearch } from './search.js'
 import { isListedShelf } from './features.js'
+import { BookRow, FolioShelfPhone } from './FolioPhone.jsx'
+import { useNarrow } from './Shell.jsx'
 
 const dateOf = (book) => (book.date ? (book.first && book.first.slice(0, 4) !== book.date.slice(0, 4) ? `${book.first.slice(0, 4)}–${book.date.slice(0, 4)}` : fmtDate(book.date)) : 'n.d.')
 
@@ -41,10 +43,12 @@ function Results({ find }) {
   const { libraryView, starred } = useSettings()
   const [picked, setPicked] = useState(null)
   const { results } = find
+  const narrow = useNarrow()
   const chapters = results.tab === 'chapters'
   return (
     <CatalogSearch {...results} view={results.view ?? libraryView} columns={RESULT_COLUMNS} rowHref={(item) => item.href} linkComponent={Link}
-      onView={(view) => { setSettings({ libraryView: view }); results.onView(view) }}
+      className="mobile:scroll-mt-60" onView={(view) => { setSettings({ libraryView: view }); results.onView(view) }}
+      listing={narrow ? (items) => <div className="flex flex-col px-(--kol-phone-margin) pt-3">{items.map((item) => <BookRow key={item.id} book={item.book} title={item.title} sub={chapters ? `in ${item.book.title}` : `${item.shelfLabel}, ${dateOf(item.book)}`} starred={starred?.[item.book.id]} onClick={() => navigate(item.href)} />)}</div> : undefined}
       card={(item) => (
         <ContentCard file={{ id: item.id, name: item.title, icon: chapters || item.book.chapters.length < 2 ? 'file-text' : 'book-open', starred: !!starred?.[item.book.id] }}
           selected={picked === item.id} onSelect={() => setPicked(item.id)} onOpen={() => navigate(item.href)}
@@ -61,6 +65,7 @@ export default function FolioShelf() {
   const { libraryView: view = 'grid', librarySort: sort = 'recent', libraryDir: dir = 'desc', starred } = useSettings()
   const [picked, setPicked] = useState(null)
   const reading = useReading()
+  const narrow = useNarrow()
   const shelf = SHELVES.find((s) => s.id === params.get('shelf')) ?? null
   const place = ['reading', 'starred'].includes(params.get('place')) ? params.get('place') : shelf?.id ?? 'all'
   const subs = shelf ? SUBSHELVES[shelf.id] ?? null : null
@@ -83,7 +88,8 @@ export default function FolioShelf() {
   }, [placed, type, place, sort, dir])
   const go = (next) => {
     const at = { place: ['reading', 'starred'].includes(place) ? place : undefined, shelf: shelf?.id, sub, kind: type, ...next }
-    setParams(Object.fromEntries(Object.entries(at).filter(([, v]) => v && v !== 'all')))
+    const kept = Object.fromEntries(Object.entries(at).filter(([, v]) => v && v !== 'all'))
+    setParams(narrow && !Object.keys(kept).length ? { place: 'all' } : kept)
   }
   const filters = [
     ...(place === 'all' ? [{ id: 'shelf', label: 'Shelf', value: 'all', onChange: (v) => go({ shelf: v, sub: undefined }),
@@ -112,20 +118,28 @@ export default function FolioShelf() {
   const title = place === 'reading' ? 'Continue reading' : place === 'starred' ? 'Starred' : shelf?.label ?? 'All books'
   const actions = (
     <>
-      {scopeLabel && <Input type="search" size="md" placeholder={`Search ${scopeLabel}`} aria-label={`Search ${scopeLabel}`} className="w-72 max-md:w-40" {...here.bar} />}
-      {import.meta.env.DEV && <Button variant="accent" size="xs" iconLeft="plus" onClick={() => navigate('/new')} className="max-md:hidden">New document</Button>}
+      {scopeLabel && <Input type="search" size="md" placeholder={`Search ${scopeLabel}`} aria-label={`Search ${scopeLabel}`} className="w-72" {...here.bar} />}
+      {import.meta.env.DEV && <Button variant="accent" size="xs" iconLeft="plus" onClick={() => navigate('/new')}>New document</Button>}
     </>
   )
+  const sorting = { value: sort, options: SORTS, onChange: onSort, dir, orders: ORDERS[sort === 'recent' ? 'date' : 'text'], onDir: (d) => setSettings({ libraryDir: d }) }
+  const empty = place === 'reading' ? 'Nothing in progress. A book you open and leave lands here.' : 'This shelf is empty.'
+  if (narrow) {
+    return (
+      <FolioShelfPhone title={everywhere.open ? 'Search results' : title} scope={scopeId ?? place} books={books} dateOf={dateOf} controls={{ filters, sort: sorting }} empty={empty} results={everywhere.open && <Results find={find} />}
+        field={scopeLabel && <Input type="search" size="md" placeholder={`Search ${scopeLabel}`} aria-label={`Search ${scopeLabel}`} className="w-full" {...here.bar} />} />
+    )
+  }
   if (everywhere.open) return <FolioBrowser place="search" crumbs={[...(scopeId && find === here ? [scopeLabel] : []), 'Search results']} actions={actions}><Results find={find} /></FolioBrowser>
 
   return (
     <FolioBrowser place={place} crumbs={[title]} actions={actions}>
       <BrowseBar count={`${books.length} ${books.length === 1 ? 'book' : 'books'}`}
         filters={filters}
-        sort={{ value: sort, options: SORTS, onChange: onSort, dir, orders: ORDERS[sort === 'recent' ? 'date' : 'text'], onDir: (d) => setSettings({ libraryDir: d }) }}
+        sort={sorting}
         view={view} onView={(v) => setSettings({ libraryView: v })} />
       {!books.length
-        ? <p className="kol-ui-body px-8 pt-8 text-oq-64">{place === 'reading' ? 'Nothing in progress. A book you open and leave lands here.' : 'This shelf is empty.'}</p>
+        ? <p className="kol-ui-body px-8 pt-8 text-oq-64">{empty}</p>
         : view === 'grid'
           ? (
             <div className="contents" onClick={(e) => { if (!e.target.closest('[data-file-card]')) setPicked(null) }}>

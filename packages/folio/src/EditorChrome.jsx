@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { Button, Input, LabeledControlSection, Rail, TreeRow } from '@kolkrabbi/kol-component'
 import { writerHost } from './host.js'
 
-export { menuItems, barMenus, ToolRow, CommandPalette } from './ToolRow.jsx'
+export { menuItems, barMenus, mainMenus, ToolRow, CommandPalette } from './ToolRow.jsx'
 
 const noHook = () => null
 export function RailLibrary({ current, onContext, header, onNew }) {

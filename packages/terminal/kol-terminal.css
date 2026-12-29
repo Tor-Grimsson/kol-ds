@@ -166,6 +166,10 @@
 .kol-terminal[data-variant='window'][data-size='m'] { max-width: 72rem; }
 .kol-terminal[data-variant='window'][data-size='l'] { max-width: 84rem; }
 .kol-terminal[data-variant='window'][data-held='true'] { border-color: var(--kol-terminal-accent); }
+.kol-terminal[data-variant='window'][data-frameless='true'] { max-width: none; height: 100%; min-height: 0; border: 0; border-radius: 0; }
+.kol-terminal-window[data-frameless='true'] .kol-terminal-window-stage { flex: 1; min-height: 0; margin: 0.75rem 1rem; }
+.kol-terminal-window-aside { position: absolute; top: 0; right: 0; margin: 0; padding-left: 2ch; line-height: 18px; background: var(--kol-terminal-bg); color: var(--kol-terminal-dim); visibility: hidden; }
+.kol-terminal-window-aside[data-on='true'] { visibility: visible; }
 .kol-terminal-window .kol-terminal-head { align-items: center; }
 .kol-terminal-window-name { margin: 0; display: flex; gap: 2ch; min-width: 0; overflow: hidden; white-space: nowrap; }
 .kol-terminal-window-hint { visibility: hidden; }
@@ -178,7 +182,8 @@
 .kol-terminal-window-keys { position: absolute; inset: 0 auto auto 0; width: 1px; height: 1px; padding: 0; border: 0; opacity: 0; resize: none; font-size: 16px; pointer-events: none; }
 .kol-terminal-window-touch { display: none; }
 @media (max-width: 767px), (pointer: coarse) {
-  .kol-terminal-window-hint { display: none; }
+  .kol-terminal-window-hint, .kol-terminal-window-aside:not([data-error='true']) { display: none; }
+  .kol-terminal-window[data-frameless='true'] .kol-terminal-window-stage { margin: 0.5rem; }
   .kol-terminal-window .kol-tui-tabs { gap: 0; }
   .kol-terminal-window .kol-tui-tabs button { min-height: 44px; min-width: 32px; }
   .kol-terminal-window .kol-terminal-head { padding-block: 0; }
@@ -186,6 +191,7 @@
   .kol-terminal-window-touch button { flex: 1 0 auto; min-height: 44px; padding: 0 1rem; color: inherit; white-space: nowrap; }
   .kol-terminal-window-touch button:disabled { color: var(--kol-terminal-dim); }
 }
+@media (max-width: 767px) { .kol-terminal[data-variant='window'][data-frameless='true'] { font-size: 11px; } }
 .kol-terminal-window [data-ink='ground'] { color: var(--kol-terminal-bg); }
 .kol-terminal-window [data-ink='ink'] { color: var(--kol-terminal-fg); }
 .kol-terminal-window [data-ink='dim'] { color: var(--kol-terminal-dim); }

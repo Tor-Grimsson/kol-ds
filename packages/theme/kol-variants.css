@@ -1,0 +1,6 @@
+@custom-variant mobile {
+  @media (max-width: 767px), (max-width: 1100px) and (orientation: portrait) { @slot; }
+}
+@custom-variant desk {
+  @media (min-width: 1101px), (min-width: 768px) and (orientation: landscape) { @slot; }
+}

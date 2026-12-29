@@ -28,5 +28,5 @@ From `kol-fxr/src/editor/mobile/screens/HomePhone.jsx`:
 
 ```jsx
 <ScreenSearch key={tab} files={rows} folders={folders} starredIds={starredIds} onOpen={open}
-    start={tab === 'designs' ? { id: 'designs', name: 'Designs' } : null} listFor={(place) => (place.id === 'designs' ? designsOf(rows) : undefined)} />
+    start={tab === 'designs' ? { id: 'designs', name: 'Files' } : null} listFor={(place) => (place.id === 'designs' ? designsOf(rows) : undefined)} />
 ```

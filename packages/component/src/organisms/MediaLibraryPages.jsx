@@ -28,7 +28,7 @@ import ButtonBase from '../atoms/ButtonBase.jsx'
 import { RAIL_ROW } from '../hooks/railRow.js'
 import { filterMedia, rankMedia } from '../utilities/mediaSearch.js'
 import { useMasthead, mastheadTitleClass } from '../utilities/masthead.js'
-import { MenuItem } from '../molecules/MenuItem.jsx'
+import { Menu } from '../molecules/Menu.jsx'
 import { MenuList } from '../molecules/MenuList.jsx'
 import { Tooltip } from '../utilities/Popover.jsx'
 import ContextMenu, { useContextMenu } from '../molecules/ContextMenu.jsx'
@@ -36,6 +36,7 @@ import BucketSplit from '../molecules/BucketSplit.jsx'
 import useMarquee from '../hooks/useMarquee.js'
 import useLongPress from '../hooks/useLongPress.js'
 import useMediaQuery from '../hooks/useMediaQuery.js'
+import useMobile from '../hooks/useMobile.js'
 import KindPreview from '../molecules/KindPreview.jsx'
 import MediaPlayer from '../molecules/MediaPlayer.jsx'
 import ControlSlider from '../molecules/ControlSlider.jsx'
@@ -86,6 +87,10 @@ import { nearestRatio } from '../utilities/ratios.js'
  * and no dropdown. Settings are kol-r2b2's per-bucket model (`SETTINGS_BASE`),
  * controlled through `settings` / `onSettingsChange` so a consumer persists them.
  *
+ * ON MOBILE the browser stands on the phone's tokens (`data-density="phone"`): one 44 row for the bucket, trash and
+ * settings, one for search and its menu, then the list. `titled={false}` leaves the title to the host's page there
+ * (PhoneLayout's); on a desk the header keeps it.
+ *
  * WHAT A DATABASE BESIDE THE BUCKET ADDS (the media D1 pass, 2026-09-25: kol-olina keeps these
  * in Cloudflare D1). Every verb is optional; a client without one hides that feature and nothing
  * else changes. Keys are the page's own (bucket keys), `bucket` is the bucket id.
@@ -106,8 +111,8 @@ const PHONE_TABS_H = 56
 function PhoneTabs({ tabs, value, onChange }) {
   return (
     <>
-      <div className="md:hidden" aria-hidden="true" style={{ height: PHONE_TABS_H }} />
-      <nav aria-label="Sections" className="kol-mobile-tabbar md:hidden fixed inset-x-0 bottom-0 z-[var(--kol-z-sticky)] flex items-stretch"
+      <div className="desk:hidden" aria-hidden="true" style={{ height: PHONE_TABS_H }} />
+      <nav aria-label="Sections" className="kol-mobile-tabbar desk:hidden fixed inset-x-0 bottom-0 z-[var(--kol-z-sticky)] flex items-stretch"
         style={{ height: PHONE_TABS_H, background: 'var(--kol-surface-primary)', borderTop: '1px solid var(--kol-oq-08)', paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}>
         {tabs.map((t) => {
           const id = t.id ?? t.value
@@ -189,8 +194,8 @@ const LAYOUT_OPTIONS = [
   { value: 'off', label: 'Off', icon: 'eye-off' },
 ]
 const STACK_VIEW_OPTIONS = [
-  { value: 'list', label: 'List' },
-  { value: 'grid', label: 'Icons' },
+  { value: 'list', label: 'List', icon: 'list-bullet' },
+  { value: 'grid', label: 'Icons', icon: 'grid' },
 ]
 
 const SORT_OPTIONS = [
@@ -828,34 +833,37 @@ function TrashPanel({ trash, onClose, run, confirm }) {
   )
 }
 
-function LibraryHeader({ title, mark, buckets, bucketId, appRoot, onBucket, bucketMeta, writable, headerActions, onSettings, onTrash, onHome, headerTrailing, onClose }) {
+function LibraryHeader({ phone = false, titled = true, title, mark, buckets, bucketId, appRoot, onBucket, bucketMeta, writable, headerActions, onSettings, onTrash, onHome, headerTrailing, onClose }) {
   const titleCls = mastheadTitleClass(useMasthead(), 'kol-sans-display-03')
-  const options = buckets.length > 1 ? [{ value: 'all', label: `${title} · all` }, ...buckets.map((b) => ({ value: b.id, label: b.label }))] : []
+  const options = buckets.length > 1 ? [{ value: 'all', label: `${title}, all` }, ...buckets.map((b) => ({ value: b.id, label: b.label }))] : []
+  const stacked = phone && titled && !onClose
   return (
-    <header className="kol-media-head flex items-center justify-between gap-4">
-      {onHome ? (
-        <button type="button" onClick={onHome}
-          className={`kol-media-library-title ${titleCls} text-scream min-w-0 truncate text-left cursor-pointer transition-opacity hover:opacity-64`}
+    <header className={`kol-media-head flex items-center justify-between gap-4 ${stacked ? 'flex-wrap gap-y-2!' : ''} ${phone ? '[--kol-btn-chevron-glyph:var(--kol-rail-chevron)]' : ''}`.trim()}>
+      {!titled ? null : onHome ? (
+        <button type="button" onClick={onHome} data-type-free={phone ? '' : undefined}
+          className={`kol-media-library-title ${titleCls} text-scream min-w-0 truncate text-left ${stacked ? 'w-full' : ''} cursor-pointer transition-opacity hover:opacity-64`}
           aria-label={`${title}, back to the top`}>{mark ?? title}</button>
       ) : (
-        <h1 className={`kol-media-library-title ${titleCls} text-scream min-w-0 truncate`} aria-label={mark ? title : undefined}>{mark ?? title}</h1>
+        <h1 className={`kol-media-library-title ${titleCls} text-scream min-w-0 truncate ${stacked ? 'w-full' : ''}`} aria-label={mark ? title : undefined} data-type-free={phone ? '' : undefined}>{mark ?? title}</h1>
       )}
-      <div className={`flex items-center gap-2 min-w-0${onClose ? ' ml-auto' : ''}`}>
-        {options.length > 0 && <BucketSplit className="kol-media-bucket min-w-0" label={(options.find((o) => o.value === (appRoot ? 'all' : bucketId)) ?? options[0]).label} options={options} onChange={onBucket} />}
+      <div className={`flex items-center gap-2 min-w-0${onClose ? ' ml-auto' : ''}${titled && !stacked ? '' : ' flex-1'}`}>
+        {options.length > 0 && <BucketSplit className={`kol-media-bucket min-w-0${phone ? ' [&_.kol-btn-chevron]:text-(--kol-oq-64)' : ''}${titled && !stacked ? '' : ' mr-auto'}`} label={(options.find((o) => o.value === (appRoot ? 'all' : bucketId)) ?? options[0]).label} options={options} onChange={onBucket} />}
         {headerActions}
         {!writable && bucketMeta.id && (
           <Tooltip label={`${bucketMeta.label} is read-only here`}>
-            <IconFrame name="lock" variant="primary" size="sm" iconSize={INSET.sm} aria-label="Read-only" />
+            {phone
+              ? <span role="img" aria-label="Read-only" className="flex size-11 items-center justify-center text-oq-64"><IconLoader name="lock" size={20} /></span>
+              : <IconFrame name="lock" variant="primary" size="sm" iconSize={INSET.sm} aria-label="Read-only" />}
           </Tooltip>
         )}
         {onTrash && (
           <Tooltip label="Trash">
-            <Button variant="ghost" size="xs" iconOnly="trash" iconSize={INSET.sm} className="bg-[var(--kol-ui-field)]" onClick={onTrash} aria-label="Trash" />
+            <Button variant="ghost" size="xs" iconOnly="trash" iconSize={phone ? undefined : INSET.sm} className="bg-[var(--kol-ui-field)]" onClick={onTrash} aria-label="Trash" />
           </Tooltip>
         )}
         {onSettings && (
           <Tooltip label="Display settings">
-            <Button variant="ghost" size="xs" iconOnly="settings-01" iconSize={INSET.sm} className="bg-[var(--kol-ui-field)]" onClick={onSettings} aria-label="Display settings" />
+            <Button variant="ghost" size="xs" iconOnly="settings-01" iconSize={phone ? undefined : INSET.sm} className="bg-[var(--kol-ui-field)]" onClick={onSettings} aria-label="Display settings" />
           </Tooltip>
         )}
         {headerTrailing}
@@ -946,6 +954,7 @@ export function MediaLibraryBrowse({
   infoKey = 'mod+i',
   columnFolderInfo = true,
   previewPlacement = 'dock',
+  titled = true,
 }) {
   const [ownPrefix, setOwnPrefix] = useState('')
   const prefix = prefixProp ?? ownPrefix
@@ -1494,7 +1503,7 @@ export function MediaLibraryBrowse({
   const view = stored === 'list' ? 'rows' : stored
   const isWall = view === 'grid'
   const folderView = view === 'rows' ? 'rows' : 'columns'
-  const phone = useMediaQuery('(max-width: 767px)')
+  const phone = useMobile()
   const coarse = useMediaQuery('(pointer: coarse)')
   const countLine = settings.countLine ?? 'auto'
   const showCount = countLine === 'on' || (countLine === 'auto' && !phone && !coarse)
@@ -1539,6 +1548,8 @@ export function MediaLibraryBrowse({
     )
   )
   const [ownQuery, setQuery] = useState('')
+  const [searching, setSearching] = useState(false)
+  const finding = phone && searching
   const query = queryProp ?? ownQuery
 
   const q = query.trim()
@@ -1889,7 +1900,7 @@ export function MediaLibraryBrowse({
       : treeBody(filtered ? new Set(filtered.map((f) => f.key)) : null))
 
   const tools = (
-    <div className="hidden md:flex items-center gap-4">
+    <div className="hidden desk:flex items-center gap-4">
       <ButtonGroup variant="icons" className="kol-media-tools" options={[
         { icon: 'filter', ariaLabel: 'Filter', pressed: filtersOn, onPress: () => setSettings({ ...settings, filters: !filtersOn }) },
         { icon: 'search', ariaLabel: 'Search', dividerBefore: true, onPress: () => setSearchOpen(true) },
@@ -1901,10 +1912,10 @@ export function MediaLibraryBrowse({
     </div>
   )
   return (
-    <div ref={pageRef} {...press} className={`kol-media-library flex flex-col gap-6 ${className}`.trim()}>
+    <div ref={pageRef} {...press} data-density={phone ? 'phone' : undefined} className={`kol-media-library flex flex-col ${phone ? 'gap-3!' : 'gap-6'} ${className}`.trim()}>
     <RowSize.Provider value={rowSize}>
-      {chrome && (
-      <LibraryHeader title={title} mark={mark} buckets={buckets} bucketId={bucketMeta.id} appRoot={atTitleRoot} bucketMeta={bucketMeta} writable={writable} headerActions={headerActions} headerTrailing={headerTrailing} onClose={onHeaderClose} onTrash={trash ? () => setTrashOpen(true) : undefined}
+      {chrome && !finding && (
+      <LibraryHeader phone={phone} titled={titled || !phone} title={title} mark={mark} buckets={buckets} bucketId={bucketMeta.id} appRoot={atTitleRoot} bucketMeta={bucketMeta} writable={writable} headerActions={headerActions} headerTrailing={headerTrailing} onClose={onHeaderClose} onTrash={trash ? () => setTrashOpen(true) : undefined}
         onHome={goTitleRoot}
         onBucket={(v) => { if (v === 'all') goTitleRoot(); else { setAppRoot(false); switchBucket(v) } }}
         onSettings={onOpenSettings === false ? null : onOpenSettings ?? (() => setSettingsOpen(true))} />
@@ -1913,9 +1924,9 @@ export function MediaLibraryBrowse({
       {banner}
 
       <div className="flex flex-col gap-3">
-        {(chrome || outlets?.crumbs) && ((row) => (chrome ? row : createPortal(row, outlets.crumbs)))(
+        {(chrome ? !phone : outlets?.crumbs) && !finding && ((row) => (chrome ? row : createPortal(row, outlets.crumbs)))(
         <div className="flex items-center justify-between gap-4">
-          <div className="kol-media-crumbs flex md:hidden items-center gap-[var(--kol-media-crumb-gap,0.5rem)] kol-mono-12 min-w-0">
+          <div className="kol-media-crumbs flex desk:hidden items-center gap-[var(--kol-media-crumb-gap,0.5rem)] kol-mono-12 min-w-0">
             <button className={crumbCls(atTitleRoot && !atTop)} onClick={single ? goTitleRoot : goTop}>{ROOT}</button>
             {!atTitleRoot && bucketMeta.id && crumbs.length > 1 && (
               <><span className="text-oq-32">/</span><span className="text-oq-32">…</span></>
@@ -1932,7 +1943,7 @@ export function MediaLibraryBrowse({
               </span>
             )}
           </div>
-          <div className="hidden min-w-0 md:block"><Breadcrumb items={[
+          <div className="hidden min-w-0 desk:block"><Breadcrumb items={[
             { label: ROOT, onPress: single ? goTitleRoot : goTop },
             ...(titleLevel && !atTop && pickedBucket && rootItems.some((it) => it.key === pickedBucket) ? [{ label: rootItems.find((it) => it.key === pickedBucket).name }] : []),
             ...(!atTitleRoot && bucketMeta.id ? [crumbs.length === 0 && !pickedFile && !pickedFolder
@@ -1952,36 +1963,24 @@ export function MediaLibraryBrowse({
         )}
 
         {chrome && (
-        <div className="flex md:hidden items-center gap-2">
-          <Input type="search" value={query} onChange={(e) => setQuery(e.target.value ?? '')} onClear={() => setQuery('')} placeholder={searchPlaceholder} className="flex-1 min-w-0" />
-          <MenuItem
-            label={<IconLoader name="more" size={16} />}
-            caret={false}
-            align="end"
-            size="xs"
-            buttonClassName="shrink-0 px-2"
-          >
-            {({ close }) => (
-              <div className="py-1 w-[200px]">
-                <MenuList dividerClassName="my-1" items={[
-                  ...STACK_VIEW_OPTIONS.map((opt) => ({ key: opt.value, rowClass: null, label: opt.label,
-                    onClick: () => { setSettings({ ...settings, stackView: opt.value }); close() },
-                    indicator: (settings.stackView ?? 'list') === opt.value ? 'dot' : undefined })),
-                  { divider: true, key: 'd1' },
-                  ...SORT_OPTIONS.map((opt) => ({ key: `s-${opt.value}`, rowClass: null, label: opt.label,
-                    onClick: () => {
-                      const same = (settings.sortBy ?? 'name') === opt.value
-                      setSettings({ ...settings, sortBy: opt.value, sortDir: same && settings.sortDir !== 'desc' ? 'desc' : 'asc' })
-                      close()
-                    },
-                    shortcut: (settings.sortBy ?? 'name') === opt.value
-                      ? <IconLoader name={settings.sortDir === 'desc' ? 'arrow-up' : 'arrow-down'} size={11} />
-                      : undefined })),
-                  ...(onKinds ? [{ divider: true, key: 'd2' }, { key: 'kinds', rowClass: null, label: 'File formats', kbd: 'K', onClick: () => { onKinds(); close() } }] : []),
+        <div className="flex desk:hidden items-center gap-2">
+          <Input type="search" value={query} onChange={(e) => setQuery(e.target.value ?? '')} onClear={() => setQuery('')} onFocus={() => setSearching(true)} placeholder={searchPlaceholder} className="flex-1 min-w-0" />
+          {finding
+            ? <Button variant="ghost" radius="full" iconOnly="x" aria-label="Close search" onClick={() => { setQuery(''); setSearching(false) }} className="shrink-0 bg-[var(--kol-ui-field)]" />
+            : (
+              <Menu aria-label="View and sort" align="end" size="lg" rootClassName="inline-flex shrink-0"
+                trigger={({ props }) => <Button variant="ghost" iconOnly="more" aria-label="View and sort" className="bg-[var(--kol-ui-field)]" {...props} />}
+                groups={[
+                  STACK_VIEW_OPTIONS.map((opt) => ({ label: opt.label, icon: opt.icon, checked: (settings.stackView ?? 'list') === opt.value,
+                    onClick: () => setSettings({ ...settings, stackView: opt.value }) })),
+                  SORT_OPTIONS.map((opt) => {
+                    const on = (settings.sortBy ?? 'name') === opt.value
+                    return { label: opt.label, checked: on, trailing: on ? (settings.sortDir === 'desc' ? 'arrow-up' : 'arrow-down') : undefined,
+                      onClick: () => setSettings({ ...settings, sortBy: opt.value, sortDir: on && settings.sortDir !== 'desc' ? 'desc' : 'asc' }) }
+                  }),
+                  ...(onKinds ? [[{ label: 'File formats', onClick: onKinds }]] : []),
                 ]} />
-              </div>
             )}
-          </MenuItem>
         </div>
         )}
 
@@ -2036,7 +2035,7 @@ export function MediaLibraryBrowse({
 
         {chrome && canSmart && (smartFolders.length > 0 || canWrite) && !atTitleRoot && (
           <div className="flex flex-wrap items-center gap-2">
-            <span className="kol-mono-12 text-meta">Smart folders</span>
+            <span className={`kol-mono-12 ${phone ? 'text-oq-64' : 'text-meta'}`}>Smart folders</span>
             {smartFolders.map((sf) => (
               <span key={sf.id} className="inline-flex items-center">
                 <Toggle size="xs" pressed={activeSmart === sf.id} onChange={() => setActiveSmart((a) => (a === sf.id ? null : sf.id))}>{sf.name}</Toggle>
@@ -2484,23 +2483,18 @@ export function MediaLibraryLibrary({
         onLayoutChange={setLayout}
         trailingActions={(
           <>
-            <div className="hidden md:flex items-center gap-6"><ToggleGroup ariaLabel="Layout" value={layout} onChange={setLayout} options={LAYOUT_OPTIONS.map(({ value: v, label, icon }) => ({ value: v, icon, ariaLabel: label }))} /></div>
-            <div className="md:hidden">
-              <MenuItem label={<IconLoader name="more" size={16} />} caret={false} align="end" size="xs" buttonClassName="shrink-0 px-2">
-                {({ close }) => (
-                  <div className="py-1 w-[200px]">
-                    <MenuList dividerClassName="my-1" items={[
-                      ...LAYOUT_OPTIONS.map((opt) => ({ key: opt.value, rowClass: null, label: opt.label, onClick: () => { setLayout(opt.value); close() }, indicator: layout === opt.value ? 'dot' : undefined })),
-                      { divider: true, key: 'd' },
-                      ...SORT_OPTIONS.map((opt) => ({ key: `s-${opt.value}`, rowClass: null, label: opt.label, onClick: () => { handleSort(opt.value); close() }, shortcut: sortBy === opt.value ? <IconLoader name={sortDir === 'desc' ? 'arrow-down' : 'arrow-up'} size={11} /> : undefined })),
-                    ]} />
-                  </div>
-                )}
-              </MenuItem>
+            <div className="hidden desk:flex items-center gap-6"><ToggleGroup ariaLabel="Layout" value={layout} onChange={setLayout} options={LAYOUT_OPTIONS.map(({ value: v, label, icon }) => ({ value: v, icon, ariaLabel: label }))} /></div>
+            <div className="desk:hidden">
+              <Menu aria-label="View and sort" align="end" size="lg"
+                trigger={({ props }) => <Button variant="ghost" iconOnly="more" aria-label="View and sort" className="shrink-0 bg-[var(--kol-ui-field)]" {...props} />}
+                groups={[
+                  LAYOUT_OPTIONS.map((opt) => ({ label: opt.label, icon: opt.icon, checked: layout === opt.value, onClick: () => setLayout(opt.value) })),
+                  SORT_OPTIONS.map((opt) => ({ label: opt.label, checked: sortBy === opt.value, trailing: sortBy === opt.value ? (sortDir === 'desc' ? 'arrow-down' : 'arrow-up') : undefined, onClick: () => handleSort(opt.value) })),
+                ]} />
             </div>
           </>
         )}
-        belowActions={layout === 'off' ? null : <div className="h-8 hidden md:flex items-center"><SortControls options={SORT_OPTIONS} sortBy={sortBy} sortDir={sortDir} onSort={handleSort} /></div>}
+        belowActions={layout === 'off' ? null : <div className="h-8 hidden desk:flex items-center"><SortControls options={SORT_OPTIONS} sortBy={sortBy} sortDir={sortDir} onSort={handleSort} /></div>}
         renderItem={(filtered) => (
           <WallBody files={filtered} layout={layout} sortBy={sortBy} sortDir={sortDir} pageSize={pageSize} listId={listId}
             mediaUrl={mediaUrl} downloadUrl={downloadUrl} keySet={keySet} videoPreview={videoPreview} formatDate={formatDate}

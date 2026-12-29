@@ -72,6 +72,7 @@
 :is([data-theme-colors="kolbox"], :where([data-theme-variant="kolbox"], html:not([data-theme-variant])):not(:where([data-theme-colors], [data-theme-colors] *))) .kol-text-tab[data-active] { color: var(--kol-surface-on-primary); }
 :is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) .kol-settings-heading { font-family: var(--kol-ui-section-font, var(--kol-font-family-sans)); font-size: var(--kol-ui-text); font-weight: var(--kol-ui-title-weight); line-height: var(--kol-ui-text-lh); letter-spacing: var(--kol-ui-text-ls); text-transform: none; }
 :is([data-theme-colors="kolbox"], :where([data-theme-variant="kolbox"], html:not([data-theme-variant])):not(:where([data-theme-colors], [data-theme-colors] *))) .kol-settings-heading { color: var(--kol-surface-on-primary); }
+[data-density="phone"] .kol-settings-heading.kol-settings-heading:where(:not([data-density="desk"], [data-density="desk"] *)) { font-size: var(--kol-phone-text-1); line-height: var(--kol-phone-text-1-lh); font-weight: var(--kol-phone-weight-strong); }
 :is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) .kol-settings-row { --kol-label-case: none; }
 .kol-media-picker-name { font-size: 12px; line-height: 16px; font-weight: 500; }
 :is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) .kol-media-picker-name { font-family: var(--kol-ui-value-font); font-size: var(--kol-ui-value-text); line-height: var(--kol-ui-value-text-lh); font-weight: 500; }

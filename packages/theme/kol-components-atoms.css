@@ -94,10 +94,10 @@
   max-width: 100%;
 }
 
-.kol-overlay-close {
+.kol-btn.kol-overlay-close {
   position: absolute;
   top: var(--kol-spacing-3);
-  right: 0;
+  right: var(--kol-spacing-3);
   z-index: var(--kol-z-overlay);
 }
 
@@ -592,8 +592,11 @@
   [data-slider-touch] { touch-action: pan-y; }
   [data-slider-touch] .slider-black { pointer-events: none; }
 }
+[data-density="phone"] [data-slider-touch]:where(:not([data-density="desk"] *)) { touch-action: pan-y; }
+[data-density="phone"] [data-slider-touch]:where(:not([data-density="desk"] *)) .slider-black { pointer-events: none; }
 [data-slider-speed] { position: relative; }
-[data-slider-speed]::after { content: attr(data-slider-speed); position: absolute; top: 2px; right: 8px; font-size: 14px; line-height: 20px; color: var(--kol-oq-64); }
+[data-slider-speed]::after { content: attr(data-slider-speed); position: absolute; top: 0; right: 0; font-size: 13px; line-height: 16px; color: var(--kol-oq-64); }
+[data-slider-speed][data-slider-high]::after { right: auto; left: 0; }
 .kol-slider-number .kol-input-value { text-align: var(--kol-slider-number-align, center); field-sizing: var(--kol-slider-number-sizing, fixed); }
 :is(.control-slider, .slider-black, .kol-slider-value) { --kol-slider-hit: 16px; --kol-slider-value-py: 0px; }
 :is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) :is(.control-slider, .slider-black, .kol-slider-value) {
@@ -829,7 +832,7 @@ a:hover .icon-hover,
   margin-block: 2rem;
 }
 
-.kol-figure--image .kol-figure-image { border-color: var(--kol-figure-rule, var(--kol-reader-rule)); }
+.kol-figure-image { border: 0; }
 .kol-figure--image .kol-figure-caption { color: var(--kol-figure-muted, var(--kol-reader-muted)); }
 
 .kol-prose-figure-frame { background: var(--kol-ui-field); border-radius: var(--kol-figure-r, var(--kol-radius-4)); }
@@ -857,7 +860,6 @@ a:hover .icon-hover,
   --kol-figure-caption-ls: var(--kol-ui-help-text-ls, normal);
 }
 :is([data-theme-colors="kolbox"], :where([data-theme-variant="kolbox"], html:not([data-theme-variant])):not(:where([data-theme-colors], [data-theme-colors] *))) :is(.kol-prose-figure, .kol-figure--image) {
-  --kol-figure-rule: var(--kol-ui-line);
   --kol-figure-muted: var(--kol-oq-64);
 }
 
@@ -1280,6 +1282,8 @@ a.kol-icon-frame {
 .kol-btn.kol-tone-ghost { --kol-btn-tone-bg: var(--kol-btn-ghost-bg); --kol-btn-tone-fg: var(--kol-btn-ghost-fg); --kol-btn-tone-border: var(--kol-btn-ghost-border); --kol-btn-tone-hover-bg: var(--kol-btn-ghost-hover-bg); --kol-btn-tone-hover-fg: var(--kol-btn-ghost-hover-fg); --kol-btn-tone-hover-border: var(--kol-btn-ghost-hover-border); --kol-btn-tone-hover-filter: var(--kol-btn-ghost-hover-filter); --kol-btn-tone-border-w: var(--kol-btn-ghost-border-w); }
 .kol-btn.kol-btn-icon:is(.kol-btn-accent, .kol-btn-danger, .kol-btn-primary, .kol-btn-secondary, .kol-btn-outline, .kol-tone-primary, .kol-tone-secondary, .kol-tone-inverted, .kol-tone-outline) { --kol-btn-layer-hover-bg: transparent; --kol-btn-layer-pressed-bg: transparent; }
 .kol-btn.kol-btn-icon:not(:where(.kol-btn-accent, .kol-btn-danger, .kol-btn-primary, .kol-btn-secondary, .kol-btn-outline, .kol-tone-primary, .kol-tone-secondary, .kol-tone-inverted, .kol-tone-outline)) { --kol-btn-tone-bg: var(--kol-btn-icon-bg); --kol-btn-tone-fg: var(--kol-ui-icon); --kol-btn-tone-border: var(--kol-btn-icon-bg); --kol-btn-tone-hover-bg: var(--kol-btn-icon-bg); --kol-btn-tone-hover-fg: var(--kol-surface-on-primary); --kol-btn-tone-hover-border: var(--kol-btn-icon-bg); --kol-btn-tone-hover-filter: var(--kol-btn-icon-hover-filter); --kol-btn-tone-border-w: var(--kol-btn-icon-border-w); --kol-btn-tone-active-bg: var(--kol-btn-icon-bg); --kol-btn-tone-pressed-bg: var(--kol-btn-icon-bg); }
+.kol-btn.kol-btn-icon.kol-btn-tab-filled:not(.kol-toggle) { --kol-btn-tone-bg: var(--kol-tone-bg); }
+.kol-btn.kol-btn-tab-filled.kol-menu-trigger.kol-btn-pressed:not(.kol-dd-trigger) { --kol-btn-tone-bg: var(--kol-tone-pressed-bg); }
 
 .kol-btn.kol-btn-field {
   --kol-btn-tone-bg: var(--kol-ui-field);
@@ -1502,8 +1506,9 @@ a.kol-icon-frame {
 .kol-chevron, /* alias */ .kol-kolbox-chevron { display: inline-flex; align-items: center; justify-content: center; }
 .kol-chevron svg, /* alias */ .kol-kolbox-chevron svg { width: var(--kol-chevron-glyph, 8px); height: var(--kol-chevron-glyph, 8px); }
 .kol-chevron *, /* alias */ .kol-kolbox-chevron * { stroke-width: 3.75; }
+.kol-rail-chevron { --kol-chevron: 12px; --kol-chevron-glyph: var(--kol-rail-chevron); }
+.kol-rail-chevron * { stroke-width: var(--kol-rail-chevron-stroke); }
 
-.kol-figure--image .kol-figure-image { border-color: var(--kol-figure-rule, var(--kol-folio-rule, var(--kol-reader-rule))); }
 .kol-figure--image .kol-figure-caption { color: var(--kol-figure-muted, var(--kol-folio-muted, var(--kol-reader-muted))); }
 
 :root { --kol-slot-bar-h: 40px; }

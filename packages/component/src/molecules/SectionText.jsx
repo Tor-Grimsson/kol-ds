@@ -182,13 +182,13 @@ function SectionTextDefault({
 
 function SectionTextPageHeader({ headline, menu, actions, glyph, className = '' }) {
   return (
-    <div className={`kol-section-text--page-header mt-3 flex h-16 shrink-0 items-center gap-4 px-8 max-md:h-auto max-md:flex-wrap max-md:gap-y-2 max-md:px-4 ${className}`.trim()} data-browser-title-row>
+    <div className={`kol-section-text--page-header mt-3 flex h-16 shrink-0 items-center gap-4 px-8 mobile:h-auto mobile:flex-wrap mobile:gap-y-2 mobile:px-4 ${className}`.trim()} data-browser-title-row>
       {glyph ?? <IconGlyph name="folder" size={40} className="kol-section-text-glyph" />}
-      <div className="flex min-w-0 flex-1 items-center gap-1 max-md:flex-wrap">
+      <div className="flex min-w-0 flex-1 items-center gap-1 mobile:flex-wrap">
         <h1 className="kol-section-text-title truncate">{headline}</h1>
         {menu}
       </div>
-      <div className="flex shrink-0 items-center gap-2 max-md:w-full max-md:flex-wrap">{actions}</div>
+      <div className="flex shrink-0 items-center gap-2 mobile:w-full mobile:flex-wrap">{actions}</div>
     </div>
   )
 }

@@ -1,5 +1,13 @@
 # @kolkrabbi/kol-terminal
 
+## 0.10.0: 2026-12-29
+
+- `TerminalWindow` takes `frameless`: the program alone, filling the box it is put in.
+
+## 0.9.0: 2026-12-29
+
+- `TerminalRail`: Escape ends what is running, and closes the terminal when nothing is.
+
 ## 0.8.0: 2026-12-28
 
 - `./run`: a program with `mouse: true` gets clicks and the wheel in the terminal, as `click(col, row)` and `wheel(by)`. One without it is unchanged.

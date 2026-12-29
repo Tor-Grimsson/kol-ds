@@ -7,6 +7,7 @@ import LibraryFront from './LibraryFront.jsx'
 import FolioLibrary from './FolioLibrary.jsx'
 import { Frame } from './Chrome.jsx'
 import FolioBrowser from './Browser.jsx'
+import { FolioHomePhone, FolioPlacePhone } from './FolioPhone.jsx'
 import { routedPlaces, trailOf } from './features.js'
 import Shell, { useIsDocument, useNarrow } from './Shell.jsx'
 
@@ -21,10 +22,11 @@ function PlacePage({ place: p }) {
   const narrow = useNarrow()
   const El = p.element
   const page = isValidElement(El) ? El : <El />
-  if (p.frame === false && !narrow) return <div className="h-dvh overflow-hidden" data-folio-browser>{page}</div>
+  if (p.frame === false) return <div className="h-dvh overflow-hidden" data-folio-browser>{page}</div>
+  if (narrow) return <FolioPlacePhone place={p} trail={trail}>{page}</FolioPlacePhone>
   return (
     <FolioBrowser crumbs={trail.map((t, i) => (i < trail.length - 1 && t.element ? { label: t.label, onPress: () => navigate(t.path) } : t.label))}>
-      <div ref={scroller} className="flex min-h-0 flex-1 flex-col overflow-y-auto max-md:flex-none max-md:overflow-visible" data-folio-page>
+      <div ref={scroller} className="flex min-h-0 flex-1 flex-col overflow-y-auto" data-folio-page>
         {page}
       </div>
     </FolioBrowser>
@@ -41,10 +43,12 @@ function FolioFront() {
 
 function Home() {
   const { search } = useLocation()
+  const narrow = useNarrow()
   if (search) return <FolioShelf />
+  if (narrow) return <FolioHomePhone />
   return (
     <FolioBrowser place="all" bar={false}>
-      <div className="flex min-h-0 flex-1 flex-col overflow-y-auto max-md:flex-none max-md:overflow-visible" data-folio-page>
+      <div className="flex min-h-0 flex-1 flex-col overflow-y-auto" data-folio-page>
         <FolioLibrary />
       </div>
     </FolioBrowser>

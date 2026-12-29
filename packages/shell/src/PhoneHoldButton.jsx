@@ -32,7 +32,7 @@ export default function PhoneHoldButton({ label, icon, rows = [], hold = 450 }) 
   const still = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
   return (
     <>
-      <button ref={at} type="button" aria-label={label} aria-haspopup="menu" aria-expanded={open} data-phone-hold
+      <button ref={at} type="button" aria-label={label} aria-haspopup="menu" aria-expanded={open} data-phone-hold data-phone-filled
         onPointerDown={() => {
           stop()
           press.current = {

@@ -63,7 +63,7 @@ function Preview({ entry, client, big = false }) {
   return <KindPreview o={entry} urlOf={() => url} />;
 }
 
-export default function KindOverview({ open, onClose, client, buckets }) {
+export default function KindOverview({ phone = false, open, onClose, client, buckets }) {
   const [state, setState] = useState({ done: false, groups: [], error: null });
   const [shown, setShown] = useState(null);
 
@@ -111,14 +111,13 @@ export default function KindOverview({ open, onClose, client, buckets }) {
   const { done, groups, error } = state;
   const present = groups.filter((g) => g.count).length;
 
-  return (
-    <FullscreenOverlay open onClose={onClose}>
-      <div className="w-[min(92vw,1500px)] h-[86vh] flex flex-col gap-5 p-2">
-        <div className="flex items-center gap-3 shrink-0">
+  const page = (
+      <div className={phone ? 'flex flex-col gap-4' : 'w-[min(92vw,1500px)] h-[86vh] flex flex-col gap-5 p-2'}>
+        <div className={`flex items-center gap-3 shrink-0${phone ? ' flex-wrap' : ''}`}>
           {shown && (
             <Button size="xs" variant="inverse" onClick={() => setShown(null)}>← All kinds</Button>
           )}
-          <h2 className="kol-eyebrow text-fg-80">{shown ? KIND_LABEL[shown.kind] : 'What is in the buckets'}</h2>
+          {(!phone || shown) && <h2 className={phone ? 'kol-ui-title' : 'kol-eyebrow text-fg-80'}>{shown ? KIND_LABEL[shown.kind] : 'What is in the buckets'}</h2>}
           <span className="kol-mono-12 text-fg-48">
             {!done ? 'reading every bucket…'
               : shown ? `${shown.count} across ${shown.homes.join(' · ')}`
@@ -139,7 +138,7 @@ export default function KindOverview({ open, onClose, client, buckets }) {
           </>
         ) : (
           <div className="flex-1 min-h-0 overflow-y-auto">
-            <div className="grid gap-4 items-start pb-2" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(230px, 1fr))' }}>
+            <div className="grid gap-4 items-start pb-2" style={{ gridTemplateColumns: `repeat(auto-fill, minmax(${phone ? 140 : 230}px, 1fr))` }}>
               {groups.map((g) => (
                 <button
                   key={g.kind}
@@ -169,6 +168,6 @@ export default function KindOverview({ open, onClose, client, buckets }) {
           </div>
         )}
       </div>
-    </FullscreenOverlay>
   );
+  return phone ? page : <FullscreenOverlay open onClose={onClose}>{page}</FullscreenOverlay>;
 }

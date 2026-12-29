@@ -3,7 +3,7 @@ title: The new showcase
 type: index
 status: active
 created: 2026-12-16
-updated: 2026-12-27
+updated: 2026-12-29
 description: The small showcase, kolbox only
 aliases:
   - new-showcase
@@ -46,6 +46,7 @@ pnpm showcase
 | Its place in the list | `apps/showcase/src/catalog.js` |
 | Its words | `apps/showcase/src/content/<slug>.md` |
 | Its examples | `apps/showcase/src/examples/<slug>/<id>.jsx`; the function in every file is called `Example` (`pnpm validate:preview-files` fails on another name) |
+| What an example switches between | `apps/showcase/src/examples/<slug>/choices.js`, drawn over the preview; the example takes the value as a prop. A switch inside the preview is there only where it is the part shown |
 | Its props | the comment over the component in its package |
 | Its code | under each example: Usage is the example's file, Source the package file of the part it shows, whole, with its path and links to the parts it draws |
 

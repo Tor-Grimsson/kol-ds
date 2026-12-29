@@ -4,8 +4,8 @@
 - **Category:** molecules
 - **Family:** Core
 - **Tags:** `family/core` `used-by/kol-branding` `used-by/kol-chess` `used-by/kol-foundry` `used-by/kol-fxr` `used-by/kol-mirror` `used-by/kol-monitor` `used-by/kol-website`
-- **Real-world usages found:** 155 across 41 files in 7 apps
-- **Weighted inbound:** 141★ across 41 edges: 18×4★ · 23×3★
+- **Real-world usages found:** 151 across 39 files in 7 apps
+- **Weighted inbound:** 135★ across 39 edges: 18×4★ · 21×3★
 - **Used in:** kol-branding, kol-chess, kol-foundry, kol-fxr, kol-mirror, kol-monitor, kol-website
 - **Drawn by:** ControlsCard, CurveEditor, DeckSections, EffectBody, EffectChips, EffectSourceCard, EnvelopeGenerator, EnvelopeModeToggle, FontWindow, KineticPanel, LineSwellSettings, ModalRollScopes and 42 more, which reach kol-hq
 
@@ -27,7 +27,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 4 | 3 | `kol-chess/src/play/NewGamePhone.jsx` |
 | 4 | 3 | `kol-chess/src/screens/Play.jsx` |
 | 4 | 3 | `kol-fxr/src/editor/labs/Parts.jsx` |
-| … | | _29 more_ |
+| … | | _27 more_ |
 
 ## Import
 

@@ -2,6 +2,7 @@ import { LabeledControlSection } from './SettingsPanel.jsx'
 import Switch from '../atoms/Switch.jsx'
 import MenuDropdown from '../molecules/MenuDropdown.jsx'
 import LabeledControl from '../molecules/LabeledControl.jsx'
+import useMobile from '../hooks/useMobile.js'
 import { Tooltip } from '../utilities/Popover.jsx'
 import ControlGroup from '../molecules/ControlGroup.jsx'
 import ControlSlider from '../molecules/ControlSlider.jsx'
@@ -72,6 +73,7 @@ const rowAlign = (row, fallback) => row.align ?? (row.type === 'choice' || row.t
  * @param {string} [className] - Extra classes on the wrapper
  */
 export default function SettingsSections({ sections = [], divided = false, labelWidth, align, className = '' }) {
+  const mobile = useMobile()
   return (
     <div className={`kol-settings-sections flex flex-col gap-6 ${className}`.trim()}>
       {sections.map((sec, i) => (
@@ -83,7 +85,7 @@ export default function SettingsSections({ sections = [], divided = false, label
               label={row.label}
               hint={row.hint}
               align={row.stack ? 'fill' : rowAlign(row, align) ?? 'end'}
-              labelWidth={row.labelWidth ?? labelWidth ?? (row.type === 'slider' ? 80 : undefined)}
+              labelWidth={row.labelWidth ?? labelWidth ?? (row.type === 'slider' ? (mobile ? 'max-content' : 80) : undefined)}
               text={row.text ?? (!row.render && !row.type && isText(row.value))}
               horizontal={!row.stack}
             >

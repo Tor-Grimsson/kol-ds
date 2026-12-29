@@ -31,23 +31,25 @@ import { ButtonSplit } from '@kolkrabbi/kol-component'
 From `kol-chess/src/screens/Analysis.jsx`:
 
 ```jsx
-<ButtonSplit variant="ghost" menuLabel="File menu" aria-expanded={fileOpen}
-              onClick={() => setFileOpen((o) => !o)} onMenu={() => setFileOpen((o) => !o)}
-              className="min-w-0 shrink! [&>button]:px-[5px]! [&>button:first-child]:min-w-0 [&>button:first-child]:overflow-hidden">
-              <span className="truncate">{name}</span>
-            </ButtonSplit>
-          </span>
-        )}
-        place={game?.month}
-        sections={[]}
-      />
+<ButtonSplit variant="ghost" menuLabel="File menu" menuOpen={fileOpen} onMenu={() => setFileOpen((o) => !o)}
+              onRename={game ? rename : undefined} renameValue={name}
+              className="min-w-0 shrink! [&>button]:px-[5px]!" />
 ```
 
 From `kol-fxr/src/editor/pages/Editor.jsx`:
 
 ```jsx
 <ButtonSplit variant="ghost" menuLabel="File menu" menuOpen={fileOpen} aria-expanded={fileOpen}
-            onClick={() =>
+            onMenu={() => setFileOpen((o) => !o)} onRename={rename.to} renameValue={currentPresetName || 'Untitled'}
+            className={`min-w-0 ${fileOpen ? 'is-open' : ''}`} />
+```
+
+From `kol-fxr/src/fx/FxScreen.jsx`:
+
+```jsx
+<ButtonSplit variant="ghost" menuLabel="File menu" menuOpen={menu === 'file'} onMenu={() => setMenu((m) => (m === 'file' ? null : 'file'))}
+            onRename={(text) => { const n = text.trim(); if (n) setFile((f) => ({ ...f, name: n })) }} renameValue={file.name}
+            className={`min-w-0 ${menu === 'file' ? 'is-open' : ''}`} />
 ```
 
 From `kol-fxr/src/fx/FxScreen.jsx`:
@@ -55,16 +57,4 @@ From `kol-fxr/src/fx/FxScreen.jsx`:
 ```jsx
 <ButtonSplit variant="ghost" menuLabel="Record options" aria-expanded={menu === 'record'} onClick={() => record()} onMenu={() => setMenu((m) => (m === 'record' ? null : 'record'))}>
                 <span className="flex items-center gap-1.5"><IconLoader name="video" size={16} />
-```
-
-From `kol-fxr/src/fx/FxScreen.jsx`:
-
-```jsx
-<ButtonSplit variant="ghost" menuLabel="File menu" aria-expanded={menu === 'file'} onClick={() => setMenu((m) => (m === 'file' ? null : 'file'))} onMenu={() => setMenu((m) => (m === 'file' ? null : 'file'))}
-            className={`min-w-0 [&>button]:px-[5px]! [&>button:first-child]:min-w-0 ${menu === 'file' ? 'is-open' : ''}`}>
-            <span className="truncate" data-fx-name>{file.name}</span>
-          </ButtonSplit>
-        </span>
-      )}
-      subtitle={<span role="status" className="flex items-center gap-1" data-fx-saved>{failed ? 'Not saved' : saved != null ? <><IconLoader name="check" size={14} />
 ```

@@ -3,7 +3,7 @@ title: Media library
 type: reference
 status: active
 created: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-29
 description: Looking through the files in a bucket
 sources:
   - apps/media/src/App.jsx
@@ -49,17 +49,19 @@ The frame's own rules are on [[../../04-compositions/29-chassis|Chassis]].
 
 `MediaLibrary variant="explorer"`, `MediaPicker`. Uploads are on [[../../04-compositions/15-media-uploads|Media uploads]].
 
+A host opens the settings window itself with `onOpenSettings`; without it `MediaLibrary` draws its own Display settings rail.
+
 ## Keys
 
 `B` Browse, `F` Files, `R` Rows, `C` Columns, `G` Grid, `K` what is in the bucket, ⌘I info, ⌘, settings, `S` shortcuts.
 
 ## Search
 
-Its own field, over the folder or the bucket. It does not use the shared search yet.
+Its own field, over the folder or the bucket. It does not use the shared search yet. On mobile the field takes the whole row while you type, with a close button beside it.
 
-## Phone
+## Mobile
 
-One column; what a file is opens over the list.
+Under 768 and on a tablet held upright (`useMobile`). `PhoneLayout` draws the title and the frame, and `MediaLibrary titled={false}` leaves the title to it. One column; what a file is opens over the list. The view and the sort are in the menu beside the search. Settings and What is in the buckets open in the rail.
 
 ## States
 

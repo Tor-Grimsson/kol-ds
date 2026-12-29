@@ -35,7 +35,7 @@ From `kol-fxr/src/editor/pages/Home.jsx`:
 ```jsx
 <BrowserTopBar
           /* plan 93 2.2 (his pictures 08 and 09): the arrows on every place; a folder's bar names where it lies (Home),
-             its own name large under it; a list over the files (Recents and the kinds) names itself in the bar */
+             its own name large under it; a list over the files (Recents) names itself in the bar */
           nav={{ back: trail.at >
 ```
 
@@ -43,7 +43,7 @@ From `kol-monitor/src/pages/HomePage.jsx`:
 
 ```jsx
 <BrowserTopBar nav={nav(navigate)} crumbs={[view === 'recent' ? 'Recents' : 'Saved']}
-          actions={<Button size="md" radius="full" iconLeft="plus" onClick={home.action.onClick} data-create-pill="new">{home.action.label}</Button>} />
+          actions={!start && home.actions.map((a) => <Button key={a.id} size="md" radius={phone ? undefined : 'full'} onClick={a.onClick} data-create-pill={a.id}>{a.label}</Button>)} />
 ```
 
 From `kol-chess/src/screens/Games.jsx`:

@@ -1,6 +1,6 @@
 import { createContext, useContext } from 'react'
 import { IconLoader } from '@kolkrabbi/kol-icons'
-import { Button, MenuTrigger, Rail, RailHeader, TabsRow, ToolSplit, useMediaQuery } from '@kolkrabbi/kol-component'
+import { Button, MenuTrigger, Rail, RailHeader, TabsRow, ToolSplit, useMobile } from '@kolkrabbi/kol-component'
 
 /* taxonomy-ok: organism, kol-component's Rail with RailHeader, TabsRow, MenuTrigger, ToolSplit and Button */
 /**
@@ -21,13 +21,13 @@ const RailFloating = (globalThis[Symbol.for('@kolkrabbi/kol-shell/RailFloating')
 
 /**
  * RailHeadEditor: The head row of an editor's right rail. 48 high, 16 in: the title at the left, the actions at the right.
- * EditorRightRail draws it, and DocsArticle over On this page. Not exported from the package.
+ * EditorRightRail draws it. Not exported from the package.
  * @param {ReactNode} [title]      the name, 13 at the title weight
  * @param {boolean|Function} [titleMenu]  the title is a MenuTrigger with its chevron; a function is its click
  * @param {ReactNode} [actions]    at the right, 8 apart
  * @param {string}    [className]  extra classes (EditorRightRail's line over the row)
  */
-export function RailHeadEditor({ title, titleMenu, actions, className = '' }) {
+function RailHeadEditor({ title, titleMenu, actions, className = '' }) {
   return (
     <div className={`${className} px-4 py-3 font-normal`.trim()} data-rail-header data-rail-head>
       <div className="flex h-(--kol-kolbox-ctl) items-center">
@@ -44,7 +44,7 @@ export function RailHeadEditor({ title, titleMenu, actions, className = '' }) {
 export default function RightRail({ variant = 'editor', title, titleMenu, meta, actions, tabs, tab, onTab, children }) {
   const top = useContext(RailTop)
   const floating = useContext(RailFloating)
-  const phone = useMediaQuery('(max-width: 767px)')
+  const phone = useMobile()
   const editorHead = variant === 'editor' && (title || actions) && (
     <RailHeadEditor title={title} titleMenu={titleMenu} actions={actions} className="border-t border-(--kol-ui-line)" />
   )

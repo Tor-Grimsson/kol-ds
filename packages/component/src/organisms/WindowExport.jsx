@@ -149,6 +149,18 @@ export default function WindowExport({ onClose, engine, picker = PickerFill }) {
     setFolder(dir)
     storeFolder(dir)
   }
+  const stuck = mark ? !framed?.ok || busy : !regions.length || busy || (native && !folder)
+  const formatField = <TabsRow tabs={formats.map((f) => ({ value: f.value, label: f.value === 'webm' ? 'Video' : f.label }))} value={fmt} onChange={setFormat} className="w-full" data-control="Format" />
+  const scaleField = !mark && fmt !== 'svg' && (
+    <LabeledControl label="Scale">
+      <MenuDropdown ariaLabel="Scale" data-control="Scale" options={scales} value={k} onChange={(v) => setScale(Number(v))} className="w-full" />
+    </LabeledControl>
+  )
+  const nameField = (
+    <LabeledControl label="Name">
+      <Input size="xs" aria-label="File name" data-control="Name" value={name} onChange={(e) => setName(e.target.value)} suffix={`.${ext}`} className="w-full" />
+    </LabeledControl>
+  )
   const live = renders.find((j) => j.state === 'running')
   const shown = [...renders].reverse().find((j) => j.state === 'done' && j.path)
 
@@ -160,6 +172,12 @@ export default function WindowExport({ onClose, engine, picker = PickerFill }) {
       kind={targets.find((t) => t.value === target)?.label}
       dataWindow="export"
       bodyKey="export"
+      phone={<>
+        {formatField}
+        {scaleField}
+        {nameField}
+        <Button variant="accent" iconLeft="download" className="w-full" disabled={stuck} onClick={run}>{progress ? `Baking ${progress.done} / ${progress.total}` : 'Export'}</Button>
+      </>}
       aside={(
         <div className="flex flex-col" data-preview-column>
           <header className="flex items-baseline justify-between pb-4">
@@ -203,7 +221,7 @@ export default function WindowExport({ onClose, engine, picker = PickerFill }) {
           {app && shown && <Button data-control="Show in Finder" onClick={() => showInFinder(shown.path)}>Show in Finder</Button>}
           <Button data-control="Cancel" onClick={() => (stop.current ? stop.current.abort() : onClose())}>Cancel</Button>
           <Tooltip label={regions.length ? (native && !folder ? 'Choose a folder first.' : null) : 'Nothing to export: draw a frame or add a layer first.'}>
-            <Button variant="accent" iconLeft="download" disabled={mark ? !framed?.ok || busy : !regions.length || busy || (native && !folder)} onClick={run}>Export</Button>
+            <Button variant="accent" iconLeft="download" disabled={stuck} onClick={run}>Export</Button>
           </Tooltip>
         </>
       )}
@@ -217,15 +235,10 @@ export default function WindowExport({ onClose, engine, picker = PickerFill }) {
             <TabsRow tabs={[{ value: 'page', label: 'This page' }, { value: 'all', label: 'All pages' }]} value={pages} onChange={setPages} className="w-full" data-control="Pages" />
           </LabeledControl>
         )}
-        <LabeledControl label="Name">
-          <div className="flex w-full items-center gap-2">
-            <Input size="xs" aria-label="File name" data-control="Name" value={name} onChange={(e) => setName(e.target.value)} className="min-w-0 flex-1" />
-            <span className="kol-ui-meta shrink-0 text-oq-64">.{ext}</span>
-          </div>
-        </LabeledControl>
+        {nameField}
       </Group>
       <Group title="Format">
-        <TabsRow tabs={formats.map((f) => ({ value: f.value, label: f.value === 'webm' ? 'Video' : f.label }))} value={fmt} onChange={setFormat} className="w-full" data-control="Format" />
+        {formatField}
         {app && fmt === 'webm' && (
           <LabeledControl label="Codec">
             <div className="flex w-full flex-col gap-2">
@@ -244,11 +257,7 @@ export default function WindowExport({ onClose, engine, picker = PickerFill }) {
             </div>
           </LabeledControl>
         )}
-        {!mark && fmt !== 'svg' && (
-          <LabeledControl label="Scale">
-            <MenuDropdown ariaLabel="Scale" data-control="Scale" options={scales} value={k} onChange={(v) => setScale(Number(v))} className="w-full" />
-          </LabeledControl>
-        )}
+        {scaleField}
         {fmt === 'webm' && (
           <>
             <LabeledControl label="Length">
@@ -269,7 +278,7 @@ export default function WindowExport({ onClose, engine, picker = PickerFill }) {
           </>
         )}
         {fillShown && (
-          <LabeledControl horizontal labelWidth={160} label="Frame fill">
+          <LabeledControl horizontal align="end" label="Frame fill">
             <Switch aria-label="Frame fill" checked={fill} onChange={setFill} />
           </LabeledControl>
         )}
@@ -290,7 +299,7 @@ export default function WindowExport({ onClose, engine, picker = PickerFill }) {
               <ColorInputRow joined picker={picker} label="Surface" value={frameOpts.surface ?? '#fafafa'} onChange={setSurface} />
             </LabeledControl>
           )}
-          <LabeledControl horizontal labelWidth={160} label="Transparent">
+          <LabeledControl horizontal align="end" label="Transparent">
             <Switch aria-label="Transparent" checked={transparent} onChange={setTransparent} />
           </LabeledControl>
         </Group>

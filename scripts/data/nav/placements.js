@@ -110,5 +110,5 @@ export const NOT_A_PAGE = {
   ModuleLayout: 'a module face\'s rows, a part a module lays out, not a page',
   DeckScreenChrome: 'a slide deck app\'s whole screen (kol-fxr\'s #/deck), its own frame: EditorShell with its rails, not a page in one of the four',
   MobileScreen: 'the phone\'s whole screen (kol-fxr\'s), its own frame: the screens below stand in it, not a page in one of the four',
-  ...Object.fromEntries(['HomePhone', 'ScreenActivity', 'ScreenMirror', 'ScreenSearch', 'ScreenSettings', 'ScreenLogIn', 'ScreenFile'].map((n) => [n, 'a phone screen (kol-fxr\'s), drawn in MobileScreen over the whole window, not a page in one of the four'])),
+  ...Object.fromEntries(['HomePhone', 'ScreenActivity', 'ScreenMirror', 'ScreenSearch', 'ScreenFile'].map((n) => [n, 'a phone screen (kol-fxr\'s), drawn in MobileScreen over the whole window, not a page in one of the four'])),
 }

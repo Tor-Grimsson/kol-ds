@@ -17,7 +17,8 @@ import MediaViewer from './MediaViewer.jsx'
 import { MediaLibraryBrowse, MediaLibraryLibrary, SETTINGS_BASE } from './MediaLibraryPages.jsx'
 import MediaLibraryExplorer from './MediaLibraryExplorer.jsx'
 import { MastheadContext } from '../utilities/masthead.js'
-import useMediaQuery from '../hooks/useMediaQuery.js'
+import useMobile from '../hooks/useMobile.js'
+import IconGlyph from '../utilities/IconGlyph.jsx'
 import { SettingsMulti, chipCls } from './SettingsPanel.jsx'
 import { filterMedia } from '../utilities/mediaSearch.js'
 
@@ -448,7 +449,7 @@ function FolderRow({ folder, struck = false, onEnter }) {
         <IconLoader name="folder" size={18} />
       </span>
       <span className={`kol-mono-12 flex-1 ${struck ? 'line-through text-meta' : 'text-body'}`}>{folder.label}</span>
-      <IconLoader name="chevron-right" size={14} className="text-oq-24" />
+      <IconGlyph name="chevron-right" className="kol-rail-chevron text-oq-64" />
     </li>
   )
 }
@@ -797,7 +798,7 @@ function LibraryChrome({ onOpen, onPick }) {
   )
   const kinds = useMemo(() => [...new Set(sorted.map((o) => o.kind))].sort(), [sorted])
   const store = (cls = '') => buckets.length > 1 && (
-    <MenuDropdown size="xs" className={`min-w-0 max-w-[45vw] md:w-48 md:max-w-none ${cls}`.trim()} options={buckets.map((b) => ({ value: b.id, label: b.label }))} value={bucket} onChange={setBucket} aria-label="Store" />
+    <MenuDropdown size="xs" className={`min-w-0 max-w-[45vw] desk:w-48 desk:max-w-none ${cls}`.trim()} options={buckets.map((b) => ({ value: b.id, label: b.label }))} value={bucket} onChange={setBucket} aria-label="Store" />
   )
 
   return (
@@ -810,11 +811,11 @@ function LibraryChrome({ onOpen, onPick }) {
         searchKeys={['name']}
         mutuallyExclusiveFilters={['kind']}
         filterGroups={[{ label: 'Kind', key: 'kind', values: ['folder', ...kinds] }]}
-        headerActions={store('max-md:hidden')}
+        headerActions={store('mobile:hidden')}
         trailingActions={(
           <>
-            <div className="hidden md:flex items-center gap-6"><ToggleGroup ariaLabel="View" value={viewMode} onChange={setViewMode} options={VIEW_OPTIONS.map(({ value: v, label, icon }) => ({ value: v, icon, ariaLabel: label }))} /></div>
-            <div className="md:hidden">
+            <div className="hidden desk:flex items-center gap-6"><ToggleGroup ariaLabel="View" value={viewMode} onChange={setViewMode} options={VIEW_OPTIONS.map(({ value: v, label, icon }) => ({ value: v, icon, ariaLabel: label }))} /></div>
+            <div className="desk:hidden">
               <MenuItem label={<IconLoader name="more" size={16} />} caret={false} align="end" size="xs" buttonClassName="shrink-0 px-2">
                 {({ close }) => (
                   <div className="py-1 w-[200px]">
@@ -829,10 +830,10 @@ function LibraryChrome({ onOpen, onPick }) {
             </div>
           </>
         )}
-        belowActions={<div className="h-8 hidden md:flex items-center"><SortControls /></div>}
+        belowActions={<div className="h-8 hidden desk:flex items-center"><SortControls /></div>}
         renderItem={(filtered) => (
           <>
-            {buckets.length > 1 && <div className="md:hidden flex items-center gap-3 flex-wrap" style={{ marginBottom: 'var(--kol-spacing-3)' }}>{store()}</div>}
+            {buckets.length > 1 && <div className="desk:hidden flex items-center gap-3 flex-wrap" style={{ marginBottom: 'var(--kol-spacing-3)' }}>{store()}</div>}
             <PickerBody items={filtered} viewMode={viewMode} onOpen={onOpen} onPick={onPick} />
           </>
         )}
@@ -854,7 +855,7 @@ function PickerShell({ onClose, onPick }) {
   return (
     <>
       <FullscreenOverlay open scrim onClose={viewerIndex === null ? onClose : () => {}}>
-        <ModalShell className="kol-media-picker max-md:rounded-none">
+        <ModalShell className="kol-media-picker mobile:rounded-none">
           <LibraryChrome onOpen={setViewerIndex} onPick={pick} />
         </ModalShell>
       </FullscreenOverlay>
@@ -953,10 +954,10 @@ export function PickerBrowse({ client, accept, onClose, onSelect, title = 'MEDIA
     onSelect?.(client.mediaUrl(f.storageKey ?? f.key, bucket ?? undefined), { contentType: f.contentType, kind: kindOf(f) })
     onClose?.()
   }
-  const phone = useMediaQuery('(max-width: 767px)')
+  const phone = useMobile()
   return (
     <FullscreenOverlay open scrim onClose={onClose} closeButton={false}>
-      <ModalShell className="kol-media-picker max-md:rounded-none gap-4 pt-5"
+      <ModalShell className="kol-media-picker mobile:rounded-none gap-4 pt-5"
         footer={!phone && (
           <div className="mt-auto flex items-center justify-end gap-4">
             <span className="kol-mono-12 text-meta truncate mr-auto">{file ? file.key : 'Select a file'}</span>

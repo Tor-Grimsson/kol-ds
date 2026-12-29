@@ -3,12 +3,12 @@
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** molecules
 - **Family:** Core
-- **Tags:** `family/core` `used-by/kol-branding` `used-by/kol-fxr` `used-by/kol-website`
+- **Tags:** `family/core` `used-by/kol-branding` `used-by/kol-website`
 - **Origin:** `kol-fxr/src/editor/layout/SectionText.jsx`
-- **Real-world usages found:** 30 across 23 files in 3 apps
-- **Weighted inbound:** 69★ across 23 edges: 23×3★
-- **Used in:** kol-branding, kol-fxr, kol-website
-- **Drawn by:** AppStudio, CatalogFrame, CatalogHome, CatalogLibrary, CatalogPage, DocumentHeader, DocumentIndex, HubDev, PageHero, PageSection, SectionHero, SectionSplit and 4 more, which reach kol-chess, kol-hq, kol-mirror, kol-monitor
+- **Real-world usages found:** 28 across 21 files in 2 apps
+- **Weighted inbound:** 63★ across 21 edges: 21×3★
+- **Used in:** kol-branding, kol-website
+- **Drawn by:** AppStudio, CatalogFrame, CatalogHome, CatalogLibrary, CatalogPage, DocumentHeader, DocumentIndex, HubDev, PageHero, PageSection, SectionHero, SectionSplit and 4 more, which reach kol-chess, kol-fxr, kol-hq, kol-mirror, kol-monitor
 
 ## Who depends on this
 
@@ -27,8 +27,8 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 3 | 1 | `kol-branding/apps/brand/src/lab/App.jsx` |
 | 3 | 1 | `kol-branding/apps/brand/src/sections/App.jsx` |
 | 3 | 1 | `kol-branding/packages/kol-resume/src/pages/ResumeLibrary.jsx` |
-| 3 | 1 | `kol-fxr/src/pages/DevCards.jsx` |
-| … | | _11 more_ |
+| 3 | 1 | `kol-website/apps/foundry/src-c/components/sections/blocks/SectionCards.jsx` |
+| … | | _9 more_ |
 
 ## Import
 
@@ -68,12 +68,6 @@ From `kol-website/apps/foundry/src-c/components/sections/blocks/SectionCta.jsx`:
           />
 ```
 
-From `kol-fxr/src/pages/DevCards.jsx`:
-
-```jsx
-<SectionText level="content" eyebrow={eyebrow} headline={title} body={note} />
-```
-
 From `kol-branding/packages/kol-resume/src/pages/ResumeLibrary.jsx`:
 
 ```jsx
@@ -101,4 +95,21 @@ From `kol-website/apps/foundry/src-c/components/sections/blocks/SectionHero.jsx`
             slotClass={slotClass}
             slotStyle={slotStyle}
           />
+```
+
+From `kol-website/apps/foundry/src-c/components/sections/blocks/SectionHero.jsx`:
+
+```jsx
+<SectionText
+      eyebrow={eb}
+      headline={headline}
+      headlineSize={headlineSize ?? 'display-04'}
+      body={body}
+      actions={actions}
+      align={align === 'center' ? 'center' : 'start'}
+      gap={gap}
+      className={media == null ? `${panelMaxWidth} mx-auto` : ''}
+      slotClass={slotClass}
+      slotStyle={slotStyle}
+    />
 ```

@@ -28,7 +28,7 @@ From `kol-fxr/src/typelab/TypeScreen.jsx`:
 
 ```jsx
 <TypeScreenChrome
-      projectName={project.name} projectMenuOpen={fileOpen} onProjectMenu={() => setFileOpen((o) => !o)} projectMenuRef={fileAt}
+      projectName={project.name} onRename={(text) => { const n = text.trim(); if (n) update((p) => ({ ...p, name: n })) }} projectMenuOpen={fileOpen} onProjectMenu={() => setFileOpen((o) => !o)} projectMenuRef={fileAt}
       place={failed || !saved ? 'Not saved' : folderOf(placeOf(project.id)).name}
       left={left} onLeft={setLeft} right={right}
       leftBar={inFont

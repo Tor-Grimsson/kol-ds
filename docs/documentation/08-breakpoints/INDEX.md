@@ -19,7 +19,7 @@ related:
   - "[[../../operations/06-workflows/07-device-testing|testing methods]]"
   - "[[04-kol-ds-rules|KOL-DS rules]]"
   - "[[../01-foundations/04-layout-breakpoints|layout law (foundations)]]"
-  - "[[../10-products/02-chassis/04-phone|Chassis on a phone]]"
+  - "[[../10-products/02-chassis/04-phone|Chassis on mobile]]"
 ---
 
 # Breakpoints: the lookup
@@ -52,4 +52,4 @@ Defined in `packages/theme/kol-theme.css:79-81`. Tailwind's scale ONLY, min-widt
 | [[02-best-practices\|02: Best practices]] | how to write responsive KOL code without inventing numbers |
 | [[../../operations/06-workflows/07-device-testing\|Device testing]] | desktop device-testing rig: Chrome device mode, WebKit, Playwright sweeps |
 | [[04-kol-ds-rules\|04: KOL-DS rules]] | the laws with teeth + the exemption list |
-| [[../10-products/02-chassis/04-phone\|Chassis on a phone]] | an app under 768, region by region |
+| [[../10-products/02-chassis/04-phone\|Chassis on mobile]] | an app on mobile and a tablet, region by region; the rule that picks the layout |

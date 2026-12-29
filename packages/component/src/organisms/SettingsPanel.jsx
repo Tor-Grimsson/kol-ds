@@ -1,5 +1,5 @@
 import { Children, useState } from 'react'
-import { IconLoader } from '@kolkrabbi/kol-icons'
+import IconGlyph from '../utilities/IconGlyph.jsx'
 import Button from '../atoms/Button.jsx'
 import MenuDropdown from '../molecules/MenuDropdown.jsx'
 import Divider from '../atoms/Divider.jsx'
@@ -138,24 +138,24 @@ function ControlSectionRail({ label, end, editor = false, collapsible = false, d
   const toggle = () => setCollapsed((c) => !c)
   return (
     <section
-      className={`kol-section--rail relative flex flex-col gap-1 ${editor && !head && open ? 'pt-4' : 'pt-px'} ${open ? 'pb-4' : ''} before:absolute before:inset-x-0 before:top-0 before:h-px ${className}`}
+      className={`kol-section--rail mobile:[--kol-rail-row-out:0px] relative flex flex-col gap-1 ${editor && !head && open ? 'pt-4' : 'pt-px'} ${open ? 'pb-4' : ''} before:absolute before:inset-x-0 before:top-0 before:h-px ${className}`}
       data-rail-section={label ?? ''}
       data-collapsed={(folds && collapsed) || undefined}
     >
       {head && (
-        <header className={`group/head relative flex h-10 items-center pr-2 pl-4 ${folds ? 'cursor-default' : ''}`} data-rail-head onClick={folds ? toggle : undefined}>
+        <header className={`group/head relative flex h-10 items-center pr-2 pl-4 mobile:pr-(--kol-phone-margin) ${folds ? 'cursor-default' : ''}`} data-rail-head onClick={folds ? toggle : undefined}>
           {folds && (
             <button type="button" aria-label={label} aria-expanded={open} onClick={(e) => { e.stopPropagation(); toggle() }}
               className="absolute top-1/2 left-0.5 flex size-3 -translate-y-1/2 items-center justify-center text-(--kol-oq-48) opacity-0 outline-none group-hover/head:opacity-100 focus-visible:opacity-100"
               data-section-chevron>
-              <span className={`flex ${open ? '' : '-rotate-90'}`}><IconLoader name="chevron-down" size={6} /></span>
+              <span className={`flex ${open ? '' : '-rotate-90'}`}><IconGlyph name="chevron-down" className="kol-rail-chevron" /></span>
             </button>
           )}
           <h3 className="kol-section-title--rail min-w-0 flex-1 truncate">{label}</h3>
           {end && <span className="flex shrink-0 items-center gap-1" onClick={folds ? (e) => e.stopPropagation() : undefined}>{end}</span>}
         </header>
       )}
-      {open && <div className={`flex flex-col gap-2 ${editor ? 'pr-2 pl-4 in-data-rail:[--kol-field-pair-cols:minmax(0,1fr)_minmax(0,1fr)_var(--kol-spacing-6)]' : 'px-4 [--kol-rail-row-out-end:var(--kol-spacing-2)] in-data-rail:[--kol-field-pair-cols:minmax(0,1fr)_minmax(0,1fr)_var(--kol-spacing-4)_var(--kol-spacing-4)]'}`}>{rows}</div>}
+      {open && <div className={`flex flex-col gap-2 ${editor ? 'pr-2 pl-4 mobile:pr-(--kol-phone-margin) in-data-rail:[--kol-field-pair-cols:minmax(0,1fr)_minmax(0,1fr)_var(--kol-spacing-6)]' : 'px-4 [--kol-rail-row-out-end:var(--kol-spacing-2)] mobile:[--kol-rail-row-out-end:0px] in-data-rail:[--kol-field-pair-cols:minmax(0,1fr)_minmax(0,1fr)_var(--kol-spacing-4)_var(--kol-spacing-4)]'}`}>{rows}</div>}
     </section>
   )
 }
@@ -219,7 +219,7 @@ function ControlSectionBody({ label, end, variant, divided = false, gap, rowGap,
         <button type="button" aria-expanded={isOpen} onClick={toggle} className="flex w-full cursor-pointer items-center gap-2 text-left">
           <span className="flex min-w-0 flex-1 items-center">{head}</span>
           {end}
-          <IconLoader name={isOpen ? 'chevron-down' : 'chevron-right'} size={12} className="shrink-0 text-oq-64" />
+          <IconGlyph name={isOpen ? 'chevron-down' : 'chevron-right'} className="kol-rail-chevron text-oq-64" />
         </button>
       ) : end ? (
         <div className="flex items-center justify-between gap-2">{head}{end}</div>

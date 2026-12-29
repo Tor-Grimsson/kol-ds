@@ -8,11 +8,17 @@ let listed = []
 let moved = new Set()
 let print = {}
 let account = null
+let bar = null
+let pictures = []
 
 export const setPrintConfig = (p) => { print = p ?? {} }
 export const printConfig = () => print
 export const setAccount = (a) => { account = a ?? null }
 export const accountOf = () => account
+export const setPhonePlaces = (places) => { bar = places ?? null }
+export const phonePlaces = () => bar ?? [{ icon: 'library', label: 'Library', path: '/' }, ...switcherPlaces().map((p) => ({ icon: p.icon ?? 'file', label: p.label, path: addressOf(p) }))]
+export const setShelfPictures = (list) => { pictures = list ?? [] }
+export const shelfPicture = () => pictures[Math.floor(Math.random() * pictures.length)]
 
 export function setPlaces(features, pages = [], shelves = []) {
   own = [...features, PRINT]

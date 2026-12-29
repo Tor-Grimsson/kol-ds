@@ -4,10 +4,10 @@
 - **Category:** flat
 - **Family:** none
 - **Tags:** `used-by/kol-chess`
-- **Real-world usages found:** 5 across 4 files in 1 apps
-- **Weighted inbound:** 12★ across 4 edges: 4×3★
+- **Real-world usages found:** 7 across 5 files in 1 apps
+- **Weighted inbound:** 15★ across 5 edges: 5×3★
 - **Used in:** kol-chess
-- **Drawn by:** DocsArticle, HomePhone, MobileSettingsRow, PhoneNav, ScreenActivity, ScreenFile, ScreenLogIn, ScreenMirror, ScreenSearch, ScreenSettings, which reach kol-branding, kol-fxr, kol-mirror, kol-monitor, kol-website
+- **Drawn by:** DocsArticle, HomePhone, MobileSettingsRow, PhoneNav, ScreenActivity, ScreenFile, ScreenMirror, ScreenSearch, which reach kol-branding, kol-fxr, kol-mirror, kol-monitor, kol-website
 
 ## Who depends on this
 
@@ -16,6 +16,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | ★ | uses | file |
 |---|---|---|
 | 3 | 2 | `kol-chess/src/screens/FilterPhone.jsx` |
+| 3 | 2 | `kol-chess/src/screens/Frame.jsx` |
 | 3 | 1 | `kol-chess/src/database/DatabaseHome.jsx` |
 | 3 | 1 | `kol-chess/src/screens/Home.jsx` |
 | 3 | 1 | `kol-chess/src/stats/StatsScope.jsx` |
@@ -53,8 +54,8 @@ From `kol-chess/src/screens/FilterPhone.jsx`:
 <PhoneListRow key={y} label={y} lit={filter.from === `${y}-01` && filter.to === `${y}-12`} onClick={() => span(y)} />
 ```
 
-From `kol-chess/src/screens/Home.jsx`:
+From `kol-chess/src/screens/Frame.jsx`:
 
 ```jsx
-<PhoneListRow icon="highlighter-circle" label={top?.title ?? 'Reading the archive…'} onClick={() => go('docs/insights')} />
+<PhoneListRow key={s.at} icon={s.icon} label={s.label} lit={s.at === screen} onClick={() => { setMore(false); go(path(s.at)) }} />
 ```

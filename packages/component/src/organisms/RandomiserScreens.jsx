@@ -4,13 +4,14 @@ import Button from '../atoms/Button.jsx'
 import ModalShell from '../molecules/ModalShell.jsx'
 import IconGlyph from '../utilities/IconGlyph.jsx'
 import Rail from './Rail.jsx'
+import { MOBILE_QUERY } from '../hooks/useMobile.js'
 
 /**
  * The randomiser's full-screen cards (from kol-fxr's `randomiser/Screens.jsx`, plan-2026-12-08-ds-owns-the-ui 3.2):
  * EntryScreen, CategoryScreen, EffectScreen and SourceScreen, each a card on the dim, 480 wide (the theme's
  * `--kol-modal-w`), never wider than the window less 16 a side. Escape is the card's Back when it has one, else its
  * close, else `onLeave`. A card with `transport` pauses playback while it is up and resumes it if it was playing.
- * ON A PHONE (a touch device, or a window under 768, `useSheetFrame`): the card is a Rail along the bottom edge, as tall as
+ * ON A PHONE (a touch device, or the mobile layout, `useSheetFrame`): the card is a Rail along the bottom edge, as tall as
  * its rows (at most `cap`, then it scrolls), with a grabber; a swipe down on its head closes it, as a tap on the dim does.
  *
  * Shared props: `cap` (the bottom Rail's most height, a CSS length), `onSheet(height)` (the bottom Rail's measured
@@ -18,7 +19,7 @@ import Rail from './Rail.jsx'
  */
 const WIDTH = 'min(var(--kol-modal-w), calc(100vw - var(--kol-spacing-8)))'
 
-const NARROW = '(max-width: 767px), (pointer: coarse)'
+const NARROW = `${MOBILE_QUERY}, (pointer: coarse)`
 const subscribe = (cb) => { const mq = window.matchMedia(NARROW); mq.addEventListener('change', cb); return () => mq.removeEventListener('change', cb) }
 export const useSheetFrame = () => useSyncExternalStore(subscribe, () => window.matchMedia(NARROW).matches, () => false)
 

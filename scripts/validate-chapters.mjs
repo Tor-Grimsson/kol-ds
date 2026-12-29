@@ -83,7 +83,7 @@ for (const category of readdirSync(VAULT)) {
         errors.push(`${relative(REPO, f)}  renders as \`${chapterLabel} › ${chapterLabel}\`: a row must not repeat its chapter's name. Rename the file for what the page IS.`)
       }
     }
-    const LEDGER_CHAPTERS = new Set(['docs/operations/12-archive'])
+    const LEDGER_CHAPTERS = new Set(['docs/operations/12-archive', 'docs/operations/14-reviews'])
     if (pages.length < MIN && !LEDGER_CHAPTERS.has(rel)) {
       errors.push(
         `${rel}  ${pages.length} page(s) beside INDEX, needs ${MIN}: a folder holding fewer is a document that grew a directory. Split it if it has three subjects; fold it into a sibling if it does not.`

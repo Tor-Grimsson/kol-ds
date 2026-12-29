@@ -8,7 +8,7 @@ queue holds nothing but live work. 119 files went then; the second and last bulk
 |---|---|---|
 | `done/` | 🟢 closed: specs that were built, each carrying its resolution | 108, then 593 |
 | `archive/` | ⚪ parked · ⚫ retired · ownership and deferral notes · the three returned receipts | 11, then 4 |
-| `outbox/` | receipts for tickets filed in other repos, finished there | 55 |
+| `outbox/` | receipts for tickets filed in other repos, finished there | 69 |
 | `_assets/` | the pictures and files of the tickets | |
 
 **Nothing in here is pending.** This is history — the same class of material as
@@ -629,6 +629,7 @@ Newest first, as they stood in the ledger. 39 tickets in `done/` never had a row
 
 | | Receipt | Destination | Last known when it left | Remainder here |
 |---|---|---|---|---|
+| 🟢 | [DocsPageScrapingAndDataset](outbox/DocsPageScrapingAndDataset.md) | **kol-chess**: `~/dev/projects/kol-chess/lobby/INDEX.md` | 🟢 closed 2026-12-28 | none, done 2026-12-29 |
 | 🔵 | [TgRotMono-website](outbox/TgRotMono-website.md) | **kol-website** — `~/dev/projects/kol-website/lobby/INDEX.md` | 🔵 filed 2026-12-14 | none |
 | 🟢 | [OldNamesIconMenuRow-website](outbox/OldNamesIconMenuRow-website.md) | **kol-website** — `~/dev/projects/kol-website/lobby/INDEX.md` | 🟢 closed 2026-12-13 | drop the aliases once every repo has moved |
 | 🟢 | [ToneGreyFaintToPrimary-website](outbox/ToneGreyFaintToPrimary-website.md) | **kol-website** — `~/dev/projects/kol-website/lobby/INDEX.md` | 🟢 closed 2026-12-13 | drop the aliases once every repo has moved |

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Button, Divider, SectionText, SpecList, useMediaQuery } from '@kolkrabbi/kol-component'
+import { Button, Divider, SectionText, SpecList, useMobile } from '@kolkrabbi/kol-component'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import PageShell from './PageShell.jsx'
 
@@ -39,7 +39,7 @@ import PageShell from './PageShell.jsx'
  * @param {string} [className] on the shell
  */
 export default function StudioDetail({ back, title, subtitle, description, sections = [], code, preview, actions = [], notFound, className = '' }) {
-  const narrow = useMediaQuery('(max-width: 767px)')
+  const narrow = useMobile()
   const [fullView, setFullView] = useState(false)
   const [codeView, setCodeView] = useState(false)
   if (notFound) {

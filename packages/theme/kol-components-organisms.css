@@ -369,7 +369,7 @@
   background: var(--kol-surface-primary);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 767px), (max-width: 1100px) and (orientation: portrait) {
   .kol-overlay:has(> .kol-overlay-sheet > .kol-media-picker) { padding: 0; }
   .kol-overlay-sheet:has(> .kol-media-picker) { width: 100%; }
   .kol-media-picker {
@@ -650,15 +650,19 @@
   width: calc((100cqw - (var(--kol-catalog-n, 6) - 1) * 24px) / var(--kol-catalog-n, 6));
 }
 
+.kol-column-browser--stack { --kol-column-browser-col-pad: 0px; --kol-column-browser-row-gap: 0px; --kol-column-browser-row-mx: 0px; }
+.kol-column-browser--stack > .kol-column-browser-column { margin-inline: calc(var(--kol-phone-margin) * -1); }
 .kol-column-browser-row--zones {
   min-height: 60px;
   position: relative;
+  padding-inline: calc(var(--kol-phone-margin) + var(--kol-row-indent, 0px)) var(--kol-phone-margin);
 }
+.kol-column-browser--stack .kol-column-browser-row.is-selected { border-radius: 0; }
 .kol-column-browser-row--zones + .kol-column-browser-row--zones::before {
   content: '';
   position: absolute;
   top: 0;
-  left: 74px;
+  left: calc(var(--kol-phone-margin) + var(--kol-row-indent, 0px) + 76px);
   right: 0;
   height: 1px;
   background: var(--kol-ui-field);
@@ -684,7 +688,7 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--kol-spacing-3);
-  padding: var(--kol-spacing-3);
+  padding-block: var(--kol-spacing-3);
 }
 .kol-column-browser-tile {
   display: flex;
@@ -826,7 +830,7 @@
 .kol-rail--docked { width: var(--kol-rail-docked-w); background-color: var(--kol-surface-secondary); }
 .kol-rail--docked.is-collapsed { width: var(--kol-rail-docked-w-collapsed); }
 .kol-rail--docked::before { background-color: var(--kol-rail-line); }
-@media (max-width: 767px) { .kol-rail--docked, .kol-rail--docked.is-collapsed { width: 100%; } }
+@media (max-width: 767px), (max-width: 1100px) and (orientation: portrait) { .kol-rail--docked, .kol-rail--docked.is-collapsed { width: 100%; } }
 
 .kol-section--rail { --kol-rail-row-out: var(--kol-spacing-2); }
 :is(.kol-section--rail, /* alias */ .kol-section--kolbox)::before { background-color: var(--kol-rail-line); }

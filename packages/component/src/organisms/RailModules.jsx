@@ -34,7 +34,7 @@ const used = (row) => row.modules.reduce((s, m) => s + m.hp, 0)
 
 export function RowAction({ action, space = 'w-6', active, onDragStart, ...row }) {
   return (
-    <div className={`relative ${onDragStart ? 'cursor-grab' : ''}`.trim()} draggable={onDragStart ? true : undefined} onDragStart={onDragStart}>
+    <div className={`relative mobile:-mx-2 ${onDragStart ? 'cursor-grab' : ''}`.trim()} draggable={onDragStart ? true : undefined} onDragStart={onDragStart}>
       <NavRow size="xs" as={row.onClick ? undefined : 'div'} className={row.onClick || onDragStart ? '' : 'cursor-default'} {...row} selected={!!active} trailing={<span className={`${space} shrink-0`} />} />
       <span className="absolute inset-y-0 right-2 flex items-center">{action}</span>
     </div>
@@ -162,7 +162,7 @@ export default function RailModules({ modules, rows, caseHp, totalHp, defs = {},
               <LabeledControlSection variant="editor" key={cat} label={title(cat)}>
                 {list.map(([type, def]) => {
                   const row = roomFor(def)
-                  return <RowAction key={type} label={def.label} count={`${def.hp}HP ${def.u}U`} space={row ? 'w-12' : 'w-18'}
+                  return <RowAction key={type} label={def.label} count={`${def.hp}HP ${def.u}U`} space={row ? 'w-12' : 'w-18 mobile:w-24'}
                     onDragStart={draggable ? (e) => { e.dataTransfer.setData(MODULE_DRAG, type); e.dataTransfer.effectAllowed = 'copy' } : undefined}
                     action={<Button variant="ghost" disabled={!row} onClick={() => row && onAddModule?.(type, row.id)}>{row ? 'Add' : 'No room'}</Button>} />
                 })}

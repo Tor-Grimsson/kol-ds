@@ -14,21 +14,22 @@ const LINE_2 = 'text-(length:--kol-phone-text-2) leading-(--kol-phone-text-2-lh)
  * @param {ReactNode} title          the large title
  * @param {ReactNode} [end]          at the title's right (an avatar, a round button)
  * @param {boolean}   [bleed=false]  the body runs edge to edge; the caller keeps the margin
+ * @param {boolean}   [wide=false]   on a tablet held upright the page keeps the 16 margin; off, its column is at most 680
  * @param {boolean}   [bar=true]     leave room for the places bar at the foot
  * @param {ReactNode} [action]       the page's one press, fixed above the places bar (chess.com's Play)
  * @param {ReactNode} children       the page
  * @param {string}    [className]
  */
-export default function PhonePage({ title, end = null, bleed = false, bar = true, action = null, children, className = '', ...rest }) {
+export default function PhonePage({ title, end = null, bleed = false, wide = false, bar = true, action = null, children, className = '', ...rest }) {
   return (
-    <div data-density="phone" data-phone-page {...rest}
-      className={`h-full overflow-x-hidden overflow-y-auto overscroll-contain pt-(--kol-safe-top) text-surface-on-primary ${SANS} ${bar ? (action ? 'pb-[calc(176px+var(--kol-safe-bottom))]' : 'pb-[calc(104px+var(--kol-safe-bottom))]') : 'pb-[max(16px,var(--kol-safe-bottom))]'} ${className}`.trim()}>
-      <div className="flex min-h-(--kol-phone-top) items-end justify-between gap-3 px-(--kol-phone-margin) pt-4 pb-3" data-phone-page-head>
+    <div data-density="phone" data-phone-page={wide ? 'wide' : ''} {...rest}
+      className={`h-full overflow-x-hidden overflow-y-auto overscroll-contain pr-(--kol-phone-rail-w) pt-(--kol-safe-top) text-surface-on-primary ${SANS} ${bar ? (action ? 'pb-[calc(176px+var(--kol-safe-bottom))]' : 'pb-[calc(104px+var(--kol-safe-bottom))]') : 'pb-[max(16px,var(--kol-safe-bottom))]'} ${className}`.trim()}>
+      <div className="flex min-h-(--kol-phone-top) items-start justify-between gap-3 px-(--kol-phone-margin) pt-4 pb-3" data-phone-page-head>
         <MobileLargeTitle className="min-w-0">{title}</MobileLargeTitle>
-        {end && <span className="flex shrink-0 items-center gap-2 pb-1">{end}</span>}
+        {end && <span className="flex h-[41px] shrink-0 items-center gap-2 [&>.kol-btn-icon.kol-tone-ghost:last-child]:-mr-3">{end}</span>}
       </div>
       <div className={bleed ? '' : 'px-(--kol-phone-margin)'} data-phone-page-body>{children}</div>
-      {action && <div className="fixed inset-x-(--kol-phone-margin) bottom-[calc(max(21px,var(--kol-safe-bottom))+70px)] z-20" data-phone-page-action>{action}</div>}
+      {action && <div className="fixed right-[calc(var(--kol-phone-rail-w)+var(--kol-phone-margin))] left-(--kol-phone-margin) bottom-[calc(max(21px,var(--kol-safe-bottom))+70px)] z-20" data-phone-page-action>{action}</div>}
     </div>
   )
 }

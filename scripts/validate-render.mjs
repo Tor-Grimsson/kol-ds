@@ -3,9 +3,9 @@
  * validate-render.mjs: what the apps actually RENDER, measured (pnpm validate:render).
  *
  * The static gates read source; these read the page. Each app under apps/ is served on its own free port from 5291 up
- * (started here, killed here, two apps at a time), every route in ROUTES is opened in both Styles (Classic, Kolbox) and
- * both modes (light, dark), at desktop (1440) and phone (390). Each view first proves its Style (scripts/lib/style.mjs): an
- * app that ignores the setting fails as STYLE and is not measured. Required before a publish
+ * (started here, killed here, two apps at a time), every route in ROUTES is opened in Kolbox dark, at desktop (1440) and
+ * phone (390). `--every-look` opens Classic and light too. Each view first proves its Style (scripts/lib/style.mjs): an
+ * app that ignores the setting fails as STYLE and is not measured. Run once per job, on the user's yes
  * (plan-2026-09-29-apps-review D1; Styles, faces and paint added by plan-2026-12-13-checks-that-see W2, after 50 green
  * source gates and this check passed a chess page that drew off-system in Kolbox).
  *
@@ -15,8 +15,10 @@
  * tone lighter than the rest of its section.
  *
  * A file saved during the run does not reload a page being measured; the next page opened has it.
- * An app that measured clean is remembered against its own files, the packages and the scripts; while none of those
- * change it is not measured again (`--force` measures it). One app failing or crashing does not stop the others.
+ * An app is measured at most once a day after a clean run, and not at all while its own files and the packages it uses
+ * read the same: a changelog, a version number or a package it does not use is no change. `--force` measures it anyway.
+ * One app failing or crashing does not stop the others; after a fix only the failed ones run (the user, 2026-12-29:
+ * "whatever to limit this", "just kolbox in dark is enough").
  *
  *   R0  a page that throws: a crash must not read as "no violations".
  *   R1  ROW HEIGHT: controls (`.kol-btn` · `.kol-control` · `.kol-seg` · `.kol-menu-btn`) on one row of one flex parent
@@ -43,7 +45,7 @@
  *       a window (LabeledControlSection) or a list part, and no text block runs over two lines
  *       (plan-2026-12-14-database-on-fxr W4).
  *
- * Usage: node scripts/validate-render.mjs [app …]   (no args = every app)
+ * Usage: node scripts/validate-render.mjs [app …]   (no args = every app that changed)
  *        node scripts/validate-render.mjs --url <url> --screen <home|editor|article|page> [--switcher]   R6 alone on any page (fxr served locally)
  *        RENDER_SHOW_ALLOWED=1 lists the allowed findings.
  */
@@ -83,7 +85,7 @@ const ROUTES = {
   fixtures: ['#media/buckets', '#media/files', '#workshop/docs', '#workshop/components', '#voyager/files', '#voyager/brand', '#voyager/business'],
   showcase: [
     '', 'docs', 'docs/installation', 'docs/dark-mode', 'docs/states', 'docs/skills', 'docs/figma', 'components', 'components/button', 'components/table', 'components/rail',
-    'components/tabs-document', 'components/phone-screen', 'blocks', 'blocks/database', 'view/database', 'charts', 'charts/chart', 'cli', 'cli/pulse', 'cli/database', 'theme', 'type',
+    'components/tabs-document', 'components/phone-screen', 'blocks', 'products', 'products/database', 'view/database', 'charts', 'charts/chart', 'cli', 'cli/pulse', 'cli/database', 'theme', 'type',
   ],
 }
 
@@ -129,28 +131,53 @@ const apps = readdirSync(join(ROOT, 'apps')).filter((a) => {
 const only = process.argv.slice(2).filter((a) => !a.startsWith('--'))
 const STAMP = join(ROOT, 'node_modules/.cache/kol-validate-render.json')
 const SKIP = new Set(['node_modules', 'dist', '_local', '.git', '.vercel', '.turbo'])
-function treeOf(...tops) {
+const readJson = (f) => JSON.parse(readFileSync(f, 'utf8'))
+const PACKAGES = Object.fromEntries(readdirSync(join(ROOT, 'packages')).filter((d) => existsSync(join(ROOT, 'packages', d, 'package.json'))).map((d) => [readJson(join(ROOT, 'packages', d, 'package.json')).name, d]))
+const contentOf = (full, inPackage) => {
+  if (inPackage && full.endsWith('package.json')) {
+    const { version, dependencies, peerDependencies, devDependencies, ...rest } = readJson(full)
+    return JSON.stringify(rest)
+  }
+  return readFileSync(full)
+}
+const trees = {}
+function treeOf(top) {
+  if (trees[top]) return trees[top]
+  const inPackage = top.startsWith('packages')
   const hash = createHash('sha1')
+  const sources = []
   const walk = (dir) => {
     for (const e of readdirSync(dir, { withFileTypes: true }).sort((x, y) => (x.name < y.name ? -1 : 1))) {
-      if (SKIP.has(e.name)) continue
+      if (SKIP.has(e.name) || (inPackage && e.name.endsWith('.md'))) continue
       const full = join(dir, e.name)
       if (e.isDirectory()) walk(full)
-      else if (e.isFile()) { const st = statSync(full); hash.update(`${full}:${st.size}:${st.mtimeMs}\n`) }
+      else if (e.isFile()) { hash.update(full).update(contentOf(full, inPackage)); if (/\.(jsx?|mjs|css)$/.test(e.name)) sources.push(full) }
     }
   }
-  for (const top of tops) walk(join(ROOT, top))
-  return hash.digest('hex')
+  walk(join(ROOT, top))
+  return (trees[top] = { sha: hash.digest('hex'), sources })
 }
-const shared = process.argv.includes('--url') ? '' : treeOf('packages', 'scripts')
-const stateOf = (app) => `${shared}:${treeOf(join('apps', app))}`
-const passed = !process.argv.includes('--force') && existsSync(STAMP) ? JSON.parse(readFileSync(STAMP, 'utf8')) : {}
+const usedBy = (app) => {
+  const tops = new Set([join('apps', app)])
+  for (const top of tops) {
+    const { dependencies, peerDependencies, devDependencies } = readJson(join(ROOT, top, 'package.json'))
+    for (const name of Object.keys({ ...dependencies, ...peerDependencies, ...devDependencies })) if (PACKAGES[name]) tops.add(join('packages', PACKAGES[name]))
+    if (!top.startsWith('apps')) continue
+    for (const f of treeOf(top).sources) for (const m of readFileSync(f, 'utf8').matchAll(/\.\.\/(?:apps\/)?([\w-]+)\/(?:src|public)\//g)) if (existsSync(join(ROOT, 'apps', m[1], 'package.json'))) tops.add(join('apps', m[1]))
+  }
+  return [...tops].sort()
+}
+const stateOf = (app) => { Object.keys(trees).forEach((k) => delete trees[k]); return usedBy(app).map((top) => treeOf(top).sha).join(':') }
+const today = new Date().toLocaleDateString('sv')
+const everyLook = process.argv.includes('--every-look')
+const LOOKS = everyLook ? STYLES.flatMap((style) => MODES.map((mode) => ({ style, mode }))) : [{ style: 'kolbox', mode: 'dark' }]
+const passed = !process.argv.includes('--force') && !everyLook && existsSync(STAMP) ? readJson(STAMP) : {}
 const asked = only.length ? apps.filter((a) => only.includes(a)) : apps
 const states = Object.fromEntries(asked.map((a) => [a, stateOf(a)]))
-const unchanged = process.argv.includes('--url') ? [] : asked.filter((a) => passed[a] === states[a])
+const unchanged = process.argv.includes('--url') ? [] : asked.filter((a) => passed[a] && (passed[a].state === states[a] || passed[a].day === today))
 const targets = asked.filter((a) => !unchanged.includes(a))
-if (unchanged.length) console.log(`render: ${unchanged.join(', ')} unchanged since a clean run, not measured again (--force measures them)`)
-if (!targets.length && !process.argv.includes('--url')) { console.log('render: clean (nothing changed since the last clean run)'); process.exit(0) }
+if (unchanged.length) console.log(`render: ${unchanged.join(', ')} unchanged, or already clean today: not measured again (--force measures them)`)
+if (!targets.length && !process.argv.includes('--url')) { console.log('render: clean (nothing to measure)'); process.exit(0) }
 
 function measure() {
   const vis = (e) => {
@@ -476,7 +503,7 @@ async function runApp(app) {
   try {
     const base = `http://127.0.0.1:${port}/`
     if (!(await waitFor(base))) { failed.add(app); failures.push(`${app}: server did not start`); return }
-    for (const style of STYLES) for (const mode of MODES) for (const vp of VIEWPORTS) {
+    for (const { style, mode } of LOOKS) for (const vp of VIEWPORTS) {
       const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, isMobile: vp.isMobile, hasTouch: vp.hasTouch, colorScheme: mode })
       await setStyle(ctx, { style, mode })
       await ctx.routeWebSocket(/./, holdStill)
@@ -544,7 +571,7 @@ for (const [key, t] of Object.entries(perView).sort()) {
 if (allowed.length) console.log(`render: ${allowed.length} allowed (see ALLOWED in this script)${process.env.RENDER_SHOW_ALLOWED ? "\n  " + allowed.join("\n  ") : ""}`)
 
 const kept = existsSync(STAMP) ? JSON.parse(readFileSync(STAMP, 'utf8')) : {}
-for (const app of targets) if (!failed.has(app) && stateOf(app) === states[app]) kept[app] = states[app]
+for (const app of targets) if (!failed.has(app) && stateOf(app) === states[app]) kept[app] = { state: states[app], day: today }
 mkdirSync(dirname(STAMP), { recursive: true })
 writeFileSync(STAMP, JSON.stringify(kept))
 

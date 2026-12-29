@@ -2,8 +2,6 @@ import { useState } from 'react'
 import { Skeleton } from '@kolkrabbi/kol-component'
 import { AppShell } from '@kolkrabbi/kol-shell'
 
-export const text = 'An app rail that rests as a column of icons, opens to show their names, and on a phone comes in from a button.'
-
 const FILES = [
   { path: '/files/recent', label: 'Recent' },
   { path: '/files/shared', label: 'Shared' },
