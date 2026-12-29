@@ -1,4 +1,4 @@
-import { TabsRow, MenuMore, useMobile } from '@kolkrabbi/kol-component'
+import { Menu, MenuMore, MenuTrigger, TabsRow, useMobile } from '@kolkrabbi/kol-component'
 import Card from './Card.jsx'
 
 /**
@@ -30,7 +30,7 @@ export default function ChartHead({ title, view, views, onView, seriesOptions = 
           <span className="absolute inset-x-0 -bottom-px h-0.5 bg-fg-96" />
         </span>
         <span className="-mr-[14px] flex shrink-0">
-          <MenuMore label="Chart" minWidth={200} items={[
+          <Menu align="end" minWidth={200} offset={8} trigger={({ open, props }) => <MenuTrigger open={open} iconOnly="more" aria-label="Chart" {...props} />} items={[
             { heading: 'Chart' },
             ...views.map((v) => ({ key: v.id, label: v.label, checked: v.id === view, current: v.id === view, onClick: () => onView?.(v.id) })),
             ...(view === seriesView && series.length ? [{ divider: true }, { heading: 'Series' }, ...series] : []),

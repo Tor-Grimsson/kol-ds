@@ -9,13 +9,16 @@ import { TONE_VARS } from '../utilities/tone.js'
 
 const MORE = <IconLoader name="more-vertical" size={16} />
 
+let lastPress = { at: 0, button: null }
+if (typeof document !== 'undefined') document.addEventListener('click', (e) => { lastPress = { at: performance.now(), button: e.target.closest?.('button, [role="button"]') ?? null } }, true)
+
 /** FilledTriggers: Fills every MenuTrigger under it. A context: `<FilledTriggers.Provider value>` around a row of them; a trigger's own `filled` comes first. */
 export const FilledTriggers = (globalThis[Symbol.for('@kolkrabbi/kol-component/FilledTriggers')] ??= createContext(false))
 
 /**
  * MenuTrigger: The button that opens a menu.
  *
- * @param {boolean} [open=false] pressed while its menu is open
+ * @param {boolean} [open=false] pressed while its menu is open; with a chevron only the chevron turns
  * @param {boolean|string} [iconOnly] an icon alone; `true` is the more icon
  * @param {string} [icon] an icon before the text
  * @param {ElementType} [iconComponent] draws the icons in place of IconLoader
@@ -34,7 +37,7 @@ export function MenuTrigger({ open = false, iconOnly, icon, iconComponent, leadi
   const body = leading != null
     ? <span className="kol-menu-trigger-body inline-flex min-w-0 items-center">{leading}<span className="min-w-0 truncate">{children}</span></span>
     : chevron ? <span className="min-w-0 truncate">{children}</span> : children
-  const cls = `${look} kol-menu-trigger kol-menu-trigger--quiet${leading != null ? ' kol-menu-trigger--lead' : ''}${chevron ? ' kol-menu-trigger--chevron' : ''}${lit} ${rest.className ?? ''}`.trim()
+  const cls = `${look} kol-menu-trigger kol-menu-trigger--quiet${leading != null ? ' kol-menu-trigger--lead' : ''}${chevron ? ' kol-menu-trigger--chevron' : lit} ${rest.className ?? ''}`.trim()
   return <Button size={size} aria-expanded={open} iconLeft={leading != null ? undefined : icon} iconRight={chevron ? 'chevron-down' : undefined} iconComponent={iconComponent} {...rest} className={cls}>{body}</Button>
 }
 
@@ -104,6 +107,20 @@ export const flatGroups = (rows) => rows?.flatMap((it, gi) => {
 })
 /** The menu at the top of a chain of submenus: how to close all of it, and whether its picks close it. */
 const Root = (globalThis[Symbol.for('@kolkrabbi/kol-component/MenuRoot')] ??= createContext(null))
+const Shown = (globalThis[Symbol.for('@kolkrabbi/kol-component/MenuShown')] ??= { close: null })
+/** One menu at a time: opening one closes the one that is open. `off` leaves a menu out, such as a submenu. */
+export function useOneMenu(open, close, off = false) {
+  const latest = useRef(close)
+  latest.current = close
+  useLayoutEffect(() => {
+    if (!open || off) return undefined
+    const mine = () => latest.current()
+    const before = Shown.close
+    Shown.close = mine
+    before?.()
+    return () => { if (Shown.close === mine) Shown.close = null }
+  }, [open, off])
+}
 const typed = (el) => ['menuitemcheckbox', 'menuitemradio'].includes(el?.getAttribute('role'))
 const anchorOf = (anchor) => (anchor && typeof anchor === 'object' && 'current' in anchor ? anchor.current : anchor)
 const pointRect = (x, y) => ({ getBoundingClientRect: () => ({ x, y, left: x, right: x, top: y, bottom: y, width: 0, height: 0 }) })
@@ -160,11 +177,25 @@ export function Menu({
   const setOpen = (v) => { if (!controlled) setOwn(v); onOpenChange?.(v); if (!v) onClose?.() }
   const rows = useMemo(() => flatGroups(groups ? itemsOfGroups(groups) : items), [groups, items])
   const root = useContext(Root)
+  useOneMenu(open, () => setOpen(false), !!root || nested || stayOpen)
 
   const a = anchorOf(anchor)
   const point = !trigger && a && typeof a === 'object' && !(a instanceof Element) && typeof a.getBoundingClientRect !== 'function' && a.x != null
   const where = trigger ? (align === 'end' ? 'bottom-end' : 'bottom-start') : placement ?? 'bottom-start'
   const panel = useRef(null)
+  const opener = useRef(null)
+  useLayoutEffect(() => {
+    if (!open || trigger || nested || stayOpen) return undefined
+    const button = performance.now() - lastPress.at < 500 ? lastPress.button : null
+    if (!button || button.closest('[data-menu-panel]')) return undefined
+    opener.current = button
+    const again = (e) => {
+      if (!button.contains(e.target)) return
+      e.preventDefault(); e.stopPropagation(); setOpen(false)
+    }
+    document.addEventListener('click', again, true)
+    return () => { document.removeEventListener('click', again, true); opener.current = null }
+  }, [open]) // eslint-disable-line react-hooks/exhaustive-deps
   const popover = usePopover({
     open,
     onOpenChange: setOpen,
@@ -197,6 +228,7 @@ export function Menu({
         const hit = t?.closest?.(OVERLAY)
         if (me && hit && hit !== me && later(me, hit)) return false
         if (a instanceof Element && a.contains(t)) return false
+        if (opener.current?.contains(t) || (trigger && rootRef.current?.contains(t))) return false
         if (t?.closest?.('[data-canvas]')) spend(e)
         return true
       },

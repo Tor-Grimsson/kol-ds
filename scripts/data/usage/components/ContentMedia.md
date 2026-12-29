@@ -7,7 +7,7 @@
 - **Real-world usages found:** 20 across 6 files in 1 apps
 - **Weighted inbound:** 20★ across 6 edges: 2×4★ · 4×3★
 - **Used in:** kol-website
-- **Drawn by:** ContentCard, ContentRow, LinkPreview, SectionHero, which reach kol-branding, kol-chess, kol-fxr, kol-hq, kol-mirror, kol-monitor
+- **Drawn by:** ContentCard, ContentRow, LinkPreview, SectionHero, which reach kol-branding, kol-chess, kol-foundry, kol-fxr, kol-mirror, kol-monitor
 
 ## Who depends on this
 

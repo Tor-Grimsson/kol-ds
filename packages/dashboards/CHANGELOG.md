@@ -1,5 +1,15 @@
 # @kolkrabbi/kol-dashboards
 
+## 0.33.0: 2026-12-29
+
+- CHANGE OF LOOK: `DashboardBar`'s mobile row has the shared mobile sizes, and `ChartHead`'s dots lie flat on mobile.
+- Needs kol-component 0.475.0 and kol-theme 0.315.0.
+
+## 0.32.0: 2026-12-29
+
+- BREAKING: `DashboardWall` has no hover buttons and no `status`. `pages` and `onPage` still answer the keys 1 to 9.
+- Needs kol-theme 0.314.0.
+
 ## 0.31.0: 2026-12-29
 
 - `DashboardBar` (new): a dashboard's count, filter, dates and menu on one row, each button with a fill.

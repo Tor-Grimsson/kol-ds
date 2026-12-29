@@ -3,10 +3,11 @@ title: Your first page
 description: A page from parts
 ---
 
-## One page, three pieces
+## One site and its pieces
 
 | Piece | Part | Package |
 |---|---|---|
+| The site, whole | `DocsSite` | kol-shell |
 | The page | [[reader-page\|ReaderPage]] | kol-shell |
 | The left rail | [[docs-rail\|DocsRail]] | kol-shell |
 | The front page's cards | `DocsCards` | kol-shell |
@@ -17,10 +18,8 @@ description: A page from parts
 ## Use
 
 ```jsx
-<ReaderPage variant="docs" left={<DocsRail sections={sections} current={href} />}
-  top={<BrowserTopBar crumbs={['Docs', 'Guide', 'Install']} />} title="Install" lede="Add the packages." source={markdown} toc={toc}
-  prev={{ label: 'Previous', title: 'Overview', href: '/docs' }} />
+<DocsSite name="KOL" markSvg={mark} line="Set KOL up." sections={sections} />
 ```
 
 > [!NOTE]
-> The parent is a flex column with a height. The page scrolls its own column.
+> It fills the window and stands inside the app's router.

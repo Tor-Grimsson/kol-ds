@@ -83,11 +83,11 @@ His words: "I just want a look not empty bla." References: Figma `sYFRZDqyMIPn3a
 
 ## W8 — TerminalRail hosts the cli's shell (kol-website's ask, 2026-12-21; the cli's own Rail retires after it)
 
-### 8.1 — The host's folder and io — ✅ built 2026-12-21, read in the browser on a scratch host (`_local/tmp/340-terminal-host/`); the snapshot is kol-website's to run
+### 8.1 — The host's folder and io — ✅ built 2026-12-21, read in the browser on a scratch host (`_local/trash/340-terminal-host/`); the snapshot is kol-website's to run
 - `cwd` + `onCwd`, with `null` for "the page's own folder" (`shown(null)` must not crash); `extendIo(io) => io` so the host adds `navigate`, `data`, `legacy` and its own `env` keys.
 - **Acceptance:** a host program calling `io.setDir(null)` then `pwd` prints the host's folder; a program reads a key the host added through `extendIo`.
 
-### 8.2 — Header, completion, built-ins, ids — ✅ built 2026-12-21, read in the browser on a scratch host (`_local/tmp/340-terminal-host/`); the snapshot is kol-website's to run
+### 8.2 — Header, completion, built-ins, ids — ✅ built 2026-12-21, read in the browser on a scratch host (`_local/trash/340-terminal-host/`); the snapshot is kol-website's to run
 - `title(cwd, app)` for the header text; `candidates(word, first)` merged into Tab; `builtins={false}` or a list to switch TerminalRail's own programs off; `inputId` for the input.
 - **Acceptance:** with `builtins={false}`, `help` falls to the host; Tab offers a host candidate; the input carries the given id; kol-website's terminal snapshot passes on TerminalRail.
 

@@ -1,5 +1,35 @@
 # @kolkrabbi/kol-component
 
+## 0.475.1: 2026-12-29
+
+- A second press on the button that opened a menu closes it, also when the menu stands at the pointer.
+- `MenuTrigger` with a chevron, and the Zoom dropdown, have no open state. Only the chevron turns.
+- Needs kol-theme 0.315.1.
+
+## 0.475.0: 2026-12-29
+
+- `PhoneRail`, `PhoneWindowRail`, `PhoneWindow` and `PhoneTitleBar` moved here from kol-shell, which still exports them. `PhoneRail` takes `modal`.
+- BREAKING: `Rail`'s form with a grabber is gone, `WindowFrame` uses `PhoneRail` on mobile. A rail from the foot slides up when it opens and down when it closes.
+- CHANGE OF LOOK: on mobile `ButtonGroup`, `ToggleGroup` and the split button follow the mobile sizes. A wide `ToggleGroup` has the same space round every word, and stacked buttons stand 12 apart.
+- One menu is open at a time: opening another closes the first. `stayOpen` is left out of it.
+- `MediaLibrary` takes `mobilePage`: on mobile it hands its buckets, search, list row and content to the app's page.
+- Needs kol-theme 0.315.0 and kol-icons 0.88.0.
+
+## 0.474.0: 2026-12-29
+
+- BREAKING: `useGrabEdge` is gone, with `GRAB_COLUMN`, `ResizableHandle`'s `grab`, and `GRAB`'s `near`, `sleep`, `stick`, `range` and `travel`. The grip needs no script.
+- BREAKING: `Schedule`'s `nowLabel` is gone, the line carries the time. With `onSelect` a day's head is the button in the week, not its whole column. A calendar with one view draws today without `today` set.
+- CHANGE OF LOOK: `Schedule` is one rounded card with its bar in it. Week and Day are an hour grid with an all-day row over it, a line at the time now, and overlapping events side by side. Month has a line between days and weeks.
+- `Schedule` takes `page`: the page's ground and margins come with it. It draws the line at the real time when `now` is unset and today is the real day.
+- `A4Page` (new): one sheet of A4 paper, 794 by 1123, with its shadow.
+- `A4Canvas` (new): the ground the pages lie on, with drag, scroll and zoom. `a4Fit` and `A4` (new) are its fit and the sheet's measures.
+- `A4Pages` draws its sheets with `A4Page`, and breaks at the same lines at any zoom.
+- CHANGE OF LOOK: `LayerRow`: the picked row is on the selected fill, and it and the rows under it are one block, round at all four corners.
+- `LayerStack`: a group and the Group button draw `square-dashed`. Every row under a picked one is tinted, at any depth, and rows stand 8 apart (4 before).
+- `NavRow` and `NavGroup`: the chevron of a row with rows under it is `--kol-oq-64`.
+- A window's rail on an upright tablet comes from the foot, the screen's width.
+- Needs kol-icons 0.87.0 and kol-theme 0.314.0.
+
 ## 0.473.0: 2026-12-29
 
 - BREAKING: `MobileAnnouncementCard`, `markdownToHtml` and `inlineToHtml` are gone. Draw markdown with kol-framework's `MarkdownBody`.

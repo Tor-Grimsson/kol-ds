@@ -7,7 +7,7 @@
 - **Real-world usages found:** 2 across 2 files in 1 apps
 - **Weighted inbound:** 6★ across 2 edges: 2×3★
 - **Used in:** kol-mirror
-- **Drawn by:** AppItemMenuProvider, HubSettings, HubSettingsRail, MediaInspector, which reach kol-branding, kol-chess, kol-fxr, kol-hq, kol-monitor, kol-website
+- **Drawn by:** AppItemMenuProvider, HubSettings, HubSettingsRail, MediaInspector, which reach kol-branding, kol-chess, kol-foundry, kol-fxr, kol-monitor, kol-website
 
 ## Who depends on this
 

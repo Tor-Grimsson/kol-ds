@@ -18,7 +18,7 @@
 - P14: "does documentation on chassis or docs [are both listed in products?] talk about the embed wikilings etc. ?"
 - P15: "when i say products im talking about things that we ship that have a consolidated look with parts. like docs, database, terminal, chassis, etc? things that we use and need to have a shared truth on how its used."
 
-**Status:** BUILT, 2026-12-27: W1 to W10 and 11.1, 11.2 are built and read true (named gates 15 of 15 clean; `validate:render chess showcase folio` clean, 240 page views; the three phone tools 0). Open: the release (11.3), on his word, with the full `pnpm validate` once. Kept out of the build: `DatabaseLesson` was retired (8.2); a row for it left `figma/sync-verdicts.json`.
+**Status:** BUILT, 2026-12-27: W1 to W10 and 11.1, 11.2 are built and read true (named gates 15 of 15 clean; `validate:render chess showcase folio` clean, 240 page views; the three phone tools 0). The release (11.3) went out with the publishes of 2026-12-28 and 2026-12-29. Kept out of the build: `DatabaseLesson` was retired (8.2); a row for it left `figma/sync-verdicts.json`.
 **Shape:** W › phase › list.
 **Laws carried:** the Chassis (`docs/documentation/04-compositions/29-chassis.md`): a region is KOL's part, and a rail runs the window's height. It is RAIL. Nothing is deleted: what leaves goes to `_local/retired/NNN-<what>/`. User-facing text is moved, never reworded, except the one new word this plan names. Checks run as `00-overview/09-what-checks-see.md` § Running them says: named gates after the last edit, the full set once.
 **Order:** W1, then W2 and W3 (the Docs routes stand on the root); W4.2 before W5 (the icon page's search reads the tags); W5 before W6 (one shared part, fixed once); W7 after W1; W8 after W2 and W6 (W6 and W8 both change kol-database); W9 after W3 and W8 (it writes down what they built); W10 beside W5; W11 last.
@@ -49,7 +49,7 @@ The goal's boxes, in the order they can close. A box is ticked when its acceptan
 
 ## Measured before planning
 
-`/a/bot` at 1440 by 900, dark, 2026-12-27 (`_local/tmp/545-chess-docs-plan/measure.js`):
+`/a/bot` at 1440 by 900, dark, 2026-12-27 (`_local/trash/545-chess-docs-plan/measure.js`):
 
 | What | Measure |
 |---|---|

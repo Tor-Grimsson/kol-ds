@@ -31,7 +31,7 @@ export function TerminalHome({ layout = 'banner', banner = 'Kolkrabbi', font = '
   const animal = picture ? <Art text={picture} label="a picture" /> : null
   if (layout === 'banner') {
     return (
-      <section className="kol-terminal-home" aria-label="Home">
+      <section className="kol-terminal-home" data-layout="banner" aria-label="Home">
         {picture ? cut : art}
         <KeyBar keys={[['help', 'commands'], ['theme', 'themes'], ['tetris', 'play'], ...KEYS.slice(0, 2)]} />
       </section>

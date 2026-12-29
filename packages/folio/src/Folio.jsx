@@ -2,7 +2,7 @@ import { lazy, Suspense } from 'react'
 import { BrowserRouter } from 'react-router-dom'
 import { installPointerFocus } from '@kolkrabbi/kol-framework/src/theme.js'
 import { setClient, setLibrary } from './client.js'
-import { setAccount, setPhonePlaces, setPlaces, setPrintConfig, setShelfPictures } from './features.js'
+import { setAccount, setHero, setPhonePlaces, setPlaces, setPrintConfig, setShelfPictures } from './features.js'
 
 installPointerFocus()
 
@@ -34,21 +34,23 @@ const Resume = lazy(() => import('./FolioResume.jsx'))
  *                          kol-print's PrintStudio props (Folio ships no studio's details)
  * @param {Array}  [places]  the bar at a phone's foot, under 768: `[{ icon, label, path }]`, kol-shell's PhoneLayout `places`; a shelf's
  *                          path is `/?shelf=<id>`. None, the library and the places of the switcher
- * @param {Array}  [shelfPictures]  addresses of pictures of a bookshelf; one of them stands in the front page's head, a new one each visit. None, no picture
+ * @param {Array}  [shelfPictures]  addresses of pictures of a bookshelf; one of them stands in the hero, a new one each visit. None, no picture
+ * @param {boolean} [hero=false]  the hero, a page that presents Folio: a headline, a picture and the featured books at `/landing`. Off, `/landing` opens Home
  * ponytail: its links are written from `/`, so inside a host router it must own the root; relative links when a host
  * needs it under its own routes. One client a page (client.js), and fixed storage keys.
  */
-export default function Folio({ client, library, base, workbox, dashboard, pages, account, print, places, shelfPictures }) {
+export default function Folio({ client, library, base, workbox, dashboard, pages, account, print, places, shelfPictures, hero = false }) {
   workbox ??= dashboard
   setPrintConfig(print)
   setAccount(account)
   setPhonePlaces(places)
   setShelfPictures(shelfPictures)
+  setHero(hero)
   setClient(client)
   setLibrary(library)
   setPlaces([
     ...(workbox ? [{ id: 'workbox', icon: 'layout-dashboard', label: 'Workbox', path: '/workbox', element: workbox }] : []),
-    ...(library?.SHELVES?.some((s) => s.id === 'resume') ? [{ id: 'resume', icon: 'book-open', label: 'Resume', path: '/resume', children: [{ path: '/resume', label: 'Source' }, { path: '/resume/library', label: 'Library' }, { path: '/resume/applications', label: 'Applications' }], element: <Suspense fallback={null}><Resume /></Suspense> }] : []),
+    ...(library?.SHELVES?.some((s) => s.id === 'resume') ? [{ id: 'resume', icon: 'briefcase', label: 'Resume', path: '/resume', children: [{ path: '/resume', label: 'Source' }, { path: '/resume/library', label: 'Library' }, { path: '/resume/applications', label: 'Applications' }], element: <Suspense fallback={null}><Resume /></Suspense> }] : []),
   ], pages, library?.SHELVES)
   const routes = <Suspense fallback={null}><Routes /></Suspense>
   return base ? <BrowserRouter basename={base}>{routes}</BrowserRouter> : routes

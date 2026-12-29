@@ -1,0 +1,7 @@
+@import "tailwindcss";
+@source "../../../packages/component/src";
+@source "../../../packages/framework/src";
+@source "../../../packages/shell/src";
+@source "../../../packages/icons/src";
+@import "@kolkrabbi/kol-theme";
+@import "@kolkrabbi/kol-framework/kol-framework.css" layer(components);

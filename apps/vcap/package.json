@@ -1,0 +1,32 @@
+{
+  "name": "vcap",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "vcap.kolkrabbi.io: the page of the vcap Chrome extension, the extension itself in extension/, and its options page. From kol-chrome-vcap, 2026-12-29. Never published.",
+  "scripts": {
+    "dev": "vite",
+    "build": "pnpm run zip && vite build",
+    "preview": "vite preview",
+    "options": "vite build --config vite.options.config.js",
+    "zip": "pnpm run options && node scripts/pack-extension.mjs"
+  },
+  "dependencies": {
+    "@kolkrabbi/kol-component": "workspace:*",
+    "@kolkrabbi/kol-framework": "workspace:*",
+    "@kolkrabbi/kol-icons": "workspace:*",
+    "@kolkrabbi/kol-shell": "workspace:*",
+    "@kolkrabbi/kol-theme": "workspace:*",
+    "@tailwindcss/vite": "^4.2.4",
+    "gsap": "^3.15.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-router-dom": "^7.18.1",
+    "tailwindcss": "^4.2.4"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.0.1",
+    "archiver": "^7.0.1",
+    "vite": "^8.0.10"
+  }
+}

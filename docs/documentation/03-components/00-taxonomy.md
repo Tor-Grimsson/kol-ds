@@ -3,7 +3,7 @@ title: Component taxonomy
 type: reference
 status: canonical
 created: 2026-07-15
-updated: 2026-12-28
+updated: 2026-12-29
 verified: 2026-07-04
 description: The tier, function and family axes
 aliases:
@@ -52,7 +52,7 @@ Components
 ├─ Atoms       one element            Button, Input, Tag
 ├─ Molecules   a small unit           ControlSlider, MenuRow, ButtonGroup
 ├─ Organisms   a region               Rail, Table, ContentFilters
-├─ Modules     a page frame or        AppShell, AppStudio, AppHub, SiteLayout,
+├─ Modules     a page frame or        AppClassic, SiteLayout,
 │              a page arrangement     hero, footer, CTA band
 └─ Utilities   no face of its own     Tooltip, AsciiCursor
 Apps           a whole tool           layouts, metric

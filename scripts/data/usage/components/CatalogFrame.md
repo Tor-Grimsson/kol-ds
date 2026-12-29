@@ -7,7 +7,7 @@
 - **Real-world usages found:** 6 across 5 files in 3 apps
 - **Weighted inbound:** 15★ across 5 edges: 5×3★
 - **Used in:** kol-chess, kol-fxr, kol-monitor
-- **Drawn by:** CatalogHome, DocsArticle, which reach kol-website
+- **Drawn by:** CatalogHome, DocsArticle, which reach kol-foundry, kol-website
 
 ## Who depends on this
 
@@ -48,7 +48,7 @@ From `kol-chess/src/screens/Games.jsx`:
 From `kol-monitor/src/pages/HomePage.jsx`:
 
 ```jsx
-<CatalogFrame sidebar={<HomeRail onSignIn={() => setSigning(true)} onWalkthrough={walkthrough ? () => setTouring(true) : undefined} />
+<CatalogFrame sidebar={<HomeRail onSignIn={sign.open} onWalkthrough={walkthrough ? () => setTouring(true) : undefined} />
 ```
 
 From `kol-fxr/src/editor/pages/Library.jsx`:

@@ -14,7 +14,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 3 | 1 | `kol-fxr/src/editor/phone/PhoneParts.jsx` |
+| 3 | 1 | `kol-fxr/src/editor/phone/WorkHead.jsx` |
 
 ## Import
 
@@ -24,7 +24,7 @@ import { PhoneHoldButton } from '@kolkrabbi/kol-shell'
 
 ## Real usage
 
-From `kol-fxr/src/editor/phone/PhoneParts.jsx`:
+From `kol-fxr/src/editor/phone/WorkHead.jsx`:
 
 ```jsx
 <PhoneHoldButton label="Roll" icon="dices" rows={getPhoneRoll().map((r, i) => ({ label: r.label, run: () => getPhoneRoll()?.[i]?.run() }))} />

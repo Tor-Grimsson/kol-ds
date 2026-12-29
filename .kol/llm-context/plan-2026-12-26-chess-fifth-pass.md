@@ -1,7 +1,7 @@
 # Plan — chess fifth pass: his review of 939 to 947
 
-**Raised:** 2026-12-26, his review of `_local/screenshots/939` to `947`. Points verbatim: at the foot, R1 to R9.
-**Status:** DRAFT. Nothing built. No TALK item.
+**Raised:** 2026-12-26, his review of `_local/trash/_media/screenshots/939` to `947`. Points verbatim: at the foot, R1 to R9.
+**Status:** BUILT 2026-12-26. Followed by `plan-2026-12-26-chess-phone-and-parts.md`.
 **Shape:** W › phase › list.
 **Follows:** `plan-2026-12-26-chess-fourth-pass.md`, whose 2.2 (the icons) closes here in W4. Its laws carry: one component set, theme is values only, nothing deleted (to `_local/retired/`), gates last and on his yes, nothing published until he has looked.
 **How a phase closes:** on its measurable acceptance line, on his server at 1440 by 900, dark. One look when the plan closes.
@@ -51,7 +51,7 @@ W1 to W6 are independent. The look is last.
 
 ### 4.1 — into the icon set, then the cells
 - His pick: `board-solid` (Moves), `bolt-solid` (Engine), `plus-circle-solid` (New game), and the solid forms for the rest: `star-solid` (Review), `compass-solid` (Explore), `info-solid` (How it picks).
-- The five new files go from `_local/tmp/526-chess-cell-icons/` into the icon set with their names registered. `list-solid` and `plus-square-solid` stay staged, unused.
+- The five new files go from `_local/retired/415-drawings-and-fixtures/526-chess-cell-icons/` into the icon set with their names registered. `list-solid` and `plus-square-solid` stay staged, unused.
 - Board and Play's cells take them.
 - **Closes when:** the six cells draw those six names; 0 outline icons in a cell; each new icon renders through `IconLoader` at 24.
 
@@ -79,13 +79,13 @@ One look, dark, 1440 by 900, each changed screen, differences listed against R1 
 
 ## Closing look, 2026-12-26
 
-Dark, 1440 by 900, his server. Pictures `_local/screenshots/948` to `953`.
+Dark, 1440 by 900, his server. Pictures `_local/trash/_media/screenshots/948` to `953`.
 
 - R1: avatar and clock box both rgb(40,40,40). Met.
 - R2: 0 gear beside the clock, 1 in the foot's row at its right end (1334, the row's right padding), on Board and Play. Met.
 - R3: lit row 942 to 1334, text at 950, panel's edge 1342: 8 each side, text on the heading's line. Met.
 - R4: unlit cells rgb(33,33,33) under a panel of rgb(40,40,40); the first section's line is not drawn. Met.
-- R5: six cells draw `board-solid`, `bolt-solid`, `star-solid`, `compass-solid`, `plus-circle-solid`, `info-solid`. Five new files are in the icon set with tags. `list-solid` and `plus-square-solid` stay in `_local/tmp/526-chess-cell-icons/`. The running server needed its icon files touched before it saw the new ones.
+- R5: six cells draw `board-solid`, `bolt-solid`, `star-solid`, `compass-solid`, `plus-circle-solid`, `info-solid`. Five new files are in the icon set with tags. `list-solid` and `plus-square-solid` stay in `_local/retired/415-drawings-and-fixtures/526-chess-cell-icons/`. The running server needed its icon files touched before it saw the new ones.
 - R6: the hovered row's radius is 8. Met. The rule is the list look's own (`.kol-table--list .kol-table-row`), so every list drawn with it rounds its lit row.
 - R7: "48% Win" starts 12 in, "48% Loss" ends 12 in. Met.
 - R9: 9 chapters under The bot, 9 under Insights, the other page a shut branch that goes to it. The lit chapter moved from the first to the last after a press on the eighth; a plain scroll was not measured apart from that.

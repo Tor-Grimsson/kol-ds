@@ -7,7 +7,7 @@
 - **Real-world usages found:** 6 across 6 files in 3 apps
 - **Weighted inbound:** 18★ across 6 edges: 6×3★
 - **Used in:** kol-branding, kol-chess, kol-fxr
-- **Drawn by:** AlertDialog, CategoryScreen, DetailsOverlay, EffectScreen, EntryScreen, LabeledControlSection, MediaLibrary, MediaLibraryProvider, ModalColorModes, ModalDialog, ModalProvider, QuickLookFrame and 5 more, which reach kol-foundry, kol-hq, kol-mirror, kol-monitor, kol-website
+- **Drawn by:** AlertDialog, CategoryScreen, DetailsOverlay, EffectScreen, EntryScreen, LabeledControlSection, MediaLibrary, MediaLibraryProvider, ModalColorModes, ModalDialog, ModalProvider, QuickLookFrame and 5 more, which reach kol-chrome-vcap, kol-foundry, kol-hq, kol-mirror, kol-monitor, kol-website
 
 ## Who depends on this
 

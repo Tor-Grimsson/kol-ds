@@ -14,8 +14,8 @@ import { RailMoreActions } from './RailSections.jsx'
 const Btn = ({ icon, label, pressed, onClick, ...rest }) => (
   <Tooltip label={label} triggerClassName="relative inline-flex shrink-0">
     {pressed === undefined
-      ? <Button iconOnly={icon} aria-label={label} iconSize={16} className="size-6! shrink-0" onClick={onClick} {...rest} />
-      : <Toggle icon={icon} label={label} pressed={pressed} onChange={onClick} iconSize={16} className="size-6! shrink-0" {...rest} />}
+      ? <Button iconOnly={icon} aria-label={label} iconSize={16} className="desk:size-6! shrink-0" onClick={onClick} {...rest} />
+      : <Toggle icon={icon} label={label} pressed={pressed} onChange={onClick} iconSize={16} className="desk:size-6! shrink-0" {...rest} />}
   </Tooltip>
 )
 
@@ -27,7 +27,7 @@ function Row({ before, label, value, unit, onChange, after, disabled = false, ..
       <fieldset disabled={disabled} className="m-0 min-w-0 flex-1 border-0 p-0">
         <Input stepper disabled={disabled} aria-label={label} value={`${value}${unit}`} onCommit={set} className="w-full" inputClassName="text-right" />
       </fieldset>
-      {after ?? <span className="size-6 shrink-0" />}
+      {after ?? <span className="size-6 shrink-0 mobile:size-8" />}
     </div>
   )
 }

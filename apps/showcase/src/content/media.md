@@ -32,4 +32,4 @@ It opens paused and never plays on its own. Press the video to play or pause it.
 
 Give it a `frame` and it plays in a Quick Look window. MediaViewer with `variant="window"` opens that window over a list of files, a picture, a video, a sound or a page, and steps through them.
 
-Every kind of file it can show, with a sample of each, is on [File types](/products/file-types).
+Every kind of file it can show, with a sample of each, is on [File types](/products/media#file-types).

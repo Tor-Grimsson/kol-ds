@@ -48,7 +48,7 @@ function NavRowGroup({ size, icon, label, count, href, linkComponent: Link = 'a'
       ) : (
         <div className="shell-rail-group">
           <Row as="div" size={size} icon={icon} label={name} count={count} {...press} className={fold ? 'cursor-pointer' : ''}
-            trailing={fold && <IconGlyph name="chevron-right" className={`kol-rail-chevron kol-motion-turn ${shown ? 'rotate-90' : ''}`} />} />
+            trailing={fold && <IconGlyph name="chevron-right" className={`kol-rail-chevron text-oq-64 kol-motion-turn ${shown ? 'rotate-90' : ''}`} />} />
         </div>
       )}
       {shown && children}

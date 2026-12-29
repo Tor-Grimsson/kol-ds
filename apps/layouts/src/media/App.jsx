@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { ModalProvider } from '@kolkrabbi/kol-component/molecules/Modal'
-import { AppHub, PageShell } from '@kolkrabbi/kol-shell'
+import { AppClassic, PageShell } from '@kolkrabbi/kol-shell'
 import { MEDIA_SETTINGS_BASE } from '@kolkrabbi/kol-component'
 import MediaLibrary from '@kolkrabbi/kol-component/organisms/MediaLibrary'
 import logomark from '@kolkrabbi/kol-identity/svg/kolkrabbi/kolkrabbi-logomark.svg?url'
@@ -44,7 +44,8 @@ function App() {
   const prefix = path.startsWith('/browse') ? path.slice('/browse'.length).replace(/^\//, '') : ''
 
   return (
-    <AppHub
+    <AppClassic
+      step="pages"
       app={{
         name: 'Media',
         subtitle: media.bucket.label,
@@ -78,6 +79,6 @@ function App() {
         />
         {tool.overlay}
       </PageShell>
-    </AppHub>
+    </AppClassic>
   )
 }

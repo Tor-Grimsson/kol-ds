@@ -60,6 +60,12 @@ function Sidebar({ activeRoute, onNavigate }) {
   )
 }
 
+const placesOf = ({ activeRoute }) => [
+  { id: 'menu', label: 'Menu', items: ROUTES.map((r) => ({ ...r, selected: r.id === activeRoute?.id })) },
+  ...(activeRoute?.id === 'icons' ? [{ id: 'groups', label: 'Groups', items: [{ id: 'all', label: 'All', path: '/icons', count: ICONS_ALL.length, selected: false }, ...ICON_GROUPS.map(({ id, label, count }) => ({ id, label, count, path: `/icons?group=${id}` }))] }] : []),
+  ...SECTIONS.flatMap((s) => Object.entries(s.groups).filter(([, names]) => names.length).map(([group, names]) => ({ id: s.id + group, label: group, items: names.map((name) => ({ id: name, label: name, path: hrefOf(s, name) })) }))),
+]
+
 /** The page's own headings, read off the page. */
 function useHeadings() {
   const { pathname } = useLocation()
@@ -104,6 +110,7 @@ export default function Shell() {
       routes={ROUTES}
       basePath="/"
       isActive={(href) => pathname === href || pathname.startsWith(`${href}/`)}
+      places={placesOf}
       renderSidebar={(at) => <Sidebar {...at} />}
       defaultTocContent={() => <PageRail />}
       searchItems={SEARCH}

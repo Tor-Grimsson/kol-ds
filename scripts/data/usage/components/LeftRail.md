@@ -3,10 +3,10 @@
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** organisms
 - **Family:** Core
-- **Tags:** `family/core` `used-by/kol-chess` `used-by/kol-fxr`
-- **Real-world usages found:** 6 across 6 files in 2 apps
-- **Weighted inbound:** 18★ across 6 edges: 6×3★
-- **Used in:** kol-chess, kol-fxr
+- **Tags:** `family/core` `used-by/kol-chess` `used-by/kol-foundry` `used-by/kol-fxr`
+- **Real-world usages found:** 7 across 7 files in 3 apps
+- **Weighted inbound:** 21★ across 7 edges: 7×3★
+- **Used in:** kol-chess, kol-foundry, kol-fxr
 - **Drawn by:** DatabaseScreen, DatabaseWindow, DocsArticle, which reach kol-monitor, kol-website
 
 ## Who depends on this
@@ -18,6 +18,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 3 | 1 | `kol-chess/src/screens/Analysis.jsx` |
 | 3 | 1 | `kol-chess/src/screens/Play.jsx` |
 | 3 | 1 | `kol-chess/src/screens/Stats.jsx` |
+| 3 | 1 | `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx` |
 | 3 | 1 | `kol-fxr/src/editor/pages/Editor.jsx` |
 | 3 | 1 | `kol-fxr/src/editor/pages/Labs.jsx` |
 | 3 | 1 | `kol-fxr/src/editor/pages/Morph.jsx` |
@@ -40,6 +41,13 @@ From `kol-chess/src/screens/Play.jsx`:
         place={inGame ? (control.base !== null ? control.id : 'Unlimited') : 'Pick an opponent'}
         sections={[]}
       />
+```
+
+From `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx`:
+
+```jsx
+<LeftRail place={saveStatus?.label ?? viewLabel} sections={[...(inEditor ? glyphSections : [letterSection])].filter(Boolean)}
+      file={<Menu items={projectItems} trigger={({ props }) => <MenuTrigger chevron {...props} className="-ml-2" data-project-menu>{project.name}</MenuTrigger>} />
 ```
 
 From `kol-fxr/src/editor/pages/Editor.jsx`:
@@ -76,10 +84,4 @@ From `kol-fxr/src/editor/pages/Labs.jsx`:
       onAddPage={() => addPage()}
       layers={useLayerRows()}
       list={<LayersList iconFor={iconFor} />
-```
-
-From `kol-fxr/src/editor/pages/Morph.jsx`:
-
-```jsx
-<LeftRail variant="labs" rows={rows} onPick={(r) => r.run?.()} />
 ```

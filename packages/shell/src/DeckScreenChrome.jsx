@@ -14,7 +14,7 @@ export const DECK_SWITCHER_TOOLS = [
   { value: 'shapes', icon: 'square', label: 'Shapes', shortcut: '⇧R' },
   { value: 'inserts', icon: 'plus-square', label: 'Inserts', shortcut: '⇧I' },
 ]
-const RAIL_ZOOM_LIT = 'font-sans bg-transparent hover:bg-ui-field [&_.kol-dd-field-caret]:text-surface-on-primary aria-expanded:bg-(--kol-ui-selected) aria-expanded:text-(--kol-ui-selected-ink) aria-expanded:[&_.kol-dd-field-caret]:text-(--kol-ui-selected-ink)'
+const RAIL_ZOOM_LIT = 'font-sans bg-transparent hover:bg-ui-field [&_.kol-dd-field-caret]:text-surface-on-primary'
 const same = (n) => n
 
 function NotesBlock({ width, height, resize, value, onChange, onFocus, onBlur }) {

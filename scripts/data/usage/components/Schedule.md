@@ -3,10 +3,19 @@
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** organisms
 - **Family:** none
-- **Tags:** 
-- **Real-world usages found:** 0 across 0 files in 0 apps
-- **Weighted inbound:** 0★ across 0 edges
-- **Used in:** none (no consumer usage found)
+- **Tags:** `used-by/kol-hq` `used-by/kol-website`
+- **Real-world usages found:** 2 across 2 files in 2 apps
+- **Weighted inbound:** 6★ across 2 edges: 2×3★
+- **Used in:** kol-hq, kol-website
+
+## Who depends on this
+
+Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is removed; a 3★ dependent loses one element.
+
+| ★ | uses | file |
+|---|---|---|
+| 3 | 1 | `kol-hq/apps/folio-hq/src/dashboard/Dashboard.jsx` |
+| 3 | 1 | `kol-website/apps/record/src/components/DashboardCalendar.jsx` |
 
 ## Import
 
@@ -14,4 +23,16 @@
 import { Schedule } from '@kolkrabbi/kol-component'
 ```
 
-_No consumer usage mined yet: component is published but unused across the scanned apps._
+## Real usage
+
+From `kol-hq/apps/folio-hq/src/dashboard/Dashboard.jsx`:
+
+```jsx
+<Schedule date={shown} onDate={setDate} events={calendar.events} />
+```
+
+From `kol-website/apps/record/src/components/DashboardCalendar.jsx`:
+
+```jsx
+<Schedule events={events} />
+```

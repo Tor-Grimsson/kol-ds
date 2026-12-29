@@ -26,7 +26,7 @@ related:
 | `toggleTerminal`, `runInTerminal` | `@kolkrabbi/kol-terminal` | Opening it, and running a line, from code |
 | `TerminalHome` | `@kolkrabbi/kol-terminal` | The screen it opens on |
 | `@kolkrabbi/kol-terminal/core` | `@kolkrabbi/kol-terminal` | The shell alone, plain JS |
-| `TerminalWindow` | `@kolkrabbi/kol-terminal` | A program running on a page, in a window with stop, run and three sizes; `frameless`, the program alone in the box it is put in |
+| `TerminalWindow` | `@kolkrabbi/kol-terminal` | A program running on a page, in a window with stop, run and three sizes; `fill`, the window as large as its box, its sizes the letters'; `frameless`, the program alone in the box it is put in |
 | `run` | `@kolkrabbi/kol-terminal/run` | The same program in a real terminal, Node only |
 | `screen`, `fit`, `parseFrame` | `@kolkrabbi/kol-terminal/screen` | What a program draws with, plain JS |
 
@@ -69,11 +69,12 @@ const clock = {
 
 | Rule | Why |
 |---|---|
-| The terminal opens as a window | A rail opens at 380 at most, and the terminal needs more room (2026-12-26). An app that wants it to slide in from the right moves the same window there with `className`; the code is on the showcase's Terminal page |
+| The terminal opens as a window | A rail opens at 380 at most, and the terminal needs more room (2026-12-26). An app that wants it at the right edge passes `variant="slide-in"`: 36rem wide, the screen's height, a line at its left only |
 | One `TerminalRail` per page, near the root | It is mounted once |
 | Esc ends one thing at a time, innermost first: the editor, a question, the running program, a history search, an open app. With none of those it closes the terminal | His word 2026-12-29: "esc also should always close popovers". `overlay` and `inline` have no close of their own and stay with their host |
 | A program takes the mouse in the terminal only with `mouse: true` | A terminal that gives up its mouse needs Shift to select text |
 | `TerminalWindow` takes keys only once it is clicked, and Ctrl+] gives them back | The page keeps its own keys, and Esc and Tab stay the program's |
+| On the `banner` home the word stands in the middle and the key hints at the foot, over the prompt. What a command prints comes under the hints and takes the word's room first | His word 2026-12-29 |
 | `frameless` keeps a program that asks to quit running | It has no Run to start it again |
 | A program cleans up in `stop` | Stop, a new size of page and leaving it all end there |
 | The core imports nothing outside itself | It runs in node, a worker or a test |

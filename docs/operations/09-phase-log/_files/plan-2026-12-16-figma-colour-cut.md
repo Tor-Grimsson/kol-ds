@@ -29,7 +29,7 @@
 ## W1: Record and map
 
 ### 1.1: The map: ✅ built 2026-12-16
-- Save every colour variable's name, id, values per mode and code name to `_local/retired/237-figma-colours/variables.json`, with the 72 colour styles. INDEX row.
+- Save every colour variable's name, id, values per mode and code name to `_local/trash/237-figma-colours/variables.json`, with the 72 colour styles. INDEX row.
 - Count the layers, styles and variables that read the 32 dropped names.
 - Write `map.json` beside it: each name that leaves, and the variable its readers move to, taken from `docs/operations/01-release/04-retirements.md` and the code's own rule for that part.
 - **Acceptance:** 412 variables and 72 styles on file; every leaving name that has a reader has a target; a name the code gives no target for is listed, not guessed.

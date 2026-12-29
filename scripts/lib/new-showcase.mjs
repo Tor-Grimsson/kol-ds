@@ -149,7 +149,7 @@ export const OFF_SHOWCASE = {
     'a phone app\'s own screen part; the phone apps draw it, PhoneRail shows the phone\'s rail'),
   ...off('RailHint RailNav',
     'a member of a part on the showcase (Menu, Rail) that none of its examples uses yet'),
-  ...off('RailSlotProvider Slot ConstructionScale MediaLibraryProvider AppItemMenuProvider TagModeProvider WorkViewProvider CursorProvider RouteLoader',
+  ...off('MastheadContext NavHiddenContext SettingsToggleContext RailSlotProvider Slot ConstructionScale MediaLibraryProvider AppItemMenuProvider TagModeProvider WorkViewProvider CursorProvider RouteLoader',
     'a context, provider, loader or slot: draws nothing of its own'),
   ...off(`DashMetricCard DashStackedBarCard DashChartCard RankedList
     DetailsOverlay DeltaBadge Behaviours TaskCard
@@ -173,10 +173,10 @@ export const OFF_SHOWCASE = {
   'kol-hardware: the instrument rack, its frames and modules; the Analog page shows its panel controls, the rest comes with the tools'),
   ...off('Notes', 'kol-notes: the notes tool; it reads its own client, so the app draws it'),
   ...off(` RailTop RightRailTop RailPillRight
-    ReaderPage DocsArticle DocsRail DocsCards DocsTopRail DocsSearchField DocsHome DocsCopyPage DemoBar HomePhone
+    ReaderPage DocsArticle DocsPlaces DocsRail DocsSearch DocsCards DocsTopRail DocsSearchField DocsHome DocsSite DocsCopyPage DemoBar HomePhone
     ScreenActivity ScreenMirror ScreenSearch ScreenFile DeckScreenChrome FloatActionMenu
     PageBleed PageDocked WalkthroughPanel CatalogFile CatalogLibrary
-    CatalogPage SettingsShortcuts AppHub AccountForm SignInPage HubSettings HubDev AppStudio StudioCreate
+    CatalogPage SettingsShortcuts AccountForm SignInPage HubSettings HubDev StudioCreate
     StudioCreateAction StudioDetail`,
   'kol-shell: an app\'s own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them'),
   ...off(`DocumentationReader

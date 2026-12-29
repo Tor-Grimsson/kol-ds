@@ -1,3 +1,17 @@
 [
-  "MobileAnnouncementCard"
+  "MobileAnnouncementCard",
+  "square-dashed",
+  "board",
+  "chess-pawn-solid",
+  "grid-solid",
+  "columns-solid",
+  "file-nav",
+  "file-nav-solid",
+  "folder-nav",
+  "folder-nav-solid",
+  "home-nav",
+  "home-nav-solid",
+  "home-solid",
+  "panels-top-left-solid",
+  "users-solid"
 ]

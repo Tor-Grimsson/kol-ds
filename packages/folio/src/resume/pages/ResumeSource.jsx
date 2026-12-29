@@ -11,7 +11,7 @@ export default function ResumeSource({ titled = true }) {
   const nodes = kitSections(lang)
 
   return (
-    <div className={`kol-resume-source p-8 md:p-12 max-w-5xl${titled ? '' : ' mobile:px-(--kol-phone-margin) mobile:pt-4'}`} data-type-free={titled ? undefined : true}>
+    <div className={`kol-resume-source px-8 py-8 md:py-12 max-w-5xl${titled ? '' : ' mobile:px-(--kol-phone-margin) mobile:pt-4'}`} data-type-free={titled ? undefined : true}>
       <header className="mb-10 flex flex-wrap items-end justify-between gap-6">
         <div>
           {titled && <p className="kol-helper-12 text-meta uppercase mb-2">Resume</p>}

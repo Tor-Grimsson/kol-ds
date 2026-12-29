@@ -21,7 +21,7 @@ related:
 
 | Phase | What was done | Measured |
 |---|---|---|
-| W1 | Parity read of icons, variables and parts, code against Figma (`_local/tmp/148-figma-follows/gap.json`) | Editor 197 = 197, Interface 484 against 486, Signal 178 against 120, External 69 = 69; 841 variables compared |
+| W1 | Parity read of icons, variables and parts, code against Figma (`_local/trash/412-figma-work/148-figma-follows/gap.json`) | Editor 197 = 197, Interface 484 against 486, Signal 178 against 120, External 69 = 69; 841 variables compared |
 | W2 | Interface file and folder solid sets (3057:37428, 3057:37440); Signal's 58 alias cells to `_trash`; five palette variables, `menu/row-gap`, 49 code syntaxes | Signal 120 = code; 869 variables, 0 value diffs |
 | W3 | Retired-app names out (Specimen sections, BrandBook frame 1714:54851, seven Modules captions); `files row` out of markdown-page/document | 0 retired-app names outside `_trash`; 0 unlinked |
 | A | Mark slots: ContentCardRecord 3063:9376, RailSwitcher 3064:14525 with RailSwitcher/row 3064:14524, PortalFooter 3064:14560; rail/line, card/line, card/cover; MenuRow 273:323 `icon` true/false, 18 instances migrated; three menu code syntaxes | MenuRow 81 variants, 0 overlaps; 10 menu variables with no CSS name listed in `a4-menu-vars.md` |

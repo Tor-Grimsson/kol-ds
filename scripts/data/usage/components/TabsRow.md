@@ -5,10 +5,10 @@
 - **Family:** Editor
 - **Tags:** `family/editor` `used-by/kol-branding` `used-by/kol-chess` `used-by/kol-fxr` `used-by/kol-mirror` `used-by/kol-monitor` `used-by/kol-website`
 - **Origin:** `kol-fxr/src/editor/shell/windows/WindowFrame.jsx#L11-L40`
-- **Real-world usages found:** 40 across 29 files in 6 apps
-- **Weighted inbound:** 90★ across 29 edges: 3×4★ · 26×3★
+- **Real-world usages found:** 39 across 28 files in 6 apps
+- **Weighted inbound:** 87★ across 28 edges: 3×4★ · 25×3★
 - **Used in:** kol-branding, kol-chess, kol-fxr, kol-mirror, kol-monitor, kol-website
-- **Drawn by:** CatalogLibrary, CatalogSearch, ChartHead, CommandOverlay, DeckScreenChrome, DeckSections, DocsCopyPage, DocsHome, DocsSearchField, DocsTopRail, DocumentHeader, EditorRightRail and 41 more, which reach kol-foundry, kol-hq
+- **Drawn by:** CatalogLibrary, CatalogSearch, ChartHead, CommandOverlay, DeckScreenChrome, DeckSections, DocsCopyPage, DocsHome, DocsSearchField, DocsSite, DocsTopRail, DocumentHeader and 43 more, which reach kol-foundry, kol-hq
 
 ## Who depends on this
 
@@ -28,7 +28,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 3 | 1 | `kol-branding/apps/lab/src/IconBrowser.jsx` |
 | 3 | 1 | `kol-branding/packages/kol-styleguide/src/LayoutType.jsx` |
 | 3 | 1 | `kol-branding/packages/kol-styleguide/src/lab/ModalLab.jsx` |
-| … | | _17 more_ |
+| … | | _16 more_ |
 
 ## Import
 

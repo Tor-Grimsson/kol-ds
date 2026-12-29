@@ -9,7 +9,8 @@ import { installPointerFocus } from '@kolkrabbi/kol-framework'
  * `useStyle(fallback)` reads the saved word (or `fallback`, the app's own default: folio's is `kolbox`), stamps it on
  * mount and on every change, and returns `[style, setStyle]`. The settings window's Style row writes through it.
  * Since plan 4.1 (2026-12-17) KOL draws kolbox with no attribute; the word `default` (saved or passed) is today's
- * old default and is stamped as `classic`.
+ * old default and is stamped as `classic`. With nothing saved and no fallback, an app whose own `<html>` says
+ * `data-theme-variant="kolbox"` keeps it.
  */
 export const STYLE_KEY = 'kol-style'
 export const STYLE_OPTIONS = [{ value: 'default', label: 'Classic' }, { value: 'kolbox', label: 'Kolbox' }]
@@ -67,7 +68,8 @@ function appChoice(key, unset, apply) {
   return { read, reset, use }
 }
 
-const style = appChoice(STYLE_KEY, 'default', applyStyle)
+const written = typeof document === 'undefined' ? null : document.documentElement.getAttribute('data-theme-variant')
+const style = appChoice(STYLE_KEY, written === 'kolbox' ? 'kolbox' : 'default', applyStyle)
 const colors = appChoice(COLORS_KEY, 'style', applyColors)
 
 export const readStyle = style.read

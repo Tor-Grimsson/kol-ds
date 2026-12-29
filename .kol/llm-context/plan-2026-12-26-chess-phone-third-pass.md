@@ -219,6 +219,6 @@ One cause: I showed what the check passed.
 - Acceptance numbers: Games rows 60, 4 pills, 1 search field; Statistics 5 tabs, table rows 46, 0 desk menus; Database rows 46, first column at left 0 after a sideways scroll, 0 desk-only cards; Settings 9 rows at 45, every control's right edge at 412, 0 dropdown buttons, captions in capitals; Insights and The bot 0 desk menus.
 - Departures from this plan, decided while building: Statistics has 5 tabs (Overview, Results, Activity, Openings, Opponents), not one per desk section; the kol-chess parts have no showcase page, as every kol-chess part (the showcase does not depend on kol-chess); `board-solid` became an alias of `dither-checker`, its file in `_local/retired/372-board-solid-icon/`.
 - The difference list is in `docs/documentation/10-products/05-chess/04-phone-measures.md` under Differences. Four rows are calls made while building, not in Decided differences above: the Board's title, the clock's digits, the app's own time controls, the window's grip.
-- Pictures: `_local/screenshots/988` to `1000`. The second pass's are in `_local/tmp/535-chess-phone-second-pass-pictures/`.
+- Pictures: `_local/trash/_media/screenshots/988` to `1000`. The second pass's are in `_local/trash/_media/535-chess-phone-second-pass-pictures/`.
 - His words on 2026-12-26, "make agent do the tickets and publish, monitor is waiting for them", lifted "nothing published before he has looked". The publish is held only by `figma/sync-verdicts.json`.
 

@@ -3,10 +3,10 @@
 - **Package:** `@kolkrabbi/kol-shell`
 - **Category:** flat
 - **Family:** Editor
-- **Tags:** `family/editor` `used-by/kol-chess` `used-by/kol-fxr` `used-by/kol-monitor`
-- **Real-world usages found:** 8 across 6 files in 3 apps
-- **Weighted inbound:** 18★ across 6 edges: 6×3★
-- **Used in:** kol-chess, kol-fxr, kol-monitor
+- **Tags:** `family/editor` `used-by/kol-chess` `used-by/kol-foundry` `used-by/kol-fxr` `used-by/kol-monitor`
+- **Real-world usages found:** 9 across 7 files in 4 apps
+- **Weighted inbound:** 21★ across 7 edges: 7×3★
+- **Used in:** kol-chess, kol-foundry, kol-fxr, kol-monitor
 - **Drawn by:** DocsArticle, which reach kol-website
 
 ## Who depends on this
@@ -19,6 +19,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 3 | 2 | `kol-monitor/src/pages/HomePage.jsx` |
 | 3 | 1 | `kol-chess/src/screens/Games.jsx` |
 | 3 | 1 | `kol-chess/src/screens/Home.jsx` |
+| 3 | 1 | `kol-foundry/tg-tools/kol-typelab/src/pages/Home.jsx` |
 | 3 | 1 | `kol-fxr/src/editor/pages/Home.jsx` |
 | 3 | 1 | `kol-monitor/src/pages/LibraryPage.jsx` |
 
@@ -29,6 +30,15 @@ import { BrowserTopBar } from '@kolkrabbi/kol-shell'
 ```
 
 ## Real usage
+
+From `kol-foundry/tg-tools/kol-typelab/src/pages/Home.jsx`:
+
+```jsx
+<BrowserTopBar crumbs={['typelab', TITLE[section]]} actions={(
+      <Menu align="end" minWidth={220} items={createItems} trigger={({ props }) => (
+        <Button variant="accent" size="md" iconLeft="plus" iconRight="chevron-down" {...props} data-create>Create</Button>
+      )} />
+```
 
 From `kol-fxr/src/editor/pages/Home.jsx`:
 
@@ -43,7 +53,7 @@ From `kol-monitor/src/pages/HomePage.jsx`:
 
 ```jsx
 <BrowserTopBar nav={nav(navigate)} crumbs={[view === 'recent' ? 'Recents' : 'Saved']}
-          actions={!start && home.actions.map((a) => <Button key={a.id} size="md" radius={phone ? undefined : 'full'} onClick={a.onClick} data-create-pill={a.id}>{a.label}</Button>)} />
+          actions={home.actions.map((a) => <Button key={a.id} size="md" radius="full" onClick={a.onClick} data-create-pill={a.id}>{a.label}</Button>)} />
 ```
 
 From `kol-chess/src/screens/Games.jsx`:
@@ -65,10 +75,4 @@ From `kol-fxr/src/editor/pages/Library.jsx`:
 <BrowserTopBar
         crumbs={['Library', ...(slug != null ? [file?.name ?? 'File not found'] : [])]}
       />
-```
-
-From `kol-monitor/src/pages/HomePage.jsx`:
-
-```jsx
-<BrowserTopBar nav={nav(navigate)} crumbs={['Search results']} />
 ```

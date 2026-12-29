@@ -3,11 +3,11 @@
 - **Package:** `@kolkrabbi/kol-folio`
 - **Category:** flat
 - **Family:** Reader
-- **Tags:** `family/reader` `used-by/kol-website`
+- **Tags:** `family/reader` `used-by/kol-hq` `used-by/kol-website`
 - **Origin:** `kol-website/apps/record/src/App.jsx (ResumeProvider, /resume routes)`
-- **Real-world usages found:** 1 across 1 files in 1 apps
-- **Weighted inbound:** 3★ across 1 edges: 1×3★
-- **Used in:** kol-website
+- **Real-world usages found:** 2 across 2 files in 2 apps
+- **Weighted inbound:** 6★ across 2 edges: 2×3★
+- **Used in:** kol-hq, kol-website
 
 ## Who depends on this
 
@@ -15,6 +15,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
+| 3 | 1 | `kol-hq/apps/folio-hq/src/App.jsx` |
 | 3 | 1 | `kol-website/apps/record/src/app.jsx` |
 
 ## Import
@@ -24,6 +25,12 @@ import { Folio } from '@kolkrabbi/kol-folio'
 ```
 
 ## Real usage
+
+From `kol-hq/apps/folio-hq/src/App.jsx`:
+
+```jsx
+<Folio client={client} library={library} pages={PAGES} account={{ name: 'Kolkrabbi', initial: 'K' }} />
+```
 
 From `kol-website/apps/record/src/app.jsx`:
 

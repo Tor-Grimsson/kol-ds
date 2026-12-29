@@ -1,5 +1,16 @@
 # @kolkrabbi/kol-print
 
+## 0.3.0: 2026-12-29
+
+- CHANGE OF LOOK: `PrintStudio` stands in the Chassis: a 240 left rail, the pages on `A4Canvas`, and a sample text when it is given none.
+- Letter and Invoice (new) beside Document. `flow(src, meta, studio, { layout })`.
+- Logo, side, font, margins and one colour, kept in the browser. `pageOf`, `FONTS`, `MARGINS`, `LAYOUTS` and `sheetsDocument` (new).
+- Text is edited on the page. The logo is pressed to swap, move or take away.
+- `PrintStudio` takes `layout` and `onChange`.
+- A space between a word and a mark, or between two marked words, is no longer lost.
+- A text with no title of its own takes its first heading as its name, not Untitled.
+- Needs kol-component 0.474.0.
+
 ## 0.2.3: 2026-12-21
 
 - PrintStudio's Layout picker is MenuDropdown (Dropdown is its old name).

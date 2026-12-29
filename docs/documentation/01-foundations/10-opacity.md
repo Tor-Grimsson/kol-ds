@@ -3,7 +3,7 @@ title: Opacity
 type: reference
 status: canonical
 created: 2026-09-03
-updated: 2026-12-06
+updated: 2026-12-29
 verified: 2026-09-03
 description: Every ink ladder, and which to use
 aliases:
@@ -110,7 +110,7 @@ ruling 2026-09-03: *"makes sense to me they are the same no?"*).
 | `Modal` (prompt / confirm) | `.kol-overlay-scrim` | kol-component (was a raw `rgba(0,0,0,0.5)` until 2026-09-03) |
 | shortcuts sheet, touch notice | `.kol-overlay-scrim` | kol-shell `ShortcutsOverlay`, `TouchDeviceOverlay` (were an 8 % inverse wash + blur until 2026-09-03) |
 | workshop shortcuts sheet | `.kol-overlay-scrim` | kol-workshop `ShellLayout` (was `bg-fg-48`) |
-| rail-as-drawer | `.kol-shell-drawer-scrim` | kol-shell `AppShell` |
+| rail-as-drawer | `.kol-shell-drawer-scrim` | kol-shell `AppClassic` |
 
 `.kol-overlay-scrim` was a raw `#000` at 60 % until 2026-09-03 (a literal in a
 token system, and 60 is not a ladder stop) so the same gesture dimmed to 60 in

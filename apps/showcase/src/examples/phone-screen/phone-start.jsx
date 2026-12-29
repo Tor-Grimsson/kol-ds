@@ -22,7 +22,7 @@ export default function Example() {
         </PhoneStack>
         <PhoneSection title="Recent" count={3} more="View all" onMore={() => {}}>
           <PhoneStrip>
-            {['Reading', 'Writing', 'Drawing'].map((name) => <div key={name} className="flex size-28 shrink-0 items-end rounded-(--kol-phone-ctl-radius) bg-surface-secondary p-3 text-(length:--kol-phone-text-2) leading-(--kol-phone-text-2-lh) [font-weight:var(--kol-phone-weight-strong)]">{name}</div>)}
+            {['Reading', 'Writing', 'Drawing'].map((name) => <div key={name} className="flex size-28 shrink-0 items-end rounded-(--kol-radius-8) bg-surface-secondary p-3 text-(length:--kol-phone-text-2) leading-(--kol-phone-text-2-lh) [font-weight:var(--kol-phone-weight-strong)]">{name}</div>)}
           </PhoneStrip>
         </PhoneSection>
         {picking && (

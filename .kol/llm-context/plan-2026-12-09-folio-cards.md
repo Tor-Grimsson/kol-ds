@@ -97,7 +97,7 @@ Two parsers stand behind the two renderers: folio's is GFM (react-markdown, `rem
 - A script runs every vault chapter through both and counts, per kind, what folio draws that KOL's does not (candidates: nested lists, task lists, strikethrough, raw HTML, autolinks, a media link in a list, indented passages, tables with alignment).
 - Output: `_local/tmp/NNN-reader-differences/`, one row per kind with its count and three example chapters.
 - Acceptance: every chapter parsed by both with 0 thrown errors; every difference kind has a number. The list decides 5.2's scope; a kind with 0 chapters is dropped.
-- **Measured** (`_local/tmp/189-reader-differences/differences.md`): 200 chapters, 0 thrown. kol-markdown loses media links (44 chapters), heading 5 (39) and 6 (12), bare urls (29), nested lists (27), blocks inside a list item (13), task items (12), hard breaks (5), raw HTML (4), strikethrough (2). It keeps fences with and without a language, tables with alignment, images, quotes.
+- **Measured** (`_local/retired/411-fxr-forks-staged/189-reader-differences/differences.md`): 200 chapters, 0 thrown. kol-markdown loses media links (44 chapters), heading 5 (39) and 6 (12), bare urls (29), nested lists (27), blocks inside a list item (13), task items (12), hard breaks (5), raw HTML (4), strikethrough (2). It keeps fences with and without a language, tables with alignment, images, quotes.
 - **Ruling (agent):** kol-markdown is the research dialect's line parser; the vault is GFM. The shared body parses with GFM and draws KOL's blocks; kol-markdown is not rebuilt into a second GFM parser.
 
 ### 5.2 — KOL ships the reader's body: GFM in, KOL's blocks out — ✅ built 2026-12-09

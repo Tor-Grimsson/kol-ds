@@ -1,5 +1,12 @@
 # @kolkrabbi/kol-terminal
 
+## 0.11.0: 2026-12-29
+
+- `TerminalRail` takes `variant="slide-in"`: at the right edge, 36rem wide, the screen's height, a line at its left only.
+- `TerminalWindow` takes `fill`: as large as its box, with no line round it. S, M and L are then letters of 11, 13 and 16.
+- CHANGE OF LOOK: the floating window has a corner of 12.
+- CHANGE OF LOOK: the `banner` home has the word in the middle and the key hints at the foot.
+
 ## 0.10.0: 2026-12-29
 
 - `TerminalWindow` takes `frameless`: the program alone, filling the box it is put in.

@@ -15,7 +15,7 @@
 
 ## W1 — Finish Figma's colours
 
-His words: "I just need th primary on primary the fg -scales oq scales etc etc ... I dont need any niceh shit". About 110 colours are still there: `_local/tmp/320-figma-parts/unmatched-colours.md`.
+His words: "I just need th primary on primary the fg -scales oq scales etc etc ... I dont need any niceh shit". About 110 colours are still there: `_local/retired/412-figma-work/320-figma-parts/unmatched-colours.md`.
 
 ### 1.1 — The kept set, widened — ruled 2026-12-21
 - His pick, all four: the whole oq scale (01 to 96), ui-field and field-strong, the focus ring, the two accent tints. Everything else of the ~110 is cut.

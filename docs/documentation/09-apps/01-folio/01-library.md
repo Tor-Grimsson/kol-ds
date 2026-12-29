@@ -31,7 +31,7 @@ Folio's Home: every book, by shelf or place, and the results of a search.
 
 ## Address
 
-`/` is the front, his design ([[10-design-reference|Design reference]]): the Watercooler head, then The Library and its four sections. `/?shelf=<id>`, `/?shelf=<id>&sub=<id>`, `/?place=reading`, `/?place=starred`, and any search (`/?q=bingo&in=work`). `/library` lands on `/`.
+`/` is the front, his design ([[10-design-reference|Design reference]]): The Library and its four sections, in the page's own theme. `/?shelf=<id>`, `/?shelf=<id>&sub=<id>`, `/?place=reading`, `/?place=starred`, and any search (`/?q=bingo&in=work`). `/library` lands on `/`.
 
 ## Regions
 
@@ -46,7 +46,7 @@ The frame's own rules are on [[../../04-compositions/29-chassis|Chassis]].
 
 ## Host
 
-`library` (`BOOKS`, `DOCS`, `SHELVES`, `SUBSHELVES`, `findDoc`, `tagsOfBook`, `fmtDate`) and `client`. `account` draws the chip at the foot. `shelfPictures`, a list of addresses, puts a picture of a bookshelf in the front page's head; without it there is none.
+`library` (`BOOKS`, `DOCS`, `SHELVES`, `SUBSHELVES`, `findDoc`, `tagsOfBook`, `fmtDate`) and `client`. `account` draws the chip at the foot. `shelfPictures`, a list of addresses, is the picture in the hero ([[02-landing|Landing]]); Home draws none.
 
 ## Parts
 
@@ -71,7 +71,7 @@ Home is a list page, "Library", with search and More (Settings, the host's accou
 | Shelves | All books, Starred, then each shelf with its count |
 | Pages | the places the bar at the foot has no room for |
 
-The front page's head, the table and its filters stay on the desk. A shelf is its name, a field that searches it, and one row a book: cover, title, date. The filters, the sort and the order are behind one press. Search is a full page, and its results are the same rows.
+The table and its filters stay on the desk. A shelf is its name, a field that searches it, and one row a book: cover, title, date. The filters, the sort and the order are behind one press. Search is a full page, and its results are the same rows.
 
 The bar at the foot takes the host's `places`, `[{ icon, label, path }]`, a shelf's path `/?shelf=<id>`. Without them it is the library and the switcher's places.
 

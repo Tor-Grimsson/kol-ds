@@ -7,7 +7,7 @@
 - **Real-world usages found:** 2 across 2 files in 1 apps
 - **Weighted inbound:** 6★ across 2 edges: 2×3★
 - **Used in:** kol-fxr
-- **Drawn by:** ColorInputRow, FieldPair, KineticPanel, PickerColor, PickerFill, RailAct, RailAlignment, RailAppearance, RailDim, RailHeadSplit, RailHeaderActions, RailLayout and 6 more, which reach kol-branding, kol-chess, kol-mirror, kol-monitor
+- **Drawn by:** ColorInputRow, FieldPair, KineticPanel, PickerColor, PickerFill, RailAct, RailAlignment, RailAppearance, RailDim, RailHeadSplit, RailHeaderActions, RailLayout and 6 more, which reach kol-branding, kol-chess, kol-foundry, kol-mirror, kol-monitor
 
 ## Who depends on this
 
@@ -37,5 +37,5 @@ From `kol-fxr/src/editor/ui/DropdownStepper.jsx`:
 
 ```jsx
 <InputGroup size={size} className={className}>
-      <Button variant={variant} size={size} iconOnly="chevron-left" aria-label={prevLabel} onClick={() => onStep?.(-1)} />
+      <Button variant={side} size={size} iconOnly="chevron-left" aria-label={prevLabel} onClick={() => onStep?.(-1)} />
 ```

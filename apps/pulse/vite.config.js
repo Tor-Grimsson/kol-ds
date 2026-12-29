@@ -1,5 +1,6 @@
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
+import { headApp } from '@kolkrabbi/kol-framework/vite'
 import { defineConfig } from 'vite'
 
 // The root public/ holds the showcase's robots.txt and sitemap.xml; this site is one page and says its own.
@@ -14,7 +15,7 @@ const ownRobots = {
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), tailwindcss(), ownRobots],
+  plugins: [headApp({ name: 'pulse', icon: '/pulse' }), react(), tailwindcss(), ownRobots],
   publicDir: '../../public',
   resolve: {
     dedupe: ['react', 'react-dom'],

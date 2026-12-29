@@ -296,13 +296,13 @@
 .kol-dash-wall[data-dim] .kol-dash-wall-grid { filter: brightness(0.6); }
 .kol-dash-wall :where(h1, h2, h3, p, ul, ol, li) { margin: 0; padding: 0; list-style: none; }
 .kol-dash-wall-grid {
-  --u: min(calc(100cqw / 160), calc(100cqh / 90));
+  --u: min(calc(100cqw / 160), calc(100cqh / 90), max(7px, calc((100cqh - 290px) / 67)));
   --hair: max(1px, calc(var(--u) * 0.1));
-  height: 100%;
+  min-height: 100%;
   padding: calc(var(--u) * 4);
   display: grid;
   gap: calc(var(--u) * 4) calc(var(--u) * 5);
-  grid-template: minmax(0, 1fr) auto / calc(var(--u) * 38) minmax(0, 1fr) calc(var(--u) * 40);
+  grid-template: minmax(min-content, 1fr) auto / calc(var(--u) * 38) minmax(0, 1fr) calc(var(--u) * 40);
   font: 400 calc(var(--u) * 1.5) / 1.35 var(--kol-font-family-sans);
 }
 .kol-dash-wall-grid section { min-width: 0; min-height: 0; }
@@ -348,7 +348,7 @@
   left: calc(var(--u) * 5);
   right: 0;
   min-height: 24px;
-  background: var(--kol-surface-secondary);
+  background: var(--kol-ui-field);
   border-left: calc(var(--u) * 0.35) solid var(--kol-accent-primary);
   overflow: hidden;
   font-size: calc(var(--u) * 1.7);
@@ -396,14 +396,14 @@
 .kol-dash-wall-big strong { font: 500 calc(var(--u) * 7) / 0.85 var(--kol-font-family-sans-narrow); }
 .kol-dash-wall-app {
   display: grid;
-  grid-template-columns: calc(var(--u) * 9) 1fr calc(var(--u) * 4) calc(var(--u) * 6);
+  grid-template-columns: calc(var(--u) * 9) 1fr calc(var(--u) * 4) max(52px, calc(var(--u) * 6));
   align-items: center;
   gap: var(--u);
   padding: calc(var(--u) * 0.55) 0;
   font-size: calc(var(--u) * 1.6);
 }
 .kol-dash-wall-app u { display: block; height: var(--u); background: var(--kol-accent-primary); border-radius: 0 calc(var(--u) * 0.25) calc(var(--u) * 0.25) 0; min-width: var(--hair); }
-.kol-dash-wall-app span:nth-child(n + 3) { text-align: right; }
+.kol-dash-wall-app span:nth-child(n + 3) { text-align: right; white-space: nowrap; }
 .kol-dash-wall-dep {
   display: grid;
   grid-template-columns: 1fr auto calc(var(--u) * 7);
@@ -435,18 +435,6 @@
 .kol-dash-wall-proj s u { display: block; height: 100%; background: var(--kol-fg-80); }
 .kol-dash-wall-signin { display: flex; flex-direction: column; align-items: flex-start; gap: var(--u); font-size: calc(var(--u) * 1.6); }
 
-.kol-dash-wall-nav {
-  position: absolute;
-  right: 16px;
-  bottom: 8px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  opacity: 0;
-}
-.kol-dash-wall:not([data-pointer="hidden"]):hover .kol-dash-wall-nav,
-.kol-dash-wall-nav:focus-within { opacity: 1; }
-.kol-dash-wall-status { font-size: 13px; color: var(--kol-fg-body); }
 .kol-dash-wall-undo {
   position: absolute;
   left: 50%;
@@ -463,3 +451,15 @@
 @media (max-width: 900px) {
   .kol-dash-wall { container-type: inline-size; height: auto; flex: none; overflow: visible; }
 }
+
+/* @deprecated 2026-12-29 → nothing */
+.kol-dash-wall-nav {
+  position: absolute;
+  right: 16px;
+  bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+/* @deprecated 2026-12-29 → nothing */
+.kol-dash-wall-status { font-size: 13px; color: var(--kol-fg-body); }

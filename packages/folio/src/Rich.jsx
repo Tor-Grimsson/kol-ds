@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { Button, CanvasRuler, MenuDropdown, Input, LabeledControl, LabeledControlSection, ModalShell, PickerFill, Stepper as KolStepper, Toggle, TreeRow } from '@kolkrabbi/kol-component'
+import { A4, A4Page, Button, CanvasRuler, MenuDropdown, Input, LabeledControl, LabeledControlSection, ModalShell, PickerFill, Stepper as KolStepper, Toggle, TreeRow } from '@kolkrabbi/kol-component'
 import { useSettings } from './settings.js'
 import { drawingOf, imageOf, inkDrawings } from './drawing.js'
 import GOOGLE from './google-fonts.json'
@@ -235,16 +235,8 @@ function RulerSpan({ at, frame, virtual, l, r, onDrag }) {
 
 const VIEWS = [['wrap', 'Wrap'], ['one', 'One up'], ['two', 'Two up']]
 const BLOCKS = [['p', 'Body'], ['h1', 'Heading 1'], ['h2', 'Heading 2'], ['h3', 'Heading 3'], ['h4', 'Heading 4']]
-const PAGE = 794
+const PAGE = A4.width
 const SHEETS = 24
-const HALF = `calc(50% - ${SHEETS / 2}px)`
-const sheetLines = (t) => ({
-  backgroundImage: Array(8).fill('linear-gradient(var(--kol-ui-line), var(--kol-ui-line))').join(', '),
-  backgroundRepeat: 'no-repeat',
-  backgroundSize: [`${HALF} ${t}px`, `${HALF} ${t}px`, `${t}px 100%`, `${t}px 100%`, `${HALF} ${t}px`, `${HALF} ${t}px`, `${t}px 100%`, `${t}px 100%`].join(', '),
-  backgroundPosition: ['0 0', '0 100%', '0 0', `calc(50% - ${SHEETS / 2}px - ${t}px) 0`, '100% 0', '100% 100%', `calc(50% + ${SHEETS / 2}px) 0`, '100% 0'].join(', '),
-})
-
 const PLACES = [
   ['inline', 'In line', {}],
   ['left', 'Left, text wraps', { float: 'left', margin: '4px 16px 8px 0' }],
@@ -417,7 +409,7 @@ export default function Rich({ source, sheet, onSheet, onInput, find, repl, matc
     const own = (n) => `${before.trim() ? '\n' : ''}${lorem(n)}${after.trim() ? '\n' : ''}`
     if (kind === 'paragraph' || view === 'wrap') { run('insertText', own(kind === 'paragraph' ? LOREM_PARAGRAPH : LOREM_WRAP)); return }
     const box = page.current.getBoundingClientRect()
-    const foot = box.top + (1123 - parseFloat(getComputedStyle(page.current).paddingBottom)) * scale
+    const foot = box.top + (A4.height - parseFloat(getComputedStyle(page.current).paddingBottom)) * scale
     const caretAt = () => { const c = getSelection().getRangeAt(0); const rect = c.getClientRects()[0] ?? c.getBoundingClientRect(); return rect.height ? rect : blockOf(page.current, c.startContainer)?.getBoundingClientRect() ?? rect }
     const sheet = (x) => (view === 'two' ? Math.floor((x - box.left) / (box.width / 2)) : 0)
     const on = sheet(caretAt().left)
@@ -525,9 +517,7 @@ export default function Rich({ source, sheet, onSheet, onInput, find, repl, matc
     <Nav onClick={() => setDialog('fonts')}>Fonts…</Nav>
   </>
 
-  const pageClass = view === 'wrap' ? 'min-h-full w-full'
-    : view === 'one' ? 'mx-auto min-h-[1123px] border border-ui-line'
-      : 'mx-auto h-[1123px] [column-count:2] [column-fill:auto]'
+  const pageClass = view === 'two' ? 'flex-none [column-count:2] [column-fill:auto]' : 'flex-1'
   const pageWidth = view === 'wrap' ? undefined : view === 'one' ? PAGE : PAGE * 2 + SHEETS
   const scale = mobile ? 1 : fit && pageWidth ? Math.min(1, (room - 48) / pageWidth) : zoom / 100
   const pct = Math.round(scale * 100)
@@ -544,10 +534,10 @@ export default function Rich({ source, sheet, onSheet, onInput, find, repl, matc
     const measure = () => {
       const c = canvas.current?.getBoundingClientRect(), p = page.current?.getBoundingClientRect()
       if (!c || !p) return
-      const x0 = p.left - c.left + (view === 'one' ? Math.max(1, 1 / scale) * scale : 0)
+      const x0 = p.left - c.left
       const next = view === 'two'
         ? [0, 1].map((i) => { const w = PAGE * scale, lead = 12; return { at: { left: x0 + i * (PAGE + SHEETS) * scale - lead, width: w + lead }, frame: { left: lead, width: w }, virtual: PAGE, l: lead + ml * scale, r: lead + w - mr * scale } })
-        : [{ left: x0 + ml * scale, width: Math.max(0, p.width - (ml + mr) * scale - 2 * (x0 - p.left + c.left)) }].map((f) => ({ at: { left: 0, right: 0 }, frame: f, virtual: f.width / scale, l: f.left, r: f.left + f.width }))
+        : [{ left: x0 + ml * scale, width: Math.max(0, p.width - (ml + mr) * scale) }].map((f) => ({ at: { left: 0, right: 0 }, frame: f, virtual: f.width / scale, l: f.left, r: f.left + f.width }))
       setGeo((g) => (JSON.stringify(g) === JSON.stringify(next) ? g : next))
     }
     measure()
@@ -570,11 +560,18 @@ export default function Rich({ source, sheet, onSheet, onInput, find, repl, matc
   const surface = (
     <div ref={canvas} className="flex min-h-0 flex-1 flex-col overflow-hidden">
       {!hidden.ruler && <PageRuler spans={geo} onDrag={dragMargin} />}
-      <div ref={(el) => { scroller.current = el; if (scrollerRef) scrollerRef.current = el }} {...ground} className={`min-h-0 flex-1 overflow-auto bg-surface-primary text-surface-on-primary ${mobile ? 'overscroll-contain' : 'p-6'}`}>
+      <div ref={(el) => { scroller.current = el; if (scrollerRef) scrollerRef.current = el }} {...(view === 'wrap' ? ground : {})} className={`flex min-h-0 flex-1 flex-col overflow-auto text-surface-on-primary ${view === 'wrap' ? 'bg-surface-primary' : 'bg-(--kol-ui-canvas)'} ${mobile ? 'overscroll-contain' : 'p-6'}`}>
+        <div {...ground} className={`relative flex shrink-0 flex-col ${view === 'wrap' ? 'w-full grow' : 'mx-auto'}`} style={{ ...ground.style, zoom: scale, width: pageWidth, minHeight: view === 'wrap' ? undefined : A4.height }}>
+        {view !== 'wrap' && (
+          <div aria-hidden className="absolute inset-0 flex gap-6">
+            {(view === 'two' ? [0, 1] : [0]).map((i) => <A4Page key={i} as="div" grow margin={0} paper="var(--kol-surface-primary)" style={{ height: '100%' }} />)}
+          </div>
+        )}
         <div ref={page} contentEditable suppressContentEditableWarning spellCheck aria-label="Document" role="textbox" aria-multiline
           onInput={changed} onKeyDown={onKey} onBlur={changed} onClick={pick}
-          style={{ zoom: scale, width: pageWidth, paddingLeft: ml, paddingRight: mr, paddingTop: mt, paddingBottom: mb, ...(view === 'two' ? { ...sheetLines(Math.max(1, 1 / scale)), columnGap: mr + SHEETS + ml } : view === 'one' ? { borderWidth: Math.max(1, 1 / scale) } : {}) }}
-          className={`rich-page kol-folio-write flow-root bg-surface-primary text-surface-on-primary caret-surface-on-primary outline-none [&_a]:text-surface-on-primary [&_a]:underline [&_blockquote]:border-l-2 [&_blockquote]:border-ui-line [&_blockquote]:pl-4 [&_hr]:my-4 [&_hr]:border-ui-line [&_img]:max-w-full [&_ol]:pl-6 [&_ul]:pl-6 ${pageClass}`} />
+          style={{ paddingLeft: ml, paddingRight: mr, paddingTop: mt, paddingBottom: mb, ...(view === 'two' && { height: A4.height, columnGap: mr + SHEETS + ml }) }}
+          className={`rich-page kol-folio-write relative flow-root text-surface-on-primary caret-surface-on-primary outline-none [&_a]:text-surface-on-primary [&_a]:underline [&_blockquote]:border-l-2 [&_blockquote]:border-ui-line [&_blockquote]:pl-4 [&_hr]:my-4 [&_hr]:border-ui-line [&_img]:max-w-full [&_ol]:pl-6 [&_ul]:pl-6 ${pageClass}`} />
+        </div>
       </div>
       {shown && <ImageFrame img={shown} scale={scale} within={scroller} onWide={(w) => { setWide(shown, w); redraw((n) => n + 1) }} onDone={changed} />}
     </div>

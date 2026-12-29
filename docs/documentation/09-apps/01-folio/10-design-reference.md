@@ -33,8 +33,8 @@ Each part below carries its `data-part` name in the code. `pnpm validate:folio-p
 |---|---|---|
 | The front | `/` | 01 to 05 |
 | The reference desk | `/`, section 04 | 03 |
-| The ebook reader | a book of two or more chapters | 06 to 08 |
-| The article reader | a document of one chapter | 09 |
+| The ebook reader | a book of two or more chapters, or any text with the switch on Ebook | 06 to 08 |
+| The article reader | a document of one chapter, or any text with the switch on Article | 09 |
 
 ## Regions
 
@@ -45,32 +45,30 @@ Each part below carries its `data-part` name in the code. `pnpm validate:folio-p
 ![[../_assets/folio/reference/01-front-the-library-head.png]]
 ![[../_assets/folio/reference/02-front-all-documents.png]]
 
+The Watercooler head left Home on his word, 2026-12-29 (second round). It is the hero now, off by default: [[02-landing|Landing]].
+
 | # | Part | `data-part` |
 |---|---|---|
-| 1 | The head: "WATERCOOLER", "Library of tortoro" | `front-watercooler` |
-| 2 | The pile, his drawing of books | `front-pile` |
-| 3 | "Library of Internal behaviour, workplace etiquette & watercooler romance" | `front-line` |
-| 4 | "Featured stories", the jackets with title, shelf and year, previous and next | `front-featured` |
-| 5 | "KOLKRABBI" and "THE STUDIO'S DOCUMENTS" | `library-eyebrow` |
-| 6 | "The Library" | `library-title` |
-| 7 | "Every document the studio keeps, shelved by what it is." | `library-intro` |
-| 8 | The spine chart, one bar a shelf | `library-spines` |
-| 9 | The count and "documents & counting" | `library-count` |
-| 10 | "Search by title or call number" | `library-search` |
-| 11 | "All languages" | `library-languages` |
-| 12 | "All origins" | `library-origins` |
-| 13 | The shelf tabs with their counts, "All documents" first | `library-shelves` |
-| 14 | "Shelved by call number." | `library-shelved` |
-| 15 | 01 "Pick up where you left off", "drafts in progress" | `section-continue` |
-| 16 | A book in progress: jacket, shelf and code, title, language and date, "Continue reading" | `continue-card` |
-| 17 | 02 "Fresh on the shelf", "The newest by date", six jackets with title, shelf and code, date and language | `section-fresh` |
-| 18 | Its pager: "01 / 08", previous and next | `fresh-pager` |
-| 19 | 03 "All documents", "titles, in call-number order" | `section-all` |
-| 20 | The table: "Title", "Call number", "Class", "Origin", "Original", in call-number order, 20 a page | `all-table` |
-| 21 | Original reads "PDF" or "TEXT ONLY" | `all-original` |
-| 22 | "Showing 1-20 of", "Previous", the page numbers, "Next" | `all-pages` |
-| 23 | 04 "Reference desk" (section 2 below) | `section-desk` |
-| 24 | The foot: "Kolkrabbi" and "The Library", "SHELVED BY WHAT IT IS" | `library-foot` |
+| 1 | "KOLKRABBI" and "THE STUDIO'S DOCUMENTS" | `library-eyebrow` |
+| 2 | "The Library" | `library-title` |
+| 3 | "Every document the studio keeps, shelved by what it is." | `library-intro` |
+| 4 | The spine chart, one bar a shelf | `library-spines` |
+| 5 | The count and "documents & counting" | `library-count` |
+| 6 | "Search by title or call number" | `library-search` |
+| 7 | "All languages" | `library-languages` |
+| 8 | "All origins" | `library-origins` |
+| 9 | The shelf tabs with their counts, "All documents" first | `library-shelves` |
+| 10 | "Shelved by call number." | `library-shelved` |
+| 11 | 01 "Pick up where you left off", "drafts in progress" | `section-continue` |
+| 12 | A book in progress: jacket, shelf and code, title, language and date, "Continue reading" | `continue-card` |
+| 13 | 02 "Fresh on the shelf", "The newest by date", six jackets with title, shelf and code, date and language | `section-fresh` |
+| 14 | Its pager: "01 / 08", previous and next | `fresh-pager` |
+| 15 | 03 "All documents", "titles, in call-number order" | `section-all` |
+| 16 | The table: "Title", "Call number", "Class", "Origin", "Original", in call-number order, 20 a page | `all-table` |
+| 17 | Original reads "PDF" or "TEXT ONLY" | `all-original` |
+| 18 | "Showing 1-20 of", "Previous", the page numbers, "Next" | `all-pages` |
+| 19 | 04 "Reference desk" (section 2 below) | `section-desk` |
+| 20 | The foot: "Kolkrabbi" and "The Library", "SHELVED BY WHAT IT IS" | `library-foot` |
 
 ### 2. The reference desk
 

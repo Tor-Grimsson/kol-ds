@@ -63,14 +63,13 @@ function SignIn({ onSignIn }) {
  * @param {(kind, next, prev) => void}  onMove    a task's `lane`, an event's `date`, a project's `index`
  * @param {(kind, item) => void}        onRemove  called once the ten seconds to undo are over
  * @param {(kind, next, prev) => void}  onToggle  a task's `done`
- * @param {Array<{value, label}>} pages  the pages behind the wall; `onPage(value)`
- * @param {{label: string}} status  the save state
+ * @param {Array<{value, label}>} pages  the pages the keys 1 to 9 open, through `onPage(value)`; the bar that shows them is the app's
  * @param {boolean}  [wallMode]  controlled wall mode, the host's word; `onWallMode(on)`
  * @param {Date|string} [now]    the clock; unset, the wall keeps its own
  */
 export default function DashboardWall({
   lanes = [], working = 'doing', done = 'done', events = [], pulse, projects = [], late = {}, signedOut = [], onSignIn,
-  onAdd, onEdit, onMove, onRemove, onToggle, pages = [], onPage, status, wallMode, onWallMode, now: at, className = '',
+  onAdd, onEdit, onMove, onRemove, onToggle, pages = [], onPage, wallMode, onWallMode, now: at, className = '',
 }) {
   const ref = useRef(null)
   const now = useClock(at)
@@ -426,12 +425,6 @@ export default function DashboardWall({
         </div>
       </div>
 
-      {(pages.length > 0 || status?.label) && (
-        <nav className="kol-dash-wall-nav" aria-label="Dashboard pages">
-          {status?.label && <span className="kol-dash-wall-status">{status.label}</span>}
-          {pages.map((p, i) => <Button key={p.value} variant="outline" onClick={() => onPage?.(p.value)}>{`${p.label} (${i + 1})`}</Button>)}
-        </nav>
-      )}
       {lastUndo && (
         <div className="kol-dash-wall-undo">
           <Toast message={`Removed ${titleOf(lastUndo.kind, lastUndo.item)}`} action="Undo" onAction={undo} />

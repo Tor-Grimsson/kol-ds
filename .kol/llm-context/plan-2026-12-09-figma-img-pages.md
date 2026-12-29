@@ -1,7 +1,7 @@
 # Plan — Figma: img-* pages, the best view of each app as a picture
 
 **Raised:** 2026-12-09, him: "my idea … look at img-* pages. those pages will structure the optimal screens from each view. dont aim from whats already in the other pages, rather pick the best view that represents xyz. and I think also docs? or?" Earlier, same day (handoff 13:15): "we will make pages for everything but using screenshots, so we can map out what is needed. that way it can be done quickly and we can view what exist".
-**Status:** BUILT — 2026-12-09, on his "go" for the whole plan (3.1's layout built without a separate ruling). 13 pages, 102 screens: library img-media, img-folio, img-workshop, img-docs; kol-fxr img-home, img-editor, img-labs, img-monitor, img-write, img-type, img-phone, and the new 08 Deck › img-deck, 09 Docs › img-docs. Renders `_local/screenshots/095` to `107`. Open: his look at the renders; kol-folio 0.3.3 waits on his publish.
+**Status:** BUILT — 2026-12-09, on his "go" for the whole plan (3.1's layout built without a separate ruling). 13 pages, 102 screens: library img-media, img-folio, img-workshop, img-docs; kol-fxr img-home, img-editor, img-labs, img-monitor, img-write, img-type, img-phone, and the new 08 Deck › img-deck, 09 Docs › img-docs. Renders `_local/trash/_media/screenshots/001-before-888/095` to `107`. Open: his look at the renders; kol-folio 0.3.3 waits on his publish.
 **Shape:** W › phase › list.
 **Laws carried:** KOL Figma LAW and PAGE-SETUP (`~/.claude/skills/kol-figma/`), read before the first write; nothing deleted, out goes to `_stash` (retired) or `_trash` (drafts); one Figma worker at a time; he sees a picture before anything is called done; the existing Media, Folio and Workshop pages are not the source and are not touched. Library: `❖ library--kol-ds-ui` `n48kE2bJtrFjl7wxst30xH`, section UI Views.
 **How a phase closes:** measurable acceptance line first, then a render of the Figma page in `_local/screenshots/` that he looks at.
@@ -22,7 +22,7 @@
 
 ### 2.1 — Screenshots from the live apps
 - Private headless Chrome (`playwright` from kol-ds-ui's node_modules, `channel: 'chrome'`) at 2x, against the apps he has running or their live URLs; no server started for him.
-- One PNG per pick, skin and size: `_local/tmp/199-img-pages/<app>/<view>--<skin>--<width>.png`.
+- One PNG per pick, skin and size: `_local/retired/412-figma-work/199-img-pages/<app>/<view>--<skin>--<width>.png`.
 - Acceptance: the file count equals picks × 2 skins × 2 sizes, less the named phone gaps; every PNG is its full width (2880 or 780 px).
 - **✅ 2026-12-09:** media 18, folio 16, workshop 16, docs 4, fxr 48. Found on the way: kol-folio 0.3.2's writer threw `Button is not defined` (`packages/folio/src/EditorChrome.jsx` had no import); fixed, bumped to 0.3.3.
 
@@ -39,7 +39,7 @@
 
 ## W4 — kol-fxr, the same system
 
-Raised 2026-12-09, him: "then also we do the same in fxr - same system. -img pages for the views … plus whatever else happened last session?" File: `◇ kol-fxr--fxr` `uaSKxmR49yOgWg9c3fTwpi`, section Screens (01 Home and Library to 07 Phone). Same layout as ruled in 3.1, same capture as 2.1, pictures in `_local/tmp/199-img-pages/fxr/`.
+Raised 2026-12-09, him: "then also we do the same in fxr - same system. -img pages for the views … plus whatever else happened last session?" File: `◇ kol-fxr--fxr` `uaSKxmR49yOgWg9c3fTwpi`, section Screens (01 Home and Library to 07 Phone). Same layout as ruled in 3.1, same capture as 2.1, pictures in `_local/trash/_media/199-img-pages/fxr/`.
 
 ### 4.1 — fxr's picks — TALK
 - One `img-*` page under each Screens page, as the library's: `img-home`, `img-editor`, `img-labs`, `img-monitor`, `img-write`, `img-type`, `img-phone`.

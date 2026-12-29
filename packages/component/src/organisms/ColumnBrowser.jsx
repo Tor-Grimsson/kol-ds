@@ -12,7 +12,6 @@ import { kindOf as dsKindOf, KIND_LABEL as DS_KIND_LABEL } from '../utilities/me
 import { ResizableHandle } from '../molecules/Resizable.jsx'
 import useMobile from '../hooks/useMobile.js'
 import useMarquee from '../hooks/useMarquee.js'
-import { GRAB_COLUMN } from '../utilities/motion.js'
 
 const defaultKindOf = dsKindOf
 const DEFAULT_KIND_LABEL = DS_KIND_LABEL
@@ -242,9 +241,8 @@ const PREVIEW_W = 320
  * individual column width drag" · "that should be a set in ds"): a strip along
  * the browser's bottom edge (`row-resize`) and one on each column's right edge
  * (`col-resize`, the border already there is the visual: the strip is the hit
- * area). Each strip carries the estate's GRAB PILL: hidden at rest, woken by
- * pointer PROXIMITY (`useGrabEdge`, the rail's hook) and travelling along the
- * line to meet the cursor. Pointer events with `setPointerCapture`, no library;
+ * area). Each strip carries the rails' grip, small and fixed at the middle of
+ * the line, shown on hover, focus and drag. Pointer events with `setPointerCapture`, no library;
  * native CSS `resize:` was rejected.
  *
  * The app-owned bits are SEAMS with working defaults: `urlOf(o)` (the preview

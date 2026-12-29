@@ -26,7 +26,7 @@ export default function NavGroup({ label, icon, size = 'sm', count, selected = f
   const [own, setOwn] = useState(defaultOpen)
   const shown = open ?? own
   const toggle = () => { if (open === undefined) setOwn(!shown); onOpenChange?.(!shown) }
-  const arrow = <IconGlyph name={shown ? 'chevron-down' : 'chevron-right'} className="kol-rail-chevron" />
+  const arrow = <IconGlyph name={shown ? 'chevron-down' : 'chevron-right'} className="kol-rail-chevron text-oq-64" />
   return (
     <div className="ml-[calc(var(--kol-rail-row-out,0px)*-1)] w-[calc(100%+var(--kol-rail-row-out,0px)+var(--kol-rail-row-out-end,0px))] min-w-0 shrink-0" data-nav-group>
       <div className="[--kol-rail-row-out:0px] [--kol-rail-row-out-end:0px]">

@@ -114,7 +114,13 @@ export const BOOKS = [
   ...VAULT.rows.map((r) => shelve(r, 'vault')),
 ].sort((a, b) => a.sortKey.localeCompare(b.sortKey))
 
-export const REFERENCE = FOUNDER.rows.filter((r) => r.id.startsWith('registry/'))
+const entry = (e) => `- **${e.endYear ? `${e.year} to ${e.endYear}` : e.year ?? ''}** ${e.title}${e.org ? `, ${e.org}` : ''}`
+const timelineCard = (source) => {
+  const timeline = client().read('timeline')
+  const kinds = client().read('timeline-kinds').map((k) => [k, timeline.filter((e) => e.kind === k.key).sort((a, b) => (b.year ?? 0) - (a.year ?? 0))]).filter(([, es]) => es.length)
+  return `${source.trim()}\n\nEvery entry of the records, newest first by kind.\n\n${kinds.map(([k, es]) => `## ${k.label}\n\n${es.map(entry).join('\n')}`).join('\n\n')}\n`
+}
+export const REFERENCE = FOUNDER.rows.filter((r) => r.id.startsWith('registry/')).map((r) => (r.id === 'registry/04-timeline' ? { ...r, source: timelineCard(r.source) } : r))
 
 export const LIBRARIES = { documents: DOCUMENTS, founder: FOUNDER, business: BUSINESS, vault: VAULT, resume: RESUME, ...Object.fromEntries(TOOLS) }
 

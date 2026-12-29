@@ -19,13 +19,16 @@ const LINE = 18 / 13
  * `frameless` is the program alone, filling the box it is put in: no head, no sizes, no line round it. With no Run to press
  * again, a program that asks to quit stays on.
  *
+ * `fill` keeps the head and takes the whole box, with no line round it: S, M and L are then the size of the letters.
+ *
  * @param {object}   program             `{ title, about, keys, start({ cols, rows, draw, exit }) }`; make it outside the component or in a `useMemo`, a new object starts again
- * @param {'s'|'m'|'l'} [size='m']       the size it opens at: more columns and rows, the letters the same
+ * @param {'s'|'m'|'l'} [size='m']       the size it opens at: more columns and rows, the letters the same; with `fill`, larger letters
  * @param {boolean}  [frameless=false]   the program alone, as wide and as high as its box
+ * @param {boolean}  [fill=false]        as wide and as high as its box, the head kept
  * @param {string}   [theme='kol']       one of `THEMES`
  * @param {string}   [className]         extra classes on the window
  */
-export function TerminalWindow({ program, size: first = 'm', frameless = false, theme = DEFAULT_THEME, className = '' }) {
+export function TerminalWindow({ program, size: first = 'm', frameless = false, fill = false, theme = DEFAULT_THEME, className = '' }) {
   const hint = useId()
   const stage = useRef(null)
   const canvas = useRef(null)
@@ -56,7 +59,7 @@ export function TerminalWindow({ program, size: first = 'm', frameless = false, 
     const px = parseFloat(fontSize) * dpr
     ctx.font = `400 ${px}px ${fontFamily}`
     const w = Math.max(1, Math.round(ctx.measureText('0').width)), h = Math.round(Math.round(parseFloat(fontSize) * LINE) * dpr)
-    const cols = Math.max(20, Math.floor((box.clientWidth * dpr) / w)), rows = frameless ? Math.max(4, Math.floor((box.clientHeight * dpr) / h)) : ROWS[size]
+    const cols = Math.max(20, Math.floor((box.clientWidth * dpr) / w)), rows = frameless || fill ? Math.max(4, Math.floor((box.clientHeight * dpr) / h)) : ROWS[size]
     const was = grid.current
     grid.current = { cols, rows, w, h, line: Math.max(1, Math.round(dpr)), size: px, family: fontFamily }
     if (cv.width !== cols * w || cv.height !== rows * h) {
@@ -67,7 +70,7 @@ export function TerminalWindow({ program, size: first = 'm', frameless = false, 
     }
     if (was && (was.cols !== cols || was.rows !== rows)) app.current?.resize?.(cols, rows)
     redraw()
-  }, [size, frameless, redraw])
+  }, [size, frameless, fill, redraw])
 
   useLayoutEffect(() => {
     measure()
@@ -131,7 +134,7 @@ export function TerminalWindow({ program, size: first = 'm', frameless = false, 
   const running = state === 'running'
 
   return (
-    <section className={`kol-terminal kol-terminal-window ${className}`.trim()} data-variant="window" data-frameless={frameless} data-open="true" data-size={size} data-held={held} data-terminal-theme={theme} aria-label={`${program.title}, running in a terminal`}>
+    <section className={`kol-terminal kol-terminal-window ${className}`.trim()} data-variant="window" data-frameless={frameless} data-fill={fill} data-open="true" data-size={size} data-held={held} data-terminal-theme={theme} aria-label={`${program.title}, running in a terminal`}>
       {!frameless && <header className="kol-terminal-head">
         <p className="kol-terminal-window-name">
           <b>{program.title}</b>

@@ -1,17 +1,30 @@
-import { useSearchParams } from 'react-router-dom'
+import { useLocation, useSearchParams } from 'react-router-dom'
 import PrintStudio from '@kolkrabbi/kol-print/studio'
 import { findDoc } from './shelf.js'
 import { printConfig } from './features.js'
+import { FolioPlacePhone } from './FolioPhone.jsx'
+import { useNarrow } from './Shell.jsx'
 
+let kept = null
+
+/**
+ * Print: a text as A4 pages: what the writer sent (`state.text`), the document in `?doc=`, or a sample. What was changed
+ * here is kept while the app is open, so a turned tablet or a look at another page loses nothing.
+ */
 export default function Print() {
   const [params] = useSearchParams()
+  const { state, key } = useLocation()
+  const narrow = useNarrow()
   const [collection, ...rest] = (params.get('doc') ?? '').split('/')
   const doc = collection ? findDoc(collection, rest.join('/')) : null
-  const { studio = {}, logoSvg, logoPngUrl, meta, templates } = printConfig()
-  return (
-    <div className="h-full overflow-auto mobile:h-auto mobile:overflow-visible mobile:[&_[data-print-preview]]:h-[760px] mobile:[&_[data-print-preview]]:w-[calc(100%/0.7)] mobile:[&_[data-print-preview]]:flex-none mobile:[&_[data-print-preview]]:origin-top-left mobile:[&_[data-print-preview]]:scale-70 mobile:[&_[data-print-preview]]:-mb-[228px]" data-folio-print>
-      <PrintStudio key={doc?.key ?? 'blank'} studio={studio} logoSvg={logoSvg} logoPngUrl={logoPngUrl} meta={meta}
-        templates={templates} markdown={doc?.source} />
-    </div>
+  const { studio, logoSvg, logoPngUrl, meta, templates } = printConfig()
+  const id = state?.text ? key : doc?.key ?? 'blank'
+  const source = state?.text ?? doc?.source
+  const last = kept?.id === id && kept.source === source ? kept : null
+  const page = (
+    <PrintStudio key={id} layout={last?.layout} onChange={(all) => { kept = { id, source, ...all } }} studio={studio} logoSvg={logoSvg} logoPngUrl={logoPngUrl} meta={last?.meta ?? (state?.title ? { ...meta, title: state.title } : meta)}
+      templates={templates} markdown={last?.markdown ?? source} />
   )
+  if (narrow) return <FolioPlacePhone place={{ label: 'Print' }} trail={[]}>{page}</FolioPlacePhone>
+  return <div className="h-full" data-folio-print>{page}</div>
 }

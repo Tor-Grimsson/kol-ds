@@ -8,7 +8,7 @@ import FolioLibrary from './FolioLibrary.jsx'
 import { Frame } from './Chrome.jsx'
 import FolioBrowser from './Browser.jsx'
 import { FolioHomePhone, FolioPlacePhone } from './FolioPhone.jsx'
-import { routedPlaces, trailOf } from './features.js'
+import { hasHero, routedPlaces, trailOf } from './features.js'
 import Shell, { useIsDocument, useNarrow } from './Shell.jsx'
 
 const Sheet = lazy(() => import('./FolioSheet.jsx'))
@@ -72,7 +72,7 @@ export default function FolioRoutes() {
       {places.some((p) => p.id === 'resume') && <Route path="/sheet/*" element={<Suspense fallback={null}><Sheet /></Suspense>} />}
       <Route element={<Shell />}>
         <Route path="/" element={<Home />} />
-        <Route path="/landing" element={<FolioFront />} />
+        <Route path="/landing" element={hasHero() ? <FolioFront /> : <ToRoot />} />
         <Route path="/library" element={<ToRoot />} />
         {places.map((p) => <Route key={p.path} path={`${p.path}/*`} element={<PlacePage place={p} />} />)}
         {places.some((p) => p.id === 'workbox') && !places.some((p) => p.path === '/dashboard') && <Route path="/dashboard/*" element={<ToWorkbox />} />}

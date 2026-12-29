@@ -133,7 +133,7 @@ A colour set of an app's own: [[../01-foundations/01-tokens|Tokens]], Colour set
 | Timeline | On it | Not needed: nothing in time | Not needed: the move list is the time | Not needed: nothing in time | Not needed: a patch runs, it has no length |
 | Search | On it | On it | On it | Comes with Folio | On it |
 | Windows | On it | On it | On it | Comes with Folio | On it |
-| Docs | Its own docs page, which `ReaderPage` was lifted from | No Docs slot: its reader draws documents on `ReaderPage` | On it: one Docs slot | Comes with Folio | Not needed: no written pages |
+| Docs | Not in the Chassis: its `/docs` is `DocsSite` | No Docs slot: its reader draws documents on `ReaderPage` | On it: one Docs slot | Comes with Folio | Not needed: no written pages |
 | Main menu | On it | On it: the mark's, with the writer's own menus in it; on Home the title's | On it | Comes with Folio | On it |
 | Phone | On it | Partly: [[../10-products/02-chassis/04-phone\|what is missing]] | On it: a bottom bar of four places and More, and a phone form of Board and Play | Comes with Folio | Partly: a bottom bar; the working screens have no phone form |
 

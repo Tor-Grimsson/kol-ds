@@ -53,6 +53,18 @@ const resolve = ({ name, heading, embed }) => (embed ? PICTURES[name] : PAGES[na
 
 A name with no answer is drawn as marked text with `data-unresolved`. `unresolvedForms(source, { resolve, blocks })` in `src/markdownForms.js` lists them in node. Test: `pnpm --filter @kolkrabbi/kol-framework test`.
 
+## The app's head
+
+`headApp` in `@kolkrabbi/kol-framework/vite` writes the screen fit, the status bar in the page's colour, the touch icon and the manifest. The app's `index.html` types none of them.
+
+```js
+import { headApp } from '@kolkrabbi/kol-framework/vite'
+
+plugins: [headApp({ name: 'Mirror', icon: '/touch-icons' })]
+```
+
+`icon` is a folder with `apple-touch-icon-dark.png`, `icon-192.png`, `icon-512.png` and `icon-512-maskable.png`. More options: `shortName`, `viewport`, `credentials`, `manifest`. The colour comes from the `@kolkrabbi/kol-theme` the app has installed.
+
 ## Tailwind v4 consumers
 
 Tailwind skips `node_modules` when scanning, so add this next to the imports above, otherwise the shell's layout utilities never generate and the PageLayout grid collapses:

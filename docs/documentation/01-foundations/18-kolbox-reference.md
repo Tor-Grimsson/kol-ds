@@ -52,7 +52,7 @@ that carries each value. This is the sheet media and every other Kolbox page is 
 **How it was read.** fxr at 1440 by 900, dark (its default), on 2026-12-06: Home (`/#/home`), the
 editor on Poster draft (`/#/editor`), its nine menus, the search popover, the colour picker, the style
 editor, Sign in and the Media window. Light was not read live: its values are kol-theme's kolbox
-light block (`kol-color.css`). Pictures: `_local/tmp/167-kolbox-reference/`.
+light block (`kol-color.css`). Pictures: `_local/trash/_media/167-kolbox-reference/`.
 
 **Columns.** *fxr* is the live value. *Read on* names the element. *KOL variable* is what carries it in
 kol-theme, or **none yet**. *Media* is media's value under Kolbox (5218, the same day): **same**, or

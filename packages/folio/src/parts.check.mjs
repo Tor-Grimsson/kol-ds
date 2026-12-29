@@ -21,7 +21,6 @@ export const SCREENS = {
   front: {
     path: '/',
     parts: [
-      'front-watercooler', 'front-pile', 'front-line', 'front-featured',
       'library-eyebrow', 'library-title', 'library-intro', 'library-spines', 'library-count', 'library-search', 'library-languages',
       'library-origins', 'library-shelves', 'library-shelved',
       'section-continue', 'continue-card', 'section-fresh', 'fresh-pager', 'section-all', 'all-table', 'all-original', 'all-pages',

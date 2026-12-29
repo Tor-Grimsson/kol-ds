@@ -8,7 +8,7 @@
 - **Real-world usages found:** 7 across 7 files in 4 apps
 - **Weighted inbound:** 21★ across 7 edges: 7×3★
 - **Used in:** kol-branding, kol-mirror, kol-monitor, kol-website
-- **Drawn by:** HubSettingsRail, ShellHeader, TakeoverMenu, which reach kol-chess, kol-fxr, kol-hq
+- **Drawn by:** HubSettingsRail, ShellHeader, TakeoverMenu, which reach kol-chess, kol-foundry, kol-fxr
 
 ## Who depends on this
 

@@ -3,7 +3,7 @@ title: Studio adoption
 type: playbook
 status: active
 created: 2026-10-24
-updated: 2026-12-06
+updated: 2026-12-29
 audience: internal
 description: Adopting the Studio, step by step
 tags:
@@ -51,13 +51,13 @@ Then `/scan` reads clean. kol-shell now peers on kol-framework (it draws the the
 
 ## 2. The rail
 
-The rail is `AppStudio`'s `NavRail preset="app"`: pass nothing about it. Its rows are the Studio's order: Library; Create; the tool; the app's pages, Media; Sign in; Settings pinned at the foot.
+The rail is the `NavRail preset="app"` of `AppClassic step="studio"` (old name `AppStudio`): pass nothing about it. Its rows are the Studio's order: Library; Create; the tool; the app's pages, Media; Sign in; Settings pinned at the foot.
 
 - FXR (`src/AppLayout.jsx`): Library, Editor, Labs, Randomiser, Morph, as fxr.kolkrabbi.io has them. No Chrome section, no Chrome page. Labs carries its five categories at Home (read the shape off `buildLabsCatalog` with no layer and no handlers, as `useLabsRows` in the twin does) so Labs enters and Effects expands before any pick; a pick pressed before labs is mounted opens `/labs` and runs when `railExtras` publishes its dispatch (`pendingPick`).
 - Mirror (`src/App.jsx`): Library, Create, Studio.
 - Monitor (`src/App.jsx`): Library, Create, Rack, Stage.
 - All three: `shell={{ touch: 'drawer' }}` leaves, the pill is the preset's phone shape.
-- **All three keep the Hub's Dev row** (user 2026-10-24: *"they should all have dev tab in the rail, visible only on localhost. its a feature from the hub, even if there is nothing there, IT HAS TO BE IN THE RAIL ON DEV SERVERS — its not optional"*): `dev={{ tabs }}` stays on `AppStudio`, with an empty `tabs` when the app has nothing to show; the Hub itself draws the row only on a dev server (`import.meta.env.DEV`). This step's first version said the Dev row leaves: that was wrong and cost mirror and monitor a round trip.
+- **All three keep the Hub's Dev row** (user 2026-10-24: *"they should all have dev tab in the rail, visible only on localhost. its a feature from the hub, even if there is nothing there, IT HAS TO BE IN THE RAIL ON DEV SERVERS — its not optional"*): `dev={{ tabs }}` stays on `AppClassic`, with an empty `tabs` when the app has nothing to show; the Hub itself draws the row only on a dev server (`import.meta.env.DEV`). This step's first version said the Dev row leaves: that was wrong and cost mirror and monitor a round trip.
 
 ## 3. Home is a data contract, every verb
 
@@ -118,7 +118,7 @@ The page is kol-shell's `StudioCreate`, passed as `create={{ shell: false, bar: 
 
 ## 8. What leaves
 
-- `themeToggle` on `AppStudio` / `AppHub`: the Hub draws kol-framework's toggle itself; a passed value warns.
+- `themeToggle` on `AppClassic`: the Hub draws kol-framework's toggle itself; a passed value warns.
 - Any `registerIcons` glyph whose name the DS set ships no longer resolves (kol-icons 0.45.0 warns per name): rename the drawing or drop the file. Mirror's `refresh`, `settings-01`, `user`, `image`, `cloud` and the rest of the 97 collisions.
 - FXR's `/` → `/randomiser` touch redirect (`src/AppLayout.jsx:308`): a phone gets Home like the other two; New File opens the chooser on touch.
 - Every local Button, Dropdown or class string that a Hub surface used to accept.

@@ -8,7 +8,7 @@
 - **Real-world usages found:** 4 across 3 files in 2 apps
 - **Weighted inbound:** 9★ across 3 edges: 3×3★
 - **Used in:** kol-chess, kol-fxr
-- **Drawn by:** DeckScreenChrome, PaletteGenerator, Transport, TypeScreenChrome, WindowOutput
+- **Drawn by:** DeckScreenChrome, MobileBrowse, PaletteGenerator, Transport, TypeScreenChrome, WindowOutput, which reach kol-foundry, kol-website
 
 ## Who depends on this
 

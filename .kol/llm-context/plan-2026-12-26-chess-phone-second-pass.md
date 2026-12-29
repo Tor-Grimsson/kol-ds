@@ -1,7 +1,7 @@
 # Plan — Chess on a phone, second pass
 
 **Raised:** 2026-12-26, his review of `_local/screenshots/954-phone-board-beside-his.png` and the Play form. Points verbatim at the foot (T1 to T4).
-**Status:** DRAFT. Open: all of it.
+**Status:** BUILT 2026-12-26. Published with `plan-2026-12-26-chess-phone-third-pass.md`.
 **Shape:** W › phase › list.
 **Laws carried:** his pictures outrank the Chassis parts where they disagree (the first plan's doubt table, row 1); one component set, a variant is a different job never a look; theme holds values only; Tailwind inline first; KOL, never "DS"; an edge surface is a Rail; never delete, retire to `_local/retired/`; no git, no server, no gate until he says.
 **How a phase closes:** on its measurable acceptance line, read at 390 by 844 on his server. One look when the plan closes: every phone screen beside his picture, dark and light.

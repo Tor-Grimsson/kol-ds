@@ -46,7 +46,7 @@ export default function ToggleGroup({ options = [], value, onChange, variant = '
       {options.map((o) => {
         const cell = (
           <ButtonBase key={o.value} hover={false} aria-pressed={isOn(o.value)} aria-label={o.ariaLabel} disabled={disabled || o.disabled} onClick={() => press(o.value)}
-            className={`kol-toggle-group-cell ${o.label == null ? 'is-icon' : o.icon ? 'has-icon' : ''} ${wide && !vertical ? 'min-w-0 flex-1' : 'grow'}`}>
+            className={`kol-toggle-group-cell ${o.label == null ? 'is-icon' : o.icon ? 'has-icon' : ''} ${wide && !vertical ? '' : 'grow'}`}>
             {o.icon && <IconLoader name={o.icon} size={`var(--kol-glyph-${o.label == null ? 'solo' : 'adj'}-${size})`} />}{o.label}
           </ButtonBase>
         )

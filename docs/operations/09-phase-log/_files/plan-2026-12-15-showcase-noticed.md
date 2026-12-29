@@ -3,7 +3,7 @@
 **Raised:** 2026-12-15, his words: *"dont work on these just log them as something i noticed on showcase in a seperate parked plan"*
 **Status:** DONE 2026-12-15. Built, checked in one round with its two sister plans, and published: kol-theme 0.288.0, kol-search 0.5.0, kol-markdown 0.2.2, kol-component 0.450.0, kol-shell 0.168.0, kol-workshop 0.59.0, kol-folio 0.10.0. Left: his look.
 **Shape:** W › phase › list.
-**Pictures:** his, `_local/tmp/256-showcase-noticed/1.png` to `13.png`, and `19.png`, `20.png`; Kolbox dark.
+**Pictures:** his, `_local/trash/_media/256-showcase-noticed/1.png` to `13.png`, and `19.png`, `20.png`; Kolbox dark.
 **How a phase closes:** the measured line under it, `pnpm validate` and `pnpm validate:render` green, then his look.
 
 The cause under each is read from the code or measured on the showcase 2026-12-15. A fix marked *proposed* is not ruled.

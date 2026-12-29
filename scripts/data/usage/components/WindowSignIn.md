@@ -30,7 +30,7 @@ From `kol-monitor/src/pages/HomePage.jsx`:
 
 ```jsx
 <WindowSignIn title="Sign in" okLabel="Sign in" fields={[{ id: 'password', placeholder: 'Password', type: 'password', autoComplete: 'current-password' }]}
-          onSubmit={signIn} onClose={() => setSigning(false)} />
+        onSubmit={signIn} onClose={() => setSigning(false)} />
 ```
 
 From `kol-website/apps/media/src/App.jsx`:

@@ -20,5 +20,5 @@ const EVENTS = [
 ]
 
 export default function Example() {
-  return <Schedule className="w-full" today="2026-12-16" now="14:20" events={EVENTS} />
+  return <Schedule className="w-full" today="2026-12-16" now="11:20" events={EVENTS} />
 }

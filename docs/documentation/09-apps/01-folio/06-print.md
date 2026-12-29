@@ -7,6 +7,7 @@ updated: 2026-12-29
 description: Setting a document as printed sheets
 sources:
   - packages/folio/src/Print.jsx
+  - packages/print/src/PrintStudio.jsx
 tags:
   - domain/compositions
   - domain/app-shell
@@ -14,6 +15,7 @@ tags:
 related:
   - "[[INDEX|Folio]]"
   - "[[../../04-compositions/29-chassis|Chassis]]"
+  - "[[../../04-compositions/34-pages-on-screen|Pages on screen]]"
   - "[[01-library|Library]]"
   - "[[02-landing|Landing]]"
   - "[[03-reader|Reader]]"
@@ -27,7 +29,7 @@ Setting a document as printed sheets, then printing it or saving a PDF.
 
 ## Address
 
-`/print`, or `/print?doc=<collection>/<id>` from a document's Print button.
+`/print`, or `/print?doc=<collection>/<id>` from a document's Print button. The writer's Print button sends the text itself, saved or not.
 
 ## Regions
 
@@ -36,9 +38,26 @@ The frame's own rules are on [[../../04-compositions/29-chassis|Chassis]].
 | Region | Here it holds |
 |---|---|
 | Switcher | Print lit |
-| Left rail | none |
-| Top bar | the path |
-| Canvas | kol-print's studio: the sheets and their settings |
+| Left rail | Layout, Page, Details and Markdown; PDF, DOCX, MD and the zoom at the foot |
+| Top bar | none |
+| Canvas | the sheets, on [[../../04-compositions/34-pages-on-screen|the page canvas]] |
+
+### Options
+
+The same for all three layouts, and kept in the browser for the next document.
+
+| Option | Choices |
+|---|---|
+| Layout | Document, Letter, Invoice |
+| Logo | the studio's, your own, none |
+| Side | left, right |
+| Font | the list in `FONTS`, the same in the PDF and the DOCX |
+| Margins | narrow 27, normal 43, wide 75, on the page's 794 |
+| Colour | one, on the accents, a letter's subject and a total |
+
+### On the page
+
+Press a line to change it; it changes in the Markdown too. Esc puts it back. Press the logo to swap it, move it or take it away.
 
 ## Host
 
@@ -62,4 +81,4 @@ The page "Print": the fields, the text, the buttons, then the sheets on the scre
 
 ## States
 
-With no document it opens blank, ready for text. It does not fetch.
+With no document it opens with a sample text. It does not fetch.

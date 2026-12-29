@@ -7,7 +7,7 @@
 - **Real-world usages found:** 4 across 4 files in 2 apps
 - **Weighted inbound:** 12★ across 4 edges: 4×3★
 - **Used in:** kol-branding, kol-website
-- **Drawn by:** AppStudio, CatalogPage, HubDev, SettingsScaffold, StudioCreate, StudioCreateAction, StudioDetail, which reach kol-chess, kol-fxr, kol-hq, kol-mirror, kol-monitor
+- **Drawn by:** CatalogPage, HubDev, SettingsScaffold, StudioCreate, StudioCreateAction, StudioDetail, which reach kol-chess, kol-chrome-vcap, kol-foundry, kol-fxr, kol-mirror, kol-monitor
 
 ## Who depends on this
 

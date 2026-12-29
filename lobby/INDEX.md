@@ -71,16 +71,12 @@ Tickets this repo filed into another lobby, while they are waiting there. A fini
 | | Receipt | Destination | Last known | Remainder here |
 |---|---|---|---|---|
 | 🔵 | [TypeLabOnKolParts](outbox/TypeLabOnKolParts.md) | **kol-foundry**: `~/dev/projects/kol-foundry/lobby/INDEX.md` | 🔵 `filed` 2026-12-29 | none until it returns |
-| 🔵 | [RotMonoAtTiny](outbox/RotMonoAtTiny.md) | **kol-foundry**: `~/dev/projects/kol-foundry/lobby/INDEX.md` | 🔵 `filed` 2026-12-28 | none until it returns |
+| 📌 | [RotMonoAtTiny](outbox/RotMonoAtTiny.md) | **kol-foundry**: `~/dev/projects/kol-foundry/lobby/INDEX.md` | 🟢 `closed` 2026-12-29 | 📌 copy `TGRotMonoVF.woff2` and `TGRotMonoItalicVF.woff2` from kol-foundry `tg-typefaces/typefaces-exports/web/tg-rot-mono/` into `public/fonts/tg-typefaces/` |
 | 🟠 | [PulseVercelToKolDsUi](outbox/PulseVercelToKolDsUi.md) | **kol-website**: `~/dev/projects/kol-website/lobby/INDEX.md` | 🟠 `addressed` 2026-12-28 | none until it returns |
 | 🔵 | [AppRailNewLook-mirror](outbox/AppRailNewLook-mirror.md) | **kol-mirror**: `~/dev/projects/kol-mirror/lobby/INDEX.md` | 🔵 `filed` 2026-12-28 | none until it returns |
 | 🔵 | [AppRailNewLook-branding](outbox/AppRailNewLook-branding.md) | **kol-branding**: `~/dev/projects/kol-branding/lobby/INDEX.md` | 🔵 `filed` 2026-12-28 | none until it returns |
 | 🔵 | [claude-speaks-asd-ste100](outbox/claude-speaks-asd-ste100.md) | dotfiles | 🔵 `filed` 2026-12-27 | none |
 | 🔵 | [claude-md-no-em-dash](outbox/claude-md-no-em-dash.md) | dotfiles | 🔵 `filed` 2026-12-27 | none |
-| 📌 | [KolRelease1217-atlas](outbox/KolRelease1217-atlas.md) | **kol-atlas** — `~/dev/projects/kol-atlas/lobby/INDEX.md` | ⚫ `retired` 2026-12-25, Atlas is frozen | 📌 take kol-atlas off the consumer list: no more tickets to it, no alias waits on it |
-| 🔵 | [CatalogPageBrowserToCatalogFrame-fxr](outbox/CatalogPageBrowserToCatalogFrame-fxr.md) | **kol-fxr** — `~/dev/projects/kol-fxr/lobby/INDEX.md` | 🔵 filed 2026-12-25 | publish kol-component 0.464.0, kol-shell 0.180.0, kol-folio 0.18.2 |
-| 🔵 | [TabsRowStackedLeaves-monitor](outbox/TabsRowStackedLeaves-monitor.md) | **kol-monitor** — `~/dev/projects/kol-monitor/lobby/INDEX.md` | 🔵 filed 2026-12-25 | publish kol-component 0.464.0 |
-| 🔵 | [AppFloatNavToPhoneNav-fxr](outbox/AppFloatNavToPhoneNav-fxr.md) | **kol-fxr** — `~/dev/projects/kol-fxr/lobby/INDEX.md` | 🔵 filed 2026-12-25 | publish kol-theme 0.305.0, kol-component 0.463.0, kol-shell 0.179.0 |
 | 🔵 | [ResumeBuilderInFolio-branding](outbox/ResumeBuilderInFolio-branding.md) | **kol-branding** — `~/dev/projects/kol-branding/lobby/INDEX.md` | 🔵 `filed` 2026-12-21 | none until it returns |
 | 🟢 | [ButtonSevenLooks-website](outbox/ButtonSevenLooks-website.md) | **kol-website** — `~/dev/projects/kol-website/lobby/INDEX.md` | 🟢 `closed` 2026-12-21 | none |
 | 🔵 | [ButtonSevenLooks-branding](outbox/ButtonSevenLooks-branding.md) | **kol-branding** — `~/dev/projects/kol-branding/lobby/INDEX.md` | 🔵 `filed` 2026-12-19 | none until it returns |
@@ -127,6 +123,16 @@ Tickets this repo filed into another lobby, while they are waiting there. A fini
 
 | Date | Event |
 |---|---|
+| 2026-12-29 | 🟢 **`DocsKbdInTables` closed**: kol-framework 0.98.0; receipt returned to kol-hq |
+| 2026-12-29 | 🟢 **`DocsSiteWikilinksAndLongPaths` closed**: kol-shell 0.192.0, kol-framework 0.98.0; receipt returned to kol-hq |
+| 2026-12-29 | 🟢 **`FolioTableWikilinks` closed**: kol-folio 0.24.2, kol-framework 0.98.0; receipt returned to kol-hq |
+| 2026-12-29 | 🟢 **`FolioWriterCreatesTwice` closed**: kol-folio 0.24.2; receipt returned to kol-hq |
+| 2026-12-29 | **Four receipts left for the history**: `KolRelease1217-atlas` (Atlas is off the consumer list), `CatalogPageBrowserToCatalogFrame-fxr` and `AppFloatNavToPhoneNav-fxr` (trashed in kol-fxr), `TabsRowStackedLeaves-monitor` (closed in kol-monitor). Nothing was owed here |
+| 2026-12-29 | 🔵 **`FolioTableWikilinks` filed from kol-hq**: Folio's reader draws a wikilink in a table as plain text |
+| 2026-12-29 | 🔵 **`DocsSiteWikilinksAndLongPaths` filed from kol-hq**: `DocsSite`: On this page shows a wikilink in a heading raw and does not jump to it; a long path in a front page card scrolls a phone sideways |
+| 2026-12-29 | 🔵 **`FolioWriterCreatesTwice` filed from kol-hq**: Folio's writer makes two files of one new document, when ⌘S is pressed just before the autosave |
+| 2026-12-29 | 🔵 **`DocsKbdInTables` filed from kol-hq**: docs draw Kbd in a table's keys column |
+| 2026-12-29 | ⚫ **`DocsSiteTableCells`** filed from kol-hq and withdrawn the same day: not approved, not needed |
 | 2026-12-29 | 🔵 **`TypeLabOnKolParts` filed to kol-foundry**: the type lab moves to today's KOL parts |
 | 2026-12-28 | 🟢 **`ShowcaseCliTab` closed**: the CLI tab, kol-database-cli 0.1.0 |
 | 2026-12-28 | 🔵 **`FileTableColumnsAsData` filed from kol-monitor**: fileTable takes its columns as data, and draws Active in file |

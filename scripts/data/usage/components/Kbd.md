@@ -3,11 +3,11 @@
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** atoms
 - **Family:** Core
-- **Tags:** `family/core` `used-by/kol-branding` `used-by/kol-hq`
-- **Real-world usages found:** 23 across 10 files in 2 apps
-- **Weighted inbound:** 32★ across 10 edges: 1×5★ · 9×3★
-- **Used in:** kol-branding, kol-hq
-- **Drawn by:** Input, KbdKeys, SettingsSections, ShellContentWidthContext, ShellFullHeightContext, ShellLayout, ShellNavCollapsedContext, ShellSearchScopeContext, which reach kol-chess, kol-foundry, kol-fxr, kol-mirror, kol-monitor, kol-website
+- **Tags:** `family/core` `used-by/kol-branding`
+- **Real-world usages found:** 22 across 9 files in 1 apps
+- **Weighted inbound:** 29★ across 9 edges: 1×5★ · 8×3★
+- **Used in:** kol-branding
+- **Drawn by:** DocsRail, Input, KbdKeys, MarkdownBody, SettingsSections, ShellContentWidthContext, ShellFullHeightContext, ShellLayout, ShellNavCollapsedContext, ShellSearchScopeContext, which reach kol-chess, kol-chrome-vcap, kol-foundry, kol-fxr, kol-hq, kol-mirror, kol-monitor, kol-website
 
 ## Who depends on this
 
@@ -24,7 +24,6 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 3 | 1 | `kol-branding/apps/brand/src/studiolab/components/layout/shortcuts-dialog.jsx` |
 | 3 | 1 | `kol-branding/apps/brand/src/studiolab/components/typography/font-filters.jsx` |
 | 3 | 1 | `kol-branding/apps/brand/src/studiolab/components/typography/pairing-studio.jsx` |
-| 3 | 1 | `kol-hq/apps/site/src/card-blocks.jsx` |
 
 ## Import
 
@@ -45,27 +44,6 @@ From `kol-branding/apps/brand/src/studiolab/components/colors/palette-toolbar.js
         <TooltipTrigger asChild>
           <Button variant="outline" size="icon" onClick={undo} disabled={!canUndo} aria-label={t("common.undo")}>
             <Undo2 />
-```
-
-From `kol-hq/apps/site/src/card-blocks.jsx`:
-
-```jsx
-<Kbd key={i} aria-hidden={false}>{w}</Kbd>))}
-    </span>
-  )
-}
-
-export const cardBlocks = {
-  table: (block, { file, key }) => {
-    if (!isCard(file) || !/^keys\b/i.test(block.headers[0] ?? '')) return null
-    return (
-      <div className="max-w-[var(--kol-content-panel)]">
-        <Table
-          variant="simple"
-          columns={block.headers.map((header, i) => ({ accessor: `c${i}`, header, className: i === 0 ? 'kol-doc-table-token' : 'kol-doc-table-copy' }))}
-          rows={block.rows.map((row, r) => ({ id: r, ...Object.fromEntries(row.map((c, i) => [`c${i}`, cell(c, `${key}-${r}-${i}`)])) }))}
-          className="kol-doc-table"
-        />
 ```
 
 From `kol-branding/apps/brand/src/studiolab/components/layout/command-palette.jsx`:
@@ -107,4 +85,15 @@ From `kol-branding/apps/brand/src/studiolab/components/layout/command-palette.js
             {/* Last on purpose: its value always contains the whole query, and cmdk keeps groups in
             source order, so anywhere earlier it would be picked over real matches. */}
             {typed && open ? <IconCommands query={query} onDone={() => setOpen(false)} />
+```
+
+From `kol-branding/apps/brand/src/studiolab/components/typography/font-filters.jsx`:
+
+```jsx
+<Kbd className="absolute top-1/2 right-2 -translate-y-1/2">F</Kbd>
+          )}
+        </div>
+        <Select value={filters.sort} onValueChange={(value) => setFilters({ sort: value })}>
+          <SelectTrigger className="w-32 shrink-0" aria-label="Sort fonts">
+            <SelectValue />
 ```

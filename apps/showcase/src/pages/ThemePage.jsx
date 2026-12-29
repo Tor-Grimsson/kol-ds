@@ -1,8 +1,8 @@
 import { CodeBlock, Swatch } from '@kolkrabbi/kol-component'
-import { DocHeader, DocSection } from '@kolkrabbi/kol-workshop'
+import { DocHeader } from '@kolkrabbi/kol-workshop'
 
-const GROUPS = [
-  ['Surfaces', [
+export const THEME = {
+  Surfaces: [
     ['--kol-surface-primary', 'The page, and most of what sits on it.'],
     ['--kol-surface-on-primary', 'Text and icons on the page. Every ink step is mixed from it.'],
     ['--kol-surface-secondary', 'Menus, windows and cards.'],
@@ -12,12 +12,12 @@ const GROUPS = [
     ['--kol-surface-deep', 'The deepest ground.'],
     ['--kol-surface-inverse', 'The opposite of the page.'],
     ['--kol-surface-on-inverse', 'Text and icons on the opposite of the page.'],
-  ]],
-  ['Accent', [
+  ],
+  Accent: [
     ['--kol-accent-primary', 'The one accent: the main button, what is on, what is chosen.'],
     ['--kol-accent-on-primary', 'Text and icons on the accent.'],
-  ]],
-  ['Controls', [
+  ],
+  Controls: [
     ['--kol-ui-field', 'A field or a button at rest.'],
     ['--kol-ui-field-hover', 'A field or a button under the pointer.'],
     ['--kol-ui-field-strong', 'A button pressed, or a toggle that is on.'],
@@ -27,14 +27,15 @@ const GROUPS = [
     ['--kol-ui-selected', 'The selected row. Worked out from the accent.'],
     ['--kol-ui-selected-ink', 'Text on the selected row. Worked out from the accent.'],
     ['--kol-focus-ring', 'The ring drawn when you move with Tab.'],
-  ]],
-  ['Status', [
+  ],
+  Status: [
     ['--ui-error', 'Something went wrong.'],
     ['--ui-warning', 'Something needs a look.'],
     ['--ui-success', 'Something went right.'],
     ['--ui-info', 'Something to know.'],
-  ]],
-]
+  ],
+  'Set your own': null,
+}
 
 const OWN = `:root[data-theme-variant="kolbox"] {
   --kol-accent-primary: oklch(0.55 0.12 160);
@@ -65,20 +66,18 @@ const Row = ({ token, line }) => (
   </li>
 )
 
-/** The colours a consumer sets, live in light and dark. */
-export default function ThemePage() {
+/** One group of the colours an app sets, each in light and in dark, or how to set them. */
+export default function ThemePage({ name }) {
+  const rows = THEME[name]
   return (
     <div className="mx-auto flex w-full max-w-[640px] flex-col gap-10 [&_.kol-codeblock:not(.kol-codeblock--bare)]:rounded-[var(--kol-radius-12)]">
-      <DocHeader title="Theme" lede="The colours you can set. Each is shown in light, then in dark." />
-      {GROUPS.map(([group, rows]) => (
-        <DocSection key={group} id={group.toLowerCase()} title={group}>
-          <ul className="m-0 flex flex-col">{rows.map(([token, line]) => <Row key={token} token={token} line={line} />)}</ul>
-        </DocSection>
-      ))}
-      <DocSection id="set-your-own" title="Set your own">
-        <p className="kol-doc-body">Write your values after the theme import. Light goes on the root, dark on the root with <code className="kol-doc-code-inline">data-theme="dark"</code>, and the system's dark in the media query. Every step worked out from a colour follows it.</p>
-        <div className="[&>*]:m-0"><CodeBlock language="css" filename="src/index.css" code={OWN} /></div>
-      </DocSection>
+      <DocHeader title={name} lede={rows ? 'The colours you can set. Each is shown in light, then in dark.' : undefined} />
+      {rows ? <ul className="m-0 flex flex-col">{rows.map(([token, line]) => <Row key={token} token={token} line={line} />)}</ul> : (
+        <div className="flex flex-col gap-4">
+          <p className="kol-doc-body">Write your values after the theme import. Light goes on the root, dark on the root with <code className="kol-doc-code-inline">data-theme="dark"</code>, and the system's dark in the media query. Every step worked out from a colour follows it.</p>
+          <div className="[&>*]:m-0"><CodeBlock language="css" filename="src/index.css" code={OWN} /></div>
+        </div>
+      )}
     </div>
   )
 }

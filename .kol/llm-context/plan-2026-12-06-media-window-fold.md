@@ -132,7 +132,7 @@
 - Acceptance: on a wide window the preview measures the preview column's width, centred; the tags field has 0 glyphs and the KOLBOX input's fill and radius.
 
 ## Built 2026-12-06 (his "build this and solve what's missing")
-- 2.1 bars (window: header, breadcrumb row, foot each 40, 16 left / 8 right, lines between), 3.1 walk, 3.3 cap and plain tags field, 5.1 MediaPlayer in the window and Get Info, 6.1 to 6.7, W4 vector ground, header 16/8, Space on an open folder. Gates 0. Pictures `_local/screenshots/055` to `061`.
+- 2.1 bars (window: header, breadcrumb row, foot each 40, 16 left / 8 right, lines between), 3.1 walk, 3.3 cap and plain tags field, 5.1 MediaPlayer in the window and Get Info, 6.1 to 6.7, W4 vector ground, header 16/8, Space on an open folder. Gates 0. Pictures `_local/trash/_media/screenshots/001-before-888/055` to `061`.
 - Then: rows and grid meet the bars too (`.kol-media-well`). MediaViewer has `variant` gallery, window, inline; FileQuickLook is its window alias; the Media window's preview is the inline variant. Left: ColumnBrowser's preview column still draws its own media (its renderPreview and dims hooks), and the Figma drawing.
 
 **Folded 2026-12-06:** what is left (2.1 Slot, the explorer preview) moved to plan-2026-12-06-media-one-build.

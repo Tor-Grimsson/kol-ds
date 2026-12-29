@@ -1,7 +1,7 @@
 # Plan — A small KOL in code: kolbox, Core and Tools
 
-**Raised:** 2026-12-16, the user, walking the library after the colour cut. Points verbatim in `_local/tmp/283-figma-notes/notes.md` (20 points). His ruling: *"I think we should be focusing on the basics for showcase, non descript components that have frequent use. following shadcn. once we have that then we can go through each group to build in figma. then when all the components are in we can build the views without problems because all the parts will already be in. but it makes no sense building views without having done the componets. which is what you have been doing."* Then: *"my point with this is that we are trying to maintain 700+ components in code and figma and its just too much, it drifts too quickly and its not managable"*; the second set is design tools, not AI elements; *"we make kolbox default and default secondary, and we dont build secondary, we just build default"*. Earlier drafts: `_local/tmp/283-figma-notes/plan-draft-1.md`, `plan-draft-2.md`, `plan-draft-3.md`.
-**Status:** Agreed 2026-12-16. W1, W2, W3 and W4.1 built in code 2026-12-17 (the run's notes: `_local/tmp/295-code-run/lead-log.md`; what other repos change: `publish-tickets.md`). 2.61, 2.62, 4.2, 2.63, 2.64 and 5.1 built 2026-12-17. **Reopened 2026-12-17** (parked earlier the same day), run in one goal loop with `plan-2026-12-17-figma-showcase.md`. Published 2026-12-17 (14 packages). 2.65 and W6 built 2026-12-17, nothing published. Open: his walk, and a publish of what they change, which closes this plan. After it: the Figma plan (`plan-2026-12-16-figma-core-and-tools.md`), then the design tools as a plan of their own. 2.28 stays open for new entries; Schedule's height waits with the design tools. Nothing published.
+**Raised:** 2026-12-16, the user, walking the library after the colour cut. Points verbatim in `_local/retired/413-notes-and-plan-drafts/283-figma-notes/notes.md` (20 points). His ruling: *"I think we should be focusing on the basics for showcase, non descript components that have frequent use. following shadcn. once we have that then we can go through each group to build in figma. then when all the components are in we can build the views without problems because all the parts will already be in. but it makes no sense building views without having done the componets. which is what you have been doing."* Then: *"my point with this is that we are trying to maintain 700+ components in code and figma and its just too much, it drifts too quickly and its not managable"*; the second set is design tools, not AI elements; *"we make kolbox default and default secondary, and we dont build secondary, we just build default"*. Earlier drafts: `_local/retired/413-notes-and-plan-drafts/283-figma-notes/plan-draft-1.md`, `plan-draft-2.md`, `plan-draft-3.md`.
+**Status:** Agreed 2026-12-16. W1, W2, W3 and W4.1 built in code 2026-12-17 (the run's notes: `_local/retired/413-notes-and-plan-drafts/295-code-run/lead-log.md`; what other repos change: `publish-tickets.md`). 2.61, 2.62, 4.2, 2.63, 2.64 and 5.1 built 2026-12-17. **Reopened 2026-12-17** (parked earlier the same day), run in one goal loop with `plan-2026-12-17-figma-showcase.md`. Published 2026-12-17 (14 packages). 2.65 and W6 built 2026-12-17, nothing published. Open: his walk, and a publish of what they change, which closes this plan. After it: the Figma plan (`plan-2026-12-16-figma-core-and-tools.md`), then the design tools as a plan of their own. 2.28 stays open for new entries; Schedule's height waits with the design tools. Nothing published.
 **Shape:** W › phase › list.
 Showcase families: `showcase/src/nav/families.js`, doc `docs/documentation/03-components/00-taxonomy.md` § Family.
 **Laws carried:** never delete (retire to `_local/retired/`); /upig for every publish; a consumer-facing change goes out with a ticket to each consumer. The Figma half is its own plan: `plan-2026-12-16-figma-core-and-tools.md`, started when this one closes.
@@ -42,7 +42,7 @@ KOL keeps 700-plus components level across code, showcase and Figma, in two styl
 - **Put ours beside it** and ask: is ours one part or several, is the name the short one, is the size, spacing, corner and text weight off, does it have a border it does not need, is something missing that ours should do.
 - **Then decide:** change the part, merge it, or keep it, and only then write the page. Layout and how it works follow shadcn; the look is kolbox; their text is never copied.
 - A part they do not have (the Tools, the calendar views) is walked against the nearest thing they do have, or against kol-fxr where it is used.
-- One line per part goes in the notes in `_local/tmp/286-shadcn-walk/`: their page, what we took, what we left and why.
+- One line per part goes in the notes in `_local/retired/408-component-versions/286-shadcn-walk/`: their page, what we took, what we left and why.
 - **Acceptance:** every page in `apps/showcase/src/content/` has its line in the notes, with the address that was opened.
 
 ### 2.1 — The Core list
@@ -174,7 +174,7 @@ His source: shadcn's component list (https://ui.shadcn.com/docs/components, past
   At the publish: run `pnpm install`, restart the showcase, and move TimeStrip's two examples to the import from kol-hardware. Look through the kolbox apps (chess, tools, folio, media) for the new toggles, search fields, menus and popover cards.
 - **Who touches what:** an agent edits only its own parts, their own CSS rules, and their pages. Exports, the showcase's list, changelogs, the plan and shared tokens are the lead's; an agent hands in the lines it needs.
 - A part that needs another agent's part uses it as it is and says so; it never changes it.
-- Each agent keeps its own notes file, `_local/tmp/286-shadcn-walk/NN-<set>.md`, and its own browser tab. No agent starts a server, publishes, runs a gate or touches git.
+- Each agent keeps its own notes file, `_local/retired/413-notes-and-plan-drafts/286-shadcn-walk/NN-<set>.md`, and its own browser tab. No agent starts a server, publishes, runs a gate or touches git.
 - The lead reads each page that comes in against 2.0 and sends it back when it falls short.
 - **Acceptance:** every part named in stages 1 and 2 has its page and its line in the notes; no page has a console error.
 
@@ -277,7 +277,7 @@ Source for 2.19 to 2.26: `docs/operations/13-new-showcase/02-core-walk.md`, his 
 - **Acceptance:** F on Tree shows molecule, LayerStack among what draws it, and TreeRow among its old names; pressing a tag lists every page that has it.
 
 ### 2.27 — How 2.14 to 2.26 are built — ✅ built 2026-12-16
-- Same rules as 2.13: Opus agents, one lead, each agent in its own parts, notes in `_local/tmp/287-walks-build/`. shadcn for layout and how things work, kolbox for the look. His words in the two walks decide, then these phases.
+- Same rules as 2.13: Opus agents, one lead, each agent in its own parts, notes in `_local/retired/413-notes-and-plan-drafts/287-walks-build/`. shadcn for layout and how things work, kolbox for the look. His words in the two walks decide, then these phases.
 - **Stage 1, the lead alone:** 2.19, 2.19b (before any agent starts, because their parts stand on it), 2.25, 2.26, the list and names (2.14, 2.16), and which small buttons stay (2.17).
 - **Stage 2, eight agents at once**, each with its parts' share of 2.15, 2.18 and 2.20 to 2.24:
   1. Button, Button group, Badge, IconLoader with IconFrame, Breadcrumb with the count, Item (takes SpecList), Card, EmptyState, Carousel.
@@ -417,13 +417,13 @@ Each first preview shows one thing, beside shadcn's page for the same part.
 ### 2.39 — How these are built: a few at a time
 - His words: *"it much easier to maintain a beautiful system if its done incrementally and well. like we started."* One builder, no agents at once.
 - **Order:** 2.29, 2.30 and 2.31 came first, on five pages, and he looked: that was the fourth walk. The sets that follow stand under W2's order, and he looks at each.
-- **Before a set is shown:** shadcn's page is opened beside ours for each part. Each of his notes on those parts, from all four walks, is tried on the live page, and gets yes or no in `_local/tmp/288-note-check/`. A no is fixed before he sees it.
+- **Before a set is shown:** shadcn's page is opened beside ours for each part. Each of his notes on those parts, from all four walks, is tried on the live page, and gets yes or no in `_local/retired/413-notes-and-plan-drafts/288-note-check/`. A no is fixed before he sees it.
 - Hover and opening are recorded and read frame by frame.
 - He gets the set's links and nothing that was not asked for.
 - **Acceptance:** every note in the four walks has a yes with the page it was tried on.
 
 ### The fourth walk, 2.40 to 2.53 (2026-12-17)
-Source: his messages of 2026-12-17 on the five pages and Home, with shadcn's pages as the reference. Pictures 435 to 534 in `_local/tmp/289-fourth-walk/`. Written up in `docs/operations/13-new-showcase/04-fourth-walk.md`, as the third was, when the first set is built. Built 2026-12-17 but for what the headings say.
+Source: his messages of 2026-12-17 on the five pages and Home, with shadcn's pages as the reference. Pictures 435 to 534 in `_local/trash/_media/289-fourth-walk/`. Written up in `docs/operations/13-new-showcase/04-fourth-walk.md`, as the third was, when the first set is built. Built 2026-12-17 but for what the headings say.
 - Cause of the round: 2.30 and 2.31 set values, not one ladder. Each part still picks its own step for hover and on, and its own corner, so "one stop too bright" turns up part by part.
 - His ask: *"can we account for these as a priority, and see where what we have in our code falls there into?"* 2.49 is that map.
 
@@ -540,7 +540,7 @@ His priority list, each beside what we have. A page is built short, as shadcn's 
 - **Acceptance:** the left list, Home and search name none of the nine groups; `/components/glyph-metrics` still opens.
 
 ### 2.54 — One Button, after shadcn's (talked 2026-12-17; with 2.57 folded in) — ✅ built 2026-12-17
-- His words: *"they have ONE icon button, not 100"*, *"secondary isnt correct here since its hidden? and tone isnt button specifc"*, *"grow the button to take aim from shadcn"*. Pictures: `_local/tmp/291-button-talk/`.
+- His words: *"they have ONE icon button, not 100"*, *"secondary isnt correct here since its hidden? and tone isnt button specifc"*, *"grow the button to take aim from shadcn"*. Pictures: `_local/trash/_media/291-button-talk/`.
 - Cause: `tone` names looks by our history, seven of them in one row; and ActionButton and CopyButton are not Buttons at all. They draw their own box (`.kol-copy-btn`) with their own colors and a 200 ms fade, where every other button changes at once. That fade is the strobe he sees on hover (his 555).
 - **One prop, `variant`:** `primary` (the ink fill, one per screen), `secondary` (the grey fill), `outline`, `ghost`, `destructive`, `link`. shadcn says `default` for the first; ours is `primary`, because a Button here with nothing set is the grey one in 309 places.
 - **Old words keep working**, each with one warning in dev: tone primary is secondary, inverted is primary, danger is destructive, and the page-colored secondary and sunken draw as they do today. Accent stays in the code, unlisted on the page: it is the one blue action in fxr and is used 90 times.
@@ -553,7 +553,7 @@ His priority list, each beside what we have. A page is built short, as shadcn's 
 - **Acceptance:** 13 examples; `.kol-copy-btn` holds no color or fade of its own; on hover the fill changes within one frame on every button of the page, read from a recording; a held Button is 1px lower, a menu's button and a joined cell 0; the opening ghost computes no fill and no border at rest, hovered and open; a Button with nothing set computes what it does today; a loading Button keeps its width; each old word warns once.
 
 ### 2.55 — Dropdown, one text size from button to list (talked 2026-12-17) — ✅ built 2026-12-17
-- His words: *"tiny text relative to dropdown?"*, *"the labels are way to big currently"*, *"why do they share a preview?"*, *"better to just demo with labels"*. Pictures: `_local/tmp/292-dropdown-avatar-talk/`.
+- His words: *"tiny text relative to dropdown?"*, *"the labels are way to big currently"*, *"why do they share a preview?"*, *"better to just demo with labels"*. Pictures: `_local/trash/_media/292-dropdown-avatar-talk/`.
 - Cause, measured: at 32 the button's words are 14 and the list's are 11 on rows of 24. MultiSelect's headings take the button's 14 over rows of 11, so they look too big. The row's text is one fixed value in the theme and never reads the size.
 - The size sets the button, the rows and the headings together: 14 on rows of 32 at `md`, and 11 on rows of 24 at 24 high as now. Menu, ContextMenu and Combobox read the same step.
 - MultiSelect then matches the one in use (his 559): quiet headings, two columns, a dot on the chosen row.
@@ -570,7 +570,7 @@ His priority list, each beside what we have. A page is built short, as shadcn's 
 ### 2.57 — Folded into 2.54 (review 2026-12-17: one button, one phase)
 
 ### 2.58 — The fifth walk, part by part (2026-12-17) — ✅ built 2026-12-17
-- His words: *"YOU DID NOT FUCKING DO what i asked"* and *"reference is key. and king."* Pictures: `_local/tmp/293-fifth-walk/`.
+- His words: *"YOU DID NOT FUCKING DO what i asked"* and *"reference is key. and king."* Pictures: `_local/retired/413-notes-and-plan-drafts/293-fifth-walk/`.
 - **Slider's value.** Cause: every value stands in a box 40 wide and is set to its right side. So it is far from the track, and off center under a vertical one, where the box was centered and the number was not. Range has no box, so its track grows and shrinks with the words (185 to 190 wide, measured).
   - The value's box is as wide as its longest value, with even figures, set left beside a track and centered under one. The first example is the full control: label, track and a field, Opacity.
 - **The ring that comes by itself.** Cause: after a click, any key lights the browser's keyboard focus (Shift and letters do here). Radio already switches it off with `data-pointer-focus`; Slider does not read it.
@@ -607,7 +607,7 @@ His priority list, each beside what we have. A page is built short, as shadcn's 
 
 ### 2.60 — How a note is closed, from here on — ✅ walked 2026-12-17 by a reader who built nothing: 138 of 144 hold, T17 and T39 close with 2.62, T21 and T35 with 4.2, F29 and A1 are parked
 - Cause of his repeating himself: 2.39 says every note is tried on the live page and written down before he sees a set. That was done for five pages on 2026-12-16 and not for sets 1 to 4. What was checked instead was this plan's own numbers.
-- **The list first:** every note from all five walks, and from the talks after, is a row in `_local/tmp/294-notes/notes.md` before anything is built: his words, his picture, the reference, the phase. A note with no phase is visible there at once.
+- **The list first:** every note from all five walks, and from the talks after, is a row in `_local/retired/413-notes-and-plan-drafts/294-notes/notes.md` before anything is built: his words, his picture, the reference, the phase. A note with no phase is visible there at once.
 - **Closing a row:** a crop of our live page stands beside his picture and the reference. One who did not build it looks and writes yes or no. A no goes back.
 - What the eye sees is measured: the ink, not the box; the recording, not the rule.
 - **Acceptance:** no row without a phase, no row without yes when he is told a set is ready; the report names any that are not.
@@ -629,7 +629,7 @@ No publish inside it.
 - FieldSeparator carries its own spacing, as shadcn's does; Field's Form example drops its margin classes (Group has none).
 - **Acceptance:** in ControlsCard the field and the dropdown compute one fill, different from the card and the preview; 0 tone warnings in the console on every page; no file in `atoms/` that Button imports sits in `molecules/`; those three descriptions compute `user-select: none`; no axis label overlaps or clips in metric at 320; no class on FieldSeparator in Field's examples, and Form's first preview is still 480.
 
-### 2.63 — The sixth walk (2026-12-17, his notes S1 to S20 in `_local/tmp/294-notes/notes.md`, pictures in `_local/tmp/301-sixth-walk/`; corrected by the Fable review the same day) — built 2026-12-17: every acceptance line measured in light and dark; open menus hold the page and stay on their button (recordings in `_local/tmp/302-previews/`); Tag's `active` warns, kol-mirror's swap is publish ticket 10; RailFlyout and MenuFloat do not lock the page yet
+### 2.63 — The sixth walk (2026-12-17, his notes S1 to S20 in `_local/retired/413-notes-and-plan-drafts/294-notes/notes.md`, pictures in `_local/retired/413-notes-and-plan-drafts/301-sixth-walk/`; corrected by the Fable review the same day) — built 2026-12-17: every acceptance line measured in light and dark; open menus hold the page and stay on their button (recordings in `_local/trash/_media/302-previews/`); Tag's `active` warns, kol-mirror's swap is publish ticket 10; RailFlyout and MenuFloat do not lock the page yet
 His words: *"previews need to have fixed heights, not fit to height, then everything breaks. I was saying it could have different fixed heights."* And: *"so far, fucking dope, good work."*
 - **Fixed preview heights (S1, S4).** Cause: `usePreview` in ComponentPage.jsx measures the part and any open card, and grows. It goes. An example exports its height, 288 unless it says 384 or 480, and nothing that opens changes it. A menu that is taller than the room left floats over the code, as on shadcn's. Below 768 wide the height is a least height, so a part that wraps is not cut.
 - **A menu left behind by its button (S2, S3).** Cause, read frame by frame in both recordings: the preview keeps its height, and the open menu trails its button while the page scrolls. The menu is `fixed` and is moved by script after each scroll, inside a page that scrolls in its own box. Menu, Dropdown, Combobox, ContextMenu and MenuBar hold the page still while open, as Base UI's and Radix's menus do. PopoverPanel, which may stay open while you scroll, is tied to its button with CSS anchor positioning.
@@ -670,7 +670,7 @@ His words: *"previews need to have fixed heights, not fit to height, then everyt
 - The cards in `src/cards/` are not charts: they go to the second Blocks set, dashboards, PARKED until the first set is in use.
 - **Acceptance:** the Chart page has an example for each of 12 charts (the 14 less Candlestick and SegmentBar), each at one of the three heights, light and dark, no text under 12, no console error; metric's card looks the same with ProportionBar.
 
-### 2.65 — The seventh walk (2026-12-17, his pictures 610 to 623 in `_local/tmp/307-seventh-walk/`) — ✅ built 2026-12-17: View Code 16 under the label, line 3 at 0.34 ink; corners 0.8 curve; 54 menu buttons 0 fill change; open lists 14 and 17 from what is behind in dark; Dropdown text 1 off; Tooltip key shows; Schedule four views at 480. Notes and pictures in `_local/tmp/312-goal-run/265/`
+### 2.65 — The seventh walk (2026-12-17, his pictures 610 to 623 in `_local/trash/_media/307-seventh-walk/`) — ✅ built 2026-12-17: View Code 16 under the label, line 3 at 0.34 ink; corners 0.8 curve; 54 menu buttons 0 fill change; open lists 14 and 17 from what is behind in dark; Dropdown text 1 off; Tooltip key shows; Schedule four views at 480. Notes and pictures in `_local/trash/_media/312-goal-run/265/`
 His words: *"if you cant then make it back like it was because im not saying this for a fourth time."*
 - **View Code, the fourth time (S17 again).** The label sits 8 too low (20 from its middle to the foot, shadcn's 28) and the third code line is cut off hard. The label is 24 high with 16 under it, as 611's row. The code fades as in 612: ink falls steadily from the first line to nothing above the label, with no hard edge. The closed code block grows from 112 to 128 so that three lines and the label fit. If it cannot be matched, it goes back to the version before 2.63 (label centred, `linear-gradient(black 50%, transparent)`).
 - **The Corners example's icons (613, "wrong icon its not a corner").** It is on the Collapsible page, not Dropdown's check, which stays as built. The four `corner-*` icons have legs three times as long as their curve, so they read as a bracket. All four are redrawn as one clearly round quarter, as in `corner-independent`; the rail's corner fields and kol-fxr get it with the icons package.
@@ -742,7 +742,7 @@ His words: *"if you cant then make it back like it was because im not saying thi
 
 ### 5.2 — The old Folio files out of the repo's history (asked 2026-12-17: *"its public, its been public, lets get those files out"*) — done 2026-12-17: he ran it and pushed; 487 of 523 old files are out of every commit; the other 36 are the brand book's copy in `.kol/llm-context/lobby-history/_assets/2026-12-09-folio-brand-book/`, public brand material
 - Cause: on 2026-12-09 the Folio tickets (FolioResumeFeature, FolioBrandBookMode, FolioDashboardSlot) copied record's documents into `apps/folio/src/fixture/data/`, against the Folio plan's rule (plan-2026-11-05-folio 1.1), and the repo is public.
-- The new fixture and the retaken docs pictures are copied to `_local/tmp/308-history-purge/` to put back after the rewrite.
+- The new fixture and the retaken docs pictures are copied to `_local/retired/415-drawings-and-fixtures/308-history-purge/` to put back after the rewrite.
 - His steps, in order: commit the tree; `brew install git-filter-repo`; `git filter-repo --force --invert-paths --path apps/folio/src/fixture/ --path docs/documentation/09-apps/_assets/folio/ --path-glob 'docs/documentation/_assets/chassis/folio-*.png'`; copy the three folders back from 308; commit; add the remote again; force-push main and the tags; clone fresh on the iMac; ask GitHub Support to purge cached views.
 - **Acceptance:** a fresh clone holds 0 files matching kol-website's `apps/record/data`, in any commit; the iMac's clone is the fresh one.
 
@@ -800,7 +800,7 @@ A part made for one app still lands in the KOL, never in the app. Reviewed 2026-
   - The canvas readouts join too: the origin picker with X, Y, W and H, and the glyph's sidebearings and advance.
   - Every button group is one rounded box with square joins, cells wider than tall, filling its field column. Align icons are the solid ones, never outlines.
   - fxr's Tune panel (harmony, curves, corners, guides, grid) is not alignment; it is its own group, Construction, skipped for now.
-  - Pictures: `_local/tmp/290-alignment-talk/`.
+  - Pictures: `_local/trash/_media/290-alignment-talk/`.
   - **Acceptance:** the Alignment page opens on the Position panel with no blue square; every group's width equals its field column; no outline align icon on the page; Alt swaps the aligns.
 - Message, Message scroller and Group chat (2026-12-17). His words: answering these common parts *"makes everyting tighter, and brings together components"*, as our windows, walkthroughs and fxr's comments. Not in this plan.
 - Design-tool blocks (editor, type lab) and dashboard blocks: a second and third Blocks set, after the first is in use.

@@ -310,7 +310,7 @@
    },
    "shadows": {
     "float": "rgba(0, 0, 0, 0.16) 0px 8px 24px -8px, rgba(0, 0, 0, 0.12) 0px 2px 6px -2px",
-    "menu": "rgba(0, 0, 0, 0.5) 0px 1px 3px 0px, rgba(0, 0, 0, 0.06) 0px 3px 8px 0px, rgba(255, 255, 255, 0.3) 0px 0px 0.5px 0px inset, rgba(255, 255, 255, 0.08) 0px 0.5px 0px 0px inset",
+    "menu": "rgba(0, 0, 0, 0.5) 0px 1px 3px 0px, rgba(0, 0, 0, 0.06) 0px 3px 8px 0px",
     "modal": "rgba(0, 0, 0, 0.5) 0px 1px 3px 0px, rgba(0, 0, 0, 0.06) 0px 3px 8px 0px, rgba(255, 255, 255, 0.3) 0px 0px 0.5px 0px inset, rgba(255, 255, 255, 0.08) 0px 0.5px 0px 0px inset",
     "tooltip": "rgba(0, 0, 0, 0.35) 0px 5px 12px 0px, rgba(0, 0, 0, 0.5) 0px 1px 3px 0px",
     "rail-up": "rgba(0, 0, 0, 0.16) 0px -8px 40px 0px",
@@ -644,7 +644,7 @@
    },
    "shadows": {
     "float": "rgba(0, 0, 0, 0.4) 0px 8px 24px -8px, rgba(0, 0, 0, 0.3) 0px 2px 6px -2px",
-    "menu": "rgba(0, 0, 0, 0.5) 0px 1px 3px 0px, rgba(0, 0, 0, 0.35) 0px 3px 8px 0px, rgba(255, 255, 255, 0.3) 0px 0px 0.5px 0px inset, rgba(255, 255, 255, 0.08) 0px 0.5px 0px 0px inset",
+    "menu": "rgba(0, 0, 0, 0.5) 0px 1px 3px 0px, rgba(0, 0, 0, 0.35) 0px 3px 8px 0px",
     "modal": "rgba(0, 0, 0, 0.5) 0px 1px 3px 0px, rgba(0, 0, 0, 0.35) 0px 3px 8px 0px, rgba(255, 255, 255, 0.3) 0px 0px 0.5px 0px inset, rgba(255, 255, 255, 0.08) 0px 0.5px 0px 0px inset",
     "tooltip": "rgba(0, 0, 0, 0.35) 0px 5px 12px 0px, rgba(0, 0, 0, 0.5) 0px 1px 3px 0px",
     "rail-up": "rgba(0, 0, 0, 0.45) 0px -8px 40px 0px",
@@ -980,7 +980,7 @@
    },
    "shadows": {
     "float": "rgba(0, 0, 0, 0.16) 0px 8px 24px -8px, rgba(0, 0, 0, 0.12) 0px 2px 6px -2px",
-    "menu": "rgba(0, 0, 0, 0.5) 0px 1px 3px 0px, rgba(0, 0, 0, 0.06) 0px 3px 8px 0px, rgba(255, 255, 255, 0.3) 0px 0px 0.5px 0px inset, rgba(255, 255, 255, 0.08) 0px 0.5px 0px 0px inset",
+    "menu": "rgba(0, 0, 0, 0.5) 0px 1px 3px 0px, rgba(0, 0, 0, 0.06) 0px 3px 8px 0px",
     "modal": "rgba(0, 0, 0, 0.5) 0px 1px 3px 0px, rgba(0, 0, 0, 0.06) 0px 3px 8px 0px, rgba(255, 255, 255, 0.3) 0px 0px 0.5px 0px inset, rgba(255, 255, 255, 0.08) 0px 0.5px 0px 0px inset",
     "tooltip": "rgba(0, 0, 0, 0.35) 0px 5px 12px 0px, rgba(0, 0, 0, 0.5) 0px 1px 3px 0px",
     "rail-up": "rgba(0, 0, 0, 0.16) 0px -8px 40px 0px",
@@ -1314,7 +1314,7 @@
    },
    "shadows": {
     "float": "rgba(0, 0, 0, 0.4) 0px 8px 24px -8px, rgba(0, 0, 0, 0.3) 0px 2px 6px -2px",
-    "menu": "rgba(0, 0, 0, 0.5) 0px 1px 3px 0px, rgba(0, 0, 0, 0.35) 0px 3px 8px 0px, rgba(255, 255, 255, 0.3) 0px 0px 0.5px 0px inset, rgba(255, 255, 255, 0.08) 0px 0.5px 0px 0px inset",
+    "menu": "rgba(0, 0, 0, 0.5) 0px 1px 3px 0px, rgba(0, 0, 0, 0.35) 0px 3px 8px 0px",
     "modal": "rgba(0, 0, 0, 0.5) 0px 1px 3px 0px, rgba(0, 0, 0, 0.35) 0px 3px 8px 0px, rgba(255, 255, 255, 0.3) 0px 0px 0.5px 0px inset, rgba(255, 255, 255, 0.08) 0px 0.5px 0px 0px inset",
     "tooltip": "rgba(0, 0, 0, 0.35) 0px 5px 12px 0px, rgba(0, 0, 0, 0.5) 0px 1px 3px 0px",
     "rail-up": "rgba(0, 0, 0, 0.45) 0px -8px 40px 0px",
@@ -1357,22 +1357,12 @@
    "allowed": "the resume's cover, a sheet of paper on the desk, as .kol-a4-sheet (moved from kol-resume 2026-12-21)"
   },
   {
-   "at": "packages/folio/src/resume/styles/kol-kit-preview.css:17",
-   "text": "box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);",
-   "allowed": "the kit preview's continuous sheet, paper on the desk, as .kol-a4-sheet (moved from kol-resume 2026-12-21)"
-  },
-  {
-   "at": "packages/print/src/PrintStudio.jsx:59",
-   "text": "const preview = printable.replace('html{zoom:0.6665}body{margin:0}', `html{zoom:${ZOOM}}body{margin:0;padding:24px 0;background:#d4d4d8}.sheet{margin:0 auto 24p",
-   "allowed": "CSS written into the print preview frame, which loads no theme"
-  },
-  {
    "at": "packages/theme/kol-components-atoms.css:977",
    "text": "box-shadow: 0 0 4px 3.5px rgba(0, 0, 0, 0.4);",
    "allowed": "the play disc sits on media, so its halo is black on any page"
   },
   {
-   "at": "packages/theme/kol-components-organisms.css:1164",
+   "at": "packages/theme/kol-components-organisms.css:1166",
    "text": "box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);",
    "allowed": "a sheet of paper on the desk, white with a black shadow in either mode, as kol-styleguide drew it"
   }

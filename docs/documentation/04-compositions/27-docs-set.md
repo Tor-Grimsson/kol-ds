@@ -10,6 +10,7 @@ aliases:
   - reader-page
 sources:
   - packages/shell/src/ReaderPage.jsx
+  - packages/shell/src/DocsSite.jsx
   - packages/shell/src/DocsRail.jsx
   - packages/shell/src/DocsArticle.jsx
   - packages/shell/src/DocsCards.jsx
@@ -32,27 +33,52 @@ related:
 
 # Docs set
 
-One page, three pieces. The station `apps/docs` draws it: `pnpm docs:dev`, port 5220, its pages the markdown files in `apps/docs/src/docs/<section>/<group>/`.
+A docs site outside the Chassis is `DocsSite`. The station `apps/docs` draws it: `pnpm docs:dev`, port 5220, its pages the markdown files in `apps/docs/src/docs/<section>/<group>/`.
 
 | Piece | Part | Package |
 |---|---|---|
+| A docs site, whole | `DocsSite` | kol-shell |
 | The page | `ReaderPage` | kol-shell |
 | The left rail | `DocsRail` | kol-shell |
 | The front page's cards | `DocsCards` | kol-shell |
 | An app's written page, whole | `DocsArticle` | kol-shell |
 | The top rail, search field, front page, Copy page | `DocsTopRail`, `DocsSearchField`, `DocsHome`, `DocsCopyPage` | kol-shell |
+| The pages on mobile | `DocsPlaces`, drawn by `DocsSite` | kol-shell |
+| The search | `DocsSearch`, drawn by `DocsSite` | kol-shell, on kol-search |
 | Callouts, a ```feature line (`featureOf`), in-app links in place | `MarkdownBody` | kol-framework |
 | The text style | `data-markdown="docs"` (`variant="docs"`) | kol-theme, kol-framework |
 
 ## Use
 
 ```jsx
-<ReaderPage variant="docs" left={<DocsRail sections={sections} current={href} />}
-  top={<BrowserTopBar crumbs={['Docs', 'Guide', 'Install']} />} title="Install" lede="Add the packages." source={markdown} toc={toc}
-  prev={{ label: 'Previous', title: 'Overview', href: '/docs' }} />
+<DocsSite name="fxr" markSvg={mark} home="/docs" line="How fxr works." sections={sections} back={{ label: 'Open fxr', href: '/' }} />
 ```
 
-The parent is a flex column with a height. The page scrolls its own column.
+It fills the window and stands inside the app's router. fxr's `/docs` and `apps/docs` draw it.
+
+## DocsSite
+
+| Prop | Use |
+|---|---|
+| `name` | The product: beside the mark, the front page's title, the tab's title |
+| `markSvg` | The mark, an SVG's markup |
+| `line` | The front page's line under the title |
+| `home` | The front page's address, `/` by default. Every page's address starts with it |
+| `sections` | `DocsRail`'s, each page with its `source` (markdown), a group with an optional `description` for its card |
+| `unlisted` | Pages with an address and no row in the rail |
+| `back` | `{ label, href }`, the way back to the app: in the top bar from 1280, at the rail's foot under 1024 |
+| `resolve`, `featureOf` | `MarkdownBody`'s. `resolve` is also given `page`, the open one |
+
+| Region | Measure |
+|---|---|
+| Top bar | the full width, 64 high, a line under it: the mark, the name and Docs, the sections, the search field, the way back |
+| Left rail | `--kol-docs-rail-w` (264), a line at its right: the filter at its head, then the sections |
+| Front page, at `home` | the title, the line, the search field, then a grid of cards for each section |
+| A page | the breadcrumb, the title, the text, the next page; On this page beside it, with Copy page under it |
+| Ground | `--kol-surface-primary` for all of it; cards, fields and the lit row on `--kol-ui-field` |
+| Rail rows and On this page | 14 / 22, as the showcase's docs |
+
+The search fields and ⌘K open the search: every page's title, description, headings and text. A hit goes to the page, or to the heading the words stand under. `/` goes to the filter. Under 1024 the rail opens from the top bar's Menu button, over the whole width on mobile.
 
 ## ReaderPage
 
@@ -84,18 +110,19 @@ The parent is a flex column with a height. The page scrolls its own column.
 | `current` | The open page's `href` |
 | `linkComponent` | A router's Link |
 | `onPick` | A page row was pressed. Pass the Overlay's close |
-| `filterRef` | A ref given `{ focus() }`, which opens find, for a host with its own search |
-| `commandKey` | ⌘K opens find too, on by default. `false` in an app whose ⌘K is its own |
+| `filterRef` | A ref given `{ focus() }`, which goes to the filter, for a host with its own search field |
+| `commandKey` | ⌘K goes to the filter too, on by default. `false` in an app whose ⌘K is its own |
+| `footer` | A row that stays at the rail's foot |
 
-The search icon in the rail's head opens find in the place of the sections (`RailFind`), as ⌘F, `/` and ⌘K do. Enter goes to the lit page; Escape puts the sections back. A group is open when it holds the open page. A group's first page with `isIndex` reads Overview. The open page's row carries `aria-current="page"` and is scrolled into view when the page changes and when the Overlay opens.
+The filter stands at the rail's head and stays while the pages scroll. It leaves the pages whose title or description holds the text, their groups open. `/` and ⌘K go to it, Enter opens the first page left, Escape clears it. A group is open when it holds the open page. A group's first page with `isIndex` reads Overview. The open page's row carries `aria-current="page"` and is scrolled into view when the page changes and when the Overlay opens.
 
-Under 1024 the host draws the key that opens the rail (fxr's top rail Menu key) and passes `leftOpen` and `onLeftClose` to `ReaderPage`.
+Under 1024 `DocsSite` opens the rail from the top bar's Menu button. A host of its own passes `leftOpen` and `onLeftClose` to `ReaderPage`.
 
 ## DocsArticle
 
 How an app's written pages are kept and added is on [[../10-products/08-docs/01-overview|the Docs product]].
 
-An app's own written page, for an app with a few of them (chess's The bot, `kol-chess/docs/documentation/05-app/08-the-bot.md`, and Insights, `kol-chess/docs/documentation/05-app/07-insights.md`). It draws `CatalogFrame`, `BrowserTopBar` and `ReaderPage variant="docs"`, so its text is `MarkdownBody variant="docs"`, and fills its parent's width at the window's height. The rail is a `LeftRail`: one root, the pages as its branches, the open page's chapters under it. A docs site of many pages is `ReaderPage` with `DocsRail`.
+An app's own written page, for an app with a few of them (chess's The bot, `kol-chess/docs/documentation/05-app/08-the-bot.md`, and Insights, `kol-chess/docs/documentation/05-app/07-insights.md`). It draws `CatalogFrame`, `BrowserTopBar` and `ReaderPage variant="docs"`, so its text is `MarkdownBody variant="docs"`, and fills its parent's width at the window's height. The rail is a `LeftRail`: one root, the pages as its branches, the open page's chapters under it. A docs site of many pages is `DocsSite`.
 
 | Prop | Use |
 |---|---|
@@ -161,19 +188,13 @@ Under 1024 On this page is one bar at the head of the column.
 | table cell | sans 400 | 14 / 20 |
 | eyebrow | mono 400 upper | 11 / 16 |
 
-Sans set is Inter in the Kolbox style and TG Rot in the others. `SpecList` takes the table cell's size inside this set. Rail rows and On this page are the Chassis's control text, 11 / 16.
+Sans set is Inter in the Kolbox style and TG Rot in the others. `SpecList` takes the table cell's size inside this set. Rail rows and On this page are the Chassis's control text, 11 / 16; in `DocsSite` they are 14 / 22.
 
 The column is 760 wide. Text is the 80 ink, titles the full ink, labels the 64. A link is the text's ink over an accent rule. A set names its link, marker and quote colours with `--kol-md-link-ink`, `--kol-md-link-rule`, `--kol-md-marker` and `--kol-md-quote-rule`; a set that names none keeps the accent.
 
 ## Ground
 
-The two grounds are the [[29-chassis|Chassis]]'s: the rails one tone, the page the canvas's.
-
-| Region | Token |
-|---|---|
-| Left rail | `--kol-surface-secondary` |
-| Page, top bar, On this page | `--kol-ui-canvas` |
-| Cards, fields and code blocks on the page | `--kol-surface-secondary` |
+`ReaderPage` with `ground` and `DocsSite` stand on `--kol-surface-primary`.
 
 `DocsArticle` stands on one ground, its frame's `--kol-surface-secondary`.
 

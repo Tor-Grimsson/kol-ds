@@ -19,11 +19,11 @@
 - Same headless Chrome at 2x as last round, against the folio and showcase dev servers he runs.
 - PNGs to `_local/tmp/<next>-img-pages-new-views/<app>/<view>--<skin>--<width>.png`.
 - Acceptance: file count equals rows × 4 less the named phone gaps; every PNG is 2880 or 780 px wide.
-- **✅ 2026-12-09:** 28 PNGs in `_local/tmp/232-img-pages-new-views/` (folio 24, workshop 4), 0 page errors.
+- **✅ 2026-12-09:** 28 PNGs in `_local/retired/412-figma-work/232-img-pages-new-views/` (folio 24, workshop 4), 0 page errors.
 
 ## W2 — Figma
 
 ### 2.1 — Append the rows
 - kol-figma-agent adds the new rows under the existing ones on img-folio and img-workshop in `❖ library--kol-ds-ui`.
 - Acceptance: img-folio gains 6 rows and img-workshop 1, 0 overlaps, one render per page in `_local/screenshots/`.
-- **✅ 2026-12-09:** img-folio sections f5 to f10 (`3414:10` to `3414:35`, 24 frames), img-workshop w5 modules (`3414:40`, 4 frames), rows 1300 apart so 0 overlaps. Renders `_local/screenshots/110-img-folio-new-rows.png`, `111-img-workshop-modules.png`.
+- **✅ 2026-12-09:** img-folio sections f5 to f10 (`3414:10` to `3414:35`, 24 frames), img-workshop w5 modules (`3414:40`, 4 frames), rows 1300 apart so 0 overlaps. Renders `_local/trash/_media/screenshots/001-before-888/110-img-folio-new-rows.png`, `111-img-workshop-modules.png`.

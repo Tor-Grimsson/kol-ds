@@ -3,10 +3,10 @@
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** molecules
 - **Family:** Dashboard
-- **Tags:** `family/dashboard` `used-by/kol-branding` `used-by/kol-chess` `used-by/kol-foundry` `used-by/kol-fxr` `used-by/kol-monitor` `used-by/kol-website`
-- **Real-world usages found:** 45 across 18 files in 6 apps
+- **Tags:** `family/dashboard` `used-by/kol-branding` `used-by/kol-chess` `used-by/kol-fxr` `used-by/kol-hq` `used-by/kol-monitor` `used-by/kol-website`
+- **Real-world usages found:** 44 across 18 files in 6 apps
 - **Weighted inbound:** 58★ across 18 edges: 4×4★ · 14×3★
-- **Used in:** kol-branding, kol-chess, kol-foundry, kol-fxr, kol-monitor, kol-website
+- **Used in:** kol-branding, kol-chess, kol-fxr, kol-hq, kol-monitor, kol-website
 - **Drawn by:** Behaviours, ChartHead
 
 ## Who depends on this
@@ -19,10 +19,10 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 4 | 10 | `kol-chess/src/stats/StatsPage.jsx` |
 | 4 | 5 | `kol-website/apps/foundry/src-c/routes/foundry/FoundryInfo.jsx` |
 | 4 | 4 | `kol-website/apps/metric/src/dashboard/Cards.jsx` |
-| 3 | 2 | `kol-foundry/tg-tools/kol-typelab/src/pages/Home.jsx` |
 | 3 | 1 | `kol-branding/packages/kol-resume/src/pages/Portfolio.jsx` |
 | 3 | 1 | `kol-chess/src/chess/apparatus/ChessGameCardFull.jsx` |
 | 3 | 1 | `kol-fxr/src/editor/app/CardGate.jsx` |
+| 3 | 1 | `kol-hq/apps/folio-hq/src/dashboard/Dashboard.jsx` |
 | 3 | 1 | `kol-monitor/src/docs/ModuleCards.jsx` |
 | 3 | 1 | `kol-monitor/src/docs/PatchBlock.jsx` |
 | 3 | 1 | `kol-website/apps/foundry/src/FoundryNextHome.jsx` |
@@ -55,18 +55,19 @@ From `kol-chess/src/stats/StatsPage.jsx`:
                   {rows.map((r) => <Item key={r.key} size="sm" icon={r.icon} title={r.label} description={r.note} actions={<Text variant="title" ink="emphasis" className="tabular-nums">{r.value}</Text>} data-row={r.key} />
 ```
 
-From `kol-foundry/tg-tools/kol-typelab/src/pages/Home.jsx`:
-
-```jsx
-<Card key={p.id} title={p.name} sub={section === 'trash' ? 'In trash, open to restore' : agoShort(p.updated)} star onClick={() => open(p)}>
-                  <Specimen data-project={p.id} text={specimenText(p)} params={p.params} locks={p.locks} overrides={p.overrides} className="h-[100px] max-w-[270px] text-oq-96" data-card-specimen={specimenText(p)} />
-```
-
 From `kol-fxr/src/editor/app/CardGate.jsx`:
 
 ```jsx
 <Card role="dialog" aria-label={title} className="w-full max-w-sm" title={title}
         description={upright ? 'Turn the tablet on its side' : `Needs a window at least ${width} wide`}>
+```
+
+From `kol-hq/apps/folio-hq/src/dashboard/Dashboard.jsx`:
+
+```jsx
+<Card key={p.id} title={p.title} description={p.kind} action={<Tag hash={false}>{p.status}</Tag>}>
+          {p.notes}
+          {p.progress && <Progress className={p.notes ? 'my-4' : 'mb-4'} value={p.progress.pct} ariaLabel={p.progress.label} caption={`${p.progress.label}, ${p.progress.note}`} />
 ```
 
 From `kol-monitor/src/docs/ModuleCards.jsx`:

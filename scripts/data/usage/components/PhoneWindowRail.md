@@ -1,13 +1,13 @@
 # PhoneWindowRail
 
-- **Package:** `@kolkrabbi/kol-shell`
-- **Category:** flat
+- **Package:** `@kolkrabbi/kol-component`
+- **Category:** organisms
 - **Family:** none
 - **Tags:** `used-by/kol-chess`
-- **Real-world usages found:** 12 across 7 files in 1 apps
-- **Weighted inbound:** 23★ across 7 edges: 2×4★ · 5×3★
+- **Real-world usages found:** 11 across 6 files in 1 apps
+- **Weighted inbound:** 20★ across 6 edges: 2×4★ · 4×3★
 - **Used in:** kol-chess
-- **Drawn by:** CatalogFrame, CatalogHome, DocsArticle, HomePhone, HubSettingsRail, MobileSettingsRow, PhoneLayout, PhoneNav, ScreenActivity, ScreenFile, ScreenMirror, ScreenSearch and 1 more, which reach kol-branding, kol-fxr, kol-hq, kol-mirror, kol-monitor, kol-website
+- **Drawn by:** CatalogFrame, CatalogHome, DocsArticle, DocsPlaces, HomePhone, HubSettingsRail, MobileSettingsRow, PhoneLayout, PhoneNav, Rail, ScreenActivity, ScreenFile and 9 more, which reach kol-branding, kol-chrome-vcap, kol-foundry, kol-fxr, kol-hq, kol-mirror, kol-monitor, kol-website
 
 ## Who depends on this
 
@@ -19,14 +19,13 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 4 | 3 | `kol-chess/src/screens/Analysis.jsx` |
 | 3 | 1 | `kol-chess/src/database/DatabaseHome.jsx` |
 | 3 | 1 | `kol-chess/src/screens/FilterPhone.jsx` |
-| 3 | 1 | `kol-chess/src/screens/Frame.jsx` |
 | 3 | 1 | `kol-chess/src/screens/Play.jsx` |
 | 3 | 1 | `kol-chess/src/stats/StatsScope.jsx` |
 
 ## Import
 
 ```jsx
-import { PhoneWindowRail } from '@kolkrabbi/kol-shell'
+import { PhoneWindowRail } from '@kolkrabbi/kol-component'
 ```
 
 ## Real usage

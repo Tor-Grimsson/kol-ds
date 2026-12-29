@@ -14,7 +14,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 3 | 1 | `kol-fxr/src/editor/mobile/screens/HomePhone.jsx` |
+| 3 | 1 | `kol-fxr/src/editor/mobile/screens/ScreenHome.jsx` |
 
 ## Import
 
@@ -24,7 +24,7 @@ import { ScreenActivity } from '@kolkrabbi/kol-shell'
 
 ## Real usage
 
-From `kol-fxr/src/editor/mobile/screens/HomePhone.jsx`:
+From `kol-fxr/src/editor/mobile/screens/ScreenHome.jsx`:
 
 ```jsx
 <ScreenActivity notifications={[]} />

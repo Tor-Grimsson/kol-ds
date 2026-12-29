@@ -7,7 +7,7 @@
 - **Real-world usages found:** 2 across 2 files in 2 apps
 - **Weighted inbound:** 6★ across 2 edges: 2×3★
 - **Used in:** kol-chess, kol-website
-- **Drawn by:** CatalogSearch, which reach kol-fxr, kol-hq, kol-monitor
+- **Drawn by:** CatalogSearch, which reach kol-fxr, kol-monitor
 
 ## Who depends on this
 

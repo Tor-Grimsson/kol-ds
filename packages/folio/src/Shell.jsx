@@ -59,7 +59,7 @@ export default function Shell() {
   return (
     <ShellContext.Provider value={shell}>
       {phone ? (
-        <PhoneLayout data-folio-shell data-folio-browser className="bg-surface-secondary!" places={bar} currentPath={bar.some((p) => p.path === shelf) ? shelf : pathname} onNavigate={navigate} nav={!isDocument}>
+        <PhoneLayout data-folio-shell data-folio-browser places={bar} currentPath={bar.some((p) => p.path === shelf) ? shelf : pathname} onNavigate={navigate} nav={!isDocument}>
           <Outlet />
         </PhoneLayout>
       ) : <div className="flex h-dvh overflow-hidden" data-folio-shell>

@@ -15,7 +15,7 @@ KOL is a set of React parts published to npm as `@kolkrabbi/*`. The packages shi
 | `@kolkrabbi/kol-icons` | The icons. `IconLoader name="search"`; every part that takes `icon` takes the same names. |
 | `@kolkrabbi/kol-component` | The parts: Button, Input, Field, Dropdown, Menu, TabsRow, Table, Tree, Rail, ModalDialog, Toast, MediaTileGallery and the rest. |
 | `@kolkrabbi/kol-framework` | `useTheme`, `ThemeToggle` and the site chrome. |
-| `@kolkrabbi/kol-shell` | The app shell: `AppShell` (the rail that collapses to icons), `WindowSignIn`, `HubSettingsRail`, `SettingsAccount`. |
+| `@kolkrabbi/kol-shell` | The app shell: `AppClassic` (the rail that collapses to icons), `WindowSignIn`, `HubSettingsRail`, `SettingsAccount`. |
 
 Rules for the parts:
 

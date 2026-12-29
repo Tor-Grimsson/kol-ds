@@ -8,6 +8,8 @@
  * public text file (a manifest loads its icons). Template paths count: `/previews/modules/${id}.webp` loads
  * every file it can match.
  *
+ * `headApp({ icon: '/pulse' })` in an app's Vite config loads the icons `headApp` links from that folder.
+ *
  * A video's segment passes when the playlist beside it lists it.
  *
  * Two exceptions, both checked another way:
@@ -47,6 +49,9 @@ const corpus = sources.map((p) => ({ p: relative(ROOT, p), text: readFileSync(p,
 
 const templates = []
 for (const { text } of corpus) {
+  for (const m of text.matchAll(/\bheadApp\(\{[^)]*?\bicon: '([^']+)'/g)) {
+    templates.push(new RegExp(`^${m[1]}/(?:apple-touch-icon-dark|icon-192|icon-512|icon-512-maskable)\\.png$`))
+  }
   for (const m of text.matchAll(/`([^`\n]*\$\{[^`\n]*)`/g)) {
     if (!m[1].includes('/')) continue
     const parts = m[1].split(/\$\{[^}]*\}/)

@@ -132,6 +132,8 @@ Plus: a `:focus-visible` ring everywhere (2px `--kol-focus-ring`, offset 2), kol
 
 ## Conformance
 
+**A dropdown has no click or open state.** Open, it looks as it does closed, and only its chevron turns. A second press on any button that opened a menu closes it, a `...` button too.
+
 | Control | How it wears the chrome |
 |---|---|
 | **Button** | The origin. Emits `kol-btn kol-btn-{variant} kol-btn-{size}` (+ `kol-btn-icon` when iconOnly: was an inline style, which beat every consumer display utility; chrome is layered CSS now, so `lg:hidden` et al. stay sovereign, brief-2.0 defect 1). |

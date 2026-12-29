@@ -21,7 +21,7 @@ related:
 
 | Phase | What was done | Measured |
 |---|---|---|
-| 1.1 | Figma's float variables whose code token moved are `app/*`, ids kept; the 13 sans `roles/app` styles bind `font/sans` | 20 renamed, six stay float (no code token moved); snapshot `_local/tmp/018-closing-figma/before.json` |
+| 1.1 | Figma's float variables whose code token moved are `app/*`, ids kept; the 13 sans `roles/app` styles bind `font/sans` | 20 renamed, six stay float (no code token moved); snapshot `_local/trash/412-figma-work/018-closing-figma/before.json` |
 | 1.2 | `--kol-font-family-sans-set` and `kol-type-sans-classes.css`; the `-gothic` names aliased until 2027-01-04 | 0 consumer reads of the old token; `validate:retirements` lists both |
 | 1.3 | Nine `roles/ui` styles on `font/sans`; `roles/ui/help-medium` removed, its one live layer on `help` | 359 styles; 0 text nodes on a missing style |
 | 2.1 | `ui/value-font`, `-text`, `-weight` in the theme collection; `roles/ui/value` binds them; the 10 sm Input masters read it | kolbox Inter 11 / 16 at 450, default mono 12 / 16 at 400 |
@@ -32,7 +32,7 @@ related:
 | 4.1 | `kol-color-popover-rule--kolbox` restored as an alias (the one of seven a consumer uses) | the other six: 0 consumer uses |
 | 4.2 | The focus ring on Tab only under kolbox, as every theme; the transport row on play's box; the Avatar ring `--kol-avatar-ring`, kolbox the ink at 40% | 6 of 6 no outline after a click; the ring the old line colour in default, minimal and reader |
 | 5.1 | The nine packages published and read on the registry; `02-shipped-packages.md` follows; nine tickets closed in `lobby/done/`, receipts to kol-fxr | `npm view` lists each version; `lobby --lint` clean |
-| 5.2 | Both plans read BUILT; working sheets 001 and 003 to 006 to `_local/tmp/022-closing-plan-pictures/` | |
+| 5.2 | Both plans read BUILT; working sheets 001 and 003 to 006 to `_local/trash/_media/022-closing-plan-pictures/` | |
 
 ## Decisions
 

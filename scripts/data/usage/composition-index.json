@@ -1,4 +1,11 @@
 {
+  "packages/component/src/atoms/A4Page.jsx": [
+    {
+      "target": "Tag",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
   "packages/component/src/atoms/Avatar.jsx": [
     {
       "target": "IconLoader",
@@ -860,6 +867,11 @@
       "stars": 3
     },
     {
+      "target": "FilledTriggers",
+      "uses": 1,
+      "stars": 3
+    },
+    {
       "target": "IconLoader",
       "uses": 1,
       "stars": 3
@@ -1106,6 +1118,13 @@
     },
     {
       "target": "Menu",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/molecules/PdfPage.jsx": [
+    {
+      "target": "A4Page",
       "uses": 1,
       "stars": 3
     }
@@ -1477,6 +1496,11 @@
   "packages/component/src/organisms/A4Pages.jsx": [
     {
       "target": "QuickLookFrame",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "A4Page",
       "uses": 1,
       "stars": 3
     }
@@ -2962,6 +2986,33 @@
       "stars": 3
     }
   ],
+  "packages/component/src/organisms/PhoneWindowRail.jsx": [
+    {
+      "target": "Button",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Menu",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "PhoneRail",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "PhoneWindow",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "PhoneTitleBar",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
   "packages/component/src/organisms/PickerColor.jsx": [
     {
       "target": "Input",
@@ -3310,6 +3361,16 @@
     {
       "target": "Divider",
       "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "RailFoot",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "PhoneWindowRail",
+      "uses": 1,
       "stars": 3
     },
     {
@@ -4611,17 +4672,12 @@
   ],
   "packages/component/src/organisms/WindowFrame.jsx": [
     {
-      "target": "Button",
-      "uses": 1,
-      "stars": 3
-    },
-    {
       "target": "ModalDialog",
       "uses": 1,
       "stars": 3
     },
     {
-      "target": "Rail",
+      "target": "PhoneWindowRail",
       "uses": 1,
       "stars": 3
     }
@@ -4932,14 +4988,14 @@
       "stars": 3
     }
   ],
-  "packages/component/src/organisms/schedule/ScheduleMonth.jsx": [
+  "packages/component/src/organisms/schedule/ScheduleHours.jsx": [
     {
       "target": "ButtonBase",
       "uses": 1,
       "stars": 3
     }
   ],
-  "packages/component/src/organisms/schedule/ScheduleWeek.jsx": [
+  "packages/component/src/organisms/schedule/ScheduleMonth.jsx": [
     {
       "target": "ButtonBase",
       "uses": 1,
@@ -5041,12 +5097,22 @@
   ],
   "packages/dashboards/src/cards/ChartHead.jsx": [
     {
-      "target": "MenuMore",
-      "uses": 2,
+      "target": "Card",
+      "uses": 1,
       "stars": 3
     },
     {
-      "target": "Card",
+      "target": "Menu",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "MenuTrigger",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "MenuMore",
       "uses": 1,
       "stars": 3
     },
@@ -5198,6 +5264,13 @@
       "stars": 3
     }
   ],
+  "packages/dashboards/src/layout/DashboardBar.jsx": [
+    {
+      "target": "FilledTriggers",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
   "packages/dashboards/src/shared/useChartLabel.jsx": [
     {
       "target": "Tooltip",
@@ -5208,7 +5281,7 @@
   "packages/dashboards/src/wall/DashboardWall.jsx": [
     {
       "target": "Button",
-      "uses": 2,
+      "uses": 1,
       "stars": 3
     },
     {
@@ -5405,11 +5478,6 @@
   ],
   "packages/folio/src/Browser.jsx": [
     {
-      "target": "Rail",
-      "uses": 2,
-      "stars": 3
-    },
-    {
       "target": "Avatar",
       "uses": 1,
       "stars": 3
@@ -5441,6 +5509,11 @@
     },
     {
       "target": "HomeRail",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Rail",
       "uses": 1,
       "stars": 3
     },
@@ -5600,9 +5673,19 @@
       "stars": 4
     },
     {
-      "target": "NavRow",
-      "uses": 6,
+      "target": "LabeledControlSection",
+      "uses": 5,
       "stars": 4
+    },
+    {
+      "target": "NavRow",
+      "uses": 4,
+      "stars": 4
+    },
+    {
+      "target": "Tag",
+      "uses": 2,
+      "stars": 3
     },
     {
       "target": "DocsToc",
@@ -5610,7 +5693,7 @@
       "stars": 3
     },
     {
-      "target": "Tag",
+      "target": "ToggleGroup",
       "uses": 1,
       "stars": 3
     },
@@ -5620,7 +5703,17 @@
       "stars": 3
     },
     {
+      "target": "Rail",
+      "uses": 1,
+      "stars": 3
+    },
+    {
       "target": "MediaViewer",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "RailHeader",
       "uses": 1,
       "stars": 3
     },
@@ -5643,7 +5736,7 @@
   "packages/folio/src/FolioLibrary.jsx": [
     {
       "target": "Button",
-      "uses": 5,
+      "uses": 3,
       "stars": 4
     },
     {
@@ -5658,6 +5751,16 @@
     },
     {
       "target": "Input",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "SectionText",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Item",
       "uses": 1,
       "stars": 3
     },
@@ -5690,12 +5793,7 @@
     },
     {
       "target": "Button",
-      "uses": 3,
-      "stars": 4
-    },
-    {
-      "target": "IconLoader",
-      "uses": 3,
+      "uses": 4,
       "stars": 4
     },
     {
@@ -5709,12 +5807,22 @@
       "stars": 4
     },
     {
+      "target": "IconLoader",
+      "uses": 2,
+      "stars": 3
+    },
+    {
       "target": "PhoneChips",
       "uses": 2,
       "stars": 3
     },
     {
       "target": "Menu",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "PhoneWindowRail",
       "uses": 1,
       "stars": 3
     },
@@ -5735,11 +5843,6 @@
     },
     {
       "target": "PhoneStrip",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "PhoneWindowRail",
       "uses": 1,
       "stars": 3
     },
@@ -5766,12 +5869,12 @@
       "stars": 3
     },
     {
-      "target": "ContentCollection",
+      "target": "PhoneRow",
       "uses": 1,
       "stars": 3
     },
     {
-      "target": "PhoneRow",
+      "target": "CatalogGrid",
       "uses": 1,
       "stars": 3
     }
@@ -5864,7 +5967,7 @@
   "packages/folio/src/ResumeApplications.jsx": [
     {
       "target": "LabeledControl",
-      "uses": 7,
+      "uses": 11,
       "stars": 4
     },
     {
@@ -5884,6 +5987,11 @@
     },
     {
       "target": "Badge",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "LabeledControlSection",
       "uses": 2,
       "stars": 3
     },
@@ -5914,6 +6022,11 @@
     }
   ],
   "packages/folio/src/ResumeKit.jsx": [
+    {
+      "target": "A4Page",
+      "uses": 1,
+      "stars": 3
+    },
     {
       "target": "A4Pages",
       "uses": 1,
@@ -5979,6 +6092,11 @@
       "stars": 3
     },
     {
+      "target": "A4Page",
+      "uses": 1,
+      "stars": 3
+    },
+    {
       "target": "PickerFill",
       "uses": 1,
       "stars": 3
@@ -6030,13 +6148,13 @@
   ],
   "packages/folio/src/Writer.jsx": [
     {
-      "target": "LabeledControl",
+      "target": "Button",
       "uses": 12,
       "stars": 4
     },
     {
-      "target": "Button",
-      "uses": 11,
+      "target": "LabeledControl",
+      "uses": 12,
       "stars": 4
     },
     {
@@ -6066,6 +6184,11 @@
     },
     {
       "target": "LabeledControlSection",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "RailResize",
       "uses": 2,
       "stars": 3
     },
@@ -6152,12 +6275,12 @@
       "stars": 3
     },
     {
-      "target": "IconLoader",
+      "target": "PhoneWindowRail",
       "uses": 1,
       "stars": 3
     },
     {
-      "target": "PhoneWindowRail",
+      "target": "IconLoader",
       "uses": 1,
       "stars": 3
     }
@@ -6193,6 +6316,11 @@
   ],
   "packages/folio/src/resume/components/KitOptions.jsx": [
     {
+      "target": "LabeledControlSection",
+      "uses": 3,
+      "stars": 4
+    },
+    {
       "target": "Button",
       "uses": 2,
       "stars": 3
@@ -6220,6 +6348,48 @@
       "stars": 3
     }
   ],
+  "packages/folio/src/resume/components/ResumeFrame.jsx": [
+    {
+      "target": "LabeledControlSection",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "A4Canvas",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Rail",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "PhoneWindowRail",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "ZoomBar",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "EditorShell",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "RailHeader",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
   "packages/folio/src/resume/pages/CoverLetter.jsx": [
     {
       "target": "ToggleGroup",
@@ -6227,9 +6397,28 @@
       "stars": 3
     }
   ],
+  "packages/folio/src/resume/pages/KitPreview.jsx": [
+    {
+      "target": "A4Page",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "A4Pages",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
   "packages/folio/src/resume/pages/Portfolio.jsx": [
     {
       "target": "Card",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/folio/src/resume/pages/ResumeGrid.jsx": [
+    {
+      "target": "A4Page",
       "uses": 1,
       "stars": 3
     }
@@ -6262,6 +6451,20 @@
     },
     {
       "target": "LabeledControlSection",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/folio/src/resume/pages/ResumeMarginalia.jsx": [
+    {
+      "target": "A4Page",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/folio/src/resume/pages/ResumeRail.jsx": [
+    {
+      "target": "A4Page",
       "uses": 1,
       "stars": 3
     }
@@ -6364,6 +6567,11 @@
     },
     {
       "target": "Figure",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Kbd",
       "uses": 1,
       "stars": 3
     },
@@ -7649,11 +7857,43 @@
       "stars": 3
     }
   ],
+  "packages/print/src/PrintSheet.jsx": [
+    {
+      "target": "A4Page",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
   "packages/print/src/PrintStudio.jsx": [
+    {
+      "target": "LabeledControl",
+      "uses": 6,
+      "stars": 4
+    },
+    {
+      "target": "LabeledControlSection",
+      "uses": 5,
+      "stars": 4
+    },
     {
       "target": "Button",
       "uses": 3,
       "stars": 4
+    },
+    {
+      "target": "MenuDropdown",
+      "uses": 3,
+      "stars": 4
+    },
+    {
+      "target": "ToggleGroup",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "A4Canvas",
+      "uses": 2,
+      "stars": 3
     },
     {
       "target": "Input",
@@ -7666,7 +7906,32 @@
       "stars": 3
     },
     {
-      "target": "MenuDropdown",
+      "target": "ColorInputRow",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Menu",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Rail",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "ZoomBar",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "EditorShell",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "RailHeader",
       "uses": 1,
       "stars": 3
     }
@@ -7685,42 +7950,7 @@
   ],
   "packages/shell/src/AppHub.jsx": [
     {
-      "target": "CommandOverlay",
-      "uses": 2,
-      "stars": 3
-    },
-    {
-      "target": "Avatar",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "ShortcutsOverlay",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "MediaLibrary",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "AppShell",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "HubSettings",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "HubSettingsRail",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "HubDev",
+      "target": "AppClassic",
       "uses": 1,
       "stars": 3
     }
@@ -7749,54 +7979,14 @@
   ],
   "packages/shell/src/AppShell.jsx": [
     {
-      "target": "Button",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "Rail",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "MastheadContext",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "NavHiddenContext",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "SettingsToggleContext",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "PhoneNav",
+      "target": "AppClassic",
       "uses": 1,
       "stars": 3
     }
   ],
   "packages/shell/src/AppStudio.jsx": [
     {
-      "target": "SectionText",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "PageShell",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "CatalogPage",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "AppHub",
+      "target": "AppClassic",
       "uses": 1,
       "stars": 3
     }
@@ -7855,6 +8045,11 @@
     },
     {
       "target": "PhoneWindowRail",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "MobilePlaces",
       "uses": 1,
       "stars": 3
     },
@@ -8037,6 +8232,102 @@
       "stars": 3
     }
   ],
+  "packages/shell/src/ClassicFrame.jsx": [
+    {
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Rail",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "PhoneWindowRail",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "MastheadContext",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "NavHiddenContext",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "SettingsToggleContext",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "PhoneNav",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "MobilePlaces",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/shell/src/ClassicPages.jsx": [
+    {
+      "target": "CommandOverlay",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Avatar",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "ShortcutsOverlay",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "MediaLibrary",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "HubSettings",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "HubSettingsRail",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "HubDev",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/shell/src/ClassicStudio.jsx": [
+    {
+      "target": "SectionText",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "PageShell",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "CatalogPage",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
   "packages/shell/src/DeckScreenChrome.jsx": [
     {
       "target": "Button",
@@ -8151,6 +8442,11 @@
       "stars": 3
     },
     {
+      "target": "PhoneWindowRail",
+      "uses": 1,
+      "stars": 3
+    },
+    {
       "target": "LeftRail",
       "uses": 1,
       "stars": 3
@@ -8162,11 +8458,6 @@
     },
     {
       "target": "PhonePage",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "PhoneWindowRail",
       "uses": 1,
       "stars": 3
     },
@@ -8188,7 +8479,34 @@
       "stars": 3
     }
   ],
+  "packages/shell/src/DocsPlaces.jsx": [
+    {
+      "target": "Input",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "PhoneWindowRail",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "MobilePlaces",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
   "packages/shell/src/DocsRail.jsx": [
+    {
+      "target": "Input",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Kbd",
+      "uses": 1,
+      "stars": 3
+    },
     {
       "target": "NavRow",
       "uses": 1,
@@ -8203,19 +8521,11 @@
       "target": "Rail",
       "uses": 1,
       "stars": 3
-    },
+    }
+  ],
+  "packages/shell/src/DocsSearch.jsx": [
     {
-      "target": "RailHeader",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "RailFind",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "RailAct",
+      "target": "CommandOverlay",
       "uses": 1,
       "stars": 3
     }
@@ -8223,7 +8533,12 @@
   "packages/shell/src/DocsSite.jsx": [
     {
       "target": "Button",
-      "uses": 4,
+      "uses": 5,
+      "stars": 4
+    },
+    {
+      "target": "ReaderPage",
+      "uses": 3,
       "stars": 4
     },
     {
@@ -8237,12 +8552,52 @@
       "stars": 3
     },
     {
+      "target": "Breadcrumb",
+      "uses": 1,
+      "stars": 3
+    },
+    {
       "target": "TabsRow",
       "uses": 1,
       "stars": 3
     },
     {
+      "target": "MarkdownBody",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "DocsPlaces",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "DocsRail",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "DocsSearch",
+      "uses": 1,
+      "stars": 3
+    },
+    {
       "target": "DocsCards",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "DocsTopRail",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "DocsHome",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "DocsCopyPage",
       "uses": 1,
       "stars": 3
     }
@@ -8262,63 +8617,28 @@
   "packages/shell/src/HomeListPhone.jsx": [
     {
       "target": "Button",
-      "uses": 3,
-      "stars": 4
-    },
-    {
-      "target": "IconLoader",
-      "uses": 2,
-      "stars": 3
-    },
-    {
-      "target": "EmptyState",
       "uses": 1,
       "stars": 3
     },
     {
-      "target": "PhonePage",
+      "target": "MobileHome",
       "uses": 1,
       "stars": 3
     },
     {
-      "target": "PhoneRow",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "PhoneSection",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "PhoneListRow",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "PhoneCaption",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "PhoneWindowRail",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "HomeSections",
+      "target": "MobileFileList",
       "uses": 1,
       "stars": 3
     }
   ],
   "packages/shell/src/HomeSections.jsx": [
     {
-      "target": "Button",
-      "uses": 2,
-      "stars": 3
+      "target": "Text",
+      "uses": 3,
+      "stars": 4
     },
     {
-      "target": "Text",
+      "target": "Button",
       "uses": 2,
       "stars": 3
     },
@@ -8338,12 +8658,17 @@
       "stars": 3
     },
     {
-      "target": "CardSection",
+      "target": "Menu",
       "uses": 1,
       "stars": 3
     },
     {
       "target": "MobileFileRow",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "MobileFileList",
       "uses": 1,
       "stars": 3
     },
@@ -8518,6 +8843,11 @@
       "stars": 3
     },
     {
+      "target": "PhoneWindowRail",
+      "uses": 1,
+      "stars": 3
+    },
+    {
       "target": "SettingsPanel",
       "uses": 1,
       "stars": 3
@@ -8534,11 +8864,6 @@
     },
     {
       "target": "ThemeToggle",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "PhoneWindowRail",
       "uses": 1,
       "stars": 3
     },
@@ -8560,9 +8885,222 @@
       "stars": 3
     }
   ],
+  "packages/shell/src/MobileBrowse.jsx": [
+    {
+      "target": "Button",
+      "uses": 3,
+      "stars": 4
+    },
+    {
+      "target": "Menu",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Input",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "ButtonSplit",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "PhonePage",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/shell/src/MobileFileList.jsx": [
+    {
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "EmptyState",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Menu",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "MobileFileRow",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/shell/src/MobileFiles.jsx": [
+    {
+      "target": "TabsRow",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "PhoneButton",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "MobileFileList",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "PhonePage",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/shell/src/MobileFilterPress.jsx": [
+    {
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "PhoneWindowRail",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "PhoneListRow",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "PhoneCaption",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/shell/src/MobileHome.jsx": [
+    {
+      "target": "Avatar",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "IconLoader",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "PhonePage",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "HomeSections",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/shell/src/MobilePlaces.jsx": [
+    {
+      "target": "PhoneListRow",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "PhoneCaption",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
   "packages/shell/src/MobileScreen.jsx": [
     {
       "target": "Button",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/shell/src/MobileStart.jsx": [
+    {
+      "target": "Button",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Input",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "PhoneRail",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "IconLoader",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "MobileFileList",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "MobileTools",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "PhoneStack",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/shell/src/MobileTools.jsx": [
+    {
+      "target": "ToggleGroup",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Menu",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/shell/src/MobileWork.jsx": [
+    {
+      "target": "ToggleGroup",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "LabeledControl",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "PhoneRail",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "PhoneTopBar",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "PhoneNav",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "MobileTools",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Tabs",
       "uses": 1,
       "stars": 3
     }
@@ -8600,6 +9138,11 @@
   ],
   "packages/shell/src/PhoneLayout.jsx": [
     {
+      "target": "PhoneWindowRail",
+      "uses": 1,
+      "stars": 3
+    },
+    {
       "target": "PhoneNav",
       "uses": 1,
       "stars": 3
@@ -8613,9 +9156,11 @@
       "target": "PhoneScreen",
       "uses": 1,
       "stars": 3
-    },
+    }
+  ],
+  "packages/shell/src/PhoneListRow.jsx": [
     {
-      "target": "PhoneWindowRail",
+      "target": "IconLoader",
       "uses": 1,
       "stars": 3
     }
@@ -8627,12 +9172,12 @@
       "stars": 3
     },
     {
-      "target": "PhoneListRow",
+      "target": "PhoneWindowRail",
       "uses": 1,
       "stars": 3
     },
     {
-      "target": "PhoneWindowRail",
+      "target": "PhoneListRow",
       "uses": 1,
       "stars": 3
     }
@@ -8657,21 +9202,11 @@
   "packages/shell/src/PhoneScreen.jsx": [
     {
       "target": "IconLoader",
-      "uses": 9,
+      "uses": 5,
       "stars": 4
     },
     {
       "target": "Tag",
-      "uses": 2,
-      "stars": 3
-    },
-    {
-      "target": "Menu",
-      "uses": 2,
-      "stars": 3
-    },
-    {
-      "target": "PhoneTitleBar",
       "uses": 2,
       "stars": 3
     },
@@ -8681,7 +9216,12 @@
       "stars": 3
     },
     {
-      "target": "PhoneRail",
+      "target": "PhoneTitleBar",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "PhoneNav",
       "uses": 1,
       "stars": 3
     },
@@ -8689,21 +9229,11 @@
       "target": "PhoneFootBar",
       "uses": 1,
       "stars": 3
-    },
-    {
-      "target": "PhoneWindow",
-      "uses": 1,
-      "stars": 3
     }
   ],
   "packages/shell/src/PhoneScreens.jsx": [
     {
       "target": "PhonePage",
-      "uses": 5,
-      "stars": 4
-    },
-    {
-      "target": "MobileFileRow",
       "uses": 4,
       "stars": 4
     },
@@ -8713,22 +9243,22 @@
       "stars": 4
     },
     {
-      "target": "EmptyState",
+      "target": "MobileFileRow",
+      "uses": 3,
+      "stars": 4
+    },
+    {
+      "target": "MobileHome",
       "uses": 2,
       "stars": 3
     },
     {
-      "target": "Avatar",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "Button",
-      "uses": 1,
-      "stars": 3
-    },
-    {
       "target": "Divider",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "EmptyState",
       "uses": 1,
       "stars": 3
     },
@@ -8738,12 +9268,7 @@
       "stars": 3
     },
     {
-      "target": "MenuPanel",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "MenuList",
+      "target": "PhoneWindowRail",
       "uses": 1,
       "stars": 3
     },
@@ -8758,11 +9283,6 @@
       "stars": 3
     },
     {
-      "target": "IconLoader",
-      "uses": 1,
-      "stars": 3
-    },
-    {
       "target": "MobileScreen",
       "uses": 1,
       "stars": 3
@@ -8773,12 +9293,7 @@
       "stars": 3
     },
     {
-      "target": "PhoneButton",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "PhoneSection",
+      "target": "MobileFileList",
       "uses": 1,
       "stars": 3
     },
@@ -8786,23 +9301,23 @@
       "target": "PhoneListRow",
       "uses": 1,
       "stars": 3
-    },
-    {
-      "target": "PhoneWindowRail",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "HomeSections",
-      "uses": 1,
-      "stars": 3
     }
   ],
   "packages/shell/src/PhoneTopBar.jsx": [
     {
       "target": "PhoneButton",
-      "uses": 4,
+      "uses": 3,
       "stars": 4
+    },
+    {
+      "target": "Button",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "ButtonGroup",
+      "uses": 1,
+      "stars": 3
     },
     {
       "target": "Menu",
@@ -9009,6 +9524,11 @@
       "stars": 3
     },
     {
+      "target": "PhoneWindowRail",
+      "uses": 1,
+      "stars": 3
+    },
+    {
       "target": "TabsRow",
       "uses": 1,
       "stars": 3
@@ -9025,6 +9545,11 @@
     },
     {
       "target": "ShellHeader",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "MobilePlaces",
       "uses": 1,
       "stars": 3
     },

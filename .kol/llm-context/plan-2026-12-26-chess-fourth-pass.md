@@ -1,7 +1,7 @@
 # Plan — chess fourth pass: his review of 927 to 936
 
-**Raised:** 2026-12-26, his review of `_local/screenshots/927` to `936`. Points verbatim: at the foot, Q1 to Q14.
-**Status:** DRAFT, ruled 2026-12-26. Nothing built. No TALK item is left.
+**Raised:** 2026-12-26, his review of `_local/trash/_media/screenshots/927` to `936`. Points verbatim: at the foot, Q1 to Q14.
+**Status:** BUILT 2026-12-26. Followed by `plan-2026-12-26-chess-fifth-pass.md`.
 **Shape:** W › phase › list.
 **Follows:** `plan-2026-12-26-chess-board-panel.md` (built, closed). Its laws carry: one component set, theme is values only, nothing deleted (to `_local/retired/`), gates last and on his yes, nothing published until he has looked.
 **How a phase closes:** on its measurable acceptance line, measured on his server at 1440 by 900, dark. One look when the plan closes: each screen beside the picture its phase names.
@@ -123,10 +123,10 @@ One look, dark, 1440 by 900: each changed screen beside the picture its phase na
 
 ## Closing look, 2026-12-26
 
-Dark, 1440 by 900, his server. Pictures `_local/screenshots/939` to `947`.
+Dark, 1440 by 900, his server. Pictures `_local/trash/_media/screenshots/939` to `947`.
 
 - Q1: avatar 40 by 40 at the board's left edge, clock 40 high. Met.
-- Q2: cell icon 24. Met. Q3: sheet `939-cell-icon-candidates-dark.png`, seven new solid icons staged in `_local/tmp/526-chess-cell-icons/`; Review, Explore and How it picks have one candidate each, not two. Waits on his pick, so 2.2 is open.
+- Q2: cell icon 24. Met. Q3: sheet `939-cell-icon-candidates-dark.png`, seven new solid icons staged in `_local/retired/415-drawings-and-fixtures/526-chess-cell-icons/`; Review, Explore and How it picks have one candidate each, not two. Waits on his pick, so 2.2 is open.
 - Q4: dropdown, time button and Start game are 32 high, 8 radius, 11px. Met. The dropdown became the button form, because the field form has one height (24).
 - Q5: panel 408 over board 756 = 0.54, gutter 31 = 0.04, equal on Board and Play. Met.
 - Q6: a started game with no move shows one empty row, no sentence. Met.

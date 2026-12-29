@@ -28,5 +28,7 @@ From `kol-chess/src/screens/Stats.jsx`:
 
 ```jsx
 <PageDocked title="Statistics" data-b-region="stats"
-        actions={<FilterRow facets={false} games={games} filter={filter} onChange={setFilter} exportAs="statistics.pgn" />
+        actions={
+          <div className="flex flex-wrap items-center gap-2">
+            {scopes.length > 0 && <StatsScope scopes={scopes} value={filter.timeClass} onChange={(timeClass) => setFilter({ ...filter, timeClass })} />
 ```

@@ -137,7 +137,7 @@ const Act = ({ phone, primary, ...p }) => (phone
   ? <Button size="md" {...(primary ? { variant: 'accent' } : { variant: 'primary' })} className="px-5" {...p} />
   : <Button {...(primary ? { variant: 'accent' } : {})} {...p} />)
 
-function Split({ mark, name, headerAction, title, lede, actions = [], note, picture, stills = [], footer, children }) {
+function Split({ mark, name, headerAction, title, lede, actions = [], note, picture, pictureAlt, stills = [], footer, children }) {
   const phone = useMediaQuery('(max-width: 767px)')
   const { label: leadLabel, primary: _primary, ...lead } = leadOf(actions, headerAction) ?? {}
   const hero = (leadLabel || note) && (
@@ -156,7 +156,7 @@ function Split({ mark, name, headerAction, title, lede, actions = [], note, pict
       <main className="flex-1">
         <div className="flex min-h-[calc(var(--kol-landing-h,100dvh)-4rem)] flex-col justify-center">
           <SectionSplit headline={wordsOf(title)} body={lede} actions={hero} ratio="auto" className="[--kol-container-max:1200px] [--kol-pad-section-x:20px]"
-            media={picture && <img src={picture} alt={name} className="mx-auto block h-auto max-h-[calc(var(--kol-landing-h,100dvh)-4rem-2*var(--kol-section-py))] w-auto max-w-full object-contain max-md:max-h-[calc(var(--kol-landing-h,100dvh)*0.32)]" />} />
+            media={picture && <img src={picture} alt={pictureAlt ?? name} className="mx-auto block h-auto max-h-[calc(var(--kol-landing-h,100dvh)-4rem-2*var(--kol-section-py))] w-auto max-w-full object-contain max-md:max-h-[calc(var(--kol-landing-h,100dvh)*0.32)]" />} />
         </div>
         {stills.length > 0 && (
           <section className="mx-auto w-full max-w-[1200px] px-5 pb-16" aria-label="What is in it">
@@ -203,6 +203,7 @@ function Split({ mark, name, headerAction, title, lede, actions = [], note, pict
  * @param {ReactNode} [note]    the quiet line by the action
  * @param {ReactNode} [footer]  one line at the foot; two nodes stand at its two ends
  * @param {string}   [picture]  `split`: the hero's picture, an address, beside the words
+ * @param {string}   [pictureAlt]  `split`: the words that stand for the picture; the app's name without them
  * @param {Array}    [stills]   `split`: [{ label, still (a picture's address), text }]
  */
 export default function AppLanding({ variant = 'split', ...props }) {

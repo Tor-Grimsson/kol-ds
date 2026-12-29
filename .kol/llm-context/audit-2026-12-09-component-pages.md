@@ -6,7 +6,7 @@ plan: plan-2026-12-09-showcase-one-style-switch.md (W0)
 
 # Audit — every component page against the raised rules
 
-660 pages on ui.kolkrabbi.io, read 2026-12-09. Default is measured with the page's Kolbox pin taken off; Kolbox through the card's own picker. Contact sheets: `_local/screenshots/112` to `122`. Script: `_local/tmp/234-page-audit/`.
+660 pages on ui.kolkrabbi.io, read 2026-12-09. Default is measured with the page's Kolbox pin taken off; Kolbox through the card's own picker. Contact sheets: `_local/trash/_media/screenshots/001-before-888/112` to `122`. Script: `_local/retired/413-notes-and-plan-drafts/234-page-audit/`.
 
 Keep 568, retire 81, check 11 (not a package export). Uses for components missing from the usage index were counted here from the ten consumer repos and kol-ds-ui's packages.
 

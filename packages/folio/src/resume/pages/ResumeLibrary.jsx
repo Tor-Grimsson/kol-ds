@@ -40,7 +40,7 @@ export default function ResumeLibrary() {
   }
 
   return (
-    <main className="p-8 md:p-12 max-w-5xl">
+    <main className="px-8 py-8 md:py-12 max-w-5xl">
       <SectionText
         level="page"
         eyebrow="Resume"

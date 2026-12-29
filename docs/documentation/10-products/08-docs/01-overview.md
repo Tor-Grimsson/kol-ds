@@ -10,6 +10,7 @@ sources:
   - packages/shell/src/ReaderPage.jsx
   - packages/shell/src/BrowserTopBar.jsx
   - packages/shell/src/DocsRail.jsx
+  - packages/shell/src/DocsSite.jsx
   - packages/component/src/molecules/DocsToc.jsx
   - packages/component/src/atoms/Figure.jsx
   - packages/framework/src/MarkdownBody.jsx
@@ -40,16 +41,17 @@ related:
 | `DocsToc` | kol-component | On this page |
 | `MarkdownBody` | kol-framework | A page's markdown, drawn |
 | `Figure` | kol-component | A picture and the words under it |
-| `DocsRail` | kol-shell | The left rail of a docs site with many pages, beside `ReaderPage`. `DocsArticle` does not use it: its rail is a `LeftRail` |
+| `DocsSite` | kol-shell | A docs site whole, outside the Chassis: the top bar over the full width, the filter in its rail, the front page of cards, the pages |
+| `DocsRail` | kol-shell | The left rail of `DocsSite`. `DocsArticle` does not use it: its rail is a `LeftRail` |
 
 ## Two shapes
 
 | Shape | Parts | For | Seen at |
 |---|---|---|---|
 | Docs in the Chassis | `DocsArticle` | An app's written pages | `pnpm folio`, `/docs/corpus` |
-| Docs alone | `ReaderPage` with `DocsRail` | A site that is only docs | `pnpm docs:dev`, `/guide/getting-started/install` |
+| Docs alone | `DocsSite` | A site that is only docs, or an app's docs at an address of their own | `pnpm docs:dev`, and fxr's `/docs` |
 
-There is no third. Both have the same title size, text column, top bar and On this page: [[03-look|Look]].
+There is no third. They share the text column and the text style, and nothing else: Docs alone has a top bar over the full width, a filter and a front page, and one dark ground: [[03-look|Look]].
 
 ## Adding it
 
@@ -84,7 +86,8 @@ There is no third. Both have the same title size, text column, top bar and On th
 |---|---|
 | Chess, the first | `DocsArticle` and `MarkdownBody`. The pages: General, the first page (`kol-chess/docs/documentation/05-app/09-general.md`), The bot (`kol-chess/docs/documentation/05-app/08-the-bot.md`), Insights (`kol-chess/docs/documentation/05-app/07-insights.md`), and the database how-tos as three pages, Lessons, Find games and Openings. The files are in `kol-chess/src/docs/`: `/docs/general`, `/docs/bot`, `/docs/insights`, and under `/docs/database/` the pages `lessons`, `find-games` and `openings`. A how-to's query is a `block query`, whose Run opens the Database screen with it |
 | Folio's Docs slot, the station here (`pnpm folio`, `/docs`) | `DocsArticle` and `MarkdownBody`, mounted through `Folio`'s `pages` with `frame: false`. The pages: Corpus, Reader and Search, in `apps/folio/src/docs/`: [[../../09-apps/01-folio/09-host-pages\|Host pages]] |
-| `apps/docs`, Docs by itself (`pnpm docs:dev`) | `ReaderPage` with `BrowserTopBar`, `DocsRail`, `DocsCards` and `MarkdownBody`, no Chassis round it. Six pages in folders, in `apps/docs/src/docs/`: [[../../04-compositions/27-docs-set\|Docs set]] |
+| `apps/docs`, Docs by itself (`pnpm docs:dev`) | `DocsSite`, no Chassis round it. Six pages in folders, in `apps/docs/src/docs/`: [[../../04-compositions/27-docs-set\|Docs set]] |
+| fxr's `/docs` | `DocsSite`, no Chassis round it, over the markdown in `kol-fxr/docs/documentation/`. It opens signed out |
 | Folio's reader | Not a Docs slot and not `DocsArticle`. It draws `ReaderPage` with `top` (`BrowserTopBar`), `MarkdownBody` with `renderLink`, and `DocsToc` as a tick rail in a book. Its left rail is the library's own: [[../../09-apps/01-folio/03-reader\|Reader]] |
 
-A docs site of many pages, not an app's written pages, is `ReaderPage` with `DocsRail`: [[../../04-compositions/27-docs-set|Docs set]].
+A docs site of many pages, not an app's written pages, is `DocsSite`: [[../../04-compositions/27-docs-set|Docs set]].

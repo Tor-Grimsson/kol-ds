@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { HubSettingsRail, PageShell, PhoneLayout, useStyle } from '@kolkrabbi/kol-shell';
+import { HubSettingsRail, MobileBrowse, PageShell, PhoneLayout, useStyle } from '@kolkrabbi/kol-shell';
 import MediaLibrary from '@kolkrabbi/kol-component/organisms/MediaLibrary';
 import MediaPicker from '@kolkrabbi/kol-component/organisms/MediaPicker';
 import Button from '@kolkrabbi/kol-component/atoms/Button';
@@ -48,7 +48,7 @@ const initialBucket = () => {
   return 'r2';
 };
 
-export default function App() {
+export default function App({ startSkin }) {
   const phone = useMobile();
   const [signed, setSigned] = useState(false);
   const [shown, setShown] = useState(null);
@@ -87,7 +87,7 @@ export default function App() {
   });
   const touched = () => setRefreshKey((k) => k + 1);
   const [bucketId, setBucketId] = useState(initialBucket);
-  const [settings, setSettings] = useState(() => loadSettings(bucketId));
+  const [settings, setSettings] = useState(() => loadSettings(bucketId, startSkin));
   const [overviewOpen, setOverviewOpen] = useState(false);
   const [pickerOpen, setPickerOpen] = useState(false);
   const [railTab, setRailTab] = useState(null);
@@ -123,7 +123,7 @@ export default function App() {
 
   const switchBucket = (id) => {
     if (!BUCKETS[id]) return;
-    const next = loadSettings(id);
+    const next = loadSettings(id, settings.skin);
     setBucket(id);
     setBucketId(id);
     try { localStorage.setItem(BUCKET_KEY, id); } catch {   }
@@ -230,7 +230,7 @@ export default function App() {
   const library = (
       <MediaLibrary
         variant="explorer"
-        titled={!phone}
+        mobilePage={(parts) => <MobileBrowse title={TITLE} {...parts} />}
         client={client}
         title={TITLE}
         bucket={bucketId}
@@ -287,7 +287,7 @@ export default function App() {
 
   if (phone) return (
     <>
-      <PhoneLayout title={TITLE} data-app="media"
+      <PhoneLayout data-app="media"
         rail={overviewOpen ? { title: 'What is in the buckets', onClose: () => setOverviewOpen(false), content: <KindOverview phone open client={client} buckets={visible} /> } : undefined}>
         {library}
       </PhoneLayout>

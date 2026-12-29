@@ -3,11 +3,11 @@
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** molecules
 - **Family:** Core
-- **Tags:** `family/core` `used-by/kol-fxr`
-- **Real-world usages found:** 1 across 1 files in 1 apps
-- **Weighted inbound:** 3★ across 1 edges: 1×3★
-- **Used in:** kol-fxr
-- **Drawn by:** HomePhone, MobileSettingsRow, ScreenActivity, ScreenFile, ScreenMirror, ScreenSearch
+- **Tags:** `family/core` `used-by/kol-hq`
+- **Real-world usages found:** 4 across 1 files in 1 apps
+- **Weighted inbound:** 4★ across 1 edges: 1×4★
+- **Used in:** kol-hq
+- **Drawn by:** HomePhone, MobileFileList, MobileSettingsRow, ScreenActivity, ScreenFile, ScreenMirror, ScreenSearch, which reach kol-chess, kol-foundry, kol-fxr, kol-monitor, kol-website
 
 ## Who depends on this
 
@@ -15,7 +15,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 3 | 1 | `kol-fxr/src/editor/mobile/screens/HomePhone.jsx` |
+| 4 | 4 | `kol-hq/apps/folio-hq/src/dashboard/Dashboard.jsx` |
 
 ## Import
 
@@ -25,8 +25,27 @@ import { EmptyState } from '@kolkrabbi/kol-component'
 
 ## Real usage
 
-From `kol-fxr/src/editor/mobile/screens/HomePhone.jsx`:
+From `kol-hq/apps/folio-hq/src/dashboard/Dashboard.jsx`:
 
 ```jsx
-<EmptyState size="phone-sm" icon="folder" title="No files found" className="mx-auto mt-8 w-fit" />
+<EmptyState icon="log-in" title="Signed out" description="Sign in to see the board. It loads when you come back to this page.">{signIn}</EmptyState>
+    : error ? <EmptyState icon="info" title="The board did not load" description={error.message} />
+```
+
+From `kol-hq/apps/folio-hq/src/dashboard/Dashboard.jsx`:
+
+```jsx
+<EmptyState icon="info" title="The board did not load" description={error.message} />
+```
+
+From `kol-hq/apps/folio-hq/src/dashboard/Dashboard.jsx`:
+
+```jsx
+<EmptyState icon="checklist" title="There is no board yet" />
+```
+
+From `kol-hq/apps/folio-hq/src/dashboard/Dashboard.jsx`:
+
+```jsx
+<EmptyState icon="folder" title="No projects" />
 ```

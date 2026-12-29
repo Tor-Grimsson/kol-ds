@@ -28,7 +28,7 @@ import { DashboardBar } from '@kolkrabbi/kol-dashboards'
 From `kol-website/apps/metric/src/dashboard/Dashboard.jsx`:
 
 ```jsx
-<DashboardBar id="section-site" lead={crumb} data-status={mobile ? undefined : ''}>
+<DashboardBar id="section-site" lead={crumb} data-status={mobile ? undefined : ''} className={mobile ? 'min-w-0 flex-1' : ''}>
 ```
 
 From `kol-website/apps/metric/src/dashboard/Recap.jsx`:

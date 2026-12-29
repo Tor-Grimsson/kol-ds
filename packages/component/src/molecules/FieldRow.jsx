@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import Input from '../atoms/Input.jsx'
 import { usePopover, PopoverPanel } from '../utilities/Popover.jsx'
+import { useOneMenu } from './Menu.jsx'
 import MenuDropdown from './MenuDropdown.jsx'
 import OptionRow from './OptionRow.jsx'
 
@@ -35,6 +36,7 @@ export function StatusChip({ value, options = [], onChange, variant = 'neutral',
     click: false,
     role: 'listbox',
   })
+  useOneMenu(open, () => setOpen(false))
   const norm = options.map((opt) => (typeof opt === 'object' ? opt : { value: opt, label: opt }))
   const activeOpt = norm.find((o) => o.value === value)
   const toneCls = activeOpt?.tone
@@ -77,7 +79,7 @@ export function StatusChip({ value, options = [], onChange, variant = 'neutral',
       <span ref={popover.refs.setReference} {...popover.getReferenceProps()} className="inline-flex">
         {chip(true)}
       </span>
-      <PopoverPanel popover={popover}>
+      <PopoverPanel popover={popover} panel={false} className="kol-menu-panel p-0">
         <div className="px-2 pt-2">{chip(false)}</div>
         <div className="mt-2 border-t border-ui-line" />
         <ul className="flex flex-col p-1 m-0 list-none">

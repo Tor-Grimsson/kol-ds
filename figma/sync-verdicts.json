@@ -1,5 +1,12 @@
 {
-  "_": "Kept by hand; extract:figma-sync reads it. Ruled by him 2026-12-25; the parts that left are out of this file. verdict: keep, merge (into, as), retire, no-drawing.",
+  "A4Canvas": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
+  "A4Page": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
   "A4Pages": {
     "verdict": "no-drawing",
     "reason": "Whole screens and frames of an app"
@@ -36,9 +43,13 @@
     "verdict": "no-drawing",
     "reason": "Motion and layout only"
   },
-  "AppHub": {
+  "AppClassic": {
     "verdict": "no-drawing",
     "reason": "Whole screens and frames of an app"
+  },
+  "AppHub": {
+    "verdict": "no-drawing",
+    "reason": "The old name of AppClassic"
   },
   "AppItemMenuProvider": {
     "verdict": "no-drawing",
@@ -49,11 +60,12 @@
     "reason": "Whole screens and frames of an app"
   },
   "AppShell": {
-    "verdict": "keep"
+    "verdict": "no-drawing",
+    "reason": "The old name of AppClassic"
   },
   "AppStudio": {
     "verdict": "no-drawing",
-    "reason": "Whole screens and frames of an app"
+    "reason": "The old name of AppClassic"
   },
   "Art": {
     "verdict": "no-drawing",
@@ -83,12 +95,12 @@
     "verdict": "no-drawing",
     "reason": "Motion and layout only"
   },
-  "Badge": {
-    "verdict": "keep"
-  },
   "BadKey": {
     "verdict": "no-drawing",
     "reason": "Contexts, providers and pure logic"
+  },
+  "Badge": {
+    "verdict": "keep"
   },
   "Banner": {
     "verdict": "no-drawing",
@@ -292,13 +304,13 @@
   "ControlKnobGroup": {
     "verdict": "keep"
   },
-  "ControlsCard": {
-    "verdict": "keep"
-  },
   "ControlSlider": {
     "verdict": "keep"
   },
   "ControlSliderGroup": {
+    "verdict": "keep"
+  },
+  "ControlsCard": {
     "verdict": "keep"
   },
   "CropOverlay": {
@@ -322,21 +334,6 @@
     "reason": "his ruling 2026-12-25: stays",
     "ruled": true
   },
-  "DashboardBar": {
-    "verdict": "no-drawing",
-    "reason": "Whole screens and frames of an app"
-  },
-  "DashboardGrid": {
-    "verdict": "no-drawing",
-    "reason": "Motion and layout only"
-  },
-  "dashboards/Card": {
-    "verdict": "keep"
-  },
-  "DashboardWall": {
-    "verdict": "no-drawing",
-    "reason": "Whole screens and frames of an app"
-  },
   "DashChartCard": {
     "verdict": "keep"
   },
@@ -345,6 +342,18 @@
   },
   "DashStackedBarCard": {
     "verdict": "keep"
+  },
+  "DashboardBar": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
+  "DashboardGrid": {
+    "verdict": "no-drawing",
+    "reason": "Motion and layout only"
+  },
+  "DashboardWall": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
   },
   "DatabaseCanvas": {
     "verdict": "no-drawing",
@@ -425,6 +434,9 @@
     "verdict": "no-drawing",
     "reason": "Whole screens and frames of an app"
   },
+  "DocSection": {
+    "verdict": "keep"
+  },
   "DocsArticle": {
     "verdict": "no-drawing",
     "reason": "Whole screens and frames of an app"
@@ -439,13 +451,18 @@
     "reason": "his ruling 2026-12-25: the Docs set ships whole (27-docs-set.md)",
     "ruled": true
   },
-  "DocSection": {
-    "verdict": "keep"
-  },
   "DocsHome": {
     "verdict": "keep",
     "reason": "his ruling 2026-12-25: the Docs set ships whole (27-docs-set.md)",
     "ruled": true
+  },
+  "DocsPlaces": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
+  "DocsSearch": {
+    "verdict": "no-drawing",
+    "reason": "CommandOverlay is the drawing; this hands it a docs site's pages"
   },
   "DocsRail": {
     "verdict": "keep",
@@ -457,6 +474,10 @@
     "reason": "his ruling 2026-12-25: the Docs set ships whole (27-docs-set.md)",
     "ruled": true
   },
+  "DocsSite": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
   "DocsToc": {
     "verdict": "keep"
   },
@@ -464,10 +485,6 @@
     "verdict": "keep",
     "reason": "his ruling 2026-12-25: the Docs set ships whole (27-docs-set.md)",
     "ruled": true
-  },
-  "DocumentationReader": {
-    "verdict": "no-drawing",
-    "reason": "Whole screens and frames of an app"
   },
   "DocumentEditor": {
     "verdict": "keep"
@@ -477,6 +494,10 @@
   },
   "DocumentIndex": {
     "verdict": "keep"
+  },
+  "DocumentationReader": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
   },
   "DonutChart": {
     "verdict": "keep"
@@ -561,11 +582,15 @@
   "FileRow": {
     "verdict": "keep"
   },
+  "FileTable": {
+    "verdict": "keep"
+  },
   "Files": {
     "verdict": "keep"
   },
-  "FileTable": {
-    "verdict": "keep"
+  "FilledTriggers": {
+    "verdict": "no-drawing",
+    "reason": "Draws nothing: a context that fills the menu buttons under it"
   },
   "FindBar": {
     "verdict": "keep"
@@ -574,9 +599,11 @@
     "verdict": "no-drawing",
     "reason": "Motion and layout only"
   },
-  "FilledTriggers": {
-    "verdict": "no-drawing",
-    "reason": "Draws nothing: a context that fills the menu buttons under it"
+  "FlipToggle": {
+    "verdict": "keep"
+  },
+  "FloatActionMenu": {
+    "verdict": "keep"
   },
   "FloatingEdges": {
     "verdict": "no-drawing",
@@ -585,12 +612,6 @@
   "FloatingGrip": {
     "verdict": "no-drawing",
     "reason": "Handles and marks on a canvas"
-  },
-  "FlipToggle": {
-    "verdict": "keep"
-  },
-  "FloatActionMenu": {
-    "verdict": "keep"
   },
   "FolderCard": {
     "verdict": "keep"
@@ -664,6 +685,10 @@
     "verdict": "no-drawing",
     "reason": "One app's rail contents"
   },
+  "HomeSections": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
   "HubDev": {
     "verdict": "no-drawing",
     "reason": "Whole screens and frames of an app"
@@ -691,6 +716,10 @@
   "Image": {
     "verdict": "keep"
   },
+  "InTooltip": {
+    "verdict": "no-drawing",
+    "reason": "Contexts, providers and pure logic"
+  },
   "Input": {
     "verdict": "keep"
   },
@@ -699,10 +728,6 @@
   },
   "InputSuggest": {
     "verdict": "keep"
-  },
-  "InTooltip": {
-    "verdict": "no-drawing",
-    "reason": "Contexts, providers and pure logic"
   },
   "Item": {
     "verdict": "keep"
@@ -745,6 +770,9 @@
   "KnobCv": {
     "verdict": "keep"
   },
+  "LED": {
+    "verdict": "keep"
+  },
   "LabeledControl": {
     "verdict": "keep"
   },
@@ -758,9 +786,6 @@
     "verdict": "keep"
   },
   "LayerStack": {
-    "verdict": "keep"
-  },
-  "LED": {
     "verdict": "keep"
   },
   "LedKey": {
@@ -866,8 +891,24 @@
     "verdict": "no-drawing",
     "reason": "The terminal"
   },
+  "MobileBrowse": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
+  "MobileFileList": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
   "MobileFileRow": {
     "verdict": "keep"
+  },
+  "MobileFiles": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
+  "MobileHome": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
   },
   "MobileLargeTitle": {
     "verdict": "keep"
@@ -878,6 +919,10 @@
   },
   "MobileNotification": {
     "verdict": "keep"
+  },
+  "MobilePlaces": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
   },
   "MobileScreen": {
     "verdict": "no-drawing",
@@ -890,11 +935,23 @@
     "verdict": "no-drawing",
     "reason": "Whole screens and frames of an app"
   },
+  "MobileStart": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
   "MobileThumbnail": {
     "verdict": "keep"
   },
   "MobileTitlePill": {
     "verdict": "keep"
+  },
+  "MobileTools": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
+  "MobileWork": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
   },
   "ModalColorModes": {
     "verdict": "no-drawing",
@@ -1001,11 +1058,11 @@
     "verdict": "no-drawing",
     "reason": "Module bodies and the rack"
   },
-  "ModuleLayout": {
+  "ModuleLFO": {
     "verdict": "no-drawing",
     "reason": "Module bodies and the rack"
   },
-  "ModuleLFO": {
+  "ModuleLayout": {
     "verdict": "no-drawing",
     "reason": "Module bodies and the rack"
   },
@@ -1077,6 +1134,10 @@
     "verdict": "no-drawing",
     "reason": "Module bodies and the rack"
   },
+  "ModuleRGBOscillator": {
+    "verdict": "no-drawing",
+    "reason": "Module bodies and the rack"
+  },
   "ModuleRadialGen": {
     "verdict": "no-drawing",
     "reason": "Module bodies and the rack"
@@ -1090,10 +1151,6 @@
     "reason": "Module bodies and the rack"
   },
   "ModuleReverb": {
-    "verdict": "no-drawing",
-    "reason": "Module bodies and the rack"
-  },
-  "ModuleRGBOscillator": {
     "verdict": "no-drawing",
     "reason": "Module bodies and the rack"
   },
@@ -1113,6 +1170,14 @@
     "verdict": "no-drawing",
     "reason": "Module bodies and the rack"
   },
+  "ModuleSMX3": {
+    "verdict": "no-drawing",
+    "reason": "Module bodies and the rack"
+  },
+  "ModuleSVG": {
+    "verdict": "no-drawing",
+    "reason": "Module bodies and the rack"
+  },
   "ModuleSampleHold": {
     "verdict": "no-drawing",
     "reason": "Module bodies and the rack"
@@ -1122,14 +1187,6 @@
     "reason": "Module bodies and the rack"
   },
   "ModuleSlitEcho": {
-    "verdict": "no-drawing",
-    "reason": "Module bodies and the rack"
-  },
-  "ModuleSMX3": {
-    "verdict": "no-drawing",
-    "reason": "Module bodies and the rack"
-  },
-  "ModuleSVG": {
     "verdict": "no-drawing",
     "reason": "Module bodies and the rack"
   },
@@ -1307,6 +1364,10 @@
   },
   "PhoneHoldButton": {
     "verdict": "keep"
+  },
+  "PhoneLayout": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
   },
   "PhoneListRow": {
     "verdict": "keep"
@@ -1508,14 +1569,14 @@
     "verdict": "no-drawing",
     "reason": "The terminal"
   },
+  "RailHeadSplit": {
+    "verdict": "no-drawing",
+    "reason": "One app's rail contents"
+  },
   "RailHeader": {
     "verdict": "keep"
   },
   "RailHeaderActions": {
-    "verdict": "no-drawing",
-    "reason": "One app's rail contents"
-  },
-  "RailHeadSplit": {
     "verdict": "no-drawing",
     "reason": "One app's rail contents"
   },
@@ -1618,6 +1679,10 @@
   "ReaderPage": {
     "verdict": "no-drawing",
     "reason": "Whole screens and frames of an app"
+  },
+  "Refused": {
+    "verdict": "no-drawing",
+    "reason": "an error class of kol-database-cli, nothing to draw"
   },
   "ResizableGroup": {
     "verdict": "keep"
@@ -1734,14 +1799,6 @@
     "verdict": "no-drawing",
     "reason": "Contexts, providers and pure logic"
   },
-  "shell/ShellTocCollapsedContext": {
-    "verdict": "no-drawing",
-    "reason": "Contexts, providers and pure logic"
-  },
-  "shell/ShellTocContext": {
-    "verdict": "no-drawing",
-    "reason": "Contexts, providers and pure logic"
-  },
   "ShellContentWidthContext": {
     "verdict": "no-drawing",
     "reason": "Contexts, providers and pure logic"
@@ -1779,6 +1836,10 @@
   "ShortcutsOverlay": {
     "verdict": "keep"
   },
+  "SignInPage": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
   "SignalReference": {
     "verdict": "no-drawing",
     "reason": "Module bodies and the rack"
@@ -1786,10 +1847,6 @@
   "SignalScope": {
     "verdict": "no-drawing",
     "reason": "Module bodies and the rack"
-  },
-  "SignInPage": {
-    "verdict": "no-drawing",
-    "reason": "Whole screens and frames of an app"
   },
   "SiteHero": {
     "verdict": "keep"
@@ -1810,15 +1867,15 @@
     "verdict": "no-drawing",
     "reason": "Contexts, providers and pure logic"
   },
-  "SortableGrid": {
-    "verdict": "no-drawing",
-    "reason": "Motion and layout only"
-  },
   "SortControls": {
     "verdict": "keep"
   },
   "SortHeader": {
     "verdict": "keep"
+  },
+  "SortableGrid": {
+    "verdict": "no-drawing",
+    "reason": "Motion and layout only"
   },
   "SourceScreen": {
     "verdict": "no-drawing",
@@ -1853,12 +1910,12 @@
   "StepList": {
     "verdict": "keep"
   },
-  "Stepper": {
-    "verdict": "keep"
-  },
   "StepPicker": {
     "verdict": "no-drawing",
     "reason": "Editor windows, modals and popovers"
+  },
+  "Stepper": {
+    "verdict": "keep"
   },
   "StickyNavCard": {
     "verdict": "keep"
@@ -1958,6 +2015,10 @@
     "verdict": "no-drawing",
     "reason": "The terminal"
   },
+  "TerminalWindow": {
+    "verdict": "no-drawing",
+    "reason": "The terminal"
+  },
   "Text": {
     "verdict": "keep"
   },
@@ -1971,16 +2032,16 @@
     "verdict": "no-drawing",
     "reason": "Motion and layout only"
   },
-  "Timecode": {
-    "verdict": "keep"
-  },
-  "TimelineDock": {
-    "verdict": "keep"
-  },
   "TimeSet": {
     "verdict": "keep"
   },
   "TimeStrip": {
+    "verdict": "keep"
+  },
+  "Timecode": {
+    "verdict": "keep"
+  },
+  "TimelineDock": {
     "verdict": "keep"
   },
   "Toast": {
@@ -2171,20 +2232,16 @@
   "ZoomBar": {
     "verdict": "keep"
   },
-  "Refused": {
-    "verdict": "no-drawing",
-    "reason": "an error class of kol-database-cli, nothing to draw"
+  "_": "Kept by hand; extract:figma-sync reads it. Ruled by him 2026-12-25; the parts that left are out of this file. verdict: keep, merge (into, as), retire, no-drawing.",
+  "dashboards/Card": {
+    "verdict": "keep"
   },
-  "TerminalWindow": {
+  "shell/ShellTocCollapsedContext": {
     "verdict": "no-drawing",
-    "reason": "The terminal"
+    "reason": "Contexts, providers and pure logic"
   },
-  "HomeSections": {
+  "shell/ShellTocContext": {
     "verdict": "no-drawing",
-    "reason": "Whole screens and frames of an app"
-  },
-  "PhoneLayout": {
-    "verdict": "no-drawing",
-    "reason": "Whole screens and frames of an app"
+    "reason": "Contexts, providers and pure logic"
   }
 }

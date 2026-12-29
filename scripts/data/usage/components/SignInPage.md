@@ -14,7 +14,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 3 | 1 | `kol-website/apps/media/src/main.jsx` |
+| 3 | 1 | `kol-website/apps/media/src/SignIn.jsx` |
 
 ## Import
 
@@ -24,7 +24,7 @@ import { SignInPage } from '@kolkrabbi/kol-shell'
 
 ## Real usage
 
-From `kol-website/apps/media/src/main.jsx`:
+From `kol-website/apps/media/src/SignIn.jsx`:
 
 ```jsx
 <SignInPage connection={mediaClient} allow={ALLOW} />

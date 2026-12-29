@@ -45,7 +45,7 @@ proposal came from grepping code for something already written down.
 | a Figma page, section, doc frame or label | [[../operations/10-figma/06-page-setup\|Figma page setup]] | the Atoms page copied whole; util holds the doc styles; one source, everything points there |
 
 **Precedence.** These docs **define**. Code is the current *state*, and current
-state can be wrong: that is what the gates exist for. `pnpm validate` runs 58
+state can be wrong: that is what the gates exist for. `pnpm validate` runs 59
 of them, all reading source; [[00-overview/09-what-checks-see|what checks see]] lists every
 gate, source or page, and what none of them sees. A green gate is proof of what it reads, a doc
 is the rule, unexamined source is neither.

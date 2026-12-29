@@ -7,7 +7,7 @@
 - **Real-world usages found:** 10 across 7 files in 4 apps
 - **Weighted inbound:** 22★ across 7 edges: 1×4★ · 6×3★
 - **Used in:** kol-chess, kol-fxr, kol-mirror, kol-monitor
-- **Drawn by:** DeckScreenChrome, DocsRail, EditorRightRail, HomeRail, LabeledControlSection, LeftRail, RailFile, RailFileDetails, RailFileImages, RailFileInfo, RailModules, RailModulesCase and 12 more, which reach kol-branding, kol-foundry, kol-hq, kol-website
+- **Drawn by:** DeckScreenChrome, EditorRightRail, HomeRail, LabeledControlSection, LeftRail, RailFile, RailFileDetails, RailFileImages, RailFileInfo, RailModules, RailModulesCase, RailModulesParked and 11 more, which reach kol-branding, kol-chrome-vcap, kol-foundry, kol-website
 
 ## Who depends on this
 

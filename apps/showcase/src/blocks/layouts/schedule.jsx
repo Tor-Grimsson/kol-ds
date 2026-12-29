@@ -15,26 +15,25 @@ const PLACES = [
 ]
 
 const Tasks = () => EVENTS.map((e) => <PhoneRow key={e.label} title={e.label} sub={e.start.slice(0, 10)} />)
-const Calendar = () => <Schedule today="2026-12-16" events={EVENTS} />
+const Calendar = ({ page }) => <Schedule page={page} today="2026-12-16" now="11:20" events={EVENTS} />
 
 function InChassis() {
   const phone = useMobile()
   const [path, setPath] = useState('/schedule')
   const { label } = PLACES.find((p) => p.path === path)
-  const page = path === '/schedule' ? <Calendar /> : <Tasks />
-  if (phone) return <PhoneLayout places={PLACES} currentPath={path} onNavigate={setPath} title={label}>{page}</PhoneLayout>
+  if (phone) return <PhoneLayout places={PLACES} currentPath={path} onNavigate={setPath} title={label}>{path === '/schedule' ? <Calendar /> : <Tasks />}</PhoneLayout>
   return (
     <div className="flex h-dvh overflow-hidden">
       <RailSwitcher markLabel="Schedule" onMark={() => setPath('/schedule')} value={path} onSelect={(r) => setPath(r.value)}
         items={PLACES.map((p) => ({ value: p.path, icon: p.icon, label: p.label }))} />
       <main className="flex min-w-0 flex-1 flex-col">
         <BrowserTopBar crumbs={[label]} />
-        <div className="min-h-0 flex-1 overflow-y-auto px-8 py-5">{page}</div>
+        <div className="min-h-0 flex-1 overflow-y-auto">{path === '/schedule' ? <Calendar page /> : <div className="px-6 py-5"><Tasks /></div>}</div>
       </main>
     </div>
   )
 }
 
 export default function ScheduleShapes({ variant = 'alone' }) {
-  return variant === 'chassis' ? <InChassis /> : <div className="p-8 max-md:p-4"><Calendar /></div>
+  return variant === 'chassis' ? <InChassis /> : <Calendar page />
 }

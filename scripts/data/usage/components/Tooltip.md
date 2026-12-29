@@ -7,7 +7,7 @@
 - **Real-world usages found:** 65 across 36 files in 7 apps
 - **Weighted inbound:** 115★ across 36 edges: 7×4★ · 29×3★
 - **Used in:** kol-branding, kol-chess, kol-foundry, kol-fxr, kol-mirror, kol-monitor, kol-website
-- **Drawn by:** AppItemMenuProvider, Button, ButtonSplit, CanvasEditor, CanvasFrame, CanvasGuides, CanvasRuler, CanvasStudio, CanvasZoomContext, CatalogSearch, CollectionTable, ColorInputRow and 91 more, which reach kol-hq
+- **Drawn by:** AppItemMenuProvider, Button, ButtonSplit, CanvasEditor, CanvasFrame, CanvasGuides, CanvasRuler, CanvasStudio, CanvasZoomContext, CatalogSearch, CollectionTable, ColorInputRow and 91 more, which reach kol-chrome-vcap, kol-hq
 
 ## Who depends on this
 

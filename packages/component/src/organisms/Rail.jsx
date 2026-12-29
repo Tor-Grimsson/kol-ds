@@ -8,6 +8,7 @@ import usePrefersReducedMotion from '../hooks/usePrefersReducedMotion.js'
 import useMobile from '../hooks/useMobile.js'
 import { ResizableHandle } from '../molecules/Resizable.jsx'
 import { settleRail } from '../utilities/resizable.js'
+import PhoneWindowRail from './PhoneWindowRail.jsx'
 
 let locks = 0
 let savedOverflow = ''
@@ -43,12 +44,13 @@ const FOCUSABLE =
  * @param {'start'|'end'} [closeSide='end']    where the close button sits
  * @param {'xs'|'sm'|'md'|'lg'} [closeSize='xs']  the close button's size
  * @param {boolean}       [closeHover=true]    the close button's hover fill
- * @param {boolean}       [grabber=false]      the phone's bottom rail: a handle to drag it down, and the header as a centred title
  * @param {ReactNode}     [nav]                a column of icons at its edge, such as a RailNav
  * @param {boolean}       [collapsed=false]    a docked rail, collapsed
  * @param {string}        [aria-label]         its name, for a docked rail
  * @param {Object}        [style]              on the rail, last
  * @param {string}        [className]          extra classes
+ *
+ * On mobile a rail from the foot is `PhoneWindowRail`, as tall as what is in it: `height`, `resizable` and the look are the desktop's.
  */
 export const RAIL_ROLES = {
   patch: { key: 'p', side: 'right', variant: 'app', backdrop: false, edge: false, shadow: false, closeHover: false, phone: { side: 'bottom', height: '70dvh' } },
@@ -97,15 +99,23 @@ export default function Rail({ role, ...props }) {
   if (props.mode === 'docked') return <RailDocked {...props} />
   const r = role ? RAIL_ROLES[role] : null
   if (role && !r && import.meta.env?.DEV) console.warn(`Rail: no role "${role}": patch · page · settings · bottom`)
-  if (!r) return <RailShell {...props} />
+  if (!r) return phone && props.side === 'bottom' && props.mode !== 'push' ? <RailFoot {...props} /> : <RailShell {...props} />
   const { key: _k, phone: phoneRule, ...shell } = r
   const passed = Object.fromEntries(Object.entries(props).filter(([, v]) => v !== undefined))
   const merged = { ...shell, ...passed }
   if (phone) Object.assign(merged, phoneRule, phoneRule.side === 'bottom' ? { width: undefined, resizable: false } : {})
-  return <RailShell {...merged} data-rail-role={role} />
+  return phone && merged.side === 'bottom' && merged.mode !== 'push' ? <RailFoot {...merged} data-rail-role={role} /> : <RailShell {...merged} data-rail-role={role} />
 }
 
-const NO_TUNING = {}
+function RailFoot({ open, onClose, header, footer, nav, children, 'data-rail-role': roleAttr }) {
+  if (!open || typeof document === 'undefined') return null
+  return (
+    <PhoneWindowRail fit modal title={header} onClose={onClose}>
+      <div data-rail-role={roleAttr} className="flex flex-col gap-4">{nav}{children}{footer}</div>
+    </PhoneWindowRail>
+  )
+}
+
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v))
 const px = (v) => (v == null ? undefined : typeof v === 'number' ? `${v}px` : v)
 
@@ -132,15 +142,12 @@ function RailShell({
   backdrop = true,
   closeSize = 'xs',
   closeHover = true,
-  grabber = false,
   children,
   className = '',
   edge = true,
   shadow = true,
 }) {
   const reduced = usePrefersReducedMotion()
-  const pull = useRef(null)
-  const [dy, setDy] = useState(0)
   const panelRef = useRef(null)
   const vertical = side === 'top' || side === 'bottom'
   const [dragged, setDragged] = useState(() => {
@@ -169,7 +176,6 @@ function RailShell({
   const grab = resizable && (
     <ResizableHandle
       axis={vertical ? 'y' : 'x'}
-      grab={NO_TUNING}
       label="Resize"
       value={dragged ?? sizeNow()}
       min={minSize}
@@ -268,7 +274,6 @@ function RailShell({
   const extent = dragged ?? (vertical ? height : width ?? tierWidth)
   const pad = { '--kol-pad-rail': variant ? `var(--kol-pad-rail-${variant})` : 'var(--kol-pad-overlay)' }
   const edgeCls = edge ? ({ left: 'border-r', right: 'border-l', top: 'border-b', bottom: 'border-t' })[side] : ''
-  const lineCls = ({ left: 'border-r-[length:var(--kol-rail-line-w,0px)]', right: 'border-l-[length:var(--kol-rail-line-w,0px)]', top: 'border-b-[length:var(--kol-rail-line-w,0px)]', bottom: 'border-t-[length:var(--kol-rail-line-w,0px)]' })[side]
 
   if (push) {
     const sizeStyle = vertical ? { height: open ? px(extent) ?? 'auto' : 0 } : { width: open ? px(extent) ?? 'auto' : 0 }
@@ -285,7 +290,7 @@ function RailShell({
           {header != null && <div className="mb-3 min-w-0">{header}</div>}
           {header != null && <Divider className="mb-6" color="var(--kol-rail-rule, var(--kol-fg-08))" />}
           <div className="flex-1 overflow-auto" style={{ overflowAnchor: 'none' }}>{children}</div>
-          {footer != null && <div className={`kol-rail-foot shrink-0 -mx-[var(--kol-pad-rail)] px-[var(--kol-pad-rail)] pt-4 ${float ? '' : 'border-t border-[color:var(--kol-rail-rule,var(--kol-oq-08))]'}`}>{footer}</div>}
+          {footer != null && <div className="kol-rail-foot shrink-0 -mx-[var(--kol-pad-rail)] border-t border-[color:var(--kol-rail-rule,var(--kol-oq-08))] px-[var(--kol-pad-rail)] pt-4">{footer}</div>}
         </div>
       </div>
     )
@@ -293,25 +298,18 @@ function RailShell({
 
   if (!present || typeof document === 'undefined') return null
 
-  const float = !grabber
-  const slideOut = float
-    ? ({ bottom: 'translate-y-[calc(100%+8px)]', top: '-translate-y-[calc(100%+8px)]', right: 'translate-x-[calc(100%+8px)]', left: '-translate-x-[calc(100%+8px)]' }[side] ?? '-translate-x-[calc(100%+8px)]')
-    : ({ bottom: 'translate-y-full', top: '-translate-y-full', right: 'translate-x-full', left: '-translate-x-full' }[side] ?? '-translate-x-full')
+  const slideOut = { bottom: 'translate-y-[calc(100%+8px)]', top: '-translate-y-[calc(100%+8px)]', right: 'translate-x-[calc(100%+8px)]', left: '-translate-x-[calc(100%+8px)]' }[side] ?? '-translate-x-[calc(100%+8px)]'
   const motionPanel = reduced
     ? ''
     : `transition-transform duration-200 ease-out ${shown ? (vertical ? 'translate-y-0' : 'translate-x-0') : slideOut}`
-  const place = float
-    ? (vertical
-      ? `inset-x-2 ${side === 'bottom' ? 'bottom-2' : 'top-2'} max-h-[calc(100%-16px)] overflow-hidden rounded-[var(--kol-radius-16)]`
-      : `inset-y-2 max-w-[calc(100%-16px)] ${side === 'right' ? 'right-2' : 'left-2'} overflow-hidden rounded-[var(--kol-radius-16)] ${extent == null ? 'w-[calc(100%-16px)]' : ''}`)
-    : vertical
-      ? `inset-x-0 ${side === 'bottom' ? 'bottom-0' : 'top-0'} max-h-full ${edgeCls}`
-      : `inset-y-0 max-w-full ${side === 'right' ? 'right-0' : 'left-0'} ${edgeCls} ${extent == null ? 'w-full' : ''}`
+  const place = vertical
+    ? `inset-x-2 ${side === 'bottom' ? 'bottom-2' : 'top-2'} max-h-[calc(100%-16px)] overflow-hidden rounded-[var(--kol-radius-16)]`
+    : `inset-y-2 max-w-[calc(100%-16px)] ${side === 'right' ? 'right-2' : 'left-2'} overflow-hidden rounded-[var(--kol-radius-16)] ${extent == null ? 'w-[calc(100%-16px)]' : ''}`
   const safe = vertical
     ? (side === 'bottom' ? { paddingBottom: 'calc(var(--kol-pad-rail) + env(safe-area-inset-bottom, 0px))' } : { paddingTop: 'calc(var(--kol-pad-rail) + env(safe-area-inset-top, 0px))' })
     : undefined
   const size = vertical
-    ? { ...(extent != null ? { height: px(extent) } : {}), ...(nav != null || grabber ? {} : safe) }
+    ? { ...(extent != null ? { height: px(extent) } : {}), ...(nav != null ? {} : safe) }
     : extent != null ? { width: px(extent) } : undefined
   const motionBackdrop = reduced
     ? ''
@@ -333,24 +331,11 @@ function RailShell({
         role="dialog"
         aria-modal="true"
         tabIndex={-1}
-        className={`fixed z-[200] flex ${grabber ? 'flex-col overflow-hidden rounded-t-[38px] bg-surface-secondary font-[family-name:var(--kol-font-family-sans)]' : `${nav != null ? 'flex-row' : 'flex-col p-[var(--kol-pad-rail)]'} bg-[var(--kol-rail-fill,var(--kol-surface-primary))]`} outline-none ${backdrop && shadow ? 'shadow-[var(--kol-modal-shadow)]' : ''} ${place} ${edge || float ? '' : lineCls} border-[color:var(--kol-rail-line,var(--kol-oq-08))] ${motionPanel} ${className}`}
-        style={{ ...size, ...pad, ...(grabber && dy ? { transform: `translateY(${dy}px)` } : {}), ...style }}
-        data-bottom-rail={grabber || undefined}
+        className={`fixed z-[200] flex ${nav != null ? 'flex-row' : 'flex-col p-[var(--kol-pad-rail)]'} bg-[var(--kol-rail-fill,var(--kol-surface-primary))] outline-none ${backdrop && shadow ? 'shadow-[var(--kol-modal-shadow)]' : ''} ${place} border-[color:var(--kol-rail-line,var(--kol-oq-08))] ${motionPanel} ${className}`}
+        style={{ ...size, ...pad, ...style }}
       >
         {grab}
         {nav}
-        {grabber && (
-          <header className="flex shrink-0 touch-none flex-col items-center gap-8 pt-2"
-            onPointerDown={(e) => { pull.current = e.clientY; e.currentTarget.setPointerCapture(e.pointerId) }}
-            onPointerMove={(e) => { if (pull.current != null) setDy(Math.max(0, e.clientY - pull.current)) }}
-            onPointerUp={() => { const d = dy; pull.current = null; setDy(0); if (d > 80) onClose?.() }}
-            onPointerCancel={() => { const d = dy; pull.current = null; setDy(0); if (d > 80) onClose?.() }}>
-            <span aria-hidden className="block h-[6px] w-9 shrink-0 rounded-full bg-(--kol-oq-64)" data-rail-grabber />
-            {header != null && <p className="m-0 text-[17px] leading-[21px] font-semibold whitespace-nowrap text-surface-on-primary" data-rail-title>{header}</p>}
-          </header>
-        )}
-        {grabber && <div className="min-h-0 flex-1 overflow-y-auto">{children}</div>}
-        {!grabber && (
         <div className={nav != null ? 'flex min-h-0 min-w-0 flex-1 flex-col p-[var(--kol-pad-rail)]' : 'contents'} style={nav != null ? safe : undefined}>
         <div className={`mb-3 flex items-center gap-4${closeSide === 'start' ? ' pt-3 pl-2' : ''}`}>
           {closeSide === 'start' && (
@@ -365,9 +350,8 @@ function RailShell({
         <div className="flex-1 overflow-y-auto pr-1" style={{ overflowAnchor: 'none' }}>
           {children}
         </div>
-        {footer != null && <div className={`kol-rail-foot shrink-0 -mx-[var(--kol-pad-rail)] px-[var(--kol-pad-rail)] pt-4 ${float ? '' : 'border-t border-[color:var(--kol-rail-rule,var(--kol-oq-08))]'}`}>{footer}</div>}
+        {footer != null && <div className="kol-rail-foot shrink-0 -mx-[var(--kol-pad-rail)] px-[var(--kol-pad-rail)] pt-4">{footer}</div>}
         </div>
-        )}
       </div>
     </>,
     document.body,

@@ -3,10 +3,10 @@
 - **Package:** `@kolkrabbi/kol-shell`
 - **Category:** flat
 - **Family:** Editor
-- **Tags:** `family/editor` `used-by/kol-fxr` `used-by/kol-monitor`
-- **Real-world usages found:** 3 across 3 files in 2 apps
-- **Weighted inbound:** 9★ across 3 edges: 3×3★
-- **Used in:** kol-fxr, kol-monitor
+- **Tags:** `family/editor` `used-by/kol-foundry` `used-by/kol-fxr` `used-by/kol-monitor`
+- **Real-world usages found:** 4 across 4 files in 3 apps
+- **Weighted inbound:** 12★ across 4 edges: 4×3★
+- **Used in:** kol-foundry, kol-fxr, kol-monitor
 
 ## Who depends on this
 
@@ -14,6 +14,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
+| 3 | 1 | `kol-foundry/tg-tools/kol-typelab/src/pages/Home.jsx` |
 | 3 | 1 | `kol-fxr/src/editor/pages/Home.jsx` |
 | 3 | 1 | `kol-monitor/src/pages/HomePage.jsx` |
 | 3 | 1 | `kol-monitor/src/pages/LibraryPage.jsx` |
@@ -31,7 +32,13 @@ From `kol-monitor/src/pages/HomePage.jsx`:
 ```jsx
 <CatalogHome
         topBar={<BrowserTopBar nav={nav(navigate)} crumbs={[view === 'recent' ? 'Recents' : 'Saved']}
-          actions={!start && home.actions.map((a) => <Button key={a.id} size="md" radius={phone ? undefined : 'full'} onClick={a.onClick} data-create-pill={a.id}>{a.label}</Button>)} />
+          actions={home.actions.map((a) => <Button key={a.id} size="md" radius="full" onClick={a.onClick} data-create-pill={a.id}>{a.label}</Button>)} />
+```
+
+From `kol-foundry/tg-tools/kol-typelab/src/pages/Home.jsx`:
+
+```jsx
+<CatalogHome sidebar={rail} topBar={topBar} title={TITLE[section]} glyph={<IconLoader name={NAV.find(([id]) => id === section)[1]} size={40} />
 ```
 
 From `kol-fxr/src/editor/pages/Home.jsx`:

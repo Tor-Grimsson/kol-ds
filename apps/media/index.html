@@ -3,9 +3,6 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/identity/kol-ds/kol-ds-favicon.svg" />
-    <!-- `viewport-fit=cover` lets the page use the full screen in standalone; PhoneLayout's
-         safe areas keep content out from under the notch and home indicator. -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <!-- INTERNAL (2026-10-14): the admin is not for search engines, same rule as brand and metrics.
          The header twin lives in public/_headers (X-Robots-Tag) so a crawler that skips the HTML sees it too. -->
     <meta name="robots" content="noindex, nofollow" />
@@ -26,18 +23,6 @@
     <meta name="twitter:description" content="Internal media admin: the Kolkrabbi R2 and B2 stores, uploads, folders and permanent URLs." />
     <meta name="twitter:image" content="https://media.kolkrabbi.io/identity/og/media.png" />
 
-    <!-- ADD TO HOME SCREEN. Saved to the home screen this runs without Safari's chrome, which is
-         ~180px of a 844pt phone back. `default` keeps the page under the status bar, on its own band;
-         PhoneLayout holds the safe areas.
-         Icons are kol-website's, verbatim: the KOL touch icon spec is in the SVG itself
-         (24-grid, mark on the 18×18 keyline square, rx1 at x3 y3, 180×180 out). This repo's
-         favicon.svg is already byte-identical to that repo's, so the mark was shared before this. -->
-    <link rel="apple-touch-icon" href="/identity/apps/apple-touch-icon-dark.png" />
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-title" content="R2B2" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FAFAFA" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121215" />
       <script>
       // kol-framework THEME_BOOT_SCRIPT, stamps the saved theme before paint (no flash).
       try {

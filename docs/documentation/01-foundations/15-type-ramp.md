@@ -285,7 +285,7 @@ family shares one width.
 - Narrow 400 and 500 stay as asked: one face cannot send a 400 and a 500 to two heavier weights, because a 500 takes a
   face below it before one above. Lifting the 500 to 584 would lift every 400 with it.
 - Narrow 600 goes to 700, not 900: at the family width a 900 sets 6% wider; 700 is the heaviest within 2%.
-- Measured in Chrome (`_local/tmp/005-font-modes/`). Run once in Safari's engine (Playwright WebKit 26.6, 2026-12-04, `_local/tmp/007-type-modes-w52/`): WebKit loads the same faces with the same ranges, draws a Tight 500 at 672 like Chrome (the hero at 100px: 743.5 px at 500 and 672, 788.9 at 900, in both), and every mode's hero sets within 0.1 px of Chrome's (Sizes per mode, below).
+- Measured in Chrome (`_local/trash/414-type-measurements/005-font-modes/`). Run once in Safari's engine (Playwright WebKit 26.6, 2026-12-04, `_local/trash/414-type-measurements/007-type-modes-w52/`): WebKit loads the same faces with the same ranges, draws a Tight 500 at 672 like Chrome (the hero at 100px: 743.5 px at 500 and 672, 788.9 at 900, in both), and every mode's hero sets within 0.1 px of Chrome's (Sizes per mode, below).
 
 ### Against the live site (Right Grotesk), 2026-12-03
 
@@ -308,7 +308,7 @@ attribute is the default, TG Rot. Each value is a Figma column, copied row for r
 | `inter` | Inter | Inter | Inter | Inter's curve | Inter |
 | `malromur` | Malromur | TG Malromur | TG Malromur | 0 | TG Malromur (`TGMalromurRomanVF.woff2`, `TGMalromurItalicVF.woff2` from `tg-collection/web/tg-malromur/`, weight 300 to 900 read from their `fvar`) |
 
-`jetbrains-mono` was a mode until 2026-12-15 (retired, `_local/retired/221-jetbrains-mono-in-kol-theme/`); the measurements below that name it are history.
+`jetbrains-mono` was a mode until 2026-12-15 (retired, `_local/trash/221-jetbrains-mono-in-kol-theme/`); the measurements below that name it are history.
 
 - The library's sans set (`.kol-sans-d1` to `.kol-sans-l12`) reads `--kol-font-family-sans-set` (`--kol-font-family-sans-gothic` until 2026-12-05, now its alias), which takes each mode's whole font at its default width (ruled 2026-12-04): none `'TG Rot', sans-serif`, `special-gothic` `'Special Gothic', sans-serif`, `inter` `'Inter', sans-serif`, `jetbrains-mono` `'JetBrains Mono', monospace`, `malromur` `'TG Malromur', serif`. The default is the `TG Rot` face (every width, drawn at 100 by the class's `font-stretch: 100%`), not a pinned slot cut: the set is the whole ramp in the font at weight 400 and width 100. Until this change the token was Special Gothic in every mode.
 - `font/mono` is JetBrains Mono in every column, so `--kol-font-family-mono` is not set by a mode. The float family, `--kol-font-family-float`, is gone since the float fold (2026-12-04): the app roles read `--kol-font-family-sans` and follow the mode; the old token is an alias of the sans until 2027-01-03.
@@ -321,7 +321,7 @@ attribute is the default, TG Rot. Each value is a Figma column, copied row for r
 ### Acceptance, measured (2026-12-03)
 
 The five pages (showcase home, `/foundations/typography`, `/components/button`, studio-hub `/studio`, the brand guide
-front) at 375, 768 and 1440, dark and light, in Chrome (`_local/tmp/005-font-modes/modes/`).
+front) at 375, 768 and 1440, dark and light, in Chrome (`_local/trash/414-type-measurements/005-font-modes/modes/`).
 
 - No attribute against the state before the change: 8988 text nodes, 0 differ in family, weight, stretch, style, letter spacing or size.
 - Every mode's family and tracking tokens against its Figma column: 0 differences (the pinned cuts count as their font; Figma's `TG Malromur Variable` is the face `TG Malromur`). The default column differs on one row: Figma's Right Grotesk column has `font/sans` PP Right Grotesk, code has had Inter since 2026-11-14; left as code has it.
@@ -358,7 +358,7 @@ wordmark below 768 by its class (it has no size token).
 | `jetbrains-mono` | H5 32 / H5 32 / D6 64 | U2 20 |
 | `malromur` | H3 40 / H2 48 / D3 96 | U1 24 |
 
-Measured on the showcase home in Chrome and WebKit (`_local/tmp/007-type-modes-w52/probe.mjs`). Lines: the hero's line
+Measured on the showcase home in Chrome and WebKit (`_local/trash/414-type-measurements/007-type-modes-w52/probe.mjs`). Lines: the hero's line
 count. Wordmark: its right edge against the first header icon's left edge (179 at 375, 568 at 768, 1272 at 1440).
 
 | Mode | 375: lines, wordmark | 768: lines, wordmark | 1440: lines, wordmark | Hero width, WebKit against Chrome |
@@ -536,7 +536,7 @@ Special Gothic stops at 400 and 700; a weight outside falls to the nearer end, a
 ### The test, looked at (3.3, code)
 
 Each page captured with the switch off, `special-gothic` and `special-gothic-widths`, in light and dark, at 1440 by 900
-(`_local/tmp/002-special-gothic/captures/`). Counted against the off capture: text nodes that wrap to more lines or newly
+(`_local/trash/_media/002-special-gothic/captures/`). Counted against the off capture: text nodes that wrap to more lines or newly
 overflow their box, and the height of the page's scrolling content. The apps take the test file as a style tag on the
 page; nothing in them was changed.
 

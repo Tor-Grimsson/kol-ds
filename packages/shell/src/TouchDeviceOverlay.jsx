@@ -18,7 +18,7 @@ export function useTouchPrimary() {
 
 /**
  * TouchDeviceOverlay: A desktop-recommended note on touch devices. "Desktop recommended", once, on a touch-primary device
- * (kol-monitor's overlay, promoted 2026-08-27: ShellHomeSystem; `AppShell
+ * (kol-monitor's overlay, promoted 2026-08-27: ShellHomeSystem; `AppClassic
  * touch="overlay"` mounts it). Dismissal is remembered in localStorage.
  *
  * @param {string} appName   the sentence's subject ("Monitor is built for mouse and keyboard…")

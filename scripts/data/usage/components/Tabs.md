@@ -7,7 +7,7 @@
 - **Real-world usages found:** 7 across 7 files in 1 apps
 - **Weighted inbound:** 21★ across 7 edges: 7×3★
 - **Used in:** kol-branding
-- **Drawn by:** SignalReference, TerminalHome, which reach kol-mirror
+- **Drawn by:** MobileWork, SignalReference, TerminalHome, which reach kol-fxr, kol-mirror, kol-monitor
 
 ## Who depends on this
 

@@ -3,10 +3,10 @@
 - **Package:** `@kolkrabbi/kol-shell`
 - **Category:** flat
 - **Family:** none
-- **Tags:** `used-by/kol-fxr`
-- **Real-world usages found:** 5 across 5 files in 1 apps
-- **Weighted inbound:** 15★ across 5 edges: 5×3★
-- **Used in:** kol-fxr
+- **Tags:** `used-by/kol-foundry` `used-by/kol-fxr`
+- **Real-world usages found:** 7 across 7 files in 2 apps
+- **Weighted inbound:** 21★ across 7 edges: 7×3★
+- **Used in:** kol-foundry, kol-fxr
 
 ## Who depends on this
 
@@ -14,9 +14,11 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
+| 3 | 1 | `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx` |
 | 3 | 1 | `kol-fxr/src/editor/labs/Transport.jsx` |
 | 3 | 1 | `kol-fxr/src/editor/pages/Editor.jsx` |
 | 3 | 1 | `kol-fxr/src/editor/pages/Morph.jsx` |
+| 3 | 1 | `kol-fxr/src/editor/randomiser/WorkRandomiser.jsx` |
 | 3 | 1 | `kol-fxr/src/tune/MoveStage.jsx` |
 | 3 | 1 | `kol-fxr/src/typelab/TypeScreen.jsx` |
 
@@ -38,6 +40,16 @@ From `kol-fxr/src/editor/labs/Transport.jsx`:
       length={Math.round(c.loopSeconds * 100) / 100}
       onPlay={(on) => (on ? c.play() : c.pause())}
       before={<><ToolSplit icon="rewind" label="Rewind" onClick={c.rewind} />
+```
+
+From `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx`:
+
+```jsx
+<Transport playing={playing} onPlay={setPlaying} time={Math.round(t * motion.duration * 100) / 100} onTime={(s) => setT(Math.min(1, s / motion.duration))}
+      length={motion.duration} onLength={(s) => setMotion((m) => ({ ...(m || newMotion()), duration: Math.min(60, Math.max(1, s)) }))}
+      loop={motion.loop} onLoop={(on) => setMotion((m) => ({ ...(m || newMotion()), loop: on }))}
+      before={<>
+        <ToolSplit icon="skip-start" label="To the start" onClick={() => setT(0)} />
 ```
 
 From `kol-fxr/src/editor/pages/Editor.jsx`:

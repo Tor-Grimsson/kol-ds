@@ -3,10 +3,10 @@
 - **Package:** `@kolkrabbi/kol-shell`
 - **Category:** flat
 - **Family:** none
-- **Tags:** `used-by/kol-chess` `used-by/kol-fxr`
-- **Real-world usages found:** 7 across 5 files in 2 apps
-- **Weighted inbound:** 16★ across 5 edges: 1×4★ · 4×3★
-- **Used in:** kol-chess, kol-fxr
+- **Tags:** `used-by/kol-chess`
+- **Real-world usages found:** 3 across 3 files in 1 apps
+- **Weighted inbound:** 9★ across 3 edges: 3×3★
+- **Used in:** kol-chess
 - **Drawn by:** MediaInspector, which reach kol-branding, kol-mirror
 
 ## Who depends on this
@@ -15,11 +15,9 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 4 | 3 | `kol-fxr/src/editor/pages/Morph.jsx` |
 | 3 | 1 | `kol-chess/src/screens/Analysis.jsx` |
 | 3 | 1 | `kol-chess/src/screens/Games.jsx` |
 | 3 | 1 | `kol-chess/src/stats/StatsPage.jsx` |
-| 3 | 1 | `kol-fxr/src/editor/pages/Labs.jsx` |
 
 ## Import
 
@@ -35,12 +33,6 @@ From `kol-chess/src/screens/Analysis.jsx`:
 <PhoneTabs tabs={CELLS.filter((t) => t.value !== 'explore').map(({ value, label }) => ({ value, label }))} value={tab === 'explore' ? 'engine' : tab} onChange={setTab} />
 ```
 
-From `kol-fxr/src/editor/pages/Labs.jsx`:
-
-```jsx
-<PhoneTabs tabs={tabs} value={current} onChange={setTab} />
-```
-
 From `kol-chess/src/screens/Games.jsx`:
 
 ```jsx
@@ -51,10 +43,4 @@ From `kol-chess/src/stats/StatsPage.jsx`:
 
 ```jsx
 <PhoneTabs scroll tabs={PHONE_TABS} value={tab} onChange={setTab} />
-```
-
-From `kol-fxr/src/editor/pages/Morph.jsx`:
-
-```jsx
-<PhoneTabs tabs={GEN_TABS} value={editTab} onChange={setEditTab} />
 ```

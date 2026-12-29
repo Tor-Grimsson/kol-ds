@@ -47,11 +47,11 @@
  *
  * The background is `var(--kol-shell-page-wash, var(--kol-surface-primary))`
  * (ShellPageWash, 2026-08-27): unset, today's primary pixel; set by
- * `AppShell pageWash`, a transparent wash over the shell's primary back:
+ * `AppClassic pageWash`, a transparent wash over the shell's primary back:
  * the lightness steps up and the structure stays visible, which an opaque
  * surface swap would hide. The ink stays `text-auto` (surface-on-primary).
  * ONE OWNER PER PIXEL (2026-09-03): the variable means what is LEFT to paint.
- * kol-shell's `AppShell` hands the wash down for this to paint; kol-framework's
+ * kol-shell's `AppClassic` hands the wash down for this to paint; kol-framework's
  * `SiteLayout` paints it on its own plane and hands down `transparent`, so a
  * PageShell inside it does not paint it again (it used to: two 0.02 layers).
  *

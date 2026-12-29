@@ -3,11 +3,11 @@
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** molecules
 - **Family:** none
-- **Tags:** `used-by/kol-branding` `used-by/kol-chess` `used-by/kol-fxr` `used-by/kol-mirror` `used-by/kol-monitor` `used-by/kol-website`
-- **Real-world usages found:** 48 across 32 files in 6 apps
-- **Weighted inbound:** 101★ across 32 edges: 5×4★ · 27×3★
-- **Used in:** kol-branding, kol-chess, kol-fxr, kol-mirror, kol-monitor, kol-website
-- **Drawn by:** ControlSliderGroup, EndPointSelect, EnvelopeGenerator, EnvelopeModeToggle, KineticPanel, KnobCv, MediaInspector, MotionWindow, ParamSheet, PickerFill, PlaybackBar, PopoverEffect and 13 more, which reach kol-hq
+- **Tags:** `used-by/kol-branding` `used-by/kol-chess` `used-by/kol-foundry` `used-by/kol-fxr` `used-by/kol-mirror` `used-by/kol-monitor` `used-by/kol-website`
+- **Real-world usages found:** 50 across 34 files in 7 apps
+- **Weighted inbound:** 107★ across 34 edges: 5×4★ · 29×3★
+- **Used in:** kol-branding, kol-chess, kol-foundry, kol-fxr, kol-mirror, kol-monitor, kol-website
+- **Drawn by:** ControlSliderGroup, EndPointSelect, EnvelopeGenerator, EnvelopeModeToggle, KineticPanel, KnobCv, MediaInspector, MotionWindow, ParamSheet, PickerFill, PlaybackBar, PopoverEffect and 13 more, which reach kol-chrome-vcap, kol-hq
 
 ## Who depends on this
 
@@ -27,7 +27,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 3 | 2 | `kol-mirror/src/components/hall-of-mirrors/TrailUnit.jsx` |
 | 3 | 1 | `kol-branding/apps/lab/src/IconBrowser.jsx` |
 | 3 | 1 | `kol-chess/src/play/NewGame.jsx` |
-| … | | _20 more_ |
+| … | | _22 more_ |
 
 ## Import
 

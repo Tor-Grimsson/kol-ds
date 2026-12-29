@@ -7,9 +7,9 @@
 **Status:** BUILT — 2026-12-06. W1 to W6 built and measured, nothing published (phase log `docs/operations/09-phase-log/2026-12-06-folio-in-kolbox.md`). W7 waits on him: 7.1 his eye, 7.2 his review, 7.3 the kol-website tickets once published.
 **Shape:** W › phase › list.
 **Laws carried:** one component set, a theme is values only (ARCHITECTURE §8); a local copy of what KOL ships is a defect; no import from kol-fxr; never rm, retired parts go to `_local/retired/`; an edge surface is a Rail; he publishes; Figma waits on his review of the code.
-**How a phase closes:** measurable acceptance line first, gates green, then Playwright against his own words; motion on a recording. Added for this plan, because the last one closed on numbers nobody looked at: **no phase is marked built until its pair (fxr's screen and folio's, 1440×900 dark, same crop) is in `_local/screenshots/` and the box read is in `_local/tmp/161-folio-kolbox/`.**
+**How a phase closes:** measurable acceptance line first, gates green, then Playwright against his own words; motion on a recording. Added for this plan, because the last one closed on numbers nobody looked at: **no phase is marked built until its pair (fxr's screen and folio's, 1440×900 dark, same crop) is in `_local/screenshots/` and the box read is in `_local/retired/408-component-versions/161-folio-kolbox/`.**
 
-## What is true today (looked at 2026-12-06, pictures in `_local/tmp/161-folio-kolbox/`)
+## What is true today (looked at 2026-12-06, pictures in `_local/retired/408-component-versions/161-folio-kolbox/`)
 
 Folio already has kolbox's colours (`data-theme-variant="kolbox"` on the root). It does not look like kolbox because it is **a website frame holding app parts**:
 

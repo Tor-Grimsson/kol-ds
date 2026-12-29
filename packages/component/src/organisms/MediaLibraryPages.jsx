@@ -89,7 +89,8 @@ import { nearestRatio } from '../utilities/ratios.js'
  *
  * ON MOBILE the browser stands on the phone's tokens (`data-density="phone"`): one 44 row for the bucket, trash and
  * settings, one for search and its menu, then the list. `titled={false}` leaves the title to the host's page there
- * (PhoneLayout's); on a desk the header keeps it.
+ * (PhoneLayout's); on a desk the header keeps it. With `mobilePage` the host's page draws the whole head there: it is
+ * called with `{ pick, search, list, end, onSettings, children }`, kol-shell's `MobileBrowse` props.
  *
  * WHAT A DATABASE BESIDE THE BUCKET ADDS (the media D1 pass, 2026-09-25: kol-olina keeps these
  * in Cloudflare D1). Every verb is optional; a client without one hides that feature and nothing
@@ -833,9 +834,31 @@ function TrashPanel({ trash, onClose, run, confirm }) {
   )
 }
 
+function HeaderEnd({ phone = false, bucketMeta, writable, headerActions, onTrash }) {
+  return (
+    <>
+      {headerActions}
+      {!writable && bucketMeta.id && (
+        <Tooltip label={`${bucketMeta.label} is read-only here`}>
+          {phone
+            ? <span role="img" aria-label="Read-only" className="flex size-11 items-center justify-center text-oq-64"><IconLoader name="lock" size={20} /></span>
+            : <IconFrame name="lock" variant="primary" size="sm" iconSize={INSET.sm} aria-label="Read-only" />}
+        </Tooltip>
+      )}
+      {onTrash && (
+        <Tooltip label="Trash">
+          <Button variant="ghost" size="xs" iconOnly="trash" iconSize={phone ? undefined : INSET.sm} className="bg-[var(--kol-ui-field)]" onClick={onTrash} aria-label="Trash" />
+        </Tooltip>
+      )}
+    </>
+  )
+}
+
+const bucketOptions = (buckets, title) => (buckets.length > 1 ? [{ value: 'all', label: `${title}, all` }, ...buckets.map((b) => ({ value: b.id, label: b.label }))] : [])
+
 function LibraryHeader({ phone = false, titled = true, title, mark, buckets, bucketId, appRoot, onBucket, bucketMeta, writable, headerActions, onSettings, onTrash, onHome, headerTrailing, onClose }) {
   const titleCls = mastheadTitleClass(useMasthead(), 'kol-sans-display-03')
-  const options = buckets.length > 1 ? [{ value: 'all', label: `${title}, all` }, ...buckets.map((b) => ({ value: b.id, label: b.label }))] : []
+  const options = bucketOptions(buckets, title)
   const stacked = phone && titled && !onClose
   return (
     <header className={`kol-media-head flex items-center justify-between gap-4 ${stacked ? 'flex-wrap gap-y-2!' : ''} ${phone ? '[--kol-btn-chevron-glyph:var(--kol-rail-chevron)]' : ''}`.trim()}>
@@ -848,19 +871,7 @@ function LibraryHeader({ phone = false, titled = true, title, mark, buckets, buc
       )}
       <div className={`flex items-center gap-2 min-w-0${onClose ? ' ml-auto' : ''}${titled && !stacked ? '' : ' flex-1'}`}>
         {options.length > 0 && <BucketSplit className={`kol-media-bucket min-w-0${phone ? ' [&_.kol-btn-chevron]:text-(--kol-oq-64)' : ''}${titled && !stacked ? '' : ' mr-auto'}`} label={(options.find((o) => o.value === (appRoot ? 'all' : bucketId)) ?? options[0]).label} options={options} onChange={onBucket} />}
-        {headerActions}
-        {!writable && bucketMeta.id && (
-          <Tooltip label={`${bucketMeta.label} is read-only here`}>
-            {phone
-              ? <span role="img" aria-label="Read-only" className="flex size-11 items-center justify-center text-oq-64"><IconLoader name="lock" size={20} /></span>
-              : <IconFrame name="lock" variant="primary" size="sm" iconSize={INSET.sm} aria-label="Read-only" />}
-          </Tooltip>
-        )}
-        {onTrash && (
-          <Tooltip label="Trash">
-            <Button variant="ghost" size="xs" iconOnly="trash" iconSize={phone ? undefined : INSET.sm} className="bg-[var(--kol-ui-field)]" onClick={onTrash} aria-label="Trash" />
-          </Tooltip>
-        )}
+        <HeaderEnd phone={phone} bucketMeta={bucketMeta} writable={writable} headerActions={headerActions} onTrash={onTrash} />
         {onSettings && (
           <Tooltip label="Display settings">
             <Button variant="ghost" size="xs" iconOnly="settings-01" iconSize={phone ? undefined : INSET.sm} className="bg-[var(--kol-ui-field)]" onClick={onSettings} aria-label="Display settings" />
@@ -955,6 +966,7 @@ export function MediaLibraryBrowse({
   columnFolderInfo = true,
   previewPlacement = 'dock',
   titled = true,
+  mobilePage,
 }) {
   const [ownPrefix, setOwnPrefix] = useState('')
   const prefix = prefixProp ?? ownPrefix
@@ -1600,7 +1612,9 @@ export function MediaLibraryBrowse({
     }
   }
 
-  if (error) return <p className="kol-mono-12 text-ui-error">Error: {error}</p>
+  const phonePage = phone && chrome ? mobilePage : undefined
+  const failed = error && <p className="kol-mono-12 text-ui-error">Error: {error}</p>
+  if (failed && !phonePage) return failed
   const crumbCls = (active) => `cursor-pointer select-none transition-colors ${active ? 'text-oq-96' : 'text-oq-48 hover:text-oq-64'}`
   const fullPath = (tail = '') => [ROOT, ...(atTitleRoot ? [] : [label, ...crumbs]), ...(tail ? [tail] : [])].join('/')
 
@@ -1643,6 +1657,16 @@ export function MediaLibraryBrowse({
   const rootItems = !titleLevel ? [] : atTop
     ? [{ key: ROOT_KEY, name: ROOT, icon: 'folder-solid', open: goTitleRoot }]
     : bucketList.map((b) => ({ key: b.id ?? b.label, name: b.label || 'bucket', icon: 'database', open: () => openBucket(b) }))
+  const treePrefix = single ? prefix : (atTitleRoot ? `${ROOT}/` : `${VROOT}${prefix}`)
+  const goTreePrefix = (v) => {
+    if (single) { setAppRoot(false); setPrefix(v); return }
+    const [, seg, ...rest] = v.split('/')
+    const target = buckets.find((b) => b.label === seg)
+    if (!target && buckets.length) { setAppRoot(true); setPickedFile(null); setPrefix(''); return }
+    setAppRoot(false)
+    const real = rest.join('/')
+    if (target && target.id !== bucketMeta.id) switchBucket(target.id, real); else setPrefix(real)
+  }
   const treeBody = (keep) => {
     const treeObjects = keep ? sortedObjects.filter((o) => keep.has(o.key)) : sortedObjects
     return (
@@ -1650,7 +1674,7 @@ export function MediaLibraryBrowse({
             <div ref={viewRef} className="relative">
               <ColumnBrowser
                 autoFocus={autoFocus}
-                className={atTitleRoot ? 'is-root' : ''}
+                className={`${atTitleRoot ? 'is-root' : ''} ${phonePage ? '[&>.kol-column-browser-back]:hidden' : ''}`.trim()}
                 tapSelects={!!onPickFile}
                 height={colH}
                 onHeightChange={onColH}
@@ -1659,16 +1683,8 @@ export function MediaLibraryBrowse({
                 columnWidths={settings.columnWidths}
                 onColumnResize={(i, px) => setSettings({ ...settings, columnWidths: { ...(settings.columnWidths ?? {}), [i]: px } })}
                 objects={treeObjects.filter((o) => !isSystemFile(o.key)).map((o) => ({ ...o, key: `${VROOT}${o.key}` }))}
-                prefix={single ? prefix : (atTitleRoot ? `${ROOT}/` : `${VROOT}${prefix}`)}
-                onPrefix={(v) => {
-                  if (single) { setAppRoot(false); setPrefix(v); return }
-                  const [, seg, ...rest] = v.split('/')
-                  const target = buckets.find((b) => b.label === seg)
-                  if (!target && buckets.length) { setAppRoot(true); setPickedFile(null); setPrefix(''); return }
-                  setAppRoot(false)
-                  const real = rest.join('/')
-                  if (target && target.id !== bucketMeta.id) switchBucket(target.id, real); else setPrefix(real)
-                }}
+                prefix={treePrefix}
+                onPrefix={goTreePrefix}
                 picked={pickedFile ? { ...pickedFile, key: `${VROOT}${pickedFile.key}` } : null}
                 onPick={(o) => setPickedFile(o ? { ...o, key: o.key.slice(VROOT.length) } : null)}
                 quickLook={quickLook && { ...quickLook, files: quickLook.files.map((o) => ({ ...o, key: `${VROOT}${o.key}` })) }}
@@ -1911,14 +1927,44 @@ export function MediaLibraryBrowse({
         options={VIEW_OPTIONS.map((o) => ({ value: o.value, icon: o.icon, ariaLabel: o.label }))} />
     </div>
   )
-  return (
+  const settingsPress = onOpenSettings === false ? null : onOpenSettings ?? (() => setSettingsOpen(true))
+  const trashPress = trash ? () => setTrashOpen(true) : undefined
+  const pickBucket = (v) => { if (v === 'all') goTitleRoot(); else { setAppRoot(false); switchBucket(v) } }
+  const viewMenu = [
+    STACK_VIEW_OPTIONS.map((opt) => ({ label: opt.label, icon: opt.icon, checked: (settings.stackView ?? 'list') === opt.value,
+      onClick: () => setSettings({ ...settings, stackView: opt.value }) })),
+    SORT_OPTIONS.map((opt) => {
+      const on = (settings.sortBy ?? 'name') === opt.value
+      return { label: opt.label, checked: on, trailing: on ? (settings.sortDir === 'desc' ? 'arrow-up' : 'arrow-down') : undefined,
+        onClick: () => setSettings({ ...settings, sortBy: opt.value, sortDir: on && settings.sortDir !== 'desc' ? 'desc' : 'asc' }) }
+    }),
+    ...(onKinds ? [[{ label: 'File formats', onClick: onKinds }]] : []),
+  ]
+  const headParts = () => {
+    const options = bucketOptions(buckets, title)
+    const up = treePrefix.split('/').filter(Boolean).slice(0, -1)
+    const back = single ? !!prefix : !atTitleRoot
+    return {
+      pick: options.length ? { name: 'Buckets', value: atTitleRoot ? 'all' : bucketMeta.id, options: options.map((o) => ({ icon: 'database', ...o })), onChange: pickBucket } : undefined,
+      search: { value: query, onChange: (e) => setQuery(e.target.value ?? ''), onClear: () => setQuery(''), placeholder: searchPlaceholder },
+      list: {
+        title: up.at(-1) ?? (single && !prefix ? label : 'All files'),
+        onBack: back ? () => goTreePrefix(up.map((s) => `${s}/`).join('')) : undefined,
+        moreLabel: 'View and sort', menu: viewMenu,
+      },
+      end: <><HeaderEnd phone bucketMeta={bucketMeta} writable={writable} headerActions={headerActions} onTrash={trashPress} />{headerTrailing}</>,
+      onSettings: settingsPress ?? undefined,
+    }
+  }
+  if (failed) return phonePage({ ...headParts(), children: failed })
+  const surface = (
     <div ref={pageRef} {...press} data-density={phone ? 'phone' : undefined} className={`kol-media-library flex flex-col ${phone ? 'gap-3!' : 'gap-6'} ${className}`.trim()}>
     <RowSize.Provider value={rowSize}>
-      {chrome && !finding && (
-      <LibraryHeader phone={phone} titled={titled || !phone} title={title} mark={mark} buckets={buckets} bucketId={bucketMeta.id} appRoot={atTitleRoot} bucketMeta={bucketMeta} writable={writable} headerActions={headerActions} headerTrailing={headerTrailing} onClose={onHeaderClose} onTrash={trash ? () => setTrashOpen(true) : undefined}
+      {chrome && !finding && !phonePage && (
+      <LibraryHeader phone={phone} titled={titled || !phone} title={title} mark={mark} buckets={buckets} bucketId={bucketMeta.id} appRoot={atTitleRoot} bucketMeta={bucketMeta} writable={writable} headerActions={headerActions} headerTrailing={headerTrailing} onClose={onHeaderClose} onTrash={trashPress}
         onHome={goTitleRoot}
-        onBucket={(v) => { if (v === 'all') goTitleRoot(); else { setAppRoot(false); switchBucket(v) } }}
-        onSettings={onOpenSettings === false ? null : onOpenSettings ?? (() => setSettingsOpen(true))} />
+        onBucket={pickBucket}
+        onSettings={settingsPress} />
       )}
 
       {banner}
@@ -1962,7 +2008,7 @@ export function MediaLibraryBrowse({
         </div>
         )}
 
-        {chrome && (
+        {chrome && !phonePage && (
         <div className="flex desk:hidden items-center gap-2">
           <Input type="search" value={query} onChange={(e) => setQuery(e.target.value ?? '')} onClear={() => setQuery('')} onFocus={() => setSearching(true)} placeholder={searchPlaceholder} className="flex-1 min-w-0" />
           {finding
@@ -1970,16 +2016,7 @@ export function MediaLibraryBrowse({
             : (
               <Menu aria-label="View and sort" align="end" size="lg" rootClassName="inline-flex shrink-0"
                 trigger={({ props }) => <Button variant="ghost" iconOnly="more" aria-label="View and sort" className="bg-[var(--kol-ui-field)]" {...props} />}
-                groups={[
-                  STACK_VIEW_OPTIONS.map((opt) => ({ label: opt.label, icon: opt.icon, checked: (settings.stackView ?? 'list') === opt.value,
-                    onClick: () => setSettings({ ...settings, stackView: opt.value }) })),
-                  SORT_OPTIONS.map((opt) => {
-                    const on = (settings.sortBy ?? 'name') === opt.value
-                    return { label: opt.label, checked: on, trailing: on ? (settings.sortDir === 'desc' ? 'arrow-up' : 'arrow-down') : undefined,
-                      onClick: () => setSettings({ ...settings, sortBy: opt.value, sortDir: on && settings.sortDir !== 'desc' ? 'desc' : 'asc' }) }
-                  }),
-                  ...(onKinds ? [[{ label: 'File formats', onClick: onKinds }]] : []),
-                ]} />
+                groups={viewMenu} />
             )}
         </div>
         )}
@@ -2156,6 +2193,7 @@ export function MediaLibraryBrowse({
     </RowSize.Provider>
     </div>
   )
+  return phonePage ? phonePage({ ...headParts(), children: surface }) : surface
 }
 
 const DOC_KINDS = new Set(['markdown', 'json', 'yaml', 'text', 'code'])

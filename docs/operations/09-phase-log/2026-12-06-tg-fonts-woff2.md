@@ -22,7 +22,7 @@ related:
 
 | Phase | What was done | Measured |
 |---|---|---|
-| 1.1 | The four woff2 copied from `kol-foundry/tg-collection/web/`; the three hand-copied ttf to `_local/retired/156-tg-ttf/` | `cmp` equal; sha256 first 12 equal to each ledger hash |
+| 1.1 | The four woff2 copied from `kol-foundry/tg-collection/web/`; the three hand-copied ttf to `_local/trash/_fonts/156-tg-ttf/` | `cmp` equal; sha256 first 12 equal to each ledger hash |
 | 1.2 | The seven TG `@font-face` rules load woff2 first, the ttf after it | the showcase requests only woff2; three headings the same width as with the old ttf |
 | 1.3 | Each TG Rot face has its italic twin from `TGRotItalicVF.woff2` | `TG Rot italic` loaded |
 | 2.1 | `03-typography.md` § Font files: the export, its folders, each file's date and hash; the theme README and `15-type-ramp.md` point at it | `tg-collection` named in all three |

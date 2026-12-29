@@ -7,7 +7,7 @@
 - **Real-world usages found:** 3 across 3 files in 2 apps
 - **Weighted inbound:** 9★ across 3 edges: 3×3★
 - **Used in:** kol-branding, kol-website
-- **Drawn by:** AppHub, DatabaseHelp, which reach kol-chess, kol-mirror
+- **Drawn by:** DatabaseHelp, which reach kol-chess
 
 ## Who depends on this
 

@@ -25,4 +25,4 @@ related:
 | kolkrabbi.io's versions (`kol-website apps/cli/src/versions`) | The colours of six themes |
 | The terminal art pictures | Banner shadows and octopus pictures, on [[../../06-research/12-terminal-art\|Terminal art]] |
 
-The shell comparison was made 2026-12-21 (`_local/tmp/334-kol-terminal-2/references.md`, not in the docs).
+The shell comparison was made 2026-12-21 (`_local/trash/334-kol-terminal-2/references.md`, not in the docs).

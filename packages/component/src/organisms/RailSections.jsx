@@ -48,7 +48,7 @@ export const RailAct = ({ className = '', reason, size, ...props }) => {
       </Tooltip>
     )
   }
-  const btn = <HeadButton {...props} disabled={!!reason || props.disabled} className={`size-4! rounded-xs ${className}`}/>
+  const btn = <HeadButton {...props} disabled={!!reason || props.disabled} className={`desk:size-4! desk:rounded-xs ${className}`}/>
   return reason ? <Tooltip label={reason}>{btn}</Tooltip> : btn
 }
 export const RailHeadSplit = ({ icon, label, menuLabel, open, reason, onClick, onMenu }) => (

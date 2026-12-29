@@ -36,20 +36,25 @@ export function paginateHtml(html, css = SHEET_CSS) {
 <body><div id="src" class="c" style="width:1062px">${html}</div><div id="out"></div><script>${PAGINATE_SCRIPT}</script></body>`
 }
 
-export function paginateInDocument(html, doc = document, css = SHEET_CSS) {
+/**
+ * paginateInDocument: the pages of one sheet body, measured in the document you are in, in a shadow root so the page's own
+ * styles stay out of it. `width` and `limit` are pageOf's.
+ */
+export function paginateInDocument(html, doc = document, css = SHEET_CSS, { width = 1062, limit = PAGE_LIMIT } = {}) {
   const host = doc.createElement('div')
   host.setAttribute('aria-hidden', 'true')
-  host.style.cssText = 'position:absolute;left:-10000px;top:0;visibility:hidden'
+  host.style.cssText = 'all:initial;position:absolute;left:-10000px;top:0;visibility:hidden'
+  const root = host.attachShadow({ mode: 'open' })
   const style = doc.createElement('style')
-  style.textContent = `${css}\n.page{width:1062px;height:1318px;overflow:hidden;position:relative}`
-  host.appendChild(style)
-  const src = doc.createElement('div'); src.id = 'src'; src.className = 'c'; src.style.width = '1062px'; src.innerHTML = html
+  style.textContent = `${css}\n.page{width:${width}px;height:${limit}px;overflow:hidden;position:relative}`
+  root.appendChild(style)
+  const src = doc.createElement('div'); src.id = 'src'; src.className = 'c'; src.style.width = `${width}px`; src.innerHTML = html
   const out = doc.createElement('div'); out.id = 'out'
-  host.append(src, out)
+  root.append(src, out)
   doc.body.appendChild(host)
   try {
-    const run = new Function('document', `${PAGINATE_SCRIPT.replace("document.body.setAttribute('data-pages', btoa(unescape(encodeURIComponent(json))))", 'return json')}`)
-    const shim = { getElementById: (id) => host.querySelector('#' + id), createElement: (t) => doc.createElement(t) }
+    const run = new Function('document', `${PAGINATE_SCRIPT.replace("document.body.setAttribute('data-pages', btoa(unescape(encodeURIComponent(json))))", 'return json').replace('LIMIT = 1318', `LIMIT = ${limit}`)}`)
+    const shim = { getElementById: (id) => root.querySelector('#' + id), createElement: (t) => doc.createElement(t) }
     return JSON.parse(run(shim))
   } finally {
     host.remove()

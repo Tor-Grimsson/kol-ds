@@ -103,7 +103,7 @@ Each closes on its own: the own part is gone from `apps/chess`, the screen draws
 ### 6.1 — The CSS check — ✅ built 2026-12-13
 - Every chess part, old and new, pictured in Default and Kolbox, light and dark; anything that reads a colour, shadow or face outside the theme is moved onto it.
 - **Acceptance:** one picture per part per Style and mode in `_local/screenshots/`; `validate:shadows`, `validate:consumption` and `scan-theme-unused` clean over `packages/chess` and `apps/chess`; `pnpm validate` all clean.
-- Read 2026-12-13: 140 pictures, `_local/screenshots/147` to `286` (23 package parts and 10 app parts in Default and Kolbox, light and dark; B's three Rails and playback in Kolbox, light and dark, B being Kolbox only). `validate:consumption` now reads `packages/chess/src` too. All 50 gates clean.
+- Read 2026-12-13: 140 pictures, `_local/trash/_media/screenshots/001-before-888/147` to `286` (23 package parts and 10 app parts in Default and Kolbox, light and dark; B's three Rails and playback in Kolbox, light and dark, B being Kolbox only). `validate:consumption` now reads `packages/chess/src` too. All 50 gates clean.
 
 ## W8 — Chess B, the Workbox look
 

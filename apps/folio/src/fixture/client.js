@@ -4,6 +4,8 @@ import VAULT_BOOKS from './data/vault/books.json'
 import TIMELINE from './data/records/timeline.json'
 import OVERRIDES from './overrides.json'
 import DUPLICATES from './duplicates.json'
+import { COLLABORATIONS, COMPANIES } from './data/business-data.js'
+import { TIMELINE_KINDS } from './data/records/index.js'
 import SAMPLER from './sampler.md?raw'
 import { BRAND_ASSETS } from './brand.js'
 import { pictureUrl, withPictures } from './pictures.js'
@@ -13,10 +15,16 @@ const META_KEY = 'folio-fixture-meta'
 const load = (k) => { try { return JSON.parse(localStorage.getItem(k) ?? '{}') } catch { return {} } }
 const keep = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch {   } }
 
+const table = (head, rows) => [head, head.map(() => '---'), ...rows].map((r) => `| ${r.join(' | ')} |`).join('\n')
+const LISTS = {
+  'data/business/lists/companies.md': `# Companies\n\nThe companies the studio has been.\n\n${table(['Name', 'Role', 'Years', 'Status'], COMPANIES.map((r) => [r.name, r.role, r.years, r.status]))}\n`,
+  'data/business/lists/clients.md': `# Clients\n\nEvery client, newest first.\n\n${table(['Client', 'Work', 'Year'], COLLABORATIONS.map((r) => [r.client, r.type, r.year]))}\n`,
+}
+
 const SHIPPED = Object.fromEntries(Object.entries({
   ...import.meta.glob('./data/**/*.md', { query: '?raw', import: 'default', eager: true }),
   ...import.meta.glob('./data/documents/new/*.{txt,js,jsx,ts,json,css,html,py,sh,yaml}', { query: '?raw', import: 'default', eager: true }),
-}).map(([k, v]) => [k.replace(/^\.\//, ''), withPictures(v)]).concat([['data/documents/studio-2026-11-05-en-markdown-sampler.md', withPictures(SAMPLER)]]))
+}).map(([k, v]) => [k.replace(/^\.\//, ''), withPictures(v)]).concat([['data/documents/studio-2026-11-05-en-markdown-sampler.md', withPictures(SAMPLER)], ...Object.entries(LISTS)]))
 const files = { ...SHIPPED, ...load(FILES_KEY) }
 const meta = { ...OVERRIDES, ...load(META_KEY) }
 const persist = () => {
@@ -39,6 +47,7 @@ const INDEXES = {
   'vault-books': VAULT_BOOKS,
   duplicates: DUPLICATES,
   timeline: TIMELINE,
+  'timeline-kinds': TIMELINE_KINDS,
   twins: [['founder/archive/docs-tin/tin-bio-en', 'founder/archive/docs-tin/tin-bio-is']],
   buckets: BUCKETS,
   signin: 'https://ferrow.example/signin',

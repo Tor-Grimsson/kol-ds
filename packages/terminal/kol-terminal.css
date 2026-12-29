@@ -16,6 +16,7 @@
   background: var(--kol-terminal-bg);
   color: var(--kol-terminal-fg);
   border: 1px solid var(--kol-terminal-line);
+  border-radius: var(--kol-radius-12, 12px);
   box-shadow: var(--kol-modal-shadow);
   font-family: var(--kol-font-family-mono);
   font-size: 13px;
@@ -35,7 +36,7 @@
 .kol-terminal-grip:hover::after, .kol-terminal-grip:focus-visible::after, .kol-terminal-grip.is-dragging::after { background: var(--kol-terminal-accent); }
 @media (max-width: 767px) { .kol-terminal-grip { display: none; } }
 .kol-terminal-head { display: flex; justify-content: space-between; gap: 1rem; padding: 0.6rem 1rem; border-bottom: 1px solid var(--kol-terminal-line); }
-.kol-terminal-body { flex: 1; overflow: auto; padding: 0.75rem 1rem; overscroll-behavior: contain; }
+.kol-terminal-body { flex: 1; min-height: 0; overflow: auto; padding: 0.75rem 1rem; overscroll-behavior: contain; }
 .kol-terminal-lines { margin: 0; white-space: pre-wrap; word-break: break-word; }
 .kol-terminal-app { margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px dashed var(--kol-terminal-line); }
 .kol-terminal-form { display: flex; gap: 1ch; align-items: center; padding: 0.6rem 1rem; border-top: 1px solid var(--kol-terminal-line); }
@@ -53,7 +54,11 @@
 .kol-terminal .kol-terminal-hit .kol-terminal-dim { color: inherit; }
 .kol-terminal[data-variant='wide'] { width: min(64rem, 100vw); }
 
-.kol-terminal[data-variant='full'] { inset: 0; transform: none; width: 100vw; height: 100dvh; border: 0; box-shadow: none; }
+.kol-terminal[data-variant='full'] { inset: 0; transform: none; width: 100vw; height: 100dvh; border: 0; border-radius: 0; box-shadow: none; }
+
+.kol-terminal[data-variant='slide-in'] { inset: 0 0 0 auto; height: 100dvh; border-width: 0 0 0 1px; border-radius: 0; box-shadow: none; opacity: 1; transform: translateX(100%); transition: transform 0.2s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0.2s; }
+.kol-terminal[data-variant='slide-in'][data-open='true'] { transform: none; }
+@media (prefers-reduced-motion: reduce) { .kol-terminal[data-variant='slide-in'] { transition: none; } }
 .kol-terminal-edit { display: flex; flex-direction: column; min-height: 0; flex: 1; border-top: 1px solid var(--kol-terminal-line); }
 .kol-terminal-edit textarea { flex: 1; min-height: 12rem; resize: none; background: transparent; color: inherit; font: inherit; padding: 0.75rem 1rem; outline: none; }
 .kol-terminal-screen { margin: 0.5rem 0 0; white-space: pre; overflow-x: auto; border-top: 1px dashed var(--kol-terminal-line); padding-top: 0.5rem; }
@@ -154,11 +159,16 @@
 .kol-tui-art { margin: 0 auto; width: max-content; white-space: pre; line-height: 1; color: var(--kol-terminal-accent-2); font-size: min(13px, calc(100cqw / var(--kol-tui-cols, 80) / 0.6)); }
 
 .kol-terminal-home { display: grid; gap: 0.75rem; margin-bottom: 0.75rem; }
+.kol-terminal-body:has(> [data-layout='banner']) { display: flex; flex-direction: column; }
+.kol-terminal-body:has(> [data-layout='banner']) > * { flex: none; }
+.kol-terminal-body > .kol-terminal-home[data-layout='banner'] { flex: 1 0 auto; grid-template-rows: 1fr auto; }
+.kol-terminal-home[data-layout='banner']:has(+ .kol-terminal-lines:empty) { margin-bottom: 0; }
+.kol-terminal-home[data-layout='banner'] .kol-terminal-home-banner { align-items: center; }
 .kol-terminal-home-banner { display: flex; justify-content: center; padding: 0.75rem 0; }
 .kol-terminal-home-grid { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(22ch, 1fr)); }
 .kol-terminal-home-body { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(28ch, 1fr)); align-items: center; }
 .kol-terminal-view { margin-top: 0.75rem; }
-.kol-terminal[data-variant='inline'] { position: relative; inset: auto; transform: none; width: 100%; height: 100%; min-height: 0; border: 0; box-shadow: none; z-index: auto; }
+.kol-terminal[data-variant='inline'] { position: relative; inset: auto; transform: none; width: 100%; height: 100%; min-height: 0; border: 0; border-radius: 0; box-shadow: none; z-index: auto; }
 .kol-terminal[data-variant='inline'] .kol-terminal-head { display: none; }
 
 .kol-terminal[data-variant='window'] { position: relative; inset: auto; transform: none; width: 100%; height: auto; z-index: auto; box-shadow: none; margin-inline: auto; overflow: hidden; border-radius: var(--kol-radius-12, 12px); }
@@ -166,8 +176,10 @@
 .kol-terminal[data-variant='window'][data-size='m'] { max-width: 72rem; }
 .kol-terminal[data-variant='window'][data-size='l'] { max-width: 84rem; }
 .kol-terminal[data-variant='window'][data-held='true'] { border-color: var(--kol-terminal-accent); }
-.kol-terminal[data-variant='window'][data-frameless='true'] { max-width: none; height: 100%; min-height: 0; border: 0; border-radius: 0; }
-.kol-terminal-window[data-frameless='true'] .kol-terminal-window-stage { flex: 1; min-height: 0; margin: 0.75rem 1rem; }
+.kol-terminal[data-variant='window']:is([data-frameless='true'], [data-fill='true']) { max-width: none; height: 100%; min-height: 0; border: 0; border-radius: 0; }
+.kol-terminal-window:is([data-frameless='true'], [data-fill='true']) .kol-terminal-window-stage { flex: 1; min-height: 0; margin: 0.75rem 1rem; }
+.kol-terminal-window[data-fill='true'][data-size='s'] .kol-terminal-window-stage { font-size: 11px; }
+.kol-terminal-window[data-fill='true'][data-size='l'] .kol-terminal-window-stage { font-size: 16px; }
 .kol-terminal-window-aside { position: absolute; top: 0; right: 0; margin: 0; padding-left: 2ch; line-height: 18px; background: var(--kol-terminal-bg); color: var(--kol-terminal-dim); visibility: hidden; }
 .kol-terminal-window-aside[data-on='true'] { visibility: visible; }
 .kol-terminal-window .kol-terminal-head { align-items: center; }
@@ -183,7 +195,7 @@
 .kol-terminal-window-touch { display: none; }
 @media (max-width: 767px), (pointer: coarse) {
   .kol-terminal-window-hint, .kol-terminal-window-aside:not([data-error='true']) { display: none; }
-  .kol-terminal-window[data-frameless='true'] .kol-terminal-window-stage { margin: 0.5rem; }
+  .kol-terminal-window:is([data-frameless='true'], [data-fill='true']) .kol-terminal-window-stage { margin: 0.5rem; }
   .kol-terminal-window .kol-tui-tabs { gap: 0; }
   .kol-terminal-window .kol-tui-tabs button { min-height: 44px; min-width: 32px; }
   .kol-terminal-window .kol-terminal-head { padding-block: 0; }

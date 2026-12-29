@@ -148,7 +148,7 @@ export function FolioDocumentPhone({ book, doc, ebook, scroller, eyebrow, title,
     <PhoneScreen data-folio-document={doc.key} bar={{
       title: <span className="block truncate px-9">{ebook ? doc.chapter : title && doc.title}</span>,
       start: 'back', onStart: () => navigate(`/?shelf=${book.shelf}`),
-      end: <button type="button" aria-label={name} aria-expanded={open} onClick={() => setOpen(true)} className="flex size-11 items-center justify-center outline-none active:opacity-70"><IconLoader name="text-align-left" size={20} /></button>,
+      end: <Button variant="ghost" iconOnly="text-align-left" aria-label={name} aria-expanded={open} onClick={() => setOpen(true)} />,
       more,
     }}>
       <div ref={(el) => { scroller.current = el?.closest('[data-phone-screen-body]') ?? null }} className="flex flex-col pb-[max(16px,var(--kol-safe-bottom))]">

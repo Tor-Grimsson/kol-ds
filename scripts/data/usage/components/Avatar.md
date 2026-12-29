@@ -3,12 +3,12 @@
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** atoms
 - **Family:** Editor
-- **Tags:** `family/editor` `used-by/kol-chess` `used-by/kol-fxr` `used-by/kol-website`
+- **Tags:** `family/editor` `used-by/kol-chess` `used-by/kol-website`
 - **Origin:** `kol-fxr/src/editor/ui/HomeRail.jsx#L128-L141`
-- **Real-world usages found:** 5 across 4 files in 3 apps
-- **Weighted inbound:** 12★ across 4 edges: 4×3★
-- **Used in:** kol-chess, kol-fxr, kol-website
-- **Drawn by:** AccountMenu, AppHub, AvatarGroup, HomePhone, HomeRail, MenuList, MobileNotification, MobileSettingsRow, ModalHeader, ScreenActivity, ScreenFile, ScreenMirror and 2 more, which reach kol-branding, kol-foundry, kol-hq, kol-mirror, kol-monitor
+- **Real-world usages found:** 4 across 3 files in 2 apps
+- **Weighted inbound:** 9★ across 3 edges: 3×3★
+- **Used in:** kol-chess, kol-website
+- **Drawn by:** AccountMenu, AvatarGroup, HomeRail, MenuList, MobileHome, MobileNotification, ModalHeader, SettingsAccount, which reach kol-branding, kol-chrome-vcap, kol-foundry, kol-fxr, kol-hq, kol-mirror, kol-monitor
 
 ## Who depends on this
 
@@ -18,7 +18,6 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 |---|---|---|
 | 3 | 2 | `kol-chess/src/screens/Home.jsx` |
 | 3 | 1 | `kol-chess/src/chess/apparatus/ChessPlayerBar.jsx` |
-| 3 | 1 | `kol-fxr/src/editor/mobile/screens/HomePhone.jsx` |
 | 3 | 1 | `kol-website/apps/web/src/components/content/AuthorLine.jsx` |
 
 ## Import
@@ -33,12 +32,6 @@ From `kol-chess/src/chess/apparatus/ChessPlayerBar.jsx`:
 
 ```jsx
 <Avatar initial={initial} size="md" square className="in-data-[density=phone]:h-12 in-data-[density=phone]:w-12" />
-```
-
-From `kol-fxr/src/editor/mobile/screens/HomePhone.jsx`:
-
-```jsx
-<Avatar size="xs" initial={initial} src={user.picture ?? undefined} />
 ```
 
 From `kol-website/apps/web/src/components/content/AuthorLine.jsx`:

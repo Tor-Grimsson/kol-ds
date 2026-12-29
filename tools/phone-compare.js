@@ -1,5 +1,5 @@
 /* The phone compare: a build held against its reference picture, in points on a 428 by 926 screen, 4 points of give.
- * `node _local/tmp/530-chess-phone-second-pass/run.mjs tools/phone-compare.js <address> <screens.json>`, against a dev
+ * `node _local/retired/418-phone-check-runner tools/phone-compare.js <address> <screens.json>`, against a dev
  * server already running. The screens are a list of `{ name, at, open, parts }`; a part is `{ sel }` with the numbers
  * read off the picture: `left`, `top`, `width`, `height`, `pitch` (one row to the next), `count` (its presses; 0, not
  * on screen). A part that is missing counts as a fault. Returns JSON { total, report }. */

@@ -1,7 +1,7 @@
 # Plan — The kolbox apps' screens in Figma
 
 **Raised:** 2026-12-21, his word: "when the plan is done then you can build media folio and metric and others? maybe chess? just make a big plan of kolbox only?". Follows FigmaLibraryForFxrScreens (kol-fxr plan 117), whose method it copies.
-**Status:** CLOSED 2026-12-23. All of W1 to W4 built; library published by him 2026-12-23. W1: 54 screens, 157 parts (`_local/tmp/342-kolbox-read/`).
+**Status:** CLOSED 2026-12-23. All of W1 to W4 built; library published by him 2026-12-23. W1: 54 screens, 157 parts (`_local/retired/412-figma-work/342-kolbox-read/`).
 **Found in review:** only chess runs in kolbox by default. Media has kolbox as a setting; folio, layouts and tools pin `classic` in their index.html, and metric falls back to `classic`. "Kolbox only" here means every screen is read and drawn with the kolbox skin switched on, whatever the app pins today (ruling in 1.2).
 **Calls made while he was out (2026-12-21), for his review:** the code wins on both open Figma questions: the selected list row keeps the code's field fill (TreeRow, StepList), and FileTable's rows sit with no gap, exempt as Table is. Chess is in; layouts pages kol-fxr's 18 already cover are not drawn twice. TypeInfoSelection's X and Y keys stay text before the Input, the same exception law 5 already gives SelectionBox.
 **Shape:** W › phase › list.
@@ -37,7 +37,7 @@
 
 ## W3 — The screens
 
-**Ruling 2026-12-21 (agent, he was out), screen part counts:** the count compares parts that draw something on the screen. A closed Tooltip, or a Menu with nothing open, is not counted. When a library master nests a different part than the code does (SettingsMulti holds Dropdown where the code has MenuDropdown, icons drawn as glyphs where the code uses IconLoader), that is not a screen failure. It goes on the follow-up list `_local/tmp/344-kolbox-screens/master-nesting.md` for a later library pass.
+**Ruling 2026-12-21 (agent, he was out), screen part counts:** the count compares parts that draw something on the screen. A closed Tooltip, or a Menu with nothing open, is not counted. When a library master nests a different part than the code does (SettingsMulti holds Dropdown where the code has MenuDropdown, icons drawn as glyphs where the code uses IconLoader), that is not a screen failure. It goes on the follow-up list `_local/retired/412-figma-work/344-kolbox-screens/master-nesting.md` for a later library pass.
 
 ### 3.1 — Media — ✅ built 2026-12-21
 - Its screens assembled from library instances at 1440×900, fixed and clipped, kolbox, in a new section per app.

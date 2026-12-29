@@ -20,7 +20,7 @@ A control has ONE build. Height, padding, gap, icon box, border width, hit area 
 ## W1 — The measure
 
 ### 1.1 — One script measures every control in both skins — ✅ built 2026-12-08
-- BUILT: `scripts/measure-skins.mjs` (showcase running, `node scripts/measure-skins.mjs <url> --out <file>`). Baseline 1130 differences: Button 263, Input 374, Dropdown 151, Toggle 187, Rest 155 (`_local/tmp/181-skin-measure/baseline.json`).
+- BUILT: `scripts/measure-skins.mjs` (showcase running, `node scripts/measure-skins.mjs <url> --out <file>`). Baseline 1130 differences: Button 263, Input 374, Dropdown 151, Toggle 187, Rest 155 (`_local/trash/181-skin-measure/baseline.json`).
 - A Playwright script opens the showcase page of each control, in each size, on Default and on Kolbox, and writes one JSON: height, padding, gap, border width, icon box, hit area.
 - It prints the differences per family. This is the acceptance tool for every phase below, and its first run is the baseline.
 - **Acceptance:** the script runs clean on both skins and its baseline lists a difference count per family; the count for the three families built today is 0.

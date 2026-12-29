@@ -3,11 +3,11 @@
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** atoms
 - **Family:** none
-- **Tags:** `used-by/kol-branding` `used-by/kol-chess` `used-by/kol-fxr` `used-by/kol-monitor`
-- **Real-world usages found:** 30 across 25 files in 4 apps
-- **Weighted inbound:** 75★ across 25 edges: 25×3★
-- **Used in:** kol-branding, kol-chess, kol-fxr, kol-monitor
-- **Drawn by:** FontWindow, MediaInspector, ModalRollScopes, MotionWindow, PopoverEffect, RailTweaks, SettingsSections, WindowExport, WindowGenerator, WindowNew, which reach kol-hq, kol-mirror, kol-website
+- **Tags:** `used-by/kol-branding` `used-by/kol-chess` `used-by/kol-foundry` `used-by/kol-fxr` `used-by/kol-monitor`
+- **Real-world usages found:** 35 across 27 files in 5 apps
+- **Weighted inbound:** 82★ across 27 edges: 1×4★ · 26×3★
+- **Used in:** kol-branding, kol-chess, kol-foundry, kol-fxr, kol-monitor
+- **Drawn by:** FontWindow, MediaInspector, ModalRollScopes, MotionWindow, PopoverEffect, RailTweaks, SettingsSections, WindowExport, WindowGenerator, WindowNew, which reach kol-chrome-vcap, kol-mirror, kol-website
 
 ## Who depends on this
 
@@ -15,6 +15,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
+| 4 | 4 | `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx` |
 | 3 | 2 | `kol-branding/apps/brand/src/studiolab/components/guidelines/guideline-section-group.jsx` |
 | 3 | 2 | `kol-branding/apps/brand/src/studiolab/components/typography/font-filters.jsx` |
 | 3 | 2 | `kol-fxr/src/editor/labs/Params.jsx` |
@@ -26,8 +27,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 3 | 1 | `kol-branding/apps/brand/src/studiolab/components/colors/shades-studio.jsx` |
 | 3 | 1 | `kol-branding/apps/brand/src/studiolab/components/effects/fields.jsx` |
 | 3 | 1 | `kol-branding/apps/brand/src/studiolab/components/export/token-settings.jsx` |
-| 3 | 1 | `kol-branding/apps/brand/src/studiolab/components/logo/logo-export-panel.jsx` |
-| … | | _13 more_ |
+| … | | _15 more_ |
 
 ## Import
 
@@ -53,25 +53,20 @@ From `kol-chess/src/screens/Analysis.jsx`:
 <Switch size="sm" checked={Boolean(engine?.engineOn)} onChange={(on) => engine?.setEngineOn(on)} aria-label="Engine" />
 ```
 
+From `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx`:
+
+```jsx
+<Switch size="sm" checked={motion.loop} onChange={(on) => setMotion((m) => ({ ...(m || newMotion()), loop: on }))} aria-label="Loop" />
+```
+
 From `kol-fxr/src/editor/labs/Params.jsx`:
 
 ```jsx
 <Switch variant="bare" aria-label={label} checked={!!on} onChange={(v) => onChange(!!v)} />
 ```
 
-From `kol-monitor/src/pages/StagePage.jsx`:
+From `kol-monitor/src/pages/PatchPage.jsx`:
 
 ```jsx
-<Switch size="xs" checked={checked} onChange={onChange} aria-label={label} />
-```
-
-From `kol-branding/apps/brand/src/studiolab/components/export/token-settings.jsx`:
-
-```jsx
-<Switch
-                  id={`section-${section}`}
-                  checked={settings.sections[section] ?? true}
-                  onCheckedChange={() => toggleSection(section)}
-                  disabled={section === "shades" && !settings.sections.colors}
-                />
+<Switch aria-label={c.label} checked={c.value} onChange={() => set(!c.value)} />
 ```

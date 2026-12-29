@@ -8,7 +8,6 @@ import Button from '../atoms/Button.jsx'
 import useScrollFade from '../hooks/useScrollFade.js'
 import { Tooltip } from '../utilities/Popover.jsx'
 import { GRAB } from '../utilities/motion.js'
-import useGrabEdge from '../hooks/useGrabEdge.js'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import VectorLoader from '../atoms/VectorLoader.jsx'
 import { useRailSlot } from '../hooks/railSlot.jsx'
@@ -43,9 +42,8 @@ import AccountMenu from '../molecules/AccountMenu.jsx'
  * drag and tweened on release, so the page is pushed live through both. A drag
  * writes the DOM, not React state: a pointermove per frame is not a render.
  *
- * The pill is kol-r2b2's, verbatim (user: "make it like it is in kol-r2b2, it
- * has animation and gsap"): `.kol-rail-grab` in kol-theme's kol-animation.css,
- * its pointer numbers in kol-component's `utilities/motion` (`GRAB`).
+ * The grip is `.kol-rail-grab` in kol-theme's kol-animation.css, small and fixed at the middle of the edge, the same on
+ * every rail; the snap's numbers are kol-component's `utilities/motion` (`GRAB`).
  *
  * THE ROW is `NavRow size="md"` (2026-12-28, to the references in `06-research/14-reference-file`): 32 high, a 16
  * icon, the word in sentence case, the whole row lit. The icons stand on the folded rail's centre line in both states,
@@ -270,7 +268,6 @@ function AppRail({
   const slotOpen = drawer || railOpen
   useEffect(() => { setSlot?.(slotRef.current); return () => setSlot?.(null) }, [setSlot, hidden])
   useEffect(() => { setCtxOpen?.(slotOpen) }, [setCtxOpen, slotOpen])
-  useGrabEdge(grabRef)
   useRailDrag(railRef, grabRef, onSnap, snapOpenRef, !drawer, railOpen)
   if (toggleRef) toggleRef.current = Object.assign(() => snapOpenRef.current?.(!railOpen), { open: railOpen, snap: (o) => snapOpenRef.current?.(o) })
   if (hidden) return null

@@ -1,112 +1,282 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
-import { Button, MenuDropdown, Input, Textarea } from '@kolkrabbi/kol-component'
-import { flow, frontmatter, paginateInDocument, printHtml, footLine, toDocxBlob, toMarkdown } from './index.js'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { A4Canvas, Button, ColorInputRow, EditorShell, Input, LabeledControl, LabeledControlSection, Menu, MenuDropdown, PickerFill, Rail, RailHeader, Textarea, ToggleGroup, ZoomBar, useMobile } from '@kolkrabbi/kol-component'
+import { FONTS, LAYOUTS, flow, footLine, pageOf, paginateInDocument, sheetHtml, sheetsDocument, sourceOf, toDocxBlob, toMarkdown } from './index.js'
+import { logoOf, ownLogo } from './logo.js'
+import { SAMPLE } from './sample.js'
+import PrintSheet from './PrintSheet.jsx'
 
-/**
- * PrintStudio: markdown to print, in the page: pick a layout, write or paste the document, see the A4 sheets, and take it
- * away as PDF, DOCX or MD (PdfToolsFromStudio, 2026-10-28, user: *"we have a bunch of stationery, we would like to connect
- * those together with the package"*). A tool: drop it into an app's Hub page or a site's page.
- *
- * The engine is `@kolkrabbi/kol-print`: the same flow and pagination the `kol-print` CLI runs in headless Chrome, here run
- * in this browser, so a sheet on screen is the sheet the CLI prints. PDF is the browser's own print of the sheets (a hidden
- * frame, A4, no margins); DOCX is built in the page (`docx`); MD is the source under the export frontmatter.
- *
- * Two kinds of layout share the picker: **Document** (kol-print's: the studio's header, the parties block, numbered
- * sections, kv tables, footnotes, the ✋ 🅿️ 📍 marks, paginated from the markdown) and the app's **templates**, finished
- * A4 boards (the stationery: letters, invoices, agreements), shown and printed as they are.
- *
- * @param {Object}   studio         `{ studio, designer, address, contacts }`: the sheet's header and the parties block (the
- *                                  caller's: the package ships no studio's details)
- * @param {string}   logoSvg        the header's logo markup (the sheets)
- * @param {string}   logoPngUrl     the header's logo as a PNG url (the DOCX)
- * @param {Object}   meta           the project: `{ project, slug, client, contact?, site?, dates }`, editable on the page
- * @param {string}   markdown       the starting document (kol-docs markdown, frontmatter `title`)
- * @param {Array}    templates      `[{ id, label, sheets: [html] }]`, finished A4 boards (1190 × 1684), printed as they are
- */
-const ZOOM = 0.42
-const sheetBody = (h) => {
-  if (!/<body[\s>]/i.test(h)) return h
-  const styles = (h.match(/<style[\s\S]*?<\/style>/gi) ?? []).join('')
-  const body = (h.match(/<body[^>]*>([\s\S]*)<\/body>/i) ?? [, h])[1]
-  return styles + body
+const KEY = 'kol-print-options'
+const FRESH = { logo: 'studio', own: null, side: 'left', font: 'helvetica', margins: 'normal', color: null }
+const readOptions = () => { try { return { ...FRESH, ...JSON.parse(localStorage.getItem(KEY)) } } catch { return FRESH } }
+const FIELDS = {
+  document: [['project', 'Project'], ['client', 'Client'], ['dates', 'Dates'], ['slug', 'File slug']],
+  letter: [['client', 'Client'], ['contact', 'Contact'], ['date', 'Date'], ['project', 'Project'], ['slug', 'File slug']],
+  invoice: [['client', 'Client'], ['contact', 'Contact'], ['number', 'Invoice nr.'], ['dates', 'Period'], ['date', 'Date'], ['due', 'Due date'], ['project', 'Project'], ['slug', 'File slug']],
 }
+const MARGIN_OPTIONS = [{ value: 'narrow', label: 'Narrow' }, { value: 'normal', label: 'Normal' }, { value: 'wide', label: 'Wide' }]
+const SIDES = [{ value: 'left', label: 'Left' }, { value: 'right', label: 'Right' }]
+const NONE = {}
+const NO_TEMPLATES = []
+const today = () => new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
+const escaped = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;')
+const nameOf = (s) => (s || 'document').toLowerCase().replace(/[^\p{L}\p{N}_]+/gu, '-').replace(/^-+|-+$/g, '') || 'document'
+
+const sheetBody = (h) => {
+  const styles = (h.match(/<style[\s\S]*?<\/style>/gi) ?? []).join('')
+  return /<body[\s>]/i.test(h) ? styles + (h.match(/<body[^>]*>([\s\S]*)<\/body>/i) ?? [, h])[1] : h
+}
+const facesOf = (template) => template?.sheets.flatMap((h) => h.match(/@font-face\s*{[^}]*}/gi) ?? []).join('\n') ?? ''
+const fontFaces = (family) => [...document.styleSheets].flatMap((sheet) => {
+  let rules
+  try { rules = [...sheet.cssRules] } catch { return [] }
+  const base = sheet.href ?? document.baseURI
+  const walk = (list) => list.flatMap((r) => (r instanceof CSSFontFaceRule ? [r] : r.cssRules ? walk([...r.cssRules]) : r.styleSheet ? walk([...r.styleSheet.cssRules]) : []))
+  return walk(rules).filter((r) => r.style.getPropertyValue('font-family').replace(/["']/g, '') === family)
+    .map((r) => r.cssText.replace(/url\("?([^")]+)"?\)/g, (_, u) => `url("${new URL(u, base).href}")`))
+}).join('\n')
 const download = (blob, name) => {
   const a = document.createElement('a')
   a.href = URL.createObjectURL(blob); a.download = name
   document.body.appendChild(a); a.click(); a.remove()
   setTimeout(() => URL.revokeObjectURL(a.href), 1000)
 }
-
-export default function PrintStudio({ studio = {}, logoSvg = '', logoPngUrl, meta: metaProp = {}, markdown: mdProp = '', templates = [], className = '' }) {
-  const [layout, setLayout] = useState('document')
-  const [md, setMd] = useState(mdProp)
-  const [meta, setMeta] = useState({ project: '', slug: 'doc', client: '', dates: '', ...metaProp })
-  const [pages, setPages] = useState([])
-  const frameRef = useRef(null)
+/**
+ * PrintStudio: a text as A4 pages, ready to send. It opens in the Chassis: the text and its options in the left rail, the
+ * pages on their canvas, where they zoom and move.
+ *
+ * Three layouts take the same text: Document (the studio's header, numbered sections, tables, footnotes, the marks), Letter
+ * and Invoice. The logo, the font, the margins and one colour are the same for the three, and are kept in this browser for
+ * the next document. Press a line on a page and change it there, and the text in the rail changes with it; press the logo
+ * to swap it, move it or take it away. PDF prints the pages as they are, DOCX has the same text, logo, font, margins and
+ * colour, and MD is the source.
+ *
+ * With no `markdown` it opens with a sample text. An app's own finished boards (`templates`) join the layouts, shown and
+ * printed as they are.
+ *
+ * @param {Object}   studio         `{ studio, designer, address, contacts }`: the sheet's header, the signature and the parties
+ *                                  (the caller's: the package ships no studio's details)
+ * @param {string}   logoSvg        the studio's logo, as markup
+ * @param {string}   logoPngUrl     the studio's logo as a PNG url, for the DOCX; unset, it is drawn from `logoSvg`
+ * @param {Object}   meta           the details: `{ project, slug, client, contact?, site?, dates, date?, due?, number? }`
+ * @param {string}   markdown       the starting text (kol-docs markdown, frontmatter `title`)
+ * @param {Array}    templates      `[{ id, label, sheets: [html] }]`, finished A4 boards (1190 by 1684)
+ * @param {string}   [layout='document']  the layout it opens in: `document`, `letter`, `invoice` or a template's id
+ * @param {Function} [onChange]     `({ markdown, meta, layout })` on every change, for a host that keeps them
+ * @param {string}   [className]    extra classes
+ */
+export default function PrintStudio({ studio = NONE, logoSvg = '', logoPngUrl, meta: metaProp = NONE, markdown = '', templates = NO_TEMPLATES, layout: layoutProp = 'document', onChange, className = '' }) {
+  const [layout, setLayout] = useState(layoutProp)
+  const [md, setMd] = useState(() => (markdown.trim() ? markdown.replace(/\r\n?/g, '\n') : SAMPLE))
+  const [meta, setMeta] = useState(() => ({ project: '', slug: 'doc', client: '', dates: '', date: today(), ...metaProp }))
+  const [options, setOptions] = useState(readOptions)
+  const [view, setView] = useState({ sheets: [], pages: [], css: '', doc: '', version: 0 })
+  const [tick, setTick] = useState(0)
+  const [zoom, setZoom] = useState(null)
+  const [hidden, setHidden] = useState(false)
+  const [menu, setMenu] = useState(null)
+  const [error, setError] = useState(null)
+  const mobile = useMobile()
+  const file = useRef(null)
+  const frame = useRef(null)
+  const box = useRef(null)
+  const session = useRef(null)
+  const places = useRef([])
+  const touched = useRef(false)
+  const now = useRef(null)
   const template = templates.find((t) => t.id === layout)
 
-  const { doc } = useMemo(() => (md.trim() ? flow(md, meta, studio) : { doc: '', html: '' }), [md, meta, studio])
+  const set = (next) => setOptions((o) => {
+    const all = { ...o, ...next }
+    try { localStorage.setItem(KEY, JSON.stringify(all)) } catch { setError('The logo is too large to keep for the next document.') }
+    return all
+  })
+
+  useLayoutEffect(() => {
+    if (session.current) return
+    if (template) {
+      setView((v) => ({ sheets: template.sheets.map((h) => `<section class="sheet">${sheetBody(h)}</section>`), pages: [], css: '', doc: template.label, version: v.version + 1 }))
+      return
+    }
+    const page = pageOf({ ...options, layout })
+    const { html, doc, spots, keys } = flow(md, meta, studio, { layout, edit: true })
+    const pages = md.trim() ? paginateInDocument(html, document, page.css, page) : ['']
+    const logo = logoOf({ source: options.logo, own: options.own }, { logoSvg, logoPngUrl })
+    const foot = footLine(studio, meta, doc, layout)
+    const sheets = pages.map((p, i) => sheetHtml(p, i, pages.length, { studio, logo: logo?.html ?? '', foot: escaped(foot), page }))
+    places.current = spots
+    setView((v) => ({ sheets, pages, css: page.css, doc, keys, page, logo, foot, version: v.version + 1 }))
+  }, [md, meta, studio, options, layout, template, logoSvg, logoPngUrl, tick])
+  now.current = { md, meta, view }
+  useEffect(() => { onChange?.({ markdown: md, meta, layout }) }, [md, meta, layout]) // eslint-disable-line react-hooks/exhaustive-deps
+
   useEffect(() => {
-    if (template || !md.trim()) { setPages([]); return }
-    const { html } = flow(md, meta, studio)
-    setPages(paginateInDocument(html))
-  }, [md, meta, studio, template])
+    let on = true
+    const family = FONTS.find((f) => f.value === options.font)?.label ?? ''
+    Promise.all(['', 'bold ', 'italic '].map((s) => document.fonts.load(`${s}18px "${family}"`))).then(() => on && setTick((n) => n + 1), () => {})
+    return () => { on = false }
+  }, [options.font])
 
-  const foot = footLine(studio, meta, doc)
-  const printable = template
-    ? `<!doctype html><meta charset="utf-8"><title>${template.label}</title><style>@page{size:A4;margin:0}html{zoom:0.6665}body{margin:0}.sheet{width:1190px;height:1684px;overflow:hidden;break-after:page}</style>${template.sheets.map((h) => `<section class="sheet">${sheetBody(h)}</section>`).join('')}`
-    : printHtml(pages, { title: doc, studio, logoSvg, foot })
-  const preview = printable.replace('html{zoom:0.6665}body{margin:0}', `html{zoom:${ZOOM}}body{margin:0;padding:24px 0;background:#d4d4d8}.sheet{margin:0 auto 24px;box-shadow:0 4px 24px rgba(0,0,0,.25)}`)
-  const sheetCount = template ? template.sheets.length : pages.length
+  const faces = facesOf(template)
+  useEffect(() => {
+    if (!faces) return undefined
+    const el = Object.assign(document.createElement('style'), { textContent: faces })
+    document.head.append(el)
+    return () => el.remove()
+  }, [faces])
 
+  const editing = () => [...(box.current?.querySelectorAll('[data-print-sheet]') ?? [])].some((h) => h.shadowRoot.activeElement?.matches('[data-e], [data-f]'))
+  const hands = {
+    start: (el) => {
+      const was = session.current
+      if (was?.el === el) return
+      if (was?.spot && was.text != null) {
+        const end = was.spot.start + was.text.length, by = end - was.spot.end, title = was.spot.kind === 'title'
+        places.current = places.current.map((s, i) => (i === was.at ? { start: title ? s.start + 2 : s.start, end: title ? end - 2 : end, kind: title ? 'heading' : s.kind }
+          : s.start >= was.spot.start ? { ...s, start: s.start + by, end: s.end + by } : s))
+      }
+      const { md: base, meta: details, view: v } = now.current
+      session.current = { el, base, details, field: el.dataset.f, at: Number(el.dataset.e), spot: places.current[el.dataset.e], keys: v.keys, text: null }
+    },
+    write: (el) => {
+      hands.start(el)
+      const s = session.current
+      touched.current = true
+      if (s.field) { s.text = el.textContent.replace(/[\s\u00a0]+/g, ' ').trim(); setMeta({ ...s.details, [s.field]: s.text }); return }
+      if (!s.spot) return
+      const text = sourceOf(el, s.spot.kind === 'title' ? 'heading' : s.spot.kind, s.keys)
+      s.text = s.spot.kind === 'title' ? `# ${text}\n\n` : text
+      setMd(s.base.slice(0, s.spot.start) + s.text + s.base.slice(s.spot.end))
+    },
+    undo: () => { const s = session.current; if (s?.text == null) return; s.text = null; setMd(s.base); setMeta(s.details) },
+    end: () => setTimeout(() => {
+      if (!session.current || editing()) return
+      session.current = null
+      if (touched.current) { touched.current = false; setTick((n) => n + 1) }
+    }),
+    logo: (el) => { const at = el.getBoundingClientRect(); setMenu({ getBoundingClientRect: () => at }) },
+  }
+
+  const pick = async (e) => {
+    const picked = e.target.files?.[0]
+    e.target.value = ''
+    if (!picked) return
+    setError(null)
+    try { set({ logo: 'own', own: await ownLogo(picked) }) } catch (err) { setError(err.message) }
+  }
+  const swap = () => file.current.click()
+  const pickSource = (logo) => (logo === 'own' && !options.own ? swap() : set({ logo }))
+
+  const fileName = template ? nameOf(template.label) : `${meta.slug}-${nameOf(view.doc)}`
   const printPdf = () => {
-    const f = frameRef.current
-    f.srcdoc = printable
-    f.onload = () => { f.contentWindow.focus(); f.contentWindow.print() }
+    const f = frame.current
+    const css = template ? facesOf(template) : fontFaces(view.page.font) + view.css
+    f.onload = async () => {
+      await f.contentDocument.fonts.ready
+      f.contentWindow.focus()
+      const title = document.title
+      document.title = fileName
+      f.contentWindow.print()
+      document.title = title
+    }
+    f.srcdoc = sheetsDocument(view.sheets, { title: escaped(fileName), css })
   }
   const saveDocx = async () => {
-    const logoPng = logoPngUrl ? new Uint8Array(await (await fetch(logoPngUrl)).arrayBuffer()) : undefined
-    download(await toDocxBlob(pages, { foot, title: `${doc} ${meta.project}`, studio, logoPng }), `${meta.slug}-${(frontmatter(md).fm.title || 'document').toLowerCase().replace(/[^\w]+/g, '-')}.docx`)
+    setError(null)
+    try {
+      const { pages, foot, doc, page, logo } = view
+      download(await toDocxBlob(pages, { foot, title: `${doc} ${meta.project}`.trim(), studio, page, logoPng: await logo?.png(), logoSize: logo?.size }), `${fileName}.docx`)
+    } catch (err) { setError(err.message) }
   }
-  const saveMd = () => download(new Blob([toMarkdown(md, { meta, studio, doc })], { type: 'text/markdown' }), `${meta.slug}-${(doc || 'document').toLowerCase().replace(/[^\w]+/g, '-')}.md`)
-  const field = (k, label) => (
-    <label className="flex flex-col gap-1">
-      <span className="kol-mono-10 text-meta uppercase">{label}</span>
-      <Input size="xs" value={meta[k] ?? ''} onChange={(e) => setMeta((m) => ({ ...m, [k]: e.target.value }))} aria-label={label} />
-    </label>
+  const saveMd = () => download(new Blob([toMarkdown(md, { meta, studio, doc: view.doc })], { type: 'text/markdown' }), `${fileName}.md`)
+
+  const count = view.sheets.length
+  const sections = (
+    <>
+      <LabeledControlSection variant="editor" label="Layout">
+        <MenuDropdown size="xs" value={layout} onChange={setLayout} ariaLabel="Layout" options={[...LAYOUTS, ...templates.map((t) => ({ value: t.id, label: t.label }))]} />
+      </LabeledControlSection>
+      {!template && (
+        <>
+          <LabeledControlSection variant="editor" label="Page">
+            <LabeledControl horizontal label="Logo">
+              <MenuDropdown size="xs" className="min-w-0 flex-1" value={options.logo} onChange={pickSource} ariaLabel="Logo" options={[{ value: 'studio', label: 'Studio' }, { value: 'own', label: 'Your own' }, { value: 'none', label: 'None' }]} />
+            </LabeledControl>
+            {options.logo !== 'none' && (
+              <LabeledControl horizontal label="Side">
+                <ToggleGroup className="w-full" ariaLabel="Side" value={options.side} onChange={(side) => set({ side })} options={SIDES} />
+              </LabeledControl>
+            )}
+            <LabeledControl horizontal label="Font">
+              <MenuDropdown size="xs" className="min-w-0 flex-1" value={options.font} onChange={(font) => set({ font })} ariaLabel="Font" options={FONTS.map(({ value, label }) => ({ value, label }))} />
+            </LabeledControl>
+            <LabeledControl label="Margins">
+              <ToggleGroup className="w-full" ariaLabel="Margins" value={options.margins} onChange={(margins) => set({ margins })} options={MARGIN_OPTIONS} />
+            </LabeledControl>
+            <LabeledControl horizontal label="Colour">
+              <div className="min-w-0 flex-1">
+                <ColorInputRow variant="joined" picker={PickerFill} clearable label="Colour" value={options.color ?? view.page?.accent} resolved={options.color ?? view.page?.accent} opacity={null} onChange={(c) => set({ color: /^#[0-9a-f]{6}/i.test(c ?? '') ? c.slice(0, 7) : null })} />
+              </div>
+            </LabeledControl>
+          </LabeledControlSection>
+          <LabeledControlSection variant="editor" label="Details">
+            {FIELDS[layout].map(([k, label]) => (
+              <LabeledControl key={k} horizontal label={label}>
+                <Input size="xs" className="min-w-0 flex-1" value={meta[k] ?? ''} onChange={(e) => setMeta((m) => ({ ...m, [k]: e.target.value }))} aria-label={label} />
+              </LabeledControl>
+            ))}
+          </LabeledControlSection>
+          <LabeledControlSection variant="editor" label="Markdown">
+            <Textarea rows={16} axis="y" value={md} onChange={(e) => setMd(e.target.value)} aria-label="Markdown" className="kol-mono-12" />
+          </LabeledControlSection>
+        </>
+      )}
+    </>
+  )
+  const actions = (
+    <LabeledControlSection variant="editor">
+      <div className="flex flex-wrap gap-2">
+        <Button size="xs" variant="inverse" onClick={printPdf} disabled={!count}>PDF</Button>
+        <Button size="xs" onClick={saveDocx} disabled={!!template || !md.trim()}>DOCX</Button>
+        <Button size="xs" onClick={saveMd} disabled={!!template || !md.trim()}>MD</Button>
+      </div>
+      {error && <p role="alert" className="kol-ui-help m-0 text-emphasis">{error}</p>}
+      <div className="flex items-center justify-between">
+        <span className="kol-mono-10 text-meta">{count} {count === 1 ? 'sheet' : 'sheets'}, A4</span>
+        {!mobile && <ZoomBar value={zoom ?? 1} max={4} onChange={setZoom} />}
+      </div>
+    </LabeledControlSection>
+  )
+  const sheets = view.sheets.map((html, i) => <PrintSheet key={i} html={html} css={view.css} version={view.version} label={`${view.doc}, page ${i + 1} of ${count}`} hands={!template ? hands : undefined} />)
+  const more = (
+    <>
+      <input ref={file} type="file" accept="image/*" hidden onChange={pick} data-print-logo />
+      {menu && <Menu open anchor={menu} aria-label="Logo" onClose={() => setMenu(null)} items={[
+        { label: 'Swap the logo', icon: 'swap', onClick: swap },
+        ...(options.logo === 'own' && logoSvg ? [{ label: "The studio's logo", icon: 'image', onClick: () => set({ logo: 'studio' }) }] : []),
+        options.side === 'left' ? { label: 'Move right', icon: 'arrow-right', onClick: () => set({ side: 'right' }) } : { label: 'Move left', icon: 'arrow-left', onClick: () => set({ side: 'left' }) },
+        { label: 'Take away', icon: 'eye-off', onClick: () => set({ logo: 'none' }) },
+      ]} />}
+      <iframe ref={frame} title="Print" aria-hidden="true" tabIndex={-1} className="pointer-events-none fixed size-0 border-0 opacity-0" data-print-frame />
+    </>
   )
 
+  if (mobile) {
+    return (
+      <div ref={box} className={`flex flex-col ${className}`.trim()} data-print-studio>
+        {sections}
+        {actions}
+        <A4Canvas className="mt-4">{sheets}</A4Canvas>
+        {more}
+      </div>
+    )
+  }
   return (
-    <div className={`flex h-full min-h-0 flex-col md:flex-row ${className}`.trim()} data-print-studio>
-      <aside className="flex flex-col gap-4 p-4 md:w-[380px] md:shrink-0 md:overflow-y-auto">
-        <label className="flex flex-col gap-1">
-          <span className="kol-mono-10 text-meta uppercase">Layout</span>
-          <MenuDropdown size="xs" value={layout} onChange={setLayout} ariaLabel="Layout"
-            options={[{ value: 'document', label: 'Document' }, ...templates.map((t) => ({ value: t.id, label: t.label }))]} />
-        </label>
-        {!template && (
-          <>
-            <div className="grid grid-cols-2 gap-3">
-              {field('project', 'Project')}
-              {field('client', 'Client')}
-              {field('dates', 'Dates')}
-              {field('slug', 'File slug')}
-            </div>
-            <label className="flex flex-col gap-1">
-              <span className="kol-mono-10 text-meta uppercase">Markdown</span>
-              <Textarea rows={16} value={md} onChange={(e) => setMd(e.target.value)} aria-label="Markdown" className="kol-mono-12" />
-            </label>
-          </>
-        )}
-        <div className="flex flex-wrap gap-2">
-          <Button size="xs" variant="inverse" onClick={printPdf} disabled={!sheetCount}>PDF</Button>
-          <Button size="xs" onClick={saveDocx} disabled={!!template || !pages.length}>DOCX</Button>
-          <Button size="xs" onClick={saveMd} disabled={!!template || !md.trim()}>MD</Button>
-        </div>
-        <span className="kol-mono-10 text-meta">{sheetCount} {sheetCount === 1 ? 'sheet' : 'sheets'}, A4</span>
-      </aside>
-      <iframe title="Sheets" className="min-h-[60vh] flex-1 border-0" srcDoc={preview} data-print-preview />
-      <iframe ref={frameRef} title="Print" aria-hidden="true" tabIndex={-1} className="fixed h-0 w-0 border-0 opacity-0 pointer-events-none" />
+    <div ref={box} className={`h-full min-h-0 ${className}`.trim()} data-print-studio>
+      <EditorShell docked leftHidden={hidden} onLeftHidden={setHidden}
+        left={<Rail mode="docked" side="left" aria-label="Print" header={<RailHeader docked title="Print" />} footer={actions}>{sections}</Rail>}>
+        <A4Canvas zoom={zoom} onZoom={setZoom}>{sheets}</A4Canvas>
+      </EditorShell>
+      {more}
     </div>
   )
 }

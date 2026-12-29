@@ -58,8 +58,7 @@ import { EASE, DURATION, SPRING, GRAB, s } from '@kolkrabbi/kol-component/utilit
 
 `EASE` (house, bounce, longFade, with the gsap-named equivalents), `DURATION`
 in ms with `s()` for the tween libraries, `SPRING` (the Tilt family's two sets),
-`GRAB` (the rail pill's pointer behaviour: hysteresis, marks, tweens, click
-slop), `FLOAT_MOTION` and `floatMotion(motion)` (the float pieces' `motion` prop → the `--kol-float-*` vars and how long a card is held while it leaves, with the `useFloatPresence` hook). `useTilt` reads it; a hand-typed
+`GRAB` (the nav rail's snap tween and click slop), `FLOAT_MOTION` and `floatMotion(motion)` (the float pieces' `motion` prop → the `--kol-float-*` vars and how long a card is held while it leaves, with the `useFloatPresence` hook). `useTilt` reads it; a hand-typed
 `duration: 0.5, ease: 'power3.out'` in a component is a finding.
 
 ## Naming

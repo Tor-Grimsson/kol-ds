@@ -3,19 +3,11 @@
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** molecules
 - **Family:** Core
-- **Tags:** `family/core` `used-by/kol-fxr`
-- **Real-world usages found:** 1 across 1 files in 1 apps
-- **Weighted inbound:** 3★ across 1 edges: 1×3★
-- **Used in:** kol-fxr
-- **Drawn by:** HomePhone, HomeSections, MobileSettingsRow, ScreenActivity, ScreenFile, ScreenMirror, ScreenSearch, which reach kol-chess, kol-monitor, kol-website
-
-## Who depends on this
-
-Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is removed; a 3★ dependent loses one element.
-
-| ★ | uses | file |
-|---|---|---|
-| 3 | 1 | `kol-fxr/src/editor/mobile/screens/HomePhone.jsx` |
+- **Tags:** `family/core`
+- **Real-world usages found:** 0 across 0 files in 0 apps
+- **Weighted inbound:** 0★ across 0 edges
+- **Used in:** none (no consumer usage found)
+- **Drawn by:** HomePhone, HomeSections, MobileFileList, MobileSettingsRow, ScreenActivity, ScreenFile, ScreenMirror, ScreenSearch, which reach kol-chess, kol-foundry, kol-fxr, kol-monitor, kol-website
 
 ## Import
 
@@ -23,10 +15,4 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 import { MobileFileRow } from '@kolkrabbi/kol-component'
 ```
 
-## Real usage
-
-From `kol-fxr/src/editor/mobile/screens/HomePhone.jsx`:
-
-```jsx
-<MobileFileRow key={f.id} name={f.name} sub={f.sub} src={f.cover} glyph={f.glyph} onClick={() => onOpen(f)} />
-```
+_No consumer usage mined yet: component is published but unused across the scanned apps._

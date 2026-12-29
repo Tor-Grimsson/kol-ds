@@ -96,7 +96,7 @@ The count of hand-made markup in the app's files is 0.
 1. Count every `.jsx` file under the app's `src`, leaving out tests, retired routes and dev pages (Monitor's `/dev`): pages no visitor can reach.
 2. Count each element, control and style on its own, so one line may be several hits.
 3. Layout classes (flex, grid, gap, padding, size) are not hits.
-4. Chess's counter is `_local/tmp/528-chess-handmade/count.py`, run from the repo root. It reads line by line, so a tag split over two lines is not seen.
+4. Chess's counter is `_local/retired/408-component-versions/528-chess-handmade/count.py`, run from the repo root. It reads line by line, so a tag split over two lines is not seen.
 5. The number is the TOTAL it prints, not its lines: one line may be several hits.
 
 A hit goes onto a KOL part or token. Where no part does the job, make it in the package it belongs to, never in the app.

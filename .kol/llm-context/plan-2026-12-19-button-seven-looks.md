@@ -179,7 +179,7 @@ His word 2026-12-19: base first, then build from there. The page he agrees on fi
 - Acceptance: old names still draw for one release and warn; 0 hand-drawn `<button>` in ButtonSplit; every look equals the page.
 
 ### 5.3 — The player icons, larger ("it uses the space better anyway") — ✅ built 2026-12-19, not published
-- Redraw as the Larger row of `_local/screenshots/429-player-icons-same-corners.png`: play, pause, stop, rewind, fast-forward, skip-start and skip-end. Every corner is 2, the line 1.5, and the height 18.5 with the line on the 24 grid (14.6 today).
+- Redraw as the Larger row of `_local/trash/_media/screenshots/001-before-888/429-player-icons-same-corners.png`: play, pause, stop, rewind, fast-forward, skip-start and skip-end. Every corner is 2, the line 1.5, and the height 18.5 with the line on the 24 grid (14.6 today).
 - `play-reverse` and `reverse` follow the same rule, though the picture does not show them. The solid versions and the two steps are out of this plan (his word); they are parked in `AGENT-CONTEXT.md`.
 - The play button goes back to the normal icon size, 22: `iconSize={28}` leaves RightRail, ScreenLanding and the demo page, and Writer's goes from 28 to 22.
 - The carets, loop, repeat, shuffle, stop-circle and the two seeks stay as they are.
@@ -365,10 +365,10 @@ His word 2026-12-20: "lets plan sync to code". The page `/demo/button` is the dr
 - In a fill row the hex field takes the spare width and the opacity keeps its own; width and height share it.
 - FieldPair already lays out such a row and has no states, so it is the part to build on.
 - His pictures:
-  - `_local/screenshots/434-rail-row-open-picker.png`: open, grey, its color picker beside it
-  - `_local/screenshots/435-rail-row-open-export.png`: open, grey, on an export row
-  - `_local/screenshots/436-rail-row-selected-effect.png`: selected, blue, on an effect row
-  - `_local/screenshots/437-rail-row-selected-reorder.png`: selected, blue, on a fill row, with the reorder icon
+  - `_local/trash/_media/screenshots/001-before-888/434-rail-row-open-picker.png`: open, grey, its color picker beside it
+  - `_local/trash/_media/screenshots/001-before-888/435-rail-row-open-export.png`: open, grey, on an export row
+  - `_local/trash/_media/screenshots/001-before-888/436-rail-row-selected-effect.png`: selected, blue, on an effect row
+  - `_local/trash/_media/screenshots/001-before-888/437-rail-row-selected-reorder.png`: selected, blue, on a fill row, with the reorder icon
 
 ## W8 — Input, InputGroup and ToolRail, from the page into the code
 His words 2026-12-20: "input is done", "thats it, perfect" (InputGroup), "awesome" (ToolRail), then "makes sense, lets wrap that to /p". The page `/demo/button` is the drawing, and it swaps to the real part as each phase is built. Code only: no Figma, no publish. The player icons and the square `aspect-ratio` are already in the set. Reviewed 2026-12-20 against the code; the Review lines are what that found.

@@ -24,7 +24,15 @@ KOL Figma pages follow `~/.claude/skills/kol-figma/PAGE-SETUP.md` (the kol-figma
 
 **Figma, his ruling 2026-12-09:** grab from fxr's Figma file `fxr--kol` (`uaSKxmR49yOgWg9c3fTwpi`), do not draw from scratch; correct against the code. Open from that session: empty Media states, the Folio landing, the variable and component sync since 12-05 (`session-log/2026-12-09-figma-media-folio-workshop.md`). LAW: dropping checks never drops a law; a brief holds only what was talked about.
 
-## Current state (2026-12-29, last: the second round, built and published)
+## Current state (2026-12-29, last: everything left, built with no checks; vcap lives here)
+
+`plan-2026-12-29-everything-left.md` is built and published, 15 of 15, with no check run and nothing looked at, on his word: kol-framework 0.98.0, kol-shell 0.192.1, kol-folio 0.24.2, installed in fxr, chess, Monitor, Mirror, the brand apps and the website's apps. `AppClassic` is the one app frame; `AppShell`, `AppHub` and `AppStudio` are its old names. All of vcap (extension, page, options page) is in `apps/vcap`; kol-chrome-vcap is empty and its host still has to build from here. The interface board in fxr's Labs has never been loaded, and kol-branding and kol-mirror jumped eleven kol-shell releases with no build. Open: everything under "His" in the plan, and the foundry's `RotMonoAtTiny` receipt (two font files to copy). Log: `session-log/2026-12-29-everything-left-and-vcap-comes-home.md`.
+
+## Before that (2026-12-29: one mobile layout; published, the apps moved)
+
+The mobile plan is closed, 34 of 34: KOL draws the mobile layout and the apps hand in content. Nine packages are published (shell 0.191.0, theme 0.315.0, component 0.475.0 and six more) and fxr, chess, Monitor, Metric, Media, web, cli and record are on them. `pnpm validate:render` did not measure the later work. The check commands in Monitor and fxr run only what changed, and a hook refuses a full run unless his last message asks. Later the same day theme 0.315.1, component 0.475.1, framework 0.97.1, shell 0.191.1 and folio 0.24.1 went out and the eight apps took them: no open state on a dropdown, a second press closes a menu, the whole screen for an installed app (not yet seen on his iPhone), and Start on chess's Home. See `session-log/2026-12-29-one-mobile-layout-and-sized-checks.md`.
+
+## Before that (2026-12-29: the second round, built and published)
 
 P10 and P24 to P48 are built and on npm (kol-theme 0.313.0, kol-component 0.473.0, kol-framework 0.96.0, kol-shell 0.189.0, kol-dashboards 0.31.0, kol-folio 0.22.0, kol-terminal 0.10.0); fxr, Monitor, chess, Media, Metric and Record are on them. Open, logged only until he says go: P49, P51 and P52; P50 is parked. His next wishes for chess are logged in `kol-chess/docs/operations/03-play-coach-and-database.md`, not started. Document: `docs/operations/14-reviews/02-2026-12-29-second-round.md`. Log: `session-log/2026-12-29-second-round-built-and-published.md`.
 
@@ -35,18 +43,6 @@ kol-pulse 0.3.1 is on npm: the large name shows only on the load screen, for a s
 ## Before that (2026-12-28: Pulse has seven screens; published)
 
 `plan-2026-12-28-pulse-screens.md` W1 to W4 are BUILT and published: kol-pulse 0.3.0, kol-terminal 0.8.0. The feed is `/api/pulse?view=` in kol-website's `apps/metric`, live since a deploy of that app alone, from disk: the next kol-website push must hold its three files. Only the touched checks ran, on his word: a check covers what the code touched, never the hours-long run unasked. Log: `session-log/2026-12-28-pulse-seven-screens-published.md`.
-
-## Before that (2026-12-28, later: the CLI tab; published)
-
-`plan-2026-12-28-cli-tab.md` is BUILT and published: the showcase's CLI tab runs Pulse and the database viewer in `TerminalWindow`; `apps/pulse` (pulse.kolkrabbi.io) lives here; new package `packages/database-cli`. Published: kol-theme 0.310.1, kol-terminal 0.7.0, kol-database 0.3.0, kol-pulse 0.2.0, kol-database-cli 0.1.0. `validate:render` was not rerun after two entries were added to its allowed lists, and the live sites change once this work is on GitHub. Log: `session-log/2026-12-28-cli-tab-pulse-moved-database-cli.md`.
-
-## Before that (2026-12-28: chess left, new side rail, old showcase retired; all published)
-
-`plan-2026-12-27-next-chess-move-side-rail-folders.md` is BUILT. Chess lives in `~/dev/projects/kol-chess` with its parts as its own source; kol-chess ended at 0.23.0 and must not come back as a KOL package. The workbench, `apps/tools` and the old root `showcase/` are retired (`_local/retired/384` to `391`); the data scripts read is in `scripts/data/`. Apps are stations: showcase, layouts (frames, `/tools`, `/views`), folio (Chassis, with a Docs slot), docs (`pnpm docs:dev`), media, metric. The app rail is 256 open, 48 folded, with `groups`, `account`, `defaultOpen`. Published: kol-theme 0.310.0, kol-component 0.470.0, kol-shell 0.186.0, kol-framework 0.95.0, kol-database 0.2.1, kol-folio 0.20.0. No middot in prose: the gate `no-middots` is back. Queue: `ShowcaseCliTab`, on his word. Log: `session-log/2026-12-28-chess-leaves-side-rail-old-showcase-retired.md`.
-
-## Current state (2026-12-27: Games cards, Icons page, no em dashes; all published)
-
-Sixteen packages published 2026-12-27 (kol-theme 0.309.0, kol-component 0.468.0, kol-shell 0.184.0, kol-framework 0.94.0, kol-chess 0.23.0 and kol-database 0.2.0 both breaking, kol-search 0.6.0, kol-icons 0.86.0, kol-dashboards 0.30.0, kol-folio 0.19.3, and patches of six more). That release carries both plans of the day: chess as one app with Docs, and `plan-2026-12-27-games-cards-icons-page-no-dashes.md`. No em dash anywhere: the gate `no-em-dashes` reads the whole repo and is at 0; write a colon, a comma or two sentences. `pnpm validate` is 59 of 59. Log: `session-log/2026-12-27-games-cards-icons-page-no-em-dashes-release.md`.
 
 ## Repo standup (2026-06-15)
 

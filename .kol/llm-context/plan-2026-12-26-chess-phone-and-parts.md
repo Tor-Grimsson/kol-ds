@@ -1,11 +1,11 @@
 # Plan — chess on a phone, and the app's own parts into KOL
 
 **Raised:** 2026-12-26, after the fifth pass. His words are at the foot, S1 to S7.
-**Status:** DRAFT. Nothing built. No TALK item.
+**Status:** BUILT 2026-12-26. Followed by `plan-2026-12-26-chess-phone-second-pass.md`.
 **Shape:** W › phase › list.
 **Follows:** `plan-2026-12-26-chess-fifth-pass.md` (built). Its laws carry: one component set, theme is values only, nothing deleted (to `_local/retired/`), gates last and on his yes, nothing published until he has looked.
 **How a phase closes:** on its measurable acceptance line, on his server. Phone is 390 by 844, desktop 1440 by 900, dark. One look when the plan closes.
-**Pictures of the fault:** `_local/tmp/523-chess-panel-references/m-analysis.png`, `m-play.png`.
+**Pictures of the fault:** `_local/trash/_media/523-chess-panel-references/m-analysis.png`, `m-play.png`.
 **His phone references:** `~/Downloads/25desmobile/chess-mobile/IMG_3309.PNG` to `IMG_3316.PNG` (8 pictures, 2026-12-25), read 2026-12-26. First named in `plan-2026-12-25-chess-board-rail.md:437`, never built.
 **The Chassis's phone:** `29-chassis.md` row Phone (under 768: a bottom bar in place of the switcher, never two rails side by side) and its parts in kol-shell: `PhoneNav`, `MobileScreen` with `MobileNavBar`, `PhoneRail`, `PhoneCatalog`, `PhoneButton`. Chess uses none of them today.
 

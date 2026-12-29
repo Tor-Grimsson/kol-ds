@@ -30,23 +30,15 @@ import { PhoneLayout } from '@kolkrabbi/kol-shell'
 From `kol-monitor/src/chassis/AppFrame.jsx`:
 
 ```jsx
-<PhoneLayout nav={!OWN_FOOT.includes(screen?.path)} currentPath={screen?.path ?? (home ? '/' : pathname)} onNavigate={(to) => navigate(to)}
-            places={[...SCREENS.map((s) => ({ path: s.path, label: s.label, icon: s.icon })), { id: 'settings', label: 'Settings', icon: 'settings-01', onPress: () => openSettings() }]}>
+<PhoneLayout nav={!ownFoot(pathname)} currentPath={pathname === '/settings' || pathname === '/search' ? '/' : pathname} onNavigate={(to) => navigate(to)} places={places}>
             <Outlet />
 ```
 
 From `kol-website/apps/media/src/App.jsx`:
 
 ```jsx
-<PhoneLayout title={TITLE} data-app="media"
+<PhoneLayout data-app="media"
         rail={overviewOpen ? { title: 'What is in the buckets', onClose: overview.onClose, content: <KindOverview phone {...overview} />
-```
-
-From `kol-website/apps/metric/src/dashboard/Dashboard.jsx`:
-
-```jsx
-<PhoneLayout wide title={<a href="/" className="text-auto no-underline" data-metric-title>METRIC</a>} data-app="metric"
-          end={<Button variant="ghost" iconOnly="settings-01" aria-label="Settings" onClick={() => setSettings(true)} />
 ```
 
 From `kol-website/apps/metric/src/dashboard/Recap.jsx`:
@@ -60,4 +52,10 @@ From `kol-website/apps/metric/src/dashboard/Recap.jsx`:
       </PhoneLayout>
       {own}
     </>
+```
+
+From `kol-website/apps/metric/src/dashboard/Dashboard.jsx`:
+
+```jsx
+<PhoneLayout data-app="metric">
 ```

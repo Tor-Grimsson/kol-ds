@@ -28,5 +28,5 @@ import { WalkthroughPanel } from '@kolkrabbi/kol-shell'
 From `kol-monitor/src/pages/HomePage.jsx`:
 
 ```jsx
-<WalkthroughPanel steps={walkthrough.map((s) => (s.actions ? { ...s, actions: s.actions.map((a) => ({ ...a, onClick: () => { setTouring(false); a.onClick() } })) } : s))} iconComponent={IconLoader} onClose={() => setTouring(false)} />
+<WalkthroughPanel steps={steps.map((s) => (s.actions ? { ...s, actions: s.actions.map((a) => ({ ...a, onClick: () => { onClose(); a.onClick() } })) } : s))} iconComponent={IconLoader} onClose={onClose} />
 ```

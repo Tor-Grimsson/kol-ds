@@ -15,7 +15,7 @@ import { MarkdownBody } from '@kolkrabbi/kol-framework'
  *   [ left ]  [ head · text · previous and next ]  [ On this page · aside ]
  *
  * It fills a flex column parent that has a height (an app's main), and scrolls its own column. The left rail is a slot:
- * an app whose frame already draws one (folio's library rail) passes none; a docs site passes `DocsRail`.
+ * an app whose frame already draws one (folio's library rail) passes none; `DocsSite` passes `DocsRail`.
  *
  * @param {string}    [variant]   the text style, `docs` (default) | `article`
  * @param {ReactNode} [left]      the left rail (`DocsRail`, or the app's own); none = the app's frame has one
@@ -24,8 +24,7 @@ import { MarkdownBody } from '@kolkrabbi/kol-framework'
  * @param {Function}  [onLeftClose]  the Overlay asks to shut: a press on the scrim, or Escape
  * @param {boolean}   [bare]      no reading column: `children` are drawn as they are in the scrolling column, with no
  *                                article, title or 760 measure (a docs home of cards); the rails stay around it
- * @param {boolean}   [ground]    the page stands on the Chassis's canvas ground, and its cards, fields and code blocks on the
- *                                rails' ground. On for `docs`, off for `article`; `false` when the app paints its own (Folio)
+ * @param {boolean}   [ground]    the page paints its own ground, the primary surface. On for `docs`, off for `article`; `false` when the app paints its own (Folio)
  * @param {ReactNode} [top]       a bar over the text and On this page (BrowserTopBar), which stays while the text scrolls; it ends
  *                                where a right rail of `aside` alone begins
  * @param {ReactNode} [crumbs]    over the title, drawn as given: a breadcrumb `<nav>` of links (fxr's docs head)
@@ -60,8 +59,7 @@ export default function ReaderPage({
     addEventListener('keydown', f)
     return () => removeEventListener('keydown', f)
   }, [leftOpen])
-  const paint = ground ? 'bg-[color:var(--kol-ui-canvas)]' : ''
-  const onPaint = ground ? '[--kol-codeblock-bg:var(--kol-surface-secondary)] [--kol-ui-field:var(--kol-surface-secondary)]' : ''
+  const paint = ground ? 'bg-surface-primary' : ''
   const listed = tocMode === 'list' && toc.length > 0
   const foot = (p, end) => {
     const inner = (
@@ -90,7 +88,7 @@ export default function ReaderPage({
       <div className="flex min-h-0 min-w-0 flex-1 flex-col mobile:flex-none">
       {top}
       <div className="flex min-h-0 flex-1 mobile:flex-none mobile:flex-col">
-      <div ref={scrollRef} className={`min-h-0 min-w-0 flex-1 overflow-y-auto px-8 mobile:flex-none mobile:overflow-visible mobile:px-4 max-lg:[&_:is(h1,h2,h3)]:scroll-mt-16 ${paint} ${onPaint}`.trim()} data-reader-text>
+      <div ref={scrollRef} className={`min-h-0 min-w-0 flex-1 overflow-y-auto px-8 mobile:flex-none mobile:overflow-visible mobile:px-4 max-lg:[&_:is(h1,h2,h3)]:scroll-mt-16 ${paint}`.trim()} data-reader-text>
         {listed && (
           <div className={`sticky top-0 z-10 -mx-8 border-b border-[color:var(--kol-ui-line)] ${paint || 'bg-[color:var(--kol-surface-primary)]'} px-6 py-2 mobile:-mx-4 mobile:px-2 lg:hidden`}>
             <NavRow icon="text-align-left" label="On this page" aria-expanded={bar} onClick={() => setBar(!bar)}

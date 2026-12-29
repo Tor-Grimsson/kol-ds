@@ -1,5 +1,16 @@
 # @kolkrabbi/kol-icons
 
+## 0.88.0: 2026-12-29
+
+- `home-nav`, `file-nav` and `folder-nav` (new), each with its `-solid`: Home, file and folder with a small mark, for the mobile nav.
+- `home-solid`, `columns-solid`, `panels-top-left-solid`, `users-solid`, `chess-pawn-solid`, `grid-solid` and `board` (new).
+- CHANGE OF LOOK: `home` fills the 18 by 18 keyline and `folder` the 20 by 16, line and solid; `users` has both bodies closed.
+- `variant="solid"` also finds a solid that is another icon's name, as `board-solid` is.
+
+## 0.87.0: 2026-12-29
+
+- `square-dashed` (new): a square in dashes, for a group of layers.
+
 ## 0.86.0: 2026-12-27
 
 - The icons chess uses are found by the word `chess`: `bolt`, `bolt-solid`, `clock-solid`, `compass`, `compass-solid`, `fast-forward-solid`, `hourglass-solid`, `info-solid` and `plus-circle-solid` carry the tag, as the pieces and `dither-checker` did.

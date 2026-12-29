@@ -3,7 +3,7 @@ title: App adoption
 type: playbook
 status: active
 created: 2026-10-24
-updated: 2026-12-06
+updated: 2026-12-29
 audience: internal
 description: Taking the app frame in a sibling repo
 tags:
@@ -22,12 +22,12 @@ related:
 
 # App adoption
 
-How a tool with a hand-rolled rail takes the app frame as the DS ships it after 2026-10-24: kol-shell's `AppShell` for its own layout, so its rail, its phone mode, its keys and its page scaffold are `apps/shell`'s. A consumer never picks a rail; it picks a frame. Two exist: `SiteLayout` from kol-framework ([[08-site-adoption|Site adoption]]) and `AppShell` from kol-shell (this page). The Hub and the Studio are this frame plus a preset set and run [[06-studio-adoption|Studio adoption]] instead.
+How a tool with a hand-rolled rail takes the app frame as the DS ships it after 2026-10-24: kol-shell's `AppClassic` (Classic; old name `AppShell`) for its own layout, so its rail, its phone mode, its keys and its page scaffold are `apps/shell`'s. A consumer never picks a rail; it picks a frame. Two exist: `SiteLayout` from kol-framework ([[08-site-adoption|Site adoption]]) and `AppShell` from kol-shell (this page). The Hub and the Studio are this frame with `step="pages"` and `step="studio"` and run [[06-studio-adoption|Studio adoption]] instead.
 
 | Step | What it closes | The reference |
 |---|---|---|
 | 1 | the bump | none |
-| 2 | the frame: `AppShell` replaces the repo's layout root | `apps/shell/src/App.jsx` AppRail |
+| 2 | the frame: `AppClassic` replaces the repo's layout root | `apps/shell/src/App.jsx` AppRail |
 | 3 | the rows: items, sections, the foot | `apps/shell/src/App.jsx` PAGES and SETTINGS |
 | 4 | the pages on `PageShell` | `apps/shell/src/App.jsx` Page |
 | 5 | what leaves | none |
@@ -49,7 +49,7 @@ Then `/scan` reads clean. kol-shell peers on kol-framework (it draws the theme t
 
 ## 2. The frame
 
-Mount `<AppShell>` as the layout root with the router's element as its children, and wire `currentPath` and `onNavigate` from the router at the call site: the shell is router-agnostic and never navigates on its own. The repo's own layout root (`AppLayout.jsx`, `Shell.jsx`, whatever it is called) goes to `_tmp/<date>-app-frame/`.
+Mount `<AppClassic>` as the layout root with the router's element as its children, and wire `currentPath` and `onNavigate` from the router at the call site: the shell is router-agnostic and never navigates on its own. The repo's own layout root (`AppLayout.jsx`, `Shell.jsx`, whatever it is called) goes to `_tmp/<date>-app-frame/`.
 
 What a plain app passes, and nothing else:
 

@@ -3,10 +3,10 @@
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** atoms
 - **Family:** Core
-- **Tags:** `family/core` `used-by/kol-branding` `used-by/kol-chess` `used-by/kol-fxr` `used-by/kol-website`
-- **Real-world usages found:** 16 across 15 files in 4 apps
-- **Weighted inbound:** 45★ across 15 edges: 15×3★
-- **Used in:** kol-branding, kol-chess, kol-fxr, kol-website
+- **Tags:** `family/core` `used-by/kol-branding` `used-by/kol-chess` `used-by/kol-foundry` `used-by/kol-fxr` `used-by/kol-website`
+- **Real-world usages found:** 17 across 16 files in 5 apps
+- **Weighted inbound:** 48★ across 16 edges: 16×3★
+- **Used in:** kol-branding, kol-chess, kol-foundry, kol-fxr, kol-website
 - **Drawn by:** AppItemMenuProvider, DeckScreenChrome, DocumentEditor, KineticPanel, Questionnaire, RailFile, RailFileDetails, RailFileImages, RailFileInfo, which reach kol-mirror, kol-monitor
 
 ## Who depends on this
@@ -24,10 +24,10 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 3 | 1 | `kol-branding/apps/brand/src/studiolab/components/logo/logo-editor-panel.jsx` |
 | 3 | 1 | `kol-branding/apps/brand/src/studiolab/components/svg/svg-document-panel.jsx` |
 | 3 | 1 | `kol-chess/src/chess/apparatus/GamePaste.jsx` |
+| 3 | 1 | `kol-foundry/tg-tools/kol-typelab/src/lab/views/CodeEditor.jsx` |
 | 3 | 1 | `kol-fxr/src/editor/labs/Params.jsx` |
 | 3 | 1 | `kol-fxr/src/morfx/MorfxScreen.jsx` |
-| 3 | 1 | `kol-fxr/src/typelab/RailSections.jsx` |
-| … | | _3 more_ |
+| … | | _4 more_ |
 
 ## Import
 
@@ -71,20 +71,14 @@ From `kol-fxr/src/editor/labs/Params.jsx`:
         />
 ```
 
+From `kol-foundry/tg-tools/kol-typelab/src/lab/views/CodeEditor.jsx`:
+
+```jsx
+<Textarea data-recipe size="md" value={text} onChange={(e) => setDraft(e.target.value)} className={`${OVER} ${FIELD}`} />
+```
+
 From `kol-website/apps/foundry/src/pages/InfoPage.jsx`:
 
 ```jsx
 <Textarea name="message" placeholder="Message*" aria-label="Message" required rows={4} />
-```
-
-From `kol-branding/apps/brand/src/studiolab/components/brand/fields/brand-identity-fields.jsx`:
-
-```jsx
-<Textarea
-          id="brand-description"
-          value={profile.description}
-          maxLength={240}
-          onChange={(event) => updateProfile({ description: event.target.value })}
-          className="min-h-16"
-        />
 ```

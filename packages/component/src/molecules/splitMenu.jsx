@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { PopoverPanel, usePopover } from '../utilities/Popover.jsx'
-import { Menu } from './Menu.jsx'
+import { Menu, useOneMenu } from './Menu.jsx'
 
 /** The menu under a split's chevron: `open`, the props of the chevron's wrapper, the ref of what it lines up with, and the menu. */
 export function useSplitMenu({ items = [], menu, groups, onSelect, label, placement, disabled }) {
@@ -8,6 +8,7 @@ export function useSplitMenu({ items = [], menu, groups, onSelect, label, placem
   const anchor = useRef(null)
   const rows = groups ?? (menu ? null : [items])
   const popover = usePopover({ open: open && !rows, onOpenChange: setOpen, placement, offset: 6, role: 'menu' })
+  useOneMenu(open, () => setOpen(false), !!rows)
   const press = rows ? { onClick: () => setOpen((o) => !o) } : { ref: popover.refs.setReference, ...popover.getReferenceProps() }
   return {
     open,
@@ -18,7 +19,7 @@ export function useSplitMenu({ items = [], menu, groups, onSelect, label, placem
       ? <Menu aria-label={label} anchor={anchor} placement={placement} open={open} onOpenChange={setOpen} onSelect={groups ? onSelect : (row) => row.onPress?.()} groups={rows} />
       : (
         <PopoverPanel popover={popover} panel={false} focus={false} lockScroll
-          className="w-max bg-surface-secondary border border-ui-line rounded shadow-[var(--kol-menu-shadow)]">
+          className="kol-menu-panel w-max">
           {menu(() => setOpen(false))}
         </PopoverPanel>
       ),

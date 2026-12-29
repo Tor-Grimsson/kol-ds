@@ -45,6 +45,10 @@ The frame's own rules are on [[../../04-compositions/29-chassis|Chassis]].
 | Canvas | the page, its tool row above and the footer below |
 | Right rail | Export, Text and Code, then the document and the page |
 
+### Print
+
+Print, in the tool row, the File menu and More on mobile, opens the text in [[06-print|Print]]. One up and Two up show [[../../04-compositions/34-pages-on-screen|the page]].
+
 ### Name
 
 A press on the file's name edits it; only the chevron opens the File menu. A name you give stays: a heading in the text no longer changes it.

@@ -3,11 +3,11 @@
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** organisms
 - **Family:** Core
-- **Tags:** `family/core` `used-by/kol-branding` `used-by/kol-chess` `used-by/kol-fxr` `used-by/kol-hq` `used-by/kol-mirror` `used-by/kol-website`
+- **Tags:** `family/core` `used-by/kol-branding` `used-by/kol-chess` `used-by/kol-chrome-vcap` `used-by/kol-fxr` `used-by/kol-mirror` `used-by/kol-website`
 - **Real-world usages found:** 31 across 26 files in 6 apps
 - **Weighted inbound:** 79★ across 26 edges: 1×4★ · 25×3★
-- **Used in:** kol-branding, kol-chess, kol-fxr, kol-hq, kol-mirror, kol-website
-- **Drawn by:** CatalogSearch, CategoryPage, CollectionTable, DatabaseGrid, DocumentIndex, DocumentationReader, MarkdownBody, MarkdownPage, which reach kol-monitor
+- **Used in:** kol-branding, kol-chess, kol-chrome-vcap, kol-fxr, kol-mirror, kol-website
+- **Drawn by:** CatalogSearch, CategoryPage, CollectionTable, DatabaseGrid, DocumentIndex, DocumentationReader, MarkdownBody, MarkdownPage, which reach kol-hq, kol-monitor
 
 ## Who depends on this
 
@@ -55,17 +55,6 @@ From `kol-chess/src/chess/apparatus/GameArchiveTable.jsx`:
           />
 ```
 
-From `kol-hq/apps/site/src/card-blocks.jsx`:
-
-```jsx
-<Table
-          variant="simple"
-          columns={block.headers.map((header, i) => ({ accessor: `c${i}`, header, className: i === 0 ? 'kol-doc-table-token' : 'kol-doc-table-copy' }))}
-          rows={block.rows.map((row, r) => ({ id: r, ...Object.fromEntries(row.map((c, i) => [`c${i}`, cell(c, `${key}-${r}-${i}`)])) }))}
-          className="kol-doc-table"
-        />
-```
-
 From `kol-website/apps/record/src/components/DashboardLinks.jsx`:
 
 ```jsx
@@ -79,6 +68,12 @@ From `kol-website/apps/record/src/components/DashboardLinks.jsx`:
               { header: '', accessor: 'sub', wrap: true },
             ]}
           />
+```
+
+From `kol-chrome-vcap/web/options/live.jsx`:
+
+```jsx
+<Table variant="simple" width="column" caption="history" columns={RECORDING} rows={list.map(rowOf)} empty="no recordings yet. after your first vcap.start(), entries appear here." />
 ```
 
 From `kol-fxr/src/editor/pages/Home.jsx`:

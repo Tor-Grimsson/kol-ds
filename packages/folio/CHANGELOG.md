@@ -1,5 +1,34 @@
 # @kolkrabbi/kol-folio
 
+## 0.24.2: 2026-12-29
+
+- A wikilink in a table, `[[page\|label]]`, opens its page in the reader.
+- A new document saved with ⌘S just before the autosave is one file, not two.
+- Needs kol-framework 0.98.0.
+
+## 0.24.1: 2026-12-29
+
+- Zoom has no open state.
+
+## 0.24.0: 2026-12-29
+
+- CHANGE OF LOOK: on mobile it stands on the page's own colour. Library, Dashboard and Resume are in the nav, Docs and Print under More.
+- Needs kol-shell 0.191.0, kol-component 0.475.0, kol-dashboards 0.33.0, kol-framework 0.97.0, kol-icons 0.88.0 and kol-theme 0.315.0.
+
+## 0.23.0: 2026-12-29
+
+- BREAKING: Home is The Library, and the hero is off it. `hero` on `<Folio>` turns it on as a page at `/landing`; without it `/landing` opens Home. A host with `shelfPictures` shows them only with `hero`.
+- BREAKING: `KitPreview`, `ResumeMarginalia`, `ResumeRail` and `ResumeGrid` draw their pages only. Lay them in kol-component's `A4Canvas`.
+- BREAKING: `ResumeTreatment` fills the screen's height and has no bar on top.
+- Any text opens in the ebook or the article reader, by a switch in the top bar (More on mobile), kept for each book.
+- Resume's Library shows each layout as a card with its page. Applications has a Layout column. An open resume or application has its controls in the right rail.
+- Print stands beside the switcher, and the writer has a Print button that opens the text there.
+- `FolioDashboard` draws one bar on every tab, the wall too.
+- The reader's left rail is built like the one in Docs. Every page starts at the path's left.
+- `ResumeFrame` and `KitOptionsFields` are exported from `/resume`.
+- A resume PDF made in dark has a white ground.
+- Needs kol-component 0.474.0, kol-dashboards 0.32.0, kol-icons 0.87.0, kol-print 0.3.0, kol-shell 0.190.0 and kol-theme 0.314.0.
+
 ## 0.22.0: 2026-12-29
 
 - The writer on mobile has a screen of its own: one row of tools, and one button between Read and Edit.

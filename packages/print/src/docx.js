@@ -1,28 +1,36 @@
 import { parse } from 'node-html-parser'
 import * as D from 'docx'
+import { pageOf } from './page.js'
 const { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, WidthType, BorderStyle, AlignmentType,
   ImageRun, Header, Footer, PageNumber, TabStopType, ShadingType, LevelFormat, LineRuleType, VerticalAlign, TableLayoutType } = D
 
 const T = (px) => Math.round(px * 10)
-const W = 1062
-const INK = '111111', GREY = '888888', MID = '666666', TB = '444444', RUST = 'AD5038', RULE = 'E2E2E2'
-const FONT = 'Helvetica Neue'
+const INK = '111111', GREY = '888888', MID = '666666', TB = '444444', RULE = 'E2E2E2'
+let W, M, RUST, FONT, TEXT, LAYOUT, COLOR, RIGHT, colX
+const hex = (c) => c.slice(1).toUpperCase()
+function measure(p) {
+  W = p.width; M = p.margin; RUST = hex(p.accent); FONT = p.font; TEXT = p.text; LAYOUT = p.layout; COLOR = p.color && hex(p.color)
+  RIGHT = LAYOUT === 'letter' ? 0 : T(W - 839)
+  colX = 9 * ((W - 11 * 22.7) / 12 + 22.7)
+}
 const line = (px) => ({ line: T(px), lineRule: LineRuleType.EXACT })
 const NONE = { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' }
 const NOB = { top: NONE, bottom: NONE, left: NONE, right: NONE }
 const bd = (color) => ({ style: BorderStyle.SINGLE, size: 6, color })
 const CAPS = { size: 15, bold: true, allCaps: true, characterSpacing: 15, color: GREY }
 
-const colX = 9 * ((W - 11 * 22.7) / 12 + 22.7)
-function header(STUDIO, LOGO) {
+function header(STUDIO, LOGO, { width = 233.7, height = 71.4 } = {}, side = 'left') {
+  const widths = side === 'right' ? [T(W) - T(colX), T(colX)] : [T(colX), T(W - colX)]
+  const cell = (i, children) => new TableCell({ width: { size: widths[i], type: WidthType.DXA }, borders: NOB, margins: { left: 0, right: 0 }, children })
+  const name = STUDIO.studio ?? ''
+  const logo = [new Paragraph({ alignment: side === 'right' ? AlignmentType.RIGHT : AlignmentType.LEFT, children: LOGO ? [new ImageRun({ type: 'png', data: LOGO, transformation: { width: width / 1.5, height: height / 1.5 }, altText: { name, description: name, title: name } })] : [] })]
+  const contacts = (STUDIO.contacts ?? []).map((t) => new Paragraph({ spacing: line(30), children: [new TextRun({ text: t, size: 20 })] }))
+  const lines = contacts.length ? contacts : [new Paragraph({ children: [] })]
   return new Header({ children: [new Table({
-    width: { size: T(W), type: WidthType.DXA }, columnWidths: [T(colX), T(W - colX)], borders: { ...NOB, insideHorizontal: NONE, insideVertical: NONE },
+    width: { size: T(W), type: WidthType.DXA }, columnWidths: widths, borders: { ...NOB, insideHorizontal: NONE, insideVertical: NONE },
     layout: TableLayoutType.FIXED,
     rows: [new TableRow({ children: [
-      new TableCell({ width: { size: T(colX), type: WidthType.DXA }, borders: NOB, margins: { left: 0, right: 0 },
-        children: [new Paragraph({ children: LOGO ? [new ImageRun({ type: 'png', data: LOGO, transformation: { width: 155.8, height: 47.6 }, altText: { name: STUDIO.studio ?? '', description: STUDIO.studio ?? '', title: STUDIO.studio ?? '' } })] : [] })] }),
-      new TableCell({ width: { size: T(W - colX), type: WidthType.DXA }, borders: NOB, margins: { left: 0, right: 0 },
-        children: (STUDIO.contacts ?? []).map((t) => new Paragraph({ spacing: line(30), children: [new TextRun({ text: t, size: 20 })] })) }),
+      ...(side === 'right' ? [cell(0, lines), cell(1, logo)] : [cell(0, logo), cell(1, lines)]),
     ] })],
   })] })
 }
@@ -32,13 +40,13 @@ function footer(text, perSection) {
     children: [new TextRun({ text, size: 15, color: GREY }), new TextRun({ children: ['\t', PageNumber.CURRENT, ' / ', perSection ? PageNumber.TOTAL_PAGES_IN_SECTION : PageNumber.TOTAL_PAGES], size: 15, color: GREY })],
   })] })
 }
-const page = { size: { width: 11906, height: 16838 }, margin: { top: T(226), bottom: T(140), left: T(64), right: T(64), header: T(64), footer: T(64) } }
-const styles = { default: { document: { run: { font: FONT, size: 18, color: INK }, paragraph: { spacing: { ...line(27), before: 0, after: 0 } } } } }
-const numbering = { config: [
+const page = () => ({ size: { width: 11906, height: 16838 }, margin: { top: T(M + 162), bottom: T(M + 76), left: T(M), right: T(M), header: T(M), footer: T(M) } })
+const styles = () => ({ default: { document: { run: { font: FONT, size: TEXT.size, color: INK }, paragraph: { spacing: { ...line(TEXT.line), before: 0, after: 0 } } } } })
+const numbering = () => ({ config: [
   { reference: 'bul', levels: [0, 1, 2].map((l) => ({ level: l, format: LevelFormat.BULLET, text: ['•', '–', '◦'][l], alignment: AlignmentType.LEFT, style: { run: { font: FONT }, paragraph: { indent: { left: T(34 * (l + 1)), hanging: T(34) } } } })) },
   { reference: 'bultb', levels: [0, 1].map((l) => ({ level: l, format: LevelFormat.BULLET, text: ['•', '–'][l], alignment: AlignmentType.LEFT, style: { run: { font: FONT }, paragraph: { indent: { left: T(112 + 34 * (l + 1)), hanging: T(34) } } } })) },
   { reference: 'numtb', levels: [{ level: 0, format: LevelFormat.DECIMAL, text: '%1.', alignment: AlignmentType.LEFT, style: { run: { font: FONT }, paragraph: { indent: { left: T(146), hanging: T(34) } } } }] },
-] }
+] })
 
 function runs(node, s = {}) {
   const out = []
@@ -49,7 +57,7 @@ function runs(node, s = {}) {
     if (tag === 'br') out.push(new TextRun({ break: 1, ...s }))
     else if (tag === 'b' || tag === 'strong') out.push(...runs(n, { ...s, bold: true }))
     else if (tag === 'em') out.push(...runs(n, { ...s, italics: true }))
-    else if (tag === 'sup' && cl.contains('fn')) out.push(new TextRun({ text: n.text.trim(), superScript: true, bold: true, color: RUST, size: s.size || 18 }))
+    else if (tag === 'sup' && cl.contains('fn')) out.push(new TextRun({ text: n.text.trim(), superScript: true, bold: true, color: RUST, size: s.size || TEXT.size }))
     else if (cl.contains('num')) out.push(new TextRun({ text: n.text.trim(), ...s, bold: s.numNormal ? false : s.bold, color: s.numColor || GREY }), new TextRun({ text: '\t', ...s }))
     else if (cl.contains('tn') || cl.contains('fnn')) out.push(new TextRun({ text: n.text.trim(), ...s, color: cl.contains('tn') ? GREY : s.color }), new TextRun({ text: '\t', ...s }))
     else if (cl.contains('k')) out.push(...runs(n, { ...s, bold: true, color: INK }))
@@ -95,13 +103,14 @@ function table(el) {
   const cell = (c, i, isHead, last) => {
     const num = c.classList.contains('num')
     const firstNum = num && i === 0
-    const s = isHead ? { ...CAPS } : { color: (kv && i === 0) || firstNum ? GREY : INK }
+    const total = !isHead && c.parentNode.classList.contains('total')
+    const s = isHead ? { ...CAPS } : total ? { bold: true, color: COLOR ?? INK, ...(LAYOUT === 'invoice' && { size: 24 }) } : { color: (kv && i === 0) || firstNum ? GREY : INK }
     return new TableCell({
       width: { size: widths[i], type: WidthType.DXA },
-      borders: { top: kv && !isHead && last === 'first' ? bd(INK) : NONE, left: NONE, right: NONE, bottom: isHead ? bd(INK) : bd(RULE) },
+      borders: { top: total || (kv && !isHead && last === 'first') ? bd(INK) : NONE, left: NONE, right: NONE, bottom: isHead ? bd(INK) : total ? NONE : bd(RULE) },
       margins: { top: isHead ? 0 : T(14), bottom: T(14), left: 0, right: i === n - 1 ? 0 : T(22) },
       verticalAlign: isHead ? VerticalAlign.BOTTOM : VerticalAlign.TOP,
-      children: [new Paragraph({ spacing: line(isHead ? 22 : 27), alignment: num && !firstNum ? AlignmentType.RIGHT : AlignmentType.LEFT, children: runs(c, s) })],
+      children: [new Paragraph({ spacing: line(isHead ? 22 : total && LAYOUT === 'invoice' ? 32 : TEXT.line), alignment: num && !firstNum ? AlignmentType.RIGHT : AlignmentType.LEFT, children: runs(c, s) })],
     })
   }
   const rows = []
@@ -111,32 +120,35 @@ function table(el) {
     new Paragraph({ spacing: { ...line(30), before: 0, after: 0 }, children: [] })]
 }
 
-const RIGHT = T(W - 839)
 function blocks(els, docTitle) {
   const out = []
   let lastWasParties = false
   els.forEach((el, idx) => {
     const tag = el.rawTagName.toLowerCase(), cl = el.classList
     const P = (o) => out.push(new Paragraph(o))
-    if (cl.contains('eyebrow')) P({ pageBreakBefore: idx > 0, keepNext: true, ...(idx === 0 ? { outlineLevel: 0 } : {}), spacing: line(22), children: [new TextRun({ text: el.text.trim(), ...CAPS })] })
-    else if (tag === 'h1' || (tag === 'h2' && cl.contains('chap'))) P({ keepNext: true, outlineLevel: 1, spacing: { ...line(52), before: T(8) }, children: runs(el, { size: 44, bold: true, numColor: RUST }) })
+    if (cl.contains('eyebrow')) P({ pageBreakBefore: idx > 0 && !lastWasParties, keepNext: true, ...(idx === 0 ? { outlineLevel: 0 } : {}), spacing: { ...line(22), before: lastWasParties ? T(64) : 0 }, children: [new TextRun({ text: el.text.trim(), ...CAPS, color: COLOR ?? GREY })] })
+    else if (cl.contains('subject')) P({ keepNext: true, outlineLevel: 1, spacing: { ...line(TEXT.line), before: T(68), after: T(28) }, children: runs(el, { bold: true, color: COLOR ?? INK }) })
+    else if (cl.contains('sign')) P({ keepLines: true, spacing: { ...line(TEXT.line), before: T(72) }, children: runs(el) })
+    else if (tag === 'h2' && LAYOUT === 'invoice') P({ keepNext: true, outlineLevel: 2, spacing: { ...line(22), before: T(56), after: T(14) }, children: runs(el, { ...CAPS }) })
+    else if (tag === 'h1' || (tag === 'h2' && cl.contains('chap'))) P({ keepNext: true, outlineLevel: 1, spacing: { ...line(TEXT.h1[1]), before: T(8) }, children: runs(el, { size: TEXT.h1[0], bold: true, numColor: RUST }) })
     else if (tag === 'h2') P({ keepNext: true, outlineLevel: 2, spacing: { ...line(38), before: T(56), after: T(16) }, children: runs(el, { size: 30, bold: true, numColor: RUST }) })
     else if (tag === 'h3') P({ keepNext: true, outlineLevel: 3, spacing: { ...line(30), before: T(44), after: T(8) }, indent: { left: T(56), hanging: T(56) }, tabStops: [{ type: TabStopType.LEFT, position: T(56) }], children: runs(el, { size: 20, bold: true }) })
     else if (tag === 'h4') P({ keepNext: true, spacing: { ...line(27), before: T(26), after: T(4) }, indent: { left: T(112), hanging: T(56) }, tabStops: [{ type: TabStopType.LEFT, position: T(112) }], children: runs(el, { size: 18, bold: true, numNormal: true }) })
     else if (cl.contains('parties')) {
-      const cols = el.childNodes.filter((n) => n.nodeType === 1), cw = T(W / 3)
-      out.push(new Table({ width: { size: T(W), type: WidthType.DXA }, columnWidths: [cw, cw, T(W) - 2 * cw], layout: TableLayoutType.FIXED, borders: { ...NOB, insideHorizontal: NONE, insideVertical: NONE },
-        rows: [new TableRow({ children: cols.map((c, i) => new TableCell({ width: { size: i < 2 ? cw : T(W) - 2 * cw, type: WidthType.DXA }, borders: NOB, margins: { top: T(34), left: 0, right: T(22.7), bottom: 0 }, children: [new Paragraph({ spacing: line(27), children: runs(c) })] })) })] }))
+      const cols = el.childNodes.filter((n) => n.nodeType === 1), cw = T(W / cols.length), last = cols.length - 1, wide = (i) => (i < last ? cw : T(W) - last * cw)
+      out.push(new Table({ width: { size: T(W), type: WidthType.DXA }, columnWidths: cols.map((_, i) => wide(i)), layout: TableLayoutType.FIXED, borders: { ...NOB, insideHorizontal: NONE, insideVertical: NONE },
+        rows: [new TableRow({ children: cols.map((c, i) => new TableCell({ width: { size: wide(i), type: WidthType.DXA }, borders: NOB, margins: { top: idx ? T(34) : 0, left: 0, right: c.classList.contains('at') ? 0 : T(22.7), bottom: 0 }, children: [new Paragraph({ alignment: c.classList.contains('at') ? AlignmentType.RIGHT : AlignmentType.LEFT, spacing: line(TEXT.line), children: runs(c) })] })) })] }))
       lastWasParties = true; return
     }
     else if (tag === 'p') {
       const k = (c) => cl.contains(c)
-      if (k('lead')) P({ spacing: { ...line(32), before: T(lastWasParties || els[idx - 1]?.rawTagName === 'h1' ? 46 : 40), after: T(12) }, indent: { right: T(W - 840) }, children: runs(el, { size: 22 }) })
+      if (k('lead') && LAYOUT === 'invoice') P({ spacing: { ...line(27), before: T(16), after: T(12) }, indent: { right: RIGHT }, children: runs(el) })
+      else if (k('lead')) P({ spacing: { ...line(32), before: T(lastWasParties || els[idx - 1]?.rawTagName === 'h1' ? 46 : 40), after: T(12) }, indent: { right: T(W - 840) }, children: runs(el, { size: 22 }) })
       else if (k('stats')) P({ spacing: { ...line(25.5), before: T(16), after: T(8) }, children: el.childNodes.filter((n) => n.nodeType === 1).flatMap((s, i) => [...(i ? [new TextRun({ text: '      ', size: 17 })] : []), ...runs(s, { size: 17, color: MID })]) })
       else if (k('when') || k('dw')) P({ spacing: { ...line(25.5), before: T(els[idx - 1]?.classList.contains('chap') ? 16 : 8), after: T(8) }, indent: { right: RIGHT }, children: runs(el, { size: 17, color: MID }) })
       else if (k('note')) P({ spacing: { ...line(22.5), before: T(12), after: T(12) }, indent: { right: RIGHT }, children: runs(el, { size: 15, italics: true, color: MID }) })
       else if (k('tb')) P({ spacing: { ...line(27), before: T(4), after: T(12) }, indent: { left: T(112), right: RIGHT }, children: runs(el, { color: TB }) })
-      else P({ spacing: { ...line(27), before: T(12), after: T(12) }, indent: { right: RIGHT }, children: runs(el) })
+      else P({ spacing: { ...line(TEXT.line), before: T(TEXT.gap), after: T(TEXT.gap) }, indent: { right: RIGHT }, children: runs(el) })
     }
     else if (tag === 'ul' && cl.contains('phl')) {
       const lis = el.querySelectorAll(':scope > li')
@@ -154,7 +166,7 @@ function blocks(els, docTitle) {
       const inst = ++listInst
       const walk = (list, level) => list.querySelectorAll(':scope > li').forEach((li, i, arr) => {
         const own = { childNodes: li.childNodes.filter((n) => !(n.nodeType === 1 && /^(ul|ol)$/i.test(n.rawTagName))) }
-        P({ numbering: { reference: ref, level, instance: inst }, spacing: { ...line(27), before: T(3), after: T(3) }, indent: undefined, children: runs(own, { color: tb ? TB : INK }) })
+        P({ numbering: { reference: ref, level, instance: inst }, spacing: { ...line(TEXT.line), before: T(3), after: T(3) }, indent: undefined, children: runs(own, { color: tb ? TB : INK }) })
         li.querySelectorAll(':scope > ul, :scope > ol').forEach((sub) => walk(sub, level + 1))
       })
       walk(el, 0)
@@ -189,10 +201,11 @@ function merge(pages) {
   return els
 }
 
-function docxDocument(pages, { foot = '', title = '', studio = {}, logoPng } = {}) {
+function docxDocument(pages, { foot = '', title = '', studio = {}, logoPng, logoSize, page: made = pageOf() } = {}) {
   listInst = 0
-  const section = { properties: { page }, headers: { default: header(studio, logoPng) }, footers: { default: footer(foot) }, children: blocks(merge(pages), title) }
-  return new Document({ creator: studio.studio ?? '', title, styles, numbering, sections: [section] })
+  measure(made)
+  const section = { properties: { page: page() }, headers: { default: header(studio, logoPng, logoSize, made.side) }, footers: { default: footer(foot) }, children: blocks(merge(pages), title) }
+  return new Document({ creator: studio.studio ?? '', title, styles: styles(), numbering: numbering(), sections: [section] })
 }
 export const toDocxBuffer = (pages, opts) => Packer.toBuffer(docxDocument(pages, opts))
 export const toDocxBlob = (pages, opts) => Packer.toBlob(docxDocument(pages, opts))

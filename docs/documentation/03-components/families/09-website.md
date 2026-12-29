@@ -28,11 +28,10 @@ A public site: navbar, footers, Section parts, content cards. Alias: `site`.
 
 How the family works together: [[../../04-compositions/07-content-system|Content system]].
 
-14 components, 14 pictured. Default on the left, Kolbox on the right.
+13 components, 13 pictured. Default on the left, Kolbox on the right.
 
 | Component | Drawn |
 |---|---|
-| AppHub | not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them |
 | ContentFilters | inside another part on the showcase |
 | CursorOverlay | not on the showcase: kol-framework: a website's frame and pages; kol-website and apps/layouts draw them |
 | CursorTrail | not on the showcase: kol-framework: a website's frame and pages; kol-website and apps/layouts draw them |
@@ -48,12 +47,6 @@ How the family works together: [[../../04-compositions/07-content-system|Content
 | WorkViewToggle | not on the showcase: no package exports it |
 
 ---
-
-## AppHub
-
-An app's shell and hub in one.
-
-![[../_assets/families/website/app-hub--default.png|320]] ![[../_assets/families/website/app-hub--kolbox.png|320]]
 
 ## ContentFilters
 

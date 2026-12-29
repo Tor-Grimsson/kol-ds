@@ -62,7 +62,7 @@ His ruling 2026-12-13: *"re your reerences, are you being serious.. that discust
 - 5.3's board is made and shown with the result, not ruled before the build.
 
 ### 5.1 — Logic and structure (kept)
-- DuckDB's UI for the structure: tables and columns in a left Rail, the query, the results, a summary per column. Pictures `_local/screenshots/287` and `288`.
+- DuckDB's UI for the structure: tables and columns in a left Rail, the query, the results, a summary per column. Pictures `_local/trash/_media/screenshots/001-before-888/287` and `288`.
 - Datasette for the logic: a click filters and writes its SQL into the editor. Pictures `289` to `291`.
 - Neither is a reference for the look.
 
@@ -75,7 +75,7 @@ His ruling 2026-12-13: *"re your reerences, are you being serious.. that discust
 - Pull the Basedash and SQL Redesign frames from Figma, pick the ones that read as KOL (Kolbox first, Default second), lay them on one board beside the KOL parts that would draw each region.
 - **Acceptance:** one board in `_local/screenshots/` he can read without opening anything; every region named with the KOL part that draws it, or "new part".
 - He rules the board.
-- Built: `_local/screenshots/293-database-board.png` (eight regions from Basedash 4:414 and SQL Redesign 5424:18688 beside the KOL part; three new parts: RailSchema, TableColumnSummary, CodeCell).
+- Built: `_local/trash/_media/screenshots/001-before-888/293-database-board.png` (eight regions from Basedash 4:414 and SQL Redesign 5424:18688 beside the KOL part; three new parts: RailSchema, TableColumnSummary, CodeCell).
 
 ## W6 — The Database, one screen, not three tabs — after W5 — ✅ built 2026-12-13
 

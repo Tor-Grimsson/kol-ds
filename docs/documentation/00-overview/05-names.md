@@ -3,7 +3,7 @@ title: Names
 type: reference
 status: active
 created: 2026-09-30
-updated: 2026-12-15
+updated: 2026-12-29
 description: What every level and kind is called
 aliases:
   - names
@@ -136,8 +136,7 @@ Called **Block** until 2026-10-01: that is shadcn's word, and the user ruled our
 confused with a **hardware module** (kol-hardware's `ModuleFrame`, `ModuleHeader`: one unit in a
 rack). That is a component family, this is a tier of the Library.
 
-**The layer above organisms** (user ruling 2026-11-03): a page frame (AppShell, AppStudio, AppHub,
-SiteLayout) or a page arrangement (hero, footer, CTA band), shown at every width to show **how it
+**The layer above organisms** (user ruling 2026-11-03): a page frame (AppClassic, SiteLayout) or a page arrangement (hero, footer, CTA band), shown at every width to show **how it
 breakpoints**. It is a layer on the ladder, not a set of examples; an example that is only one
 organism in a frame is that organism, not a module. Ladder: [[../03-components/00-taxonomy|taxonomy § The ladder]].
 
@@ -168,6 +167,10 @@ component it ships, on the atomic ladder, and the sets built from it), its chang
 
 The reference lookup: pages that read their values straight off the installed packages
 (Foundations), the icon sets (Interface, Signal), and the guides.
+
+## Classic
+
+The app frame of the small tools and mirror: the app rail beside a page. One component, `AppClassic`, in three steps: **Frame**, **With pages** and **With studio** (`step` `frame`, `pages`, `studio`; named 2026-12-29). App shell, App hub and App studio (`AppShell`, `AppHub`, `AppStudio`) are the old names of the three. [[../04-compositions/16-app-anatomy|App anatomy]]
 
 ## Chassis
 

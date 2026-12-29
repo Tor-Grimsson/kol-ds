@@ -24,11 +24,11 @@ related:
 | Keep | 568 (something imports it) |
 | Retire | 81 (nothing imports it), list below, **not moved yet** |
 | Check | 11 (not a package export: the showcase's own specimen parts, or a page) |
-| Contact sheets | `_local/screenshots/112` to `122`, Default left, Kolbox right |
+| Contact sheets | `_local/trash/_media/screenshots/001-before-888/112` to `122`, Default left, Kolbox right |
 | Every row | `.kol/llm-context/audit-2026-12-09-component-pages.md` |
 | Evidence per candidate | `.kol/llm-context/audit-2026-12-09-retire-evidence.md` |
 | Plan | `.kol/llm-context/plan-2026-12-09-showcase-one-style-switch.md`, W0 |
-| Scripts | `_local/tmp/234-page-audit/` (audit, fill, evidence, report) |
+| Scripts | `_local/trash/413-notes-and-plan-drafts/234-page-audit/` (audit, fill, evidence, report) |
 
 ## Rules
 

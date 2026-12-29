@@ -3,7 +3,7 @@ import { createContext, useEffect, useSyncExternalStore } from 'react'
 const KEY = 'folio-demo-4'
 export const SIZES = [14, 16, 18, 20, 22]
 export const ACCENTS = ['green', 'teal', 'blue', 'orange', 'red', 'purple']
-export const DEFAULTS = { size: 16, family: 'auto', palette: 'kol', accent: 'teal', canvas: 'match', editorTree: true, editorRail: true, editorPair: null, codeZoom: 100, codeMap: false, libraryView: 'grid', librarySort: 'recent', libraryDir: 'desc', kolLight: '#faf9f5', kolDark: '#19191d', reading: {} }
+export const DEFAULTS = { size: 16, family: 'auto', palette: 'kol', accent: 'teal', canvas: 'match', editorTree: true, editorRail: true, editorPair: null, codeZoom: 100, codeMap: false, libraryView: 'grid', librarySort: 'recent', libraryDir: 'desc', kolLight: '#faf9f5', kolDark: '#19191d', reading: {}, reader: {} }
 export const SORTS = [{ value: 'recent', label: 'Most recent' }, { value: 'title', label: 'Title' }, { value: 'call', label: 'Call number' }, { value: 'shelf', label: 'Shelf' }]
 export const ORDERS = { date: [['asc', 'Oldest first'], ['desc', 'Newest first']], text: [['asc', 'A-Z'], ['desc', 'Z-A']] }
 export const KOL_LIGHTS = [['cream', '#faf9f5', '#f0f0e9'], ['neutral-980', '#fafafa'], ['neutral-973', '#f8f8f8'], ['neutral-949', '#f2f2f2'], ['neutral-933', '#eeeeee']]

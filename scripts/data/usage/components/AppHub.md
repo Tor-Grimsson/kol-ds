@@ -7,7 +7,6 @@
 - **Real-world usages found:** 4 across 4 files in 1 apps
 - **Weighted inbound:** 12★ across 4 edges: 4×3★
 - **Used in:** kol-branding
-- **Drawn by:** AppStudio, which reach kol-mirror
 
 ## Who depends on this
 

@@ -3,6 +3,7 @@ import { IconLoader } from '@kolkrabbi/kol-icons'
 import Button from '../atoms/Button.jsx'
 import { MenuFlyout } from '../molecules/MenuItem.jsx'
 import { MenuList } from '../molecules/MenuList.jsx'
+import { useOneMenu } from '../molecules/Menu.jsx'
 import { usePopover, PopoverPanel, Tooltip } from '../utilities/Popover.jsx'
 import LayerRow from '../molecules/LayerRow.jsx'
 import Tree from '../molecules/Tree.jsx'
@@ -14,7 +15,7 @@ const DEFAULT_TYPE_ICONS = {
   photo:      'image',
   shape:      'rectangle',
   text:       'type',
-  group:      'layers',
+  group:      'square-dashed',
   bool:       'layers',
   loop:       'refresh',
   misc:       'refresh',
@@ -101,6 +102,7 @@ export default function LayerStack({
   const shape = (list) => list.map((l) => (isContainer(l) ? { ...l, children: shape(l.children ?? []) } : { ...l, children: undefined }))
   const items = [{ id: canvasId, canvas: true, children: topFirst(shape(layers)) }]
   const parentOf = parents(layers)
+  const lit = (id) => id === canvasId || id == null ? selectedIds.includes(canvasId) : selectedIds.includes(id) || lit(parentOf[id])
   const all = branches(items)
   const open = all.filter((id) => !shut.has(id))
 
@@ -157,7 +159,7 @@ export default function LayerStack({
         expanded={row.expanded}
         onToggle={row.onToggle}
         selected={selectedIds.includes(item.id)}
-        tinted={selectedIds.includes(parentId ?? canvasId)}
+        tinted={lit(parentId)}
         visible={item.visible !== false}
         onToggleVisible={() => onToggleVisible?.(item.id)}
         locked={!!item.locked}
@@ -183,11 +185,11 @@ export default function LayerStack({
           <AddLayerButton types={types} nested={nested} onAdd={onAdd} iconFor={iconFor} iconComponent={IconC} />
         </div>
       )}
-      <Tree items={items} open={open} onOpenChange={(next) => setShut(new Set(all.filter((id) => !next.includes(id))))} renderRow={renderRow} className="gap-1 p-2" />
+      <Tree items={items} open={open} onOpenChange={(next) => setShut(new Set(all.filter((id) => !next.includes(id))))} renderRow={renderRow} className="gap-2 p-2" />
       {onGroup && layerSelectionCount >= 2 && (
         <div className="mt-auto flex h-10 items-center gap-2 px-3">
           <Tooltip label={`Group ${layerSelectionCount} selected layers`}>
-          <Button iconComponent={IconC} variant="primary" size="xs" iconLeft="layers" onClick={() => onGroup(layerSelectedIds)}>
+          <Button iconComponent={IconC} variant="primary" size="xs" iconLeft="square-dashed" onClick={() => onGroup(layerSelectedIds)}>
             Group {layerSelectionCount}
           </Button>
           </Tooltip>
@@ -223,6 +225,7 @@ export function AddLayerButton({
     offset: 4,
     role: 'menu',
   })
+  useOneMenu(open, () => setOpen(false))
   const pick = (id, extras) => { onAdd?.(id, extras); setOpen(false) }
 
   return (
@@ -232,7 +235,7 @@ export function AddLayerButton({
         <Button iconComponent={IconC} variant="ghost" size="xs" iconOnly="plus" aria-label="Add layer" />
         </Tooltip>
       </span>
-      <PopoverPanel popover={popover} lockScroll className="py-1" style={{ width: menuWidth }}>
+      <PopoverPanel popover={popover} panel={false} lockScroll className="kol-menu-panel" style={{ width: menuWidth }}>
         {types.map((t) => {
           if (nested && t.id === nested.typeId) {
             return (

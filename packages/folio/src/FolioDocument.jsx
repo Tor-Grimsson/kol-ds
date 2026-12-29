@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
-import { Button, CodeBlock, DocsToc, MediaViewer, NavRow, Progress, Tag, useScrollSpy } from '@kolkrabbi/kol-component'
+import { Button, CodeBlock, DocsToc, LabeledControlSection, MediaViewer, NavRow, Progress, Rail, RailHeader, Tag, ToggleGroup, useScrollSpy } from '@kolkrabbi/kol-component'
 import { headingId as slug } from '@kolkrabbi/kol-framework'
 import { BrowserTopBar, ReaderPage } from '@kolkrabbi/kol-shell'
 import { VOLUMES, findDoc, bodyOf, urlOf, docByKey } from './shelf.js'
@@ -26,9 +26,10 @@ const libraryLink = ({ href, children }) => (href.startsWith('/') ? <Link to={hr
 const pad = (n) => String(n).padStart(2, '0')
 const HIGHLIGHT = 'kol-folio-highlight'
 const NONE = []
+const READERS = [{ value: 'ebook', label: 'Ebook' }, { value: 'article', label: 'Article' }]
 
 const plain = (md = '') => splitDrawings(md.replace(/^---\n[\s\S]*?\n---\n?/, '')).text.replace(/!\[[^\]\n]*\]\[drawing-[\w-]+\]/g, '').replace(/<\/?[a-z][^>]*>/gi, ' ').replace(/!?\[\[[^\]]*\]\]/g, '').replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[*_`>#|]/g, '').replace(/\s+/g, ' ').trim()
-const minutesOf = (book) => Math.max(1, Math.round(book.chapters.reduce((n, d) => n + plain(d.source).split(' ').length, 0) / 220))
+const minutesOf = (docs) => Math.max(1, Math.round(docs.reduce((n, d) => n + plain(d.source).split(' ').length, 0) / 220))
 const firstSentence = (text) => /^.*?[.!?](?=\s|$)/.exec(text)?.[0] ?? text
 const frontOf = (source = '', field) => new RegExp(`^${field}:\\s*"?(.*?)"?\\s*$`, 'm').exec(/^---\n([\s\S]*?)\n---/.exec(source)?.[1] ?? '')?.[1]
 
@@ -141,7 +142,7 @@ function Related({ book }) {
           <Link key={b.id} to={b.href} data-related={b.href} className="group flex min-w-0 items-start gap-5 border-t border-folio-rule pt-5 no-underline">
             <Jacket book={b} width={96} />
             <span className="flex min-w-0 flex-1 flex-col gap-2">
-              <span className="kol-ui-help uppercase tracking-wide text-oq-64">{b.shelfLabel} / {minutesOf(b)} MIN</span>
+              <span className="kol-ui-help uppercase tracking-wide text-oq-64">{b.shelfLabel} / {minutesOf(b.chapters)} MIN</span>
               <span className="kol-reader-book group-hover:underline">{b.title}</span>
               <span className="kol-ui-body line-clamp-2 text-oq-64">{firstSentence(plain(bodyOf(b.chapters[0])))}</span>
             </span>
@@ -166,8 +167,8 @@ function Originals({ book, signed, onOpen }) {
 
 /**
  * FolioDocument: A document at `/<collection>/<id>`, in one of his two readers, both in the `docs` text style (docs/documentation/09-apps/01-folio/10-design-reference.md):
- * a book of two or more chapters in the ebook reader (Contents and progress on the left, the chapter, the cover, reading
- * notes and Originals on the right), a document of one chapter in the article reader (headline, lede, byline, lead
+ * a book of two or more chapters opens in the ebook reader (Contents and progress on the left, the chapter, the cover, reading
+ * notes and Originals on the right), a document of one chapter in the article reader; the switch in the top bar changes it, kept for each book (headline, lede, byline, lead
  * image, "In this article" on the left, "The idea in brief" on the right). Both end on its cross references.
  */
 export default function FolioDocument() {
@@ -184,10 +185,11 @@ export default function FolioDocument() {
   const textRef = useRef(null)
   const narrow = useNarrow()
   useReadingPosition(doc, article, scroller, narrow)
-  const { reading } = useSettings()
+  const { reading, reader } = useSettings()
   const ink = useDrawingInk()
   const book = doc?.book
-  const ebook = (book?.chapters.length ?? 0) > 1
+  const ebook = (reader?.[book?.id] ?? ((book?.chapters.length ?? 0) > 1 ? 'ebook' : 'article')) === 'ebook'
+  const pickReader = (v) => setSettings((s) => ({ reader: { ...s.reader, [book.id]: v } }))
   const marks = useHighlights(ebook ? doc : null, textRef)
   const [lang, setLang] = useState(null)
   const [copied, setCopied] = useState(false)
@@ -244,6 +246,7 @@ export default function FolioDocument() {
   const actions = (
     <>
       <LangToggle langs={langs} lang={shownLang} onLang={setLang} />
+      <ToggleGroup ariaLabel="Reader" value={ebook ? 'ebook' : 'article'} onChange={pickReader} options={READERS} />
       {!ebook && book.originals.length > 0 && (signed === 'out'
         ? <Button variant="outline" size="xs" onClick={signIn}>Sign in for the originals</Button>
         : <Button variant="outline" size="xs" onClick={() => setOpen(0)}>Originals<span className="text-oq-64">{book.originals.length}</span></Button>)}
@@ -252,41 +255,45 @@ export default function FolioDocument() {
     </>
   )
 
-  const back = <NavRow icon="chevron-left" label={book.shelfLabel} onClick={() => navigate(`/?shelf=${book.shelf}`)} />
-  const rail = ebook ? (
-    <>
-      {back}
-      <div data-part="ebook-book" className="flex flex-col gap-1 px-2 pb-4 pt-3">
-        <Label>IN YOUR LIBRARY / {book.shelfLabel}</Label>
-        <p className="kol-ui-title break-words">{book.title}</p>
-        <p className="kol-ui-help text-oq-64">{book.call}</p>
-      </div>
-      <div data-part="ebook-contents" className="flex flex-col gap-1">
-        <NavRow heading label="Contents" count={pad(chapters.length)} />
-        {chapters.map((c, n) => <NavRow key={c.key} icon={<span className="kol-ui-help tabular-nums">{pad(n + 1)}</span>} label={c.chapter} selected={c === doc} onClick={() => navigate(c.href)} />)}
-      </div>
-      <div data-part="ebook-progress" className="flex flex-col gap-2 border-t border-folio-rule px-2 pt-4 mt-4">
-        <p className="kol-ui-help flex justify-between text-oq-64"><span>Through the book</span><span className="tabular-nums text-surface-on-primary">{through}%</span></p>
-        <Progress value={through} ariaLabel="Through the book" />
-      </div>
-      <p data-part="ebook-saved" className="kol-ui-help px-2 pt-1 text-oq-64">Reading position saved</p>
-    </>
-  ) : (
-    <>
-      {back}
-      <nav data-part="article-contents" aria-label="In this article" className="flex flex-col gap-1 pt-3">
-        <NavRow heading label="IN THIS ARTICLE" />
-        {headings.map((h, n) => (
-          <NavRow key={h.id} icon={<span className="kol-ui-help tabular-nums">{pad(n + 1)}</span>} label={<span data-heading={h.id}>{h.text}</span>} selected={lit === h.id} onClick={() => toHeading(h.id)} />
-        ))}
-        <div className="mt-4 flex flex-col gap-2 border-t border-folio-rule px-2 pt-4">
-          <Button variant={starred?.[book.id] ? 'accent' : 'secondary'} size="sm" iconLeft="bookmark" className="justify-start"
-            onClick={save}>Save to my library</Button>
-          <Button variant="outline" size="sm" iconLeft={copied ? 'check' : 'link'} className="justify-start"
-            onClick={copyLink}>Copy article link</Button>
-        </div>
-      </nav>
-    </>
+  const back = <NavRow size="xs" icon="chevron-left" label={book.shelfLabel} onClick={() => navigate(`/?shelf=${book.shelf}`)} />
+  const number = (n) => <span className="kol-ui-help w-4 shrink-0 tabular-nums">{pad(n + 1)}</span>
+  const rail = (
+    <Rail mode="docked" side="left" aria-label="Book"
+      header={<RailHeader docked size="sm" title={ebook ? <span data-part="ebook-book">{book.title}</span> : doc.title}
+        subtitle={<><span className="block truncate">IN YOUR LIBRARY / {book.shelfLabel}</span><span className="block truncate">{book.call}</span></>} />}>
+      <LabeledControlSection variant="editor">{back}</LabeledControlSection>
+      {ebook ? (
+        <>
+          <div data-part="ebook-contents">
+            <LabeledControlSection variant="editor" label="Contents" collapsible end={<span className="kol-ui-help pr-2 tabular-nums text-oq-64">{pad(chapters.length)}</span>}>
+              <div>{chapters.map((c, n) => <NavRow key={c.key} size="xs" icon={number(n)} label={c.chapter} selected={c === doc} onClick={() => navigate(c.href)} />)}</div>
+            </LabeledControlSection>
+          </div>
+          <div data-part="ebook-progress">
+            <LabeledControlSection variant="editor" label="Through the book" end={<span className="kol-ui-help pr-2 tabular-nums text-surface-on-primary">{through}%</span>}>
+              <div className="flex flex-col gap-2 pr-2">
+                <Progress value={through} ariaLabel="Through the book" />
+                <p data-part="ebook-saved" className="kol-ui-help text-oq-64">Reading position saved</p>
+              </div>
+            </LabeledControlSection>
+          </div>
+        </>
+      ) : (
+        <nav data-part="article-contents" aria-label="In this article">
+          <LabeledControlSection variant="editor" label="IN THIS ARTICLE" collapsible>
+            {headings.length > 0 && <div>{headings.map((h, n) => (
+              <NavRow key={h.id} size="xs" icon={number(n)} label={<span data-heading={h.id}>{h.text}</span>} selected={lit === h.id} onClick={() => toHeading(h.id)} />
+            ))}</div>}
+          </LabeledControlSection>
+          <LabeledControlSection variant="editor">
+            <Button variant={starred?.[book.id] ? 'accent' : 'secondary'} size="sm" iconLeft="bookmark" className="mr-2 justify-start"
+              onClick={save}>Save to my library</Button>
+            <Button variant="outline" size="sm" iconLeft={copied ? 'check' : 'link'} className="mr-2 justify-start"
+              onClick={copyLink}>Copy article link</Button>
+          </LabeledControlSection>
+        </nav>
+      )}
+    </Rail>
   )
 
   const aside = ebook ? (
@@ -315,7 +322,7 @@ export default function FolioDocument() {
       <Label>The idea in brief</Label>
       <p className="kol-reader-book">{firstSentence(lede ?? plain(text))}</p>
       <p className="kol-ui-help text-oq-64">{book.call}</p>
-      {tags.length > 0 && <div className="flex flex-col gap-2 border-t border-folio-rule pt-3">{tags.map((t) => <button key={t} type="button" className="kol-ui-help text-left text-oq-64 hover:underline" onClick={() => navigate(`/?q=${encodeURIComponent(t)}`)}>{t}</button>)}</div>}
+      {tags.length > 0 && <span className="flex flex-wrap gap-2 border-t border-folio-rule pt-3">{tags.map((t) => <Tag key={t} variant="secondary" size="sm" onClick={() => navigate(`/?q=${encodeURIComponent(t)}`)}>{t}</Tag>)}</span>}
     </div>
   )
 
@@ -355,7 +362,7 @@ export default function FolioDocument() {
     : (
       <div data-part="article-byline" className="kol-ui-help flex flex-col gap-1 text-oq-64">
         <span className="text-surface-on-primary">By {frontOf(doc.source, 'author') ?? printConfig().studio?.designer ?? book.shelfLabel}</span>
-        <span className="inline-flex flex-wrap items-center gap-x-3">{fmtDate(doc.date) || 'n.d.'}<span>{minutesOf(book)} min read</span><Flags langs={doc.langs} />{doc.origin && <span>{doc.origin}</span>}</span>
+        <span className="inline-flex flex-wrap items-center gap-x-3">{fmtDate(doc.date) || 'n.d.'}<span>{minutesOf([doc])} min read</span><Flags langs={doc.langs} />{doc.origin && <span>{doc.origin}</span>}</span>
       </div>
     )
   const before = (prev || prevBook) && { label: <span data-part="ebook-prevnext article-prevnext">{prev ? 'Previous chapter' : 'Previous on the shelf'}</span>, title: prev ? prev.chapter : prevBook.title, href: (prev || prevBook).href }
@@ -369,6 +376,7 @@ export default function FolioDocument() {
         headings={headings} onHeading={toHeading} through={through} notes={marks.list} onRemoveNote={marks.remove} tags={tags}
         originals={signed === 'out' && book.originals.length ? [{ icon: 'log-in', label: 'Sign in for the originals', onClick: signIn }] : book.originals.map((f, n) => ({ icon: 'file-text', label: f.name ?? f.key.split('/').pop(), onClick: () => setOpen(n) }))}
         more={[
+          READERS.map(({ value, label }) => ({ label, checked: (value === 'ebook') === ebook, run: () => pickReader(value) })),
           [{ label: 'Save to my library', icon: 'bookmark', checked: !!starred?.[book.id], run: save }, { label: 'Copy article link', icon: 'link', run: copyLink }],
           [{ label: 'Print', icon: 'file-text', run: () => navigate(`/print?doc=${doc.collection}/${doc.id}`) }, ...(import.meta.env.DEV ? [{ label: 'Edit', icon: 'edit', run: () => navigate(`/edit/${doc.collection}/${doc.id}`, { state: { edit: true } }) }] : [])],
         ]}>

@@ -10,7 +10,7 @@
 
 - The slot: the three family tokens Right Grotesk held, `--kol-font-family-sans-narrow`, `-sans-compact` and `-sans-tight`. Since kol-theme 0.250.0 they name Special Gothic, with the Tight cut at weight 500, which draws 43% wider than Right Grotesk Tight Medium did (hero line at 100px: 1051 against 734). At his setting, width 75 and weight 400, it is 964.
 - TG Rot (`public/fonts/tg-typefaces/TGRotVF.ttf`, his own typeface, already served): width 64 to 172, weight 100 to 900, named cuts at widths 64 (Condensed), 82 (SemiCondensed), 100, 136 and 172, each in seven weights. It covers every weight Right Grotesk was asked for.
-- Figma, collection `kol-typography`: five modes, `Special Gothic` (first, the default since today), `Inter`, `JetBrains Mono`, `Malromur`, `Right Grotesk` (last). A mode swaps the whole font set: the five `font/sans*` rows, the `font-style/*` and `font-weight/*` rows, and `tracking/*` (only Inter's is not zero). The values are saved in `_local/tmp/002-special-gothic/typography-modes.json`.
+- Figma, collection `kol-typography`: five modes, `Special Gothic` (first, the default since today), `Inter`, `JetBrains Mono`, `Malromur`, `Right Grotesk` (last). A mode swaps the whole font set: the five `font/sans*` rows, the `font-style/*` and `font-weight/*` rows, and `tracking/*` (only Inter's is not zero). The values are saved in `_local/trash/002-special-gothic/typography-modes.json`.
 - Code has no font mode at all: one set of family tokens, and since today an opt-in file that restores Right Grotesk.
 - In the working tree, not published: the Tight face scaled to 70% (`size-adjust`) and the two stepped-down sizes put back. Phase 1.2 replaces it.
 

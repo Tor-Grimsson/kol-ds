@@ -3,10 +3,10 @@
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** organisms
 - **Family:** Editor
-- **Tags:** `family/editor` `used-by/kol-fxr`
-- **Real-world usages found:** 2 across 1 files in 1 apps
-- **Weighted inbound:** 3★ across 1 edges: 1×3★
-- **Used in:** kol-fxr
+- **Tags:** `family/editor` `used-by/kol-foundry` `used-by/kol-fxr`
+- **Real-world usages found:** 3 across 2 files in 2 apps
+- **Weighted inbound:** 6★ across 2 edges: 2×3★
+- **Used in:** kol-foundry, kol-fxr
 - **Drawn by:** DatabaseScreen, which reach kol-chess
 
 ## Who depends on this
@@ -16,6 +16,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | ★ | uses | file |
 |---|---|---|
 | 3 | 2 | `kol-fxr/src/editor/pages/Editor.jsx` |
+| 3 | 1 | `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx` |
 
 ## Import
 
@@ -34,6 +35,12 @@ From `kol-fxr/src/editor/pages/Editor.jsx`:
           {/* the right rail whole, as one floating card (MinimizedUI-fxr) */}
           <RailPillRight>
             <RailTop.Provider value={<RightRailTop zoom play onPreview={openOutputWindow} onExport={() => onWindow('export')} />
+```
+
+From `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx`:
+
+```jsx
+<RailPill name={project.name} onExpand={foldShell} />
 ```
 
 From `kol-fxr/src/editor/pages/Editor.jsx`:

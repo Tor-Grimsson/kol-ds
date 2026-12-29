@@ -21,7 +21,7 @@ related:
 
 | Phase | What was done | Measured |
 |---|---|---|
-| 0.1 | The census of the library's type: fourteen pages, use counts per style, remote styles, Code Connect | `_local/tmp/006-type-styles-census/census.md` |
+| 0.1 | The census of the library's type: fourteen pages, use counts per style, remote styles, Code Connect | `_local/trash/412-figma-work/006-type-styles-census/census.md` |
 | 1.1 | A TG Rot column on Typography, the markdown override cleared, card and float as a section; the sans set follows the font mode in code and Figma | five columns in mode order; 0 missing fonts of 5139 |
 | 2.1 | Text styles in three groups: `font-sets`, `markdown-sets`, `roles` | 386 styles before and after; bound nodes equal on 14 of 14 pages |
 | 2.2 | `kolbox` styles became `roles/ui`; 27 unused styles removed | 0 styles named kolbox; 360 styles |

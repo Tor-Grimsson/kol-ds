@@ -1,6 +1,6 @@
 {
   "name": "@kolkrabbi/kol-database",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "private": false,
   "description": "A database viewer any app hosts",
   "license": "MIT",
@@ -25,7 +25,7 @@
     "@kolkrabbi/kol-component": ">=0.468.0",
     "@kolkrabbi/kol-icons": ">=0.69.0",
     "@kolkrabbi/kol-search": ">=0.6.0",
-    "@kolkrabbi/kol-theme": ">=0.307.0",
+    "@kolkrabbi/kol-theme": ">=0.315.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },

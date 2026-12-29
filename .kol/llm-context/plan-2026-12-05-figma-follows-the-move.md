@@ -19,7 +19,7 @@
 - Run the parity reads the playbook already has: icons code against Iconset, kol-color and kol-design-tokens against the variable collections in all four modes, exported parts against masters.
 - Output one file, `_local/tmp/NNN-figma-follows/gap.json`: per kind, what is in code and not in Figma, what is in Figma and not in code, what differs in value.
 - Acceptance: the file exists and every later phase's count is read from it, not from this plan.
-- **Measured:** `_local/tmp/148-figma-follows/gap.json` written; Editor 197 = 197, Interface 484 against 486, Signal 178 against 120, External 69 = 69; 841 variables compared; 39 audit errors standing.
+- **Measured:** `_local/retired/412-figma-work/148-figma-follows/gap.json` written; Editor 197 = 197, Interface 484 against 486, Signal 178 against 120, External 69 = 69; 841 variables compared; 39 audit errors standing.
 
 ## W2 — Code that shipped today
 
@@ -66,7 +66,7 @@
 - Proposed: a kol-branding Figma file takes the Identity page and the 22 masters, built as a library that uses this one. Until it exists the Identity page stays here, the same way the identity set stays in kol-icons until 2027-01-04.
 - Ruled 2026-12-05 by his go on every part: the file is made now, from this session.
 - Acceptance once ruled: this library holds 0 identity marks and 0 brand masters outside `_trash`; the new file's instances of this library's parts are 0 detached.
-- **Measured:** `❖ kol-branding--library` `W35cKwRtFeOSFgEYciaJCc` made; 99 of 99 identity marks from the SVGs (section 2:106). Nodes cannot cross files, so the brand masters were rebuilt from the code (next line); the old ones stay in `_trash` (3026:29736, 3026:30821). 12 identity instances here wait on `_local/tmp/148-figma-follows/swap-identity.js`.
+- **Measured:** `❖ kol-branding--library` `W35cKwRtFeOSFgEYciaJCc` made; 99 of 99 identity marks from the SVGs (section 2:106). Nodes cannot cross files, so the brand masters were rebuilt from the code (next line); the old ones stay in `_trash` (3026:29736, 3026:30821). 12 identity instances here wait on `_local/retired/412-figma-work/148-figma-follows/swap-identity.js`.
 - **Measured:** kol-branding rebuilt from today's code at 2x: 17 molecules on Molecules 2:87 and 7 of 7 organisms on Organisms 2:88 (DocumentLibrary 28:1884, DocumentView 28:2661, SlideRenderer 19:237, SlideInspector 26:3147, DeckFile 23:1417, DeckSettings 23:1800, DeckEditor/present 21:106); boxes equal the code but for named library misses (TableRow 0.5, Button widths up to 0.8, ViewToggle 2 cells for 3); DocumentFiles and DocumentMarkdown in `_trash` 3077:1206 here; no Sets tile (MoodTile and AssetCard not yet in kol-branding).
 - **Measured:** after his publish of both libraries, `swap-identity.js` ran in kol-ds-ui: 12 of 12 instances now remote kol-branding marks, sizes equal (NavRail 277:527, HubHome 1505:6928, TakeoverMenu 433:11643, PortalFooter 3064:14560, WebsiteNavbar 433:11574); PortalFooter's `mark` default followed the swap to the remote favicon by itself. 0 instances of any of the Identity page's 84 masters outside it and `_trash`. Identity section to `_trash` as `_identity-2026-12-05` (38:102), its 84 masters `_`-prefixed; the empty Identity page 1232:89 was removed by him the same day. Audit whole file: 38 standing errors (Atoms 7, Molecules 26, Organisms 5), `_trash` 224 as before, 0 unlinked, 0 invalid assets. He published kol-ds-ui again the same day: it carries the five masters above and takes the 84 local marks out of the library.
 

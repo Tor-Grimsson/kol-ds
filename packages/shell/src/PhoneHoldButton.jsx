@@ -1,7 +1,6 @@
 import { useRef, useState } from 'react'
 import { Menu } from '@kolkrabbi/kol-component'
 import Icon from '@kolkrabbi/kol-component/utilities/kolboxGlyph'
-import { PHONE_FILLED } from './PhoneTopBar.jsx'
 
 /**
  * PhoneHoldButton: One button for related actions. One button for a list of related actions: a tap runs the first, a hold opens them all. A fill grows
@@ -48,9 +47,9 @@ export default function PhoneHoldButton({ label, icon, rows = [], hold = 450 }) 
           if (e.key === 'ArrowDown') { e.preventDefault(); setOpen(true) }
         }}
         onContextMenu={(e) => e.preventDefault()}
-        className={`relative overflow-hidden ${PHONE_FILLED}`}>
-        <span ref={fill} aria-hidden="true" className="pointer-events-none absolute inset-0 origin-left scale-x-0 bg-(--kol-fg-24)" />
-        {icon && <Icon name={icon} size={20} />}{label}
+        className="kol-btn kol-btn-accent kol-btn-xs shrink-0 select-none">
+        <span aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]"><span ref={fill} className="absolute inset-0 origin-left scale-x-0 bg-(--kol-fg-24)" /></span>
+        <span className="flex items-center gap-2">{icon && <Icon name={icon} size={16} />}{label}</span>
       </button>
       <Menu aria-label={label} anchor={at} open={open} onClose={() => setOpen(false)} onSelect={(row) => row.run?.()} size="lg"
         groups={[rows]} />

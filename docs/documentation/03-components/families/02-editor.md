@@ -347,7 +347,7 @@ A sheet over the whole page.
 
 ## HomePhone
 
-Home on mobile.
+A file app's Home on mobile.
 
 ![[../_assets/families/editor/home-phone--default.png|320]] ![[../_assets/families/editor/home-phone--kolbox.png|320]]
 

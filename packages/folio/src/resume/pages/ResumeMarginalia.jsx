@@ -1,3 +1,4 @@
+import { A4Page } from '@kolkrabbi/kol-component'
 import { useResume } from '../data.jsx'
 import { pick as f } from '../lib/i18n.js'
 import { yearLabel } from '../lib/resume.js'
@@ -26,8 +27,7 @@ export default function ResumeMarginalia({ lang = 'en' }) {
 
   return (
     <>
-    <div className="flow-root min-h-screen bg-[#5b5b60] print:bg-transparent">
-    <main data-theme="light" className="select-text mx-auto my-8 w-[794px] max-w-full min-h-[1123px] bg-surface-primary border border-fg-08 px-14 py-14 print:m-0 print:w-full print:min-h-0 print:border-0">
+    <A4Page as="main" grow margin={56} data-theme="light">
       <header className="pb-6">
         <p className="kol-mono-10 uppercase tracking-wider text-subtle mb-2">{t.cv}</p>
         <div className="flex items-end justify-between gap-7">
@@ -118,8 +118,7 @@ export default function ResumeMarginalia({ lang = 'en' }) {
           ))}
         </div>
       </Row>
-    </main>
-    </div>
+    </A4Page>
     </>
   )
 }

@@ -55,7 +55,7 @@ The typedef is `AccountConnection` in kol-shell's `connection.js`. kol-media-cli
 | Locked: nothing shows until you are in (record, Atlas) | the app redirects to its sign-in page | `SignInPage` |
 | Open: it works signed out, signing in adds to it (media, fxr) | a window over the app | `WindowSignIn` |
 
-Never `modal.prompt` for a password: it is a one-line box with no field type, no password manager and no place for an error. `AppHub`'s library sync still asks with `modal.prompt`; it moves to `WindowSignIn`.
+Never `modal.prompt` for a password: it is a one-line box with no field type, no password manager and no place for an error. `AppClassic`'s library sync still asks with `modal.prompt`; it moves to `WindowSignIn`.
 
 ## The parts
 

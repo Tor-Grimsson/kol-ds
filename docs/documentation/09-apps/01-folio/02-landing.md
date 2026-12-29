@@ -27,7 +27,7 @@ A front page for the library: a headline, a picture and the featured books.
 
 ## Address
 
-`/landing`
+`/landing`, only when the host sets `hero` on `Folio`. It is off by default: the address then opens Home, and no menu leads to it.
 
 ## Regions
 
@@ -41,7 +41,7 @@ The frame's own rules are on [[../../04-compositions/29-chassis|Chassis]].
 
 ## Host
 
-`library`. A document is featured by `featured` in its own data; the rest are the newest, twelve in all. `shelfPictures` is the picture; without it there is none.
+`hero` turns the page on. `library`. A document is featured by `featured` in its own data; the rest are the newest, twelve in all. `shelfPictures` is the picture; without it there is none.
 
 ## Parts
 

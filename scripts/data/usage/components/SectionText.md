@@ -8,7 +8,7 @@
 - **Real-world usages found:** 28 across 21 files in 2 apps
 - **Weighted inbound:** 63★ across 21 edges: 21×3★
 - **Used in:** kol-branding, kol-website
-- **Drawn by:** AppStudio, CatalogFrame, CatalogHome, CatalogLibrary, CatalogPage, DocumentHeader, DocumentIndex, HubDev, PageHero, PageSection, SectionHero, SectionSplit and 4 more, which reach kol-chess, kol-fxr, kol-hq, kol-mirror, kol-monitor
+- **Drawn by:** CatalogFrame, CatalogHome, CatalogLibrary, CatalogPage, DocumentHeader, DocumentIndex, HubDev, PageHero, PageSection, SectionHero, SectionSplit, SettingsScaffold and 3 more, which reach kol-chess, kol-chrome-vcap, kol-foundry, kol-fxr, kol-mirror, kol-monitor
 
 ## Who depends on this
 

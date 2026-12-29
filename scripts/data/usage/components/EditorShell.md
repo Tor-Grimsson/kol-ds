@@ -3,11 +3,11 @@
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** utilities
 - **Family:** Core
-- **Tags:** `family/core` `used-by/kol-chess` `used-by/kol-fxr` `used-by/kol-monitor`
+- **Tags:** `family/core` `used-by/kol-chess` `used-by/kol-foundry` `used-by/kol-fxr` `used-by/kol-monitor`
 - **Origin:** `kol-fxr/src/editor/shell/frame/EditorShell.jsx`
-- **Real-world usages found:** 10 across 10 files in 3 apps
-- **Weighted inbound:** 30★ across 10 edges: 10×3★
-- **Used in:** kol-chess, kol-fxr, kol-monitor
+- **Real-world usages found:** 11 across 11 files in 4 apps
+- **Weighted inbound:** 33★ across 11 edges: 11×3★
+- **Used in:** kol-chess, kol-foundry, kol-fxr, kol-monitor
 - **Drawn by:** DatabaseScreen, DeckScreenChrome, TypeScreenChrome
 
 ## Who depends on this
@@ -19,6 +19,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 3 | 1 | `kol-chess/src/screens/Analysis.jsx` |
 | 3 | 1 | `kol-chess/src/screens/Play.jsx` |
 | 3 | 1 | `kol-chess/src/screens/Stats.jsx` |
+| 3 | 1 | `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx` |
 | 3 | 1 | `kol-fxr/src/editor/compose/CanvasArea.jsx` |
 | 3 | 1 | `kol-fxr/src/editor/pages/Editor.jsx` |
 | 3 | 1 | `kol-fxr/src/editor/pages/Labs.jsx` |
@@ -41,6 +42,14 @@ From `kol-chess/src/screens/Analysis.jsx`:
 <EditorShell docked
       left={left}
       right={<AnalysisRail reviewing={reviewing} onReview={() => setReviewing(true)} onHide={() => showRight(false)} />
+```
+
+From `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx`:
+
+```jsx
+<EditorShell docked left={left} right={right} toolbar={ui.folded || inMotion || view === 'code' ? undefined : inEditor ? edTools : tools} {...(typing && { railKeys: false })}>
+          {content}
+          {ui.folded && <RailPill name={project.name} onExpand={foldShell} />
 ```
 
 From `kol-fxr/src/editor/pages/Editor.jsx`:
@@ -66,12 +75,4 @@ From `kol-chess/src/screens/Play.jsx`:
         <ChessDeskSet settings={boardSettings} top={top} bottom={bottom} cells={CELLS} cell={tab} onCell={setTab}
           panel={panel}
           actions={<Button iconOnly="grid" aria-label="Analysis" onClick={toBoard} />
-```
-
-From `kol-chess/src/screens/Stats.jsx`:
-
-```jsx
-<EditorShell docked left={left}>
-      <PageDocked title="Statistics" data-b-region="stats"
-        actions={<FilterRow facets={false} games={games} filter={filter} onChange={setFilter} exportAs="statistics.pgn" />
 ```

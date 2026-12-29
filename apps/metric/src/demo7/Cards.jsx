@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { IconLoader, KOL_ICON_SET_EXTERNAL_NAMES } from '@kolkrabbi/kol-icons'
 import { IconIdentity, KOL_IDENTITY_NAMES } from '@kolkrabbi/kol-identity'
-import { MenuMore } from '@kolkrabbi/kol-component'
+import { Menu, MenuTrigger, useMobile } from '@kolkrabbi/kol-component'
 import { Card, RankedList, DetailsOverlay, WorldMap, REGION_NAMES as REGIONS } from '@kolkrabbi/kol-dashboards'
 import { umami, report, useAsync, filterParams, countryName, isDevHost, fmtNum, fmtDuration } from './data.js'
 
@@ -137,6 +137,7 @@ export function PagesCard({ period, comparison, filters, total, onFilter }) {
   const [tab, setTab] = useState('path')
   const [by, setBy] = useState('path')
   const details = useDetails()
+  const mobile = useMobile()
   const pageRow = (r) => ({ label: r.x, value: r.y, filter: tab === 'path' ? { key: 'path', op: 'eq', value: r.x } : null })
   const load = async (p) => {
     if (by === 'path') return asRows(await metrics(tab, p, filters), pageRow)
@@ -154,7 +155,7 @@ export function PagesCard({ period, comparison, filters, total, onFilter }) {
       tab={tab}
       onTab={setTab}
       onExpand={() => details.open({ path: 'Top pages', entry: 'Entry pages', exit: 'Exit pages' }[tab], { label: col, cols: EXPANDED[tab] }, () => expanded(tab, period, filters, (r) => ({ label: r.x, value: r.y })))}
-      controls={<MenuMore label="Break down by" minWidth={200} items={[{ heading: 'Break down by' }, ...[{ key: 'path', label: 'Path' }, { key: 'url', label: 'URL' }].map((o) => ({ key: o.key, label: o.label, current: o.key === by, indicator: o.key === by ? 'dot' : undefined, onClick: () => setBy(o.key) }))]} />}
+      controls={<Menu align="end" minWidth={200} offset={8} trigger={({ open, props }) => <MenuTrigger open={open} iconOnly={mobile ? 'more' : true} aria-label="Break down by" {...props} />} items={[{ heading: 'Break down by' }, ...[{ key: 'path', label: 'Path' }, { key: 'url', label: 'URL' }].map((o) => ({ key: o.key, label: o.label, current: o.key === by, indicator: o.key === by ? 'dot' : undefined, onClick: () => setBy(o.key) }))]} />}
     >
       <RankedList rows={ranked(data)} total={total} column={col} valueLabel={val} loading={loading} onPick={pick(onFilter)} />
       {details.el}

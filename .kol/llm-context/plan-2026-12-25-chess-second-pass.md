@@ -1,7 +1,7 @@
 # Plan — chess second pass: the board's room, the games preview, the database's edges
 
 **Raised:** 2026-12-25, his review of the pictures from plan-2026-12-25-chess-board-rail. Points verbatim: at the foot, P1 to P26.
-**Status:** every phase built, 2026-12-26; nothing published. Open: his look.
+**Status:** every phase built, 2026-12-26; published with `plan-2026-12-26-chess-phone-third-pass.md`.
 **Shape:** W › phase › list.
 **Laws carried:** the Chassis law (`docs/documentation/04-compositions/29-chassis.md`): ⌘K is the Chassis search, `[` and `]` are the Chassis rails, Find is an icon in a rail's head and ⌘F. No new part where one exists. A theme is values only. Nothing is deleted, it goes to `_local/retired/`.
 **How a phase closes:** on its measurable acceptance line. The browser look and the gates happen once, when the plan closes; motion on a recording. Pictures are taken in dark only (P24); light keeps working and the gates still cover it. Nothing from this plan or the first run is published until he has looked at this pass.
@@ -132,7 +132,7 @@ The viewer was built in a command-line look. That look is for a terminal product
 ### 4.2 — The rook's and bishop's inner lines — ✅ built 2026-12-26
 
 - The rook's inner line and the bishop's cross are redrawn at the outline's weight.
-- Acceptance: `_local/tmp/514-chess-read-run/measure.py` reads 2.9 to 3.1 on every white line.
+- Acceptance: `_local/trash/514-chess-read-run/measure.py` reads 2.9 to 3.1 on every white line.
 
 ## W7 — The written pages are docs (P21)
 

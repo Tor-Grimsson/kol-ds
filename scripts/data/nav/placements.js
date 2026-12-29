@@ -30,8 +30,8 @@ export const FRAMES = [
     evidence: ['SiteHero', 'CategoryPage', 'SectionText', 'PageSection', 'DocumentIndex', 'Notes', 'MediaLibrary'],
   }),
   frame({
-    id: 'app', doc: '16-app-anatomy', name: 'AppShell', pkg: '@kolkrabbi/kol-shell',
-    shape: 'the app rail, the tool frame; AppHub and AppStudio are its page sets',
+    id: 'app', doc: '16-app-anatomy', name: 'AppClassic', pkg: '@kolkrabbi/kol-shell',
+    shape: 'the app rail, the tool frame; its steps With pages and With studio are its page sets',
     runs: 'media, metric, layouts (the studio, media and notes hubs)',
     groups: [
       { id: 'hub', label: 'Hub', pages: ['HubSettings', 'HubDev'] },
@@ -98,13 +98,15 @@ export const PAGE_INFO = {
 }
 
 export const NOT_A_PAGE = {
+  DocsSite: "a docs site whole, with its own top bar and rail, and so a frame of its own (apps/docs, kol-fxr's docs)",
   AppLanding: "an app's signed-out page, drawn before the app is loaded and so outside every frame (kol-fxr's landing)",
   SignInPage: "a locked app's sign-in page, drawn before the app opens and so outside every frame",
   MarkdownBody: "a page's text alone, no head or contents; the app's own page sits around it (folio's reader)",
   DocumentHeader: "a document page's header. It sits on top of MarkdownPage / DocumentIndex, not a page itself",
   ShellLayout: 'a frame (ShellLayout), the page list is under it',
-  AppHub: 'a page set of AppShell (Hub), not a page',
-  AppStudio: 'a page set of AppShell (Studio), not a page',
+  AppClassic: 'a frame (AppClassic), the page list is under it',
+  AppHub: 'the old name of AppClassic step="pages", not a page',
+  AppStudio: 'the old name of AppClassic step="studio", not a page',
   ModuleFrame: 'a hardware panel part, sits on a rack, not in a frame',
   RackCase: 'the rack itself, a part a tool page lays out, not a page',
   ModuleLayout: 'a module face\'s rows, a part a module lays out, not a page',

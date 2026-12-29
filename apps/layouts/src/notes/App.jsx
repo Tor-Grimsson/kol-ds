@@ -1,5 +1,5 @@
 import { ModalProvider } from '@kolkrabbi/kol-component/molecules/Modal'
-import { AppHub } from '@kolkrabbi/kol-shell'
+import { AppClassic } from '@kolkrabbi/kol-shell'
 import { Notes, NEW_NOTE } from '@kolkrabbi/kol-notes'
 import logomark from '@kolkrabbi/kol-identity/svg/kolkrabbi/kolkrabbi-logomark.svg?url'
 import { createFixtureClient } from 'media-fixture'
@@ -26,13 +26,14 @@ function App() {
   const onOpenChange = (s) => navigate(s === NEW_NOTE ? '/' : s ? `/notes/${encodeURIComponent(s)}` : '/notes')
 
   return (
-    <AppHub
+    <AppClassic
+      step="pages"
       app={{ name: 'Notes', logomark }}
       items={ITEMS}
       currentPath={path.startsWith('/notes') ? '/notes' : '/'}
       onNavigate={navigate}
     >
       <Notes {...notes.props} open={open} onOpenChange={onOpenChange} />
-    </AppHub>
+    </AppClassic>
   )
 }

@@ -5,6 +5,7 @@ import Toggle from '../atoms/Toggle.jsx'
 import Input, { useFieldCommit } from '../atoms/Input.jsx'
 import FieldPair from './FieldPair.jsx'
 import InputGroup from './InputGroup.jsx'
+import { useOneMenu } from './Menu.jsx'
 import { usePopover, PopoverPanel, Tooltip } from '../utilities/Popover.jsx'
 
 /**
@@ -126,6 +127,7 @@ function ColorInputRowDefault({
 
   const [open, setOpen] = useState(false)
   const popover = usePopover({ open, onOpenChange: setOpen, placement: 'bottom-start', offset: 4 })
+  useOneMenu(open, () => setOpen(false))
 
   const chip = (swatchSize) => (
     <Swatch
@@ -268,7 +270,7 @@ function ColorInputRowDefault({
           popover={popover}
           panel={false}
           focus={false}
-          className="bg-surface-secondary border border-ui-line rounded p-2 flex flex-col gap-2 shadow-[var(--kol-menu-shadow)]"
+          className="kol-menu-panel flex flex-col gap-2"
           style={{ minWidth: 200 }}
         >
           {hasRefs && (

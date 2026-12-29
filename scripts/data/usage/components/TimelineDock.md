@@ -28,13 +28,6 @@ import { TimelineDock } from '@kolkrabbi/kol-component'
 
 ## Real usage
 
-From `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx`:
-
-```jsx
-<TimelineDock className="!border-0 !bg-transparent !px-0" tracks={tracks} t={t} onSeek={setT}
-            onChange={(id, keys) => setMotion((m) => ({ ...m, tracks: m.tracks.map((x) => (x.id === id ? { ...x, keys } : x)) }))} />
-```
-
 From `kol-fxr/src/editor/pages/Editor.jsx`:
 
 ```jsx
@@ -45,6 +38,12 @@ From `kol-fxr/src/editor/pages/Editor.jsx`:
         playing={c.playing}
         loop={loop}
         onSeek={(s) =>
+```
+
+From `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx`:
+
+```jsx
+<TimelineDock tracks={tracks} t={t} onSeek={setT} onChange={(id, keys) => setMotion((m) => ({ ...m, tracks: m.tracks.map((x) => (x.id === id ? { ...x, keys } : x)) }))} />
 ```
 
 From `kol-fxr/src/editor/pages/Morph.jsx`:

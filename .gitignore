@@ -21,3 +21,7 @@ out/
 .vercel
 _screenshots/
 _local/
+
+# vcap: the options page the extension loads is built, as is the zip the page offers
+apps/vcap/extension/options/
+public/vcap/vcap-*.zip

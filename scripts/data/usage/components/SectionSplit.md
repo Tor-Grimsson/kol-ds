@@ -8,7 +8,7 @@
 - **Real-world usages found:** 2 across 2 files in 1 apps
 - **Weighted inbound:** 6★ across 2 edges: 2×3★
 - **Used in:** kol-website
-- **Drawn by:** AppLanding, DemoBar, which reach kol-fxr
+- **Drawn by:** AppLanding, DemoBar, which reach kol-chrome-vcap, kol-fxr
 
 ## Who depends on this
 

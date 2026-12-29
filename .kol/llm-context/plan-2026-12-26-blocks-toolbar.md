@@ -1,7 +1,7 @@
 # Plan — the Blocks toolbar
 
 **Raised:** 2026-12-25, his review of the showcase's Blocks page against shadcn's. Point verbatim: at the foot.
-**Status:** DRAFT. Nothing built. Runs after plan-2026-12-25-chess-second-pass.
+**Status:** SUPERSEDED 2026-12-29. Never built as written. P53 of the second round built the preview row, the handle and Code as a tree (`plan-2026-12-29-after-his-look.md`).
 **Shape:** W › phase › list.
 **Laws carried:** no new part where one exists; the showcase's own parts and the design system's controls.
 **How a phase closes:** on its measurable acceptance line. The browser look and the gates happen once, when the plan closes.

@@ -3,7 +3,7 @@ title: Shell system
 type: reference
 status: canonical
 created: 2026-08-14
-updated: 2026-12-28
+updated: 2026-12-29
 description: The application shell and its page scaffolds
 aliases:
   - shell
@@ -29,10 +29,10 @@ related:
 
 # Shell system: `@kolkrabbi/kol-shell`
 
-This page is about the package and its AppShell frame: one nav rail and a page. The frame with a Home, a switcher and two rails is the [[29-chassis|Chassis]].
+This page is about the package and Classic, its app frame (`AppClassic`, `step` `frame`, `pages` or `studio`; `AppShell`, `AppHub` and `AppStudio` are the old names of the three): one nav rail and a page. The frame with a Home, a switcher and two rails is the [[29-chassis|Chassis]].
 
 The **application** shell set: the rail (a collapsed kol-framework `SideNav`
-since 0.13.0), the AppShell layout root, and the page scaffolds an app is
+since 0.13.0), the AppClassic layout root, and the page scaffolds an app is
 built from. Lifted 2026-08-14 from the
 hand-copied twins in kol-monitor ("Monitor") and kol-mirror ("Hall of
 Mirrors"), whose copies had already drifted (shared dead import, shared
@@ -44,7 +44,7 @@ two different ways, twice-maintained shortcut lists disagreeing in both).
 in that container"*). This **reverses** the 2026-08-28 morning ruling that made
 it a collapsed kol-framework `SideNav` (shell 0.13.0–0.15.0): on the rail that
 replaced it the user's shape was *"impossible"* to reach. `NavRail` is one fixed
-div, every child a direct child of it, and `AppShell` offsets the content by
+div, every child a direct child of it, and `AppClassic` offsets the content by
 `margin-left: var(--kol-shell-rail-width)`, the one live variable the rail
 writes. **`kol-framework.css` is no longer required by the shell.**
 
@@ -62,7 +62,7 @@ clipped in a narrow strip; at 160 and up the rows are labelled and `railOpen` is
 (`kol-rail-open` in local storage); a dragged width is not. A button at the rail's head does
 what the pill's click does. Every row is `NavRow size="md"`: 32 high, a 16 icon on the folded
 rail's centre line, the word in sentence case, the whole row lit. The icon column never moves, and the
-content column follows the same variable. **The rail has three presets** (2026-10-24, `NavRail preset`): `app` the studio rail described here, `site` the brand rail (brand.kolkrabbi.io), `workshop` the workshop rail (ui.kolkrabbi.io, kol-workshop's ShellRail registered under the name). `AppShell rail` names one and passes nothing else about the rail. **Sections, two word pairs** (2026-10-23, against fxr's labs rail; the words ruled 2026-10-24): an item with `sub` is a section. A section **expands** (`sections="expand"`) (a `NavGroup`: its rows open under it in place, 28 high along a 1px line, starting on its name) and **collapses**. A section **enters** (`sections="enter"`, the `app` preset's), its rows replace the list under a Back row, and **exits** on Back. One rule decides which: a section whose rows hold sections of their own enters; a section whose rows are leaves expands. Chrome enters, Labs enters, Effects expands. The 12px-glyph, oq-64 L2 row of 2026-08 is retired. Nothing auto-expands. A sub row with no `icon` renders label-only on the label column.
+content column follows the same variable. **The rail has three presets** (2026-10-24, `NavRail preset`): `app` the studio rail described here, `site` the brand rail (brand.kolkrabbi.io), `workshop` the workshop rail (ui.kolkrabbi.io, kol-workshop's ShellRail registered under the name). `AppClassic rail` names one and passes nothing else about the rail. **Sections, two word pairs** (2026-10-23, against fxr's labs rail; the words ruled 2026-10-24): an item with `sub` is a section. A section **expands** (`sections="expand"`) (a `NavGroup`: its rows open under it in place, 28 high along a 1px line, starting on its name) and **collapses**. A section **enters** (`sections="enter"`, the `app` preset's), its rows replace the list under a Back row, and **exits** on Back. One rule decides which: a section whose rows hold sections of their own enters; a section whose rows are leaves expands. Chrome enters, Labs enters, Effects expands. The 12px-glyph, oq-64 L2 row of 2026-08 is retired. Nothing auto-expands. A sub row with no `icon` renders label-only on the label column.
 
 `settings` and `themeToggle` left with the SideNav rail: Settings is a
 `bottomItems` step whose open/close is the consumer's `onNavigate`, and the
@@ -70,7 +70,7 @@ theme toggle lives on the settings page.
 
 ```js
 import {
-  AppShell, NavRail, useNavHidden,
+  AppClassic, NavRail, useNavHidden,
   PageShell, PageBleed,
   ContentFilters, TabStrip, GridCard,
   SettingsScaffold, LabeledControlSection, LabelRow,
@@ -80,11 +80,11 @@ import {
 
 ## Contracts
 
-**The rail's list fades at its foot (kol-shell 0.61.0, 2026-10-02).** `NavRail`'s rows sit in their own scroll region between the mark and the pinned bottom rows; a list longer than the window scrolls and runs out under a 3rem fade, the workshop rail's mask, instead of being cut by the edge. `fade` (default `true`) on `NavRail`, `railFade` on `AppShell`; `false` draws the list plain.
+**The rail's list fades at its foot (kol-shell 0.61.0, 2026-10-02).** `NavRail`'s rows sit in their own scroll region between the mark and the pinned bottom rows; a list longer than the window scrolls and runs out under a 3rem fade, the workshop rail's mask, instead of being cut by the edge. `fade` (default `true`) on `NavRail`, `railFade` on `AppClassic`; `false` draws the list plain.
 
 **`NavRail` lives in kol-component (2026-10-22, the one nav rail).** `NavRail`, `Logomark` (now `VectorLoader`; the old name dropped in kol-shell 0.143.0) and `RailSlotProvider` / `useRailSlot` moved out of kol-shell, which re-exports all of them: every import from `@kolkrabbi/kol-shell` keeps working. `NavRail variant="site"` is the site sidebar that was kol-framework's `SideNav`, carried class-for-class; `SideNav` is now that variant under its old name, on the retirement ledger, with react-router and the ThemeToggle wired in. A site needs no kol-shell for its sidebar: the `PageHeader` precedent.
 
-**What the `app` rail holds (2026-12-28).** Props of `NavRail preset="app"`; `AppShell` and `AppHub` take the first three and pass them on.
+**What the `app` rail holds (2026-12-28).** Props of `NavRail preset="app"`; `AppClassic` takes the first three and passes them on.
 
 | Prop | Shape | What it draws |
 |---|---|---|
@@ -99,7 +99,7 @@ A row lights by its `path` against `currentPath`; an app with no routes gives an
 
 | Choice | Prop | Default | Opt-in |
 |---|---|---|---|
-| A section expands in place or enters under a Back row | `sections` on `NavRail` (`expand`, `enter`), the `app` preset's is `enter`; `railSections` on `AppShell` overrides | the rule: rows that hold sections enter, leaf rows expand |
+| A section expands in place or enters under a Back row | `sections` on `NavRail` (`expand`, `enter`), the `app` preset's is `enter`; `railSections` on `AppClassic` overrides | the rule: rows that hold sections enter, leaf rows expand |
 | A section is also a page: a **folder note** | `to` on the section item | no `to`: the row only folds or enters | `to`: icon and label open the page, the chevron alone folds or enters (`RailSection`'s `to` split in kol-workshop) |
 
 **Active icon is ink (kol-theme, 2026-10-22).** The site rail's active row icon is `var(--kol-sidenav-active-icon, var(--kol-surface-on-primary))`, no accent. A repo that wants a colour sets `--kol-sidenav-active-icon` on `:root`; nothing else needs overriding.
@@ -138,7 +138,7 @@ A row lights by its `path` against `currentPath`; an app with no routes gives an
   whole-page dot grid; the masthead is `PageHeader level="app"` with both editable fields on `SECTION_TEXT_LEVELS.app`'s
   title and lede classes (2026-10-23), the same header as Library's; a `ZoomBar` at the foot (kol-component 0.464.0) with the consumer's `caseActions` and `caseLink`. The case
   model, Add row and Set HP (`caseControls`), the parts and the workbench stay the consumer's; a consumer with its own
-  viewport on `CanvasStudio` renders it through `canvas({ gridRef, view, onViewChange })`. `AppStudio`'s `create`
+  viewport on `CanvasStudio` renders it through `canvas({ gridRef, view, onViewChange })`. The `studio` step's `create`
   slot takes it as children with `shell: false`.
 - **`CatalogGrid`** (shell ≥0.77.0, studio-hub review 2 § 3.1): the catalog grid lifted out of `CatalogPage`, the
   measured track count (up to 6, never under 160, gap 24, `--kol-catalog-n` on the grid and reported through
@@ -187,7 +187,7 @@ A row lights by its `path` against `currentPath`; an app with no routes gives an
   `PageSection` pages beside it.
 - **Shortcuts single-source:** one consumer array feeds both
   `CommandOverlay mode="shortcuts"` (the keys window) and the settings page's `LabelRow` map.
-- **`AppShell navKeys`** (shell ≥0.12.0, user ruling 2026-08-28): Option+1…9
+- **`AppClassic navKeys`** (shell ≥0.12.0, user ruling 2026-08-28): Option+1…9
   navigates to the rail's nth **row** through `onNavigate`, never while typing,
   Option not Command (⌘1–9 is the browser's), matched on `e.code`. With a
   `logomark` that is the mark (`/`) then the items, the order on screen; without
@@ -224,7 +224,7 @@ A row lights by its `path` against `currentPath`; an app with no routes gives an
 - **`useNavHidden`**: load-bearing seam: full-bleed routes (monitor's rack,
   mirror's studio) hide the rail at runtime and render their own nav header.
 - **The page background steps up from a primary back (ShellPageWash, user
-  ruling 2026-08-27: shell ≥0.11.0):** `AppShell`'s content wrapper paints
+  ruling 2026-08-27: shell ≥0.11.0):** `AppClassic`'s content wrapper paints
   `surface-primary` always, the back of the back, in every app, and takes
   `pageWash` (a CSS color, e.g. `'var(--kol-fg-12)'`, default none), set as
   `--kol-shell-page-wash` on that wrapper; `PageShell` paints
@@ -235,7 +235,7 @@ A row lights by its `path` against `currentPath`; an app with no routes gives an
   the lightness up and keeps it. Unset renders exactly as before. A prop rather
   than a token each app binds, because fxr's stylesheet is imports-only by rule.
   **One owner per pixel (2026-09-03):** the variable means what is LEFT to
-  paint. `AppShell` hands the wash down and `PageShell` paints it; kol-framework's
+  paint. `AppClassic` hands the wash down and `PageShell` paints it; kol-framework's
   `SiteLayout` paints it on its own plane and hands down `transparent`, so a
   `PageShell` inside that frame paints nothing over it: both painting made
   `fg-02` render as two 0.02 layers on olina's /slide-deck. It is not
@@ -249,7 +249,7 @@ they sit in are [[16-app-anatomy|the app anatomy]]'s.
 
 An app in the Chassis: [[../10-products/02-chassis/04-phone|Chassis on mobile]]. Mobile is under 768 and an upright tablet; one rule asks it, `useMobile()` and the `mobile:` and `desk:` variants.
 
-**The phone.** `AppShell touch` is the touch policy, and under `drawerBelow` (768) four of its
+**The phone.** `AppClassic touch` is the touch policy, and under `drawerBelow` (768) four of its
 values take the rail off the screen:
 
 | `touch` | under 768 | for |
@@ -259,7 +259,7 @@ values take the rail off the screen:
 | `drawer` | the rail off-canvas behind a hamburger, in over a scrim | an app whose rail carries a tool's own rows: the editor's labs categories ride it |
 | `shell` (default), `bare`, `overlay` | the rail regardless, no shell on a coarse pointer, the touch-device notice | older consumers, unchanged |
 
-**The phone bar is one part** (kol-shell 0.179.0, 2026-12-25, plan-2026-12-25-held-masters): `PhoneNav` has one look. `AppFloatNav` and its dock, panel, transport and bar without labels are gone, with `navVariant`, `floats` and `moreItems` on AppShell ([[../../operations/01-release/04-retirements|retirements]]). `phoneNav.sheetItems` are the rows after the first four, and `barActions` come last. **A signed-out Home** (`home.signedOut`, or `home.stage` with no files) is `HubLanding` (0.180.0; `HubHome` drew it before) and has no catalog: the page box pinned to the screen (`fixed`, from the rail's edge, iOS sizes `dvh` short in a home-screen app, kol-shell 0.99.2), the `stage` full-bleed behind, the mark top-left alone, the round + with New, Walkthrough and Sign in (always the inverted round button), `home.chromes` in `PhoneNav` on a phone, where More lists the rail, and nothing in their place on a desk; frames A2, B2 of fxr's plan 44. On a desk the mark and the + sit on one 64 gutter (2026-10-29). **The rail starts hidden while signed out** (`AppShell railHidden`, `home.railHidden` on the Hub, 2026-10-29): hidden on first paint and on route entry, `⇧\` still shows it (the rail keys, [[17-rail-and-overlay|rail and overlay]]), signing in returns it. **Sign in over Home** (`signIn.form` on the Hub, AccountForm's data, 2026-10-30): signed out, every Sign in opens a 672 `surface-primary` column sliding in from the left on a desk, the mark stays above it, the rest of Home turns `surface-secondary`, the stage stays full-bleed under it, never resized, and slides half the column right so the growth's centre sits in the grey that is left (kol-fxr SignedOutStageStill, 2026-10-30), the + stays, and a floating box centred at the 16 gutter on a phone. The + shows on the phone too, top-right on the mark's line (16 / 24); the signed-out menus are style B (`FloatingStyle`).
+**The phone bar is one part** (kol-shell 0.179.0, 2026-12-25, plan-2026-12-25-held-masters): `PhoneNav` has one look. `AppFloatNav` and its dock, panel, transport and bar without labels are gone, with `navVariant`, `floats` and `moreItems` on AppClassic ([[../../operations/01-release/04-retirements|retirements]]). `phoneNav.sheetItems` are the rows after the first four, and `barActions` come last. **A signed-out Home** (`home.signedOut`, or `home.stage` with no files) is `HubLanding` (0.180.0; `HubHome` drew it before) and has no catalog: the page box pinned to the screen (`fixed`, from the rail's edge, iOS sizes `dvh` short in a home-screen app, kol-shell 0.99.2), the `stage` full-bleed behind, the mark top-left alone, the round + with New, Walkthrough and Sign in (always the inverted round button), `home.chromes` in `PhoneNav` on a phone, where More lists the rail, and nothing in their place on a desk; frames A2, B2 of fxr's plan 44. On a desk the mark and the + sit on one 64 gutter (2026-10-29). **The rail starts hidden while signed out** (`AppClassic railHidden`, `home.railHidden` on the Hub, 2026-10-29): hidden on first paint and on route entry, `⇧\` still shows it (the rail keys, [[17-rail-and-overlay|rail and overlay]]), signing in returns it. **Sign in over Home** (`signIn.form` on the Hub, AccountForm's data, 2026-10-30): signed out, every Sign in opens a 672 `surface-primary` column sliding in from the left on a desk, the mark stays above it, the rest of Home turns `surface-secondary`, the stage stays full-bleed under it, never resized, and slides half the column right so the growth's centre sits in the grey that is left (kol-fxr SignedOutStageStill, 2026-10-30), the + stays, and a floating box centred at the 16 gutter on a phone. The + shows on the phone too, top-right on the mark's line (16 / 24); the signed-out menus are style B (`FloatingStyle`).
 
 **Round 3's float, in the code** (W16, accepted 2026-10-31: *"accept the style, both glass styles"*). It was drawn on `AppFloatNav`, which left in kol-shell 0.179.0. `AccountForm` has no box of its own since 0.180.0; `HubLanding` draws it on `kol-overlay-surface`, 340 wide, 20 in, 8 between rows. A glass is kol-theme's `.kol-float-glass-*` (tokens `--kol-glass-dark-*`, `--kol-glass-light-*`), no hairline: its rim is the edge; glass-dark stamps `.dark`, so what sits on it takes dark-theme ink in either theme; reduced transparency falls back to solid. Touch sizes ride `pointer: coarse`.
 
@@ -276,17 +276,17 @@ No app fixes its own phone nav: the hamburger over a masthead's controls (media-
 that made this the Shell's job. `barItems` overrides what the bar lists; `shell` lives in
 `apps/shell` with ten placeholder pages, so More is always exercised.
 
-**The masthead.** `AppShell masthead`: `display` (the display voice, no description: MEDIA,
+**The masthead.** `AppClassic masthead`: `display` (the display voice, no description: MEDIA,
 CURVES) or `mono` (the mono title with its description), is the app's ONE header voice, read from
 context by every page inside: `PageHeader`, the Hub's Home and Settings, `CatalogPage`, a tool's
 own title. **No default** (the user, revising D3): unset, every page renders as its own props say,
 so a bump moves nobody's headers, fxr, mirror, monitor stay mono. A Catalog with no Shell takes
 `header.masthead` itself. A page that overrides the app's voice is the thing the render gate is
 for. **Superseded for `PageHeader` 2026-10-18** (kol-component 0.276.0): it ignores the masthead and
-renders the one Round 11 header; `CatalogPage`, the Hub's pages, Settings, Dev and AppStudio's create page
+renders the one Round 11 header; `CatalogPage`, the Hub's pages, Settings, Dev and the `studio` step's create page
 default to its `app` level (display-01 at 46 / 60, kol-shell 0.72.0, kol-component 0.279.0).
 
-**The Hub is opt-in, page by page.** `AppHub` = the Shell + the standard pages around a tool:
+**The Hub is opt-in, page by page.** `AppClassic step="pages"` = the Shell + the standard pages around a tool:
 
 | page | prop | without it |
 |---|---|---|
@@ -336,7 +336,7 @@ variant="kolbox"` from Menu's own `items`; Folio's words, `menus` and `children`
 
 **Off float, 2026-12-13** (kol-shell 0.160.0, plan-2026-12-13-component-families 6.1): `TopControlsBar`, `RailFlyout` and `PeriodNav` are bars on the secondary surface with the line at radius 4, and `FooterStrip` is `kol-mono-12`; `surface` does nothing on these. DocumentCapsule's default look is a bar too, radius 4 with its menu card on the same surface (kol-shell 0.161.0, 6.7); FloatActionMenu keeps the float look, the round inverted button.
 
-**The float chrome** (float left 2026-11-27: `FloatLayout` and every `variant="float"` look are gone, the parts below render their default; `AppFloatNav` left in kol-shell 0.179.0, its transport is `Transport`; kol-shell 0.101.0, float-everything W5, W9, 2026-11-04, the gap map's rows 63–81 and 129–144 in kol-float--style). The editor's and the workspace's chrome on the float tokens, each boxed part on its `surface` (`solid` default, `glass-dark`, `glass-light`, kol-theme's `.kol-float-*`), every control on it a kol-component float Button: nothing forked, the sheet is the only new chrome. The editor: `ToolRail` (52 capsule, 40 slots, the armed tool lit `--kol-fg-16`, each named beside it by the float Tooltip with its key), `PropertyRail` (the 272 inspector: header + ⇥, chip tabs, the selected object, sections of two-up Input float, MenuDropdown, Slider float, Switch float), `AppFloatNav variant="transport" timecode` (`Timecode` inside the pill after the slots, TabsRow's `trailing`, kol-shell 0.101.1 on kol-component 0.335.0; the slots keep their places, the pill grows rightward), `DocumentCapsule` (←; name ▾, a `MenuTrigger variant="float"`, clear at rest, lit while open, its float menu; the status, with `statusIcon`, `check` + Saved, drawn as an Icon, never a text ✓), `GlobalActions` (undo, redo, Export, account), `ZoomReadout`, `SceneBreadcrumb`, `CanvasHint`, `SelectionMeasure` (the handles, the label, the size cap, optional since 0.102.1: no `width`/`height`, handles alone). The workspace: `TopControlsBar` (one 64 bar: document, tabs, search, `PanelsRestore`, the action), `ReaderBar` + `ProgressDock` (the reader's top and foot). The rail: `RailTrigger` (the hidden state, a 44 float button and the breadcrumb; a press opens the whole nav as a float card, the More sheet's rows), `RailFlyout` (a section's children beside a 72 rail, 34 rows on `--kol-float-list-r` with counts; `anchor` hangs it off a row), `RailDisplayControls` (ThemeToggle over Collapse, Hide), `AccountFooter`, `StatusStrip`, `Breadcrumb`, `FooterStrip`, `PeriodNav`, `DataStatus`. Today's shell is untouched: the float is opt-in, part by part. **FloatLayout** (kol-shell 0.102.0, float-views W1.1) is the float's page frame, assembled from these parts: the float NavRail in three states (`expanded` 280, `collapsed` 72 with RailFlyout on hover, `hidden` 0 with RailTrigger), the TopControlsBar, the content and one `inspector` slot; PanelsRestore shows exactly while the nav or the inspector is hidden and restores it as it was. `defaultExpanded` (0.102.1) opens nav sections at mount. **0.103.0 (float-operational W1, W4.2):** `bottom` is a bottom Rail under the content AND the inspector (24 below, its own height; record float's filter capsule + Task index dock, 9:14340), `eyebrow` a line in the 40 under the bar that takes no height (WORKSPACE / TASKS); `AppFloatNav variant="transport" inline` is the desktop capsule (9:8791: 48 tall, float Buttons 36 four apart, the Timecode inside; the phone pill below md); PropertyRail's tabs are TabsRow float `xs` (26), the `tab` value the lit chip. `apps/float` runs on it. **0.104.0 (float-figma-review W3.5):** `GlobalActions` draws redo with kol-icons `redo`, the mirror of `undo`; `SelectionMeasure` draws its 1px outline on oq-64 with the handles centred on it (eight 6 with a size cap, four 4 without). **0.105.0 (RailShortcutsAllFrames, FloatRailOverlayShadowRestore):** the rail keys (`\` expand ↔ collapse, `⇧\` hide ↔ show) on AppShell, FloatLayout and kol-framework's SiteLayout through one prop, `railKeys` (`railToggleKey` the alias for `hide`; the Hub lists them as Rail); `FloatLayout railMode="overlay"` floats the nav over the content at the 24 inset so expand, collapse and hide never move the page (`push`, the default, as before); RailTrigger's card ends on a **Show navigation** row (`onRestore`) that brings the rail back as it was; the float NavRail wears `--kol-shadow-float` at 280 and 72. **0.109.0 (plan-2026-11-05-float-editor W1):** `MenuBar` (the app's menu bar inside the browser, above the app (his Section 5): the app's name, `menus` and `end` as data on kol-component's `Menu` parts, ← / → between open menus, Esc closes; `ToolRail more`) a 36 ⋮ circle 16 under the rail opening a float list beside it (Hand, Zoom, Fill / stroke, Reset colours); ToolRail's slots, GlobalActions' undo, redo and DocumentCapsule's ← at full ink (oq-96, his frame; the ghost's oq-48 read as disabled); `Breadcrumb` in the hint role, the root crumb at the emphasis ink and the rest oq-48 (his "FXR / Editor / Still in motion"). **0.110.0 (plan-2026-11-05-float-editor W2):** MenuBar's triggers are 26 line boxes (leading 26: a 13 line box in a 26 pill started on a half pixel and the labels rode high; cap centre on the pill centre in Chromium and Firefox); `ToolRail orientation="horizontal"` is the phone's tool row (names above); DocumentCapsule's ▾ opens its `menuItems` again (an `onClick={undefined}` had wiped the popover's press). **0.111.0 (plan-2026-11-05-float-editor W2b):** `MenuBar variant="capsule"`, his phone menu capsule (frame 06, 19:9544): the menus on a float sheet, caps triggers in the float label role with a 10 chevron; the bar's keys and lists unchanged. **0.112.0 (plan-2026-11-05-float-editor W7.6):** PropertyRail carries a tool Rail (`onExpand` (the ↗ to the tool's expanded form), `collapsible` sections (chevron, title, `meta`), `labeled` rows (a 110 label column, the control right) and `subhead` rows, a `footer`, and `density="compact"` (8 between rows, 24 before a section)) the design editor's generator Rails. **0.121.0 (plan-2026-11-12-float-system W2):** PropertyRail is a module of the float spec (out since 2026-11-27): `wide` the 352 module (`--kol-float-module-w-wide`), the inspector `--kol-float-module-w` by default; every labelled row is kol-component's `LabeledControl variant="float"`, the Slider float bare under it. **0.123.0 (W4.1):** the sheet, header, fold and folded pill are kol-component's `RailFloat` (re-exported here), the one shell NavRail float and ReadingContents draw on too; the body scrolls under the header. **0.125.0 (plan-2026-11-12-float-rails-figma W8.1 and W10.1):** the selected object's line is kol-component's `LayerRow variant="head"`; every section, collapsible ones included, and every `subhead` with the rows under it is a float `LabeledControlSection`; `RailHeader` is re-exported beside `RailFloat`.
+**The float chrome** (float left 2026-11-27: `FloatLayout` and every `variant="float"` look are gone, the parts below render their default; `AppFloatNav` left in kol-shell 0.179.0, its transport is `Transport`; kol-shell 0.101.0, float-everything W5, W9, 2026-11-04, the gap map's rows 63–81 and 129–144 in kol-float--style). The editor's and the workspace's chrome on the float tokens, each boxed part on its `surface` (`solid` default, `glass-dark`, `glass-light`, kol-theme's `.kol-float-*`), every control on it a kol-component float Button: nothing forked, the sheet is the only new chrome. The editor: `ToolRail` (52 capsule, 40 slots, the armed tool lit `--kol-fg-16`, each named beside it by the float Tooltip with its key), `PropertyRail` (the 272 inspector: header + ⇥, chip tabs, the selected object, sections of two-up Input float, MenuDropdown, Slider float, Switch float), `AppFloatNav variant="transport" timecode` (`Timecode` inside the pill after the slots, TabsRow's `trailing`, kol-shell 0.101.1 on kol-component 0.335.0; the slots keep their places, the pill grows rightward), `DocumentCapsule` (←; name ▾, a `MenuTrigger variant="float"`, clear at rest, lit while open, its float menu; the status, with `statusIcon`, `check` + Saved, drawn as an Icon, never a text ✓), `GlobalActions` (undo, redo, Export, account), `ZoomReadout`, `SceneBreadcrumb`, `CanvasHint`, `SelectionMeasure` (the handles, the label, the size cap, optional since 0.102.1: no `width`/`height`, handles alone). The workspace: `TopControlsBar` (one 64 bar: document, tabs, search, `PanelsRestore`, the action), `ReaderBar` + `ProgressDock` (the reader's top and foot). The rail: `RailTrigger` (the hidden state, a 44 float button and the breadcrumb; a press opens the whole nav as a float card, the More sheet's rows), `RailFlyout` (a section's children beside a 72 rail, 34 rows on `--kol-float-list-r` with counts; `anchor` hangs it off a row), `RailDisplayControls` (ThemeToggle over Collapse, Hide), `AccountFooter`, `StatusStrip`, `Breadcrumb`, `FooterStrip`, `PeriodNav`, `DataStatus`. Today's shell is untouched: the float is opt-in, part by part. **FloatLayout** (kol-shell 0.102.0, float-views W1.1) is the float's page frame, assembled from these parts: the float NavRail in three states (`expanded` 280, `collapsed` 72 with RailFlyout on hover, `hidden` 0 with RailTrigger), the TopControlsBar, the content and one `inspector` slot; PanelsRestore shows exactly while the nav or the inspector is hidden and restores it as it was. `defaultExpanded` (0.102.1) opens nav sections at mount. **0.103.0 (float-operational W1, W4.2):** `bottom` is a bottom Rail under the content AND the inspector (24 below, its own height; record float's filter capsule + Task index dock, 9:14340), `eyebrow` a line in the 40 under the bar that takes no height (WORKSPACE / TASKS); `AppFloatNav variant="transport" inline` is the desktop capsule (9:8791: 48 tall, float Buttons 36 four apart, the Timecode inside; the phone pill below md); PropertyRail's tabs are TabsRow float `xs` (26), the `tab` value the lit chip. `apps/float` runs on it. **0.104.0 (float-figma-review W3.5):** `GlobalActions` draws redo with kol-icons `redo`, the mirror of `undo`; `SelectionMeasure` draws its 1px outline on oq-64 with the handles centred on it (eight 6 with a size cap, four 4 without). **0.105.0 (RailShortcutsAllFrames, FloatRailOverlayShadowRestore):** the rail keys (`\` expand ↔ collapse, `⇧\` hide ↔ show) on AppClassic, FloatLayout and kol-framework's SiteLayout through one prop, `railKeys` (`railToggleKey` the alias for `hide`; the Hub lists them as Rail); `FloatLayout railMode="overlay"` floats the nav over the content at the 24 inset so expand, collapse and hide never move the page (`push`, the default, as before); RailTrigger's card ends on a **Show navigation** row (`onRestore`) that brings the rail back as it was; the float NavRail wears `--kol-shadow-float` at 280 and 72. **0.109.0 (plan-2026-11-05-float-editor W1):** `MenuBar` (the app's menu bar inside the browser, above the app (his Section 5): the app's name, `menus` and `end` as data on kol-component's `Menu` parts, ← / → between open menus, Esc closes; `ToolRail more`) a 36 ⋮ circle 16 under the rail opening a float list beside it (Hand, Zoom, Fill / stroke, Reset colours); ToolRail's slots, GlobalActions' undo, redo and DocumentCapsule's ← at full ink (oq-96, his frame; the ghost's oq-48 read as disabled); `Breadcrumb` in the hint role, the root crumb at the emphasis ink and the rest oq-48 (his "FXR / Editor / Still in motion"). **0.110.0 (plan-2026-11-05-float-editor W2):** MenuBar's triggers are 26 line boxes (leading 26: a 13 line box in a 26 pill started on a half pixel and the labels rode high; cap centre on the pill centre in Chromium and Firefox); `ToolRail orientation="horizontal"` is the phone's tool row (names above); DocumentCapsule's ▾ opens its `menuItems` again (an `onClick={undefined}` had wiped the popover's press). **0.111.0 (plan-2026-11-05-float-editor W2b):** `MenuBar variant="capsule"`, his phone menu capsule (frame 06, 19:9544): the menus on a float sheet, caps triggers in the float label role with a 10 chevron; the bar's keys and lists unchanged. **0.112.0 (plan-2026-11-05-float-editor W7.6):** PropertyRail carries a tool Rail (`onExpand` (the ↗ to the tool's expanded form), `collapsible` sections (chevron, title, `meta`), `labeled` rows (a 110 label column, the control right) and `subhead` rows, a `footer`, and `density="compact"` (8 between rows, 24 before a section)) the design editor's generator Rails. **0.121.0 (plan-2026-11-12-float-system W2):** PropertyRail is a module of the float spec (out since 2026-11-27): `wide` the 352 module (`--kol-float-module-w-wide`), the inspector `--kol-float-module-w` by default; every labelled row is kol-component's `LabeledControl variant="float"`, the Slider float bare under it. **0.123.0 (W4.1):** the sheet, header, fold and folded pill are kol-component's `RailFloat` (re-exported here), the one shell NavRail float and ReadingContents draw on too; the body scrolls under the header. **0.125.0 (plan-2026-11-12-float-rails-figma W8.1 and W10.1):** the selected object's line is kol-component's `LayerRow variant="head"`; every section, collapsible ones included, and every `subhead` with the rows under it is a float `LabeledControlSection`; `RailHeader` is re-exported beside `RailFloat`.
 
 ## Stays per-app
 

@@ -5,10 +5,10 @@
 - **Family:** Editor
 - **Tags:** `family/editor` `used-by/kol-branding` `used-by/kol-fxr` `used-by/kol-monitor` `used-by/kol-website`
 - **Origin:** `kol-fxr/src/editor/layout/Table.jsx#L66`
-- **Real-world usages found:** 27 across 13 files in 4 apps
+- **Real-world usages found:** 26 across 13 files in 4 apps
 - **Weighted inbound:** 41★ across 13 edges: 2×4★ · 11×3★
 - **Used in:** kol-branding, kol-fxr, kol-monitor, kol-website
-- **Drawn by:** ContentFilters, MediaInspector, ProfileCard, SettingsScaffold, ShellContentWidthContext, ShellFullHeightContext, ShellHeader, ShellLayout, ShellNavCollapsedContext, ShellSearchScopeContext, StudioCreate, StudioCreateAction, which reach kol-chess, kol-hq, kol-mirror
+- **Drawn by:** ContentFilters, MediaInspector, ProfileCard, SettingsScaffold, ShellContentWidthContext, ShellFullHeightContext, ShellHeader, ShellLayout, ShellNavCollapsedContext, ShellSearchScopeContext, StudioCreate, StudioCreateAction, which reach kol-chess, kol-chrome-vcap, kol-foundry, kol-mirror
 
 ## Who depends on this
 
@@ -16,7 +16,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 4 | 11 | `kol-fxr/src/editor/pages/Home.jsx` |
+| 4 | 10 | `kol-fxr/src/editor/pages/Home.jsx` |
 | 4 | 3 | `kol-branding/fixtures/media-fixture/src/tool.jsx` |
 | 3 | 2 | `kol-branding/packages/kol-styleguide/src/ColorLab.jsx` |
 | 3 | 2 | `kol-website/apps/web/src/components/workshop/shell/ShellLayout.jsx` |

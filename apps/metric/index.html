@@ -3,15 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/identity/kol-ds/kol-ds-favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Metric</title>
-    <!-- save to home screen as an app (apps review 2026-09-29): manifest + Apple meta, icons in public/identity/ -->
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-    <meta name="apple-mobile-web-app-title" content="Metric" />
-    <link rel="apple-touch-icon" href="/identity/apps/apple-touch-icon-dark.png" />
-    <meta name="theme-color" content="#121215" />
     <script>
       // kol-framework THEME_BOOT_SCRIPT, stamps the saved theme before paint (no flash).
       // Apps share an origin with the showcase, so they share its `kol-theme` key;
@@ -25,7 +17,7 @@
         var t = localStorage.getItem('kol-theme')
         if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t
         var s = localStorage.getItem('kol-style')
-        document.documentElement.setAttribute('data-theme-variant', s && s !== 'default' ? s : 'classic')
+        document.documentElement.setAttribute('data-theme-variant', s === 'default' ? 'classic' : s || 'kolbox')
       } catch (e) {}
     </script>
   </head>

@@ -3,10 +3,10 @@
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** organisms
 - **Family:** Editor
-- **Tags:** `family/editor` `used-by/kol-chess` `used-by/kol-fxr` `used-by/kol-monitor`
-- **Real-world usages found:** 3 across 3 files in 3 apps
-- **Weighted inbound:** 9★ across 3 edges: 3×3★
-- **Used in:** kol-chess, kol-fxr, kol-monitor
+- **Tags:** `family/editor` `used-by/kol-chess` `used-by/kol-foundry` `used-by/kol-fxr` `used-by/kol-monitor`
+- **Real-world usages found:** 4 across 4 files in 4 apps
+- **Weighted inbound:** 12★ across 4 edges: 4×3★
+- **Used in:** kol-chess, kol-foundry, kol-fxr, kol-monitor
 
 ## Who depends on this
 
@@ -15,6 +15,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | ★ | uses | file |
 |---|---|---|
 | 3 | 1 | `kol-chess/src/screens/ChessHomeRail.jsx` |
+| 3 | 1 | `kol-foundry/tg-tools/kol-typelab/src/pages/Home.jsx` |
 | 3 | 1 | `kol-fxr/src/editor/pages/Home.jsx` |
 | 3 | 1 | `kol-monitor/src/pages/HomePage.jsx` |
 
@@ -36,10 +37,19 @@ From `kol-chess/src/screens/ChessHomeRail.jsx`:
         ELSEWHERE.map(([label, href]) =>
 ```
 
+From `kol-foundry/tg-tools/kol-typelab/src/pages/Home.jsx`:
+
+```jsx
+<HomeRail title="typelab" account={null} searchLabel="Search projects" query={query} onQueryChange={setQuery}
+        items={NAV.map(([id, icon, label, path]) => ({ id, icon, label, selected: section === id, onClick: () => navigate(path) }))}
+        starredLabel="Pinned projects"
+        starred={pinned.length > 0 ? pinned.map((p) => ({ id: p.id, icon: 'folder', label: p.name, onClick: () => openProject(p.id) })) : null} />
+```
+
 From `kol-monitor/src/pages/HomePage.jsx`:
 
 ```jsx
-<HomeRail onSignIn={() => setSigning(true)} onWalkthrough={walkthrough ? () => setTouring(true) : undefined} />
+<HomeRail onSignIn={sign.open} onWalkthrough={walkthrough ? () => setTouring(true) : undefined} />
 ```
 
 From `kol-fxr/src/editor/pages/Home.jsx`:

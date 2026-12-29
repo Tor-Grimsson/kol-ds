@@ -4,7 +4,7 @@ import remarkGfm from 'remark-gfm'
 import { markdownSet } from './markdownVariants.js'
 import { remarkForms } from './markdownForms.js'
 import { IconLoader } from '@kolkrabbi/kol-icons'
-import { CodeBlock, Figure, KindPreview, MediaPlayer, Table } from '@kolkrabbi/kol-component'
+import { CodeBlock, Figure, Kbd, KindPreview, MediaPlayer, Table } from '@kolkrabbi/kol-component'
 
 const AUDIO = /\.(mp3|wav|m4a|flac|aac|ogg)$/i
 const VIDEO = /\.(mp4|mov|webm|m4v)$/i
@@ -21,11 +21,24 @@ export const headingId = (s) => String(s).toLowerCase().normalize('NFKD').replac
 const textOf = (children) => (Array.isArray(children) ? children.map(textOf).join('') : typeof children === 'object' && children ? textOf(children.props?.children) : String(children ?? ''))
 
 const kids = (el) => Children.toArray(el?.props?.children).filter(isValidElement)
+const KEY_SEP = new Set(['\u00b7', '/', '\u2192', ','])
+const KEY = /^(pfx|§|(?:[CMS]|alt|ctrl|cmd|opt|shift)-\S+|[⌘⌥⌃⇧]\S*|esc|tab|enter|ret|return|space|bs|del|ctrl|cmd|opt|alt|shift|up|down|left|right|f\d{1,2}|\S(?:\u2013\S)?)$/i
+const keysOf = (text) => {
+  const words = text.trim().split(/\s+/).filter(Boolean)
+  return words.some((w) => !KEY_SEP.has(w)) && words.every((w) => KEY_SEP.has(w) || KEY.test(w)) ? words : null
+}
+const KeysCell = ({ children }) => {
+  const words = keysOf(textOf(children))
+  if (!words) return children
+  return <span className="inline-flex flex-wrap items-center gap-1" data-keys>{words.map((w, i) => (KEY_SEP.has(w) ? <span key={i} className="text-oq-48">{w}</span> : <Kbd key={i} aria-hidden={false}>{w}</Kbd>))}</span>
+}
+
 export function MarkdownTable({ children }) {
   const [head, body] = kids({ props: { children } })
   const headCells = kids(kids(head)[0])
   const columns = headCells.map((c, j) => ({ accessor: `c${j}`, header: c.props.children, wrap: true, align: c.props.style?.textAlign ?? c.props.align }))
-  const rows = kids(body).map((tr, i) => Object.fromEntries([['id', i], ...kids(tr).map((td, j) => [`c${j}`, td.props.children])]))
+  const keys = /^keys$/i.test(textOf(headCells[0]?.props.children).trim())
+  const rows = kids(body).map((tr, i) => Object.fromEntries([['id', i], ...kids(tr).map((td, j) => [`c${j}`, keys && j === 0 ? <KeysCell>{td.props.children}</KeysCell> : td.props.children])]))
   return <div data-wide className="w-full overflow-x-auto"><Table variant="simple" columns={columns} rows={rows} /></div>
 }
 

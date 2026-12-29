@@ -7,7 +7,7 @@
 - **Real-world usages found:** 26 across 19 files in 5 apps
 - **Weighted inbound:** 58★ across 19 edges: 1×4★ · 18×3★
 - **Used in:** kol-chess, kol-fxr, kol-mirror, kol-monitor, kol-website
-- **Drawn by:** AppShell, CategoryScreen, DeckScreenChrome, DocsRail, EditorRightRail, EditorShell, EffectScreen, EntryScreen, HomeRail, LabeledControlSection, LeftRail, RackCase and 30 more, which reach kol-branding, kol-foundry, kol-hq
+- **Drawn by:** CategoryScreen, DeckScreenChrome, DocsRail, EditorRightRail, EditorShell, EffectScreen, EntryScreen, HomeRail, LabeledControlSection, LeftRail, RackCase, RackRow and 28 more, which reach kol-branding, kol-chrome-vcap, kol-foundry, kol-hq
 
 ## Who depends on this
 

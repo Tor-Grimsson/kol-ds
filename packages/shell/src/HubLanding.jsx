@@ -12,7 +12,7 @@ import { useHubTour } from './hubTour.js'
  * HubLanding: A hub's front page when nobody is signed in.
  *
  * The app's stage fills the window, with its mark at the top left and a round button of actions at the top right. The
- * sign-in form slides in at the left, and on a phone stands in a box over the stage. AppHub draws it in place of HubHome.
+ * sign-in form slides in at the left, and on a phone stands in a box over the stage. AppClassic draws it in place of HubHome.
  *
  * @param {Object}      app               `{ name, logomark }`; the logomark is an SVG's address
  * @param {ReactNode}   [stage]           what fills the window; one with `intro` holds the rest back until its `onIntroBreath`

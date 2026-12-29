@@ -1,9 +1,8 @@
 import { useState } from 'react'
-import Button from '../atoms/Button.jsx'
 import useMobile from '../hooks/useMobile.js'
 import { ModalDialog } from '../molecules/Modal.jsx'
 import { Steps, THIN_SCROLL } from '../molecules/Steps.jsx'
-import Rail from './Rail.jsx'
+import PhoneWindowRail from './PhoneWindowRail.jsx'
 
 export { Steps, THIN_SCROLL }
 
@@ -16,11 +15,9 @@ const dockAt = (rows = []) => {
 
 function WindowRail({ title, onClose, dataWindow, children }) {
   return (
-    <Rail open side="bottom" grabber onClose={onClose} header={title} backdrop="dim" edge={false} shadow={false}
-      className="[&>header]:gap-3! mobile:md:[&_[data-rail-grabber]]:invisible rounded-t-[16px]! mobile:md:left-auto! mobile:md:h-full mobile:md:w-[360px] mobile:md:rounded-none!">
-      <Button variant="ghost" iconOnly="close" iconSize={20} aria-label="Close" className="absolute! top-[14px] left-1" onClick={onClose} />
-      <div data-density="phone" data-window={dataWindow} className="flex flex-col gap-4 px-(--kol-phone-margin) pt-6 pb-[max(16px,var(--kol-safe-bottom))]">{children}</div>
-    </Rail>
+    <PhoneWindowRail modal title={title} onClose={onClose}>
+      <div data-window={dataWindow} className="flex flex-col gap-4">{children}</div>
+    </PhoneWindowRail>
   )
 }
 

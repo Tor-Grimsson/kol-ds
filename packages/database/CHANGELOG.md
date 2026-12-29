@@ -1,5 +1,9 @@
 # @kolkrabbi/kol-database
 
+## 0.3.1: 2026-12-29
+
+- The list in the query editor has no line round it, as every menu. Needs kol-theme 0.315.0.
+
 ## 0.3.0: 2026-12-28
 
 - `createSession` in `./core`: the viewer's state with no React. `useDatabase` stands on it, and its props and answers are unchanged.

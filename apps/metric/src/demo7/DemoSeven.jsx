@@ -1,13 +1,13 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Button, ButtonBase, Checkbox, CommandOverlay, MenuDropdown, IconFrame, Input, LabeledControl, DatePicker, MenuFilter, MenuMore, SettingsMulti, SettingsPanel, SettingsSections, ShortcutsOverlay, Tooltip, useMobile } from '@kolkrabbi/kol-component'
+import { Button, ButtonBase, Checkbox, CommandOverlay, MenuDropdown, IconFrame, Input, LabeledControl, DatePicker, Menu, MenuFilter, MenuTrigger, SettingsMulti, SettingsPanel, SettingsSections, ShortcutsOverlay, Tooltip, useMobile } from '@kolkrabbi/kol-component'
 import { ModalDialog } from '@kolkrabbi/kol-component'
 import { IconIdentity } from '@kolkrabbi/kol-identity'
-import MetricStats, { seriesFor, METRICS } from './TopStats.jsx'
+import MetricStats, { seriesFor, tilesOf, METRICS } from './TopStats.jsx'
 import { SourcesCard, PagesCard, LocationsCard, DevicesCard } from './Cards.jsx'
 import BehavioursCard from './Behaviours.jsx'
 import { Nine, Ten, Eleven } from './nine.js'
 import { CodeSection11, DeploysSection11, StorageSection11, WeekdayGrid11 } from './Sections11.jsx'
-import { HubSettingsRail, PhoneLayout } from '@kolkrabbi/kol-shell'
+import { HubSettingsRail, MobileBrowse, PhoneLayout } from '@kolkrabbi/kol-shell'
 import { createIndex, search as searchIndex } from '@kolkrabbi/kol-search'
 import { DashboardBar, DEPLOY_STATE_LABELS, timeAgo, TrendChart, TopStats } from '@kolkrabbi/kol-dashboards'
 import { MILESTONES } from '../milestones.js'
@@ -126,16 +126,16 @@ export default function DemoSeven({ eight = false, nine = false, ten = false, el
     URL.revokeObjectURL(a.href)
   }
 
+  const hostRows = useAsync(() => (mobile ? umami('/metrics', { startAt: period.start, endAt: period.end, type: 'hostname' }) : null), JSON.stringify([mobile, period]))
+  const hosts = (Array.isArray(hostRows.data) ? hostRows.data : []).map((h) => h.x).filter((h) => !isDevHost(h))
   const visitors = total.data?.visitors || 0
   const cardProps = { period, comparison, filters: allFilters, total: visitors, onFilter: addFilter }
 
   const current = live.data?.visitors ?? live.data?.x ?? 0
   const liveLabel = `${fmtNum(current)} CURRENT VISITOR${current === 1 ? '' : 'S'}`
   const page = (lv) => {
-    const body = (
-      <div className={eleven ? 'flex flex-col gap-3' : 'contents'}>
-
-      <DashboardBar id="section-site" lead={eleven ? (
+    const bar = (
+      <DashboardBar id="section-site" className={mobile ? 'min-w-0 flex-1' : ''} lead={eleven ? (
           <div className={`flex items-center gap-2 ${mobile ? 'kol-mono-12' : 'kol-ui-value'}`}>
             {!mobile && <span className="text-[var(--kol-ui-meta-ink,var(--kol-oq-48))]">{(sites.length === 1 ? sites[0] : sites.length > 1 ? `${sites.length} sites` : 'kolkrabbi.io').toUpperCase()}</span>}
             {!mobile && <span className="text-[var(--kol-oq-32)]">/</span>}
@@ -185,7 +185,7 @@ export default function DemoSeven({ eight = false, nine = false, ten = false, el
               onChange={(key) => (key === 'custom' ? setDates('compare') : setCompare(key))} />
           </span>
         )}
-        <MenuMore label="Graph settings" items={[
+        <Menu align="end" minWidth={224} offset={8} trigger={({ open, props }) => <MenuTrigger open={open} iconOnly={mobile ? 'more' : true} aria-label="Graph settings" {...props} />} items={[
           { heading: 'Graph interval' },
           ...intervals.map((u) => ({ key: u, label: UNIT_LABEL[u], current: u === unit, indicator: u === unit ? 'dot' : undefined, onClick: () => setInterval_(u) })),
           ...(mobile && STEPPED.has(range) ? [
@@ -209,7 +209,8 @@ export default function DemoSeven({ eight = false, nine = false, ten = false, el
           <Button variant="ghost" size="xs" iconOnly="settings-01" aria-label="Settings" onClick={() => setSettings(true)} />
         )}
       </DashboardBar>
-
+    )
+    const content = (
       <div className={eleven ? 'flex flex-col' : 'contents'} style={eleven ? { gap: 'var(--kol-gap-wall-grid)' } : undefined}>
       {realtime
         ? <Realtime period={period} filters={allFilters} live={live.data} tick={tick} metric={metric === 'pageviews' ? 'pageviews' : 'visitors'} setMetric={setMetric} />
@@ -231,8 +232,8 @@ export default function DemoSeven({ eight = false, nine = false, ten = false, el
         </section>
       ))}
       </div>
-      </div>
     )
+    const body = <div className={eleven ? 'flex flex-col gap-3' : 'contents'}>{bar}{content}</div>
     const windows = (
       <>
       <DatesDialog
@@ -257,8 +258,9 @@ export default function DemoSeven({ eight = false, nine = false, ten = false, el
           {eleven
             ? <CommandOverlay open={keysOpen} mode="shortcuts" shortcuts={SHORTCUTS} onClose={() => setKeysOpen(false)} />
             : keysOpen && <ShortcutsOverlay shortcuts={SHORTCUTS} onClose={() => setKeysOpen(false)} />}
-          <Search eleven={eleven} open={searchOpen} onClose={() => setSearchOpen(false)} period={period}
-            onPick={(f) => { if (f.section) document.getElementById(`section-${f.section}`)?.scrollIntoView({ behavior: 'smooth' }); else addFilter(f); setSearchOpen(false) }} />
+          <Search eleven={eleven} open={searchOpen} onClose={() => setSearchOpen(false)} period={period} hosts={hosts}
+            metrics={mobile ? tilesOf(tiles).filter((t) => !realtime || t.key === 'visitors' || t.key === 'pageviews') : []}
+            onPick={(f) => { if (f.metric) { setMetric(f.metric); document.querySelector('[data-card="stats"]')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }) } else if ('site' in f) setSites(f.site ? [f.site] : []); else if (f.section) document.getElementById(`section-${f.section}`)?.scrollIntoView({ behavior: 'smooth' }); else addFilter(f); setSearchOpen(false) }} />
         </>
       ) : (
       <SettingsDialog open={settings} onClose={() => setSettings(false)} weekStart={weekStart} setWeekStart={setWeekStart}
@@ -268,12 +270,16 @@ export default function DemoSeven({ eight = false, nine = false, ten = false, el
     )
     if (mobile) return (
       <>
-        <PhoneLayout wide title={<a href="https://kolkrabbi.io" className="text-auto no-underline">METRIC</a>} data-app="metric"
-          end={<Button variant="ghost" iconOnly="settings-01" aria-label="Settings" onClick={() => setSettings(true)} />}>
-          <div className="flex flex-col gap-6 text-fg-88" data-type-free>
-            <SitesPicker period={period} sites={sites} setSites={setSites} className="w-full" />
-            {body}
-          </div>
+        <PhoneLayout data-app="metric">
+          <MobileBrowse wide title={<a href="https://kolkrabbi.io" className="text-auto no-underline">METRIC</a>}
+            pick={{ name: 'Sites', label: sites.length === 1 ? sites[0] : sites.length > 1 ? `${sites.length} sites` : 'All sites',
+              onChange: (h) => setSites((s) => (h === 'all' ? [] : s.includes(h) ? s.filter((x) => x !== h) : [...s, h])),
+              options: [{ value: 'all', label: 'All sites', checked: !sites.length }, ...hosts.map((h) => ({ value: h, label: h, checked: sites.includes(h) }))] }}
+            onSettings={() => setSettings(true)}
+            search={{ value: '', readOnly: true, placeholder: 'Search metrics', 'aria-haspopup': 'dialog', onClick: () => setSearchOpen(true), onKeyDown: (e) => { if (e.key === 'Enter') setSearchOpen(true) } }}
+            row={bar}>
+            <div className="text-fg-88" data-type-free>{content}</div>
+          </MobileBrowse>
         </PhoneLayout>
         {windows}
       </>
@@ -537,17 +543,23 @@ function RailTen({ eleven, timezone, setTimezone, open, onClose, period, sites, 
 }
 
 const SEARCH_TYPES = [['path', 'path', 'Page'], ['referrer', 'referrer', 'Source'], ['country', 'country', 'Country'], ['browser', 'browser', 'Browser'], ['os', 'os', 'Operating system']]
-function Search({ eleven, open, onClose, period, onPick }) {
+function Search({ eleven, open, onClose, period, hosts, metrics, onPick }) {
   const [q, setQ] = useState('')
   const data = useAsync(() => (open ? Promise.all(SEARCH_TYPES.map(([type]) => umami('/metrics', { startAt: period.start, endAt: period.end, type }))) : null), JSON.stringify([open, period]))
-  const index = useMemo(() => createIndex((data.data || []).flatMap((rows, i) => (Array.isArray(rows) ? rows : []).filter((r) => r.x).map((r) => {
+  const siteRows = hosts.length ? [{ id: 'site:all', label: 'All sites', item: { site: null } }, ...hosts.map((h) => ({ id: `site:${h}`, label: h, item: { site: h } }))] : []
+  const index = useMemo(() => createIndex([
+    ...metrics.map((m) => ({ id: `metric:${m.key}`, title: m.label, metric: m.key })),
+    ...siteRows.map((x) => ({ id: x.id, title: x.label, kind: 'Site', ...x.item })),
+    ...(data.data || []).flatMap((rows, i) => (Array.isArray(rows) ? rows : []).filter((r) => r.x).map((r) => {
     const [, key, kind] = SEARCH_TYPES[i]
     return { id: `${key}:${r.x}`, title: key === 'country' ? countryName(r.x) : r.x, kind, key, value: r.x }
-  }))), [data.data])
-  const results = q ? searchIndex(index, q, { limit: 30 }).results.map(({ item }) => ({ id: item.id, label: item.title, group: item.kind, item })) : []
+  }))]), [data.data, hosts.join(), metrics.map((m) => m.key).join()])
+  const results = q ? searchIndex(index, q, { limit: 30 }).results.map(({ item }) => ({ id: item.id, label: item.title, group: item.kind ?? 'Metric', item })) : []
   useEffect(() => { if (!open) setQ('') }, [open])
   const suggestions = eleven ? [
+    ...(metrics.length ? [{ id: 'metrics', label: 'Metrics', items: metrics.map((m) => ({ id: `metric:${m.key}`, label: m.label, item: { metric: m.key } })), open: true }] : []),
     { id: 'sections', label: 'Sections', items: ['Site', 'Code', 'Deploys', 'Storage'].map((x) => ({ id: `section:${x}`, label: x, item: { section: x.toLowerCase() } })), open: true },
+    ...(siteRows.length ? [{ id: 'sites', label: 'Sites', items: siteRows, open: true }] : []),
     ...SEARCH_TYPES.map(([type, key, kind], i) => ({
       id: `kind:${type}`, label: kind,
       items: (Array.isArray(data.data?.[i]) ? data.data[i] : []).filter((r) => r.x).slice(0, 12).map((r) => ({ id: `${key}:${r.x}`, label: key === 'country' ? countryName(r.x) : r.x, item: { key, value: r.x } })),
@@ -556,6 +568,6 @@ function Search({ eleven, open, onClose, period, onPick }) {
   return (
     <CommandOverlay open={open} onClose={onClose} query={q} onQueryChange={setQ} results={results} suggestions={suggestions} placeholder="Search"
       selectLabel={eleven ? 'Filter' : undefined}
-      onSelect={(r) => onPick(r.item.section ? { section: r.item.section } : { key: r.item.key, op: 'eq', value: r.item.value })} />
+      onSelect={(r) => onPick(r.item.metric || r.item.section || 'site' in r.item ? r.item : { key: r.item.key, op: 'eq', value: r.item.value })} />
   )
 }

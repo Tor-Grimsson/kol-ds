@@ -1,11 +1,11 @@
 # Plan — chess third pass: the board's set follows his reference
 
-**Raised:** 2026-12-26, his review of `_local/screenshots/916-board-dark.png`, the first picture of the second pass. Points verbatim: at the foot, P1 to P17.
-**Status:** DRAFT, decisions ruled 2026-12-26 ("update the plan with the decisions"). Nothing built. No TALK phase is left.
+**Raised:** 2026-12-26, his review of `_local/trash/_media/screenshots/916-board-dark.png`, the first picture of the second pass. Points verbatim: at the foot, P1 to P17.
+**Status:** BUILT and closed 2026-12-26. Followed by `plan-2026-12-26-chess-fourth-pass.md`.
 **Shape:** W › phase › list.
 **Laws carried:** one component set, a theme is values only (ARCHITECTURE §8). The DS owns the UI (§10). A rail opens at 380 at most. Nothing is deleted, it goes to `_local/retired/`. Gates and wide checks last, on his yes (§11). The board's set is not the Chassis itself, so the Chassis's strict rules do not bind it (P6).
 **How a phase closes:** on its measurable acceptance line. The browser look happens once, when the plan closes, in dark, as an overlay of each screen on his reference. Nothing is published until he has looked.
-**Pictures:** his four are in `_local/tmp/523-chess-panel-references/` (`2.png` chess.com watch, `3.png` our tabs, `4.png` chess.com's tabs, `5.png` chess.com analysis, `6.png` his view of 918 beside 916). Phase 1.1 gives them their home.
+**Pictures:** his four are in `_local/trash/_media/523-chess-panel-references/` (`2.png` chess.com watch, `3.png` our tabs, `4.png` chess.com's tabs, `5.png` chess.com analysis, `6.png` his view of 918 beside 916). Phase 1.1 gives them their home.
 
 ## The causes
 
@@ -16,17 +16,17 @@
 
 5. Board and Play each lay out the same set on their own: Play keeps its left rail open with a list of opponents, Board has it shut, so the canvas differs and the board, the panel and the margins come out at different sizes (board 756 and panel 380 on 916, board 727 and panel 360 on 918).
 
-6. The second pass's 2.2 kept P20's three words (green, yellow, orange) and mapped them to the nearest `--kol-palette-*` values, which draw olive, amber and orange. No picture was read for it. The only chess.com results picture kept is `_local/screenshots/001-before-888/851-chesscom-database-results.png`.
+6. The second pass's 2.2 kept P20's three words (green, yellow, orange) and mapped them to the nearest `--kol-palette-*` values, which draw olive, amber and orange. No picture was read for it. The only chess.com results picture kept is `_local/trash/_media/screenshots/001-before-888/851-chesscom-database-results.png`.
 
 7. `DatabaseScreen` draws the viewer in `EditorShell`'s canvas, so it sits on `--kol-ui-canvas`, the ground an editor's artboard lies on, while Games sits on the page ground. And `DatabaseEditor.jsx:59` adds `border border-ui-line` to `CodeCell` by hand, from a row I wrote into `10-products/01-database/03-look.md` ("Editor: a field: the field's ground and line") off Postico. No KOL field has a line.
 
 8. The second pass's 3.2 lined the tree's icons up with the section heading by hanging the arrow into the rail's gutter (`TreeRow.jsx:64`, `in-[.kol-section--rail]:-left-2.5`). The gutter is narrower than the arrow plus a gap, so the arrow touches the icon.
 
-9. The second pass's 8.1 read "one series colour" as blue for every tile's line: it added an `accent` to `StatTiles` and Statistics passes the same blue on all four (`apps/chess/src/stats/StatsPage.jsx:167` to `170`). So the picked tile has an orange dot, a blue line under it and a blue chart. In his Metric reference (`_local/screenshots/001-before-888/839-metric-reference.png`) the picked tile's dot, its line and its chart are one colour, the tile's own.
+9. The second pass's 8.1 read "one series colour" as blue for every tile's line: it added an `accent` to `StatTiles` and Statistics passes the same blue on all four (`apps/chess/src/stats/StatsPage.jsx:167` to `170`). So the picked tile has an orange dot, a blue line under it and a blue chart. In his Metric reference (`_local/trash/_media/screenshots/001-before-888/839-metric-reference.png`) the picked tile's dot, its line and its chart are one colour, the tile's own.
 
 10. The second pass's W7 put Bot and Insights in a docs frame of its own (`apps/chess/src/screens/DocsFrame.jsx`): `EditorShell`'s canvas ground under the text, `DocsRail` with its own Filter field at the left, a separate right `Rail`, no breadcrumb. Four bands on three grounds. Folio's document page was not read; it is the same `ReaderPage`, called with `ground={false}` and `variant="article"`, and it already sits in the Chassis.
 
-11. The second pass's 2.1 moved the hover board onto the shared popover and kept its size: about 280 wide over rows 48 high, so it covers six rows. In his reference (`_local/tmp/523-chess-panel-references/17.png`, chess.com at 2x) the board is 128 wide with 16 squares beside rows 70 high: under two rows tall, beside the row, never over the list.
+11. The second pass's 2.1 moved the hover board onto the shared popover and kept its size: about 280 wide over rows 48 high, so it covers six rows. In his reference (`_local/trash/_media/523-chess-panel-references/17.png`, chess.com at 2x) the board is 128 wide with 16 squares beside rows 70 high: under two rows tall, beside the row, never over the list.
 
 ## Ruled 2026-12-26
 
@@ -155,7 +155,7 @@ W0 first, by its own agent, published and closed. Then W1, W2, W3, W4, W5, W6, W
 
 ## W8 — A rail tree opens from the row's right end (cause 8)
 
-References: `_local/tmp/523-chess-panel-references/19.png` (shadcn's file tree: about 8 between arrow and icon, ours 0) and `20.png` (shadcn's sidebar: icon and name at the left, the arrow at the right end, children indented under a guide line).
+References: `_local/trash/_media/523-chess-panel-references/19.png` (shadcn's file tree: about 8 between arrow and icon, ours 0) and `20.png` (shadcn's sidebar: icon and name at the left, the arrow at the right end, children indented under a guide line).
 
 ### 8.1 — `NavGroup`, a new component: the arrow at the row's right end (P11, P16)
 
@@ -177,7 +177,7 @@ References: `_local/tmp/523-chess-panel-references/19.png` (shadcn's file tree: 
 
 ## W10 — The written pages are drawn as Folio draws a document (cause 10)
 
-Reference: his picture of `record.kolkrabbi.io` (`_local/tmp/523-chess-panel-references/15.png`) and `packages/folio/src/FolioDocument.jsx:341`. `13.png` (the showcase) is the look he would aim at otherwise; Folio is the one built here.
+Reference: his picture of `record.kolkrabbi.io` (`_local/trash/_media/523-chess-panel-references/15.png`) and `packages/folio/src/FolioDocument.jsx:341`. `13.png` (the showcase) is the look he would aim at otherwise; Folio is the one built here.
 
 ### 10.1 — One ground, Folio's regions (P13)
 
@@ -213,7 +213,7 @@ Reference: his picture of `record.kolkrabbi.io` (`_local/tmp/523-chess-panel-ref
 
 ## Closing look, 2026-12-26
 
-Dark, 1440 by 900, on his running server. Pictures `_local/screenshots/927` to `938`; `937` is Board over Play, `938` is Board over `chesscom-analysis.png` scaled to the same board.
+Dark, 1440 by 900, on his running server. Pictures `_local/trash/_media/screenshots/927` to `938`; `937` is Board over Play, `938` is Board over `chesscom-analysis.png` scaled to the same board.
 
 - Board and Play: board 161,72 at 756; panel 949 to 1329, 24 to 876; bars at 24 and 836; clock 781 to 917. Equal on both, 0px apart.
 - Against chess.com (P2, P5): bars, clock box, gear, panel's left edge, cells, underline row, engine row, move rows and transport land on the reference's.

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { AppStudio, CatalogPage, StudioCreate, StudioCreateAction, StudioDetail } from '@kolkrabbi/kol-shell'
+import { AppClassic, CatalogPage, StudioCreate, StudioCreateAction, StudioDetail } from '@kolkrabbi/kol-shell'
 import { Button, CanvasStudio, GrowthLineStage, downloadBlob, useMobile } from '@kolkrabbi/kol-component'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import logomark from '@kolkrabbi/kol-identity/svg/kolkrabbi/kolkrabbi-logomark.svg?url'
@@ -241,7 +241,8 @@ export default function App() {
   }
 
   return (
-    <AppStudio
+    <AppClassic
+      step="studio"
       app={APP}
       currentPath={path}
       onNavigate={navigate}

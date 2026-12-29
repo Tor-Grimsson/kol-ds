@@ -26,7 +26,7 @@
 ## W2 — What comes in from kol-branding, and what it lets go
 
 ### 2.1 — A4Pages comes home (the A4PagesCutsLines ticket) — ✅ built and measured 2026-12-19
-- Measured: Folio's Kit A4 fits every section on one sheet, so it breaks nothing. A4Pages' own breaks on a two-column page in Chrome (`_local/tmp/313-publish/a4synth.mjs`): 0 cut lines over 3 pages in English and 4 in Icelandic; cutting at full height would have cut 2 and 3.
+- Measured: Folio's Kit A4 fits every section on one sheet, so it breaks nothing. A4Pages' own breaks on a two-column page in Chrome (`_local/trash/313-publish/a4synth.mjs`): 0 cut lines over 3 pages in English and 4 in Icelandic; cutting at full height would have cut 2 and 3.
 - kol-component `organisms/A4Pages.jsx` (Unreleased): kol-styleguide's part with kol-website record's breaks; the `.kol-a4-*` rules are in kol-theme's `kol-components-organisms.css`.
 - kol-styleguide 0.36.0 keeps `A4Pages` as a deprecated alias and drops its own A4 CSS; kol-resume 0.2.3's KitPreview imports kol-component's. Folio's Resume draws through that KitPreview, so it gets the fix with kol-resume 0.2.3.
 - kol-branding's A4PagesCutsLines entry is closed as moved.

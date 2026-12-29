@@ -11,13 +11,14 @@ description: The left rail
 | `current` | The open page's `href` |
 | `linkComponent` | A router's Link |
 | `onPick` | A page row was pressed. Pass the Overlay's close |
-| `filterRef` | A ref given `{ focus() }`, which opens find, for a host with its own search |
-| `commandKey` | ⌘K opens find too, on by default. `false` in an app whose ⌘K is its own |
+| `filterRef` | A ref given `{ focus() }`, which goes to the filter, for a host with its own search field |
+| `commandKey` | ⌘K goes to the filter too, on by default. `false` in an app whose ⌘K is its own |
+| `footer` | A row that stays at the rail's foot |
 
-## Find
+## Filter
 
-The search icon in the rail's head opens find in the place of the sections, as ⌘F, `/` and ⌘K do. Enter goes to the lit page; Escape puts the sections back.
+The filter stands at the rail's head. It leaves the pages whose title or description holds the text, their groups open. `/` and ⌘K go to it, Enter opens the first page left, Escape clears it.
 
 ## Groups
 
-A group is open when it holds the open page. The open page's row is scrolled into view when the page changes and when the Overlay opens. Under 1024 the host draws the key that opens the rail and passes `leftOpen` and `onLeftClose` to [[reader-page|ReaderPage]].
+A group is open when it holds the open page. The open page's row is scrolled into view when the page changes and when the Overlay opens. Under 1024 `DocsSite` opens the rail from the top bar's Menu button.

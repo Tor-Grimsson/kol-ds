@@ -9,7 +9,7 @@
 **Status:** CLOSED 2026-12-13. Built and published (kol-theme 0.277.0, kol-component 0.437.0). The estate step is done: kol-fxr's KolRelease0437Breaking names its changes, and kol-website's tickets closed with the version.
 **Shape:** W › phase › list.
 **Laws carried:** `docs/documentation/00-overview/06-one-system.md`: the same props give the same look in both Styles (5), a look is asked for, never a Style's choice (6), Kolbox's colours are Figma's (10), a colour is a tone, never a variant (11). His 2026-09-03 ruling: `secondary` is the page's own colour, `inverted` the ink. Never touch copy; nothing deleted, out goes to `_local/retired/`; an alias leaves by the retirement ledger; another repo changes only by ticket; a catalog doc moves with its file; gates and publish only on his word.
-**How a phase closes:** measurable acceptance line first, gates green on his word, then Playwright against his own words. The picture he agreed to is `_local/screenshots/131-tones-proposed.png`, its AFTER half.
+**How a phase closes:** measurable acceptance line first, gates green on his word, then Playwright against his own words. The picture he agreed to is `_local/trash/_media/screenshots/001-before-888/131-tones-proposed.png`, its AFTER half.
 **Reverses:** his 2026-12-09 "kolbox has blue. Ive already said default should take blue as well", as it was built (Button's `primary` drew the accent in every Style). On P3 the blue is `accent` and `primary` is the grey fill again.
 
 ## What was read (2026-12-13)

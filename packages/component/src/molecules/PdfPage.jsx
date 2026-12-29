@@ -1,5 +1,6 @@
 import { credentialsFor } from '../utilities/credentials.js'
 import { useEffect, useRef, useState } from 'react'
+import A4Page from '../atoms/A4Page.jsx'
 
 /* taxonomy-ok: molecule, a renderer KindPreview composes; no DS parts of its own to nest. */
 
@@ -10,7 +11,7 @@ import { useEffect, useRef, useState } from 'react'
  * draws pictures with pdf.js instead, and Quick Look gets Finder's layout from the same renderer.
  *
  *   PdfPage      page one, sized to its box: tiles and the column pane
- *   PdfDocument  every page in a scroller with a thumbnail rail: the Quick Look window
+ *   PdfDocument  every page in a scroller with a thumbnail rail: the Quick Look window, each on an A4Page
  *
  * pdf.js is imported on first use, so a page with no PDF never loads it. A canvas paints at its
  * box's width × device pixel ratio, and only once it scrolls into view.
@@ -94,7 +95,7 @@ export function PdfDocument({ src, fallback = null, credentials }) {
   return (
     <div className="kol-pdf-document">
       <div ref={mainRef} className="kol-pdf-document-main">
-        {pages.map((n) => <div key={n} data-page={n}><PdfCanvas doc={doc} page={n} /></div>)}
+        {pages.map((n) => <A4Page key={n} as="div" grow margin={0} style={{ width: '100%', minHeight: 0 }} data-page={n}><PdfCanvas doc={doc} page={n} /></A4Page>)}
       </div>
       {pages.length > 1 && (
         <div className="kol-pdf-document-rail">

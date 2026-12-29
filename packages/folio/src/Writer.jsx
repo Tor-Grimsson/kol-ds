@@ -7,7 +7,7 @@ import { useTheme } from '@kolkrabbi/kol-framework/src/theme.js'
 
 import { ago, useSettings, setSettings, useSKey, CanvasTheme } from './settings.js'
 import { CodeLine, CODE_LANGS, prismOf, useCodeTheme } from './Fence.jsx'
-import { Button, ButtonSplit, ColorInputRow, MenuDropdown, EditorShell, FindBar, Input, LabeledControl, LabeledControlSection, Menu, PickerFill, Rail, RailHeader, ShortcutsOverlay, StatusBar, TabsRow, Textarea, ToolSplit, Tooltip, useDragResize, useMobile, Toggle } from '@kolkrabbi/kol-component'
+import { Button, ButtonSplit, ColorInputRow, MenuDropdown, EditorShell, FindBar, Input, LabeledControl, LabeledControlSection, Menu, PickerFill, Rail, RailHeader, RailResize, ShortcutsOverlay, StatusBar, TabsRow, Textarea, ToolSplit, Tooltip, useMobile, Toggle } from '@kolkrabbi/kol-component'
 import { RailLibrary, CommandPalette, ToolRow, mainMenus, menuItems } from './EditorChrome.jsx'
 import CodeEditor, { formatDocument } from './CodeEditor.jsx'
 import { undo as cmUndo, redo as cmRedo, toggleComment, selectAll as cmSelectAll } from '@codemirror/commands'
@@ -169,8 +169,8 @@ function DocumentSections({ source, onApply, isMd, shelf, onShelf, format, fileN
   )
 }
 
-const RAIL_ZOOM_LIT = 'font-(family-name:--kol-font-family-sans) bg-transparent hover:bg-ui-field [&_.kol-dd-field-caret]:text-surface-on-primary aria-expanded:bg-(--kol-ui-selected) aria-expanded:text-(--kol-ui-selected-ink) aria-expanded:[&_.kol-dd-field-caret]:text-(--kol-ui-selected-ink)'
-const RAIL_ZOOM = 'font-(family-name:--kol-font-family-sans) bg-transparent hover:bg-ui-field aria-expanded:bg-ui-field [&_.kol-dd-field-caret]:text-surface-on-primary'
+const RAIL_ZOOM_LIT = 'font-(family-name:--kol-font-family-sans) bg-transparent hover:bg-ui-field [&_.kol-dd-field-caret]:text-surface-on-primary'
+const RAIL_ZOOM = 'font-(family-name:--kol-font-family-sans) bg-transparent hover:bg-ui-field [&_.kol-dd-field-caret]:text-surface-on-primary'
 
 const ZOOM_W = 199
 function ZoomMenu({ anchor, open, onClose, zoom = 1, onZoom, rows, groups = [] }) {
@@ -285,19 +285,8 @@ export default function Writer() {
   return <WriterDocument key={k} routeKey={k} />
 }
 
-function RailSize({ token, side, children }) {
-  const ref = useRef(null)
-  const { grabProps } = useDragResize(ref, { token, side, persistWidth: true, variant: 'line' })
-  const reset = () => grabProps.onKeyDown({ key: 'Home', preventDefault() {} })
-  return (
-    <div ref={ref} className="relative flex h-full shrink-0" style={{ '--kol-rail-docked-w': `var(--${token}-w)` }} data-rail-size={side}>
-      {children}
-      <div {...grabProps} onDoubleClick={reset} aria-label="Resize rail" className={`absolute inset-y-0 z-20 w-2 cursor-col-resize outline-none ${side === 'left' ? '-right-1' : '-left-1'}`} data-rail-edge={side} />
-    </div>
-  )
-}
-
 const noHook = () => null
+
 function WriterDocument({ routeKey }) {
   const host = writerHost()
   const { library } = host
@@ -385,8 +374,11 @@ function WriterDocument({ routeKey }) {
   const metaKept = useRef({ shelf: existing?.own?.shelf ?? existing?.shelf ?? null, title: existing?.own?.title ?? null })
 
   const creating = useRef(null)
+  const fileMade = useRef(file)
+  fileMade.current = file ?? fileMade.current
   const save = () => {
     if (file) return write()
+    if (fileMade.current) return undefined
     creating.current ??= write().finally(() => { creating.current = null })
     return creating.current
   }
@@ -396,6 +388,7 @@ function WriterDocument({ routeKey }) {
       if (!file) {
         const made = await post('create', { name: fileName, ext: extension, title, shelf, page, source: kept })
         metaKept.current = { shelf, title }
+        fileMade.current = made.file
         setFile(made.file); setWhere({ collection: made.collection, id: made.id })
         const to = `/edit/${made.collection}/${made.id}`
         ALIAS.from = location.pathname; ALIAS.to = to; ALIAS.at = Date.now(); ALIAS.caret = isRich ? caretOf(document.querySelector('[data-folio-write] .rich-page')) : null; ALIAS.keys[to] = routeKey
@@ -767,8 +760,13 @@ function WriterDocument({ routeKey }) {
     ...(splitItems().length ? ['-', ...splitItems()] : []),
   ]
 
+  const toPrint = host.print && (() => navigate(host.print, { state: {
+    title: title === 'Untitled' ? undefined : title,
+    text: isRich ? drawingsFromRich(toMd(withoutFonts(source))) : format === 'code' ? `\`\`\`${ext}\n${source}\n\`\`\`\n` : source,
+  } }))
+
   const shell = (m) => {
-    const fileRows = [['New document…', () => navigate('/new')], ['Rename…', () => rename(prompt('File name', label))], ['Save', save, '⌘S'], [`Export .${extension}`, exportMd], ...(host.buckets ? ['-', ['Save to Media', () => toBucket('r2')], ['Save to Private', () => toBucket('private')]] : []), ...(versions ? ['-', ['Version history…', file ? versions.open : null]] : []), '-', ['Back to library', done]]
+    const fileRows = [['New document…', () => navigate('/new')], ['Rename…', () => rename(prompt('File name', label))], ['Save', save, '⌘S'], [`Export .${extension}`, exportMd], ...(toPrint ? [['Print', toPrint]] : []), ...(host.buckets ? ['-', ['Save to Media', () => toBucket('r2')], ['Save to Private', () => toBucket('private')]] : []), ...(versions ? ['-', ['Version history…', file ? versions.open : null]] : []), '-', ['Back to library', done]]
     const menus = [
       ['File', fileRows],
       ['Edit', [['Undo', m.undo, '⌘Z'], ['Redo', m.redo, '⇧⌘Z'], '-', ...m.edit, '-', ['Find & replace', () => setFinding(true), '⌘F']]],
@@ -833,6 +831,7 @@ function WriterDocument({ routeKey }) {
             [{ label: 'Document', icon: 'file-text', run: () => setRailOpen('document') }, { label: 'Page', icon: 'a-framed', run: () => setRailOpen('page') }],
             [
               { label: 'Export', icon: 'export', run: () => setRailOpen('export') },
+              ...(toPrint ? [{ label: 'Print', icon: 'file-text', run: toPrint }] : []),
               ...(canShare ? [{ label: 'Share', icon: 'share', run: share }] : []),
               ...(host.buckets ? [{ label: 'Save to Media', icon: 'cloud-upload', run: () => toBucket('r2') }, { label: 'Save to Private', icon: 'lock', run: () => toBucket('private') }] : []),
               ...(versions ? [{ label: 'Version history', icon: 'history', disabled: !file, run: versions.open }] : []),
@@ -891,18 +890,18 @@ function WriterDocument({ routeKey }) {
       <EditorShell docked
         topbar={null}
         left={tree && (
-          <RailSize token={`${rails}-left`} side="left">
+          <RailResize token={`${rails}-left`} side="left">
             <RailLibrary current={location.pathname} header={<>{!pane && Head && <Head onKeys={() => setKeysOpen(true)} />}{fileHeader}</>} onNew={() => navigate('/new')} onContext={(e, path, label) => openCtx(e, [['Open', () => openTab(path)], ['Open beside', path === here ? null : () => openBeside(path, label)]])} />
-          </RailSize>
+          </RailResize>
         )}
         right={rail && (
-          <RailSize token={`${rails}-right`} side="right">
+          <RailResize token={`${rails}-right`} side="right">
             <Rail mode="docked" side="right" aria-label="Document" header={railTop}>
               {m.rail}
               <DocumentSections {...documentRows} />
               <PageSection page={page} onPage={onPage} margins={m.margins} defaults={writePage?.margins} />
             </Rail>
-          </RailSize>
+          </RailResize>
         )}>
         {Menus ? <Menus menus={menus} fileRows={fileRows} anchor={fileAt} open={fileOpen} onClose={() => setFileOpen(false)} />
           : fileOpen && <Menu open anchor={fileAt} aria-label="File" items={[...menuItems(fileRows), { divider: true }, ...menus.slice(1).map(([label, items]) => ({ label, items: menuItems(items) }))]} onClose={() => setFileOpen(false)} />}
@@ -914,6 +913,7 @@ function WriterDocument({ routeKey }) {
               end={<div className="flex shrink-0 items-center gap-1">
                 <Tooltip asChild label="Undo ⌘Z"><Button size="xs" iconOnly="undo" aria-label="Undo" disabled={m.canUndo === false} onMouseDown={(e) => e.preventDefault()} onClick={m.undo} /></Tooltip>
                 <Tooltip asChild label="Redo ⇧⌘Z"><Button size="xs" iconOnly="redo" aria-label="Redo" disabled={m.canRedo === false} onMouseDown={(e) => e.preventDefault()} onClick={m.redo} /></Tooltip>
+                {toPrint && <Button size="xs" iconLeft="file-text" onClick={toPrint}>Print</Button>}
               </div>}>
               {m.toolbar}
             </ToolRow>

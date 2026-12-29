@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
-import { AppHub, PageShell } from '@kolkrabbi/kol-shell'
+import { AppClassic, PageShell } from '@kolkrabbi/kol-shell'
 import { SiteLayout } from '@kolkrabbi/kol-framework'
 import { Button, ButtonGroup, Divider, MenuDropdown, LabeledControl, LabeledControlSection, SectionText, Rail, RailHeader, RailHint, RailNav, SettingsFooter, SettingsPanel, SettingsSections, Table, TabsRow, useRailKey } from '@kolkrabbi/kol-component'
 import logomark from '@kolkrabbi/kol-identity/svg/kolkrabbi/kolkrabbi-logomark.svg?url'
@@ -204,7 +204,8 @@ function AppFrame({ variants }) {
   const page = pageOf(path)
   return (
     <>
-      <AppHub
+      <AppClassic
+        step="pages"
         app={APP}
         items={PAGES}
         currentPath={path}
@@ -225,7 +226,7 @@ function AppFrame({ variants }) {
         }}
       >
         <Page label={page.label} open={open} toggle={toggle} variants={variants} />
-      </AppHub>
+      </AppClassic>
       <PageRails open={open} close={close} label={page.label} />
     </>
   )

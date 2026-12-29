@@ -13,7 +13,7 @@ import { IconLoader } from '@kolkrabbi/kol-icons'
  * @param {string}   [className]
  */
 export default function DocsCards({ items = [], linkComponent: Link, className = '' }) {
-  const cls = 'flex h-full flex-col gap-1 rounded-[var(--kol-radius-lg)] bg-[var(--kol-ui-field)] p-4 no-underline transition-colors hover:bg-[var(--kol-ui-field-hover)]'
+  const cls = 'flex h-full min-w-0 flex-col gap-1 wrap-anywhere rounded-[var(--kol-radius-lg)] bg-[var(--kol-ui-field)] p-4 no-underline transition-colors hover:bg-[var(--kol-ui-field-hover)]'
   return (
     <ul className={`m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(min(100%,240px),1fr))] gap-3 p-0 ${className}`.trim()}>
       {items.map((c) => {
@@ -24,7 +24,7 @@ export default function DocsCards({ items = [], linkComponent: Link, className =
             {c.line && <span className="kol-md-card-line">{c.line}</span>}
           </>
         )
-        return <li key={c.href} className="m-0">{Link ? <Link to={c.href} className={cls}>{inner}</Link> : <a href={c.href} className={cls}>{inner}</a>}</li>
+        return <li key={c.href} className="m-0 min-w-0">{Link ? <Link to={c.href} className={cls}>{inner}</Link> : <a href={c.href} className={cls}>{inner}</a>}</li>
       })}
     </ul>
   )

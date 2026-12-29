@@ -25,7 +25,7 @@ related:
 
 # Stationery desk
 
-**Left 2026-12-05:** the desk is kol-branding's now, with the brand side (plan-2026-12-05-brand-side-leaves-foundry-retires W4); the app is in `_local/retired/142-brand-apps/stationery/`. This page is its record as it stood.
+**Left 2026-12-05:** the desk is kol-branding's now, with the brand side (plan-2026-12-05-brand-side-leaves-foundry-retires W4); the app is in `_local/trash/142-brand-apps/stationery/`. This page is its record as it stood.
 
 | | |
 |---|---|

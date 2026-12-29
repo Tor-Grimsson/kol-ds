@@ -1,6 +1,4 @@
 import { Children, createContext, isValidElement, useContext, useRef, useState } from 'react'
-import useGrabEdge from '../hooks/useGrabEdge.js'
-import { GRAB_COLUMN } from '../utilities/motion.js'
 import { moveSplit, startSizes, keyStep } from '../utilities/resizable.js'
 
 const GroupCtx = (globalThis[Symbol.for('@kolkrabbi/kol-component/ResizableGroup')] ??= createContext(null))
@@ -128,25 +126,21 @@ function SplitHandle({ group, index, withHandle, className }) {
  * @param {number}   [value]      pixel mode: the size it sets, for its aria value
  * @param {number}   [min]        pixel mode: the smallest size
  * @param {number}   [max]        pixel mode: the largest size
- * @param {object}   [grab]       pixel mode: the grab pill's tuning (useGrabEdge); defaults to the column browser's
  * @param {string}   [label='Resize']
- * @param {string}   [className]  pixel mode: replaces the line's own classes (a Rail draws its grab pill)
+ * @param {string}   [className]  pixel mode: replaces the line's own classes (a Rail draws `kol-rail-grab`)
  */
-export function ResizableHandle({ withHandle = false, axis = 'x', onStart, onDrag, onEnd, onKey, value, min, max, grab = GRAB_COLUMN, label = 'Resize', className, ...rest }) {
+export function ResizableHandle({ withHandle = false, axis = 'x', onStart, onDrag, onEnd, onKey, value, min, max, label = 'Resize', className, ...rest }) {
   const group = useContext(GroupCtx)
   const slot = useContext(SlotCtx)
   if (group && slot?.handle != null) return <SplitHandle group={group} index={slot.handle} withHandle={withHandle} className={className ?? ''} />
-  return <EdgeHandle {...{ axis, onStart, onDrag, onEnd, onKey, value, min, max, grab, label, className }} {...rest} />
+  return <EdgeHandle {...{ axis, onStart, onDrag, onEnd, onKey, value, min, max, label, className }} {...rest} />
 }
 
-function EdgeHandle({ axis, onStart, onDrag, onEnd, onKey, value, min, max, grab, label, className, ...rest }) {
-  const ref = useRef(null)
-  useGrabEdge(ref, { axis: axis === 'x' ? 'y' : 'x', ...grab })
+function EdgeHandle({ axis, onStart, onDrag, onEnd, onKey, value, min, max, label, className, ...rest }) {
   const { dragging, ...events } = useDrag({ axis, onStart, onDrag, onEnd })
   const keyed = typeof onKey === 'function'
   return (
     <div
-      ref={ref}
       role="separator"
       tabIndex={keyed ? 0 : undefined}
       aria-orientation={axis === 'x' ? 'vertical' : 'horizontal'}

@@ -1,8 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { CodeBlock, ToggleGroup } from '@kolkrabbi/kol-component'
-import { DocHeader, DocSection } from '@kolkrabbi/kol-workshop'
+import { DocHeader } from '@kolkrabbi/kol-workshop'
 
-const PAGE = [
+const PAGE_ROLES = [
   ['kol-doc-heading', 'A page title'],
   ['kol-doc-section-title', 'A section heading'],
   ['kol-doc-subsection-title', 'A heading inside a section'],
@@ -11,7 +11,7 @@ const PAGE = [
   ['kol-doc-caption', 'A line under a picture or a table'],
 ]
 
-const APP = [
+const APP_ROLES = [
   ['kol-ui-title', 'The title of a window or a rail'],
   ['kol-ui-rail-title', 'The name of what is selected, in a rail'],
   ['kol-ui-document', 'The name of the open file'],
@@ -59,8 +59,10 @@ function Role({ name, use, font }) {
   )
 }
 
-/** The type roles and the font modes. The mode switch sets the page's own root while the page is open. */
-export default function TypePage() {
+const LEDE = 'Set text with a role class. The role holds the font, the size, the line height and the weight.'
+
+/** The font modes. The switch sets the page's own root while the page is open. */
+function Fonts() {
   const [font, setFont] = useState(() => document.documentElement.dataset.font ?? 'default')
   useEffect(() => {
     const was = document.documentElement.dataset.font
@@ -72,24 +74,36 @@ export default function TypePage() {
     setFont(next)
   }
   return (
+    <>
+      <p className="kol-doc-body"><code className="kol-doc-code-inline">data-font</code> on the root picks the font mode. With none, the display and heading sets are TG Rot and the roles below are Inter. Inter and Special Gothic change the display and heading sets; Malromur changes the roles too.</p>
+      <ToggleGroup size="md" value={font} onChange={pick} options={MODES} ariaLabel="Font" />
+      <ul className="m-0 flex flex-col">{SETS.map(([name, use]) => <Role key={name} name={name} use={use} font={font} />)}</ul>
+      <div className="[&>*]:m-0"><CodeBlock language="html" filename="index.html" code={FONT} /></div>
+      <p className="kol-doc-body">A mode loads its font from <code className="kol-doc-code-inline">/fonts/</code>, so serve the files from your public folder. To use a font of your own, set the families after the theme import.</p>
+      <div className="[&>*]:m-0"><CodeBlock language="css" filename="src/index.css" code={OWN} /></div>
+    </>
+  )
+}
+
+const Roles = ({ text, roles }) => (
+  <>
+    <p className="kol-doc-body">{text}</p>
+    <ul className="m-0 flex flex-col">{roles.map(([name, use]) => <Role key={name} name={name} use={use} />)}</ul>
+  </>
+)
+
+export const TYPE = {
+  Fonts: <Fonts />,
+  'Page roles': <Roles text="For documents and sites, like this page." roles={PAGE_ROLES} />,
+  'App roles': <Roles text="For tools: windows, rails and controls." roles={APP_ROLES} />,
+}
+
+/** A page of Type: the font modes, or one set of roles. */
+export default function TypePage({ name }) {
+  return (
     <div className="mx-auto flex w-full max-w-[640px] flex-col gap-10 [&_.kol-codeblock:not(.kol-codeblock--bare)]:rounded-[var(--kol-radius-12)]">
-      <DocHeader title="Type" lede="Set text with a role class. The role holds the font, the size, the line height and the weight." />
-      <DocSection id="fonts" title="Fonts">
-        <p className="kol-doc-body"><code className="kol-doc-code-inline">data-font</code> on the root picks the font mode. With none, the display and heading sets are TG Rot and the roles below are Inter. Inter and Special Gothic change the display and heading sets; Malromur changes the roles too.</p>
-        <ToggleGroup size="md" value={font} onChange={pick} options={MODES} ariaLabel="Font" />
-        <ul className="m-0 flex flex-col">{SETS.map(([name, use]) => <Role key={name} name={name} use={use} font={font} />)}</ul>
-        <div className="[&>*]:m-0"><CodeBlock language="html" filename="index.html" code={FONT} /></div>
-        <p className="kol-doc-body">A mode loads its font from <code className="kol-doc-code-inline">/fonts/</code>, so serve the files from your public folder. To use a font of your own, set the families after the theme import.</p>
-        <div className="[&>*]:m-0"><CodeBlock language="css" filename="src/index.css" code={OWN} /></div>
-      </DocSection>
-      <DocSection id="page-roles" title="Page roles">
-        <p className="kol-doc-body">For documents and sites, like this page.</p>
-        <ul className="m-0 flex flex-col">{PAGE.map(([name, use]) => <Role key={name} name={name} use={use} font={font} />)}</ul>
-      </DocSection>
-      <DocSection id="app-roles" title="App roles">
-        <p className="kol-doc-body">For tools: windows, rails and controls.</p>
-        <ul className="m-0 flex flex-col">{APP.map(([name, use]) => <Role key={name} name={name} use={use} font={font} />)}</ul>
-      </DocSection>
+      <DocHeader title={name} lede={LEDE} />
+      <div className="flex flex-col gap-4">{TYPE[name]}</div>
     </div>
   )
 }

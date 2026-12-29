@@ -3,12 +3,12 @@
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** atoms
 - **Family:** Editor
-- **Tags:** `family/editor` `used-by/kol-branding` `used-by/kol-chess` `used-by/kol-foundry` `used-by/kol-fxr` `used-by/kol-hq` `used-by/kol-mirror` `used-by/kol-monitor` `used-by/kol-website`
+- **Tags:** `family/editor` `used-by/kol-branding` `used-by/kol-chess` `used-by/kol-chrome-vcap` `used-by/kol-foundry` `used-by/kol-fxr` `used-by/kol-hq` `used-by/kol-mirror` `used-by/kol-monitor` `used-by/kol-website`
 - **Origin:** `kol-theme 0.299.0 kol-components-molecules.css:34-38`
-- **Real-world usages found:** 673 across 266 files in 8 apps
-- **Weighted inbound:** 901★ across 266 edges: 18×5★ · 67×4★ · 181×3★
-- **Used in:** kol-branding, kol-chess, kol-foundry, kol-fxr, kol-hq, kol-mirror, kol-monitor, kol-website
-- **Drawn by:** AccountForm, Alert, AlertDialog, AppItemMenuProvider, AppLanding, AppShell, AudioTile, Bezier, BrowserTopBar, ButtonExpand, ButtonGroup, ButtonSplit and 221 more
+- **Real-world usages found:** 687 across 267 files in 9 apps
+- **Weighted inbound:** 905★ across 267 edges: 18×5★ · 68×4★ · 181×3★
+- **Used in:** kol-branding, kol-chess, kol-chrome-vcap, kol-foundry, kol-fxr, kol-hq, kol-mirror, kol-monitor, kol-website
+- **Drawn by:** AccountForm, Alert, AlertDialog, AppItemMenuProvider, AppLanding, AudioTile, Bezier, BrowserTopBar, ButtonExpand, ButtonGroup, ButtonSplit, Calendar and 220 more
 
 ## Who depends on this
 
@@ -28,7 +28,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 5 | 3 | `kol-branding/apps/brand/src/studiolab/components/social/social-pack-picker.jsx` |
 | 5 | 3 | `kol-branding/apps/brand/src/studiolab/components/typography/specimen-preview.jsx` |
 | 5 | 3 | `kol-chess/src/chess/apparatus/NotationPanel.jsx` |
-| … | | _254 more_ |
+| … | | _255 more_ |
 
 ## Import
 

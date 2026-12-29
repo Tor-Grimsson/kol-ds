@@ -38,7 +38,7 @@
 - **Acceptance:** 0 reads of `--kol-rung-*` outside the alias line; `pnpm measure:skins --all` prints 0; `pnpm lookups` prints "All families agree"; the ticket is filed.
 
 ### 2.2 — Comments, scripts and docs — ✅ built 2026-12-08
-- One pass (`_local/tmp/183-rename-rung/rename.py`): 525 words in 145 files, case kept (`sameStep`, `STEP_CLASSES`). Three scripts that build the token's name from parts were set by hand (`measure-skins.mjs`, `validate-skin-geometry.mjs`, `generate-lookups.mjs`). The usage file and the lookups were regenerated.
+- One pass (`_local/trash/183-rename-rung/rename.py`): 525 words in 145 files, case kept (`sameStep`, `STEP_CLASSES`). Three scripts that build the token's name from parts were set by hand (`measure-skins.mjs`, `validate-skin-geometry.mjs`, `generate-lookups.mjs`). The usage file and the lookups were regenerated.
 - The word replaced by the ruled one in comments, script names and messages, and the living docs (`09-sizes.md` and on). No user-facing copy changes.
 - **Acceptance:** `grep -ri rung` over `packages`, `scripts`, `showcase/src` and `docs/documentation` prints 0 outside the alias line; `pnpm validate` holds at its old failures.
 

@@ -8,7 +8,7 @@
  *   a part ruled `keep` with no master in `figma/masters.json`
  *   a master with no code part, unless `figma/masters-owed.json` names it: it waits in the library until he starts Figma work
  *   a drawn part with no linked Code Connect file
- *   an icon in the icon set with no master, or an icon master with no drawing
+ *   an icon in the icon set with no master (unless `figma/masters-owed.json` names it), or an icon master with no drawing
  *   an icon file that `write-figma-icons.mjs` would write differently
  *
  * The library side is `figma/masters.json`, the snapshot the Figma agent retakes after it adds, renames or trashes a
@@ -44,7 +44,7 @@ add('verdict that is not keep or no-drawing (finish the merge or the retirement)
 add('kept part with no master', sync.parts.filter((p) => verdictOf(p.id) === 'keep' && !p.master).map((p) => p.id))
 add('master with no code part', sync.mastersWithoutCode.map((m) => m.name).filter((name) => !owed.includes(name)))
 add('drawn part with no linked Code Connect file', sync.parts.filter((p) => p.master && !p.file?.linked).map((p) => p.id))
-add('icon with no master (a `-solid` drawing counts under its base icon\'s set)', sync.icons.filter((i) => !i.master).map((i) => i.name))
+add('icon with no master (a `-solid` drawing counts under its base icon\'s set)', sync.icons.filter((i) => !i.master && !owed.includes(i.name)).map((i) => i.name))
 add('icon master with no drawing in the icon set', sync.iconMastersWithoutCode.map((m) => m.name))
 
 const icons = run('write-figma-icons.mjs', ['--check'])

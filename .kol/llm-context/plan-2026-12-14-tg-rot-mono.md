@@ -30,7 +30,7 @@ How fxr deals with it: fxr serves the TG files itself (`public/fonts/`) and list
 
 ## W3 — The demo
 
-### 3.1 — Where he can see it — ✅ built 2026-12-14: the Mono row flips the face and survives a reload (`_local/screenshots/355`); `/foundations/mono` loads with 0 errors (`354`); Default light and dark in both monos, Style read back (`386` to `389`)
+### 3.1 — Where he can see it — ✅ built 2026-12-14: the Mono row flips the face and survives a reload (`_local/trash/_media/screenshots/001-before-888/355`); `/foundations/mono` loads with 0 errors (`354`); Default light and dark in both monos, Style read back (`386` to `389`)
 - A Mono row in the settings Rail every app already has (`HubSettingsRail`): JetBrains or TG Rot Mono, saved like the Style, stamping `data-mono`. So the swap shows in any app, Default above all, where the whole UI is mono.
 - A showcase specimen page for TG Rot Mono: weights, italics, the UI sizes (`kol-mono-10` to `-14`), code in `CodeCell`, and the two monos side by side.
 - **Acceptance:** the settings row flips the computed face across a live app and survives a reload; the specimen page loads with 0 errors; pictures of Default light and dark in both monos.

@@ -3,7 +3,7 @@ title: Workshop system
 type: reference
 status: active
 created: 2026-08-01
-updated: 2026-12-28
+updated: 2026-12-29
 description: The handrolled docs subsystem in kol-workshop
 aliases:
   - workshop system
@@ -105,9 +105,9 @@ barrel and `./engine` re-export the same names so nothing breaks. Self-checks: `
   shell's own: the two bars, the rails, the search **Scope** (All, This, Pick, Pick a switch per space; 2026-10-29,
   `kol-workshop` 0.44.0), quick search, `SearchPage` and the tab bar cover only the scoped spaces, the active space's
   tab always stays, an old `limitToSpace` reads as This. Remembered per viewer. The rail is
-  kol-shell's **`HubSettingsRail`**, the one AppHub opens (2026-10-29, `kol-workshop` 0.42.0): Settings, Shortcuts,
+  kol-shell's **`HubSettingsRail`**, the one AppClassic opens (2026-10-29, `kol-workshop` 0.42.0): Settings, Shortcuts,
   About, Docs, the theme toggle and reset in its footer; **`app`** (`{ name, about, links, docs }`) feeds About and Docs.
-- **Keys**: ⌘K and `/` search; `S` (and `?`) AppHub's shortcuts modal (`CommandOverlay mode="shortcuts"`); `,` settings;
+- **Keys**: ⌘K and `/` search; `S` (and `?`) AppClassic's shortcuts modal (`CommandOverlay mode="shortcuts"`); `,` settings;
   `<` the top bar, `>` the tab bar, `|` both: a hidden bar gives its height to the content and the rails.
 - **`DocumentationReader blocks`**: a consumer's own drawing for a block type, `{ [type]: (block, { docId, file, metadata, key }) => node | null }`; asked first, `null` falls through to the reader's own (2026-10-29, kol-hq's keycap ref cards).
 - **`brandLabel`**, **`usePageMeta`**, per-space rails, the one scroll region: [[02-shells|shells § The space table]].

@@ -39,9 +39,11 @@ The frame is the Chassis: `docs/documentation/04-compositions/29-chassis.md` in 
 
 `account` is `{ name, initial, picture, menu }`: the chip at the rail's foot. `menu` is the host's rows, `[{ label, icon?, onPress }]`, drawn in the chip's menu after Folio's own (Sign out is one); Folio does no signing in.
 
-`shelfPictures` is a list of addresses of pictures of a bookshelf; the front page's head shows one of them. Without it there is no picture.
+`shelfPictures` is a list of addresses of pictures of a bookshelf; the hero shows one of them. Without it there is no picture.
 
-`@kolkrabbi/kol-folio/dashboard` is Folio's dashboard as one component taking data: `name`, `status`, `lanes`, `onToggle`, `project`, `week`, `onWeek`, `today`, `events`, `running`, `footer`, `tabs` (a tab with `element` draws the host's body under the bar), `tab`, `onTab`, `action`, and `wall`, which draws the board as kol-dashboards' `DashboardWall` (one screen for a big monitor; its props pass through). It fetches nothing and needs `@kolkrabbi/kol-dashboards` installed; the props are documented in `src/FolioDashboard.jsx`.
+`hero` turns on the hero, a page at `/landing` that presents Folio: a headline, a picture and the featured books. Off by default; `/landing` then opens Home.
+
+`@kolkrabbi/kol-folio/dashboard` is Folio's dashboard as one component taking data: `name`, `status`, `lanes`, `onToggle`, `project`, `week`, `onWeek`, `today`, `events`, `running`, `footer`, `tabs` (a tab with `element` draws the host's body under the bar), `tab`, `onTab`, `action`, and `wall`, which draws the board as kol-dashboards' `DashboardWall` under the same bar (one screen for a big monitor; its props pass through). It fetches nothing and needs `@kolkrabbi/kol-dashboards` installed; the props are documented in `src/FolioDashboard.jsx`.
 
 The client's contract is in `src/client.js`: `list`, `read`, `save`, `create`, `convert`, `meta`, `upload`, `assetUrl`, and the optional `check`. Resume's PDF button uses three more, all optional: `pdf({ path, name })` answers the sheet at `path` as a PDF `Blob`, or `{ faults }` (without it, the browser's print window opens on the same sheet); `links(urls)` answers `{ offline, links: [{ url, dead, why }] }` for the check; `sent({ key, name, blob })` keeps the PDF an application was sent with.
 

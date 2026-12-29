@@ -3,11 +3,11 @@
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** molecules
 - **Family:** none
-- **Tags:** `used-by/kol-branding` `used-by/kol-chess` `used-by/kol-fxr` `used-by/kol-website`
-- **Real-world usages found:** 52 across 41 files in 4 apps
-- **Weighted inbound:** 126★ across 41 edges: 3×4★ · 38×3★
-- **Used in:** kol-branding, kol-chess, kol-fxr, kol-website
-- **Drawn by:** Bezier, BrowseBar, BrowseControls, ButtonGroup, DocumentEditor, EditBar, EndPointSelect, EnvelopeGenerator, EnvelopeModeToggle, FontBar, HubSettings, MediaInspector and 13 more, which reach kol-foundry, kol-hq, kol-mirror, kol-monitor
+- **Tags:** `used-by/kol-branding` `used-by/kol-chess` `used-by/kol-foundry` `used-by/kol-fxr` `used-by/kol-website`
+- **Real-world usages found:** 57 across 45 files in 5 apps
+- **Weighted inbound:** 138★ across 45 edges: 3×4★ · 42×3★
+- **Used in:** kol-branding, kol-chess, kol-foundry, kol-fxr, kol-website
+- **Drawn by:** Bezier, BrowseBar, BrowseControls, ButtonGroup, DocumentEditor, EditBar, EndPointSelect, EnvelopeGenerator, EnvelopeModeToggle, FontBar, HubSettings, MediaInspector and 15 more, which reach kol-chrome-vcap, kol-hq, kol-mirror, kol-monitor
 
 ## Who depends on this
 
@@ -22,12 +22,12 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 3 | 2 | `kol-branding/apps/brand/src/studiolab/components/colors/gradient-studio.jsx` |
 | 3 | 2 | `kol-branding/apps/brand/src/studiolab/components/guidelines/guidelines-workspace.jsx` |
 | 3 | 2 | `kol-branding/apps/brand/src/studiolab/components/icons/icon-controls.jsx` |
+| 3 | 2 | `kol-fxr/src/editor/randomiser/WorkRandomiser.jsx` |
 | 3 | 2 | `kol-website/apps/web/src/components/sections/foundry/FoundryNextKolbox.jsx` |
 | 3 | 1 | `kol-branding/apps/brand/src/deck/DeckEditor.jsx` |
 | 3 | 1 | `kol-branding/apps/brand/src/studiolab/components/backgrounds/generator-controls.jsx` |
 | 3 | 1 | `kol-branding/apps/brand/src/studiolab/components/brand/brand-preview.jsx` |
-| 3 | 1 | `kol-branding/apps/brand/src/studiolab/components/canvas/svg-preview-canvas.jsx` |
-| … | | _29 more_ |
+| … | | _33 more_ |
 
 ## Import
 
@@ -51,11 +51,18 @@ From `kol-chess/src/stats/StatsPage.jsx`:
           onChange={(days) => onChange({ ...filter, days, from: ALL, to: ALL })} />
 ```
 
-From `kol-fxr/src/typelab/RailSections.jsx`:
+From `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx`:
 
 ```jsx
-<ToggleGroup ariaLabel={label} className="w-full" value={value} onChange={onChange}
-    options={set.map(([v, icon, word]) => ({ value: v, label: <><IconLoader name={icon} size={16} />
+<ToggleGroup className="w-full" ariaLabel="Base" value={base} onChange={(b) => update((p) => ({ ...p, base: b }))}
+            options={[{ value: 'sans', label: 'Sans' }, { value: 'serif', label: 'Serif' }, { value: 'blackletter', label: 'Black' }]} />
+```
+
+From `kol-fxr/src/editor/labs/Generative.jsx`:
+
+```jsx
+<ToggleGroup key={bar[0].key} variant="multiple" ariaLabel="Rolls" className="w-full" value={on} options={bar.map((p) => ({ value: p.key, label: p.label, ariaLabel: `Roll ${p.label}` }))}
+                onChange={(next) => { const p = bar.find((x) => on.includes(x.key) !== next.includes(x.key)); if (p) toggleKeep(p.key) }} />
 ```
 
 From `kol-website/apps/foundry/src/TypefacePageNext.jsx`:
@@ -63,13 +70,4 @@ From `kol-website/apps/foundry/src/TypefacePageNext.jsx`:
 ```jsx
 <ToggleGroup variant="icons" value={align} onChange={setAlign}
                       options={['left', 'center', 'right'].map((a) => ({ value: a, icon: `text-align-${a}`, ariaLabel: `Align ${a}` }))} />
-```
-
-From `kol-branding/apps/brand/src/studiolab/components/backgrounds/background-controls.jsx`:
-
-```jsx
-<ToggleGroup
-                type="single"
-                value={look.variant}
-                onValueChange={(value) =>
 ```

@@ -1,6 +1,6 @@
 # @kolkrabbi/kol-print
 
-Markdown to a Kolkrabbi A4 document: the sheets, PDF, DOCX and MD. The engine behind the `kol-print` CLI and kol-styleguide's `PrintStudio`.
+Markdown to a Kolkrabbi A4 document: the sheets, PDF, DOCX and MD. The engine behind the `kol-print` CLI and Folio's Print.
 
 Plain JS, no React. Pagination is measured, so it runs in a browser: `paginateInDocument` in the page you are in, or the CLI's headless Chrome, the same script either way.
 
@@ -22,6 +22,13 @@ const md = toMarkdown(markdown, { meta, studio, doc })
 ## The studio
 
 `import PrintStudio from '@kolkrabbi/kol-print/studio'`: the engine in a page, pick a layout, write the document, see the sheets, take PDF, DOCX or MD. Needs kol-component and React.
+
+- It opens with a sample text. `markdown`, `meta` and `layout` start it with yours, and `onChange({ markdown, meta, layout })` hands back what changed.
+- The layouts are `document`, `letter` and `invoice`. An invoice's sums are typed, not counted.
+- Logo, side, font, margins and colour are kept in the browser's storage, `kol-print-options`.
+- A line pressed on the page is edited there and in the Markdown.
+
+The options without the studio: `const page = pageOf({ layout, font, margins, color, side })`, then `flow(markdown, meta, studio, { layout })`, and `page` handed to `printHtml` and `toDocxBlob`.
 
 ## CLI
 

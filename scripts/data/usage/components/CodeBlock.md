@@ -7,7 +7,7 @@
 - **Real-world usages found:** 15 across 12 files in 3 apps
 - **Weighted inbound:** 37★ across 12 edges: 1×4★ · 11×3★
 - **Used in:** kol-branding, kol-chess, kol-website
-- **Drawn by:** DocumentationReader, KindPreview, MarkdownBody, MarkdownPage, which reach kol-fxr, kol-hq, kol-mirror, kol-monitor
+- **Drawn by:** DocumentationReader, KindPreview, MarkdownBody, MarkdownPage, which reach kol-chrome-vcap, kol-fxr, kol-hq, kol-mirror, kol-monitor
 
 ## Who depends on this
 

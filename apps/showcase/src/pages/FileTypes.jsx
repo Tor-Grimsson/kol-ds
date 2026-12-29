@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { EXT_KINDS, KIND_LABEL, KindPreview, MediaTile, MediaViewer } from '@kolkrabbi/kol-component'
-import { DocHeader, DocSection } from '@kolkrabbi/kol-workshop'
-import useFullWidth from '../useFullWidth.js'
+import { DocSection } from '@kolkrabbi/kol-workshop'
 import notes from '../samples/harbour-notes.md?url'
 
 const ASSETS = import.meta.glob([
@@ -34,32 +33,41 @@ const ALL = [...DRAWN, ...ICONS]
 const FILES = ALL.map((t) => t.file)
 const labelOf = (file) => KIND_LABEL[ALL.find((t) => t.file === file).kind]
 
-const Types = ({ types, onOpen }) => (
-  <ul className="grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-x-4 gap-y-8">
-    {types.map(({ kind, exts, text, poster, file }) => {
-      const open = (e) => !e.target.closest('button') && onOpen(FILES.indexOf(file))
-      return (
-        <li key={kind} data-kind={kind} className="flex min-w-0 flex-col gap-2">
-          <MediaTile name={KIND_LABEL[kind]} onClick={open} onDoubleClick={open}
-            preview={kind === 'image' ? <img src={file.url} alt="" loading="lazy" /> : <span className="kol-media-thumb flex size-full items-center justify-center overflow-hidden"><KindPreview fit="tile" o={file} poster={poster} /></span>} />
-          <p className="kol-ui-body text-center text-body">{exts.join(', ')}</p>
-          {text && <p className="kol-ui-body text-center text-balance text-meta">{text}</p>}
-        </li>
-      )
-    })}
-  </ul>
-)
+const tileOf = ({ kind, poster, file }) => (kind === 'image' ? <img src={file.url} alt="" loading="lazy" /> : <span className="kol-media-thumb flex size-full items-center justify-center overflow-hidden"><KindPreview fit="tile" o={file} poster={poster} /></span>)
 
-/** Every kind of file KindPreview knows, a sample of each, opening in MediaViewer's window. */
+/** One kind of file: as it stands in the file browser, and as Quick Look opens it. */
+function Type({ type, onOpen }) {
+  const { kind, exts, text, poster, file } = type
+  return (
+    <li data-kind={kind} className="flex min-w-0 flex-col gap-3">
+      <div>
+        <h3 className="kol-ui-title">{KIND_LABEL[kind]}</h3>
+        <p className="kol-ui-body text-body">{exts.join(', ')}</p>
+      </div>
+      <div className="grid grid-cols-[160px_minmax(0,1fr)] items-start gap-4 max-sm:grid-cols-1">
+        <MediaTile name={file.key} onClick={onOpen} onDoubleClick={onOpen} preview={tileOf(type)} />
+        <div data-quick-look className="flex h-64 flex-col overflow-hidden rounded-[var(--kol-radius-8)] border border-fg-08 bg-surface-secondary">
+          <span className="kol-ui-body truncate border-b border-fg-08 px-3 py-2 text-emphasis">{file.key}</span>
+          <div className="flex min-h-0 flex-1 items-center-safe justify-center overflow-x-hidden overflow-y-auto">
+            {kind === 'image' ? <img src={file.url} alt="" loading="lazy" className="size-full object-contain" /> : <KindPreview o={file} poster={poster} />}
+          </div>
+        </div>
+      </div>
+      {text && <p className="kol-ui-body text-meta">{text}</p>}
+    </li>
+  )
+}
+
+/** Every kind of file KindPreview knows, in the file browser and in Quick Look. A press opens it in MediaViewer's window. */
 export default function FileTypes() {
   const [index, setIndex] = useState(null)
-  useFullWidth()
   return (
-    <article className="flex w-full min-w-0 flex-col gap-10">
-      <DocHeader title="File types" lede="Every kind of file KOL can preview, with a sample of each. Press one to open it." />
-      <DocSection id="drawn" title="With a preview"><Types types={DRAWN} onOpen={setIndex} /></DocSection>
-      <DocSection id="without-a-preview" title="Without a preview"><Types types={ICONS} onOpen={setIndex} /></DocSection>
+    <DocSection id="file-types" title="File types">
+      <p className="kol-doc-body">Every kind of file KOL can preview, with a sample of each: in the file browser at the left, in Quick Look at the right. Press one to open it.</p>
+      <ul className="m-0 mt-4 grid grid-cols-[repeat(auto-fill,minmax(min(100%,440px),1fr))] gap-x-8 gap-y-10">
+        {ALL.map((type) => <Type key={type.kind} type={type} onOpen={() => setIndex(FILES.indexOf(type.file))} />)}
+      </ul>
       <MediaViewer variant="window" files={FILES} index={index} onIndex={setIndex} meta={labelOf} onClose={() => setIndex(null)} />
-    </article>
+    </DocSection>
   )
 }

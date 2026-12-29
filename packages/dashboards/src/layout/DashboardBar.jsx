@@ -1,25 +1,10 @@
 import { useRef } from 'react'
 import { FilledTriggers, useMobile, useScrollFade } from '@kolkrabbi/kol-component'
 
-const CHIPS = {
-  '--kol-btn-h': 'var(--kol-ctl-44)',
-  '--kol-btn-r': 'calc(var(--kol-ctl-44) / 2)',
-  '--kol-btn-px': '10px',
-  '--kol-btn-gap': '6px',
-  '--kol-btn-size': 'var(--kol-phone-text-2)',
-  '--kol-btn-lh': 'var(--kol-phone-text-2-lh)',
-  '--kol-btn-weight': 'var(--kol-phone-weight)',
-  '--kol-btn-tone-border-w': '4px',
-  '--kol-btn-tone-border': 'transparent',
-  '--kol-state-rest': 'var(--kol-ui-field)',
-  '--kol-state-on': 'var(--kol-ui-field-strong)',
-  '--kol-btn-tone-fg': 'var(--kol-surface-on-primary)',
-}
-const CHIP_ROW = 'flex items-center [&_.kol-btn]:bg-clip-padding [&_.kol-btn]:border-4! [&_.kol-btn]:border-transparent!'
 /**
  * DashboardBar: The row over a dashboard's cards. What is live now at the left, the filter, the date and the menu at the right.
  *
- * On mobile it is one row and never two: each button is a chip with a fill, 36 to the eye and 44 to the finger.
+ * On mobile it is one row and never two, and every button has a fill.
  *
  * @param {ReactNode} [lead]          at the left; on mobile keep it to a dot and a number
  * @param {boolean}   [scroll=false]  on mobile the chips start at the left and scroll sideways, with a fade where more lies
@@ -37,10 +22,10 @@ export default function DashboardBar({ lead, scroll = false, children, className
     </div>
   )
   return (
-    <div {...rest} className={`flex h-11 items-center gap-2 ${className}`.trim()}>
+    <div {...rest} className={`flex h-8 items-center gap-2 ${className}`.trim()}>
       {lead && <div className="flex shrink-0 items-center">{lead}</div>}
-      <div ref={row} data-density="desk" style={CHIPS}
-        className={`${CHIP_ROW} ${scroll ? 'kol-scroll-fade--x -mx-1 min-w-0 flex-1 overflow-x-auto [scrollbar-width:none] [&>*]:shrink-0' : '-mr-1 ml-auto min-w-0'}`}>
+      <div ref={row} data-density="phone"
+        className={`flex items-center gap-2 ${scroll ? 'kol-scroll-fade--x -my-1.5 min-w-0 flex-1 overflow-x-auto py-1.5 [scrollbar-width:none] [&>*]:shrink-0' : 'ml-auto min-w-0'}`}>
         <FilledTriggers.Provider value>{children}</FilledTriggers.Provider>
       </div>
     </div>

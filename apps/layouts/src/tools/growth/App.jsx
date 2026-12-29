@@ -1,4 +1,4 @@
-import { AppHub } from '@kolkrabbi/kol-shell'
+import { AppClassic } from '@kolkrabbi/kol-shell'
 import { GrowthLineStage } from '@kolkrabbi/kol-component'
 import logomark from '@kolkrabbi/kol-identity/svg/kolkrabbi/kolkrabbi-logomark.svg?url'
 import { useSubPath } from '../../subpath.js'
@@ -32,7 +32,8 @@ export default function App() {
   const [sub, navigate] = useSubPath('/tools/growth')
   const path = PAGES[sub] ? sub : '/orb'
   return (
-    <AppHub
+    <AppClassic
+      step="pages"
       app={APP}
       items={[{ icon: 'circle', path: '/orb', label: 'Orb' }, { icon: 'polygon', path: '/path', label: 'Path' }, { icon: 'polygon', path: '/outline', label: 'Outline' }]}
       currentPath={path}
@@ -43,6 +44,6 @@ export default function App() {
       <div className="h-dvh min-h-0">
         <GrowthLineStage key={path} {...PAGES[path]} className="text-fg-48" />
       </div>
-    </AppHub>
+    </AppClassic>
   )
 }

@@ -52,10 +52,10 @@ function readStore() {
   }
 }
 
-export function loadSettings(bucketId) {
+export function loadSettings(bucketId, skin) {
   const base = DEFAULTS[bucketId] || BASE;
   const store = readStore();
-  return { ...base, ...(store[bucketId] || {}), skin: store.skin ?? base.skin, columnHeight: COLUMN_HEIGHT, filters: false };
+  return { ...base, ...(store[bucketId] || {}), skin: skin ?? store.skin ?? base.skin, columnHeight: COLUMN_HEIGHT, filters: false };
 }
 
 export function saveSettings(bucketId, settings) {

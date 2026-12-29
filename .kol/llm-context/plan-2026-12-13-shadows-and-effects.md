@@ -1,7 +1,7 @@
 # Plan — Shadows and effects follow the Style and the mode, and the theme's leftovers
 
 **Raised:** 2026-12-13, his questions: *"what about elevation and shadows, do they conform to the themes? what effects are there on the themse?"*, then *"sounds like you need to organise this to a /p plan"*.
-**Status:** BUILT 2026-12-13, all seven W done, `pnpm validate` 50 gates clean; kol-theme 0.282.0, kol-component 0.444.0, kol-shell 0.164.1, kol-dashboards 0.23.2, kol-hardware 0.13.3. Open: his look at `/foundations/effects` (old beside new, `_local/screenshots/137-effects-before.png` and `138-effects-after.png`); the before column and `effects-before.json` leave when he says the new values stand.
+**Status:** BUILT 2026-12-13, all seven W done, `pnpm validate` 50 gates clean; kol-theme 0.282.0, kol-component 0.444.0, kol-shell 0.164.1, kol-dashboards 0.23.2, kol-hardware 0.13.3. Open: his look at `/foundations/effects` (old beside new, `_local/trash/_media/screenshots/001-before-888/137-effects-before.png` and `138-effects-after.png`); the before column and `effects-before.json` leave when he says the new values stand.
 **Shape:** W › phase › list.
 **Laws carried:** the docs define (`docs/documentation/01-foundations/01-tokens.md`, `02-color.md`), so a token that changes is documented in the same change. A token that leaves gets its row in `docs/operations/01-release/04-retirements.md` and its alias window. No comments in code (`docs/operations/11-development-rules/01-no-comments.md`). Publish at the end of each W.
 **How a phase closes:** measurable acceptance line first, `pnpm validate` green, then Playwright pictures of a menu, a tooltip, a modal, a float window and a glass part in Default and Kolbox, light and dark, before and after.
@@ -20,7 +20,7 @@
 ## W0 — The unused 179 out (from status-colours-one-set 5.3)
 
 ### 0.1 — Retired, and the scan kept as a gate
-- The 179 the scan and the read agree nothing uses (120 classes, 59 properties; `_local/tmp/240-theme-scan/sorted.md`, his *"ok"*) move out of `packages/theme` to `_local/retired/`, with a row in `04-retirements.md`. The `.elevation-*` classes are among them.
+- The 179 the scan and the read agree nothing uses (120 classes, 59 properties; `_local/retired/413-notes-and-plan-drafts/240-theme-scan/sorted.md`, his *"ok"*) move out of `packages/theme` to `_local/retired/`, with a row in `04-retirements.md`. The `.elevation-*` classes are among them.
 - The retirements gate's class baseline is rewritten in the same change (`validate-retirements.mjs --write-classes`).
 - `scripts/scan-theme-unused.mjs` becomes `validate:theme-unused`; the aliases in their window, the ladder steps and utility state forms, and the documented type roles (`.kol-md-*`, `.kol-reader-*`) are named kept sets.
 - Not checked: repos that exist only on the iMac.
@@ -82,7 +82,7 @@ His words: *"its impossible for me to visuualise any of this. showcase for effec
 
 ## As built (2026-12-13)
 
-- W0: 173 left, not 179: eight of the 179 were aliases in their window on the ledger, now kept by the scan. Three more went in a second wave (read only by removed rules). 16 showcase pictures before and after are identical but for one anti-aliased pixel (`_local/tmp/241-w0-before-after/`). In `_local/retired/211-theme-unused/`.
+- W0: 173 left, not 179: eight of the 179 were aliases in their window on the ledger, now kept by the scan. Three more went in a second wave (read only by removed rules). 16 showcase pictures before and after are identical but for one anti-aliased pixel (`_local/trash/_media/241-w0-before-after/`). In `_local/retired/211-theme-unused/`.
 - W1: Default light float, menu, modal and rail-up are softer (0.16 and 0.12 black), dark as before; Default tooltip stays none. Kolbox keeps its own menu, modal and tooltip, whose inset white rim is a highlight, not a glow; no outer shadow is white.
 - W2: 16 typed shadows read the set; five are allowed, each with its reason in `scripts/validate-shadows.mjs`.
 - W3: `surface="glass-light"` is page glass, `"glass-dark"` media glass; the old two classes are `/* alias */`. PlaybackBar's blur reads `--kol-glass-dark-blur-m` (16, was Tailwind's 24).

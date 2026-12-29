@@ -16,7 +16,7 @@ import TimelineDock from './TimelineDock.jsx'
 
 export const FONT_TAB = 'font'
 const RULER = 18
-const RAIL_ZOOM_LIT = 'font-sans bg-transparent hover:bg-ui-field [&_.kol-dd-caret--kolbox]:text-surface-on-primary aria-expanded:bg-(--kol-ui-selected) aria-expanded:text-(--kol-ui-selected-ink) aria-expanded:[&_.kol-dd-caret--kolbox]:text-(--kol-ui-selected-ink)'
+const RAIL_ZOOM_LIT = 'font-sans bg-transparent hover:bg-ui-field [&_.kol-dd-caret--kolbox]:text-surface-on-primary'
 const RAIL_TOKENS = { left: 'kol-kolbox-rail-left', right: 'kol-kolbox-rail-right', code: 'kol-kolbox-rail-code' }
 
 function TypeRuler({ font }) {

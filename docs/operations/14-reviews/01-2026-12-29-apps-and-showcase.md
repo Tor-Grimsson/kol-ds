@@ -142,9 +142,9 @@ A phase is built and left; its points' lines under Closes when are read in the o
 | P20 | In fxr and Media the password is dots with the eye beside it | 2026-12-29 |
 | P21 | fxr's phone screens draw KOL's `PhoneTopBar`; the chevron is 12, grey and on the title's line; `PhoneTop` is out of fxr | 2026-12-29 |
 | P22 | The Chassis, Media, Metric and Record draw one phone layout from KOL; `tools/phone-check.js` counts 0 on a screen of each; no app sets its own phone margin or safe area | 2026-12-29, counts 0. Folio too |
-| P23 | Monitor's Home at 390 has a large title, one list with name over date, and no table; the top row is sharp and no black band stands at the foot | 2026-12-29, but its Home is the wrong one: P25, second round |
+| P23 | Monitor's Home at 390 has a large title, one list with name over date, and no table; the top row is sharp and no black band stands at the foot | 2026-12-29, but its Home is the wrong one: P25, second round. The band is still there on his phone: P89, second round |
 
-New pictures stand beside his in `_local/tmp/573-review-check/sheets/1032` to `1042`, each marked Before and After.
+New pictures stand beside his in `_local/trash/573-review-check/sheets/1032` to `1042`, each marked Before and After.
 
 ## Points
 

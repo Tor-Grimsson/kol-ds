@@ -5,10 +5,10 @@
 - **Family:** Core
 - **Tags:** `family/core` `used-by/kol-branding` `used-by/kol-foundry` `used-by/kol-fxr` `used-by/kol-mirror` `used-by/kol-website`
 - **Origin:** `kol-monorepo/packages/ui/src/molecules/ButtonGroup.jsx#L1-L51`
-- **Real-world usages found:** 33 across 19 files in 5 apps
-- **Weighted inbound:** 59★ across 19 edges: 2×4★ · 17×3★
+- **Real-world usages found:** 34 across 20 files in 5 apps
+- **Weighted inbound:** 62★ across 20 edges: 2×4★ · 18×3★
 - **Used in:** kol-branding, kol-foundry, kol-fxr, kol-mirror, kol-website
-- **Drawn by:** AlignmentGrid, EffectBody, EffectChips, EffectSourceCard, KineticPanel, MediaInspector, PaletteGenerator, RailAct, RailAlignment, RailAppearance, RailCameraPoses, RailDim and 17 more, which reach kol-chess, kol-hq
+- **Drawn by:** AlignmentGrid, EffectBody, EffectChips, EffectSourceCard, KineticPanel, MediaInspector, PaletteGenerator, PhoneButton, PhoneTopBar, RailAct, RailAlignment, RailAppearance and 19 more, which reach kol-chess, kol-monitor
 
 ## Who depends on this
 
@@ -28,7 +28,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 3 | 1 | `kol-fxr/src/editor/labs/Params.jsx` |
 | 3 | 1 | `kol-fxr/src/editor/labs/PictureRow.jsx` |
 | 3 | 1 | `kol-fxr/src/editor/labs/Rolls.jsx` |
-| … | | _7 more_ |
+| … | | _8 more_ |
 
 ## Import
 
@@ -57,9 +57,12 @@ From `kol-branding/packages/kol-resume/src/components/LangToggle.jsx`:
 From `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx`:
 
 ```jsx
-<ButtonGroup align="left">
-                  <Button variant="float" tone="secondary" size="sm" iconLeft="trash" disabled={!tracks.length} onClick={() => setMotion(newMotion())}>Clear every track</Button>
-                </ButtonGroup>
+<ButtonGroup key="actions" align="left">
+        <Button iconLeft="shuffle" onClick={randomise}>Randomise</Button>
+        <Button iconLeft="rotate-left" onClick={() => setParams(defaults())}>Reset</Button>
+      </ButtonGroup>
+    ),
+    shows('lock') && row(target ? `Lock ${target}` : 'Lock a letter', end(<Switch size="sm" checked={lockOn} disabled={!target} onChange={toggleLock} aria-label="Lock the edited letter" />
 ```
 
 From `kol-fxr/src/editor/labs/Generate.jsx`:

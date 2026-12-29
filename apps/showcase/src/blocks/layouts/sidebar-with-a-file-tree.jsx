@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Badge, Skeleton, Tree } from '@kolkrabbi/kol-component'
-import { AppShell } from '@kolkrabbi/kol-shell'
+import { AppClassic } from '@kolkrabbi/kol-shell'
 
 const letter = (status) => <Badge variant="secondary" size="sm">{status}</Badge>
 
@@ -36,7 +36,7 @@ const FILES = [
 export default function SidebarWithAFileTree() {
   const [at, setAt] = useState('components/ui/button.tsx')
   return (
-    <AppShell
+    <AppClassic
       groups={[
         { label: 'Changes', items: CHANGES },
         { label: 'Files', content: <Tree items={FILES} defaultOpen={['components', 'components/ui']} selected={at} onSelect={(file) => setAt(file.id)} size="md" guides /> },
@@ -55,6 +55,6 @@ export default function SidebarWithAFileTree() {
         </div>
         <Skeleton className="h-64 rounded-[var(--kol-radius-12)]" />
       </div>
-    </AppShell>
+    </AppClassic>
   )
 }

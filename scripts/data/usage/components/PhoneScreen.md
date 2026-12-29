@@ -3,11 +3,11 @@
 - **Package:** `@kolkrabbi/kol-shell`
 - **Category:** flat
 - **Family:** none
-- **Tags:** `used-by/kol-chess` `used-by/kol-monitor`
-- **Real-world usages found:** 4 across 3 files in 2 apps
-- **Weighted inbound:** 9★ across 3 edges: 3×3★
-- **Used in:** kol-chess, kol-monitor
-- **Drawn by:** PhoneLayout, which reach kol-website
+- **Tags:** `used-by/kol-chess`
+- **Real-world usages found:** 3 across 2 files in 1 apps
+- **Weighted inbound:** 6★ across 2 edges: 2×3★
+- **Used in:** kol-chess
+- **Drawn by:** PhoneLayout, which reach kol-monitor, kol-website
 
 ## Who depends on this
 
@@ -17,7 +17,6 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 |---|---|---|
 | 3 | 2 | `kol-chess/src/screens/Analysis.jsx` |
 | 3 | 1 | `kol-chess/src/screens/Play.jsx` |
-| 3 | 1 | `kol-monitor/src/chassis/WorkScreen.jsx` |
 
 ## Import
 
@@ -34,16 +33,6 @@ From `kol-chess/src/screens/Analysis.jsx`:
         foot={[{ icon: 'skip-start', label: 'Reset', disabled: first, onClick: c.goToStart }, flip, ...steps]}>
         <ChessPhoneBoard>{board}</ChessPhoneBoard>
         <Explore bare fen={c.activeFen} onMove={c.playMove} />
-```
-
-From `kol-monitor/src/chassis/WorkScreen.jsx`:
-
-```jsx
-<PhoneScreen scroll={false} foot={presses}>
-        <div className="min-h-0 flex-1 pt-[calc(var(--kol-safe-top)+var(--kol-phone-top))]" data-bleed data-density="desk">{children}</div>
-      </PhoneScreen>
-      {(left || right) && <WorkRail key={left ? 'left' : 'right'} label={title} top={bar} onClose={onClose}>{left || right}</WorkRail>}
-    </>
 ```
 
 From `kol-chess/src/screens/Analysis.jsx`:

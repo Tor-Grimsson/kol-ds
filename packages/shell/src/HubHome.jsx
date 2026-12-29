@@ -31,7 +31,7 @@ import { useTouchPrimary } from './TouchDeviceOverlay.jsx'
  * never designed for and broke the plate): a file's counts and dimensions are `details`, shown in the
  * rail the cog opens.
  *
- * SIGNED IN ONLY: with nobody signed in, AppHub draws `HubLanding` in its place.
+ * SIGNED IN ONLY: with nobody signed in, AppClassic draws `HubLanding` in its place.
  *
  * THE WALKTHROUGH IS OPT-IN (user, 2026-09-26, on media-hub): it never opens by
  * itself. The Walkthrough button at the end of the action row opens it; the X inside

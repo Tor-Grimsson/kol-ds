@@ -27,16 +27,5 @@ import { RailRandomiser } from '@kolkrabbi/kol-component'
 From `kol-fxr/src/editor/pages/Randomiser.jsx`:
 
 ```jsx
-<RailRandomiser
-          layer={active}
-          onSwitchCategory={switchCategory}
-          onInsert={() => { restart(); startInsert() }}
-          onRestart={restart}
-          aspectValue={stageFit === 'cover' ? 'fill' : aspect}
-          openEffects={fxFlow && !pickerOpen}
-          onAspect={setStageAspect}
-          rail={!sheet}
-          onRail={setRailShown}
-          onSheet={setSheetH}
-        />
+<RailRandomiser {...panel} rail={!sheet} onRail={setRailShown} onSheet={setSheetH} />
 ```

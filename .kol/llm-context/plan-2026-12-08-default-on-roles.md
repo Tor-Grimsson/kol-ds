@@ -14,7 +14,7 @@ A ground, a fill, a hover and a line never type a ladder step (`--kol-oq-NN`, `-
 
 Two rules are kept for one part. Kolbox's rule sets a component variable to a role; Default never sets that variable and takes the base rule's own typed fallback. Each side is fixed alone, so they drift, and every by-eye find on 2026-12-08 was one of these: the bucket split, the view group, close's hover, Use, the search trigger's frame and ink, the active tab. The plan ends the second rule: one variable, set once for every theme, pointing at a role; a skin sets the role.
 
-## What is there today (counted 2026-12-08, `_local/tmp/182-colour-system/count.py` and `two-rules.py`)
+## What is there today (counted 2026-12-08, `_local/trash/182-colour-system/count.py` and `two-rules.py`)
 
 - 94 colour variables are set by Kolbox alone while a base rule reads them with a different typed fallback, in 124 places. That is the count of "two rules" (`two-rules.py -v` lists them: account chip 5, menu row 4, tag 5, dropdown field 3, playback 3 and on).
 
@@ -55,7 +55,7 @@ Two rules are kept for one part. Kolbox's rule sets a component variable to a ro
 ## W3 — The CSS
 
 ### 3.1 — The base rules read roles (157) — ✅ built 2026-12-08: 157 to 0, no hover lost
-- Each typed ground and line in a base rule becomes the role 2.1 gives it, file by file, from an assignment table (one row per use, the role beside it) kept in `_local/tmp/182-colour-system/`.
+- Each typed ground and line in a base rule becomes the role 2.1 gives it, file by file, from an assignment table (one row per use, the role beside it) kept in `_local/retired/407-theme-css-versions/182-colour-system/`.
 - A component variable's fallback counts: `var(--kol-x-bg, var(--kol-oq-08))` becomes `var(--kol-x-bg, var(--kol-ui-field-hover))`.
 - Default-only one-off rules (4 found) that only repeat a role are removed; the file goes to `_local/retired/` if a whole block leaves.
 - **Acceptance:** the count prints 0 grounds and 0 lines in base rules; `pnpm measure:skins --all` still prints 0; Kolbox's computed colours on the five control families are unchanged against a capture taken before the phase.
@@ -129,7 +129,7 @@ Built after W7 is closed. The same cause as the colours: Kolbox's rule sets a pa
 ### 8.2 — Every part's type reads a role (141 variables, 219 reads) — ✅ built 2026-12-08 for 74 reads; 145 stay the skin's, named and ruled
 - Built: the control text is a role both skins set beside their density (`--kol-ctl-font`, `-weight`, `-ls`, `--kol-ctl-text-xs` to `-lg` and their line heights, `kol-base-tokens.css`). Button, the tabs track, the Dropdown's field and the option row with its hint read it; Kolbox's own settings of those went. The rail's and the tree row's text, the document tabs and the menubar read the UI text (`--kol-ui-text`, `-lh`, `-ls`), whose values Default had typed. The title, label and list-row weights are read where they were typed.
 - Built (8.1): one `pointer: coarse` rule lifts Kolbox's control text to 13 on 18; its Button's touch step reads it.
-- Measured: 0 of 5531 parts moved in either skin on 300 previews (`measure-skins --all --type`, `t0` against `t1` in `_local/tmp/183-rename-rung/`). Under an emulated touch pointer Kolbox's Button and option rows compute 13 on 18 (were 11 on 16); Default's are as before (Button 16 on 22, its touch step).
+- Measured: 0 of 5531 parts moved in either skin on 300 previews (`measure-skins --all --type`, `t0` against `t1` in `_local/trash/183-rename-rung/`). Under an emulated touch pointer Kolbox's Button and option rows compute 13 on 18 (were 11 on 16); Default's are as before (Button 16 on 22, its touch step).
 - **Not built as written:** 145 reads over 97 variables do not read a role. The two skins set those texts in different type on purpose (Default's mono caps on a tracked line, Kolbox's Inter 11), and no role gives both their value without moving a skin, which the acceptance forbids. They are named in the gate in five groups: Tag (30), Default's utility type against Kolbox's UI text (menu rows and labels, the control label, Kbd, the slider value, the media labels), Default's mono label step against Kolbox's help and meta roles (Quick Look, playback, item names, captions), texts Default inherits and Kolbox types (Textarea, the affix, the help line), and a crumb's and a Button's own steps.
 - **TALK:** whether Default's menu rows, labels and meta texts move onto the roles Kolbox reads (a visible change to Default) is his to rule; until then they stay named.
 - Each variable is set once for every theme and points at a type role; the typed fallback goes. Built from an assignment table, as 3.1.
@@ -142,7 +142,7 @@ Built after W7 is closed. The same cause as the colours: Kolbox's rule sets a pa
 - **Acceptance:** `two-rules --kind=radius` prints 0; no base rule types a pixel corner for one of the nine.
 
 ### 8.4 — The gate covers all three kinds — ✅ built 2026-12-08
-- `validate-colour-roles.mjs` enforces C6 (radius) and C7 (type) beside the colour rules. Clean on the tree; red on a test variable of each kind (`_local/tmp/183-rename-rung/red-test.css`: one type and one radius variable caught).
+- `validate-colour-roles.mjs` enforces C6 (radius) and C7 (type) beside the colour rules. Clean on the tree; red on a test variable of each kind (`_local/trash/183-rename-rung/red-test.css`: one type and one radius variable caught).
 - The gate of 5.2 fails on a type or radius variable set under one skin that a base rule reads with a different fallback.
 - **Acceptance:** clean on the tree; red on a test variable of each kind.
 
@@ -154,7 +154,7 @@ Points verbatim: "do you mean fxr becomes the norm?" (yes), "kbd bg almost cant 
 
 ### 9.1 — One build — ✅ built 2026-12-08
 - Built: `CommandOverlayDefault` is gone from the file (0); a caller without `groups` has its lit row and tab kept by `CommandOverlaySelf`, which draws the grouped build. Its words are carried: `suggestions`, `tabs`, `selectLabel`, `enterLabel`, `onOpenResults`, `onBack`, `chips`, `expanded`, `onExpand`, `keepOpen` rows, the keymap as folds. `anchor` went: no caller in the estate (kol-fxr, kol-website, kol-monitor, kol-mirror, kol-branding) passed it. The old file is `_local/retired/174-command-overlay-default/`.
-- Measured: on the showcase preview and in media the window has the key legend and the field's key mark in both skins (2 of 2 each, `_local/tmp/184-search-one-build/`); `measure:skins CommandOverlay` and `--colour` print 0; 0 page errors.
+- Measured: on the showcase preview and in media the window has the key legend and the field's key mark in both skins (2 of 2 each, `_local/trash/_media/184-search-one-build/`); `measure:skins CommandOverlay` and `--colour` print 0; 0 page errors.
 - Not his eye yet: every other app that drew the old window (the showcase's own ⌘K, kol-website, kol-monitor's module search) now draws this one.
 - The grouped build (fxr's: the field with its key hint, the tabs track when `tabs` is given, grouped rows with the meta at the right, the footer legend) is the only build, in every skin.
 - `CommandOverlayDefault` goes to `_local/retired/`; the `variant` theme words stay accepted and do nothing, on the retirement ledger.
@@ -207,7 +207,7 @@ Points verbatim: "display settings has hover state only on icon opacity", "there
 
 ### 11.2 — Display settings is a Button — ✅ built 2026-12-08
 - Counted before: 12 `IconFrame` with `onClick` in `packages/component/src` (CloseButton 1, PlaybackBar 5, PlayTile 1, SettingsPanel 1, MediaLibraryPages 2, RecordManager 1, AppItemMenuProvider 1). After: 0. `IconFrame` still takes `onClick` for the apps that pass it.
-- Held, measured before and after in both skins (`_local/tmp/185-icon-hover/p0.json`, `p1.json`): every box, glyph and rest fill. The playback bar keeps its own hover and the play disc its 40 on Kolbox (a rule each, since Button's lg is the skin's step).
+- Held, measured before and after in both skins (`_local/trash/185-icon-hover/p0.json`, `p1.json`): every box, glyph and rest fill. The playback bar keeps its own hover and the play disc its 40 on Kolbox (a rule each, since Button's lg is the skin's step).
 - Moved on purpose: Trash and Display settings wear the icon role's ink and hover one step up, as the cells beside them (were a darker ink with no fill change). RecordManager's row button takes the outline button's hover fill.
 - The `IconFrame` with `kol-ink-step` in the media page's head becomes an icon `Button`, same glyph, label and tooltip; other `IconFrame`s used as buttons are counted and moved the same way.
 - **Acceptance:** 0 `IconFrame` with an `onClick` in `packages/component/src` (the count before in the phase log).
@@ -226,7 +226,7 @@ Points verbatim: "these are rows in window while these are rows in fullscreen", 
 
 ### 12.1 — One set of views — ✅ built 2026-12-08
 - Built: the browse page takes `chrome={false}` (the listing alone) and a host's `query`; MediaPicker's window mounts it for its listing and keeps its head, crumb line, foot and `accept`. The old file with its own NavRow rows, pick tiles, columns and inline preview is `_local/retired/175-media-picker-own-views/`. `MediaPicker.jsx` holds 0 of the 4.
-- Measured in media, page against window, both skins, dark and light, three views (`_local/tmp/186-media-browser/pair.json`): the picked row, tile and cell share fill and ink in every pair; rows and grid show the preview on a pick (2 of 2); Use lights.
+- Measured in media, page against window, both skins, dark and light, three views (`_local/trash/186-media-browser/pair.json`): the picked row, tile and cell share fill and ink in every pair; rows and grid show the preview on a pick (2 of 2); Use lights.
 - Two differences left, both the place's: on Default a row's ink at rest is the window surface's (241 against the page's 250 on dark), and a tile is taller in the window (242 against 212) because the grid stretches its columns to the room.
 - Changed behaviour: opening a file in the window (a double click, or Space) takes it when its kind is one the place takes; the window's own arrow walk is gone for the page's keys; on a phone the window draws the page's phone listing.
 - The listing loads twice (the window's count line and the page's listing each ask the client). ponytail: one fetch when the page hands its count out.
@@ -236,7 +236,7 @@ Points verbatim: "these are rows in window while these are rows in fullscreen", 
 - **Acceptance:** `MediaPicker.jsx` holds no row, tile, column or preview markup of its own (0 of 4); in both skins a row, a tile and a selected one measure the same box, fill and ink in the window as on the page, bar the surface (listed pairs, 0 differ); rows and grid in the window show the preview on a pick (2 of 2).
 
 ### 12.2 — The preview holds its box — ✅ built 2026-12-08
-- The window draws the page's preview (12.1), so the inline preview that let a code file's text and a PDF run over the name is gone. Measured for a code file, a PDF, an image and a markdown file, both skins, page and window: 0 overlaps of 16 (`_local/tmp/186-media-browser/preview.mjs`).
+- The window draws the page's preview (12.1), so the inline preview that let a code file's text and a PDF run over the name is gone. Measured for a code file, a PDF, an image and a markdown file, both skins, page and window: 0 overlaps of 16 (`_local/trash/186-media-browser/preview.mjs`).
 - The facts' lines were Kolbox's alone (0 lines of 3 on Default); the rule is every theme's now, 3 of 3 in both.
 - His pictures: in the window a code file's text runs under the name and the facts, and a PDF covers its name. Seen in both skins.
 - The preview's media takes the room left and scrolls or clips inside it; the name and the facts never overlap it. The facts carry their divider lines in both skins.
@@ -357,7 +357,7 @@ Closing look, 2026-12-08: the window on Kolbox, the settings keys on both skins,
 
 ## The closing run — 2026-12-08
 - Every preview, both skins: geometry 0 differences. The five families: colour 0 faults. Gates: 2 of 43 failing, 5 violations, the old ones (retirements 3, metadata 2).
-- Listed, not gated: over every preview the colour measure prints 333 (vanishing fills and one-skin fills outside the five families, never swept by this plan, and 23 icon buttons whose hover step is not their page's, none in media); the nested corner reading prints 24 outside the tabs track (float capsules, a key mark in a field). `_local/tmp/187-final-measure/`.
+- Listed, not gated: over every preview the colour measure prints 333 (vanishing fills and one-skin fills outside the five families, never swept by this plan, and 23 icon buttons whose hover step is not their page's, none in media); the nested corner reading prints 24 outside the tabs track (float capsules, a key mark in a field). `_local/trash/187-final-measure/`.
 
 ## Not covered by this plan
 

@@ -46,6 +46,6 @@ Mount one DatabaseWindow near the root of the app. `runInDatabase('SELECT * FROM
 
 The adapter is your engine. Make it outside the component, so it stays the same between renders. A query that fails throws, and its message is shown.
 
-DatabaseScreen is the same viewer as a whole screen, on the [Database block](/blocks/database). Give it `run={{ sql, at }}` to open a query in a new tab from outside. For a frame of your own, call `useDatabase({ adapter })`, give `databaseSections(db)` to a LeftRail and draw `<DatabaseCanvas db={db} />` beside it.
+DatabaseScreen is the same viewer as a whole screen, on the [Database page](/products/database). Give it `run={{ sql, at }}` to open a query in a new tab from outside. For a frame of your own, call `useDatabase({ adapter })`, give `databaseSections(db)` to a LeftRail and draw `<DatabaseCanvas db={db} />` beside it.
 
 To draw one part on a page, put it in `<div className="kol-database">`, which sets its type and colours.

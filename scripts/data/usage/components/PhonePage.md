@@ -4,10 +4,10 @@
 - **Category:** flat
 - **Family:** none
 - **Tags:** `used-by/kol-chess` `used-by/kol-fxr` `used-by/kol-monitor`
-- **Real-world usages found:** 8 across 8 files in 3 apps
-- **Weighted inbound:** 24★ across 8 edges: 8×3★
+- **Real-world usages found:** 7 across 7 files in 3 apps
+- **Weighted inbound:** 21★ across 7 edges: 7×3★
 - **Used in:** kol-chess, kol-fxr, kol-monitor
-- **Drawn by:** DocsArticle, HomePhone, MobileSettingsRow, PhoneDeskOnly, PhoneLayout, PhoneRailPage, PhoneRow, ScreenActivity, ScreenFile, ScreenMirror, ScreenSearch, which reach kol-website
+- **Drawn by:** DocsArticle, HomePhone, MobileBrowse, MobileFiles, MobileHome, MobileSettingsRow, PhoneDeskOnly, PhoneLayout, PhoneRailPage, PhoneRow, ScreenActivity, ScreenFile and 2 more, which reach kol-foundry, kol-website
 
 ## Who depends on this
 
@@ -20,7 +20,6 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 3 | 1 | `kol-chess/src/screens/Games.jsx` |
 | 3 | 1 | `kol-chess/src/screens/Home.jsx` |
 | 3 | 1 | `kol-chess/src/screens/Stats.jsx` |
-| 3 | 1 | `kol-fxr/src/editor/mobile/screens/HomePhone.jsx` |
 | 3 | 1 | `kol-fxr/src/editor/pages/Library.jsx` |
 | 3 | 1 | `kol-monitor/src/pages/HomePage.jsx` |
 
@@ -39,12 +38,12 @@ From `kol-chess/src/database/DatabaseHome.jsx`:
       <PhoneCard><PhoneValueRow label="Table" value={<span className="max-w-60 truncate">{reads[at].title}</span>} onClick={() => setPicking(true)} data-table-picker />
 ```
 
-From `kol-fxr/src/editor/mobile/screens/HomePhone.jsx`:
+From `kol-fxr/src/editor/pages/Library.jsx`:
 
 ```jsx
-<PhonePage bleed title={title} end={(
-        <button type="button" aria-label={user ? 'Settings' : 'Log in'} onClick={onAvatar} className="flex size-11 items-center justify-end text-surface-on-primary outline-none">
-          {user ? <Avatar size="xs" initial={initial} src={user.picture ?? undefined} />
+<PhonePage title="Media" wide>
+          {client.sample && <p className="text-help text-oq-64">{SAMPLE_LINE}</p>}
+          <MediaLibrary variant="explorer" titled={false} client={client} title="Media" bucketLevel />
 ```
 
 From `kol-monitor/src/pages/HomePage.jsx`:

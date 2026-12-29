@@ -1,7 +1,7 @@
-import { useRef, useState } from 'react'
-import { Button, Menu } from '@kolkrabbi/kol-component'
+import { Button, PhoneTitleBar } from '@kolkrabbi/kol-component'
 import { IconLoader } from '@kolkrabbi/kol-icons'
-import PhoneRail from './PhoneRail.jsx'
+import PhoneNav from './PhoneNav.jsx'
+export { PhoneCaption, PhoneListRow } from './PhoneListRow.jsx'
 
 /* taxonomy-ok: organism, a phone's framed screen and the bars, cards, tables and rows that stand in it */
 
@@ -14,68 +14,13 @@ const W2 = '[font-weight:var(--kol-phone-weight-strong)]'
 const HAIR = 'border-(--kol-ui-line)'
 
 /**
- * PhoneTitleBar: The bar at a phone screen's head. The bar at the head of a phone's screen or window: back or close at the left, the name centred, and
- * what ends it at the right. 44 high under the status band (chess.com and ESPN both: top 47, height 44).
+ * PhoneFootBar: The presses at a mobile working screen's foot. `PhoneNav`'s `tools`: a round bar over the foot of the screen, in place of the places.
  *
- * @param {ReactNode} title
- * @param {'back'|'close'} [start]     the icon at the left; unset, none
- * @param {Function}  [onStart]
- * @param {string}    [startLabel]     its accessible name (Back, Close)
- * @param {ReactNode} [end]            at the right (a press, a word)
- * @param {Array}     [more]           groups of `{ label, icon?, run, disabled?, danger? }`: a More press at the right opens them as a menu
- * @param {string}    [moreLabel='More']
- * @param {boolean}   [safe=true]      stand under the status band; off inside a rail
+ * @param {Array}   items            `[{ icon, label, onClick, disabled?, lit?, menu? }]`, up to five; with `menu` (groups of rows) the press opens them as a menu
+ * @param {boolean} [labels=true]    names under the icons
  */
-export function PhoneTitleBar({ title, start, onStart, startLabel, end = null, more, moreLabel = 'More', safe = true, className = '' }) {
-  const at = useRef(null)
-  const [open, setOpen] = useState(false)
-  return (
-    <header data-density="phone" className={`shrink-0 ${safe ? 'pt-(--kol-safe-top)' : ''} text-surface-on-primary ${SANS} ${className}`.trim()}>
-      <div className="relative flex h-11 items-center justify-between px-1" data-phone-title>
-        <span className="flex w-11 shrink-0 justify-center">
-          {start && (
-            <button type="button" aria-label={startLabel ?? (start === 'close' ? 'Close' : 'Back')} onClick={onStart} className="flex size-11 items-center justify-center outline-none active:opacity-70">
-              <IconLoader name={start === 'close' ? 'close' : 'arrow-left'} size={20} />
-            </button>
-          )}
-        </span>
-        <span className={`pointer-events-none absolute inset-x-14 truncate text-center text-(length:--kol-phone-title) leading-(--kol-phone-title-lh) ${W2}`}>{title}</span>
-        <span className="flex min-w-11 shrink-0 items-center justify-end">
-          {end}
-          {more && <button ref={at} type="button" aria-label={moreLabel} aria-expanded={open} onClick={() => setOpen((o) => !o)} className="flex size-11 items-center justify-center outline-none active:opacity-70"><IconLoader name="more" size={20} /></button>}
-        </span>
-      </div>
-      {more && <Menu aria-label={moreLabel} anchor={at} open={open} onClose={() => setOpen(false)} onSelect={(row) => row.run?.()} size="lg" groups={more} />}
-    </header>
-  )
-}
-
-/**
- * PhoneFootBar: The presses at a phone screen's foot. The presses at the foot of a phone's working screen, in place of the places bar: an icon over its
- * name, or icons alone. It stands on the home indicator's band.
- *
- * @param {Array}   items            `[{ icon, label, onClick, disabled?, lit?, menu? }]`, four to six; with `menu` (groups of rows) the press opens them as a menu
- * @param {boolean} [labels=true]    names under the icons; off, icons alone in a taller bar
- */
-export function PhoneFootBar({ items = [], labels = true, className = '' }) {
-  const at = useRef(null)
-  const [open, setOpen] = useState(null)
-  const menu = items.find((i) => i.label === open)?.menu
-  return (
-    <nav data-density="phone" data-phone-foot className={`shrink-0 border-t ${HAIR} bg-surface-secondary pr-(--kol-phone-rail-w) pb-(--kol-safe-bottom) text-surface-on-primary ${SANS} ${className}`.trim()}>
-      <div className={`flex items-stretch ${labels ? 'h-[47px]' : 'h-[63px]'}`}>
-        {items.map((i) => (
-          <button key={i.label} ref={i.label === open || (!open && i.menu) ? at : undefined} type="button" aria-label={i.label} aria-pressed={i.lit || undefined} aria-expanded={i.menu ? i.label === open : undefined}
-            disabled={i.disabled} onClick={i.menu ? () => setOpen((o) => (o === i.label ? null : i.label)) : i.onClick}
-            className={`flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 outline-none active:opacity-70 disabled:opacity-40 ${i.lit ? 'text-accent-primary' : ''}`}>
-            <IconLoader name={i.icon} size={24} />
-            {labels && <span className={`${LABEL} ${W2} whitespace-nowrap`}>{i.label}</span>}
-          </button>
-        ))}
-      </div>
-      {menu && <Menu aria-label={open} anchor={at} open onClose={() => setOpen(null)} onSelect={(row) => { setOpen(null); row.run?.() }} size="lg" groups={menu} />}
-    </nav>
-  )
+export function PhoneFootBar({ items = [], labels = true }) {
+  return <PhoneNav tools={items} labels={labels} data-phone-foot />
 }
 
 /**
@@ -93,7 +38,7 @@ export function PhoneHero({ icon }) {
  *
  * @param {Object}    bar            PhoneTitleBar's props
  * @param {ReactNode} [under]        fixed under the bar (tabs, a moves strip, a filter row)
- * @param {Array}     [foot]         PhoneFootBar's `items`
+ * @param {Array}     [foot]         PhoneNav's `tools`, over the foot; the body keeps clear of them
  * @param {boolean}   [footLabels]
  * @param {boolean}   [scroll=true]  the body scrolls; off, it is as tall as what is left
  * @param {boolean}   [nav=false]    leave room at the foot for the places bar
@@ -104,7 +49,7 @@ export default function PhoneScreen({ bar, under = null, foot, footLabels = true
     <div data-density="phone" data-phone-screen {...rest} className={`flex h-full flex-col text-surface-on-primary ${SANS} ${className}`.trim()}>
       {bar && <PhoneTitleBar {...bar} />}
       {under}
-      <div className={`min-h-0 flex-1 ${scroll ? 'overflow-x-hidden overflow-y-auto overscroll-contain' : 'flex flex-col'} pr-(--kol-phone-rail-w) ${nav ? 'pb-[calc(104px+var(--kol-safe-bottom))]' : ''}`} data-phone-screen-body>{children}</div>
+      <div className={`min-h-0 flex-1 ${scroll ? 'overflow-x-hidden overflow-y-auto overscroll-contain' : 'flex flex-col'} ${nav || (foot && scroll) ? 'pb-[calc(104px+var(--kol-safe-bottom))]' : foot ? 'pb-[91px]' : ''}`} data-phone-screen-body>{children}</div>
       {foot && <PhoneFootBar items={foot} labels={footLabels} />}
     </div>
   )
@@ -165,7 +110,7 @@ export function PhoneCard({ title, end = null, flush = false, children, classNam
  */
 export function PhoneFigures({ items = [] }) {
   return (
-    <div data-phone-figures className={`flex rounded-(--kol-phone-ctl-radius) border ${HAIR} ${SANS}`}>
+    <div data-phone-figures className={`flex rounded-(--kol-radius-8) border ${HAIR} ${SANS}`}>
       {items.map((f) => (
         <div key={f.label} data-phone-figure className={`flex min-w-0 flex-1 flex-col items-center gap-1 border-l ${HAIR} px-2 py-3 text-center first:border-l-0`}>
           <span className={`max-w-full truncate text-(length:--kol-phone-title) leading-(--kol-phone-title-lh) ${W2} text-surface-on-primary tabular-nums`}>{f.value}</span>
@@ -322,16 +267,16 @@ export function PhoneStrip({ children }) {
 }
 
 /**
- * PhoneStack: Full-width presses stacked on a phone. Full-width presses stacked 8 apart on the phone's margin (chess.com's Play); side by side on a tablet held upright.
+ * PhoneStack: Full-width presses stacked on a phone. Full-width presses stacked 12 apart on the phone's margin (chess.com's Play); side by side on a tablet held upright.
  *
  * @param {ReactNode} children
  */
 export function PhoneStack({ children, className = '' }) {
-  return <div data-phone-stack className={`flex flex-col gap-2 px-(--kol-phone-margin) mobile:md:grid mobile:md:grid-cols-[repeat(auto-fit,minmax(200px,1fr))] ${className}`.trim()}>{children}</div>
+  return <div data-phone-stack className={`flex flex-col gap-3 px-(--kol-phone-margin) mobile:md:grid mobile:md:grid-cols-[repeat(auto-fit,minmax(200px,1fr))] ${className}`.trim()}>{children}</div>
 }
 
 /**
- * PhonePress: One full-width press on a phone. One full-width press of a PhoneStack: an icon and a name centred, 56 high. `tone="accent"` is the
+ * PhonePress: One full-width press on a phone. One full-width press of a PhoneStack: an icon and a name centred, 44 high. `tone="accent"` is the
  * screen's one filled press; `field` puts a chevron at the right (a choice that opens a window).
  *
  * @param {ReactNode} children
@@ -346,74 +291,5 @@ export function PhonePress({ children, icon, tone = 'plain', field = false, onCl
       className={`kol-phone-press w-full ${field ? 'kol-phone-press--field' : ''}`}>
       {children}
     </Button>
-  )
-}
-
-/**
- * PhoneListRow: A row of a phone's full list. A row of a phone's full-screen list: an icon and a name, 56 high (chess.com's More).
- *
- * @param {string}    icon
- * @param {ReactNode} label
- * @param {ReactNode} [value]    at the right
- * @param {boolean}   [lit=false]
- * @param {'tile'}    [variant]  the row on a fill of its own, the lit one inside the accent line; stand them in a `PhoneStack`
- * @param {Function}  onClick
- */
-export function PhoneListRow({ icon, label, value, lit = false, variant, onClick, ...rest }) {
-  const tile = variant === 'tile'
-  const look = tile ? `rounded-(--kol-phone-ctl-radius) border-2 bg-(--kol-ui-field) text-surface-on-primary ${lit ? 'border-accent-primary' : 'border-transparent'}` : lit ? 'text-accent-primary' : 'text-surface-on-primary'
-  return (
-    <button type="button" onClick={onClick} aria-current={lit || undefined} data-phone-list-row {...rest}
-      className={`flex h-14 w-full items-center gap-4 px-(--kol-phone-margin) text-left outline-none active:opacity-70 ${LINE_1} ${W2} ${SANS} ${look}`}>
-      {icon && <IconLoader name={icon} variant={lit ? 'solid' : 'outline'} size={24} />}
-      <span className="min-w-0 truncate">{label}</span>
-      {value != null && <span className="ml-auto shrink-0 tabular-nums">{value}</span>}
-    </button>
-  )
-}
-
-/**
- * PhoneCaption: The quiet name over a group of rows. The quiet name over a group of rows in a list.
- *
- * @param {ReactNode} children
- */
-export function PhoneCaption({ children }) {
-  return <div data-phone-caption className={`px-(--kol-phone-margin) pt-4 pb-1 ${LINE_2} ${W2} text-oq-64 ${SANS}`}>{children}</div>
-}
-
-/**
- * PhoneWindow: A page inside a phone's window. A window's page: the title bar with its close cross at the left, kept in place, then the page on the
- * phone's margin (chess.com's Choose Time, ESPN's Achievements).
- *
- * @param {ReactNode} title
- * @param {Function}  onClose
- * @param {ReactNode} [end]     at the bar's right
- * @param {boolean}   [flush]   the page runs edge to edge (a list of rows that carry their own margin)
- * @param {ReactNode} children
- */
-export function PhoneWindow({ title, onClose, end = null, flush = false, children }) {
-  return (
-    <div data-density="phone" data-phone-window className={`flex flex-col ${SANS}`}>
-      <div className="sticky top-0 z-1 touch-none bg-surface-secondary" data-catalog-head><PhoneTitleBar safe={false} title={title} start="close" onStart={onClose} end={end} /></div>
-      <div className={`flex flex-col pt-2 pb-4 ${flush ? '' : 'gap-4 px-(--kol-phone-margin)'}`}>{children}</div>
-    </div>
-  )
-}
-
-/**
- * PhoneWindowRail: A window that rises from the foot. A window over a phone's screen: it comes up from the foot to just under the status band, and a swipe
- * down or its cross closes it. On a tablet held upright it stands at the right side, as tall as the screen. Draw it only while it is open.
- *
- * @param {ReactNode} title
- * @param {Function}  onClose
- * @param {ReactNode} [end]          PhoneWindow's
- * @param {boolean}   [flush]        PhoneWindow's
- * @param {boolean}   [fit=false]    as tall as what is in it (a short form)
- * @param {ReactNode} children
- */
-export function PhoneWindowRail({ title, onClose, end, flush, fit = false, children }) {
-  return (
-    <PhoneRail label={typeof title === 'string' ? title : 'Window'} rest="full" top="safe" fit={fit} bottomClear={0} onRest={(r) => r === 'min' && onClose?.()} onCloseCatalog={onClose}
-      catalog={<PhoneWindow title={title} onClose={onClose} end={end} flush={flush}>{children}</PhoneWindow>} />
   )
 }

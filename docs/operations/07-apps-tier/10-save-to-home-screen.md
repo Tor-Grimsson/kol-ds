@@ -3,7 +3,7 @@ title: Save to home screen
 type: playbook
 status: active
 created: 2026-10-26
-updated: 2026-12-06
+updated: 2026-12-29
 audience: internal
 description: Open a KOL app from iPhone
 tags:
@@ -20,58 +20,60 @@ related:
 
 # Save to home screen
 
-How a KOL app opens from the iPhone home screen like an app: no Safari chrome, its own icon, its title clear of the status bar, and the dark ground right to the bottom of the screen. Mirror's shape (`kol-mirror/index.html`), which is fxr's.
+How a KOL app opens from the iPhone home screen like an app: no Safari chrome, its own icon, and one colour from the status bar to the foot of the screen.
 
 | Layer | Who ships it | What it is |
 |---|---|---|
-| Head tags | the app, `index.html` | manifest link, Apple meta, `viewport-fit=cover`, `theme-color` |
-| Manifest | the app, `public/manifest.webmanifest` | `display: standalone`, name, colours, icons |
-| Icons | **`@kolkrabbi/kol-identity` ≥ 0.1.0** (kol-branding's), `<id>/`: the app copies its set into `public/` (step 3) | kol-branding's app icons page; reviewed as a family on kol-branding's `apps/identity` |
-| Ground and top inset | **kol-theme ≥ 0.191.0**, `kol-base-tokens.css` | `html` on `--kol-surface-primary`; standalone `body` padded by the top inset |
+| Head lines | **`headApp`**, `@kolkrabbi/kol-framework/vite` | the screen fit, the status bar and its colour in light and dark, the Apple lines, the touch icon, the manifest link |
+| Manifest | **`headApp`** | `/manifest.webmanifest`: name, icons, `display: standalone`, the page's colour |
+| Page colour | **kol-theme**, `--kol-surface-primary` | read from the theme the app has installed, per Style and mode |
+| Icons | **`@kolkrabbi/kol-identity`**, `<id>/`: the app copies its set into `public/` (step 4) | kol-branding's app icons page, reviewed as a family on kol-branding's `apps/identity` |
 
 ## 0. Prerequisites
 
-- `@kolkrabbi/kol-theme` 0.191.0 or later, through `core` or the umbrella. Older themes leave `html` unpainted and the top unpadded (see 5).
+- `@kolkrabbi/kol-framework` with `headApp`, and `@kolkrabbi/kol-theme`, both in the app's `package.json`.
 - The app's identity folder in `@kolkrabbi/kol-identity` (`svg/<id>/`; it left kol-icons in 0.81.0, 2026-12-05). A new or changed mark is drawn in the app with `/app-icon`, ticketed to kol-branding, normalised, rendered and published there, and comes back on the next bump.
 
-## 1. Head tags
+## 1. The plugin
 
-```html
-<link rel="apple-touch-icon" href="/touch-icons/apple-touch-icon-dark.png" />
-<link rel="manifest" href="/manifest.webmanifest" />
-<meta name="mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-title" content="Mirror" />
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<meta name="theme-color" content="#121215" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+```js
+import { headApp } from '@kolkrabbi/kol-framework/vite'
+
+plugins: [headApp({ name: 'Mirror', icon: '/touch-icons' }), react(), tailwindcss()]
 ```
 
-`black-translucent` puts the page under the status bar; `viewport-fit=cover` is what lets it reach there. The two go together, and together they make the top inset the page's to pad (step 4).
+| Option | What | Who needs it |
+|---|---|---|
+| `name` | the app's name | every app |
+| `icon` | the folder its icons are served from. The file names are the set's: `apple-touch-icon-dark.png`, `icon-192.png`, `icon-512.png`, `icon-512-maskable.png` | every app |
+| `shortName` | the name under the icon, when it is not `name` | Media, `R2B2` |
+| `viewport` | more for the viewport line | fxr, `maximum-scale=1` |
+| `credentials` | the manifest is behind a sign-in | record |
+| `manifest` | more for the manifest, as `description` or `orientation` | an app with a description |
 
-## 2. Manifest
+The app's `index.html` then types none of these: `viewport`, `theme-color`, `color-scheme`, `mobile-web-app-capable`, any `apple-mobile-web-app-*`, `apple-touch-icon`, `manifest`. Its own `public/manifest.webmanifest` goes too. `pnpm validate:app-head` fails an app that types its own.
 
-```json
-{
-  "name": "Mirror",
-  "short_name": "Mirror",
-  "id": "/",
-  "start_url": "/",
-  "scope": "/",
-  "display": "standalone",
-  "background_color": "#121215",
-  "theme_color": "#121215",
-  "icons": [
-    { "src": "/touch-icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "/touch-icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "/touch-icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
-    { "src": "/touch-icons/apple-touch-icon-dark.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }
-  ]
-}
-```
+## 2. The height
 
-The in-repo tool apps carry theirs at `public/identity/manifests/<name>.webmanifest`, their icons in `public/identity/apps/`, both copied from the installed `@kolkrabbi/kol-identity` by `pnpm identity:copy` (kol-branding renders the set, `pnpm identity:render` there, since 2026-12-05) (plan-2026-12-03-public-folder W1).
+An icon keeps the status bar it was added with. One added while the app's was see-through gets a screen one status bar short, so the nav stands too high. `headApp` sets `<html>` to `100vh` in the installed app, and iOS then gives it the whole screen. No app sets this itself. A desktop browser at mobile size does not show the fault: look at the installed app.
 
-## 3. Icons: copy the set out of the package
+## 3. The colour
+
+- The two `theme-color` lines hold the page's colour in light and dark, for the Style the app's `<html>` names, or Kolbox when it names none.
+- A script in the head sets both to the colour the page has, before the first paint and again when `data-theme`, `data-theme-variant` or `data-theme-colors` changes.
+- `<html>` is painted with `--kol-surface-primary`. An app whose page is another colour paints its own `html` or `body` with it, and the tag follows.
+- `loaderApp`'s ground is the same colour, with or without `headApp`. On a kol-theme without the tokens it keeps `#FAFAFA` and `#121215`.
+- A manifest holds one colour: the dark one, or the light one when the app's `<html>` says `data-theme="light"` or `data-theme-default="light"`.
+
+| Status bar | On iOS | Used |
+|---|---|---|
+| `default` | solid, in the phone's own light or dark, or the page's colour from `theme-color` | yes |
+| `black` | solid black in both modes, so it is not the page's colour in either | no |
+| `black-translucent` | see-through, the page runs under it. With `viewport-fit=cover` an iOS 26 app is one status bar short (WebKit 301108), which is the band at the foot | no |
+
+The bar is solid, so the safe area at the top is 0 in the installed app, and `--kol-safe-top` with it. `viewport-fit=cover` stays, for the foot. An app already on the home screen is removed and added again to pick the change up.
+
+## 4. Icons: copy the set out of the package
 
 The app draws nothing and renders nothing: no `sharp`, no `generate-icons.mjs`. Its `pnpm icons` copies its folder out of kol-identity; run it after every `/bump` of `@kolkrabbi/kol-identity`.
 
@@ -86,32 +88,13 @@ cpSync(`${SET}/${ID}-favicon.svg`, 'public/svg/favicon.svg')
 cpSync(`${SET}/og.png`, `public/og/${ID}.png`)
 ```
 
-The head tags (step 1) and manifest (step 2) keep their paths, so nothing else changes. Same-origin on purpose: the favicon, touch icon and manifest icons must work offline from the home screen, which a CDN copy does not.
+`icon` in step 1 is the folder these land in. Same-origin on purpose: the favicon, touch icon and manifest icons must work offline from the home screen, which a CDN copy does not.
 
-## 4. What the theme does
-
-Nothing for the app to write. kol-theme 0.191.0 ships two rules every app loads:
-
-```css
-html { background: var(--kol-surface-primary); }
-@media (display-mode: standalone) {
-  body { padding-top: env(safe-area-inset-top, 0px); }
-}
-```
-
-- **The padding** moves the title below the status bar. A browser tab reports no inset and is unchanged.
-- **The ground.** Standalone, the viewport is shorter than the screen by the top inset. The padding pushes the content one inset past it, so the overflow covers the bottom; `html` keeps whatever shows behind the status bar and below the shell dark. Without it the bare canvas shows white there, in dark mode too: tokens paint nothing.
-
-An app that padded the top itself (Mirror's `index.css`, fxr's `kol-editor.css`) drops its copy on the bump. The values are the same, so the two don't stack.
-
-## 5. Before 0.191.0
-
-kol-framework painted `html`, so a site on it got the ground; Mirror and Monitor don't import kol-framework and showed a ~62pt white strip at the bottom. fxr looked right only because its editor stylesheet loads on every route. On an older theme, bump it. Don't hand-copy the rules.
-
-## 6. Verification
+## 5. Verification
 
 On the iOS simulator (or a phone), open the app in Safari, Share → Add to Home Screen, open it from the home screen:
 
+- [ ] the status bar is solid and has the page's colour, in light and in dark
 - [ ] the title clears the status bar
 - [ ] no white band at the top or the bottom, in both themes
 - [ ] the icon is the app's dark app icon, not a screenshot

@@ -1,12 +1,12 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
-import { devFavicon } from '@kolkrabbi/kol-framework/vite'
+import { devFavicon, headApp } from '@kolkrabbi/kol-framework/vite'
 
 // An apps/* member: kol-website media (apps/media) on apps/media-fixture (plan-2026-12-06-folio-in-kolbox W6.0).
 // Runs on `pnpm media` only. Rules: docs/operations/07-apps-tier/01-tier-rules.md
 export default defineConfig(({ command }) => ({
-  plugins: [devFavicon({ label: 'Md' }), react(), tailwindcss()],
+  plugins: [devFavicon({ label: 'Md' }), headApp({ name: 'KOL-R2B2', shortName: 'R2B2', icon: '/identity/apps' }), react(), tailwindcss()],
   base: '/',
   server: { port: 5218, host: true },
   build: { outDir: 'dist', emptyOutDir: true },

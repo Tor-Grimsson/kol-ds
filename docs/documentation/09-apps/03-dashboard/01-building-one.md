@@ -28,7 +28,7 @@ A page of figures and charts over one period. metric is the example.
 
 ## Address
 
-`/` in `apps/metric`. Inside Folio it is a host's page, `/dashboard`, drawn by `FolioDashboard` (`@kolkrabbi/kol-folio/dashboard`): the fixture and kol-website's record pass it data and draw nothing of their own. With `wall` the board is kol-dashboards' `DashboardWall`, one screen for a big monitor with no bar and no scrolling; the tabs with an `element` are its pages, a key or a click away. The fixture shows it.
+`/` in `apps/metric`. Inside Folio it is a host's page, `/dashboard`, drawn by `FolioDashboard` (`@kolkrabbi/kol-folio/dashboard`): the fixture and kol-website's record pass it data and draw nothing of their own. With `wall` the board is kol-dashboards' `DashboardWall`, one screen for a big monitor, under the same bar as every other tab; the keys 1 to 9 open the tabs with an `element`. It scrolls only when the window is too low for it. The fixture shows it.
 
 ## Regions
 

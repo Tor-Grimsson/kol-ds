@@ -2,6 +2,7 @@ import { BOOKS, DOCS as LIB_DOCS, SHELVES, SUBSHELVES, keyOf, findDoc as findLib
 import { client } from './client.js'
 import { PATTERNS } from './parts.jsx'
 import { embeds } from './Media.jsx'
+import { formTargets } from '@kolkrabbi/kol-framework'
 export { SHELVES, SUBSHELVES, keyOf }
 
 const COLOURWAYS = [
@@ -69,12 +70,11 @@ export function bodyOf(doc) {
     const stem = target.split('#')[0].split('/').pop()
     return DOCS.find((d) => d.collection === doc.collection && d.id.split('/').pop() === stem)?.href
   }
-  return embeds((doc.source ?? '')
+  return formTargets(embeds((doc.source ?? '')
     .replace(/^---\n[\s\S]*?\n---\n?/, '')
-    .replace(/^\s*# .*\n/, ''), urlOf)
-    .replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, target, label) => {
-      const text = label ?? target.split('/').pop()
-      const href = linkTo(target)
-      return href ? `[${text}](${href})` : text
-    })
+    .replace(/^\s*# .*\n/, ''), urlOf), (target, label) => {
+    const text = label ?? target.split('/').pop()
+    const href = linkTo(target)
+    return href ? `[${text}](${href})` : text
+  })
 }

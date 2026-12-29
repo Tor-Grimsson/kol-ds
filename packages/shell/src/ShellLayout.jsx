@@ -2,8 +2,9 @@ import { Fragment, createContext, useContext, useMemo, useRef, useState, useEffe
 import { Outlet, Link, useLocation, useNavigate, useNavigationType } from 'react-router-dom'
 import { ShellHeader, useTheme } from '@kolkrabbi/kol-framework'
 import ShellRail, { RAIL_FOLD_EVENT, ShellRailFilterContext, ShellRailModeContext } from './ShellRail.jsx'
-import { Button, ButtonGroup, Divider, FullscreenOverlay, IconFrame, Input, Kbd, Rail, TabsRow, CommandOverlay, Tooltip, useDragResize, useRailKeys, useScrollFade } from '@kolkrabbi/kol-component'
+import { Button, ButtonGroup, Divider, FullscreenOverlay, IconFrame, Input, Kbd, PhoneWindowRail, Rail, TabsRow, CommandOverlay, Tooltip, useDragResize, useMobile, useRailKeys, useScrollFade } from '@kolkrabbi/kol-component'
 import HubSettingsRail from './HubSettingsRail.jsx'
+import MobilePlaces from './MobilePlaces.jsx'
 import { createIndex, search } from '@kolkrabbi/kol-search'
 import { useTagMode } from './tagMode.js'
 
@@ -197,7 +198,7 @@ const toSearchItem = (item, i) => ({
  *                               Enter keeps the older behaviour: the tag browser in place.
  * @param {Array}  [settings]    extra settings sections (`SettingsSections` shape) the
  *                               consumer adds to the Settings tab of the hub's rail
- * @param {Object} [app]         `{ name, about, links, docs }`: the rail's About and Docs tabs, as on AppHub
+ * @param {Object} [app]         `{ name, about, links, docs }`: the rail's About and Docs tabs, as on AppClassic
  *                               (WorkshopSettingsRailAndBars, 2026-10-29)
  * @param {ReactNode} [siteMark]  the first wordmark, the site's (it links to `/`), drawn 24 tall where the KOLKRABBI mark
  *                               stood (the slot, 0.50.0: the host passes it, e.g. kol-identity's
@@ -217,14 +218,26 @@ const toSearchItem = (item, i) => ({
  *                              between dividers, no settings button, no line under it and no filter in the left rail
  * @param {Object}   [display]  the settings window's Display section (HubSettingsRail's): `{ styleDefault: 'kolbox' }` names
  *                              the skin the app opens in
+ * @param {Function} [places]  `({ activeRoute }) => groups`: what the Menu lists on mobile, as MobilePlaces' `places`; unset, the
+ *                               spaces and the open space's pages. The rail itself is not drawn there
  * @param {Function} [renderSidebar]  `({ activeRoute, onNavigate, mode }) => node`: the space's
  *                               rail. `mode` is `open` or `icons` (the left rail's third state,
  *                               2026-10-02): every `ShellRail` reads it by itself, so `mode`
  *                               is only for what else the consumer puts in the rail
  */
-const ShellLayout = ({ bar = 'tabs', display, routes = [], basePath = '/', brand: brandProp, siteMark, mark, brandLogoSrc, brandLogoAlt = '', renderSidebar, searchItems, searchPath, searchLimit = QUICK_MAX, settings = [], app, brandLabel, defaultTocContent, isActive: isActiveProp, actions, barTools = [], shortcuts = [] }) => {
+const placesOf = (routes, active, join) => {
+  const to = (p) => (p == null || p === '' ? join('') : p.startsWith('/') ? p : join(p))
+  const row = (r) => ({ id: r.id ?? r.path, label: r.label, icon: r.icon, path: r.path != null ? to(r.path) : undefined, children: r.children?.map(row) })
+  return [
+    { id: 'spaces', items: routes.map((r) => ({ id: r.id ?? r.path, label: r.label, icon: r.icon, path: to(r.path), selected: r === active })) },
+    ...(active?.children?.length ? [{ id: 'pages', label: active.label, items: active.children.map(row) }] : []),
+  ]
+}
+
+const ShellLayout = ({ bar = 'tabs', display, routes = [], basePath = '/', brand: brandProp, siteMark, mark, brandLogoSrc, brandLogoAlt = '', places, renderSidebar, searchItems, searchPath, searchLimit = QUICK_MAX, settings = [], app, brandLabel, defaultTocContent, isActive: isActiveProp, actions, barTools = [], shortcuts = [] }) => {
   const theme = useTheme()
   const [isNavDrawerOpen, setIsNavDrawerOpen] = useState(false)
+  const mobile = useMobile()
   const [prefs, setPrefs] = useState(readSettings)
   const setPref = (key, value) => setPrefs(() => { const next = { ...readSettings(), [key]: value }; writeSettings(next); return next })
   const topHidden = prefs.topHidden === true
@@ -592,7 +605,12 @@ const ShellLayout = ({ bar = 'tabs', display, routes = [], basePath = '/', brand
               </div>
           </div>
 
-          <Rail
+          {mobile ? isNavDrawerOpen && (
+            <PhoneWindowRail title="Menu" onClose={() => setIsNavDrawerOpen(false)} flush>
+              <MobilePlaces places={places ? places({ activeRoute }) : placesOf(routes, activeRoute, joinPath)} currentPath={location.pathname}
+                onNavigate={(to) => navigate(to)} onPicked={() => setIsNavDrawerOpen(false)} />
+            </PhoneWindowRail>
+          ) : <Rail
             open={isNavDrawerOpen}
             onClose={() => setIsNavDrawerOpen(false)}
           >
@@ -600,7 +618,7 @@ const ShellLayout = ({ bar = 'tabs', display, routes = [], basePath = '/', brand
               ? renderSidebar({ activeRoute, onNavigate: () => setIsNavDrawerOpen(false) })
               : <ShellRail routes={routes} basePath={basePath} onNavigate={() => setIsNavDrawerOpen(false)} />
             }
-          </Rail>
+          </Rail>}
 
           <CommandOverlay
             open={isSearchOpen}

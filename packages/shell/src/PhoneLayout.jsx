@@ -1,6 +1,7 @@
+import { PhoneWindowRail } from '@kolkrabbi/kol-component'
 import PhoneNav from './PhoneNav.jsx'
 import PhonePage from './PhonePage.jsx'
-import PhoneScreen, { PhoneWindowRail } from './PhoneScreen.jsx'
+import PhoneScreen from './PhoneScreen.jsx'
 
 /* taxonomy-ok: organism, a phone's whole frame: the screen, the places bar and the one rail */
 
@@ -12,10 +13,10 @@ import PhoneScreen, { PhoneWindowRail } from './PhoneScreen.jsx'
  * children bring their own `PhonePage` or `PhoneScreen` and the layout adds the frame alone, so an app can mount it once
  * round its router.
  *
- * @param {Array}     [places]          PhoneNav's `items`; unset, no places bar
+ * @param {Array}     [places]          PhoneNav's `items`, a place's `menu` with them; unset, no places bar
  * @param {string}    [currentPath='/'] the open path
  * @param {Function}  [onNavigate]      `(path)`, a place is pressed
- * @param {'menu'|'list'} [more='list'] how More shows the places past the bar
+ * @param {'menu'|'list'} [more='menu'] how More shows the places past the bar
  * @param {boolean}   [nav=true]        off on a screen that owns the foot (an editor, a board)
  * @param {ReactNode} [title]           a list page's large title
  * @param {ReactNode} [end]             at the title's right
@@ -24,12 +25,12 @@ import PhoneScreen, { PhoneWindowRail } from './PhoneScreen.jsx'
  * @param {boolean}   [wide=false]      the page fills a tablet held upright; off, its column is at most 680
  * @param {Object}    [bar]             PhoneTitleBar's props, for a working screen
  * @param {ReactNode} [under]           fixed under that bar
- * @param {Array}     [foot]            PhoneFootBar's `items`; the places bar is not drawn with it
+ * @param {Array}     [foot]            PhoneNav's `tools`; the places bar is not drawn with it
  * @param {Object}    [rail]            what is open in the rail, `{ title, content, onClose, end, flush }`; unset, nothing is
  * @param {ReactNode} children          the screen
  */
 export default function PhoneLayout({
-  places = [], currentPath = '/', onNavigate, more = 'list', nav = true,
+  places = [], currentPath = '/', onNavigate, more = 'menu', nav = true,
   title, end, action, bleed = false, wide = false, bar, under, foot, rail, children, className = '', ...rest
 }) {
   const hasNav = nav && !foot && places.length > 0

@@ -57,11 +57,11 @@ A host opens the settings window itself with `onOpenSettings`; without it `Media
 
 ## Search
 
-Its own field, over the folder or the bucket. It does not use the shared search yet. On mobile the field takes the whole row while you type, with a close button beside it.
+Its own field, over the folder or the bucket. It does not use the shared search yet. On mobile it has the width of the page.
 
 ## Mobile
 
-Under 768 and on a tablet held upright (`useMobile`). `PhoneLayout` draws the title and the frame, and `MediaLibrary titled={false}` leaves the title to it. One column; what a file is opens over the list. The view and the sort are in the menu beside the search. Settings and What is in the buckets open in the rail.
+Under 768 and on a tablet held upright (`useMobile`). `MobileBrowse` draws the head: the title in the condensed type, the buckets as a split button and Settings on one row, the search under it, then the list's own row. `MediaLibrary` hands it those parts through `mobilePage`, and `PhoneLayout` holds the frame. One column; what a file is opens over the list. The view and the sort are in the dots on the list's row. Settings and What is in the buckets open in the rail.
 
 ## States
 

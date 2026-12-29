@@ -1,10 +1,10 @@
 {
   "generated": "2026-12-29",
   "counts": {
-    "atoms": 57,
-    "molecules": 148,
-    "organisms": 249,
-    "modules": 6,
+    "atoms": 58,
+    "molecules": 149,
+    "organisms": 255,
+    "modules": 5,
     "utilities": 29
   },
   "components": [
@@ -225,11 +225,10 @@
       ],
       "usedBy": [
         "AccountMenu",
-        "AppHub",
         "HomeRail",
         "MenuList",
+        "MobileHome",
         "MobileNotification",
-        "MobileSettingsRow",
         "ModalHeader",
         "SettingsAccount"
       ],
@@ -576,7 +575,6 @@
         "Alert",
         "AlertDialog",
         "AppItemMenuProvider",
-        "AppShell",
         "AudioTile",
         "BLEND_MODES",
         "Bezier",
@@ -634,8 +632,10 @@
         "MediaViewer",
         "MenuMore",
         "MenuSelect",
+        "MobileBrowse",
+        "MobileFileList",
         "MobileNavBar",
-        "MobileSettingsRow",
+        "MobileStart",
         "ModalColorModes",
         "ModalDialog",
         "ModalHeader",
@@ -649,9 +649,11 @@
         "PaletteGenerator",
         "PatchTable",
         "PathNodeOverlay",
+        "PhoneButton",
         "PhoneCatalog",
         "PhoneDeskOnly",
         "PhoneFigures",
+        "PhoneTitleBar",
         "PickerColor",
         "PickerFill",
         "PlaybackBar",
@@ -687,7 +689,6 @@
         "Stroke",
         "StudioCreateAction",
         "StudioDetail",
-        "THIN_SCROLL",
         "TIMELINE_EASINGS",
         "TabsDocument",
         "TabsRow",
@@ -1370,6 +1371,7 @@
         }
       ],
       "usedBy": [
+        "MobileFileList",
         "MobileSettingsRow"
       ],
       "textStyles": []
@@ -1979,6 +1981,8 @@
         "MediaInspector",
         "MediaLibraryProvider",
         "MediaPicker",
+        "MobileTools",
+        "MobileWork",
         "PageControls",
         "PickerFill",
         "PopoverTypeSettings",
@@ -2380,6 +2384,8 @@
         "ControlGroup",
         "DetailsOverlay",
         "DocsCopyPage",
+        "DocsPlaces",
+        "DocsRail",
         "DocumentEditor",
         "EffectSourceCard",
         "EnvelopeModeToggle",
@@ -2397,7 +2403,9 @@
         "MediaInspector",
         "MediaLibraryProvider",
         "MenuList",
+        "MobileBrowse",
         "MobileSettingsRow",
+        "MobileStart",
         "ModalDialog",
         "ModuleExpression",
         "ModuleOscilloscope",
@@ -2660,6 +2668,7 @@
         "KineticPanel",
         "LineSwellSettings",
         "MODULE_DRAG",
+        "MobileWork",
         "ModalRollScopes",
         "ModuleDither",
         "ModuleGenHifi",
@@ -3073,7 +3082,6 @@
         }
       ],
       "usedBy": [
-        "AppStudio",
         "CatalogFrame",
         "CatalogLibrary",
         "CatalogPage",
@@ -3453,7 +3461,9 @@
         }
       ],
       "usedBy": [
+        "DocsRail",
         "Input",
+        "MarkdownBody",
         "SHELL_SCROLL_ROOT",
         "SettingsSections"
       ],
@@ -3570,7 +3580,7 @@
       "pkg": "@kolkrabbi/kol-component",
       "tier": "utilities",
       "function": null,
-      "description": "The edges and corners you drag to resize, with nothing drawn.",
+      "description": "Invisible edges and corners that resize a window.",
       "props": [],
       "usedBy": [
         "FLOATING_MAX_SCALE",
@@ -4441,6 +4451,7 @@
       ],
       "usedBy": [
         "BrowserTopBar",
+        "DocsCopyPage",
         "Files",
         "MediaInspector",
         "MediaLibraryProvider"
@@ -4631,6 +4642,7 @@
         }
       ],
       "usedBy": [
+        "A4",
         "AppItemMenuProvider",
         "ButtonBase",
         "CommandOverlay",
@@ -6049,6 +6061,7 @@
         "KineticPanel",
         "MediaInspector",
         "PaletteGenerator",
+        "PhoneButton",
         "RailCameraPoses",
         "RailFind",
         "RailRandomiser",
@@ -6160,9 +6173,7 @@
           "desc": ""
         }
       ],
-      "usedBy": [
-        "HomeSections"
-      ],
+      "usedBy": [],
       "textStyles": []
     },
     {
@@ -7859,6 +7870,19 @@
       ]
     },
     {
+      "name": "FilledTriggers",
+      "pkg": "@kolkrabbi/kol-component",
+      "tier": "molecules",
+      "function": null,
+      "description": "Fills every MenuTrigger under it.",
+      "props": [],
+      "usedBy": [
+        "DashboardBar",
+        "MenuMore"
+      ],
+      "textStyles": []
+    },
+    {
       "name": "Menu",
       "pkg": "@kolkrabbi/kol-component",
       "tier": "molecules",
@@ -8051,11 +8075,13 @@
         "Breadcrumb",
         "BrowseBar",
         "CatalogSearch",
+        "ChartHead",
         "ContextMenu",
         "DECK_SWITCHER_TOOLS",
         "DatePicker",
         "DocumentHeader",
         "HomeRail",
+        "HomeSections",
         "KineticPanel",
         "MediaInspector",
         "MenuBar",
@@ -8063,12 +8089,15 @@
         "MenuFlyout",
         "MenuList",
         "MenuSelect",
+        "MobileBrowse",
+        "MobileFileList",
+        "MobileTools",
         "ParamBindDot",
         "PathNodeOverlay",
         "PhoneButton",
-        "PhoneFigures",
         "PhoneHoldButton",
         "PhoneNav",
+        "PhoneTitleBar",
         "PickerFill",
         "PopoverEffect",
         "RailFind",
@@ -8125,12 +8154,6 @@
           "desc": ""
         },
         {
-          "prop": "filled",
-          "type": "none",
-          "def": "false",
-          "desc": ""
-        },
-        {
           "prop": "onPick",
           "type": "none",
           "def": "none",
@@ -8144,6 +8167,12 @@
         },
         {
           "prop": "onClear",
+          "type": "none",
+          "def": "none",
+          "desc": ""
+        },
+        {
+          "prop": "filled",
           "type": "none",
           "def": "none",
           "desc": ""
@@ -8180,12 +8209,6 @@
           "desc": ""
         },
         {
-          "prop": "filled",
-          "type": "none",
-          "def": "false",
-          "desc": ""
-        },
-        {
           "prop": "label",
           "type": "none",
           "def": "none",
@@ -8199,6 +8222,12 @@
         },
         {
           "prop": "stayOpen",
+          "type": "none",
+          "def": "none",
+          "desc": ""
+        },
+        {
+          "prop": "filled",
           "type": "none",
           "def": "none",
           "desc": ""
@@ -8268,8 +8297,7 @@
         "MediaInspector",
         "MediaLibraryProvider",
         "MenuDropdown",
-        "MenuMore",
-        "MobileSettingsRow"
+        "MenuMore"
       ],
       "textStyles": [
         "kol-helper-12"
@@ -8610,7 +8638,6 @@
         }
       ],
       "usedBy": [
-        "AppShell",
         "DECK_SWITCHER_TOOLS",
         "DocsRail",
         "EditorShell",
@@ -8627,8 +8654,276 @@
         "ReaderPage",
         "SHELL_SCROLL_ROOT",
         "SettingsFooter",
-        "SourceScreen",
-        "THIN_SCROLL"
+        "SourceScreen"
+      ],
+      "textStyles": []
+    },
+    {
+      "name": "PhoneRail",
+      "pkg": "@kolkrabbi/kol-component",
+      "tier": "organisms",
+      "function": null,
+      "description": "A mobile screen's one rail from the foot.",
+      "props": [
+        {
+          "prop": "rest",
+          "type": "none",
+          "def": "'half'",
+          "desc": ""
+        },
+        {
+          "prop": "catalog",
+          "type": "none",
+          "def": "null",
+          "desc": ""
+        },
+        {
+          "prop": "bottomClear",
+          "type": "none",
+          "def": "91",
+          "desc": ""
+        },
+        {
+          "prop": "fit",
+          "type": "none",
+          "def": "false",
+          "desc": ""
+        },
+        {
+          "prop": "modal",
+          "type": "none",
+          "def": "false",
+          "desc": ""
+        },
+        {
+          "prop": "label",
+          "type": "none",
+          "def": "'Settings'",
+          "desc": ""
+        },
+        {
+          "prop": "onRest",
+          "type": "none",
+          "def": "none",
+          "desc": ""
+        },
+        {
+          "prop": "head",
+          "type": "none",
+          "def": "none",
+          "desc": ""
+        },
+        {
+          "prop": "tabs",
+          "type": "none",
+          "def": "none",
+          "desc": ""
+        },
+        {
+          "prop": "onCloseCatalog",
+          "type": "none",
+          "def": "none",
+          "desc": ""
+        },
+        {
+          "prop": "top",
+          "type": "none",
+          "def": "none",
+          "desc": ""
+        },
+        {
+          "prop": "half",
+          "type": "none",
+          "def": "none",
+          "desc": ""
+        },
+        {
+          "prop": "children",
+          "type": "none",
+          "def": "none",
+          "desc": ""
+        }
+      ],
+      "usedBy": [
+        "MobileStart",
+        "MobileWork",
+        "PhoneTitleBar"
+      ],
+      "textStyles": []
+    },
+    {
+      "name": "PhoneWindowRail",
+      "pkg": "@kolkrabbi/kol-component",
+      "tier": "organisms",
+      "function": null,
+      "description": "A window that rises from the foot.",
+      "props": [
+        {
+          "prop": "fit",
+          "type": "none",
+          "def": "false",
+          "desc": ""
+        },
+        {
+          "prop": "modal",
+          "type": "none",
+          "def": "false",
+          "desc": ""
+        },
+        {
+          "prop": "title",
+          "type": "none",
+          "def": "none",
+          "desc": ""
+        },
+        {
+          "prop": "onClose",
+          "type": "none",
+          "def": "none",
+          "desc": ""
+        },
+        {
+          "prop": "end",
+          "type": "none",
+          "def": "none",
+          "desc": ""
+        },
+        {
+          "prop": "flush",
+          "type": "none",
+          "def": "none",
+          "desc": ""
+        },
+        {
+          "prop": "children",
+          "type": "none",
+          "def": "none",
+          "desc": ""
+        }
+      ],
+      "usedBy": [
+        "CatalogFrame",
+        "DocsArticle",
+        "DocsPlaces",
+        "HubSettingsRail",
+        "MobileSettingsRow",
+        "PhoneLayout",
+        "PhoneNav",
+        "RAIL_ROLES",
+        "SHELL_SCROLL_ROOT",
+        "THIN_SCROLL",
+        "WindowSignIn"
+      ],
+      "textStyles": []
+    },
+    {
+      "name": "PhoneWindow",
+      "pkg": "@kolkrabbi/kol-component",
+      "tier": "organisms",
+      "function": null,
+      "description": "A page inside a phone's window.",
+      "props": [
+        {
+          "prop": "end",
+          "type": "none",
+          "def": "null",
+          "desc": ""
+        },
+        {
+          "prop": "flush",
+          "type": "none",
+          "def": "false",
+          "desc": ""
+        },
+        {
+          "prop": "title",
+          "type": "none",
+          "def": "none",
+          "desc": ""
+        },
+        {
+          "prop": "onClose",
+          "type": "none",
+          "def": "none",
+          "desc": ""
+        },
+        {
+          "prop": "children",
+          "type": "none",
+          "def": "none",
+          "desc": ""
+        }
+      ],
+      "usedBy": [
+        "PhoneTitleBar"
+      ],
+      "textStyles": []
+    },
+    {
+      "name": "PhoneTitleBar",
+      "pkg": "@kolkrabbi/kol-component",
+      "tier": "organisms",
+      "function": null,
+      "description": "The bar at a phone screen's head.",
+      "props": [
+        {
+          "prop": "end",
+          "type": "none",
+          "def": "null",
+          "desc": ""
+        },
+        {
+          "prop": "moreLabel",
+          "type": "none",
+          "def": "'More'",
+          "desc": ""
+        },
+        {
+          "prop": "safe",
+          "type": "none",
+          "def": "true",
+          "desc": ""
+        },
+        {
+          "prop": "className",
+          "type": "none",
+          "def": "''",
+          "desc": ""
+        },
+        {
+          "prop": "title",
+          "type": "none",
+          "def": "none",
+          "desc": ""
+        },
+        {
+          "prop": "start",
+          "type": "none",
+          "def": "none",
+          "desc": ""
+        },
+        {
+          "prop": "onStart",
+          "type": "none",
+          "def": "none",
+          "desc": ""
+        },
+        {
+          "prop": "startLabel",
+          "type": "none",
+          "def": "none",
+          "desc": ""
+        },
+        {
+          "prop": "more",
+          "type": "none",
+          "def": "none",
+          "desc": ""
+        }
+      ],
+      "usedBy": [
+        "PhoneFigures",
+        "PhoneTitleBar"
       ],
       "textStyles": []
     },
@@ -8750,8 +9045,8 @@
         }
       ],
       "usedBy": [
-        "AppHub",
         "DatabaseSearch",
+        "DocsSearch",
         "MediaInspector",
         "SHELL_SCROLL_ROOT",
         "ShortcutsOverlay"
@@ -8799,7 +9094,6 @@
         }
       ],
       "usedBy": [
-        "AppHub",
         "DatabaseHelp"
       ],
       "textStyles": [
@@ -9720,6 +10014,7 @@
         "HubSettingsRail",
         "KineticPanel",
         "MODULE_DRAG",
+        "MobileFiles",
         "MobileSettingsRow",
         "PageControls",
         "PickerFill",
@@ -11420,7 +11715,6 @@
         }
       ],
       "usedBy": [
-        "AppHub",
         "CollectionTable"
       ],
       "textStyles": [
@@ -11835,7 +12129,6 @@
       ],
       "usedBy": [
         "DECK_SWITCHER_TOOLS",
-        "DocsRail",
         "FONT_TAB",
         "HomeRail",
         "MODULE_DRAG",
@@ -11867,6 +12160,7 @@
       "usedBy": [
         "DECK_SWITCHER_TOOLS",
         "FONT_TAB",
+        "MobileBrowse",
         "PaletteGenerator",
         "Transport",
         "WindowOutput"
@@ -12452,12 +12746,6 @@
           "desc": ""
         },
         {
-          "prop": "grab",
-          "type": "none",
-          "def": "{\n  ...GRAB,\n  stick: 30,\n  range: 1,\n  travel: { duration: 2.8, ease: EASE.outGsap },\n}",
-          "desc": ""
-        },
-        {
           "prop": "label",
           "type": "none",
           "def": "'Resize'",
@@ -12824,6 +13112,85 @@
         "MediaPlayer",
         "MediaViewer"
       ],
+      "textStyles": []
+    },
+    {
+      "name": "A4Page",
+      "pkg": "@kolkrabbi/kol-component",
+      "tier": "atoms",
+      "function": null,
+      "description": "One sheet of A4 paper.",
+      "props": [
+        {
+          "prop": "as",
+          "type": "none",
+          "def": "'section'",
+          "desc": ""
+        },
+        {
+          "prop": "margin",
+          "type": "none",
+          "def": "48",
+          "desc": ""
+        },
+        {
+          "prop": "grow",
+          "type": "none",
+          "def": "false",
+          "desc": ""
+        },
+        {
+          "prop": "className",
+          "type": "none",
+          "def": "''",
+          "desc": ""
+        },
+        {
+          "prop": "label",
+          "type": "none",
+          "def": "none",
+          "desc": ""
+        },
+        {
+          "prop": "paper",
+          "type": "none",
+          "def": "none",
+          "desc": ""
+        },
+        {
+          "prop": "style",
+          "type": "none",
+          "def": "none",
+          "desc": ""
+        },
+        {
+          "prop": "children",
+          "type": "none",
+          "def": "none",
+          "desc": ""
+        }
+      ],
+      "usedBy": [
+        "A4Pages",
+        "CANVASES"
+      ],
+      "textStyles": []
+    },
+    {
+      "name": "A4Canvas",
+      "pkg": "@kolkrabbi/kol-component",
+      "tier": "organisms",
+      "function": null,
+      "description": "The ground that A4 pages lie on.",
+      "props": [
+        {
+          "prop": "className",
+          "type": "none",
+          "def": "''",
+          "desc": ""
+        }
+      ],
+      "usedBy": [],
       "textStyles": []
     },
     {
@@ -16989,9 +17356,7 @@
           "desc": ""
         }
       ],
-      "usedBy": [
-        "DocsRail"
-      ],
+      "usedBy": [],
       "textStyles": []
     },
     {
@@ -17182,7 +17547,6 @@
         }
       ],
       "usedBy": [
-        "DocsRail",
         "RailEffectRow",
         "RailStrokeLine",
         "Stroke"
@@ -19168,6 +19532,7 @@
       ],
       "usedBy": [
         "HomeSections",
+        "MobileFileList",
         "MobileSettingsRow"
       ],
       "textStyles": []
@@ -19555,6 +19920,12 @@
           "desc": ""
         },
         {
+          "prop": "page",
+          "type": "none",
+          "def": "false",
+          "desc": ""
+        },
+        {
           "prop": "className",
           "type": "none",
           "def": "''",
@@ -19586,6 +19957,12 @@
         },
         {
           "prop": "today",
+          "type": "none",
+          "def": "none",
+          "desc": ""
+        },
+        {
+          "prop": "now",
           "type": "none",
           "def": "none",
           "desc": ""
@@ -21346,6 +21723,12 @@
       "description": "The Folio app's routes.",
       "props": [
         {
+          "prop": "hero",
+          "type": "none",
+          "def": "false",
+          "desc": ""
+        },
+        {
           "prop": "client",
           "type": "none",
           "def": "none",
@@ -22050,6 +22433,7 @@
         }
       ],
       "usedBy": [
+        "DocsCopyPage",
         "ReaderPage"
       ],
       "textStyles": []
@@ -32653,6 +33037,27 @@
       "textStyles": []
     },
     {
+      "name": "AppClassic",
+      "pkg": "@kolkrabbi/kol-shell",
+      "tier": "modules",
+      "function": "structure",
+      "description": "The Classic app frame, in three steps.",
+      "props": [
+        {
+          "prop": "step",
+          "type": "none",
+          "def": "'frame'",
+          "desc": ""
+        }
+      ],
+      "usedBy": [
+        "AppHub",
+        "AppShell",
+        "AppStudio"
+      ],
+      "textStyles": []
+    },
+    {
       "name": "Timecode",
       "pkg": "@kolkrabbi/kol-shell",
       "tier": "atoms",
@@ -33102,7 +33507,8 @@
         }
       ],
       "usedBy": [
-        "DocsArticle"
+        "DocsArticle",
+        "DocsCopyPage"
       ],
       "textStyles": []
     },
@@ -33154,9 +33560,17 @@
           "type": "none",
           "def": "none",
           "desc": ""
+        },
+        {
+          "prop": "footer",
+          "type": "none",
+          "def": "none",
+          "desc": ""
         }
       ],
-      "usedBy": [],
+      "usedBy": [
+        "DocsCopyPage"
+      ],
       "textStyles": []
     },
     {
@@ -33191,11 +33605,76 @@
       "textStyles": []
     },
     {
+      "name": "DocsSite",
+      "pkg": "@kolkrabbi/kol-shell",
+      "tier": "organisms",
+      "function": "structure",
+      "description": "A docs site whole, outside the Chassis.",
+      "props": [
+        {
+          "prop": "home",
+          "type": "none",
+          "def": "'/'",
+          "desc": ""
+        },
+        {
+          "prop": "sections",
+          "type": "none",
+          "def": "[]",
+          "desc": ""
+        },
+        {
+          "prop": "unlisted",
+          "type": "none",
+          "def": "[]",
+          "desc": ""
+        },
+        {
+          "prop": "name",
+          "type": "none",
+          "def": "none",
+          "desc": ""
+        },
+        {
+          "prop": "markSvg",
+          "type": "none",
+          "def": "none",
+          "desc": ""
+        },
+        {
+          "prop": "line",
+          "type": "none",
+          "def": "none",
+          "desc": ""
+        },
+        {
+          "prop": "back",
+          "type": "none",
+          "def": "none",
+          "desc": ""
+        },
+        {
+          "prop": "resolve",
+          "type": "none",
+          "def": "none",
+          "desc": ""
+        },
+        {
+          "prop": "featureOf",
+          "type": "none",
+          "def": "none",
+          "desc": ""
+        }
+      ],
+      "usedBy": [],
+      "textStyles": []
+    },
+    {
       "name": "DocsTopRail",
       "pkg": "@kolkrabbi/kol-shell",
       "tier": "organisms",
       "function": "navigation",
-      "description": "The docs site's top bar, 49 high as BrowserTopBar.",
+      "description": "The docs site's top bar.",
       "props": [
         {
           "prop": "home",
@@ -33258,7 +33737,9 @@
           "desc": ""
         }
       ],
-      "usedBy": [],
+      "usedBy": [
+        "DocsCopyPage"
+      ],
       "textStyles": []
     },
     {
@@ -33324,7 +33805,9 @@
           "desc": ""
         }
       ],
-      "usedBy": [],
+      "usedBy": [
+        "DocsCopyPage"
+      ],
       "textStyles": []
     },
     {
@@ -33347,7 +33830,9 @@
           "desc": ""
         }
       ],
-      "usedBy": [],
+      "usedBy": [
+        "DocsCopyPage"
+      ],
       "textStyles": []
     },
     {
@@ -33415,12 +33900,18 @@
       "pkg": "@kolkrabbi/kol-shell",
       "tier": "organisms",
       "function": "navigation",
-      "description": "An app's places on a phone.",
+      "description": "An app's places on mobile, or a working screen's tools.",
       "props": [
         {
           "prop": "items",
           "type": "none",
           "def": "[]",
+          "desc": ""
+        },
+        {
+          "prop": "labels",
+          "type": "none",
+          "def": "true",
           "desc": ""
         },
         {
@@ -33444,7 +33935,13 @@
         {
           "prop": "ariaLabel",
           "type": "none",
-          "def": "'Tabs'",
+          "def": "tools ? 'Tools' : 'Tabs'",
+          "desc": ""
+        },
+        {
+          "prop": "tools",
+          "type": "none",
+          "def": "none",
           "desc": ""
         },
         {
@@ -33455,7 +33952,8 @@
         }
       ],
       "usedBy": [
-        "AppShell",
+        "MobileWork",
+        "PhoneFigures",
         "PhoneLayout"
       ],
       "textStyles": []
@@ -33523,7 +34021,7 @@
       "pkg": "@kolkrabbi/kol-shell",
       "tier": "organisms",
       "function": "structure",
-      "description": "Home on mobile.",
+      "description": "A file app's Home on mobile.",
       "props": [
         {
           "prop": "title",
@@ -33533,12 +34031,6 @@
         },
         {
           "prop": "files",
-          "type": "none",
-          "def": "[]",
-          "desc": ""
-        },
-        {
-          "prop": "createRows",
           "type": "none",
           "def": "[]",
           "desc": ""
@@ -34155,7 +34647,6 @@
         }
       ],
       "usedBy": [
-        "AppStudio",
         "CatalogPage",
         "HubDev",
         "SettingsScaffold",
@@ -34533,6 +35024,12 @@
           "desc": ""
         },
         {
+          "prop": "places",
+          "type": "none",
+          "def": "none",
+          "desc": ""
+        },
+        {
           "prop": "topBar",
           "type": "none",
           "def": "none",
@@ -34658,12 +35155,6 @@
       "description": "The frame a file browser stands in.",
       "props": [
         {
-          "prop": "home",
-          "type": "none",
-          "def": "false",
-          "desc": ""
-        },
-        {
           "prop": "className",
           "type": "none",
           "def": "''",
@@ -34671,6 +35162,12 @@
         },
         {
           "prop": "sidebar",
+          "type": "none",
+          "def": "none",
+          "desc": ""
+        },
+        {
+          "prop": "places",
           "type": "none",
           "def": "none",
           "desc": ""
@@ -35217,9 +35714,7 @@
           "desc": ""
         }
       ],
-      "usedBy": [
-        "AppStudio"
-      ],
+      "usedBy": [],
       "textStyles": []
     },
     {
@@ -35377,169 +35872,6 @@
       "usedBy": [
         "HubSettings",
         "HubSettingsRail"
-      ],
-      "textStyles": []
-    },
-    {
-      "name": "AppHub",
-      "pkg": "@kolkrabbi/kol-shell",
-      "tier": "modules",
-      "function": "structure",
-      "description": "An app's shell and hub in one.",
-      "props": [
-        {
-          "prop": "app",
-          "type": "none",
-          "def": "{}",
-          "desc": ""
-        },
-        {
-          "prop": "items",
-          "type": "none",
-          "def": "[]",
-          "desc": ""
-        },
-        {
-          "prop": "groups",
-          "type": "none",
-          "def": "[]",
-          "desc": ""
-        },
-        {
-          "prop": "shortcuts",
-          "type": "none",
-          "def": "[]",
-          "desc": ""
-        },
-        {
-          "prop": "settingsPath",
-          "type": "none",
-          "def": "'/settings'",
-          "desc": ""
-        },
-        {
-          "prop": "homePath",
-          "type": "none",
-          "def": "'/'",
-          "desc": ""
-        },
-        {
-          "prop": "shortcutsKey",
-          "type": "none",
-          "def": "'s'",
-          "desc": ""
-        },
-        {
-          "prop": "shortcutsRailKey",
-          "type": "none",
-          "def": "'S'",
-          "desc": ""
-        },
-        {
-          "prop": "defaultTheme",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "account",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "defaultOpen",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "currentPath",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "onNavigate",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "iconComponent",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "home",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "walkthrough",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "settings",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "dev",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "media",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "signIn",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "themeToggle",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "masthead",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "shell",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "phoneNav",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "children",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        }
-      ],
-      "usedBy": [
-        "AppStudio"
       ],
       "textStyles": []
     },
@@ -35855,9 +36187,7 @@
           "desc": ""
         }
       ],
-      "usedBy": [
-        "AppHub"
-      ],
+      "usedBy": [],
       "textStyles": []
     },
     {
@@ -35965,7 +36295,6 @@
         }
       ],
       "usedBy": [
-        "AppHub",
         "SHELL_SCROLL_ROOT"
       ],
       "textStyles": []
@@ -36002,142 +36331,7 @@
           "desc": ""
         }
       ],
-      "usedBy": [
-        "AppHub"
-      ],
-      "textStyles": []
-    },
-    {
-      "name": "AppStudio",
-      "pkg": "@kolkrabbi/kol-shell",
-      "tier": "modules",
-      "function": "structure",
-      "description": "The studio workstation.",
-      "props": [
-        {
-          "prop": "pages",
-          "type": "none",
-          "def": "[]",
-          "desc": ""
-        },
-        {
-          "prop": "masthead",
-          "type": "none",
-          "def": "'mono'",
-          "desc": ""
-        },
-        {
-          "prop": "app",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "currentPath",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "onNavigate",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "iconComponent",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "home",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "library",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "create",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "use",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "settings",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "media",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "signIn",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "dev",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "phoneNav",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "walkthrough",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "shortcuts",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "themeToggle",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "shortcutsKey",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "shell",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        }
-      ],
-      "usedBy": [
-        "RailSlotProvider"
-      ],
+      "usedBy": [],
       "textStyles": []
     },
     {
@@ -36435,6 +36629,12 @@
         },
         {
           "prop": "brandLogoSrc",
+          "type": "none",
+          "def": "none",
+          "desc": ""
+        },
+        {
+          "prop": "places",
           "type": "none",
           "def": "none",
           "desc": ""

@@ -2,7 +2,7 @@ import { Component as ReactComponent, Suspense, lazy, useEffect, useState } from
 import { BrowserRouter, Navigate, Outlet, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { SiteLayout, WebsiteLayout, useWorkView } from '@kolkrabbi/kol-framework'
 import { Input, ToggleGroup, useScrollSpy } from '@kolkrabbi/kol-component'
-import { AppShell, ShellLayout } from '@kolkrabbi/kol-shell'
+import { AppClassic, ShellLayout } from '@kolkrabbi/kol-shell'
 
 import { VOYAGER } from 'layouts-fixture'
 import { PAGE_INFO } from '../../../scripts/data/nav/placements.js'
@@ -130,9 +130,9 @@ function App_({ f }) {
   const { pathname } = useLocation()
   const navigate = useNavigate()
   return (
-    <AppShell appName="Layouts" items={appItems(f)} currentPath={pathname} onNavigate={(p) => { if (!p.startsWith('#')) navigate(p) }}>
+    <AppClassic appName="Layouts" items={appItems(f)} currentPath={pathname} onNavigate={(p) => { if (!p.startsWith('#')) navigate(p) }}>
       <Outlet />
-    </AppShell>
+    </AppClassic>
   )
 }
 

@@ -43,17 +43,18 @@ const programs = { hello: (argv, io) => { io.out('hello'); return 0 } }
 |---|---|---|---|
 | `side` (default) | `min(36rem, 100vw)`, 70vh high | A window in the middle of the screen | `<html data-terminal="open">` while it is open |
 | `wide` | `min(64rem, 100vw)`, 70vh high | The same window, wider | `data-terminal="wide"`. A side window turns wide by itself while an app is open (`io.openApp`) |
+| `slide-in` | `min(36rem, 100vw)`, the screen's height | At the right edge, a line at its left only; it slides in and out | `data-terminal="slide-in"`. An open app does not widen it |
 | `full` | `100vw` | The whole screen | `data-terminal="full"` |
 | `overlay` | `min(40rem, 100%)`, at most 70vh | The host's own placing | Always open, no edge slide, no close or whole-screen buttons; the host places it (a centred window) |
 | `inline` | its box | The body of a host's window | Always open, no head of its own: the body of a host's window (`ModalDialog`) or settings tab (`HubSettingsRail extra`) |
 
-Why it is a window: [rules](https://github.com/Tor-Grimsson/kol-ds/blob/main/docs/documentation/10-products/06-terminal/01-overview.md). It does not push the page and has no drag grip. Option+F or the `[+]` button flips a side or wide window to the whole screen and back. The fade is off under reduced motion.
+Why it is a window: [rules](https://github.com/Tor-Grimsson/kol-ds/blob/main/docs/documentation/10-products/06-terminal/01-overview.md). It does not push the page and has no drag grip. Option+F or the `[+]` button flips a side, wide or slide-in window to the whole screen and back. The fade is off under reduced motion.
 
 ## Props
 
 | Prop | Default | What |
 |---|---|---|
-| `variant` | `side` | `side`, `wide`, `full`, `overlay`, `inline` |
+| `variant` | `side` | `side`, `wide`, `slide-in`, `full`, `overlay`, `inline` |
 | `programs` | none | `{ [name]: (argv, io) => code }`; a name is matched in lower case |
 | `mounts` | `home` only | `{ [name]: provider }` beside `/home` |
 | `fallback` | none | `(raw, io) => code` for a word that is not a program; without it the shell prints `zsh: command not found: <word>` and returns 127 |
@@ -238,9 +239,11 @@ Keys arrive as `up`, `enter`, `esc`, `tab`, `ctrl+s`, `alt+z`, `f1`, or the char
 |---|---|
 | `@kolkrabbi/kol-terminal/screen` | `screen(w, h)` with `put`, `box` and `toString`, the colours `C`, `fit`, `cellsOf`, `parseFrame`. Plain JS |
 | `@kolkrabbi/kol-terminal/run` | `run(program)`: Node only. It puts the terminal back on quit, Ctrl+C and a crash |
-| `TerminalWindow` | `program`, `size` (`s`, `m`, `l`), `frameless`, `theme`, `className`. Make `program` outside the component |
+| `TerminalWindow` | `program`, `size` (`s`, `m`, `l`), `fill`, `frameless`, `theme`, `className`. Make `program` outside the component |
 
 The window starts when it is scrolled into view, takes keys once it is clicked, and gives them back on Ctrl+] or a click outside.
+
+`fill` makes the window as large as its box, with its head and no line round it; S, M and L are then the size of the letters.
 
 `frameless` is the program alone, filling the box it is put in: no head, no sizes, no line round it. The box sets the columns and the rows. There is no Run to press again, so a program that asks to quit stays on.
 

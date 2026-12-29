@@ -7,7 +7,7 @@
 - **Real-world usages found:** 5 across 2 files in 2 apps
 - **Weighted inbound:** 7★ across 2 edges: 1×4★ · 1×3★
 - **Used in:** kol-branding, kol-fxr
-- **Drawn by:** MenuList, ModuleOscilloscope, which reach kol-chess, kol-foundry, kol-hq, kol-mirror, kol-monitor, kol-website
+- **Drawn by:** MenuList, ModuleOscilloscope, which reach kol-chess, kol-chrome-vcap, kol-foundry, kol-hq, kol-mirror, kol-monitor, kol-website
 
 ## Who depends on this
 

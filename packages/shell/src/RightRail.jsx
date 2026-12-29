@@ -71,7 +71,7 @@ export default function RightRail({ variant = 'editor', title, titleMenu, meta, 
 }
 
 const RAIL_MODES = [{ value: 'design', label: 'Design' }, { value: 'prototype', label: 'Prototype', disabled: true }]
-export const RAIL_ZOOM = 'font-sans bg-transparent hover:bg-ui-field aria-expanded:bg-ui-field [&_.kol-dd-caret--kolbox]:text-surface-on-primary'
+export const RAIL_ZOOM = 'font-sans bg-transparent hover:bg-ui-field [&_.kol-dd-caret--kolbox]:text-surface-on-primary'
 
 /**
  * RightRailTop: The right rail's top rows. the rail's top: row one, 48 high, the `account` at the left 12 in, the play split and Export (primary,

@@ -127,7 +127,7 @@ const withScale = (name, scale) => {
 const withVariant = (name, variant) => {
   if (variant !== 'solid' || !name || name.endsWith('-solid')) return name
   const solid = `${nameOf(name)}-solid`
-  return setOf(solid) || CUSTOM[solid] ? solid : name
+  return setOf(nameOf(solid)) || CUSTOM[solid] ? solid : name
 }
 
 const IconLoader = ({

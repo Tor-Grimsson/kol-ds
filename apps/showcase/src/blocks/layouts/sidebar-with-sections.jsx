@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Skeleton, Tree } from '@kolkrabbi/kol-component'
-import { AppShell } from '@kolkrabbi/kol-shell'
+import { AppClassic } from '@kolkrabbi/kol-shell'
 
 const FILES = [
   { id: 'brand', label: 'Brand', children: [
@@ -33,7 +33,7 @@ const PAGES = GROUPS.flatMap((g) => g.items ?? [])
 export default function SidebarWithSections() {
   const [path, setPath] = useState('/')
   return (
-    <AppShell
+    <AppClassic
       groups={GROUPS}
       logomark={{ svgUrl: '/identity/kol-ds/kol-ds-logomark.svg', title: 'Files' }}
       currentPath={path}
@@ -47,6 +47,6 @@ export default function SidebarWithSections() {
           {Array.from({ length: 8 }, (_, i) => <Skeleton key={i} className="aspect-square rounded-[var(--kol-radius-12)]" />)}
         </div>
       </div>
-    </AppShell>
+    </AppClassic>
   )
 }

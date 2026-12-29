@@ -8,7 +8,7 @@
 - **Real-world usages found:** 10 across 9 files in 4 apps
 - **Weighted inbound:** 27★ across 9 edges: 9×3★
 - **Used in:** kol-branding, kol-fxr, kol-monitor, kol-website
-- **Drawn by:** AppHub, CollectionTable, which reach kol-mirror
+- **Drawn by:** CollectionTable
 
 ## Who depends on this
 
@@ -73,15 +73,7 @@ From `kol-website/apps/media/src/App.jsx`:
 ```jsx
 <MediaLibrary
       variant="explorer"
-      titled={!phone}
-      client={client}
-      title={TITLE}
-      bucket={bucketId}
-      onBucketChange={switchBucket}
-      bucketLevel
-      settings={settings}
-      /* the page resolves "reset" from these: without them it falls back to its own base */
-      defaul
+      mobilePage={(parts) => <MobileBrowse title={TITLE} {...parts} />
 ```
 
 From `kol-monitor/src/chassis/AppFrame.jsx`:

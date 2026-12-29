@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Skeleton } from '@kolkrabbi/kol-component'
-import { AppShell } from '@kolkrabbi/kol-shell'
+import { AppClassic } from '@kolkrabbi/kol-shell'
 
 const FILES = [
   { path: '/files/recent', label: 'Recent' },
@@ -29,7 +29,7 @@ export default function SidebarToIcons() {
   const [path, setPath] = useState('/')
   const page = PAGES.find((i) => i.path === path)
   return (
-    <AppShell
+    <AppClassic
       appName="Acme"
       groups={GROUPS}
       bottomItems={BOTTOM}
@@ -48,6 +48,6 @@ export default function SidebarToIcons() {
         </div>
         <Skeleton className="h-64 rounded-[var(--kol-radius-12)]" />
       </div>
-    </AppShell>
+    </AppClassic>
   )
 }

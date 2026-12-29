@@ -6,7 +6,7 @@
 **The point (P3):** fewer parts. Nothing is drawn or linked until it has earned its place; a gap is first a reason to ask whether the part should exist.
 **In one line:** three lists exist (what the code exports, what the library draws, what Code Connect links) and nothing compares them; this makes one table of all three, closes every gap, and adds a check that fails the day they drift.
 **The cause:** the library was drawn from the showcase's list, Code Connect files were written by hand one part at a time, and no check compares either to the code's exports.
-**Files:** the library `pkH8n7uJB7rIZltD92GtFk`; `figma/*.figma.js`, `figma/icons/`, `figma/unmapped/`; today's map `_local/tmp/504-code-connect-map/map.md`.
+**Files:** the library `pkH8n7uJB7rIZltD92GtFk`; `figma/*.figma.js`, `figma/icons/`, `figma/unmapped/`; today's map `_local/retired/412-figma-work/504-code-connect-map/map.md`.
 **Laws carried:** the code is the truth; nothing deleted (Figma to `_trash`, code and files to `_local/retired/`); he publishes the Figma file; no new variable or style.
 **How a phase closes:** on its acceptance line. One audit and one look when the plan closes.
 
@@ -22,7 +22,7 @@
 ### 1.2 — A verdict on every part — ✅ ruled 2026-12-25
 - Ruled by him: "yes" on the list, with two changes. "CurveEditor stays." The Docs set ships whole ("Docs is a set ... how are we supposed to ship Docs to a potential user without those?"): DocsRail, DocsCards, DocsTopRail, DocsSearchField, DocsHome and DocsCopyPage stay.
 - The count: 720 parts now. 68 retire, 43 merge into a named part, 23 stay in code and lose their export: 586 after. Of those, 305 have nothing to draw and 281 belong in the library.
-- The list is `figma/sync-verdicts.json`; the reasons, `_local/tmp/505-sync-verdicts/verdicts.md`. Included on his yes: the five he kept on 2026-12-13 (CurveOverlay, LiveCard, LiveDot, DashSlotCard, Candlestick) go; the three float strips FolioDashboard draws go; the old names (Slider, Knob, Dropdown, IconToggle and the rest) go.
+- The list is `figma/sync-verdicts.json`; the reasons, `_local/retired/412-figma-work/505-sync-verdicts/verdicts.md`. Included on his yes: the five he kept on 2026-12-13 (CurveOverlay, LiveCard, LiveDot, DashSlotCard, Candlestick) go; the three float strips FolioDashboard draws go; the old names (Slider, Knob, Dropdown, IconToggle and the rest) go.
 - DocsHeader, DocsFrontmatter and DocsArticle go: they are the workshop package's older reader, not the Docs set.
 
 ### 1.3 — The code gets lighter — ✅ built 2026-12-25

@@ -13,6 +13,8 @@ sources:
   - apps/showcase/src/ComponentPage.jsx
   - apps/showcase/src/PreviewBar.jsx
   - apps/showcase/src/blocks/BlockPage.jsx
+  - apps/showcase/src/blocks/BlockViewer.jsx
+  - apps/showcase/src/blocks/PreviewFrame.jsx
   - apps/showcase/src/blocks/about.js
   - apps/showcase/src/pages/FileTypes.jsx
   - apps/showcase/src/useFullWidth.js
@@ -40,18 +42,14 @@ The public KOL showcase: what KOL holds, live, with the code to copy. It becomes
 | Section | Address | What it holds |
 |---|---|---|
 | Home | `/` | the hero, then a wall of live parts; no rails |
-| Docs | `/docs` | Installation, Dark mode, States, Skills, Figma |
+| Docs | `/docs` | Guides (Installation, Dark mode, States, Skills, Figma), Theme (Surfaces, Accent, Controls, Status, Set your own) and Type (Fonts, Page roles, App roles) |
 | Components | `/components` | a page for each part: Atoms, Molecules, Organisms, Charts, Files |
 | Blocks | `/blocks` | standard layouts, ready to copy: the three sidebars |
-| Products | `/products` | a page for each product (Chassis, Folio, App hub, Docs, Media, Metric, Database, Terminal, Schedule), Mobile and File types, and for each frame from `apps/layouts` (App shell, App studio, Site layout, Shell layout, Website layout) |
-| Charts | `/charts` | the charts a dashboard is built from |
-| CLI | `/cli` | the programs made for a terminal, running on their pages: Pulse, Database |
-| Theme | `/theme` | the colours you can set |
-| Type | `/type` | the fonts and text styles |
+| Products | `/products` | Products: a page for each app (Folio, Docs, Media, Metric, Database, Terminal, Schedule). Tools: the terminal programs, running on their pages (Pulse, Database CLI). Frames: Chassis with Mobile inside, Classic (Frame, With pages, With studio), Site (Site layout, Shell layout), Website |
 | Icons | `/icons` | every icon, by group, with its own search and keylines; a press shows the icon in the right rail to copy it |
 | A block or a product alone | `/view/<slug>`, or `/view/<slug>/<value>` where its bar has a choice | what the preview frame loads, and what Open alone opens |
 
-The design tools' pages and Schedule's component page (`later` in `catalog.js`) open at their address and no list of Components holds them. `/blocks/database` and `/blocks/terminal` go to Products.
+The design tools' pages, Schedule's component page and AppLanding (`later` in `catalog.js`) open at their address and no list of Components holds them. An address the site used to have leads to its new page (`MOVED` in `catalog.js`, `MOVED_VIEWS` in `blocks/about.js` for a view). `?variant=<value>` opens a page on that choice.
 
 ## Regions
 
@@ -61,7 +59,7 @@ The frame is kol-shell's `ShellLayout` with `bar="site"`, not the Chassis.
 |---|---|
 | Top bar | the sections as tabs, search, GitHub, settings |
 | Left rail | the groups of the section you are in; on Icons, All and each icon group with its count, the brands last; the mobile menu lists every section |
-| Canvas | the page, one column 640 wide; a block page, a product page and a CLI page are the full width |
+| Canvas | the page, one column 640 wide; a block page, a product page and a tool's page are the full width |
 | Right rail | On This Page, with the skill card at its foot; on Icons, the pressed icon, and the skill card until one is pressed |
 | Switcher and dock | none |
 
@@ -79,13 +77,15 @@ What the app passes to KOL, and what it builds itself.
 | The example frame: preview, Usage and Source | `ComponentPage.jsx` |
 | The bar over a preview: what the preview switches between, as text tabs for up to four options and a dropdown for more | `PreviewBar.jsx` |
 | An example's choices, given to it as props | `examples/<slug>/choices.js` |
-| The block and product page: the preview frame, its bar, Open alone and the three widths | `blocks/BlockPage.jsx` |
-| A block's or product's sentence, its choice, the page it opens on and the file shown as its code | `blocks/about.js` |
+| The block and product page: its words, the choice, the viewer, a second preview (`also`), Made with | `blocks/BlockPage.jsx` |
+| The viewer: Preview and Code, the name, three widths, open in a new tab, refresh and the install line in one row; under it the frame at the left of a dotted ground with an edge to drag, or the files as a tree with the picked one beside it | `blocks/BlockViewer.jsx` |
+| The frame a page previews in: a scroll that starts on the site goes on over it, and it takes the pointer after half a second at rest, or on a press | `blocks/PreviewFrame.jsx` |
+| A block's or product's sentence, its choice, the page it opens on, the files Code lists and the parts under Made with | `blocks/about.js` |
 | The layout itself; a product that is an app here mounts that app with its own stylesheet | `blocks/layouts/<slug>.jsx` |
 | The page of a view address, outside the site's frame and router | `blocks/BlockView.jsx` |
-| Mobile: the same page with a 390 by 844 frame and an 820 by 1180 frame, scaled to fit, in place of the width switch (`frames` in `about.js`). Each frame is a page of its own at that size, so the mobile rule answers inside it | `blocks/BlockPage.jsx`, `blocks/layouts/mobile.jsx` |
-| File types: every kind `KindPreview` knows with its extensions and a sample; a press opens it in `MediaViewer`'s window. The samples are media-fixture's files, `public/samples/` and one markdown file of its own | `pages/FileTypes.jsx`, `samples/` |
-| The CLI page: the program running, the line to run, its keys and flags read from its package | `pages/CliPage.jsx` |
+| Mobile: the same page with a 390 by 844 frame and an 820 by 1180 frame, scaled to fit, in place of the viewer (`frames` in `about.js`). Each frame is a page of its own at that size, so the mobile rule answers inside it | `blocks/BlockPage.jsx`, `blocks/layouts/mobile.jsx` |
+| File types, on Media's page: every kind `KindPreview` knows with its extensions and a sample, in the file browser and in Quick Look; a press opens it in `MediaViewer`'s window. The samples are media-fixture's files, `public/samples/` and one markdown file of its own | `pages/FileTypes.jsx`, `samples/` |
+| A tool's page: the program running, the line to run, its keys and flags read from its package | `pages/CliPage.jsx` |
 | The Home wall | `Home.jsx` |
 | The skill card, the rail's cleared dot | `Shell.jsx` |
 | The Docs, Theme and Type pages | `pages/`, `StatesPage.jsx` |
@@ -107,6 +107,7 @@ What the app passes to KOL, and what it builds itself.
 | `SpecList`, `Tag`, `Rail` | kol-component | Icons: the pressed icon's facts and tags; under 1280 wide it opens in a Rail over the page |
 | `CatalogSearch`, `RightRail` with `children` | kol-shell | Icons: the results, the pressed icon |
 | `TabsRow`, `MenuDropdown` | kol-component | the bar over a preview |
+| `Tree`, `CodeBlock`, `Toggle`, `ToggleGroup`, `Button` | kol-component | the viewer |
 | `KindPreview`, `MediaTile`, `MediaViewer` | kol-component | File types: a sample's picture, its tile, the window |
 | `ToggleGroup`, `Toggle`, `Swatch`, `SectionHero` | kol-component | the width switch, States, Theme, Home |
 | `MarkdownBody`, `ThemeToggle`, `useTheme` | kol-framework | a page's Usage words, Dark mode |
@@ -156,7 +157,7 @@ Chrome the showcase draws itself where KOL has a part that may serve. Read from 
 | `[`, `]`, `\` | the left rail, the right rail, both |
 | `F`, `Y` | on a component page, the ties card and the frontmatter; Escape hides them |
 
-On a CLI page the window takes the keys once it is clicked; Ctrl+] gives them back.
+On a tool's page the window takes the keys once it is clicked; Ctrl+] gives them back.
 
 The rest are the shell's: [[../../04-compositions/11-shell-system|Shell system]].
 

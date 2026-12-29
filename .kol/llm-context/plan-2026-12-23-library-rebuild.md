@@ -14,8 +14,8 @@ Collections were made one at a time, each to solve the part in front of the agen
 
 ## W1 — The variables (P3, P4)
 
-### 1.1 — The list — ✅ built 2026-12-23 (155 variables; 580 old variables read, 150 mapped, 12 to properties, 418 unmapped with 13,638 readers, listed in `_local/tmp/479-library-rebuild/map.json`) — TALK: the 418
-- Every variable the new file will hold, read from the code's kolbox values: collection, group, name, the value per mode, its code name and its scope. Written to `_local/tmp/479-library-rebuild/variables.md`, one line a variable.
+### 1.1 — The list — ✅ built 2026-12-23 (155 variables; 580 old variables read, 150 mapped, 12 to properties, 418 unmapped with 13,638 readers, listed in `_local/retired/412-figma-work/479-library-rebuild/map.json`) — TALK: the 418
+- Every variable the new file will hold, read from the code's kolbox values: collection, group, name, the value per mode, its code name and its scope. Written to `_local/retired/412-figma-work/479-library-rebuild/variables.md`, one line a variable.
 - The five collections: `primitives` (one mode, hidden), `color` (dark, light: surface, fg, oq, accent, status, ui, focus), `size` (xs, sm, md, lg: ctl), `type` (one mode: font, ramp, weight), `spacing` (one mode: space, radius, layout).
 - Beside it `map.json`: each old variable a master reads today, and the new one it becomes. An old variable with no new one is listed with its readers, not guessed.
 - Tone and icon size become component properties; the list names each part this touches.

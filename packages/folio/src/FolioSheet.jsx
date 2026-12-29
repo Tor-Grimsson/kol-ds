@@ -32,6 +32,7 @@ async function settled() {
 
 function sizePages() {
   const add = (css) => document.head.append(Object.assign(document.createElement('style'), { textContent: css }))
+  add('@media print { html, body { background: #fff !important; color-scheme: light !important } }')
   if (!document.querySelector('.kol-kit-preview')) return add('@page { size: A4 portrait; margin: 14mm }')
   const sheets = [...document.querySelectorAll('.kol-kit-page')]
   if (!sheets.length) return

@@ -14,7 +14,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 3 | 1 | `kol-fxr/src/editor/mobile/screens/HomePhone.jsx` |
+| 3 | 1 | `kol-fxr/src/editor/mobile/screens/ScreenHome.jsx` |
 
 ## Import
 
@@ -24,9 +24,8 @@ import { ScreenSearch } from '@kolkrabbi/kol-shell'
 
 ## Real usage
 
-From `kol-fxr/src/editor/mobile/screens/HomePhone.jsx`:
+From `kol-fxr/src/editor/mobile/screens/ScreenHome.jsx`:
 
 ```jsx
-<ScreenSearch key={tab} files={rows} folders={folders} starredIds={starredIds} onOpen={open}
-    start={tab === 'designs' ? { id: 'designs', name: 'Files' } : null} listFor={(place) => (place.id === 'designs' ? designsOf(rows) : undefined)} />
+<ScreenSearch files={rows} folders={folders} starredIds={starredIds} onOpen={open} />
 ```

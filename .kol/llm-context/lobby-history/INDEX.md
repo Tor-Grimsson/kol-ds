@@ -26,6 +26,10 @@ Newest first, as they stood in the ledger. 39 tickets in `done/` never had a row
 
 | | Entry | About | Staged | Closed | State |
 |---|---|---|---|---|---|
+| 🟢 | [DocsKbdInTables](done/DocsKbdInTables.md) | Docs draw `Kbd` in a table's `keys` column (kol-hq) | 2026-12-29 | 2026-12-29 | 🟢 `closed`, kol-framework 0.98.0 |
+| 🟢 | [DocsSiteWikilinksAndLongPaths](done/DocsSiteWikilinksAndLongPaths.md) | `DocsSite`: On this page shows a wikilink in a heading raw and does not jump to it; a long path in a front page card scrolls a phone sideways (kol-hq) | 2026-12-29 | 2026-12-29 | 🟢 `closed`, kol-shell 0.192.0, kol-framework 0.98.0 |
+| 🟢 | [FolioTableWikilinks](done/FolioTableWikilinks.md) | Folio's reader draws a wikilink in a table as plain text (kol-hq) | 2026-12-29 | 2026-12-29 | 🟢 `closed`, kol-folio 0.24.2, kol-framework 0.98.0 |
+| 🟢 | [FolioWriterCreatesTwice](done/FolioWriterCreatesTwice.md) | Folio's writer makes two files of one new document, when ⌘S is pressed just before the autosave (kol-hq) | 2026-12-29 | 2026-12-29 | 🟢 `closed`, kol-folio 0.24.2 |
 | 🟢 | [DocsArticleRailsControlled](done/DocsArticleRailsControlled.md) | **kol-monitor**: `DocsArticle`: the app holds its rails and its folders | 2026-12-28 | 2026-12-28 | `closed` 2026-12-28, kol-shell 0.186.0 |
 | 🟢 | [FileTableColumnsAsData](done/FileTableColumnsAsData.md) | **kol-monitor**: `FileTable`: its columns as data, and Active in file drawn | 2026-12-28 | 2026-12-28 | `closed` 2026-12-28, kol-component 0.470.0 |
 | 🟢 | [ShowcaseCliTab](done/ShowcaseCliTab.md) | A CLI tab in the showcase, holding Pulse and a shell version of the database viewer | 2026-12-27 | 2026-12-28 | 🟢 `closed`, kol-database-cli 0.1.0, kol-terminal 0.7.0 |
@@ -629,6 +633,10 @@ Newest first, as they stood in the ledger. 39 tickets in `done/` never had a row
 
 | | Receipt | Destination | Last known when it left | Remainder here |
 |---|---|---|---|---|
+| ⚫ | [KolRelease1217-atlas](outbox/KolRelease1217-atlas.md) | **kol-atlas** — `~/dev/projects/kol-atlas/lobby/INDEX.md` | ⚫ retired 2026-12-25, Atlas is frozen | **none**: Atlas is off the consumer list (`docs/operations/01-release/04-retirements.md`) |
+| ⚫ | [CatalogPageBrowserToCatalogFrame-fxr](outbox/CatalogPageBrowserToCatalogFrame-fxr.md) | **kol-fxr** — `~/dev/projects/kol-fxr/lobby/INDEX.md` | ⚫ trashed in kol-fxr 2026-12-29 on his word, nothing left to build | **none** |
+| ⚫ | [AppFloatNavToPhoneNav-fxr](outbox/AppFloatNavToPhoneNav-fxr.md) | **kol-fxr** — `~/dev/projects/kol-fxr/lobby/INDEX.md` | ⚫ trashed in kol-fxr 2026-12-29 on his word, nothing left to build | **none** |
+| 🟢 | [TabsRowStackedLeaves-monitor](outbox/TabsRowStackedLeaves-monitor.md) | **kol-monitor** — `~/dev/projects/kol-monitor/lobby/INDEX.md` | 🟢 closed in kol-monitor, kol-component 0.464.0 | **none** |
 | 🟢 | [DocsPageScrapingAndDataset](outbox/DocsPageScrapingAndDataset.md) | **kol-chess**: `~/dev/projects/kol-chess/lobby/INDEX.md` | 🟢 closed 2026-12-28 | none, done 2026-12-29 |
 | 🔵 | [TgRotMono-website](outbox/TgRotMono-website.md) | **kol-website** — `~/dev/projects/kol-website/lobby/INDEX.md` | 🔵 filed 2026-12-14 | none |
 | 🟢 | [OldNamesIconMenuRow-website](outbox/OldNamesIconMenuRow-website.md) | **kol-website** — `~/dev/projects/kol-website/lobby/INDEX.md` | 🟢 closed 2026-12-13 | drop the aliases once every repo has moved |

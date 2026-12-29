@@ -3,11 +3,11 @@
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** molecules
 - **Family:** Core
-- **Tags:** `family/core` `used-by/kol-chess` `used-by/kol-foundry` `used-by/kol-website`
-- **Real-world usages found:** 7 across 4 files in 3 apps
-- **Weighted inbound:** 13★ across 4 edges: 1×4★ · 3×3★
-- **Used in:** kol-chess, kol-foundry, kol-website
-- **Drawn by:** CollectionTable, DatabasePeek, DatabaseWindow, DeckSections, FontWindow, HubSettingsRail, MediaPicker, ModalProvider, ModalRollScopes, StepPicker, TemplateWindow, WindowBaking and 7 more, which reach kol-branding, kol-fxr, kol-hq, kol-mirror, kol-monitor
+- **Tags:** `family/core` `used-by/kol-foundry` `used-by/kol-website`
+- **Real-world usages found:** 4 across 3 files in 2 apps
+- **Weighted inbound:** 9★ across 3 edges: 3×3★
+- **Used in:** kol-foundry, kol-website
+- **Drawn by:** CollectionTable, DatabasePeek, DatabaseWindow, DeckSections, FontWindow, HubSettingsRail, MediaPicker, ModalProvider, ModalRollScopes, StepPicker, TemplateWindow, WindowBaking and 7 more, which reach kol-chess, kol-fxr, kol-monitor
 
 ## Who depends on this
 
@@ -15,8 +15,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 4 | 4 | `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx` |
-| 3 | 1 | `kol-chess/src/stats/StatsScope.jsx` |
+| 3 | 2 | `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx` |
 | 3 | 1 | `kol-website/apps/metric/src/dashboard/Dashboard.jsx` |
 | 3 | 1 | `kol-website/apps/metric/src/dashboard/DatesDialog.jsx` |
 
@@ -28,22 +27,6 @@ import { ModalDialog } from '@kolkrabbi/kol-component'
 
 ## Real usage
 
-From `kol-chess/src/stats/StatsScope.jsx`:
-
-```jsx
-<ModalDialog open={open} onClose={close} title="Time class">{list}</ModalDialog>
-    </>
-```
-
-From `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx`:
-
-```jsx
-<ModalDialog open={overlay === 'settings'} onClose={() => setOverlay(null)} title="Settings" variant="float" width={720}>
-        <div className="flex h-[480px] flex-col gap-4" data-settings>
-          <RailTabs className="shrink-0" ariaLabel="Settings" value={settingsTab} onChange={setSettingsTab}
-            tabs={[{ value: 'project', label: 'Project' }, { value: 'view', label: 'View' }, { value: 'metrics', label: 'Metrics' }, { value: 'motion', label: 'Motion' }]} />
-```
-
 From `kol-website/apps/metric/src/dashboard/DatesDialog.jsx`:
 
 ```jsx
@@ -53,15 +36,31 @@ From `kol-website/apps/metric/src/dashboard/DatesDialog.jsx`:
 From `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx`:
 
 ```jsx
-<ModalDialog open={overlay === 'shortcuts'} onClose={() => setOverlay(null)} title="Shortcuts" variant="float" width={480}>
-        <div className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 kol-mono-10" data-shortcuts>
-          {SHORTCUTS.map(([k, what]) => <div key={k} className="contents"><span className="text-fg-96">{k}</span><span className="text-fg-64">{what}</span></div>)}
-        </div>
+<ModalDialog open={!!confirm} onClose={() => setConfirm(null)} title={`Draw ${confirm?.ch ?? ''} by its outline?`} width={420}
+        footer={<ButtonGroup align="right" className="w-full"><Button onClick={() => setConfirm(null)}>Cancel</Button><Button variant="accent" onClick={toNode} data-confirm>Draw the outline</Button></ButtonGroup>}>
+        <p className="kol-app-label px-4 pb-4 text-oq-64" data-confirm-node>The outline is frozen: the parameters stop moving this letter. {confirm?.cur ? 'Your knot edits are kept. Reset to spline brings them back.' : 'Reset to generated brings it back.'}</p>
       </ModalDialog>
 ```
 
 From `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx`:
 
 ```jsx
-<ModalDialog open={overlay === 'trash'} onClose={() =>
+<ModalDialog open={overlay === 'trash'} onClose={() => setOverlay(null)} title={`Move ${project.name} to trash?`} width={420}
+        footer={<ButtonGroup align="right" className="w-full"><Button onClick={() => setOverlay(null)}>Cancel</Button><Button variant="accent" onClick={() => projectMenu.find((m) => m.icon === 'trash').onPress()} data-trash>Move to trash</Button></ButtonGroup>}>
+        <p className="kol-app-label px-4 pb-4 text-oq-64" data-confirm-trash>It leaves Recent and Projects. Restore it from Trash at any time.</p>
+      </ModalDialog>
+```
+
+From `kol-website/apps/metric/src/dashboard/Dashboard.jsx`:
+
+```jsx
+<ModalDialog open={!!g} onClose={onClose} title={g ? `Filter by ${g.label}` : ''}>
+      {g && (
+        <form className="flex flex-col gap-4 p-5"
+          onSubmit={(e) => { e.preventDefault(); onApply(rows.map((r, i) => ({ ...r, value: String(valueOf(r, i)).trim() })).filter((r) => r.value)) }}>
+          {rows.map((r, i) => (
+            <div key={r.key} className="flex flex-col gap-2">
+              <span className="kol-helper-12 text-fg-64">{FILTER_LABEL[r.key]}</span>
+              <div className="flex gap-2">
+                <MenuDropdown size="xs" variant="outline" ariaLabel="Operator" options={OPS} value={r.op} onChange={(op) => set(i, { op })} />
 ```

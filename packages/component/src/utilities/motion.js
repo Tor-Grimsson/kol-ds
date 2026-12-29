@@ -30,20 +30,8 @@ export const SPRING = {
 }
 
 export const GRAB = {
-  near: 20,
-  sleep: 40,
-  stick: 90,
-  range: 0.85,
-  travel: { duration: 1.1, ease: EASE.outGsap },
   snap: { duration: 0.5, ease: EASE.outGsap },
   slop: 3,
-}
-
-export const GRAB_COLUMN = {
-  ...GRAB,
-  stick: 30,
-  range: 1,
-  travel: { duration: 2.8, ease: EASE.outGsap },
 }
 
 export const FLOAT_MOTION = { duration: DURATION.base, rail: DURATION.slow, hoverOpacity: 0.88, pressScale: 0.96 }

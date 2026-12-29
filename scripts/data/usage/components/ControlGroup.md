@@ -3,11 +3,11 @@
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** molecules
 - **Family:** none
-- **Tags:** `used-by/kol-branding` `used-by/kol-fxr` `used-by/kol-mirror` `used-by/kol-monitor` `used-by/kol-website`
-- **Real-world usages found:** 42 across 26 files in 5 apps
-- **Weighted inbound:** 83★ across 26 edges: 5×4★ · 21×3★
-- **Used in:** kol-branding, kol-fxr, kol-mirror, kol-monitor, kol-website
-- **Drawn by:** EndPointSelect, EnvelopeGenerator, EnvelopeModeToggle, KineticPanel, MotionWindow, ParamSheet, PickerFill, PopoverEffect, PopoverTypeSettings, RailCameraPoses, RailForms, RailTweaks and 9 more, which reach kol-chess, kol-hq
+- **Tags:** `used-by/kol-branding` `used-by/kol-foundry` `used-by/kol-fxr` `used-by/kol-mirror` `used-by/kol-monitor` `used-by/kol-website`
+- **Real-world usages found:** 44 across 28 files in 6 apps
+- **Weighted inbound:** 89★ across 28 edges: 5×4★ · 23×3★
+- **Used in:** kol-branding, kol-foundry, kol-fxr, kol-mirror, kol-monitor, kol-website
+- **Drawn by:** EndPointSelect, EnvelopeGenerator, EnvelopeModeToggle, KineticPanel, MotionWindow, ParamSheet, PickerFill, PopoverEffect, PopoverTypeSettings, RailCameraPoses, RailForms, RailTweaks and 9 more, which reach kol-chess, kol-chrome-vcap
 
 ## Who depends on this
 
@@ -26,8 +26,8 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 3 | 2 | `kol-mirror/src/components/hall-of-mirrors/SymphonyMixer.jsx` |
 | 3 | 2 | `kol-mirror/src/components/hall-of-mirrors/TrailUnit.jsx` |
 | 3 | 1 | `kol-branding/apps/lab/src/IconBrowser.jsx` |
-| 3 | 1 | `kol-fxr/src/editor/labs/Parts.jsx` |
-| … | | _14 more_ |
+| 3 | 1 | `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx` |
+| … | | _16 more_ |
 
 ## Import
 
@@ -64,14 +64,14 @@ From `kol-mirror/src/components/hall-of-mirrors/FxUnit.jsx`:
                       value={fxItem.params[primaryKey] ?? primarySpec.default}
 ```
 
+From `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx`:
+
+```jsx
+<ControlGroup className="w-full" preset="rail" chars={4} min={d.min} max={d.max} step={d.step || 1} value={params[k]} defaultValue={d.def} onChange={(x) => setParam(k, x)} formatValue={(v) => fmt(k, v)} aria-label={d.label}><ControlSlider />
+```
+
 From `kol-monitor/src/pages/CreatePage.jsx`:
 
 ```jsx
 <ControlGroup min={40} max={200} step={2} value={rack.caseHp} onChange={rack.setCaseHp} readout="text" formatValue={(v) => `${v}HP`} aria-label="Case HP" className="w-full"><ControlSlider />
-```
-
-From `kol-website/apps/foundry/src/TypefacePageNext.jsx`:
-
-```jsx
-<ControlGroup id={id} min={min} max={max} value={value} onChange={onChange} readout="text" formatValue={formatValue} chars={6} className="w-full"><ControlSlider />
 ```

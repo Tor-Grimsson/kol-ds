@@ -5,11 +5,12 @@
  * (PdfToolsFromStudio, 2026-10-28, user: one package that `/kol-print` and kol-website's apps/record both call). Its
  * pieces, each usable alone:
  *
- *   flow(src, meta, studio)        kol-docs markdown → the sheet's HTML (`.c` vocabulary)
+ *   flow(src, meta, studio, …)     kol-docs markdown → the sheet's HTML (`.c` vocabulary), as a document, letter or invoice
+ *   pageOf(options)                → the page's measures: its margins, font, colour and the logo's side
  *   paginateInDocument(html)       → pages, in the browser you are in (PrintStudio)
  *   paginateHtml(html)             → the page headless Chrome cuts the same pages in (the CLI)
- *   sheetHtml · printHtml(pages)   → A4 sheets, one printable document (PDF via Chrome or the browser's print)
- *   toDocxBlob · toDocxBuffer      → .docx (the `docx` library, browser or Node)
+ *   sheetHtml and printHtml(pages) → A4 sheets, one printable document (PDF via Chrome or the browser's print)
+ *   toDocxBlob and toDocxBuffer    → .docx (the `docx` library, browser or Node)
  *   toMarkdown(src, …)             → the source under the export frontmatter
  *
  * THE STUDIO IS THE CALLER'S: `{ studio, designer, address, contacts }` and the logo (SVG for the sheets, PNG bytes for
@@ -17,8 +18,10 @@
  * The CLI: `kol-print <doc.md> --studio studio.json [--meta print.json] [--out dir]` (bin/kol-print.mjs).
  */
 export { flow, frontmatter } from './flow.js'
+export { sourceOf } from './edit.js'
+export { pageOf, FONTS, MARGINS, LAYOUTS } from './page.js'
 export { SHEET_CSS } from './sheetCss.js'
 export { PAGE_LIMIT, PAGINATE_SCRIPT, paginateHtml, paginateInDocument } from './paginate.js'
-export { sheetHtml, printHtml, footLine } from './sheet.js'
+export { sheetHtml, sheetsDocument, printHtml, footLine } from './sheet.js'
 export { toDocxBlob, toDocxBuffer, docxDocument } from './docx.js'
 export { toMarkdown } from './markdown.js'

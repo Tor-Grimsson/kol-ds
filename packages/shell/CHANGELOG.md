@@ -1,5 +1,49 @@
 # @kolkrabbi/kol-shell
 
+## 0.192.1: 2026-12-29
+
+- `HomeSections`: on mobile, a Start button with a menu has no pressed state.
+- `PhoneNav`: a place with a menu, and More, have no open or pressed state. The open page stays the lit one.
+
+## 0.192.0: 2026-12-29
+
+- `AppClassic` (new): the Classic app frame, in three steps. `step="frame"` is the app rail beside the page, `"pages"` adds the standard pages, `"studio"` adds Library, Create and the studio.
+- `AppShell`, `AppHub` and `AppStudio` are deprecated: old names of `AppClassic`, the same props. They still work.
+- `DocsSite`: a wikilink in a heading reads as its label in On this page and in search, and the entry jumps to the heading.
+- `DocsCards`: a long path breaks inside its card.
+- `AppLanding`: `pictureAlt`, the words that stand for the `split` picture.
+- Needs kol-framework 0.98.0.
+
+## 0.191.1: 2026-12-29
+
+- Zoom, a Home button with a menu, and the name and More on a working screen have no open state.
+- Needs kol-component 0.475.1 and kol-theme 0.315.1.
+
+## 0.191.0: 2026-12-29
+
+- `MobileHome`, `MobileFiles`, `MobileFileList`, `MobileBrowse`, `MobileWork`, `MobileTools`, `MobileStart` and `MobilePlaces` (new): the screens an app is made of on mobile. Each is a frame, and the app hands in what stands in it.
+- BREAKING: `PhoneNav` has at most four places. With more, the first three stand there and More has the rest. A place takes `menu`, its pages, and `tools` makes it the bar of a working screen.
+- BREAKING: `HomePhone` has no Create button, and `onNew` and `createRows` do nothing.
+- BREAKING: `CatalogFrame` has no `home` and does not draw `sidebar` on mobile. It takes `places`.
+- CHANGE OF LOOK: `PhoneTopBar` has no band. Its buttons and the name stand on a round see-through fill.
+- CHANGE OF LOOK: what scrolls up on a `PhonePage` blurs under the status bar.
+- `DocsSite` has a search over every page's text on ⌘K: titles, headings and paragraphs, and a hit goes to its heading. `/` goes to the rail's filter.
+- `DocsSearch` and `DocsPlaces` (new) are its search and, on mobile, its list of pages in a rail from the foot.
+- Needs kol-component 0.475.0, kol-framework 0.97.0, kol-icons 0.88.0 and kol-theme 0.315.0.
+
+## 0.190.0: 2026-12-29
+
+- `DocsSite` (new): a docs site whole, outside the Chassis: the top bar over the full width, the pages in the left rail under a filter, a front page of cards, and each page with its path, On this page and Copy page.
+- BREAKING: `DocsRail` has a filter at its head in place of the title and the search icon. `/` and ⌘K go to it, and ⌘F is the browser's again. It takes `footer`.
+- BREAKING: `DocsTopRail` is 64 high with a line under it, and is the first row of a column; it was fixed.
+- BREAKING: `PhoneRail` and `PhoneWindowRail` have no rule for a tablet: from the foot, the screen's width. `data-side` is gone.
+- CHANGE OF LOOK: `ReaderPage` with `ground` stands on the primary surface.
+- CHANGE OF LOOK: `PhoneNav` is round at both ends, as is its lit place, and stands 21 above the foot whatever the safe area is.
+- CHANGE OF LOOK: `HomeSections` on a desk has nothing round its sections.
+- CHANGE OF LOOK: `DocsArticle`: On this page is 192 wide (was 240) and the text starts at the path's left.
+- `useStyle` with nothing saved and no fallback keeps Kolbox when the app's own `<html>` says `data-theme-variant="kolbox"`. It was put on Classic.
+- Needs kol-component 0.474.0 and kol-theme 0.314.0.
+
 ## 0.189.0: 2026-12-29
 
 - BREAKING: `ScreenLanding`, `ScreenSettings` and `ScreenLogIn` are gone. Use `AppLanding`, `HubSettingsRail frame="window"` and `WindowSignIn`.

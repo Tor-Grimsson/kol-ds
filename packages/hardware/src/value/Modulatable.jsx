@@ -45,17 +45,17 @@ function ModulationMenu({ x, y, sources, current, onSelect, onClose }) {
       ref={ref}
       role="menu"
       aria-label="Modulation"
-      className="flex flex-col bg-surface-secondary border border-fg-16 py-0.5 shadow-[var(--kol-menu-shadow)]"
-      style={{ position: 'fixed', left: x, top: y, zIndex: 9999, borderRadius: 'var(--kol-radius-4)', minWidth: 100 }}
+      className="kol-menu-panel flex flex-col"
+      style={{ position: 'fixed', left: x, top: y, zIndex: 9999, minWidth: 100 }}
     >
-      <div className="kol-hw-tip text-fg-32 px-2 py-1" style={{ borderBottom: 'var(--kol-hw-line) solid var(--kol-fg-08)' }}>Modulation</div>
+      <div className="kol-menu-label">Modulation</div>
       {[{ id: null, label: 'None' }, ...sources.map((k) => ({ id: k, label: sourceLabel(k) }))].map((src) => (
         <button
           key={src.id ?? 'none'}
           type="button"
           role="menuitemradio"
           aria-checked={current === src.id}
-          className={`kol-hw-head px-2 py-1 text-left cursor-pointer bg-transparent border-0 hover:bg-fg-08 ${current === src.id ? 'text-accent-primary' : 'text-fg-96'}`}
+          className={`kol-menu-btn kol-menu-row text-left ${current === src.id ? 'kol-menu-row--current' : ''}`}
           onClick={() => { onSelect(src.id); onClose() }}
         >
           {src.label}

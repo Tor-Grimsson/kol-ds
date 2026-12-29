@@ -10,7 +10,11 @@ export const SECTIONS = [
   {
     id: 'docs', label: 'Docs', path: '/docs', icon: 'book-open',
     lead: 'Install KOL and start using it.',
-    groups: { Guides: ['Installation', 'Dark mode', 'States', 'Skills', 'Figma'] },
+    groups: {
+      Guides: ['Installation', 'Dark mode', 'States', 'Skills', 'Figma'],
+      Theme: ['Surfaces', 'Accent', 'Controls', 'Status', 'Set your own'],
+      Type: ['Fonts', 'Page roles', 'App roles'],
+    },
   },
   {
     id: 'components', label: 'Components', path: '/components', icon: 'component-01', components: true,
@@ -18,14 +22,16 @@ export const SECTIONS = [
     groups: built({
       Atoms: ['Avatar', 'Badge', 'Button', 'Checkbox', 'ControlSlider', 'Divider', 'IconLoader', 'Kbd', 'Progress', 'Switch', 'Text', 'Textarea', 'Toggle'],
       Molecules: ['Accordion', 'Alert', 'Breadcrumb', 'ButtonGroup', 'Card', 'CardSection', 'Carousel', 'CodeBlock', 'Collapsible', 'ContextMenu', 'ControlGroup', 'ControlSliderGroup', 'ControlsCard', 'MenuDropdown', 'EmptyState', 'Input', 'SegmentedField', 'InputGroup', 'InputSuggest', 'Item', 'LabeledControl', 'LinkPreview', 'Media', 'Menu', 'MenuBar', 'MenuNavigation', 'MenuSelect', 'NavGroup', 'NavRow', 'Pagination', 'PopoverPanel', 'RadioGroup', 'Resizable', 'Rich text', 'ScrollArea', 'Skeleton', 'Stepper', 'TabsRow', 'Toast', 'ToggleGroup', 'Tooltip', 'Tree'],
-      Organisms: ['AlertDialog', 'AppLanding', 'CommandOverlay', 'Database', 'DatePicker', 'ModalShell', 'Questionnaire', 'Rail', 'Table', 'Terminal'],
+      Organisms: ['AlertDialog', 'CommandOverlay', 'Database', 'DatePicker', 'ModalShell', 'Questionnaire', 'Rail', 'Table', 'Terminal'],
       Charts: ['Chart'],
       Files: ['Files', 'FileTable'],
     }),
     later: built({
       Workbox: ['Schedule'],
+      Site: ['AppLanding'],
       Alignment: ['AlignmentGrid', 'OriginPicker', 'TransformationsPanel'],
       Bezier: ['Bezier', 'PathNodeOverlay'],
+      Print: ['A4Page'],
       Canvas: ['Canvas', 'CanvasGuides', 'CanvasRuler', 'OutputFrame', 'SelectionMeasure', 'TabsDocument', 'ToolRail', 'ZoomBar'],
       Color: ['PickerFill', 'Eyedropper', 'PaletteGenerator', 'Swatch', 'SwatchStack'],
       Stroke: ['Stroke'],
@@ -33,41 +39,22 @@ export const SECTIONS = [
       Analog: ['ControlKnob', 'ControlKnobGroup', 'FlipToggle', 'JackSocket', 'LED', 'XYPad'],
       Time: ['Timecode', 'TimelineDock', 'TimeStrip', 'Transport'],
       Foundry: ['GlyphMetrics', 'TypeTester', 'VariableLoader', 'VariablePlayer'],
-      Phone: ['PhoneRail', 'PhoneScreen'],
+      Phone: ['MobileHome', 'PhoneRail', 'PhoneScreen'],
     }),
   },
   {
     id: 'blocks', label: 'Blocks', path: '/blocks', icon: 'layout',
     lead: 'Standard layouts, ready to copy.',
-    groups: { Layouts: ['Sidebar to icons', 'Sidebar with sections', 'Sidebar with a file tree'] },
+    groups: { Layouts: ['Sidebar to icons', 'Sidebar with sections', 'Sidebar with a file tree'], Mobile: ['Mobile views'] },
   },
   {
     id: 'products', label: 'Products', path: '/products', icon: 'package',
     lead: 'Whole apps and frames, live at three widths.',
     groups: {
-      Products: ['Chassis', 'Mobile', 'Folio', 'App hub', 'Docs', 'Media', 'File types', 'Metric', 'Database', 'Terminal', 'Schedule'],
-      Frames: ['App shell', 'App studio', 'Site layout', 'Shell layout', 'Website layout'],
+      Products: ['Folio', 'Docs', 'Media', 'Metric', 'Database', 'Terminal', 'Schedule'],
+      Tools: ['Pulse', 'Database CLI', 'vcap'],
+      Frames: ['Chassis', 'Classic', 'Site', 'Website'],
     },
-  },
-  {
-    id: 'charts', label: 'Charts', path: '/charts', icon: 'chart-bars', components: true,
-    lead: 'The charts a dashboard is built from.',
-    groups: built({ Charts: ['Chart'] }),
-  },
-  {
-    id: 'cli', label: 'CLI', path: '/cli', icon: 'terminal',
-    lead: 'Programs that run in the terminal, live on their pages.',
-    groups: { Programs: ['Pulse', 'Database'] },
-  },
-  {
-    id: 'theme', label: 'Theme', path: '/theme', icon: 'palette',
-    lead: 'The colours you can set.',
-    groups: {},
-  },
-  {
-    id: 'type', label: 'Type', path: '/type', icon: 'type',
-    lead: 'The fonts and text styles.',
-    groups: {},
   },
   {
     id: 'icons', label: 'Icons', path: '/icons', icon: 'grid',
@@ -75,6 +62,27 @@ export const SECTIONS = [
     groups: {},
   },
 ]
+
+/** Where an address the site used to have leads now. */
+export const MOVED = {
+  '/blocks/database': '/products/database',
+  '/blocks/terminal': '/products/terminal',
+  '/products/mobile': '/products/chassis#mobile',
+  '/products/file-types': '/products/media#file-types',
+  '/products/app-shell': '/products/classic',
+  '/products/app-hub': '/products/classic?variant=hub',
+  '/products/app-studio': '/products/classic?variant=studio',
+  '/products/site-layout': '/products/site',
+  '/products/shell-layout': '/products/site?variant=shell',
+  '/products/website-layout': '/products/website',
+  '/charts': '/components/chart',
+  '/charts/chart': '/components/chart',
+  '/cli': '/products/pulse',
+  '/cli/pulse': '/products/pulse',
+  '/cli/database': '/products/database-cli',
+  '/theme': '/docs/surfaces',
+  '/type': '/docs/fonts',
+}
 
 export function slugOf(name) {
   return name.replace(/([a-z0-9])([A-Z])/g, '$1-$2').replace(/\s+/g, '-').toLowerCase()

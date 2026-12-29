@@ -33,7 +33,7 @@ The showcase was cut to a small kolbox set, and the Figma library still holds th
 - Dropdown, Combobox, Menu, MenuBar, MenuNavigation, ButtonSplit, Tooltip, Schedule and the four corner icons wait for the code plan's 2.65.
 - **Acceptance per page:** every part on that group's showcase pages has exactly one master in the file; each measures within 1px of the code at 1280 wide, light and dark; 0 unbound fills, strokes or text styles; the KOL audit script passes.
 
-### 1.3 — The examples ✅ done 2026-12-17: every showcase example on the six pages, instances only, 0 detached, 0 fakes; left out by name: ModalShell Move and resize, Workbox Open a day (behaviour only); within 2px of the showcase at 1280 except Figma Inter text width; pictures in `_local/tmp/312-goal-run/figma-final/`
+### 1.3 — The examples ✅ done 2026-12-17: every showcase example on the six pages, instances only, 0 detached, 0 fakes; left out by name: ModalShell Move and resize, Workbox Open a day (behaviour only); within 2px of the showcase at 1280 except Figma Inter text width; pictures in `_local/trash/_media/312-goal-run/figma-final/`
 - One section per showcase page, named as the page: its masters on top, then its examples in the showcase's order, in preview frames of 288, 384 or 480 high, as the code has them.
 - About 300 examples. Each is made of instances only. What opens is drawn open. An example that differs from another only in motion or behaviour is left out and named in the section.
 - Pictures, code and texts are the showcase's own.

@@ -7,7 +7,7 @@
 - **Real-world usages found:** 0 across 0 files in 0 apps
 - **Weighted inbound:** 0★ across 0 edges
 - **Used in:** none (no consumer usage found)
-- **Drawn by:** AppItemMenuProvider, DatePicker, FloatActionMenu, HomePhone, InputSuggest, LayerStack, MediaInspector, MediaLibrary, MediaLibraryProvider, Menu, MenuDropdown, MenuFilter and 8 more, which reach kol-branding, kol-chess, kol-foundry, kol-fxr, kol-hq, kol-mirror, kol-monitor, kol-website
+- **Drawn by:** AppItemMenuProvider, DatePicker, FilledTriggers, FloatActionMenu, InputSuggest, LayerStack, MediaInspector, MediaLibrary, MediaLibraryProvider, Menu, MenuDropdown, MenuFilter and 3 more, which reach kol-branding, kol-chess, kol-chrome-vcap, kol-foundry, kol-fxr, kol-hq, kol-mirror, kol-monitor, kol-website
 
 ## Import
 

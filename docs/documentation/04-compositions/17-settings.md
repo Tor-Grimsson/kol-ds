@@ -19,9 +19,9 @@ related:
 
 # Settings
 
-The three tiers are about the AppHub frame. An app on the [[29-chassis|Chassis]] uses one shape only: the window (below).
+The three tiers are about Classic, the app frame (`AppClassic`). An app on the [[29-chassis|Chassis]] uses one shape only: the window (below).
 
-Three tiers, opt-in, the first one studio-hub's (his ruling 2026-10-23: *"most of the time you will only need a siderail … if you are super heavy then you might want a page, then when the page is getting heavy you might want filters"*). Each is built from the components below with or without the Hub; `AppHub settings` maps onto exactly these three. The live set is the showcase's **Settings** set.
+Three tiers, opt-in, the first one studio-hub's (his ruling 2026-10-23: *"most of the time you will only need a siderail … if you are super heavy then you might want a page, then when the page is getting heavy you might want filters"*). Each is built from the components below with or without the Hub; `AppClassic settings` maps onto exactly these three. The live set is the showcase's **Settings** set.
 
 | Tier | What it is | Built from | With the Hub |
 |---|---|---|---|
@@ -33,7 +33,7 @@ Three tiers, opt-in, the first one studio-hub's (his ruling 2026-10-23: *"most o
 
 **Which tier.** The rail, until the content outgrows one column; then tabs in the rail; a page only when a settings surface is itself a destination (fxr's settings page with its chrome picker was one). Three tiers, not a fourth.
 
-**The toggle is the Hub's** (2026-10-24, his review: *"wrong themetoggle"*, two apps had written `tone="sunken"`). `AppHub` draws kol-framework's `ThemeToggle` itself, `fill="none" label={false} size="sm"`, on every rail: kol-framework is kol-shell's peer for it; the `themeToggle` prop is retired. No app passes or styles it.
+**The toggle is the Hub's** (2026-10-24, his review: *"wrong themetoggle"*, two apps had written `tone="sunken"`). `AppClassic` draws kol-framework's `ThemeToggle` itself, `fill="none" label={false} size="sm"`, on every rail: kol-framework is kol-shell's peer for it; the `themeToggle` prop is retired. No app passes or styles it.
 
 **What goes in the rail** (2026-10-24, his review: *"is there no criteria of what information goes into settings rail?"*). Settings holds the app's preferences and nothing else: typed rows in sections, a note where a section needs a sentence; every section the app has goes here (Mirror's render budget under its Memory), and the rail scrolls. Shortcuts is this page's keymap as rows, About is `app.about` (a string or paragraphs), then the app's links, over the colophon; Docs is `app.docs` `[{ label, paragraphs }]`, an app's explanatory prose, out of the sections' notes (2026-10-24, mirror: *"settings are so overloaded with information … we should just start a documentation tab for it"*), drawn when the app has it; the Hub draws all three on every rail, studio-hub included, so no app decides. No app tab: a fifth word does not fit the rail on one line, and the row never wraps. Reset is live on every rail: it hands the theme back to the system, the one setting the Hub owns, or to the app's `defaultTheme` when it has one (AppHubDefaultTheme, 2026-10-24: a dark-first app stays dark through a reset on a light-mode Mac; the toggle's system choice lands there too), then runs the app's `drawer.onReset` when it has one.
 

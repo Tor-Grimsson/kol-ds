@@ -85,7 +85,7 @@ const ROUTES = {
   fixtures: ['#media/buckets', '#media/files', '#workshop/docs', '#workshop/components', '#voyager/files', '#voyager/brand', '#voyager/business'],
   showcase: [
     '', 'docs', 'docs/installation', 'docs/dark-mode', 'docs/states', 'docs/skills', 'docs/figma', 'components', 'components/button', 'components/table', 'components/rail',
-    'components/tabs-document', 'components/phone-screen', 'blocks', 'products', 'products/database', 'view/database', 'charts', 'charts/chart', 'cli', 'cli/pulse', 'cli/database', 'theme', 'type',
+    'components/tabs-document', 'components/phone-screen', 'blocks', 'products', 'products/database', 'products/media', 'products/chassis', 'products/pulse', 'products/database-cli', 'view/database', 'components/chart', 'docs/surfaces', 'docs/set-your-own', 'docs/fonts', 'docs/app-roles',
   ],
 }
 
@@ -116,8 +116,7 @@ const ALLOWED = [
   { app: 'layouts', match: /tools\/markdown .*R4 face: <textarea\.block\.w-full>/, why: 'the markdown source editor is code; mono there is the code allowance, but a textarea is not one of its elements. Ruling: add the source editor to R4 code, or set it in the sans (plan-2026-12-13-checks-that-see W2.2)' },
   { app: 'layouts', match: /site\/hub\/research .*R5 paint: <span\.flex-1> background /, why: 'the research page draws grey ramp swatches as content (a palette shown, not chrome) (plan-2026-12-13-checks-that-see W2.3)' },
   { app: 'layouts', match: /site\/hub\/research\/sheet .*R4 face: /, why: "the research sheet is kol-theme's print document (.kol-sheet in kol-typography.css) with its own display, body and mono faces, Public Sans among them, in both Styles. Whether the sheet follows the Style is a ruling (plan-2026-12-13-checks-that-see W2.2)" },
-  { vp: 'phone', match: /R1 row height: .*=44/, why: 'on a coarse pointer the touch controls are 44 high beside 24 and 32 fields and buttons; found 2026-12-13 when this check first ran again (the browser it launched was missing). The touch size beside the ladder is a ruling (plan-2026-12-13-checks-that-see W2.1)' },
-  { vp: 'phone', match: /R1 row height: =24 · =32/, why: 'two unlabelled controls 24 and 32 high on one phone row, in media and the layouts media frame; found 2026-12-13 when this check first ran again. Not traced yet (plan-2026-12-13-checks-that-see W2.1)' },
+  { vp: 'phone', match: /R1 row height: .*=4[04]\b/, why: 'the mobile sizes are 32 for a button, 40 for tabs and 44 for a field (01-foundations/09-sizes.md), so a search beside its filter button is 44 beside 32' },
   { app: 'layouts', vp: 'phone', match: /R2 overlap: "Write" and "Document text"/, why: "the notes frame's Write tab sits 6px over the document field on phone; found 2026-12-13 when this check first ran again. A layout fix in the notes frame, not traced yet (plan-2026-12-13-checks-that-see W2.1)" },
 ]
 

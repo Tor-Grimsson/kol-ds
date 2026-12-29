@@ -157,11 +157,14 @@ Everything `parseDocsMarkdown` reads, drawn as follows.
 | `![[picture.png\|caption]]` | `resolve` | The same `Figure`, the caption under it |
 | A fence opened with `block name` | `blocks` | The host's component of that name, in the fence's place and with nothing round it |
 | A fence opened with `feature` | `featureOf` | One line: the icon, the name and the address |
+| A table whose first column is headed `keys` | nothing | Each key in that column is a `Kbd`; a cell that holds a typed command stays text |
 
 | Prop | Is handed | Answers with |
 |---|---|---|
 | `resolve` | `{ name, heading, embed }`: the name and heading as written, `embed` true for a picture | The address, or nothing |
 | `blocks` | A map, `{ scoreboard: Scoreboard }` | The component gets `source`, the fence's lines as one text |
+
+Two helpers read a wikilink the way `MarkdownBody` does, for code that works on the text itself: `formsText(line)` gives a line with each wikilink as the words it is drawn with, and `formTargets(text, draw)` hands each one to `draw(target, label)`. `DocsSite`'s On this page and Folio's reader use them, so a link reads the same in a heading, in a table and in the body.
 
 A name with no answer, or a block the map lacks, is drawn as marked text with `data-unresolved`. Without `resolve` the wikilinks and embeds stay text, and without `blocks` the fence stays code. Nothing is read inside a fence or inline code. In a table the bar is written `\|`.
 

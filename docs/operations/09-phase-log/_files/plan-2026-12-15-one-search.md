@@ -10,7 +10,7 @@
 
 - P7, on the papers: *"and in the plan is documentation? chassis + each app/feature has documentation space? resume, dashboard, writer, reader, etc etc ?"*
 
-**Pictures:** `_local/tmp/259-folio-search/21.png` to `28.png`.
+**Pictures:** `_local/trash/_media/259-folio-search/21.png` to `28.png`.
 **Status:** DONE 2026-12-15. Built, checked in one round with its two sister plans, and published: kol-theme 0.288.0, kol-search 0.5.0, kol-markdown 0.2.2, kol-component 0.450.0, kol-shell 0.168.0, kol-workshop 0.59.0, kol-folio 0.10.0. Left: his look.
 **Shape:** W › phase › list.
 **Laws carried:** every part is KOL's and an app passes data only; kol-search stays the one engine, with no React in it; fxr is the origin; other repos get a note, never an edit; no middots; Tailwind first.

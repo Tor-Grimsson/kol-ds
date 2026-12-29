@@ -18,7 +18,7 @@
 **Shape:** W › phase › list. One goal run, the Ws in order.
 **Laws carried:** use what KOL ships before writing anything new; open the reference before building (`docs/documentation/06-research/14-reference-file.md`); measure before showing; a part's look lives in kol-component and kol-theme; a fault in a package is fixed in the package, never in the app; nothing is deleted, it moves to `_local/retired/NNN-<what>/` in the repo it left (the next free number when it runs); no em dash, no middot; RAIL and KOL as words; never raised with him: Figma work that is owed (logged in `.kol/llm-context/figma-owed.md`), deploying, git.
 **How a phase closes:** on its measurable acceptance line. One browser look when each W closes, dark and light, 1440 and 390, on the changed screens only. Named gates once per W. `validate:render` once, in W9, on the showcase and the stations (showcase, layouts, folio, docs). The full validate runs only inside publish. No check runs twice.
-**Reads behind this plan:** pictures and raw numbers in `_local/tmp/557-plan-read/` (`siderail/`, `media/`, `menus/`).
+**Reads behind this plan:** pictures and raw numbers in `_local/trash/_media/557-plan-read/` (`siderail/`, `media/`, `menus/`).
 
 ## Measured before planning
 
@@ -52,7 +52,7 @@
 - Old names: `Icon`, `MenuDropdownItem` and `ControlSection` left the packages on 2026-12-20. `tone="grey"` and `tone="faint"` are still defined and used by no repo. `MarkdownPage`'s `site` variant has no user anywhere; `research` and `.kol-sheet` are drawn by `apps/layouts`. Four of this repo's receipts and three ledger rows are stale. One real import is left in the estate: kol-hq, pinned at kol-icons 0.70.1.
 
 **Folio**
-- Of the six rulings in `_local/tmp/159-folio/7.6-verdicts.md`: 1, 3, 4 and 5 were settled and built by `plan-2026-12-06-folio-in-kolbox.md`; 2 is gone (both chips no longer exist); 6 has one live half, four display sizes (72, 56, 28, 25) that are documented KOL roles and were built to his nine pictures.
+- Of the six rulings in `_local/retired/412-figma-work/159-folio/7.6-verdicts.md`: 1, 3, 4 and 5 were settled and built by `plan-2026-12-06-folio-in-kolbox.md`; 2 is gone (both chips no longer exist); 6 has one live half, four display sizes (72, 56, 28, 25) that are documented KOL roles and were built to his nine pictures.
 - `plan-2026-12-06-folio-home.md`'s 5.2 is done and only its Status line says otherwise.
 
 ## W1: Chess runs in its own repo (P1)
@@ -187,7 +187,7 @@ His words: "The way I think about apps is a local dev station. where things can 
 
 **Acceptance:** the table has a row for each folder in `apps/` that is not a fixture, and each command in it runs.
 
-**Built 2026-12-28 (W4).** Read by the main thread: `apps/docs` and `apps/folio/src/docs/` exist, `docs:dev` is in the root scripts, the Docs overview has its Users section, pictures `_local/screenshots/1025` and `1026` looked at. The agent's reads: Folio's Docs at 1440 has the product page's widths (rail 49 to 289, text 289 to 1200, right rail 1200 to 1440, column 760), one column at 390, wikilink and image load, 0 console errors; the station serves six pages with 0 console errors in Classic; six rows in the stations table and each command serves; 11 gates clean. Its calls: kol-folio gained `frame: false` for a host page, so `DocsArticle` is not framed twice. Not done: Folio's search does not read the Docs pages.
+**Built 2026-12-28 (W4).** Read by the main thread: `apps/docs` and `apps/folio/src/docs/` exist, `docs:dev` is in the root scripts, the Docs overview has its Users section, pictures `_local/trash/_media/screenshots/1025` and `1026` looked at. The agent's reads: Folio's Docs at 1440 has the product page's widths (rail 49 to 289, text 289 to 1200, right rail 1200 to 1440, column 760), one column at 390, wikilink and image load, 0 console errors; the station serves six pages with 0 console errors in Classic; six rows in the stations table and each command serves; 11 gates clean. Its calls: kol-folio gained `frame: false` for a host page, so `DocsArticle` is not framed twice. Not done: Folio's search does not read the Docs pages.
 
 ## W5: The classic side rail, to the references (P2, P3, P4)
 
@@ -195,7 +195,7 @@ Ruled by this plan, his to overturn: the `app` rail takes the reference shape fo
 
 ### 5.1: The numbers on the page
 
-- The table of ours against the four references, the dated list of what changed it, and the Claude app's content widths (the page is one inset panel 12 from each edge; columns of 784, 912 and 1100; a 64 header; no frame has a second pane) go into `06-research/14-reference-file.md` under Side rail and Main content, with the pictures from `_local/tmp/557-plan-read/siderail/` it needs.
+- The table of ours against the four references, the dated list of what changed it, and the Claude app's content widths (the page is one inset panel 12 from each edge; columns of 784, 912 and 1100; a 64 header; no frame has a second pane) go into `06-research/14-reference-file.md` under Side rail and Main content, with the pictures from `_local/trash/_media/557-plan-read/siderail/` it needs.
 
 **Acceptance:** the Side rail section holds one row for each of the eleven things measured, each with ours and the references'; Main content holds the three column widths.
 
@@ -230,9 +230,9 @@ Ruled by this plan, his to overturn: the `app` rail takes the reference shape fo
 
 **Acceptance:** each of `groups`, `account`, `defaultOpen` and `guides` appears in the docs page of its part; `vault-links` and `headings` are clean.
 
-**Built 2026-12-28 (5.1 to 5.3).** 5.1: eleven rows and the three column widths are on the research page. 5.2 and 5.3, the agent's reads at 1440, dark and light alike: folded 48 with every icon 0 off centre; open 256, rows 32 with `text-transform: none`, name and first word both at x 40, lit row 239 wide at radius 8, pages 28 high right of a 1 wide line; a reload keeps the state; two labels; the button flips `aria-expanded` and the width; the foot is 40 high with avatar, two lines and a menu; `apps/layouts` 0 console errors in Classic. Looked at by the main thread: `_local/screenshots/1015`, `1017`, `1018`. Its calls: the folded head keeps the mark over the button; the lit row is the rail's grey, not `NavRow`'s blue; `NavGroup` gained `selected`.
+**Built 2026-12-28 (5.1 to 5.3).** 5.1: eleven rows and the three column widths are on the research page. 5.2 and 5.3, the agent's reads at 1440, dark and light alike: folded 48 with every icon 0 off centre; open 256, rows 32 with `text-transform: none`, name and first word both at x 40, lit row 239 wide at radius 8, pages 28 high right of a 1 wide line; a reload keeps the state; two labels; the button flips `aria-expanded` and the width; the foot is 40 high with avatar, two lines and a menu; `apps/layouts` 0 console errors in Classic. Looked at by the main thread: `_local/trash/_media/screenshots/1015`, `1017`, `1018`. Its calls: the folded head keeps the mark over the button; the lit row is the rail's grey, not `NavRow`'s blue; `NavGroup` gained `selected`.
 
-**Built 2026-12-28 (5.4, 5.5).** Read by the main thread: `sidebar-with-sections.jsx` imports `useState`, `Skeleton`, `Tree`, `AppShell` only; `catalog.js` lists three sidebar Blocks; `groups`, `account` and `defaultOpen` are in `11-shell-system.md`, `guides` in the inventory; pictures `_local/screenshots/1019` to `1021` looked at. The agent's reads: opening a folder leaves the 10 rows above at the same `top`; one 1 wide line for each open folder; 8 gates clean. Its calls: the status letter is `Badge variant="secondary" size="sm"`; both Blocks stand on `AppShell`; all Blocks share one remembered open or folded state.
+**Built 2026-12-28 (5.4, 5.5).** Read by the main thread: `sidebar-with-sections.jsx` imports `useState`, `Skeleton`, `Tree`, `AppShell` only; `catalog.js` lists three sidebar Blocks; `groups`, `account` and `defaultOpen` are in `11-shell-system.md`, `guides` in the inventory; pictures `_local/trash/_media/screenshots/1019` to `1021` looked at. The agent's reads: opening a folder leaves the 10 rows above at the same `top`; one 1 wide line for each open folder; 8 gates clean. Its calls: the status letter is `Badge variant="secondary" size="sm"`; both Blocks stand on `AppShell`; all Blocks share one remembered open or folded state.
 
 ## W6: The small faults (P6)
 
@@ -251,7 +251,7 @@ Ruled by this plan, his to overturn: the `app` rail takes the reference shape fo
 
 **Acceptance:** on a file in both skins, dark and light: one star button in the name's row whose click sets the favourite; a Tags row whose computed font size equals the Kind row's.
 
-**Built 2026-12-28 (6.1, 6.2, 6.4 first bullet).** The agent's reads: the 12 pairs are 0 apart (53, 242, 27 27 30, 241), open `MenuSelect` in Classic dark is 27 27 30; one star in the name's row that flips the context menu's line, tags at the facts' size (12 and 12, 11 and 11); the `Progress` caption is 10 at 390. Looked at by the main thread: `_local/screenshots/1022`, `1024`. Its calls: `--kol-menu-bg` moved beside `--kol-ui-field` in `kol-color.css`; popovers keep their old ground, because their fields vanished on the new one; `DatabaseEditor`'s picked row is `--kol-ui-field-deep`; MenuBar's own dark rule is unchanged; `ColumnBrowser` gained `renderAction` and `moreFacts`.
+**Built 2026-12-28 (6.1, 6.2, 6.4 first bullet).** The agent's reads: the 12 pairs are 0 apart (53, 242, 27 27 30, 241), open `MenuSelect` in Classic dark is 27 27 30; one star in the name's row that flips the context menu's line, tags at the facts' size (12 and 12, 11 and 11); the `Progress` caption is 10 at 390. Looked at by the main thread: `_local/trash/_media/screenshots/1022`, `1024`. Its calls: `--kol-menu-bg` moved beside `--kol-ui-field` in `kol-color.css`; popovers keep their old ground, because their fields vanished on the new one; `DatabaseEditor`'s picked row is `--kol-ui-field-deep`; MenuBar's own dark rule is unchanged; `ColumnBrowser` gained `renderAction` and `moreFacts`.
 
 ### 6.3: The old names
 

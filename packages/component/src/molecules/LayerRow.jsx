@@ -19,7 +19,7 @@ import TreeRow from './TreeRow.jsx'
  * @param {ReactNode} [glyph]  a 16 drawing in the icon's place, as a shape's outline
  * @param {ReactNode} name  the layer's name
  * @param {string} [placeholder]  shown when the name is empty
- * @param {boolean} [selected=false]  the picked layer
+ * @param {boolean} [selected=false]  the picked layer, on the selected fill
  * @param {boolean} [visible=true]  off, the row is dimmed and its eye stays shown
  * @param {Function} [onToggleVisible]  the eye; unset, no eye
  * @param {boolean} [locked=false]  on, its lock stays shown
@@ -27,7 +27,7 @@ import TreeRow from './TreeRow.jsx'
  * @param {number} [depth=0]  how far in it sits, 24 a step
  * @param {boolean} [expanded]  set, the row has a chevron; true is open
  * @param {Function} [onToggle]  the chevron pressed
- * @param {boolean} [tinted=false]  inside a picked group, lightly filled
+ * @param {boolean} [tinted=false]  inside a picked group, on the weaker fill; the last one in a run closes the block's corners
  * @param {Function} [onRename]  `(name) => void`; turns on renaming
  * @param {boolean} [hovered=false]  hovered somewhere else, as on the canvas
  * @param {Function} [onHover]  `(over) => void`
@@ -76,7 +76,8 @@ function LayerRowList({ icon, glyph, name, placeholder, selected, visible, onTog
       onPointerEnter={onHover && (() => onHover(true))}
       onPointerLeave={onHover && (() => onHover(false))}
       data-hover={hover || undefined}
-      className={`group/row relative rounded-(--kol-radius-4) ${tinted && !selected ? 'rounded-none! [--kol-layer-tint:color-mix(in_srgb,var(--kol-ui-selected)_60%,transparent)] bg-(--kol-layer-tint) shadow-[0_-8px_0_var(--kol-layer-tint)]' : ''} ${dragging ? 'opacity-40' : ''}
+      data-tinted={(tinted && !selected) || undefined}
+      className={`group/row relative rounded-(--kol-radius-4) ${tinted && !selected ? 'rounded-t-none! has-[+[data-tinted]]:rounded-b-none! [--kol-layer-tint:color-mix(in_srgb,var(--kol-ui-selected)_60%,transparent)] bg-(--kol-layer-tint) shadow-[0_-8px_0_var(--kol-layer-tint)]' : ''} ${selected ? '[&_.kol-tree-row-chevron]:text-surface-on-primary!' : ''} ${dragging ? 'opacity-40' : ''}
         ${drop === 'above' ? 'before:absolute before:inset-x-1 before:-top-px before:z-10 before:h-0.5 before:bg-accent-primary' : ''}
         ${drop === 'below' ? 'after:absolute after:inset-x-1 after:-bottom-px after:z-10 after:h-0.5 after:bg-accent-primary' : ''}
         ${drop === 'into' ? 'outline-1 -outline-offset-1 outline-accent-primary outline-solid' : ''}`.replace(/\s+/g, ' ').trim()}
@@ -112,7 +113,7 @@ function LayerRowList({ icon, glyph, name, placeholder, selected, visible, onTog
           onToggle={onToggle}
           active={selected}
           dimmed={hidden}
-          className={`[--kol-tree-row-title-weight:var(--kol-ui-list-row-weight)] ${selected && expanded ? 'rounded-b-none!' : ''} ${hover ? 'bg-ui-field' : ''} ${className}`.replace(/\s+/g, ' ').trim()}
+          className={`[--kol-tree-row-title-weight:var(--kol-ui-list-row-weight)] ${selected ? 'bg-(--kol-ui-selected)! group-has-[+[data-tinted]]/row:rounded-b-none!' : ''} ${hover ? 'bg-ui-field' : ''} ${className}`.replace(/\s+/g, ' ').trim()}
           style={{ paddingLeft: `calc(${depth} * var(--kol-spacing-6))` }}
           onClick={onClick}
           onDoubleClick={onRename && (() => setRenaming(true))}

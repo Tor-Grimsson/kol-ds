@@ -10,7 +10,7 @@ const look = Prec.highest(EditorView.theme({
   '.cm-content': { fontFamily: 'var(--kol-font-family-mono)' },
   '.cm-gutters': { fontVariantNumeric: 'tabular-nums' },
   '.cm-tooltip.cm-tooltip-autocomplete': {
-    border: '1px solid var(--kol-ui-line)', color: 'var(--kol-surface-on-primary)', backgroundColor: 'var(--kol-menu-bg, var(--kol-surface-secondary))', boxShadow: 'var(--kol-menu-shadow, var(--kol-shadow-float))',
+    border: 0, color: 'var(--kol-surface-on-primary)', backgroundColor: 'var(--kol-menu-bg, var(--kol-surface-secondary))', boxShadow: 'var(--kol-menu-shadow, var(--kol-shadow-float))',
   },
   '.cm-tooltip.cm-tooltip-autocomplete > ul': {
     fontFamily: 'var(--kol-font-family-mono)', fontSize: 'var(--kol-menu-row-size, var(--kol-ramp-size-u6))', minWidth: 'var(--kol-popover-w)',

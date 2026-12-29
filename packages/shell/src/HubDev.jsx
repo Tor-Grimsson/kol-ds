@@ -17,7 +17,7 @@ const write = (key, value) => { try { localStorage.setItem(key, value) } catch {
  * it, then the tab's content at full width. Detail belongs in the
  * content's own toggles, not in more text here. The open tab is remembered per app.
  *
- * Rendered by `AppHub` / `AppStudio` from their `dev` prop, only on a dev server (`import.meta.env.DEV`),
+ * Rendered by `AppClassic` (`step="pages"` and `"studio"`) from its `dev` prop, only on a dev server (`import.meta.env.DEV`),
  * at `/dev`, behind a `code` rail row after the app's own rows.
  *
  * @param {Array}  tabs        `[{ value, label, content }]`

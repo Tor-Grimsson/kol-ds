@@ -24,7 +24,7 @@ Kept always: the Iconset page (29:2). Kolbox only: no classic look is built, imp
 
 ### 2.1 — The list
 - Every page, section and master in the library: duplicate (two masters for one code part), noise (examples, stand-alone frames, old drafts, unlinked copies) or kept. A master is kept only if a code part has its name.
-- Written to `_local/tmp/328-figma-simplify/list.md`, one line a thing, with its node id.
+- Written to `_local/retired/412-figma-work/328-figma-simplify/list.md`, one line a thing, with its node id.
 - Each old page (Library and Showcase Atoms, Molecules, Organisms) read against its worked page: what on it is not on the worked page, and whether a code part has that name.
 - Where the list can't tell (a master with no code name, a frame of his), it goes to him as a question with a picture, never guessed.
 - Acceptance: every page covered; every duplicate names the one it loses to.
@@ -48,7 +48,7 @@ Kept always: the Iconset page (29:2). Kolbox only: no classic look is built, imp
 - Charts and Files: checked against the showcase (`/charts`, `/components/files`); what differs is listed, then fixed by the Figma rule. Files stays, beside Media.
 - Acceptance: the UI Views chapter holds Folio only; Charts and Files lists have 0 open lines.
 ### 2.6 — His 73 asks — TALK
-- The things the list could not tell, each with a picture: `_local/tmp/328-figma-simplify/ask/README.md`. His answer per line, then each is kept or goes to `_trash`.
+- The things the list could not tell, each with a picture: `_local/trash/328-figma-simplify/ask/README.md`. His answer per line, then each is kept or goes to `_trash`.
 - Acceptance: 73 of 73 answered and done.
 
 ## W3 — The rest of the showcase on the demo pages and in Figma — ✅ built 2026-12-21
@@ -72,7 +72,7 @@ Acceptance (each): every showcase page of the batch has a demo section and a Fig
 
 ## PARKED
 - Code Connect for every kept set: any time; weighed when a W closes.
-- The unused parts (`_local/tmp/326-clean-house/parts.md`): waits on his word.
+- The unused parts (`_local/retired/413-notes-and-plan-drafts/326-clean-house/parts.md`): waits on his word.
 - Publishing the library: his click.
 - kol-mirror and kol-monitor import component files that no longer exist (Knob, RotaryDial and others; `parts.md`): theirs to fix, filed to them, not built here.
 - The three retired block addresses (`/blocks/login`, `/blocks/settings-window`, `/blocks/media-grid`) show a bare title: send them to `/blocks`.

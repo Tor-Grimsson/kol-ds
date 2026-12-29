@@ -30,15 +30,15 @@ control that takes `size`: height, text, geometry.
 
 ## Totals
 
-**424 of 462 components on the system (92%).** 6 failing, 32 unknown.
+**422 of 460 components on the system (92%).** 6 failing, 32 unknown.
 
-Not counted: 25 pages, 17 with no UI, 30 aliases (`scripts/data/nav/kinds.js`).
+Not counted: 26 pages, 17 with no UI, 33 aliases (`scripts/data/nav/kinds.js`).
 
 ## Families
 
 | Family | Components | On | Failing | Unknown |
 |---|---|---|---|---|
-| Core | 191 | 163 | 3 | 25 |
+| Core | 190 | 162 | 3 | 25 |
 | Editor | 96 | 89 | 3 | 4 |
 | Type lab | 10 | 10 | 0 | 0 |
 | Media | 14 | 14 | 0 | 0 |
@@ -46,7 +46,7 @@ Not counted: 25 pages, 17 with no UI, 30 aliases (`scripts/data/nav/kinds.js`).
 | Dashboard | 28 | 26 | 0 | 2 |
 | Workbox | 3 | 3 | 0 | 0 |
 | Reader | 2 | 2 | 0 | 0 |
-| Website | 14 | 13 | 0 | 1 |
+| Website | 13 | 12 | 0 | 1 |
 | Docs | 19 | 19 | 0 | 0 |
 | Hardware | 79 | 79 | 0 | 0 |
 
@@ -63,7 +63,6 @@ Not counted: 25 pages, 17 with no UI, 30 aliases (`scripts/data/nav/kinds.js`).
 | `AlphaStrip` | on |  |
 | `AnimatedTitle` | on |  |
 | `AppItemMenuProvider` | on |  |
-| `AppStudio` | on |  |
 | `AsciiCursor` | on |  |
 | `AssetGrid` | on |  |
 | `AssetPlaceholder` | on |  |
@@ -75,7 +74,7 @@ Not counted: 25 pages, 17 with no UI, 30 aliases (`scripts/data/nav/kinds.js`).
 | `CodeBlock` | failing | face: the mono face typed in place (packages/component/src/molecules/CodeBlock.jsx:37) |
 | `CodeCell` | on |  |
 | `CollectionTable` | on |  |
-| `ColorInputRow` | failing | classes: writes the theme-era class kol-color-row--joined (packages/component/src/molecules/ColorInputRow.jsx:384) |
+| `ColorInputRow` | failing | classes: writes the theme-era class kol-color-row--joined (packages/component/src/molecules/ColorInputRow.jsx:386) |
 | `ColorRamp` | on |  |
 | `ConstructionAnchor` | on |  |
 | `ConstructionDimension` | on |  |
@@ -446,7 +445,6 @@ Not counted: 25 pages, 17 with no UI, 30 aliases (`scripts/data/nav/kinds.js`).
 
 | Component | State | Why |
 |---|---|---|
-| `AppHub` | on |  |
 | `ContentFilters` | on |  |
 | `CursorOverlay` | on |  |
 | `CursorTrail` | on |  |
@@ -584,4 +582,4 @@ Not counted: 25 pages, 17 with no UI, 30 aliases (`scripts/data/nav/kinds.js`).
 | 2026-12-26 | 487 | 453 | 2 | 32 | plan-2026-12-13-family-pages, plan-2026-12-13-tracker-to-green W3 |
 | 2026-12-27 | 488 | 455 | 1 | 32 | plan-2026-12-13-family-pages, plan-2026-12-13-tracker-to-green W3 |
 | 2026-12-28 | 466 | 430 | 4 | 32 | plan-2026-12-13-family-pages, plan-2026-12-13-tracker-to-green W3 |
-| 2026-12-29 | 462 | 424 | 6 | 32 | plan-2026-12-13-family-pages, plan-2026-12-13-tracker-to-green W3 |
+| 2026-12-29 | 460 | 422 | 6 | 32 | plan-2026-12-13-family-pages, plan-2026-12-13-tracker-to-green W3 |

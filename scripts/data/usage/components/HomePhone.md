@@ -14,7 +14,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 3 | 1 | `kol-fxr/src/editor/pages/Home.jsx` |
+| 3 | 1 | `kol-fxr/src/editor/mobile/screens/ScreenHome.jsx` |
 
 ## Import
 
@@ -24,10 +24,8 @@ import { HomePhone } from '@kolkrabbi/kol-shell'
 
 ## Real usage
 
-From `kol-fxr/src/editor/pages/Home.jsx`:
+From `kol-fxr/src/editor/mobile/screens/ScreenHome.jsx`:
 
 ```jsx
-<HomePhone
-        files={phoneFiles}
-        folders={folders.map((d) =>
+<HomePhone key={at.tab} sections={at.tab === 'home' ? start : undefined} files={rows} user={user} onOpen={open} onAvatar={onAvatar} verbs={verbs} />
 ```

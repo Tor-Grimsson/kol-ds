@@ -8,7 +8,7 @@
 - **Real-world usages found:** 2 across 2 files in 2 apps
 - **Weighted inbound:** 6★ across 2 edges: 2×3★
 - **Used in:** kol-monitor, kol-website
-- **Drawn by:** BrowserTopBar, Files, MediaInspector, MediaLibrary, MediaLibraryProvider, which reach kol-branding, kol-chess, kol-fxr, kol-mirror
+- **Drawn by:** BrowserTopBar, DocsCopyPage, DocsHome, DocsSearchField, DocsSite, DocsTopRail, Files, MediaInspector, MediaLibrary, MediaLibraryProvider, which reach kol-branding, kol-chess, kol-foundry, kol-fxr, kol-hq, kol-mirror
 
 ## Who depends on this
 

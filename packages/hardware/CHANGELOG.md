@@ -1,5 +1,9 @@
 # @kolkrabbi/kol-hardware
 
+## 0.18.1: 2026-12-29
+
+- `Modulatable`'s menu is drawn by `.kol-menu-panel`. Needs kol-theme 0.315.0.
+
 ## 0.18.0: 2026-12-29
 
 - `RackCase`, `ModuleFrame` and `ModuleUnit` carry `data-density="desk"`: a rack on a phone keeps its own sizes. Take it with this kol-theme; drop any workaround that kept a rack outside `PhoneLayout`.

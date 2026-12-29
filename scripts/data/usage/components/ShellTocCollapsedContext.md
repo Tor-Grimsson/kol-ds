@@ -7,7 +7,7 @@
 - **Real-world usages found:** 1 across 1 files in 1 apps
 - **Weighted inbound:** 3★ across 1 edges: 1×3★
 - **Used in:** kol-website
-- **Drawn by:** ShellContentWidthContext, ShellFullHeightContext, ShellLayout, ShellNavCollapsedContext, ShellSearchScopeContext, ShellTocContext, SiteLayout, which reach kol-branding, kol-hq
+- **Drawn by:** ShellContentWidthContext, ShellFullHeightContext, ShellLayout, ShellNavCollapsedContext, ShellSearchScopeContext, ShellTocContext, SiteLayout, which reach kol-branding
 
 ## Who depends on this
 

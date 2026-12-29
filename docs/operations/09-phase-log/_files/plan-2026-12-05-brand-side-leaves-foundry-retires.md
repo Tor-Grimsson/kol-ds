@@ -21,7 +21,7 @@
 - Cause: the package's only users are this repo's own showcase and one demo app, which keep it alive.
 - The 12 showcase files and `apps/layouts` drop their foundry imports; the showcase's foundry set and previews retire with the package. The three loaders the showcase shows from it (`IntroLoader`, `WebsiteIntroLoader`, the overlay) are looked at first: a loader the system itself uses moves to `kol-component`, the rest retire.
 - Acceptance: 0 imports of `@kolkrabbi/kol-foundry` in `packages/`, `apps/`, `showcase/` (grep); `pnpm build` green; the showcase opens with 0 console errors.
-- Measured: 0 imports; `pnpm build` green; the showcase pages for loaders, the loader overlay and the type set in both themes with 0 console errors (`_local/tmp/141-foundry-out`).
+- Measured: 0 imports; `pnpm build` green; the showcase pages for loaders, the loader overlay and the type set in both themes with 0 console errors (`_local/trash/_media/141-foundry-out`).
 
 ### 1.2: The package leaves the tree
 
@@ -29,7 +29,7 @@
 - The npm package gets a deprecation note naming kol-website as the owner (his word to run it: an npm registry change).
 - The Figma library's foundry masters move to `_trash` in the same run (one Figma worker).
 - Acceptance: `packages/foundry` does not exist; `pnpm validate` no worse; `npm view @kolkrabbi/kol-foundry deprecated` prints the note.
-- Measured: the package is in `_local/retired/140-foundry-package/`; `pnpm validate` 538 to 536 violations; the npm note names kol-website. Figma: the library held no foundry masters (`_local/tmp/141-figma-brand-foundry-out`).
+- Measured: the package is in `_local/retired/140-foundry-package/`; `pnpm validate` 538 to 536 violations; the npm note names kol-website. Figma: the library held no foundry masters (`_local/trash/412-figma-work/141-figma-brand-foundry-out`).
 
 ## W2: What moves and what stays
 
@@ -74,7 +74,7 @@ The list W4 works from. He ruled the direction 2026-12-05 (the bases stay; layou
 - `layouts` keeps the four frames; the pages of `site-hub` go under the site frame and the pages of `studio-hub` under the app shell. The two apps go to `_local/retired/`. Done in the same pass that trims `layouts`' brand pages.
 - `voyager-fixture` leaves with the brand side, so what `layouts` still needs from it (a client name, a mark, a few pages) is carried as a small fixture of its own, named in this phase before the move.
 - Acceptance: every route `site-hub` and `studio-hub` served opens in `layouts` (list of routes, each 200 with 0 console errors); `apps/site-hub` and `apps/studio-hub` do not exist; `layouts` imports 0 brand-side packages.
-- Measured: with 3.2, 58 routes listed, 58 at 200 with 0 console errors (`_local/tmp/143-app-joins/routes-2.txt`); both apps in `_local/retired/143-apps-folded-into-layouts/`.
+- Measured: with 3.2, 58 routes listed, 58 at 200 with 0 console errors (`_local/trash/413-notes-and-plan-drafts/143-app-joins/routes-2.txt`); both apps in `_local/retired/143-apps-folded-into-layouts/`.
 
 ### 3.2: `media-hub`, `note-hub` and `rails` fold into `layouts` too
 
@@ -123,7 +123,7 @@ The list W4 works from. He ruled the direction 2026-12-05 (the bases stay; layou
 - Each base that draws a mark gets a slot for it, and the app passes its own. The old by-name read keeps working behind an alias until the consumers have moved (BREAKING for every app that shows its mark: kol-website, kol-fxr, kol-monitor, kol-mirror, kol-atlas, kol-branding; each told through the lobby).
 - Runs after W4, never in the same step.
 - Acceptance: 0 reads of an identity mark by name in `packages/` outside the alias; each base draws the passed mark at the same size and place as before (Playwright, before and after, 0 differences).
-- Measured: 0 reads outside five fallbacks (RailSwitcher, AppItem, ContentCard record, ShellLayout, PortalFooter); 28 pages before and after, 27 at 0 differing pixels and one 7-pixel anti-alias change on a page with no mark; 0 console errors; `pnpm validate` 491 to 490 (`_local/tmp/145-identity-leaves`).
+- Measured: 0 reads outside five fallbacks (RailSwitcher, AppItem, ContentCard record, ShellLayout, PortalFooter); 28 pages before and after, 27 at 0 differing pixels and one 7-pixel anti-alias change on a page with no mark; 0 console errors; `pnpm validate` 491 to 490 (`_local/trash/_media/145-identity-leaves`).
 
 ### 5.2: The marks move
 
@@ -137,8 +137,8 @@ The list W4 works from. He ruled the direction 2026-12-05 (the bases stay; layou
 
 - ARCHITECTURE and AGENT-CONTEXT say what this repo is after the move (the bases) and where the brand side lives; the phase log gets its entries.
 - Acceptance: both files name kol-branding as the owner of each moved package.
-- Measured: each of the seven names at least once in both; their earlier text in `_local/retired/146-records-before/`.
+- Measured: each of the seven names at least once in both; their earlier text in `_local/trash/146-records-before/`.
 
 ## TALK / PARKED
 
-- DONE 2026-12-05, not windowed (his word: "ok do it then? whats the blocker"): the drop of kol-icons' identity set and the bases' by-name mark reads, with kol-workshop's kol-brand dependency, the nine steps of the retirement ledger's section The identity marks leave for kol-branding; kol-icons 0.81.0, kol-workshop 0.52.0, kol-framework 0.78.0, kol-component 0.410.0; everything in `_local/retired/149-identity-set/`.
+- DONE 2026-12-05, not windowed (his word: "ok do it then? whats the blocker"): the drop of kol-icons' identity set and the bases' by-name mark reads, with kol-workshop's kol-brand dependency, the nine steps of the retirement ledger's section The identity marks leave for kol-branding; kol-icons 0.81.0, kol-workshop 0.52.0, kol-framework 0.78.0, kol-component 0.410.0; everything in `_local/trash/149-identity-set/`.

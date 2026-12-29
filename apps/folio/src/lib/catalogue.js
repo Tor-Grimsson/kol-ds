@@ -58,6 +58,7 @@ export function bookOf(doc) {
     case 'studio':
       if (doc.id.startsWith('pitch/')) return { key: 'pitch', title: 'Pitch' }
       if (doc.id.startsWith('harbour-start-2025/')) return { key: 'harbour-start-2025', title: 'Harbour Start: 2025' }
+      if (doc.id.startsWith('lists/')) return { key: 'business', title: 'Business' }
       return { key: 'studio', title: 'The studio' }
     case 'work':
       if (doc.code === 'LYR') return { key: 'lyrics', title: 'Lyrics: Tin Orchard' }

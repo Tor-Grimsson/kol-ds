@@ -33,9 +33,8 @@ import { ToolRail } from '@kolkrabbi/kol-shell'
 From `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx`:
 
 ```jsx
-<ToolRail orientation="horizontal" value={tool} onChange={pickTool}
-          tools={[...TOOLS, { id: 'layers', icon: layersOpen ? 'eye-off' : 'eye-on', label: 'Layers', onClick: () => setLayersOpen((o) => !o) }]}
-          search={{ onPress: () => { setQuery(''); setOverlay('search') }, kbd: '⌘K', pressed: overlay === 'search' }} />
+<ToolRail value={tool} onChange={pickTool}
+        tools={[...TOOLS, { divider: true }, { id: 'layers', icon: layersOpen ? 'eye-off' : 'eye-on', label: 'Layers', lit: layersOpen, onClick: () => setLayersOpen((o) => !o) }, searchTool]} />
 ```
 
 From `kol-fxr/src/editor/labs/Transport.jsx`:
@@ -54,9 +53,8 @@ From `kol-monitor/src/chassis/WorkScreen.jsx`:
 From `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx`:
 
 ```jsx
-<ToolRail orientation="horizontal" value={edTool} onChange={setEdTool}
-        tools={[...ED_TOOLS, { id: 'undo', icon: 'undo', label: 'Undo', kbd: '⌘Z', onClick: edUndo }, { id: 'redo', icon: 'redo', label: 'Redo', kbd: '⇧⌘Z', onClick: edRedo }, { id: 'fit', icon: 'maximize', label: 'Fit', onClick: () => setEdFit((k) => k + 1) }]}
-        search={{ onPress: () => { setQuery(''); setOverlay('search') }, kbd: '⌘K', pressed: overlay === 'search' }} />
+<ToolRail value={edTool} onChange={setEdTool}
+        tools={[...ED_TOOLS, { divider: true }, { id: 'undo', icon: 'rotate-left', label: 'Undo', kbd: '⌘Z', onClick: edUndo }, { id: 'redo', icon: 'rotate-right', label: 'Redo', kbd: '⇧⌘Z', onClick: edRedo }, { id: 'fit', icon: 'maximize', label: 'Fit', onClick: () => setEdFit((k) => k + 1) }, searchTool]} />
 ```
 
 From `kol-fxr/src/editor/shell/tools/ToolDockEditor.jsx`:

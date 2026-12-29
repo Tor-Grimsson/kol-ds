@@ -8,7 +8,7 @@
 - **Real-world usages found:** 11 across 10 files in 4 apps
 - **Weighted inbound:** 30★ across 10 edges: 10×3★
 - **Used in:** kol-branding, kol-chess, kol-fxr, kol-website
-- **Drawn by:** DetailsOverlay, DocumentEditor, LabeledControlSection, MediaInspector, MediaLibrary, MediaLibraryProvider, MediaViewer, ModalColorModes, SettingsFooter, SettingsMulti, SettingsPanel, ShellContentWidthContext and 4 more, which reach kol-foundry, kol-hq, kol-mirror, kol-monitor
+- **Drawn by:** DetailsOverlay, DocumentEditor, LabeledControlSection, MediaInspector, MediaLibrary, MediaLibraryProvider, MediaViewer, ModalColorModes, SettingsFooter, SettingsMulti, SettingsPanel, ShellContentWidthContext and 4 more, which reach kol-chrome-vcap, kol-foundry, kol-mirror, kol-monitor
 
 ## Who depends on this
 

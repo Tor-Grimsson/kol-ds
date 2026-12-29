@@ -153,6 +153,8 @@ export default function ComponentPage({ name }) {
   const page = pageOf(name)
   const { title, description, usage, examples, props } = page
   const [first, ...rest] = examples
+  const taken = new Set(rest.map((e) => slugOf(e.title)))
+  const partId = (part) => (taken.has(part.toLowerCase()) ? `${part.toLowerCase()}-props` : part.toLowerCase())
   const ties = useKey('f')
   const yaml = useKey('y')
   const { hash } = useLocation()
@@ -188,7 +190,7 @@ export default function ComponentPage({ name }) {
         <Section id="props" title="Props">
           {props.map(({ part, rows }) => (
             <Fragment key={part}>
-              <h3 id={part.toLowerCase()} className="kol-doc-subsection-title scroll-mt-20 not-first-of-type:mt-4"><HeadingLink id={part.toLowerCase()}>{part}</HeadingLink></h3>
+              <h3 id={partId(part)} className="kol-doc-subsection-title scroll-mt-20 not-first-of-type:mt-4"><HeadingLink id={partId(part)}>{part}</HeadingLink></h3>
               <div className="overflow-x-auto"><Table variant="simple" width="column" columns={COLUMNS} rows={rows.map((r) => ({ id: r.prop, ...r }))} /></div>
             </Fragment>
           ))}

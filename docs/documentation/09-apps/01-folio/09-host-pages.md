@@ -26,7 +26,7 @@ related:
 
 # Host pages
 
-The pages an app adds to Folio: Dashboard and Records are the worked examples, in `apps/folio`.
+The pages an app adds to Folio: Dashboard and Docs are the worked examples, in `apps/folio`.
 
 ![[../_assets/folio/host-pages.png]]
 
@@ -47,9 +47,9 @@ The frame's own rules are on [[../../04-compositions/29-chassis|Chassis]].
 
 ## Host
 
-`pages`: `{ id, icon, label, path, element, children }`, or the id of a place or a shelf. Dashboard is one element and no children. Records holds its own routes and one child per kind, so `/records/award` is a page. `apps/folio/src/fixture/pages.jsx` is the list to copy.
+`pages`: `{ id, icon, label, path, element, children }`, or the id of a place or a shelf. Dashboard is one element and no children. `'resume'` and `'brand'` are ids: a place, and a shelf. A page with its own routes gives one child per page. `apps/folio/src/fixture/pages.jsx` is the list to copy.
 
-`frame: false` is for a page that draws its own rails and top bar: it stands beside the switcher with nothing of Folio's round it. Docs is the worked example, at `/docs/corpus`, `/docs/reader` and `/docs/search`. It is a page of Docs ([[../../10-products/08-docs/01-overview|Docs overview]]), its files in `apps/folio/src/docs/`.
+`frame: false` is for a page that draws its own rails and top bar: it stands beside the switcher with nothing of Folio's round it. Docs is at `/docs/corpus`, `/docs/reader` and `/docs/search`. It is a page of Docs ([[../../10-products/08-docs/01-overview|Docs overview]]), its files in `apps/folio/src/docs/`.
 
 ## Parts
 

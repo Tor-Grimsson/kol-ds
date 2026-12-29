@@ -6485,12 +6485,6 @@
       "desc": ""
     },
     {
-      "prop": "filled",
-      "type": "none",
-      "def": "false",
-      "desc": ""
-    },
-    {
       "prop": "size",
       "type": "none",
       "def": "'xs'",
@@ -6516,6 +6510,12 @@
     },
     {
       "prop": "leading",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "filled",
       "type": "none",
       "def": "none",
       "desc": ""
@@ -6767,12 +6767,6 @@
       "desc": ""
     },
     {
-      "prop": "filled",
-      "type": "none",
-      "def": "false",
-      "desc": ""
-    },
-    {
       "prop": "onPick",
       "type": "none",
       "def": "none",
@@ -6786,6 +6780,12 @@
     },
     {
       "prop": "onClear",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "filled",
       "type": "none",
       "def": "none",
       "desc": ""
@@ -6811,12 +6811,6 @@
       "desc": ""
     },
     {
-      "prop": "filled",
-      "type": "none",
-      "def": "false",
-      "desc": ""
-    },
-    {
       "prop": "label",
       "type": "none",
       "def": "none",
@@ -6830,6 +6824,12 @@
     },
     {
       "prop": "stayOpen",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "filled",
       "type": "none",
       "def": "none",
       "desc": ""
@@ -7144,6 +7144,218 @@
   "Rail": [
     {
       "prop": "role",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    }
+  ],
+  "PhoneRail": [
+    {
+      "prop": "rest",
+      "type": "none",
+      "def": "'half'",
+      "desc": ""
+    },
+    {
+      "prop": "catalog",
+      "type": "none",
+      "def": "null",
+      "desc": ""
+    },
+    {
+      "prop": "bottomClear",
+      "type": "none",
+      "def": "91",
+      "desc": ""
+    },
+    {
+      "prop": "fit",
+      "type": "none",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "modal",
+      "type": "none",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "label",
+      "type": "none",
+      "def": "'Settings'",
+      "desc": ""
+    },
+    {
+      "prop": "onRest",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "head",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "tabs",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "onCloseCatalog",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "top",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "half",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "children",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    }
+  ],
+  "PhoneTitleBar": [
+    {
+      "prop": "end",
+      "type": "none",
+      "def": "null",
+      "desc": ""
+    },
+    {
+      "prop": "moreLabel",
+      "type": "none",
+      "def": "'More'",
+      "desc": ""
+    },
+    {
+      "prop": "safe",
+      "type": "none",
+      "def": "true",
+      "desc": ""
+    },
+    {
+      "prop": "className",
+      "type": "none",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "title",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "start",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "onStart",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "startLabel",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "more",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    }
+  ],
+  "PhoneWindow": [
+    {
+      "prop": "end",
+      "type": "none",
+      "def": "null",
+      "desc": ""
+    },
+    {
+      "prop": "flush",
+      "type": "none",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "title",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "onClose",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "children",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    }
+  ],
+  "PhoneWindowRail": [
+    {
+      "prop": "fit",
+      "type": "none",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "modal",
+      "type": "none",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "title",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "onClose",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "end",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "flush",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "children",
       "type": "none",
       "def": "none",
       "desc": ""
@@ -10761,12 +10973,6 @@
       "desc": ""
     },
     {
-      "prop": "grab",
-      "type": "none",
-      "def": "{\n  ...GRAB,\n  stick: 30,\n  range: 1,\n  travel: { duration: 2.8, ease: EASE.outGsap },\n}",
-      "desc": ""
-    },
-    {
       "prop": "label",
       "type": "none",
       "def": "'Resize'",
@@ -11080,6 +11286,64 @@
       "prop": "children",
       "type": "none",
       "def": "none",
+      "desc": ""
+    }
+  ],
+  "A4Page": [
+    {
+      "prop": "as",
+      "type": "none",
+      "def": "'section'",
+      "desc": ""
+    },
+    {
+      "prop": "margin",
+      "type": "none",
+      "def": "48",
+      "desc": ""
+    },
+    {
+      "prop": "grow",
+      "type": "none",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "className",
+      "type": "none",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "label",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "paper",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "style",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "children",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    }
+  ],
+  "A4Canvas": [
+    {
+      "prop": "className",
+      "type": "none",
+      "def": "''",
       "desc": ""
     }
   ],
@@ -16683,6 +16947,12 @@
       "desc": ""
     },
     {
+      "prop": "page",
+      "type": "none",
+      "def": "false",
+      "desc": ""
+    },
+    {
       "prop": "className",
       "type": "none",
       "def": "''",
@@ -16714,6 +16984,12 @@
     },
     {
       "prop": "today",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "now",
       "type": "none",
       "def": "none",
       "desc": ""
@@ -18283,12 +18559,6 @@
       "desc": ""
     },
     {
-      "prop": "status",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
       "prop": "wallMode",
       "type": "none",
       "def": "none",
@@ -18578,6 +18848,12 @@
     }
   ],
   "Folio": [
+    {
+      "prop": "hero",
+      "type": "none",
+      "def": "false",
+      "desc": ""
+    },
     {
       "prop": "client",
       "type": "none",
@@ -29207,191 +29483,11 @@
       "desc": ""
     }
   ],
-  "AppShell": [
+  "AppClassic": [
     {
-      "prop": "railComponent",
+      "prop": "step",
       "type": "none",
-      "def": "function NavRail({ variant, preset, ...props }) {\n  if (variant === 'top') return <TopRail {...props} />\n  const name = preset ?? (variant === 'site' ? 'site' : 'app')\n  if (name === 'app') return <AppRail {...props} sections={props.sections ?? RAIL_PRESETS.app.sections} />\n  const Named = RAIL_PRESETS[name]?.component\n  if (!Named) { if (import.meta.env?.DEV) console.warn(`NavRail: no rail registered as preset \"${name}\"`); return null }\n  return <Named {...props} />\n}",
-      "desc": ""
-    },
-    {
-      "prop": "railFade",
-      "type": "none",
-      "def": "true",
-      "desc": ""
-    },
-    {
-      "prop": "rail",
-      "type": "none",
-      "def": "'app'",
-      "desc": ""
-    },
-    {
-      "prop": "railHidden",
-      "type": "none",
-      "def": "false",
-      "desc": ""
-    },
-    {
-      "prop": "navKeys",
-      "type": "none",
-      "def": "false",
-      "desc": ""
-    },
-    {
-      "prop": "drawerOpenOn",
-      "type": "none",
-      "def": "[]",
-      "desc": ""
-    },
-    {
-      "prop": "barHiddenOn",
-      "type": "none",
-      "def": "[]",
-      "desc": ""
-    },
-    {
-      "prop": "items",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "groups",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "bottomItems",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "account",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "defaultOpen",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "logomark",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "currentPath",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "onNavigate",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "iconComponent",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "railSections",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "railKeys",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "railToggleKey",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "railTrigger",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "touch",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "appName",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "pageWash",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "settingsPath",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "settingsKey",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "drawerBelow",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "barItems",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "barActions",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "phoneNav",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "masthead",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "children",
-      "type": "none",
-      "def": "none",
+      "def": "'frame'",
       "desc": ""
     }
   ],
@@ -29997,6 +30093,38 @@
       "desc": ""
     }
   ],
+  "DocsPlaces": [
+    {
+      "prop": "sections",
+      "type": "none",
+      "def": "[]",
+      "desc": ""
+    },
+    {
+      "prop": "current",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "onGo",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "onClose",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "footer",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    }
+  ],
   "DocsRail": [
     {
       "prop": "sections",
@@ -30036,6 +30164,44 @@
     },
     {
       "prop": "filterRef",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "footer",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    }
+  ],
+  "DocsSearch": [
+    {
+      "prop": "unlisted",
+      "type": "none",
+      "def": "[]",
+      "desc": ""
+    },
+    {
+      "prop": "open",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "onClose",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "sections",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "onGo",
       "type": "none",
       "def": "none",
       "desc": ""
@@ -30329,6 +30495,62 @@
       "desc": ""
     }
   ],
+  "DocsSite": [
+    {
+      "prop": "home",
+      "type": "none",
+      "def": "'/'",
+      "desc": ""
+    },
+    {
+      "prop": "sections",
+      "type": "none",
+      "def": "[]",
+      "desc": ""
+    },
+    {
+      "prop": "unlisted",
+      "type": "none",
+      "def": "[]",
+      "desc": ""
+    },
+    {
+      "prop": "name",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "markSvg",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "line",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "back",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "resolve",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "featureOf",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    }
+  ],
   "MobileScreen": [
     {
       "prop": "ground",
@@ -30497,7 +30719,7 @@
     {
       "prop": "more",
       "type": "none",
-      "def": "'list'",
+      "def": "'menu'",
       "desc": ""
     },
     {
@@ -30587,6 +30809,12 @@
       "desc": ""
     },
     {
+      "prop": "labels",
+      "type": "none",
+      "def": "true",
+      "desc": ""
+    },
+    {
       "prop": "currentPath",
       "type": "none",
       "def": "'/'",
@@ -30607,7 +30835,13 @@
     {
       "prop": "ariaLabel",
       "type": "none",
-      "def": "'Tabs'",
+      "def": "tools ? 'Tools' : 'Tabs'",
+      "desc": ""
+    },
+    {
+      "prop": "tools",
+      "type": "none",
+      "def": "none",
       "desc": ""
     },
     {
@@ -30617,57 +30851,301 @@
       "desc": ""
     }
   ],
-  "PhoneRail": [
+  "MobilePlaces": [
     {
-      "prop": "rest",
+      "prop": "places",
       "type": "none",
-      "def": "'half'",
+      "def": "[]",
       "desc": ""
     },
     {
-      "prop": "catalog",
+      "prop": "currentPath",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "onNavigate",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "onPicked",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    }
+  ],
+  "MobileHome": [
+    {
+      "prop": "title",
+      "type": "none",
+      "def": "'Home'",
+      "desc": ""
+    },
+    {
+      "prop": "end",
       "type": "none",
       "def": "null",
       "desc": ""
     },
     {
-      "prop": "bottomClear",
+      "prop": "under",
       "type": "none",
-      "def": "91",
+      "def": "null",
       "desc": ""
     },
     {
-      "prop": "fit",
+      "prop": "sections",
       "type": "none",
-      "def": "false",
+      "def": "[]",
       "desc": ""
     },
     {
-      "prop": "label",
-      "type": "none",
-      "def": "'Settings'",
-      "desc": ""
-    },
-    {
-      "prop": "onRest",
+      "prop": "user",
       "type": "none",
       "def": "none",
       "desc": ""
     },
     {
-      "prop": "head",
+      "prop": "onAvatar",
       "type": "none",
       "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "children",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    }
+  ],
+  "MobileFiles": [
+    {
+      "prop": "title",
+      "type": "none",
+      "def": "'Files'",
       "desc": ""
     },
     {
       "prop": "tabs",
       "type": "none",
+      "def": "[]",
+      "desc": ""
+    },
+    {
+      "prop": "end",
+      "type": "none",
+      "def": "null",
+      "desc": ""
+    },
+    {
+      "prop": "under",
+      "type": "none",
+      "def": "null",
+      "desc": ""
+    },
+    {
+      "prop": "onBack",
+      "type": "none",
       "def": "none",
       "desc": ""
     },
     {
-      "prop": "onCloseCatalog",
+      "prop": "value",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "onChange",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "onOpen",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "menu",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    }
+  ],
+  "MobileFileList": [
+    {
+      "prop": "files",
+      "type": "none",
+      "def": "[]",
+      "desc": ""
+    },
+    {
+      "prop": "onOpen",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "menu",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "onMenu",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "empty",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    }
+  ],
+  "MobileBrowse": [
+    {
+      "prop": "end",
+      "type": "none",
+      "def": "null",
+      "desc": ""
+    },
+    {
+      "prop": "row",
+      "type": "none",
+      "def": "null",
+      "desc": ""
+    },
+    {
+      "prop": "bleed",
+      "type": "none",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "nav",
+      "type": "none",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "title",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "pick",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "onSettings",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "search",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "list",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "children",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    }
+  ],
+  "MobileWork": [
+    {
+      "prop": "zoom",
+      "type": "none",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "over",
+      "type": "none",
+      "def": "null",
+      "desc": ""
+    },
+    {
+      "prop": "className",
+      "type": "none",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "title",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "sub",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "onBack",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "onName",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "nameLabel",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "onStep",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "prevLabel",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "nextLabel",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "primary",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "more",
       "type": "none",
       "def": "none",
       "desc": ""
@@ -30679,7 +31157,19 @@
       "desc": ""
     },
     {
-      "prop": "half",
+      "prop": "moved",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "rail",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "tools",
       "type": "none",
       "def": "none",
       "desc": ""
@@ -30688,6 +31178,94 @@
       "prop": "children",
       "type": "none",
       "def": "none",
+      "desc": ""
+    }
+  ],
+  "MobileStart": [
+    {
+      "prop": "presses",
+      "type": "none",
+      "def": "[]",
+      "desc": ""
+    },
+    {
+      "prop": "files",
+      "type": "none",
+      "def": "[]",
+      "desc": ""
+    },
+    {
+      "prop": "title",
+      "type": "none",
+      "def": "'All files'",
+      "desc": ""
+    },
+    {
+      "prop": "more",
+      "type": "none",
+      "def": "[]",
+      "desc": ""
+    },
+    {
+      "prop": "defaultView",
+      "type": "none",
+      "def": "'grid'",
+      "desc": ""
+    },
+    {
+      "prop": "placeholder",
+      "type": "none",
+      "def": "'Search'",
+      "desc": ""
+    },
+    {
+      "prop": "name",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "line",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "icon",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "onOpen",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "menu",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    }
+  ],
+  "MobileTools": [
+    {
+      "prop": "tools",
+      "type": "none",
+      "def": "[]",
+      "desc": ""
+    },
+    {
+      "prop": "ariaLabel",
+      "type": "none",
+      "def": "'Tools'",
+      "desc": ""
+    },
+    {
+      "prop": "className",
+      "type": "none",
+      "def": "''",
       "desc": ""
     }
   ],
@@ -30773,7 +31351,19 @@
       "desc": ""
     },
     {
+      "prop": "head",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
       "prop": "children",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "onScroll",
       "type": "none",
       "def": "none",
       "desc": ""
@@ -30895,62 +31485,6 @@
       "desc": ""
     }
   ],
-  "PhoneTitleBar": [
-    {
-      "prop": "end",
-      "type": "none",
-      "def": "null",
-      "desc": ""
-    },
-    {
-      "prop": "moreLabel",
-      "type": "none",
-      "def": "'More'",
-      "desc": ""
-    },
-    {
-      "prop": "safe",
-      "type": "none",
-      "def": "true",
-      "desc": ""
-    },
-    {
-      "prop": "className",
-      "type": "none",
-      "def": "''",
-      "desc": ""
-    },
-    {
-      "prop": "title",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "start",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "onStart",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "startLabel",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "more",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    }
-  ],
   "PhoneFootBar": [
     {
       "prop": "items",
@@ -30962,12 +31496,6 @@
       "prop": "labels",
       "type": "none",
       "def": "true",
-      "desc": ""
-    },
-    {
-      "prop": "className",
-      "type": "none",
-      "def": "''",
       "desc": ""
     }
   ],
@@ -31321,122 +31849,6 @@
       "desc": ""
     }
   ],
-  "PhoneListRow": [
-    {
-      "prop": "lit",
-      "type": "none",
-      "def": "false",
-      "desc": ""
-    },
-    {
-      "prop": "icon",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "label",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "value",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "variant",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "onClick",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    }
-  ],
-  "PhoneCaption": [
-    {
-      "prop": "children",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    }
-  ],
-  "PhoneWindow": [
-    {
-      "prop": "end",
-      "type": "none",
-      "def": "null",
-      "desc": ""
-    },
-    {
-      "prop": "flush",
-      "type": "none",
-      "def": "false",
-      "desc": ""
-    },
-    {
-      "prop": "title",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "onClose",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "children",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    }
-  ],
-  "PhoneWindowRail": [
-    {
-      "prop": "fit",
-      "type": "none",
-      "def": "false",
-      "desc": ""
-    },
-    {
-      "prop": "title",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "onClose",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "end",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "flush",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "children",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    }
-  ],
   "AppLanding": [
     {
       "prop": "variant",
@@ -31486,12 +31898,6 @@
     },
     {
       "prop": "files",
-      "type": "none",
-      "def": "[]",
-      "desc": ""
-    },
-    {
-      "prop": "createRows",
       "type": "none",
       "def": "[]",
       "desc": ""
@@ -32343,12 +32749,6 @@
   ],
   "CatalogFrame": [
     {
-      "prop": "home",
-      "type": "none",
-      "def": "false",
-      "desc": ""
-    },
-    {
       "prop": "className",
       "type": "none",
       "def": "''",
@@ -32356,6 +32756,12 @@
     },
     {
       "prop": "sidebar",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "places",
       "type": "none",
       "def": "none",
       "desc": ""
@@ -32400,6 +32806,12 @@
     },
     {
       "prop": "sidebar",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
+      "prop": "places",
       "type": "none",
       "def": "none",
       "desc": ""
@@ -33121,158 +33533,6 @@
       "desc": ""
     }
   ],
-  "AppHub": [
-    {
-      "prop": "app",
-      "type": "none",
-      "def": "{}",
-      "desc": ""
-    },
-    {
-      "prop": "items",
-      "type": "none",
-      "def": "[]",
-      "desc": ""
-    },
-    {
-      "prop": "groups",
-      "type": "none",
-      "def": "[]",
-      "desc": ""
-    },
-    {
-      "prop": "shortcuts",
-      "type": "none",
-      "def": "[]",
-      "desc": ""
-    },
-    {
-      "prop": "settingsPath",
-      "type": "none",
-      "def": "'/settings'",
-      "desc": ""
-    },
-    {
-      "prop": "homePath",
-      "type": "none",
-      "def": "'/'",
-      "desc": ""
-    },
-    {
-      "prop": "shortcutsKey",
-      "type": "none",
-      "def": "'s'",
-      "desc": ""
-    },
-    {
-      "prop": "shortcutsRailKey",
-      "type": "none",
-      "def": "'S'",
-      "desc": ""
-    },
-    {
-      "prop": "defaultTheme",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "account",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "defaultOpen",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "currentPath",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "onNavigate",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "iconComponent",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "home",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "walkthrough",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "settings",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "dev",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "media",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "signIn",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "themeToggle",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "masthead",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "shell",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "phoneNav",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "children",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    }
-  ],
   "AccountForm": [
     {
       "prop": "fields",
@@ -33662,128 +33922,6 @@
       "prop": "storageKey",
       "type": "none",
       "def": "'kol-dev-tab'",
-      "desc": ""
-    }
-  ],
-  "AppStudio": [
-    {
-      "prop": "pages",
-      "type": "none",
-      "def": "[]",
-      "desc": ""
-    },
-    {
-      "prop": "masthead",
-      "type": "none",
-      "def": "'mono'",
-      "desc": ""
-    },
-    {
-      "prop": "app",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "currentPath",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "onNavigate",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "iconComponent",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "home",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "library",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "create",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "use",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "settings",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "media",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "signIn",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "dev",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "phoneNav",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "walkthrough",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "shortcuts",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "themeToggle",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "shortcutsKey",
-      "type": "none",
-      "def": "none",
-      "desc": ""
-    },
-    {
-      "prop": "shell",
-      "type": "none",
-      "def": "none",
       "desc": ""
     }
   ],
@@ -34185,6 +34323,12 @@
       "desc": ""
     },
     {
+      "prop": "places",
+      "type": "none",
+      "def": "none",
+      "desc": ""
+    },
+    {
       "prop": "renderSidebar",
       "type": "none",
       "def": "none",
@@ -34548,6 +34692,12 @@
     },
     {
       "prop": "frameless",
+      "type": "none",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "fill",
       "type": "none",
       "def": "false",
       "desc": ""

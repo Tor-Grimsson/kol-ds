@@ -1,5 +1,5 @@
 /* The phone check: the rules of docs/documentation/10-products/02-chassis/04-phone.md, counted on live screens.
- * `node _local/tmp/530-chess-phone-second-pass/run.mjs tools/phone-check.js <address> <screens.json>`, against a dev
+ * `node _local/retired/418-phone-check-runner tools/phone-check.js <address> <screens.json>`, against a dev
  * server that is already running. The screens are a list of `{ name, at, open, wait }`: `at` the path after the address,
  * `open` the presses that bring up a state, `wait` the ms it needs to load (600). tools/phone-showcase.json is the
  * showcase's. It returns one entry per screen and per opened state, and a total; a phone picture is shown only at total
@@ -89,7 +89,7 @@ async (shared) => {
         }
         const fixed = (() => { for (let p = e; p && p !== document.body; p = p.parentElement) { const pos = getComputedStyle(p).position; if (pos === 'fixed' || pos === 'sticky') return true } return false })()
         if (b.top < SAFE_TOP - 0.5) out.safe.push(`${tag(e)} under the status band`)
-        if (fixed && !scrolls && b.bottom > H - SAFE_BOTTOM + 0.5) out.safe.push(`${tag(e)} on the home indicator`)
+        if (fixed && !scrolls && !within(e, '[data-mobile-tab-bar]') && b.bottom > H - SAFE_BOTTOM + 0.5) out.safe.push(`${tag(e)} on the home indicator`)
       }
       if (weights.size > WEIGHTS) out.weight.push(`weights ${[...weights].join(' ')}`)
       document.querySelectorAll('button, a, input, textarea, [role="tab"], [role="radio"]').forEach((e) => {

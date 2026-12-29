@@ -1,5 +1,27 @@
 # @kolkrabbi/kol-theme
 
+## 0.315.1: 2026-12-29
+
+- An open dropdown looks as it does closed: no fill on a button with a chevron, or on Home's name, while its menu is open.
+
+## 0.315.0: 2026-12-29
+
+- BREAKING: `--kol-float-label-w` is gone; nothing read it.
+- `.kol-phone-nav-scrim` is deprecated: More opens the small menu.
+- CHANGE OF LOOK: on mobile every control is round and 32, 40 or 44 high, and takes a press at 44.
+- CHANGE OF LOOK: `.kol-menu-panel` draws every menu, without the light line in its shadow, on a desk too.
+- CHANGE OF LOOK: a colour field's swatch stands on the line its neighbours' text starts on.
+- `.kol-mobile-glass` (new): the see-through fill of a button over a picture. The rail from the foot has its corners and its motion here, and the status band its blur.
+
+## 0.314.0: 2026-12-29
+
+- BREAKING: `.is-near`, `--kol-rail-grab-x` and `--kol-rail-grab-y` draw nothing. `.kol-rail-grab--line` is an old name of `.kol-rail-grab`.
+- BREAKING: `--kol-phone-rail-w` is always 0px. It stays defined for apps that read it.
+- `.kol-dash-wall-nav` and `.kol-dash-wall-status` are deprecated: no part draws them.
+- CHANGE OF LOOK: one rule draws the resize grip on every rail and on the column browser's lines: 4 by 24, fixed at the middle, on hover, focus and drag, always on a touch screen.
+- `.kol-a4-sheet[data-grow]` (new): a sheet as tall as its content, never under one page.
+- The dashboard wall sizes itself to its height, so its rows no longer run into each other, and scrolls in a very low window.
+
 ## 0.313.0: 2026-12-29
 
 - BREAKING: the mobile styles also apply on a tablet held upright, `(max-width: 1100px) and (orientation: portrait)`. They stopped at 767.

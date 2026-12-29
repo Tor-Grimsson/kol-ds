@@ -46,6 +46,8 @@ export async function seriesFor(metric, period, unit, filters, weekStart) {
   return { buckets, values: stats.map((s) => (s ? m.of(s) : 0)) }
 }
 
+export const tilesOf = (variant) => (variant === 'colour' ? COLOUR_TILES : METRICS).filter((t) => t.label)
+
 export default function Stats(props) {
   return props.variant === 'colour' ? <ColourStats {...props} /> : <PlausibleStats {...props} />
 }

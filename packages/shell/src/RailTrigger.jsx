@@ -7,7 +7,7 @@ import { Button, IconLoader, Menu, floatSurfaceClass, floatMotion } from '@kolkr
  * RailTrigger: A corner button that opens the hidden rail. The rail's hidden state (float-everything W9 row 129, 2026-11-04): no rail space is reserved, one 44
  * float button at the page's corner, the breadcrumb beside it (`kol-app-hint`, oq-64), and a press opens the whole
  * nav as a Menu over the page (the title with its ×, then the rail's rows: a row with `sub`
- * opens its level in place). Escape and an outside press close it; a pick routes and closes. `AppShell railTrigger`
+ * opens its level in place). Escape and an outside press close it; a pick routes and closes. `AppClassic railTrigger`
  * draws it while the rail is hidden. The exploration's `Hidden navigation · Closed` + `Temporary navigation overlay`
  * (style-float--kol-ds-ui 9:15047 · 9:15071).
  *
@@ -22,7 +22,7 @@ import { Button, IconLoader, Menu, floatSurfaceClass, floatMotion } from '@kolkr
  * @param {boolean|Object} [motion=true]  the card's enter and leave and the button's states: `true` the `--kol-float-*` tokens ·
  *                                `false` none · `{ duration, ease }` per app (FloatActionStatesAndMotion, 2026-11-04)
  * @param {string}   className
- * @param {ElementType} iconComponent  icon renderer seam for the items' `icon` names (default kol-icons `IconLoader`), AppHub's
+ * @param {ElementType} iconComponent  icon renderer seam for the items' `icon` names (default kol-icons `IconLoader`), AppClassic's
  *                                seam and contract: it gets `{ name, size, className }`
  */
 export default function RailTrigger({ items = [], currentPath = '/', onNavigate, title, breadcrumb, surface = 'solid', onRestore, motion = true, className = '', iconComponent }) {

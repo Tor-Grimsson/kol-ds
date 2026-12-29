@@ -13,14 +13,14 @@ export const TREATMENTS = [
     slug: 'kit-continuous',
     kind: 'kit',
     mode: 'continuous',
-    label: 'Kit · Continuous',
+    label: 'Kit, Continuous',
     blurb: 'Every section on an A4-width sheet that grows to its content, one fit-to-length page per section. Also the editable-text SVG source.',
   },
   {
     slug: 'kit-a4',
     kind: 'kit',
     mode: 'a4',
-    label: 'Kit · A4',
+    label: 'Kit, A4',
     blurb: 'The employer PDF: every section paginated onto true A4 sheets with print margins.',
   },
   {

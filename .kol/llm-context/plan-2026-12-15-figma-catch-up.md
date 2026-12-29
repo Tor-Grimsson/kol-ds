@@ -10,14 +10,14 @@
 
 ### 1.1 — The gap, read only — ✅ built 2026-12-15
 - Diff every `--kol-*` value in kol-theme 0.288.0 against the library's variable collections, light and dark, both Styles.
-- Write the diff to `_local/tmp/264-figma-variable-diff/diff.md`, its rerun scripts in `scripts/` beside it; nothing in Figma changes.
+- Write the diff to `_local/retired/412-figma-work/264-figma-variable-diff/diff.md`, its rerun scripts in `scripts/` beside it; nothing in Figma changes.
 - **Acceptance:** the diff file exists and lists, per collection, the count of variables that match, differ, are missing in Figma and exist only in Figma.
 - Result: `kol-color` differs by 95 / 96 / 114 / 41 (Light, Dark, Kolbox light, Kolbox dark), with 399 missing and 160 only-in-Figma in every mode; typography 4 differ, base tokens 1 (`ctl/sm` 26 in Figma, 24 in code). 657 component-scoped vars and 13 formula variables could not be compared.
 
 ### 1.2 — Sync the differing values — ✅ built 2026-12-15
 - Set every variable in the 1.1 diff's differ rows to the code's value, in every mode of every collection.
 - **Acceptance:** a rerun of the 1.1 diff reports 0 differ.
-- Result: 222 mode values set (85 aliases, 137 literals), nothing created, renamed, removed or published. Rerun `_local/tmp/264-figma-variable-diff/diff-after-1.2.md`: 127 rows left, every one skipped on purpose and carried into 1.3. `ctl/sm` is now an alias to `ctl/24`. Accent is blue in the default Style, Kolbox light is black and white, and every master bound to these looks different until he publishes.
+- Result: 222 mode values set (85 aliases, 137 literals), nothing created, renamed, removed or published. Rerun `_local/retired/412-figma-work/264-figma-variable-diff/diff-after-1.2.md`: 127 rows left, every one skipped on purpose and carried into 1.3. `ctl/sm` is now an alias to `ctl/24`. Accent is blue in the default Style, Kolbox light is black and white, and every master bound to these looks different until he publishes.
 
 ### 1.3 — Make Figma's variables the code's — ✅ built 2026-12-15
 - Rename: a Figma variable that is a code setting under another name (`button/…` for `btn-…`, and the like) takes the code's name and value.
@@ -25,21 +25,21 @@
 - Stash: what is left in Figma with no code twin moves to `_stash`, nothing deleted.
 - Fonts: Narrow, Compact and Tight are TG Rot Variable at a fixed width in code, so their variables point at TG Rot Variable's matching width style in Figma. His part: TG Rot Mono uploaded to Figma, if it is not there; `font/mono` syncs after.
 - **Acceptance:** a rerun of the diff shows 0 renamed pairs left, the absolute ladders present, and 0 Figma variables outside `_stash` with no code twin.
-- Result: 12 renamed or given the code's name, 64 added (the four absolute ladders, 16 stops each), 278 moved to `_stash` (bindings kept; doubtful pairs listed in `_local/tmp/264-figma-variable-diff/renames-1.3.md`). Compact's styles now SemiExpanded (112.6, as the code), Narrow SemiCondensed (87.4), Tight Bold Condensed (64 needs the width axis on the layer). `font/mono` stays JetBrains Mono until TG Rot Mono is uploaded. Rerun `diff-after-1.3.md`: 0 / 64 of 64 / 0.
+- Result: 12 renamed or given the code's name, 64 added (the four absolute ladders, 16 stops each), 278 moved to `_stash` (bindings kept; doubtful pairs listed in `_local/retired/412-figma-work/264-figma-variable-diff/renames-1.3.md`). Compact's styles now SemiExpanded (112.6, as the code), Narrow SemiCondensed (87.4), Tight Bold Condensed (64 needs the width axis on the layer). `font/mono` stays JetBrains Mono until TG Rot Mono is uploaded. Rerun `diff-after-1.3.md`: 0 / 64 of 64 / 0.
 
 ## W2 — Masters
 
 ### 2.1 — Which masters changed — ✅ built 2026-12-15
 - List the components whose source or CSS changed between kol-component 0.409.0 / kol-theme 0.256.0 and 0.450.0 / 0.288.0, and match each to its library master.
 - **Acceptance:** a list in `_local/tmp/` with every changed component named and either a master node id or "no master".
-- Result: `_local/tmp/265-figma-changed-masters/list.md`. 305 changed, 152 with a master, 153 without; the biggest are CommandOverlay `2930:12204`, Button `8:32`, Dropdown `9:63`, SearchInput, Input, Menu and Textarea. Masters whose component left the code: ToolPalette, PanelsMenu, ReadingActions, Section, WorkspaceSwitcher, AssetRow, CoverTile, FoldedHead, LinkCard, NoteCard, PositionBlock. `font/mono` now TG Rot Mono Variable.
+- Result: `_local/retired/412-figma-work/265-figma-changed-masters/list.md`. 305 changed, 152 with a master, 153 without; the biggest are CommandOverlay `2930:12204`, Button `8:32`, Dropdown `9:63`, SearchInput, Input, Menu and Textarea. Masters whose component left the code: ToolPalette, PanelsMenu, ReadingActions, Section, WorkspaceSwitcher, AssetRow, CoverTile, FoldedHead, LinkCard, NoteCard, PositionBlock. `font/mono` now TG Rot Mono Variable.
 
 ### 2.1b — Retire the masters the code dropped — ✅ built 2026-12-15
 - The eleven masters above move to `_stash`, nothing deleted.
 - **Acceptance:** 0 of the eleven outside `_stash`.
 
 ### 2.2a — Masters off the stashed variables — ✅ built 2026-12-15
-- Result: 0 masters and 0 text styles bind `_stash/…` (278 before); variables the code has were added; the specimen and mode-switch variables came back out of `_stash` because masters use them. Log: `_local/tmp/265-figma-changed-masters/rebind-2.2a.md`. Left as is: the tone/border-w modes against the code's button borders; 48 serif text styles bind no family (the code has no serif token).
+- Result: 0 masters and 0 text styles bind `_stash/…` (278 before); variables the code has were added; the specimen and mode-switch variables came back out of `_stash` because masters use them. Log: `_local/retired/412-figma-work/265-figma-changed-masters/rebind-2.2a.md`. Left as is: the tone/border-w modes against the code's button borders; 48 serif text styles bind no family (the code has no serif token).
 - Every master still bound to a `_stash/…` variable from 1.3 is rebound to the code variable the master's part reads today; where Figma has no such variable, it is added with the code's values (as `ui/selected-ink` was).
 - **Acceptance:** 0 bindings to `_stash/…` variables on any master.
 
@@ -47,7 +47,7 @@
 - Result: every work row in progress-2.2.md is rebuilt from the code (0 left); PopoverPanel and PopoverLayer keep shadow/float until his menu-shadow ruling, MediaLibrary/tags moves to 2.3.
 - Re-measure each master from 2.1 against the live code and update it in place, keeping its key so instances follow. The Chassis parts, search, Menu, Dropdown and AccountMenu come first.
 - **Acceptance:** every master on the 2.1 list carries the code's heights, paddings and variable bindings, with 0 unbound fills or strokes.
-- Progress: `_local/tmp/265-figma-changed-masters/progress-2.2.md`, current after every run. Sorted 2026-12-15: 45 rows need nothing, 115 work (31 built, 84 left), 7 waited on the browse plan, which is now built. CommandOverlay is one form (the ungrouped one in `_trash`); MenuRow has its check-in-front form with Menu's 24 inset. 58 older MenuRow variants keep label text the `label` property does not drive: left as is, wiring it would change instances' text. Run 5: about 290 paints rebound to role variables, the Browse section built (BrowseControls, BrowseBar, BrowserTopBar), Folio's row and top bar instances moved onto them; about 50 work rows left. Open for him: the swapped Folio top bars' breadcrumb text is unchecked; the file has no menu-shadow effect style.
+- Progress: `_local/retired/412-figma-work/265-figma-changed-masters/progress-2.2.md`, current after every run. Sorted 2026-12-15: 45 rows need nothing, 115 work (31 built, 84 left), 7 waited on the browse plan, which is now built. CommandOverlay is one form (the ungrouped one in `_trash`); MenuRow has its check-in-front form with Menu's 24 inset. 58 older MenuRow variants keep label text the `label` property does not drive: left as is, wiring it would change instances' text. Run 5: about 290 paints rebound to role variables, the Browse section built (BrowseControls, BrowseBar, BrowserTopBar), Folio's row and top bar instances moved onto them; about 50 work rows left. Open for him: the swapped Folio top bars' breadcrumb text is unchecked; the file has no menu-shadow effect style.
 - Rulings: chevrons stay 12 (law 9) where the code draws 14 and 10. A variable or a form the code has and Figma lacks is built, MenuRow's check-in-front form with Menu's 24 label inset included. CommandOverlay's `grouped=false` goes to `_trash`, its instances moved to the grouped form: the code has no such form.
 - Order for the rest: first every row is sorted by reading, `nothing to change` or `work` with the values that differ; then the `work` rows are rebuilt. The masters plan-2026-12-15-browse-alignment changes (CatalogHome, CatalogSearch, CatalogLibrary, FolioShelf, FolioBrowser, FileTable, ContentCard, FolderCard) and AppLanding wait for that code.
 - The code's sm Textarea field spills out of its 24 box: a code bug, its own fix.

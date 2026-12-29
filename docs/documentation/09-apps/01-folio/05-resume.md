@@ -15,6 +15,7 @@ tags:
 related:
   - "[[INDEX|Folio]]"
   - "[[../../04-compositions/29-chassis|Chassis]]"
+  - "[[../../04-compositions/34-pages-on-screen|Pages on screen]]"
   - "[[01-library|Library]]"
   - "[[02-landing|Landing]]"
   - "[[03-reader|Reader]]"
@@ -37,9 +38,10 @@ The frame's own rules are on [[../../04-compositions/29-chassis|Chassis]].
 | Region | Here it holds |
 |---|---|
 | Switcher | Resume lit |
-| Left rail | Source and Library |
+| Left rail | Source, Library and Applications |
 | Top bar | the path |
-| Canvas | the source, the list of treatments, or one treatment with its options above |
+| Canvas | the source, the treatments as cards with their page, the applications with the layout of each, or one treatment on [[../../04-compositions/34-pages-on-screen|the page canvas]] |
+| Right rail | for one treatment or application: its options, Export and the zoom |
 
 ## Host
 
@@ -59,7 +61,7 @@ None of its own. ⌘K searches the library from here, as on every Folio screen.
 
 ## Mobile
 
-The page "Resume" with Source, Library and Applications as pills. The treatments and the applications are rows. A sheet is drawn whole, on the screen's width, and its options open in the rail.
+The page "Resume" with Source, Library and Applications as pills. The treatments are rows with their page, and an application's row names its layout. A sheet is drawn whole, on the screen's width, and Options opens them in a rail.
 
 ## States
 

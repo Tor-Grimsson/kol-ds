@@ -10,7 +10,7 @@
 
 ## W1 — Know where every file goes
 
-### 1.1 — The map — ✅ built 2026-12-25; 834 mapped, 49 renamed, 298 retired in code, 92 with no master, 1 name on two masters (`_local/tmp/504-code-connect-map/map.md`)
+### 1.1 — The map — ✅ built 2026-12-25; 834 mapped, 49 renamed, 298 retired in code, 92 with no master, 1 name on two masters (`_local/retired/412-figma-work/504-code-connect-map/map.md`)
 - A script reads each file's `// component=` and `// url=` lines and looks the master up by name in the rebuild (the 18 library pages; icons on the icon page). It writes one table: file, old node, new node, or the reason there is none.
 - Three kinds of file with no new node, each listed by name: the part is retired in code (VariantsControl, MenuFloat, AppFloatNav, TabsRow stacked, PageHeader, ActionButton, AppStudio and the six hub pages that are screens now); the part has a master under another name; the part has no master in the rebuild.
 - New parts with a master and no file, listed: PhoneNav, ZoomBar, HubLanding, CatalogFrame, SpecList and the Settings parts.
@@ -36,8 +36,8 @@
 
 ### 3.1 — Publish to the rebuild — ✅ built 2026-12-25; 885 files uploaded, 0 failed, after he switched the active library
 - `pnpm figma:connect`, once. Sent to Figma, so it waits for his word.
-- Run 2026-12-25: all 885 files parse, 0 uploaded. Figma answers "Another library is active for this Professional plan": the plan allows one Code Connect library and the old one holds it. He switches the active library to the rebuild in Figma's Code Connect settings (plan admin), then the command runs again. Log: `_local/tmp/504-code-connect-map/publish.log`.
-- On his word ("just disconnect the current library and conenct this one"): 1239 mappings unpublished from the old library (log `_local/tmp/504-code-connect-map/unpublish.log`). The publish to the rebuild is still refused with the same message: the active library is a setting in Figma, not the mappings. No command or API changes it, and the browser extension was not connected.
+- Run 2026-12-25: all 885 files parse, 0 uploaded. Figma answers "Another library is active for this Professional plan": the plan allows one Code Connect library and the old one holds it. He switches the active library to the rebuild in Figma's Code Connect settings (plan admin), then the command runs again. Log: `_local/trash/504-code-connect-map/publish.log`.
+- On his word ("just disconnect the current library and conenct this one"): 1239 mappings unpublished from the old library (log `_local/trash/504-code-connect-map/unpublish.log`). The publish to the rebuild is still refused with the same message: the active library is a setting in Figma, not the mappings. No command or API changes it, and the browser extension was not connected.
 - The 93 files with no master in the rebuild are in `figma/unmapped/`, outside the config, still on the old url.
 - **Acceptance:** the command ends with 0 failed files.
 

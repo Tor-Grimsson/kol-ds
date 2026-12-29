@@ -62,11 +62,11 @@ No gate reads the theme for what nothing uses: 39 files, about 18,800 lines (202
 - A script in `scripts/` lists every class and every `--kol-*` and `--ui-*` property defined in `packages/theme/*.css` that no file reads, across this repo and every repo in `~/dev/projects` (built `node_modules` and `_local` excluded), and every `data-theme-variant` selector whose Style nothing sets.
 - A class or property built from a template (`kol-icon-frame-${size}`, `--kol-size-${step}`) counts as read when its pattern matches.
 - **Acceptance:** the script runs in under a minute and writes its list to `_local/tmp/NNN-theme-scan/`; it finds the Minimal blocks (the known dead case) before W2 moves them.
-- BUILT: `scripts/scan-theme-unused.mjs`, 5 seconds over 9,644 files; run on the theme as it stood before W2 it names `data-theme-variant="minimal"`. Today: 620 hits, sorted in `_local/tmp/240-theme-scan/sorted.md`: 324 dead (nothing in any repo uses them), 157 aliases that drop on their date, 139 ladder steps nothing draws yet; outdated comments none (W6 took the theme to 17).
+- BUILT: `scripts/scan-theme-unused.mjs`, 5 seconds over 9,644 files; run on the theme as it stood before W2 it names `data-theme-variant="minimal"`. Today: 620 hits, sorted in `_local/retired/413-notes-and-plan-drafts/240-theme-scan/sorted.md`: 324 dead (nothing in any repo uses them), 157 aliases that drop on their date, 139 ladder steps nothing draws yet; outdated comments none (W6 took the theme to 17).
 
 ### 5.2 — The read — checked 2026-12-13
 - The first list (324 dead) was wrong for 49: Tailwind `@theme` scale tokens, tokens read as `bottom-(--x)` and tokens built as `--${token}-h`. The scan is corrected for all three.
-- Sorted in `_local/tmp/240-theme-scan/sorted.md`: 179 to retire (120 classes, 59 properties, nothing in any repo on the MBP uses them), 142 aliases that stay until their date, 146 ladder steps and utility state forms kept, 81 documented type roles kept (`.kol-md-*`, `.kol-reader-*`).
+- Sorted in `_local/retired/413-notes-and-plan-drafts/240-theme-scan/sorted.md`: 179 to retire (120 classes, 59 properties, nothing in any repo on the MBP uses them), 142 aliases that stay until their date, 146 ladder steps and utility state forms kept, 81 documented type roles kept (`.kol-md-*`, `.kol-reader-*`).
 - His answer to the proposal (retire the 179, keep the rest): *"ok"*. Not checked: repos that exist only on the iMac.
 
 ### 5.3 — Out, and the gate kept — moved to plan-2026-12-13-shadows-and-effects W0

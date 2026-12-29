@@ -1,3 +1,4 @@
+import { A4Page } from '@kolkrabbi/kol-component'
 import { useResume } from '../data.jsx'
 import { pick as f } from '../lib/i18n.js'
 import { yearLabel } from '../lib/resume.js'
@@ -26,8 +27,7 @@ export default function ResumeRail({ lang = 'en' }) {
 
   return (
     <>
-    <div className="flow-root min-h-screen bg-[#5b5b60] print:bg-transparent">
-    <main data-theme="light" className="select-text mx-auto my-8 flex w-[794px] max-w-full min-h-[1123px] bg-surface-primary border border-fg-08 print:m-0 print:w-full print:min-h-0 print:border-0">
+    <A4Page as="main" grow margin={0} data-theme="light" className="flex">
       <aside className="w-[288px] shrink-0 bg-surface-secondary border-r border-fg-12 px-8 py-12 flex flex-col gap-7">
         <div>
           <h1 className="kol-sans-heading-01 text-emphasis leading-none">{BIO.displayName}</h1>
@@ -119,8 +119,7 @@ export default function ResumeRail({ lang = 'en' }) {
           )}
         </ol>
       </section>
-    </main>
-    </div>
+    </A4Page>
     </>
   )
 }

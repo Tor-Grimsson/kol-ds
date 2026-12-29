@@ -9,6 +9,10 @@ const wikiForms = (text) => [...text.matchAll(FORM)].filter((m) => m[2].trim() |
   const [raw, bang, name, heading, label] = m
   return { type: bang ? 'embed' : 'link', name: name.trim(), heading: heading?.trim() || undefined, label: label?.trim() || undefined, raw, at: m.index }
 })
+/** formsText: A line of markdown with each wikilink as the words it is drawn with: its label, or the name it holds. */
+export const formsText = (text = '') => text.replace(FORM, (raw, bang, name, heading, label) => label?.trim() || raw.slice(bang.length + 2, -2))
+/** formTargets: A text with each wikilink handed to `draw(target, label)`, `[[page\\|label]]` in a table too. */
+export const formTargets = (text = '', draw) => text.replace(FORM, (raw, bang, name, heading, label) => (bang ? raw : draw(heading ? `${name.trim()}#${heading.trim()}` : name.trim(), label?.trim() || undefined)))
 const blockName = (lang, meta) => (lang === 'block' ? (meta ?? '').trim() : null)
 const addressOf = (form, resolve) => resolve({ name: form.name, heading: form.heading, embed: form.type === 'embed' }) || null
 

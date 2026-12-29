@@ -46,10 +46,11 @@ const defaultPrompt = (cwd) => `guest@host ${shown(cwd).split('/').pop() || '/'}
 /**
  * The KOL terminal: a real line reader in a window. Option+L opens it, takes focus and closes it. Escape ends what is
  * running, asked, searched or edited, then closes an app opened in it, and with none of those it closes the terminal. A rail opens at 380
- * at most, so the terminal is a centred window, never an edge rail (plan-2026-12-25-chess-second-pass 3.4).
+ * at most, so the terminal is a centred window unless the app asks for `slide-in`.
  *
  * @param {object} props
- * @param {'side'|'wide'|'full'|'overlay'|'inline'} [props.variant='side'] side a window 36rem wide, wide 64rem,
+ * @param {'side'|'wide'|'slide-in'|'full'|'overlay'|'inline'} [props.variant='side'] side a window 36rem wide, wide 64rem,
+ *   slide-in the same 36rem at the right edge, the screen's height, with a line at its left,
  *   full the whole screen, overlay the same chrome as a centred window placed by the host, inline the
  *   terminal as the body of a host's own window or tab (fills its box, no chrome of its own: W7.3)
  * @param {Object<string, function>} [props.programs] the host's commands, `(argv, io) => code`
@@ -170,7 +171,7 @@ export function TerminalRail({
     window.addEventListener(RUN_EVENT, runEv)
     return () => { window.removeEventListener('keydown', key); window.removeEventListener(OPEN_EVENT, ev); window.removeEventListener(RUN_EVENT, runEv) }
   }, [overlay])
-  const shape = overlay ? variant : full ? 'full' : app || variant === 'wide' ? 'wide' : 'side'
+  const shape = overlay ? variant : full ? 'full' : variant === 'slide-in' ? variant : app || variant === 'wide' ? 'wide' : 'side'
   useEffect(() => {
     if (overlay) return undefined
     const root = document.documentElement

@@ -81,7 +81,7 @@
 - A read-only script opens all 533 component pages in Default and Kolbox and checks each against the rules raised so far: mono set by hand (fonts not from a role), more than one instance stacked, "MISSING" placeholders, a one-value picker, a part with its own page, a subject part under Atoms or Molecules, its own `<button>` or line in place of the KOL part, 0 uses, an empty card.
 - It writes one row per page to `audit-2026-12-09-component-pages.md` beside this plan (page, uses, rules broken, keep or retire) and a contact sheet of every preview in both Styles to `_local/screenshots/`.
 - Acceptance: one row per page; contact sheet opened by him; his walk resumes only on what the rules missed.
-- Run 2026-12-09: 660 pages, rows in `audit-2026-12-09-component-pages.md`, sheets `_local/screenshots/112` to `122`. Keep 568, retire 81, check 11, after the retire candidates were rechecked for imports by any name (`audit-2026-12-09-retire-evidence.md`).
+- Run 2026-12-09: 660 pages, rows in `audit-2026-12-09-component-pages.md`, sheets `_local/trash/_media/screenshots/001-before-888/112` to `122`. Keep 568, retire 81, check 11, after the retire candidates were rechecked for imports by any name (`audit-2026-12-09-retire-evidence.md`).
 
 ### 0.2 — Keep or retire, by use (P35)
 - A component with app uses adopts the shared rules (type by role, KOL parts, one preview shape); one with 0 app uses and 0 KOL uses moves to `_local/retired/` with its page, on his yes per batch. This replaces the TALK in 5.4.

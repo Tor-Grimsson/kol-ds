@@ -119,7 +119,7 @@
 
 ### 6.2: The close
 
-- One look per the header. Pictures he is pointed to go to `_local/screenshots/` from 1007; working pictures to `_local/tmp/555-games-icons-dashes/`.
+- One look per the header. Pictures he is pointed to go to `_local/screenshots/` from 1007; working pictures to `_local/retired/406-repo-snapshot-2026-12-27/555-games-icons-dashes/`.
 
 **Acceptance:** `validate:render chess showcase` clean; the three phone tools 0.
 

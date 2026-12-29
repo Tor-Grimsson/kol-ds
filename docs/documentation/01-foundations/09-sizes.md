@@ -149,7 +149,19 @@ size in kolbox: the top rail (56), the tab windows (320), the Layer Effects wind
 | `--kol-glyph-adj-*` | 16 at every step | 16 at every step | a Button's glyph beside a label |
 | `--kol-ctl-px-*` | 10, 12, 14, 16 | 10, 12, 14, 16 | a Button's inset at the sides |
 
-**Phone density** (Unreleased, PhoneControlSizes, kol-fxr 2026-12-17): `data-density="phone"` on any container, beside the root's `comfortable`, sizes the controls inside it and the windows (`[role=dialog]`, `.kol-panel-shell`) opened while one is on the page: a control 44 (button, field, dropdown, icon button), a menu row 44 with an icon of 20 (kol-theme 0.305.0), a list row 48, type 16 / 20, a small label 13 / 16, a track tab 16 / 20, an icon 20, a chevron and a caret 16 (`--kol-chevron`, `--kol-chevron-glyph`, `--kol-dd-caret`, `--kol-btn-chevron`), a button's corner `--kol-phone-ctl-radius` (8, round only with `radius="full"`), a field's and a dropdown's corner 8 on `--kol-ui-field` with no line and 12 in, the label column 96 and wrapping. It sits in `kol-design-tokens.css` beside `comfortable`, with no `!important`. PhoneRail sets it on its head, tabs and body; PhonePage, PhoneRailPage, PhoneCatalog, PhoneTopBar and ChessPhoneSet set it on themselves. The shared text classes take the phone scale and its weights (450 and 600) under it; the tokens are on [[../10-products/02-chassis/04-phone|Chassis on mobile]]. `data-density="desk"` on a part inside takes it, and all it holds, out of the phone's sizes; kol-hardware's rack and module frames carry it on their own.
+**Mobile sizes** (`data-density="phone"`, Unreleased, 2026-12-29, his review P83 and P85, the agreed pictures `_local/screenshots/1101`, `1104`, `1109`, `1110` and `1113`). On any container, beside the root's `comfortable`, it sizes the controls inside and the windows (`[role=dialog]`, `.kol-panel-shell`) opened while one is on the page. The `size` a caller passes makes no difference there.
+
+| Control | Height | Inside | Text | Corner |
+|---|---|---|---|---|
+| Button, split button, dropdown, date | 32 | 12 at each side (14 at the start of a split), 6 from icon to word, icon 16 | 14 on 20 | full |
+| Icon button | 32 by 32 | icon 16 | | full |
+| Joined icons (`ButtonGroup variant="icons"`), joined toggles | 32, an icon's cell 36 wide | one fill, a line of 1 between two, the end icons 2 in | 14 on 20 | full at the ends |
+| Big button: `PhonePress`, a button in a stacked `ButtonGroup`, `className="w-full"` | 44 | 16 at each side, icon 20; 12 between two in a stack | 16 | full |
+| Tabs in a bar (`ToggleGroup`, a tabs track) | 40 | 4 round the picked one, which is 32; what is left over is shared evenly round each word | 14 on 20 | full |
+| Field, search, a dropdown under a form's own label (`LabeledControl size="md"`) | 44 | 16 at each side, 12 before an icon of 20, 8 to the word | 16 | full, a textarea 8 |
+| Field between two arrows (`Stepper`) | 32 | 12 at each side, a line of 1 at each arrow | 14 on 20 | full at the ends |
+
+A finger's press is 44 all the same: `::after` reaches past the drawn box, never over a neighbour in a joined row. A menu row is 44 with an icon of 20, a list row 48, a small label 13 on 16, a chevron and a caret 12, a label column 96 and wrapping. The rules are one block in `kol-design-tokens.css`, beside `comfortable`. `pnpm validate:mobile-size` fails an app that sets its own corner or height on one of these. A page with no `data-density` keeps the 44 buttons a touch screen had. PhoneRail sets it on its head, tabs and body; PhonePage, PhoneRailPage, PhoneCatalog, PhoneTopBar and ChessPhoneSet set it on themselves. The shared text classes take the phone scale and its weights (450 and 600) under it; the tokens are on [[../10-products/02-chassis/04-phone|Chassis on mobile]]. `data-density="desk"` on a part inside takes it, and all it holds, out of the phone's sizes; kol-hardware's rack and module frames carry it on their own.
 
 `--kol-ctl-*` stays the fixed ladder for everything else, the same in both skins. The one named exception is Tag: Kolbox's is fxr's control-height chip and Default's a four-size pill, so its box stays the skin's.
 

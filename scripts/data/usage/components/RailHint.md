@@ -29,9 +29,8 @@ import { RailHint } from '@kolkrabbi/kol-component'
 From `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx`:
 
 ```jsx
-<RailHint>Nothing moves yet. Open Animate in Properties and key a parameter at two places on the timeline.</RailHint>
-        : <TimelineDock className="!border-0 !bg-transparent !px-0" tracks={tracks} t={t} onSeek={setT}
-            onChange={(id, keys) => setMotion((m) => ({ ...m, tracks: m.tracks.map((x) => (x.id === id ? { ...x, keys } : x)) }))} />
+<RailHint docked>Nothing moves yet. Open Animate in Properties and key a parameter at two places on the timeline.</RailHint></div>
+    : <TimelineDock tracks={tracks} t={t} onSeek={setT} onChange={(id, keys) => setMotion((m) => ({ ...m, tracks: m.tracks.map((x) => (x.id === id ? { ...x, keys } : x)) }))} />
 ```
 
 From `kol-fxr/src/editor/shell/properties/Effects.jsx`:

@@ -3,7 +3,7 @@ title: Rail and overlay
 type: reference
 status: active
 created: 2026-10-17
-updated: 2026-11-04
+updated: 2026-12-29
 description: Two words for edge and overlay surfaces
 aliases:
   - rail
@@ -39,11 +39,11 @@ pushing it is a prop (`mode`), not a third word. `SettingsPanel`'s two presentat
 `useDragResize` resizes a rail from any edge: `side` `left`, `right`, `top`, `bottom`, the size in
 `--<token>-w` (sides) or `--<token>-h` (top and bottom). On a top or bottom Rail the grab pill wakes on the y axis and travels along x (0.338.1).
 
-**The rail keys** (RailShortcutsAllFrames, 2026-11-04) are one rule in every frame that draws a nav rail, `AppShell` and `SiteLayout`, each through kol-component's `useRailKeys` with its own state:
+**The rail keys** (RailShortcutsAllFrames, 2026-11-04) are one rule in every frame that draws a nav rail, `AppClassic` and `SiteLayout`, each through kol-component's `useRailKeys` with its own state:
 
 | Key | Does |
 |---|---|
 | `\` | expands ↔ collapses the rail (the app rail's grab toggle, the site rail's `kol-sidenav` state, the float rail's 280 ↔ 72) |
 | `⇧\` | hides ↔ shows it; showing returns it as it was (the site rail's hide is kept as `kol-sidenav-hidden`) |
 
-Ignored while typing and with ⌘ / ⌃ / ⌥ held. One prop on all three: `railKeys={false}` turns them off, `railKeys={{ collapse, hide }}` rebinds (`'\\'`, `'shift+\\'`). `AppShell railToggleKey` is the old alias for `hide`. The Hub lists both in its keymap as **Rail** (`railShortcuts`).
+Ignored while typing and with ⌘ / ⌃ / ⌥ held. One prop on all three: `railKeys={false}` turns them off, `railKeys={{ collapse, hide }}` rebinds (`'\\'`, `'shift+\\'`). `AppClassic railToggleKey` is the old alias for `hide`. The Hub lists both in its keymap as **Rail** (`railShortcuts`).

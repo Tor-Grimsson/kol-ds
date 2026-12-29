@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { Button, Input, ModalDialog, useMobile } from '@kolkrabbi/kol-component'
-import { PhoneWindowRail } from './PhoneScreen.jsx'
+import { Button, Input, ModalDialog, PhoneWindowRail, useMobile } from '@kolkrabbi/kol-component'
 
 /* taxonomy-ok: organism, a ModalDialog holding Inputs, a Link and the footer Buttons */
 /**

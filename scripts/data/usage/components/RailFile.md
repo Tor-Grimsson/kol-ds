@@ -4,8 +4,8 @@
 - **Category:** organisms
 - **Family:** Editor
 - **Tags:** `family/editor` `used-by/kol-chess` `used-by/kol-fxr` `used-by/kol-monitor`
-- **Real-world usages found:** 5 across 5 files in 3 apps
-- **Weighted inbound:** 15★ across 5 edges: 5×3★
+- **Real-world usages found:** 5 across 4 files in 3 apps
+- **Weighted inbound:** 12★ across 4 edges: 4×3★
 - **Used in:** kol-chess, kol-fxr, kol-monitor
 
 ## Who depends on this
@@ -14,11 +14,10 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
+| 3 | 2 | `kol-monitor/src/pages/files.jsx` |
 | 3 | 1 | `kol-chess/src/screens/Games.jsx` |
 | 3 | 1 | `kol-fxr/src/editor/pages/Home.jsx` |
 | 3 | 1 | `kol-fxr/src/editor/pages/Library.jsx` |
-| 3 | 1 | `kol-monitor/src/pages/HomePage.jsx` |
-| 3 | 1 | `kol-monitor/src/pages/LibraryPage.jsx` |
 
 ## Import
 
@@ -42,12 +41,6 @@ From `kol-chess/src/screens/Games.jsx`:
                 { label: 'Result', value: RESULT_LABEL[railGame
 ```
 
-From `kol-monitor/src/pages/HomePage.jsx`:
-
-```jsx
-<RailFile key={open.id} file={{ id: open.id, name: open.name, tags: open.tags, note: open.note, details: open.details, images: open.images, cover: open.cover, back: open.back }} onClose={() =>
-```
-
 From `kol-fxr/src/editor/pages/Home.jsx`:
 
 ```jsx
@@ -65,12 +58,22 @@ From `kol-fxr/src/editor/pages/Home.jsx`:
         />
 ```
 
-From `kol-monitor/src/pages/LibraryPage.jsx`:
+From `kol-monitor/src/pages/files.jsx`:
+
+```jsx
+<RailFile key={open.id} file={{ id: open.id, name: open.name, tags: open.tags, note: open.note, details: open.details, images: open.images, cover: open.cover, back: open.back }} onClose={() => setFileId(null)}
+      onImages={(images) => home.onImages(open, images)} onCover={(src) => home.onCover(open, src)} onBack={(src) => home.onBack(open, src)}
+      onRename={(name) => home.onRename(open, name)} onTags={(tags) => home.onTags(open, tags)} onNote={(text) => home.onNote(open, text)}
+      onDownload={() => home.onDownload(open)} onDuplicate={() => home.onDuplicate(open)}
+      onRemove={() => remove(open, () => setFileId(null))} />
+```
+
+From `kol-monitor/src/pages/files.jsx`:
 
 ```jsx
 <RailFile key={open.id} file={{ id: open.id, name: open.name, tags: open.tags, note: open.note, details: open.details, ...(open.images ? { images: open.images, cover: open.cover, back: open.back } : null) }} onClose={() => setFileId(null)}
-          onRename={verbs.verbs.rename} onTags={verbs.onTags} onNote={verbs.onNote}
-          {...(open.images ? { onImages: verbs.onImages, onCover: verbs.onCover, onBack: verbs.onBack } : null)}
-          onDownload={verbs.download} onDuplicate={verbs.verbs.duplicate}
-          onRemove={async () => { if (!(await modal.confirm(`Delete "${open.name}"?`))) return false; verbs.verbs.remove(); setFileId(null); return true }} />
+      onRename={verbs.verbs.rename} onTags={verbs.onTags} onNote={verbs.onNote}
+      {...(open.images ? { onImages: verbs.onImages, onCover: verbs.onCover, onBack: verbs.onBack } : null)}
+      onDownload={verbs.download} onDuplicate={verbs.verbs.duplicate}
+      onRemove={() => remove(open, () => setFileId(null))} />
 ```

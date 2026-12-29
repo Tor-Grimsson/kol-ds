@@ -11,6 +11,7 @@ tags:
 related:
   - "[[../INDEX|Apps]]"
   - "[[01-pulse|Pulse app]]"
+  - "[[../09-vcap/INDEX|vcap page]]"
   - "[[../../10-products/07-pulse/INDEX|Pulse product]]"
 ---
 

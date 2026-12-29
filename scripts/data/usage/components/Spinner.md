@@ -7,7 +7,7 @@
 - **Real-world usages found:** 3 across 3 files in 1 apps
 - **Weighted inbound:** 9★ across 3 edges: 3×3★
 - **Used in:** kol-website
-- **Drawn by:** Button, which reach kol-branding, kol-chess, kol-foundry, kol-fxr, kol-hq, kol-mirror, kol-monitor
+- **Drawn by:** Button, which reach kol-branding, kol-chess, kol-chrome-vcap, kol-foundry, kol-fxr, kol-hq, kol-mirror, kol-monitor
 
 ## Who depends on this
 

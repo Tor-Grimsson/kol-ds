@@ -2,31 +2,140 @@
  "generated": "2026-12-29",
  "snapshot": null,
  "counts": {
-  "parts": 616,
-  "names": 613,
-  "reExports": 7,
-  "helpers": 554,
-  "icons": 966,
+  "parts": 630,
+  "names": 627,
+  "reExports": 11,
+  "helpers": 563,
+  "icons": 980,
   "masters": 354,
   "iconMasters": 890,
   "gaps": {
    "noMaster": 0,
-   "neither": 317,
+   "neither": 331,
    "noFile": 0,
    "noCode": 1,
-   "iconNoMaster": 0,
+   "iconNoMaster": 14,
    "iconNoFile": 0,
    "iconNoCode": 0
   },
-  "unused": 72,
+  "unused": 76,
   "verdicts": {
-   "keep": 297,
+   "keep": 296,
    "merge": 0,
    "retire": 0,
-   "no-drawing": 319
+   "no-drawing": 334
   }
  },
  "parts": [
+  {
+   "id": "A4Canvas",
+   "name": "A4Canvas",
+   "package": "component",
+   "tier": "organisms",
+   "family": "Print",
+   "kind": "component",
+   "source": "packages/component/src/organisms/A4Canvas.jsx",
+   "sharesFile": [],
+   "master": null,
+   "file": null,
+   "users": {
+    "packages": 2,
+    "apps": 0,
+    "showcase": 0,
+    "outside": 0,
+    "fxr": 0,
+    "website": 0,
+    "atlas": 0,
+    "hq": 0,
+    "mirror": 0,
+    "monitor": 0,
+    "branding": 0
+   },
+   "usedBy": {
+    "sameFile": [],
+    "packages": [
+     "packages/folio/src/resume/components/ResumeFrame.jsx",
+     "packages/print/src/PrintStudio.jsx"
+    ],
+    "apps": [],
+    "showcase": [],
+    "outside": {}
+   },
+   "lines": 113,
+   "props": 1,
+   "propNames": [
+    "className"
+   ],
+   "closest": [],
+   "verdict": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+   }
+  },
+  {
+   "id": "A4Page",
+   "name": "A4Page",
+   "package": "component",
+   "tier": "atoms",
+   "family": "Print",
+   "kind": "component",
+   "source": "packages/component/src/atoms/A4Page.jsx",
+   "sharesFile": [],
+   "master": null,
+   "file": null,
+   "users": {
+    "packages": 9,
+    "apps": 0,
+    "showcase": 0,
+    "outside": 0,
+    "fxr": 0,
+    "website": 0,
+    "atlas": 0,
+    "hq": 0,
+    "mirror": 0,
+    "monitor": 0,
+    "branding": 0
+   },
+   "usedBy": {
+    "sameFile": [],
+    "packages": [
+     "packages/component/src/molecules/PdfPage.jsx",
+     "packages/component/src/organisms/A4Pages.jsx",
+     "packages/folio/src/ResumeKit.jsx",
+     "packages/folio/src/Rich.jsx",
+     "packages/folio/src/resume/pages/KitPreview.jsx",
+     "packages/folio/src/resume/pages/ResumeGrid.jsx",
+     "packages/folio/src/resume/pages/ResumeMarginalia.jsx",
+     "packages/folio/src/resume/pages/ResumeRail.jsx",
+     "packages/print/src/PrintSheet.jsx"
+    ],
+    "apps": [],
+    "showcase": [],
+    "outside": {}
+   },
+   "lines": 29,
+   "props": 8,
+   "propNames": [
+    "as",
+    "label",
+    "margin",
+    "grow",
+    "paper",
+    "className",
+    "style",
+    "children"
+   ],
+   "closest": [
+    {
+     "name": "Text",
+     "share": 21
+    }
+   ],
+   "verdict": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+   }
+  },
   {
    "id": "A4Pages",
    "name": "A4Pages",
@@ -424,11 +533,11 @@
     "packages": 0,
     "apps": 0,
     "showcase": 1,
-    "outside": 0,
+    "outside": 1,
     "fxr": 0,
     "website": 0,
     "atlas": 0,
-    "hq": 0,
+    "hq": 1,
     "mirror": 0,
     "monitor": 0,
     "branding": 0
@@ -440,7 +549,11 @@
     "showcase": [
      "apps/showcase/src/examples/questionnaire/basic.jsx"
     ],
-    "outside": {}
+    "outside": {
+     "hq": [
+      "apps/folio-hq/src/dashboard/Dashboard.jsx"
+     ]
+    }
    },
    "lines": 28,
    "props": 7,
@@ -687,19 +800,85 @@
    }
   },
   {
+   "id": "AppClassic",
+   "name": "AppClassic",
+   "package": "shell",
+   "tier": "",
+   "family": "Core",
+   "kind": "page",
+   "source": "packages/shell/src/AppClassic.jsx",
+   "sharesFile": [],
+   "master": {
+    "name": "AppShell",
+    "node": "51:64708",
+    "page": "Layouts",
+    "published": true,
+    "others": 0
+   },
+   "file": {
+    "path": "figma/AppClassic.figma.js",
+    "linked": true
+   },
+   "users": {
+    "packages": 3,
+    "apps": 6,
+    "showcase": 3,
+    "outside": 0,
+    "fxr": 0,
+    "website": 0,
+    "atlas": 0,
+    "hq": 0,
+    "mirror": 0,
+    "monitor": 0,
+    "branding": 0
+   },
+   "usedBy": {
+    "sameFile": [],
+    "packages": [
+     "packages/shell/src/AppHub.jsx",
+     "packages/shell/src/AppShell.jsx",
+     "packages/shell/src/AppStudio.jsx"
+    ],
+    "apps": [
+     "apps/layouts/src/App.jsx",
+     "apps/layouts/src/media/App.jsx",
+     "apps/layouts/src/notes/App.jsx",
+     "apps/layouts/src/rails/App.jsx",
+     "apps/layouts/src/studio/App.jsx",
+     "apps/layouts/src/tools/growth/App.jsx"
+    ],
+    "showcase": [
+     "apps/showcase/src/blocks/layouts/sidebar-to-icons.jsx",
+     "apps/showcase/src/blocks/layouts/sidebar-with-a-file-tree.jsx",
+     "apps/showcase/src/blocks/layouts/sidebar-with-sections.jsx"
+    ],
+    "outside": {}
+   },
+   "lines": 24,
+   "props": 1,
+   "propNames": [
+    "step"
+   ],
+   "closest": [],
+   "verdict": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+   }
+  },
+  {
    "id": "AppHub",
    "name": "AppHub",
    "package": "shell",
    "tier": "",
    "family": "Website",
-   "kind": "component",
+   "kind": "alias",
    "source": "packages/shell/src/AppHub.jsx",
    "sharesFile": [],
    "master": null,
    "file": null,
    "users": {
-    "packages": 1,
-    "apps": 4,
+    "packages": 0,
+    "apps": 0,
     "showcase": 0,
     "outside": 4,
     "fxr": 0,
@@ -712,15 +891,8 @@
    },
    "usedBy": {
     "sameFile": [],
-    "packages": [
-     "packages/shell/src/AppStudio.jsx"
-    ],
-    "apps": [
-     "apps/layouts/src/media/App.jsx",
-     "apps/layouts/src/notes/App.jsx",
-     "apps/layouts/src/rails/App.jsx",
-     "apps/layouts/src/tools/growth/App.jsx"
-    ],
+    "packages": [],
+    "apps": [],
     "showcase": [],
     "outside": {
      "branding": [
@@ -731,44 +903,22 @@
      ]
     }
    },
-   "lines": 431,
-   "props": 25,
-   "propNames": [
-    "app",
-    "defaultTheme",
-    "items",
-    "groups",
-    "account",
-    "defaultOpen",
-    "currentPath",
-    "onNavigate",
-    "iconComponent",
-    "home",
-    "walkthrough",
-    "settings",
-    "dev",
-    "media",
-    "signIn",
-    "shortcuts",
-    "themeToggle",
-    "settingsPath",
-    "homePath",
-    "shortcutsKey",
-    "shortcutsRailKey",
-    "masthead",
-    "shell",
-    "phoneNav",
-    "children"
-   ],
+   "lines": 11,
+   "props": 0,
+   "propNames": [],
    "closest": [
     {
+     "name": "AppShell",
+     "share": 100
+    },
+    {
      "name": "AppStudio",
-     "share": 46
+     "share": 100
     }
    ],
    "verdict": {
     "verdict": "no-drawing",
-    "reason": "Whole screens and frames of an app"
+    "reason": "The old name of AppClassic"
    }
   },
   {
@@ -872,24 +1022,15 @@
    "package": "shell",
    "tier": "",
    "family": "Core",
-   "kind": "page",
+   "kind": "alias",
    "source": "packages/shell/src/AppShell.jsx",
    "sharesFile": [],
-   "master": {
-    "name": "AppShell",
-    "node": "51:64708",
-    "page": "Layouts",
-    "published": true,
-    "others": 0
-   },
-   "file": {
-    "path": "figma/AppShell.figma.js",
-    "linked": true
-   },
+   "master": null,
+   "file": null,
    "users": {
-    "packages": 1,
-    "apps": 1,
-    "showcase": 3,
+    "packages": 0,
+    "apps": 0,
+    "showcase": 0,
     "outside": 2,
     "fxr": 0,
     "website": 0,
@@ -901,17 +1042,9 @@
    },
    "usedBy": {
     "sameFile": [],
-    "packages": [
-     "packages/shell/src/AppHub.jsx"
-    ],
-    "apps": [
-     "apps/layouts/src/App.jsx"
-    ],
-    "showcase": [
-     "apps/showcase/src/blocks/layouts/sidebar-to-icons.jsx",
-     "apps/showcase/src/blocks/layouts/sidebar-with-a-file-tree.jsx",
-     "apps/showcase/src/blocks/layouts/sidebar-with-sections.jsx"
-    ],
+    "packages": [],
+    "apps": [],
+    "showcase": [],
     "outside": {
      "branding": [
       "apps/brand/src/document/App.jsx",
@@ -919,44 +1052,22 @@
      ]
     }
    },
-   "lines": 353,
-   "props": 31,
-   "propNames": [
-    "items",
-    "groups",
-    "bottomItems",
-    "account",
-    "defaultOpen",
-    "logomark",
-    "currentPath",
-    "onNavigate",
-    "iconComponent",
-    "railComponent",
-    "railFade",
-    "rail",
-    "railSections",
-    "railKeys",
-    "railToggleKey",
-    "railHidden",
-    "railTrigger",
-    "touch",
-    "appName",
-    "pageWash",
-    "navKeys",
-    "settingsPath",
-    "settingsKey",
-    "drawerBelow",
-    "drawerOpenOn",
-    "barItems",
-    "barActions",
-    "phoneNav",
-    "barHiddenOn",
-    "masthead",
-    "children"
+   "lines": 11,
+   "props": 0,
+   "propNames": [],
+   "closest": [
+    {
+     "name": "AppHub",
+     "share": 100
+    },
+    {
+     "name": "AppStudio",
+     "share": 100
+    }
    ],
-   "closest": [],
    "verdict": {
-    "verdict": "keep"
+    "verdict": "no-drawing",
+    "reason": "The old name of AppClassic"
    }
   },
   {
@@ -965,14 +1076,14 @@
    "package": "shell",
    "tier": "",
    "family": "Core",
-   "kind": "component",
+   "kind": "alias",
    "source": "packages/shell/src/AppStudio.jsx",
    "sharesFile": [],
    "master": null,
    "file": null,
    "users": {
     "packages": 0,
-    "apps": 1,
+    "apps": 0,
     "showcase": 0,
     "outside": 1,
     "fxr": 0,
@@ -986,9 +1097,7 @@
    "usedBy": {
     "sameFile": [],
     "packages": [],
-    "apps": [
-     "apps/layouts/src/studio/App.jsx"
-    ],
+    "apps": [],
     "showcase": [],
     "outside": {
      "mirror": [
@@ -996,39 +1105,22 @@
      ]
     }
    },
-   "lines": 130,
-   "props": 20,
-   "propNames": [
-    "app",
-    "currentPath",
-    "onNavigate",
-    "iconComponent",
-    "home",
-    "library",
-    "create",
-    "use",
-    "pages",
-    "settings",
-    "media",
-    "signIn",
-    "dev",
-    "phoneNav",
-    "walkthrough",
-    "shortcuts",
-    "themeToggle",
-    "shortcutsKey",
-    "masthead",
-    "shell"
-   ],
+   "lines": 11,
+   "props": 0,
+   "propNames": [],
    "closest": [
     {
+     "name": "AppShell",
+     "share": 100
+    },
+    {
      "name": "AppHub",
-     "share": 46
+     "share": 100
     }
    ],
    "verdict": {
     "verdict": "no-drawing",
-    "reason": "Whole screens and frames of an app"
+    "reason": "The old name of AppClassic"
    }
   },
   {
@@ -1340,9 +1432,9 @@
    "users": {
     "packages": 9,
     "apps": 0,
-    "showcase": 2,
-    "outside": 2,
-    "fxr": 1,
+    "showcase": 3,
+    "outside": 1,
+    "fxr": 0,
     "website": 1,
     "atlas": 0,
     "hq": 0,
@@ -1361,19 +1453,17 @@
      "packages/component/src/molecules/ModalHeader.jsx",
      "packages/component/src/organisms/HomeRail.jsx",
      "packages/folio/src/Browser.jsx",
-     "packages/shell/src/AppHub.jsx",
-     "packages/shell/src/PhoneScreens.jsx",
+     "packages/shell/src/ClassicPages.jsx",
+     "packages/shell/src/MobileHome.jsx",
      "packages/shell/src/SettingsAccount.jsx"
     ],
     "apps": [],
     "showcase": [
+     "apps/showcase/src/blocks/layouts/mobile-views.jsx",
      "apps/showcase/src/examples/item/avatar.jsx",
      "apps/showcase/src/examples/menu-select/avatar.jsx"
     ],
     "outside": {
-     "fxr": [
-      "src/editor/mobile/screens/HomePhone.jsx"
-     ],
      "website": [
       "apps/web/src/components/content/AuthorLine.jsx"
      ]
@@ -1893,7 +1983,7 @@
     "linked": true
    },
    "users": {
-    "packages": 3,
+    "packages": 4,
     "apps": 0,
     "showcase": 0,
     "outside": 2,
@@ -1910,7 +2000,8 @@
     "packages": [
      "packages/component/src/organisms/Files.jsx",
      "packages/component/src/organisms/MediaLibraryPages.jsx",
-     "packages/shell/src/BrowserTopBar.jsx"
+     "packages/shell/src/BrowserTopBar.jsx",
+     "packages/shell/src/DocsSite.jsx"
     ],
     "apps": [],
     "showcase": [],
@@ -2050,7 +2141,12 @@
     "view",
     "onView"
    ],
-   "closest": [],
+   "closest": [
+    {
+     "name": "MobileTools",
+     "share": 22
+    }
+   ],
    "verdict": {
     "verdict": "keep"
    }
@@ -2139,16 +2235,16 @@
     "linked": true
    },
    "users": {
-    "packages": 173,
+    "packages": 178,
     "apps": 13,
-    "showcase": 80,
-    "outside": 125,
+    "showcase": 84,
+    "outside": 126,
     "fxr": 48,
     "website": 51,
     "atlas": 2,
     "hq": 1,
     "mirror": 5,
-    "monitor": 4,
+    "monitor": 5,
     "branding": 14
    },
    "usedBy": {
@@ -2216,6 +2312,7 @@
      "packages/component/src/organisms/PaletteGenerator.jsx",
      "packages/component/src/organisms/PatchTable.jsx",
      "packages/component/src/organisms/PathNodeOverlay.jsx",
+     "packages/component/src/organisms/PhoneWindowRail.jsx",
      "packages/component/src/organisms/PickerColor.jsx",
      "packages/component/src/organisms/PickerFill.jsx",
      "packages/component/src/organisms/PopoverEffect.jsx",
@@ -2248,7 +2345,6 @@
      "packages/component/src/organisms/WindowExport.jsx",
      "packages/component/src/organisms/WindowExportFrame.jsx",
      "packages/component/src/organisms/WindowFile.jsx",
-     "packages/component/src/organisms/WindowFrame.jsx",
      "packages/component/src/organisms/WindowGenerator.jsx",
      "packages/component/src/organisms/WindowLayerEffects.jsx",
      "packages/component/src/organisms/WindowNavigator.jsx",
@@ -2283,6 +2379,7 @@
      "packages/folio/src/WriterPhone.jsx",
      "packages/folio/src/resume/components/ExportButtons.jsx",
      "packages/folio/src/resume/components/KitOptions.jsx",
+     "packages/folio/src/resume/components/ResumeFrame.jsx",
      "packages/folio/src/resume/pages/ResumeLibrary.jsx",
      "packages/framework/src/SiteLayout.jsx",
      "packages/hardware/src/frames/RackSlotArrows.jsx",
@@ -2296,12 +2393,12 @@
      "packages/print/src/PrintStudio.jsx",
      "packages/shell/src/AccountForm.jsx",
      "packages/shell/src/AppLanding.jsx",
-     "packages/shell/src/AppShell.jsx",
      "packages/shell/src/BrowserTopBar.jsx",
      "packages/shell/src/CatalogFile.jsx",
      "packages/shell/src/CatalogLibrary.jsx",
      "packages/shell/src/CatalogPage.jsx",
      "packages/shell/src/CatalogSearch.jsx",
+     "packages/shell/src/ClassicFrame.jsx",
      "packages/shell/src/DeckScreenChrome.jsx",
      "packages/shell/src/DocsArticle.jsx",
      "packages/shell/src/DocsSite.jsx",
@@ -2310,11 +2407,15 @@
      "packages/shell/src/HomeSections.jsx",
      "packages/shell/src/HubHome.jsx",
      "packages/shell/src/HubSettingsRail.jsx",
+     "packages/shell/src/MobileBrowse.jsx",
+     "packages/shell/src/MobileFileList.jsx",
+     "packages/shell/src/MobileFilterPress.jsx",
      "packages/shell/src/MobileScreen.jsx",
+     "packages/shell/src/MobileStart.jsx",
      "packages/shell/src/PhoneCatalog.jsx",
      "packages/shell/src/PhonePage.jsx",
      "packages/shell/src/PhoneScreen.jsx",
-     "packages/shell/src/PhoneScreens.jsx",
+     "packages/shell/src/PhoneTopBar.jsx",
      "packages/shell/src/RailTrigger.jsx",
      "packages/shell/src/RightRail.jsx",
      "packages/shell/src/SettingsAccount.jsx",
@@ -2349,7 +2450,9 @@
      "apps/showcase/src/Shell.jsx",
      "apps/showcase/src/StatesPage.jsx",
      "apps/showcase/src/blocks/BlockPage.jsx",
+     "apps/showcase/src/blocks/BlockViewer.jsx",
      "apps/showcase/src/blocks/layouts/chassis.jsx",
+     "apps/showcase/src/blocks/layouts/mobile-views.jsx",
      "apps/showcase/src/blocks/layouts/terminal.jsx",
      "apps/showcase/src/examples/alert/action.jsx",
      "apps/showcase/src/examples/alert-dialog/basic.jsx",
@@ -2379,6 +2482,8 @@
      "apps/showcase/src/examples/item/basic.jsx",
      "apps/showcase/src/examples/labeled-control/form.jsx",
      "apps/showcase/src/examples/media/quick-look-files.jsx",
+     "apps/showcase/src/examples/mobile-home/mobile-browse-numbers.jsx",
+     "apps/showcase/src/examples/mobile-home/mobile-work.jsx",
      "apps/showcase/src/examples/modal-shell/basic.jsx",
      "apps/showcase/src/examples/modal-shell/fullscreen-overlay.jsx",
      "apps/showcase/src/examples/modal-shell/in-place.jsx",
@@ -2441,14 +2546,14 @@
       "src/editor/labs/PictureRow.jsx",
       "src/editor/labs/Rolls.jsx",
       "src/editor/library/FilesDialog.jsx",
+      "src/editor/mobile/screens/ScreenHome.jsx",
       "src/editor/modes/pattern/RuleRow.jsx",
       "src/editor/pages/Editor.jsx",
       "src/editor/pages/Home.jsx",
       "src/editor/pages/Labs.jsx",
       "src/editor/pages/Morph.jsx",
-      "src/editor/pages/Randomiser.jsx",
-      "src/editor/phone/PhoneParts.jsx",
       "src/editor/play/WindowPreview.jsx",
+      "src/editor/randomiser/WorkRandomiser.jsx",
       "src/editor/shell/Properties.jsx",
       "src/editor/shell/export/WindowClip.jsx",
       "src/editor/shell/properties/Canvas.jsx",
@@ -2534,7 +2639,7 @@
       "apps/workspace/src/components/Shell.jsx"
      ],
      "hq": [
-      "apps/rec-dash/src/App.jsx"
+      "apps/folio-hq/src/dashboard/Dashboard.jsx"
      ],
      "mirror": [
       "src/components/hall-of-mirrors/PatchTableOverlay.jsx",
@@ -2547,6 +2652,7 @@
       "src/field/FieldViewport.jsx",
       "src/pages/CreatePage.jsx",
       "src/pages/HomePage.jsx",
+      "src/pages/SettingsPage.jsx",
       "src/pages/StagePage.jsx"
      ],
      "branding": [
@@ -2619,8 +2725,8 @@
     "packages": 38,
     "apps": 1,
     "showcase": 1,
-    "outside": 9,
-    "fxr": 4,
+    "outside": 10,
+    "fxr": 5,
     "website": 5,
     "atlas": 0,
     "hq": 0,
@@ -2658,8 +2764,8 @@
      "packages/component/src/molecules/ZoomBar.jsx",
      "packages/component/src/organisms/MediaLibraryPages.jsx",
      "packages/component/src/organisms/PickerFill.jsx",
+     "packages/component/src/organisms/schedule/ScheduleHours.jsx",
      "packages/component/src/organisms/schedule/ScheduleMonth.jsx",
-     "packages/component/src/organisms/schedule/ScheduleWeek.jsx",
      "packages/dashboards/src/cards/Card.jsx",
      "packages/dashboards/src/cards/DetailsOverlay.jsx",
      "packages/dashboards/src/cards/RankedList.jsx",
@@ -2679,6 +2785,7 @@
     "outside": {
      "fxr": [
       "src/editor/pages/Home.jsx",
+      "src/editor/randomiser/WorkRandomiser.jsx",
       "src/editor/ui/KeepStrip.jsx",
       "src/editor/ui/LeftRail.jsx",
       "src/typelab/GenerateLetter.jsx"
@@ -2848,11 +2955,11 @@
     "linked": true
    },
    "users": {
-    "packages": 11,
+    "packages": 12,
     "apps": 1,
     "showcase": 2,
-    "outside": 19,
-    "fxr": 11,
+    "outside": 20,
+    "fxr": 12,
     "website": 4,
     "atlas": 0,
     "hq": 0,
@@ -2873,6 +2980,7 @@
      "packages/component/src/organisms/RailRandomiser.jsx",
      "packages/component/src/organisms/RailSections.jsx",
      "packages/component/src/organisms/TransformationsPanel.jsx",
+     "packages/shell/src/PhoneTopBar.jsx",
      "packages/shell/src/ShellLayout.jsx"
     ],
     "apps": [
@@ -2890,6 +2998,7 @@
       "src/editor/labs/Params.jsx",
       "src/editor/labs/PictureRow.jsx",
       "src/editor/labs/Rolls.jsx",
+      "src/editor/randomiser/WorkRandomiser.jsx",
       "src/editor/shell/Properties.jsx",
       "src/editor/shell/properties/AutoLayout.jsx",
       "src/editor/shell/properties/Effects.jsx",
@@ -2948,7 +3057,7 @@
     "linked": true
    },
    "users": {
-    "packages": 7,
+    "packages": 8,
     "apps": 0,
     "showcase": 1,
     "outside": 2,
@@ -2969,6 +3078,7 @@
      "packages/component/src/organisms/WindowOutput.jsx",
      "packages/folio/src/Writer.jsx",
      "packages/shell/src/DeckScreenChrome.jsx",
+     "packages/shell/src/MobileBrowse.jsx",
      "packages/shell/src/Transport.jsx"
     ],
     "apps": [],
@@ -3662,11 +3772,11 @@
     "packages": 1,
     "apps": 0,
     "showcase": 1,
-    "outside": 1,
+    "outside": 2,
     "fxr": 1,
     "website": 0,
     "atlas": 0,
-    "hq": 0,
+    "hq": 1,
     "mirror": 0,
     "monitor": 0,
     "branding": 0
@@ -3683,6 +3793,9 @@
     "outside": {
      "fxr": [
       "src/editor/app/CardGate.jsx"
+     ],
+     "hq": [
+      "apps/folio-hq/src/dashboard/Dashboard.jsx"
      ]
     }
    },
@@ -3799,7 +3912,7 @@
     "linked": true
    },
    "users": {
-    "packages": 1,
+    "packages": 0,
     "apps": 0,
     "showcase": 0,
     "outside": 0,
@@ -3813,9 +3926,7 @@
    },
    "usedBy": {
     "sameFile": [],
-    "packages": [
-     "packages/shell/src/HomeSections.jsx"
-    ],
+    "packages": [],
     "apps": [],
     "showcase": [],
     "outside": {}
@@ -3995,7 +4106,7 @@
    "props": 4,
    "propNames": [
     "sidebar",
-    "home",
+    "places",
     "children",
     "className"
    ],
@@ -4026,7 +4137,7 @@
     "linked": true
    },
    "users": {
-    "packages": 5,
+    "packages": 6,
     "apps": 0,
     "showcase": 0,
     "outside": 0,
@@ -4041,6 +4152,7 @@
    "usedBy": {
     "sameFile": [],
     "packages": [
+     "packages/folio/src/FolioResume.jsx",
      "packages/folio/src/FolioShelf.jsx",
      "packages/shell/src/CatalogListing.jsx",
      "packages/shell/src/CatalogPage.jsx",
@@ -4087,7 +4199,7 @@
    "users": {
     "packages": 1,
     "apps": 0,
-    "showcase": 2,
+    "showcase": 1,
     "outside": 3,
     "fxr": 1,
     "website": 0,
@@ -4104,8 +4216,7 @@
     ],
     "apps": [],
     "showcase": [
-     "apps/showcase/src/blocks/layouts/chassis.jsx",
-     "apps/showcase/src/blocks/layouts/mobile.jsx"
+     "apps/showcase/src/blocks/layouts/chassis.jsx"
     ],
     "outside": {
      "fxr": [
@@ -4118,9 +4229,10 @@
     }
    },
    "lines": 45,
-   "props": 25,
+   "props": 26,
    "propNames": [
     "sidebar",
+    "places",
     "topBar",
     "listTop",
     "lead",
@@ -4249,7 +4361,7 @@
     "sameFile": [],
     "packages": [
      "packages/notes/src/NotesCatalog.jsx",
-     "packages/shell/src/AppStudio.jsx",
+     "packages/shell/src/ClassicStudio.jsx",
      "packages/shell/src/HubHome.jsx"
     ],
     "apps": [
@@ -4746,7 +4858,7 @@
     ],
     "showcase": [
      "apps/showcase/src/ComponentPage.jsx",
-     "apps/showcase/src/blocks/BlockPage.jsx",
+     "apps/showcase/src/blocks/BlockViewer.jsx",
      "apps/showcase/src/pages/CliPage.jsx",
      "apps/showcase/src/pages/DarkMode.jsx",
      "apps/showcase/src/pages/Installation.jsx",
@@ -4997,7 +5109,7 @@
     "linked": true
    },
    "users": {
-    "packages": 12,
+    "packages": 13,
     "apps": 0,
     "showcase": 1,
     "outside": 9,
@@ -5023,7 +5135,8 @@
      "packages/component/src/organisms/WindowColorModes.jsx",
      "packages/component/src/organisms/WindowExport.jsx",
      "packages/component/src/organisms/WindowGenerator.jsx",
-     "packages/folio/src/Writer.jsx"
+     "packages/folio/src/Writer.jsx",
+     "packages/print/src/PrintStudio.jsx"
     ],
     "apps": [],
     "showcase": [
@@ -5045,7 +5158,7 @@
      ]
     }
    },
-   "lines": 405,
+   "lines": 407,
    "props": 2,
    "propNames": [
     "variant",
@@ -5163,7 +5276,7 @@
     "showcase": [],
     "outside": {}
    },
-   "lines": 791,
+   "lines": 789,
    "props": 40,
    "propNames": [
     "objects",
@@ -5233,7 +5346,7 @@
     "linked": true
    },
    "users": {
-    "packages": 7,
+    "packages": 8,
     "apps": 4,
     "showcase": 0,
     "outside": 8,
@@ -5253,7 +5366,8 @@
      "packages/database/src/DatabaseSearch.jsx",
      "packages/folio/src/Chrome.jsx",
      "packages/folio/src/ToolRow.jsx",
-     "packages/shell/src/AppHub.jsx",
+     "packages/shell/src/ClassicPages.jsx",
+     "packages/shell/src/DocsSearch.jsx",
      "packages/shell/src/ShellLayout.jsx"
     ],
     "apps": [
@@ -5797,7 +5911,7 @@
    "master": null,
    "file": null,
    "users": {
-    "packages": 3,
+    "packages": 2,
     "apps": 3,
     "showcase": 0,
     "outside": 13,
@@ -5812,7 +5926,6 @@
    "usedBy": {
     "sameFile": [],
     "packages": [
-     "packages/folio/src/FolioResume.jsx",
      "packages/folio/src/resume/pages/ResumeLibrary.jsx",
      "packages/framework/src/CategoryPage.jsx"
     ],
@@ -6281,14 +6394,14 @@
    "users": {
     "packages": 18,
     "apps": 0,
-    "showcase": 8,
-    "outside": 26,
+    "showcase": 10,
+    "outside": 27,
     "fxr": 8,
     "website": 7,
     "atlas": 0,
     "hq": 0,
     "mirror": 9,
-    "monitor": 1,
+    "monitor": 2,
     "branding": 1
    },
    "usedBy": {
@@ -6315,6 +6428,7 @@
     ],
     "apps": [],
     "showcase": [
+     "apps/showcase/src/blocks/layouts/mobile-views.jsx",
      "apps/showcase/src/blocks/layouts/mobile.jsx",
      "apps/showcase/src/examples/control-knob/step.jsx",
      "apps/showcase/src/examples/control-knob-group/group.jsx",
@@ -6322,6 +6436,7 @@
      "apps/showcase/src/examples/controls-card/sliders.jsx",
      "apps/showcase/src/examples/controls-card/stacked.jsx",
      "apps/showcase/src/examples/function-plot/samples.jsx",
+     "apps/showcase/src/examples/mobile-home/mobile-work.jsx",
      "apps/showcase/src/examples/phone-rail/phone-screen.jsx"
     ],
     "outside": {
@@ -6356,7 +6471,8 @@
       "src/components/mirror/VariantControls.jsx"
      ],
      "monitor": [
-      "src/pages/CreatePage.jsx"
+      "src/pages/CreatePage.jsx",
+      "src/pages/PatchPage.jsx"
      ],
      "branding": [
       "apps/lab/src/IconBrowser.jsx"
@@ -6617,14 +6733,14 @@
    "users": {
     "packages": 22,
     "apps": 0,
-    "showcase": 12,
-    "outside": 30,
+    "showcase": 14,
+    "outside": 31,
     "fxr": 9,
     "website": 7,
     "atlas": 0,
     "hq": 0,
     "mirror": 11,
-    "monitor": 2,
+    "monitor": 3,
     "branding": 1
    },
    "usedBy": {
@@ -6655,6 +6771,7 @@
     ],
     "apps": [],
     "showcase": [
+     "apps/showcase/src/blocks/layouts/mobile-views.jsx",
      "apps/showcase/src/blocks/layouts/mobile.jsx",
      "apps/showcase/src/examples/control-group/basic.jsx",
      "apps/showcase/src/examples/control-group/label.jsx",
@@ -6665,6 +6782,7 @@
      "apps/showcase/src/examples/controls-card/stacked.jsx",
      "apps/showcase/src/examples/function-plot/samples.jsx",
      "apps/showcase/src/examples/labeled-control/slider.jsx",
+     "apps/showcase/src/examples/mobile-home/mobile-work.jsx",
      "apps/showcase/src/examples/phone-rail/phone-screen.jsx",
      "apps/showcase/src/examples/progress/controlled.jsx"
     ],
@@ -6704,7 +6822,8 @@
      ],
      "monitor": [
       "src/modules/parametric/Fader.jsx",
-      "src/pages/CreatePage.jsx"
+      "src/pages/CreatePage.jsx",
+      "src/pages/PatchPage.jsx"
      ],
      "branding": [
       "apps/lab/src/IconBrowser.jsx"
@@ -7086,7 +7205,7 @@
      ]
     }
    },
-   "lines": 49,
+   "lines": 34,
    "props": 4,
    "propNames": [
     "lead",
@@ -7191,8 +7310,8 @@
     "showcase": [],
     "outside": {}
    },
-   "lines": 448,
-   "props": 21,
+   "lines": 441,
+   "props": 20,
    "propNames": [
     "lanes",
     "working",
@@ -7210,7 +7329,6 @@
     "onToggle",
     "pages",
     "onPage",
-    "status",
     "wallMode",
     "onWallMode",
     "now",
@@ -8132,7 +8250,7 @@
    "closest": [
     {
      "name": "TemplateWindow",
-     "share": 26
+     "share": 27
     }
    ],
    "verdict": {
@@ -8307,7 +8425,7 @@
     },
     {
      "name": "FunnelChart",
-     "share": 23
+     "share": 24
     }
    ],
    "verdict": {
@@ -8599,12 +8717,12 @@
    "users": {
     "packages": 0,
     "apps": 0,
-    "showcase": 12,
-    "outside": 1,
+    "showcase": 11,
+    "outside": 0,
     "fxr": 0,
     "website": 0,
     "atlas": 0,
-    "hq": 1,
+    "hq": 0,
     "mirror": 0,
     "monitor": 0,
     "branding": 0
@@ -8621,17 +8739,12 @@
      "apps/showcase/src/pages/CliPage.jsx",
      "apps/showcase/src/pages/DarkMode.jsx",
      "apps/showcase/src/pages/Figma.jsx",
-     "apps/showcase/src/pages/FileTypes.jsx",
      "apps/showcase/src/pages/Installation.jsx",
      "apps/showcase/src/pages/Skills.jsx",
      "apps/showcase/src/pages/ThemePage.jsx",
      "apps/showcase/src/pages/TypePage.jsx"
     ],
-    "outside": {
-     "hq": [
-      "apps/site/src/App.jsx"
-     ]
-    }
+    "outside": {}
    },
    "lines": 10,
    "props": 4,
@@ -8728,7 +8841,7 @@
     "showcase": [],
     "outside": {}
    },
-   "lines": 168,
+   "lines": 180,
    "props": 24,
    "propNames": [
     "pages",
@@ -8827,6 +8940,7 @@
    "kind": "page",
    "source": "packages/shell/src/DocsSite.jsx",
    "sharesFile": [
+    "DocsSite",
     "DocsTopRail",
     "DocsSearchField",
     "DocsHome"
@@ -8856,7 +8970,9 @@
     "branding": 0
    },
    "usedBy": {
-    "sameFile": [],
+    "sameFile": [
+     "DocsSite"
+    ],
     "packages": [],
     "apps": [
      "apps/layouts/src/previews/DocsHome.jsx"
@@ -8903,12 +9019,12 @@
    "users": {
     "packages": 0,
     "apps": 0,
-    "showcase": 11,
-    "outside": 1,
+    "showcase": 9,
+    "outside": 0,
     "fxr": 0,
     "website": 0,
     "atlas": 0,
-    "hq": 1,
+    "hq": 0,
     "mirror": 0,
     "monitor": 0,
     "branding": 0
@@ -8926,15 +9042,9 @@
      "apps/showcase/src/pages/Figma.jsx",
      "apps/showcase/src/pages/FileTypes.jsx",
      "apps/showcase/src/pages/Installation.jsx",
-     "apps/showcase/src/pages/Skills.jsx",
-     "apps/showcase/src/pages/ThemePage.jsx",
-     "apps/showcase/src/pages/TypePage.jsx"
+     "apps/showcase/src/pages/Skills.jsx"
     ],
-    "outside": {
-     "hq": [
-      "apps/site/src/App.jsx"
-     ]
-    }
+    "outside": {}
    },
    "lines": 9,
    "props": 4,
@@ -8958,6 +9068,7 @@
    "kind": "page",
    "source": "packages/shell/src/DocsSite.jsx",
    "sharesFile": [
+    "DocsSite",
     "DocsTopRail",
     "DocsSearchField",
     "DocsCopyPage"
@@ -8987,7 +9098,9 @@
     "branding": 0
    },
    "usedBy": {
-    "sameFile": [],
+    "sameFile": [
+     "DocsSite"
+    ],
     "packages": [],
     "apps": [
      "apps/layouts/src/previews/DocsHome.jsx"
@@ -9007,13 +9120,61 @@
    "closest": [
     {
      "name": "DocsTopRail",
-     "share": 21
+     "share": 22
     }
    ],
    "verdict": {
     "verdict": "keep",
     "reason": "his ruling 2026-12-25: the Docs set ships whole (27-docs-set.md)",
     "ruled": true
+   }
+  },
+  {
+   "id": "DocsPlaces",
+   "name": "DocsPlaces",
+   "package": "shell",
+   "tier": "",
+   "family": "Editor",
+   "kind": "component",
+   "source": "packages/shell/src/DocsPlaces.jsx",
+   "sharesFile": [],
+   "master": null,
+   "file": null,
+   "users": {
+    "packages": 1,
+    "apps": 0,
+    "showcase": 0,
+    "outside": 0,
+    "fxr": 0,
+    "website": 0,
+    "atlas": 0,
+    "hq": 0,
+    "mirror": 0,
+    "monitor": 0,
+    "branding": 0
+   },
+   "usedBy": {
+    "sameFile": [],
+    "packages": [
+     "packages/shell/src/DocsSite.jsx"
+    ],
+    "apps": [],
+    "showcase": [],
+    "outside": {}
+   },
+   "lines": 39,
+   "props": 5,
+   "propNames": [
+    "sections",
+    "current",
+    "onGo",
+    "onClose",
+    "footer"
+   ],
+   "closest": [],
+   "verdict": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
    }
   },
   {
@@ -9037,7 +9198,7 @@
     "linked": true
    },
    "users": {
-    "packages": 0,
+    "packages": 1,
     "apps": 0,
     "showcase": 0,
     "outside": 0,
@@ -9051,13 +9212,15 @@
    },
    "usedBy": {
     "sameFile": [],
-    "packages": [],
+    "packages": [
+     "packages/shell/src/DocsSite.jsx"
+    ],
     "apps": [],
     "showcase": [],
     "outside": {}
    },
-   "lines": 105,
-   "props": 7,
+   "lines": 86,
+   "props": 8,
    "propNames": [
     "sections",
     "current",
@@ -9065,6 +9228,7 @@
     "onPick",
     "filterRef",
     "commandKey",
+    "footer",
     "className"
    ],
    "closest": [],
@@ -9072,6 +9236,54 @@
     "verdict": "keep",
     "reason": "his ruling 2026-12-25: the Docs set ships whole (27-docs-set.md)",
     "ruled": true
+   }
+  },
+  {
+   "id": "DocsSearch",
+   "name": "DocsSearch",
+   "package": "shell",
+   "tier": "",
+   "family": "Editor",
+   "kind": "component",
+   "source": "packages/shell/src/DocsSearch.jsx",
+   "sharesFile": [],
+   "master": null,
+   "file": null,
+   "users": {
+    "packages": 1,
+    "apps": 0,
+    "showcase": 0,
+    "outside": 0,
+    "fxr": 0,
+    "website": 0,
+    "atlas": 0,
+    "hq": 0,
+    "mirror": 0,
+    "monitor": 0,
+    "branding": 0
+   },
+   "usedBy": {
+    "sameFile": [],
+    "packages": [
+     "packages/shell/src/DocsSite.jsx"
+    ],
+    "apps": [],
+    "showcase": [],
+    "outside": {}
+   },
+   "lines": 82,
+   "props": 5,
+   "propNames": [
+    "open",
+    "onClose",
+    "sections",
+    "unlisted",
+    "onGo"
+   ],
+   "closest": [],
+   "verdict": {
+    "verdict": "no-drawing",
+    "reason": "CommandOverlay is the drawing; this hands it a docs site's pages"
    }
   },
   {
@@ -9083,6 +9295,7 @@
    "kind": "component",
    "source": "packages/shell/src/DocsSite.jsx",
    "sharesFile": [
+    "DocsSite",
     "DocsTopRail",
     "DocsHome",
     "DocsCopyPage"
@@ -9132,6 +9345,65 @@
     "verdict": "keep",
     "reason": "his ruling 2026-12-25: the Docs set ships whole (27-docs-set.md)",
     "ruled": true
+   }
+  },
+  {
+   "id": "DocsSite",
+   "name": "DocsSite",
+   "package": "shell",
+   "tier": "",
+   "family": "Docs",
+   "kind": "page",
+   "source": "packages/shell/src/DocsSite.jsx",
+   "sharesFile": [
+    "DocsTopRail",
+    "DocsSearchField",
+    "DocsHome",
+    "DocsCopyPage"
+   ],
+   "master": null,
+   "file": null,
+   "users": {
+    "packages": 0,
+    "apps": 0,
+    "showcase": 0,
+    "outside": 1,
+    "fxr": 0,
+    "website": 0,
+    "atlas": 0,
+    "hq": 1,
+    "mirror": 0,
+    "monitor": 0,
+    "branding": 0
+   },
+   "usedBy": {
+    "sameFile": [],
+    "packages": [],
+    "apps": [],
+    "showcase": [],
+    "outside": {
+     "hq": [
+      "apps/docs-hq/src/App.jsx"
+     ]
+    }
+   },
+   "lines": 79,
+   "props": 9,
+   "propNames": [
+    "name",
+    "markSvg",
+    "line",
+    "home",
+    "sections",
+    "unlisted",
+    "back",
+    "resolve",
+    "featureOf"
+   ],
+   "closest": [],
+   "verdict": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
    }
   },
   {
@@ -9219,6 +9491,7 @@
    "kind": "component",
    "source": "packages/shell/src/DocsSite.jsx",
    "sharesFile": [
+    "DocsSite",
     "DocsSearchField",
     "DocsHome",
     "DocsCopyPage"
@@ -9248,7 +9521,9 @@
     "branding": 0
    },
    "usedBy": {
-    "sameFile": [],
+    "sameFile": [
+     "DocsSite"
+    ],
     "packages": [],
     "apps": [],
     "showcase": [],
@@ -9271,7 +9546,7 @@
    "closest": [
     {
      "name": "DocsHome",
-     "share": 21
+     "share": 22
     }
    ],
    "verdict": {
@@ -9295,11 +9570,11 @@
     "packages": 0,
     "apps": 2,
     "showcase": 0,
-    "outside": 1,
+    "outside": 0,
     "fxr": 0,
     "website": 0,
     "atlas": 0,
-    "hq": 1,
+    "hq": 0,
     "mirror": 0,
     "monitor": 0,
     "branding": 0
@@ -9312,11 +9587,7 @@
      "apps/layouts/src/tools/markdown/App.jsx"
     ],
     "showcase": [],
-    "outside": {
-     "hq": [
-      "apps/site/src/App.jsx"
-     ]
-    }
+    "outside": {}
    },
    "lines": 322,
    "props": 9,
@@ -9723,7 +9994,7 @@
    "master": null,
    "file": null,
    "users": {
-    "packages": 4,
+    "packages": 6,
     "apps": 1,
     "showcase": 1,
     "outside": 6,
@@ -9741,6 +10012,8 @@
      "packages/component/src/organisms/TypeScreenChrome.jsx",
      "packages/database/src/DatabaseScreen.jsx",
      "packages/folio/src/Writer.jsx",
+     "packages/folio/src/resume/components/ResumeFrame.jsx",
+     "packages/print/src/PrintStudio.jsx",
      "packages/shell/src/DeckScreenChrome.jsx"
     ],
     "apps": [
@@ -10054,10 +10327,10 @@
     "apps": 0,
     "showcase": 0,
     "outside": 1,
-    "fxr": 1,
+    "fxr": 0,
     "website": 0,
     "atlas": 0,
-    "hq": 0,
+    "hq": 1,
     "mirror": 0,
     "monitor": 0,
     "branding": 0
@@ -10066,14 +10339,14 @@
     "sameFile": [],
     "packages": [
      "packages/folio/src/ResumeApplications.jsx",
-     "packages/shell/src/HomeListPhone.jsx",
+     "packages/shell/src/MobileFileList.jsx",
      "packages/shell/src/PhoneScreens.jsx"
     ],
     "apps": [],
     "showcase": [],
     "outside": {
-     "fxr": [
-      "src/editor/mobile/screens/HomePhone.jsx"
+     "hq": [
+      "apps/folio-hq/src/dashboard/Dashboard.jsx"
      ]
     }
    },
@@ -10317,7 +10590,11 @@
    "closest": [
     {
      "name": "RailFoot",
-     "share": 31
+     "share": 30
+    },
+    {
+     "name": "MobileTools",
+     "share": 23
     }
    ],
    "verdict": {
@@ -11614,11 +11891,11 @@
     "packages": 0,
     "apps": 1,
     "showcase": 0,
-    "outside": 1,
+    "outside": 2,
     "fxr": 0,
     "website": 1,
     "atlas": 0,
-    "hq": 0,
+    "hq": 1,
     "mirror": 0,
     "monitor": 0,
     "branding": 0
@@ -11633,11 +11910,14 @@
     "outside": {
      "website": [
       "apps/record/src/app.jsx"
+     ],
+     "hq": [
+      "apps/folio-hq/src/App.jsx"
      ]
     }
    },
-   "lines": 56,
-   "props": 10,
+   "lines": 58,
+   "props": 11,
    "propNames": [
     "client",
     "library",
@@ -11648,7 +11928,8 @@
     "account",
     "print",
     "places",
-    "shelfPictures"
+    "shelfPictures",
+    "hero"
    ],
    "closest": [],
    "verdict": {
@@ -12038,7 +12319,7 @@
     },
     {
      "name": "DetailsOverlay",
-     "share": 23
+     "share": 24
     },
     {
      "name": "WalkthroughPanel",
@@ -12570,12 +12851,12 @@
     "showcase": [],
     "outside": {
      "fxr": [
-      "src/editor/mobile/screens/HomePhone.jsx"
+      "src/editor/mobile/screens/ScreenHome.jsx"
      ]
     }
    },
-   "lines": 48,
-   "props": 8,
+   "lines": 18,
+   "props": 7,
    "propNames": [
     "sections",
     "title",
@@ -12583,7 +12864,6 @@
     "user",
     "onOpen",
     "onAvatar",
-    "createRows",
     "verbs"
    ],
    "closest": [],
@@ -12676,11 +12956,11 @@
    "master": null,
    "file": null,
    "users": {
-    "packages": 4,
+    "packages": 3,
     "apps": 0,
     "showcase": 0,
-    "outside": 1,
-    "fxr": 1,
+    "outside": 0,
+    "fxr": 0,
     "website": 0,
     "atlas": 0,
     "hq": 0,
@@ -12693,18 +12973,13 @@
     "packages": [
      "packages/folio/src/FolioPhone.jsx",
      "packages/shell/src/CatalogHome.jsx",
-     "packages/shell/src/HomeListPhone.jsx",
-     "packages/shell/src/PhoneScreens.jsx"
+     "packages/shell/src/MobileHome.jsx"
     ],
     "apps": [],
     "showcase": [],
-    "outside": {
-     "fxr": [
-      "src/editor/mobile/screens/HomePhone.jsx"
-     ]
-    }
+    "outside": {}
    },
-   "lines": 80,
+   "lines": 101,
    "props": 2,
    "propNames": [
     "sections",
@@ -12743,7 +13018,7 @@
    "usedBy": {
     "sameFile": [],
     "packages": [
-     "packages/shell/src/AppHub.jsx"
+     "packages/shell/src/ClassicPages.jsx"
     ],
     "apps": [
      "apps/layouts/src/previews/HubDev.jsx"
@@ -12792,7 +13067,7 @@
    "usedBy": {
     "sameFile": [],
     "packages": [
-     "packages/shell/src/AppHub.jsx"
+     "packages/shell/src/ClassicPages.jsx"
     ],
     "apps": [
      "apps/layouts/src/previews/HubSettings.jsx"
@@ -12860,7 +13135,7 @@
     "sameFile": [],
     "packages": [
      "packages/folio/src/Chrome.jsx",
-     "packages/shell/src/AppHub.jsx",
+     "packages/shell/src/ClassicPages.jsx",
      "packages/shell/src/ShellLayout.jsx"
     ],
     "apps": [
@@ -12882,7 +13157,7 @@
      ]
     }
    },
-   "lines": 187,
+   "lines": 186,
    "props": 16,
    "propNames": [
     "open",
@@ -13086,11 +13361,11 @@
     "linked": true
    },
    "users": {
-    "packages": 140,
+    "packages": 141,
     "apps": 4,
-    "showcase": 9,
-    "outside": 49,
-    "fxr": 4,
+    "showcase": 10,
+    "outside": 48,
+    "fxr": 3,
     "website": 25,
     "atlas": 2,
     "hq": 0,
@@ -13223,16 +13498,17 @@
      "packages/hardware/src/modules/ModuleWindow.jsx",
      "packages/hardware/src/switches/LedKey.jsx",
      "packages/notes/src/NotesCatalog.jsx",
-     "packages/shell/src/AppHub.jsx",
      "packages/shell/src/CanvasReadouts.jsx",
      "packages/shell/src/CatalogSearch.jsx",
+     "packages/shell/src/ClassicPages.jsx",
      "packages/shell/src/DeckScreenChrome.jsx",
      "packages/shell/src/DocsCards.jsx",
-     "packages/shell/src/HomeListPhone.jsx",
      "packages/shell/src/HomeSections.jsx",
+     "packages/shell/src/MobileHome.jsx",
+     "packages/shell/src/MobileStart.jsx",
+     "packages/shell/src/PhoneListRow.jsx",
      "packages/shell/src/PhoneNav.jsx",
      "packages/shell/src/PhoneScreen.jsx",
-     "packages/shell/src/PhoneScreens.jsx",
      "packages/shell/src/RailTrigger.jsx",
      "packages/shell/src/ReaderPage.jsx",
      "packages/shell/src/RightRail.jsx",
@@ -13250,6 +13526,7 @@
     ],
     "showcase": [
      "apps/showcase/src/Shell.jsx",
+     "apps/showcase/src/blocks/layouts/mobile-views.jsx",
      "apps/showcase/src/examples/app-landing/sentence.jsx",
      "apps/showcase/src/examples/app-landing/split.jsx",
      "apps/showcase/src/examples/app-landing/stage.jsx",
@@ -13261,7 +13538,6 @@
     ],
     "outside": {
      "fxr": [
-      "src/editor/mobile/screens/HomePhone.jsx",
       "src/editor/shell/LiveFilterRows.jsx",
       "src/fx/FxScreen.jsx",
       "src/typelab/RailSections.jsx"
@@ -13484,16 +13760,16 @@
     "linked": true
    },
    "users": {
-    "packages": 83,
+    "packages": 87,
     "apps": 4,
-    "showcase": 18,
-    "outside": 50,
-    "fxr": 18,
+    "showcase": 19,
+    "outside": 54,
+    "fxr": 20,
     "website": 20,
     "atlas": 4,
     "hq": 0,
     "mirror": 3,
-    "monitor": 1,
+    "monitor": 3,
     "branding": 4
    },
    "usedBy": {
@@ -13575,7 +13851,11 @@
      "packages/print/src/PrintStudio.jsx",
      "packages/shell/src/AccountForm.jsx",
      "packages/shell/src/CatalogLibrary.jsx",
+     "packages/shell/src/DocsPlaces.jsx",
+     "packages/shell/src/DocsRail.jsx",
      "packages/shell/src/DocsSite.jsx",
+     "packages/shell/src/MobileBrowse.jsx",
+     "packages/shell/src/MobileStart.jsx",
      "packages/shell/src/PhoneScreens.jsx",
      "packages/shell/src/SettingsAccount.jsx",
      "packages/shell/src/ShellLayout.jsx",
@@ -13590,6 +13870,7 @@
      "apps/metric/src/demo7/DemoSeven.jsx"
     ],
     "showcase": [
+     "apps/showcase/src/blocks/layouts/mobile-views.jsx",
      "apps/showcase/src/examples/button-group/expand.jsx",
      "apps/showcase/src/examples/collapsible/corners.jsx",
      "apps/showcase/src/examples/input-group/basic.jsx",
@@ -13616,7 +13897,9 @@
       "src/editor/controls.jsx",
       "src/editor/labs/Params.jsx",
       "src/editor/library/FilesDialog.jsx",
+      "src/editor/mobile/screens/ScreenHome.jsx",
       "src/editor/modes/pattern/RuleRow.jsx",
+      "src/editor/randomiser/WorkRandomiser.jsx",
       "src/editor/shell/export/WindowClip.jsx",
       "src/editor/shell/properties/Export.jsx",
       "src/editor/shell/properties/Pattern.jsx",
@@ -13664,7 +13947,9 @@
       "src/components/mirror/Workbench.jsx"
      ],
      "monitor": [
-      "src/pages/CreatePage.jsx"
+      "src/pages/CreatePage.jsx",
+      "src/pages/MobilePages.jsx",
+      "src/pages/PatchPage.jsx"
      ],
      "branding": [
       "apps/brand/src/deck/DeckSettings.jsx",
@@ -13742,7 +14027,7 @@
    "users": {
     "packages": 7,
     "apps": 0,
-    "showcase": 3,
+    "showcase": 4,
     "outside": 2,
     "fxr": 2,
     "website": 0,
@@ -13767,6 +14052,7 @@
     "showcase": [
      "apps/showcase/src/examples/collapsible/corners.jsx",
      "apps/showcase/src/examples/input/geometry.jsx",
+     "apps/showcase/src/examples/mobile-home/mobile-work.jsx",
      "apps/showcase/src/examples/phone-rail/phone-screen.jsx"
     ],
     "outside": {
@@ -13933,7 +14219,7 @@
     "linked": true
    },
    "users": {
-    "packages": 0,
+    "packages": 1,
     "apps": 1,
     "showcase": 0,
     "outside": 0,
@@ -13947,7 +14233,9 @@
    },
    "usedBy": {
     "sameFile": [],
-    "packages": [],
+    "packages": [
+     "packages/folio/src/FolioLibrary.jsx"
+    ],
     "apps": [
      "apps/layouts/src/previews/ContentCollection.jsx"
     ],
@@ -13974,7 +14262,7 @@
    "closest": [
     {
      "name": "MenuNavigation",
-     "share": 25
+     "share": 24
     },
     {
      "name": "Checkbox",
@@ -14290,14 +14578,14 @@
     "linked": true
    },
    "users": {
-    "packages": 4,
+    "packages": 5,
     "apps": 0,
     "showcase": 0,
-    "outside": 1,
+    "outside": 0,
     "fxr": 0,
     "website": 0,
     "atlas": 0,
-    "hq": 1,
+    "hq": 0,
     "mirror": 0,
     "monitor": 0,
     "branding": 0
@@ -14309,16 +14597,13 @@
     "packages": [
      "packages/component/src/atoms/Input.jsx",
      "packages/component/src/organisms/SettingsSections.jsx",
-     "packages/shell/src/DocsSite.jsx",
+     "packages/framework/src/MarkdownBody.jsx",
+     "packages/shell/src/DocsRail.jsx",
      "packages/shell/src/ShellLayout.jsx"
     ],
     "apps": [],
     "showcase": [],
-    "outside": {
-     "hq": [
-      "apps/site/src/card-blocks.jsx"
-     ]
-    }
+    "outside": {}
    },
    "lines": 12,
    "props": 6,
@@ -14730,7 +15015,7 @@
     "linked": true
    },
    "users": {
-    "packages": 46,
+    "packages": 48,
     "apps": 6,
     "showcase": 19,
     "outside": 36,
@@ -14788,6 +15073,8 @@
      "packages/hardware/src/modules/ModuleMagneto.jsx",
      "packages/hardware/src/value/EnvelopeGenerator.jsx",
      "packages/hardware/src/value/ParamSheet.jsx",
+     "packages/print/src/PrintStudio.jsx",
+     "packages/shell/src/MobileWork.jsx",
      "packages/shell/src/SettingsAccount.jsx",
      "packages/shell/src/SettingsShortcuts.jsx",
      "packages/shell/src/Transport.jsx"
@@ -14801,7 +15088,7 @@
      "apps/metric/src/demo7/DemoSeven.jsx"
     ],
     "showcase": [
-     "apps/showcase/src/blocks/layouts/mobile.jsx",
+     "apps/showcase/src/blocks/layouts/mobile-views.jsx",
      "apps/showcase/src/examples/avatar/upload.jsx",
      "apps/showcase/src/examples/code-block/diff.jsx",
      "apps/showcase/src/examples/code-block/overview.jsx",
@@ -14831,7 +15118,7 @@
       "src/editor/pages/Labs.jsx",
       "src/editor/pages/Morph.jsx",
       "src/editor/params/rolls.jsx",
-      "src/editor/phone/PhoneParts.jsx",
+      "src/editor/phone/TouchRows.jsx",
       "src/editor/shell/export/WindowClip.jsx",
       "src/editor/shell/properties/Effects.jsx",
       "src/editor/shell/properties/Parameters.jsx",
@@ -14924,7 +15211,7 @@
     "linked": true
    },
    "users": {
-    "packages": 28,
+    "packages": 33,
     "apps": 4,
     "showcase": 0,
     "outside": 44,
@@ -14960,9 +15247,14 @@
      "packages/component/src/organisms/Stroke.jsx",
      "packages/component/src/organisms/TransformationsPanel.jsx",
      "packages/folio/src/EditorChrome.jsx",
+     "packages/folio/src/FolioDocument.jsx",
+     "packages/folio/src/ResumeApplications.jsx",
      "packages/folio/src/Rich.jsx",
      "packages/folio/src/Writer.jsx",
+     "packages/folio/src/resume/components/KitOptions.jsx",
+     "packages/folio/src/resume/components/ResumeFrame.jsx",
      "packages/folio/src/resume/pages/ResumeLibrary.jsx",
+     "packages/print/src/PrintStudio.jsx",
      "packages/shell/src/HubSettings.jsx",
      "packages/shell/src/HubSettingsRail.jsx",
      "packages/shell/src/SettingsAccount.jsx",
@@ -14990,7 +15282,7 @@
       "src/editor/modes/pattern/RuleRow.jsx",
       "src/editor/pages/Labs.jsx",
       "src/editor/pages/Morph.jsx",
-      "src/editor/phone/PhoneParts.jsx",
+      "src/editor/phone/TouchRows.jsx",
       "src/editor/shell/Properties.jsx",
       "src/editor/shell/export/WindowClip.jsx",
       "src/editor/shell/properties/AutoLayout.jsx",
@@ -15206,7 +15498,7 @@
      ]
     }
    },
-   "lines": 136,
+   "lines": 137,
    "props": 23,
    "propNames": [
     "variant",
@@ -15282,7 +15574,7 @@
      ]
     }
    },
-   "lines": 252,
+   "lines": 255,
    "props": 19,
    "propNames": [
     "layers",
@@ -15409,13 +15701,13 @@
     "packages": 8,
     "apps": 0,
     "showcase": 0,
-    "outside": 1,
+    "outside": 2,
     "fxr": 0,
     "website": 0,
     "atlas": 0,
     "hq": 0,
     "mirror": 1,
-    "monitor": 0,
+    "monitor": 1,
     "branding": 0
    },
    "usedBy": {
@@ -15435,6 +15727,9 @@
     "outside": {
      "mirror": [
       "src/components/hall-of-mirrors/modules/ModuleFrame.jsx"
+     ],
+     "monitor": [
+      "src/chassis/moduleControls.js"
      ]
     }
    },
@@ -15479,13 +15774,13 @@
     "packages": 22,
     "apps": 0,
     "showcase": 0,
-    "outside": 5,
+    "outside": 6,
     "fxr": 0,
     "website": 0,
     "atlas": 0,
     "hq": 0,
     "mirror": 0,
-    "monitor": 5,
+    "monitor": 6,
     "branding": 0
    },
    "usedBy": {
@@ -15518,6 +15813,7 @@
     "showcase": [],
     "outside": {
      "monitor": [
+      "src/chassis/moduleControls.js",
       "src/field/FieldFrame.jsx",
       "src/field/OutlineBody.jsx",
       "src/modules/control/PenFace.jsx",
@@ -15867,7 +16163,7 @@
     "linked": true
    },
    "users": {
-    "packages": 4,
+    "packages": 5,
     "apps": 0,
     "showcase": 7,
     "outside": 0,
@@ -15885,6 +16181,7 @@
      "packages/folio/src/MarkdownBrandBook.jsx",
      "packages/folio/src/WriterReader.jsx",
      "packages/framework/src/MarkdownPreview.jsx",
+     "packages/shell/src/DocsSite.jsx",
      "packages/shell/src/ReaderPage.jsx"
     ],
     "apps": [],
@@ -15899,7 +16196,7 @@
     ],
     "outside": {}
    },
-   "lines": 147,
+   "lines": 160,
    "props": 8,
    "propNames": [
     "source",
@@ -15996,7 +16293,7 @@
     "sameFile": [],
     "packages": [
      "packages/component/src/organisms/MediaLibrary.jsx",
-     "packages/shell/src/AppShell.jsx"
+     "packages/shell/src/ClassicFrame.jsx"
     ],
     "apps": [],
     "showcase": [],
@@ -16066,7 +16363,7 @@
      ]
     }
    },
-   "lines": 2512,
+   "lines": 2550,
    "props": 11,
    "propNames": [
     "files",
@@ -16127,7 +16424,7 @@
     "packages": [
      "packages/component/src/organisms/CollectionTable.jsx",
      "packages/folio/src/resume/pages/ResumeLibrary.jsx",
-     "packages/shell/src/AppHub.jsx"
+     "packages/shell/src/ClassicPages.jsx"
     ],
     "apps": [
      "apps/layouts/src/media/App.jsx",
@@ -16523,12 +16820,12 @@
     "linked": true
    },
    "users": {
-    "packages": 42,
-    "apps": 0,
+    "packages": 48,
+    "apps": 2,
     "showcase": 6,
-    "outside": 36,
+    "outside": 37,
     "fxr": 29,
-    "website": 2,
+    "website": 3,
     "atlas": 0,
     "hq": 0,
     "mirror": 0,
@@ -16556,6 +16853,7 @@
      "packages/component/src/organisms/KineticPanel.jsx",
      "packages/component/src/organisms/MediaLibraryPages.jsx",
      "packages/component/src/organisms/PathNodeOverlay.jsx",
+     "packages/component/src/organisms/PhoneWindowRail.jsx",
      "packages/component/src/organisms/PickerFill.jsx",
      "packages/component/src/organisms/PopoverEffect.jsx",
      "packages/component/src/organisms/RailFind.jsx",
@@ -16564,6 +16862,7 @@
      "packages/component/src/organisms/WindowGenerator.jsx",
      "packages/component/src/organisms/WindowOutput.jsx",
      "packages/dashboards/src/cards/Card.jsx",
+     "packages/dashboards/src/cards/ChartHead.jsx",
      "packages/folio/src/Browser.jsx",
      "packages/folio/src/FolioDashboard.jsx",
      "packages/folio/src/FolioPhone.jsx",
@@ -16573,18 +16872,25 @@
      "packages/folio/src/Writer.jsx",
      "packages/folio/src/WriterPhone.jsx",
      "packages/framework/src/DocumentHeader.jsx",
+     "packages/print/src/PrintStudio.jsx",
      "packages/shell/src/BrowseControls.jsx",
      "packages/shell/src/CatalogSearch.jsx",
      "packages/shell/src/DeckScreenChrome.jsx",
+     "packages/shell/src/HomeSections.jsx",
      "packages/shell/src/MenuBar.jsx",
+     "packages/shell/src/MobileBrowse.jsx",
+     "packages/shell/src/MobileFileList.jsx",
+     "packages/shell/src/MobileTools.jsx",
      "packages/shell/src/PhoneHoldButton.jsx",
      "packages/shell/src/PhoneNav.jsx",
-     "packages/shell/src/PhoneScreen.jsx",
      "packages/shell/src/PhoneTopBar.jsx",
      "packages/shell/src/RailTrigger.jsx",
      "packages/shell/src/ToolRail.jsx"
     ],
-    "apps": [],
+    "apps": [
+     "apps/metric/src/demo7/Cards.jsx",
+     "apps/metric/src/demo7/DemoSeven.jsx"
+    ],
     "showcase": [
      "apps/showcase/src/ComponentPage.jsx",
      "apps/showcase/src/blocks/layouts/chassis.jsx",
@@ -16599,11 +16905,11 @@
       "src/editor/KolboxView.jsx",
       "src/editor/labs/Effect.jsx",
       "src/editor/labs/Params.jsx",
+      "src/editor/mobile/screens/ScreenHome.jsx",
       "src/editor/pages/Editor.jsx",
       "src/editor/pages/Home.jsx",
       "src/editor/pages/Labs.jsx",
       "src/editor/pages/Library.jsx",
-      "src/editor/phone/PhoneParts.jsx",
       "src/editor/shell/Properties.jsx",
       "src/editor/shell/layers/LayerMenu.jsx",
       "src/editor/shell/properties/AutoLayout.jsx",
@@ -16626,6 +16932,7 @@
       "src/typelab/views/Editor.jsx"
      ],
      "website": [
+      "apps/metric/src/dashboard/Cards.jsx",
       "apps/metric/src/dashboard/Dashboard.jsx",
       "apps/metric/src/dashboard/Recap.jsx"
      ],
@@ -16640,7 +16947,7 @@
      ]
     }
    },
-   "lines": 185,
+   "lines": 200,
    "props": 29,
    "propNames": [
     "items",
@@ -16756,14 +17063,14 @@
    "users": {
     "packages": 45,
     "apps": 7,
-    "showcase": 5,
-    "outside": 54,
+    "showcase": 8,
+    "outside": 55,
     "fxr": 20,
     "website": 12,
     "atlas": 3,
     "hq": 0,
     "mirror": 14,
-    "monitor": 1,
+    "monitor": 2,
     "branding": 4
    },
    "usedBy": {
@@ -16826,9 +17133,12 @@
     ],
     "showcase": [
      "apps/showcase/src/PreviewBar.jsx",
+     "apps/showcase/src/blocks/layouts/mobile-views.jsx",
      "apps/showcase/src/examples/input-group/steps.jsx",
      "apps/showcase/src/examples/labeled-control/form.jsx",
      "apps/showcase/src/examples/labeled-control/select.jsx",
+     "apps/showcase/src/examples/mobile-home/mobile-browse-numbers.jsx",
+     "apps/showcase/src/examples/mobile-home/mobile-work.jsx",
      "apps/showcase/src/examples/phone-rail/phone-screen.jsx"
     ],
     "outside": {
@@ -16890,6 +17200,7 @@
       "src/components/mirror/VariantControls.jsx"
      ],
      "monitor": [
+      "src/pages/PatchPage.jsx",
       "src/raster/faces/RasterFace.jsx"
      ],
      "branding": [
@@ -17157,7 +17468,7 @@
     "linked": true
    },
    "users": {
-    "packages": 10,
+    "packages": 9,
     "apps": 0,
     "showcase": 4,
     "outside": 0,
@@ -17180,8 +17491,7 @@
      "packages/component/src/organisms/LayerStack.jsx",
      "packages/component/src/organisms/MediaLibrary.jsx",
      "packages/component/src/organisms/MediaLibraryPages.jsx",
-     "packages/shell/src/FloatActionMenu.jsx",
-     "packages/shell/src/PhoneScreens.jsx"
+     "packages/shell/src/FloatActionMenu.jsx"
     ],
     "apps": [],
     "showcase": [
@@ -17236,11 +17546,11 @@
    },
    "users": {
     "packages": 1,
-    "apps": 2,
+    "apps": 0,
     "showcase": 0,
-    "outside": 2,
+    "outside": 0,
     "fxr": 0,
-    "website": 2,
+    "website": 0,
     "atlas": 0,
     "hq": 0,
     "mirror": 0,
@@ -17252,17 +17562,9 @@
     "packages": [
      "packages/dashboards/src/cards/ChartHead.jsx"
     ],
-    "apps": [
-     "apps/metric/src/demo7/Cards.jsx",
-     "apps/metric/src/demo7/DemoSeven.jsx"
-    ],
+    "apps": [],
     "showcase": [],
-    "outside": {
-     "website": [
-      "apps/metric/src/dashboard/Cards.jsx",
-      "apps/metric/src/dashboard/Dashboard.jsx"
-     ]
-    }
+    "outside": {}
    },
    "lines": 6,
    "props": 7,
@@ -17340,7 +17642,7 @@
    "closest": [
     {
      "name": "Item",
-     "share": 25
+     "share": 24
     }
    ],
    "verdict": {
@@ -17374,7 +17676,7 @@
     "linked": true
    },
    "users": {
-    "packages": 1,
+    "packages": 0,
     "apps": 0,
     "showcase": 2,
     "outside": 0,
@@ -17388,9 +17690,7 @@
    },
    "usedBy": {
     "sameFile": [],
-    "packages": [
-     "packages/shell/src/PhoneScreens.jsx"
-    ],
+    "packages": [],
     "apps": [],
     "showcase": [
      "apps/showcase/src/examples/menu/menu-list.jsx",
@@ -17586,12 +17886,12 @@
     "linked": true
    },
    "users": {
-    "packages": 10,
-    "apps": 0,
+    "packages": 11,
+    "apps": 2,
     "showcase": 2,
-    "outside": 1,
+    "outside": 3,
     "fxr": 0,
-    "website": 1,
+    "website": 3,
     "atlas": 0,
     "hq": 0,
     "mirror": 0,
@@ -17610,18 +17910,24 @@
      "packages/component/src/organisms/HomeRail.jsx",
      "packages/component/src/organisms/PopoverEffect.jsx",
      "packages/component/src/organisms/PresentFrame.jsx",
+     "packages/dashboards/src/cards/ChartHead.jsx",
      "packages/folio/src/Browser.jsx",
      "packages/folio/src/FolioDashboard.jsx",
      "packages/framework/src/DocumentHeader.jsx",
      "packages/shell/src/RightRail.jsx"
     ],
-    "apps": [],
+    "apps": [
+     "apps/metric/src/demo7/Cards.jsx",
+     "apps/metric/src/demo7/DemoSeven.jsx"
+    ],
     "showcase": [
      "apps/showcase/src/examples/menu-bar/app-mark.jsx",
      "apps/showcase/src/examples/table/data-table.jsx"
     ],
     "outside": {
      "website": [
+      "apps/metric/src/dashboard/Cards.jsx",
+      "apps/metric/src/dashboard/Dashboard.jsx",
       "apps/metric/src/dashboard/Recap.jsx"
      ]
     }
@@ -17705,6 +18011,130 @@
    }
   },
   {
+   "id": "MobileBrowse",
+   "name": "MobileBrowse",
+   "package": "shell",
+   "tier": "",
+   "family": "Phone",
+   "kind": "component",
+   "source": "packages/shell/src/MobileBrowse.jsx",
+   "sharesFile": [],
+   "master": null,
+   "file": null,
+   "users": {
+    "packages": 0,
+    "apps": 2,
+    "showcase": 1,
+    "outside": 2,
+    "fxr": 0,
+    "website": 2,
+    "atlas": 0,
+    "hq": 0,
+    "mirror": 0,
+    "monitor": 0,
+    "branding": 0
+   },
+   "usedBy": {
+    "sameFile": [],
+    "packages": [],
+    "apps": [
+     "apps/media/src/App.jsx",
+     "apps/metric/src/demo7/DemoSeven.jsx"
+    ],
+    "showcase": [
+     "apps/showcase/src/blocks/layouts/mobile-views.jsx"
+    ],
+    "outside": {
+     "website": [
+      "apps/media/src/App.jsx",
+      "apps/metric/src/dashboard/Dashboard.jsx"
+     ]
+    }
+   },
+   "lines": 73,
+   "props": 10,
+   "propNames": [
+    "title",
+    "pick",
+    "onSettings",
+    "end",
+    "search",
+    "row",
+    "list",
+    "bleed",
+    "nav",
+    "children"
+   ],
+   "closest": [],
+   "verdict": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+   }
+  },
+  {
+   "id": "MobileFileList",
+   "name": "MobileFileList",
+   "package": "shell",
+   "tier": "",
+   "family": "Phone",
+   "kind": "component",
+   "source": "packages/shell/src/MobileFileList.jsx",
+   "sharesFile": [],
+   "master": null,
+   "file": null,
+   "users": {
+    "packages": 5,
+    "apps": 0,
+    "showcase": 1,
+    "outside": 1,
+    "fxr": 0,
+    "website": 0,
+    "atlas": 0,
+    "hq": 0,
+    "mirror": 0,
+    "monitor": 1,
+    "branding": 0
+   },
+   "usedBy": {
+    "sameFile": [],
+    "packages": [
+     "packages/shell/src/HomeListPhone.jsx",
+     "packages/shell/src/HomeSections.jsx",
+     "packages/shell/src/MobileFiles.jsx",
+     "packages/shell/src/MobileStart.jsx",
+     "packages/shell/src/PhoneScreens.jsx"
+    ],
+    "apps": [],
+    "showcase": [
+     "apps/showcase/src/blocks/layouts/mobile-views.jsx"
+    ],
+    "outside": {
+     "monitor": [
+      "src/pages/PatchPage.jsx"
+     ]
+    }
+   },
+   "lines": 48,
+   "props": 5,
+   "propNames": [
+    "files",
+    "onOpen",
+    "menu",
+    "onMenu",
+    "empty"
+   ],
+   "closest": [
+    {
+     "name": "ScreenSearch",
+     "share": 22
+    }
+   ],
+   "verdict": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+   }
+  },
+  {
    "id": "MobileFileRow",
    "name": "MobileFileRow",
    "package": "component",
@@ -17725,11 +18155,11 @@
     "linked": true
    },
    "users": {
-    "packages": 2,
+    "packages": 3,
     "apps": 0,
     "showcase": 0,
-    "outside": 1,
-    "fxr": 1,
+    "outside": 0,
+    "fxr": 0,
     "website": 0,
     "atlas": 0,
     "hq": 0,
@@ -17741,15 +18171,12 @@
     "sameFile": [],
     "packages": [
      "packages/shell/src/HomeSections.jsx",
+     "packages/shell/src/MobileFileList.jsx",
      "packages/shell/src/PhoneScreens.jsx"
     ],
     "apps": [],
     "showcase": [],
-    "outside": {
-     "fxr": [
-      "src/editor/mobile/screens/HomePhone.jsx"
-     ]
-    }
+    "outside": {}
    },
    "lines": 55,
    "props": 9,
@@ -17767,6 +18194,127 @@
    "closest": [],
    "verdict": {
     "verdict": "keep"
+   }
+  },
+  {
+   "id": "MobileFiles",
+   "name": "MobileFiles",
+   "package": "shell",
+   "tier": "",
+   "family": "Phone",
+   "kind": "component",
+   "source": "packages/shell/src/MobileFiles.jsx",
+   "sharesFile": [],
+   "master": null,
+   "file": null,
+   "users": {
+    "packages": 0,
+    "apps": 0,
+    "showcase": 2,
+    "outside": 2,
+    "fxr": 1,
+    "website": 0,
+    "atlas": 0,
+    "hq": 0,
+    "mirror": 0,
+    "monitor": 1,
+    "branding": 0
+   },
+   "usedBy": {
+    "sameFile": [],
+    "packages": [],
+    "apps": [],
+    "showcase": [
+     "apps/showcase/src/blocks/layouts/mobile-views.jsx",
+     "apps/showcase/src/blocks/layouts/mobile.jsx"
+    ],
+    "outside": {
+     "fxr": [
+      "src/editor/mobile/screens/ScreenHome.jsx"
+     ],
+     "monitor": [
+      "src/pages/MobilePages.jsx"
+     ]
+    }
+   },
+   "lines": 36,
+   "props": 9,
+   "propNames": [
+    "title",
+    "tabs",
+    "onBack",
+    "value",
+    "onChange",
+    "onOpen",
+    "menu",
+    "end",
+    "under"
+   ],
+   "closest": [],
+   "verdict": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+   }
+  },
+  {
+   "id": "MobileHome",
+   "name": "MobileHome",
+   "package": "shell",
+   "tier": "",
+   "family": "Phone",
+   "kind": "component",
+   "source": "packages/shell/src/MobileHome.jsx",
+   "sharesFile": [],
+   "master": null,
+   "file": null,
+   "users": {
+    "packages": 2,
+    "apps": 0,
+    "showcase": 2,
+    "outside": 2,
+    "fxr": 1,
+    "website": 0,
+    "atlas": 0,
+    "hq": 0,
+    "mirror": 0,
+    "monitor": 1,
+    "branding": 0
+   },
+   "usedBy": {
+    "sameFile": [],
+    "packages": [
+     "packages/shell/src/HomeListPhone.jsx",
+     "packages/shell/src/PhoneScreens.jsx"
+    ],
+    "apps": [],
+    "showcase": [
+     "apps/showcase/src/blocks/layouts/mobile-views.jsx",
+     "apps/showcase/src/blocks/layouts/mobile.jsx"
+    ],
+    "outside": {
+     "fxr": [
+      "src/editor/mobile/screens/ScreenHome.jsx"
+     ],
+     "monitor": [
+      "src/pages/MobilePages.jsx"
+     ]
+    }
+   },
+   "lines": 42,
+   "props": 7,
+   "propNames": [
+    "title",
+    "user",
+    "onAvatar",
+    "end",
+    "under",
+    "sections",
+    "children"
+   ],
+   "closest": [],
+   "verdict": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
    }
   },
   {
@@ -17825,11 +18373,7 @@
    "closest": [
     {
      "name": "MobileSectionHeader",
-     "share": 21
-    },
-    {
-     "name": "MobileScreen",
-     "share": 21
+     "share": 20
     }
    ],
    "verdict": {
@@ -17879,11 +18423,11 @@
    "closest": [
     {
      "name": "PhoneRailPage",
-     "share": 44
+     "share": 42
     },
     {
      "name": "PhoneSection",
-     "share": 26
+     "share": 25
     },
     {
      "name": "PhoneFigures",
@@ -17952,6 +18496,56 @@
    }
   },
   {
+   "id": "MobilePlaces",
+   "name": "MobilePlaces",
+   "package": "shell",
+   "tier": "",
+   "family": "Editor",
+   "kind": "component",
+   "source": "packages/shell/src/MobilePlaces.jsx",
+   "sharesFile": [],
+   "master": null,
+   "file": null,
+   "users": {
+    "packages": 4,
+    "apps": 0,
+    "showcase": 0,
+    "outside": 0,
+    "fxr": 0,
+    "website": 0,
+    "atlas": 0,
+    "hq": 0,
+    "mirror": 0,
+    "monitor": 0,
+    "branding": 0
+   },
+   "usedBy": {
+    "sameFile": [],
+    "packages": [
+     "packages/shell/src/CatalogHome.jsx",
+     "packages/shell/src/ClassicFrame.jsx",
+     "packages/shell/src/DocsPlaces.jsx",
+     "packages/shell/src/ShellLayout.jsx"
+    ],
+    "apps": [],
+    "showcase": [],
+    "outside": {}
+   },
+   "lines": 33,
+   "props": 4,
+   "propNames": [
+    "places",
+    "currentPath",
+    "onNavigate",
+    "onPicked"
+   ],
+   "closest": [],
+   "verdict": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+   }
+  },
+  {
    "id": "MobileScreen",
    "name": "MobileScreen",
    "package": "shell",
@@ -17999,12 +18593,7 @@
     "children",
     "className"
    ],
-   "closest": [
-    {
-     "name": "MobileLargeTitle",
-     "share": 21
-    }
-   ],
+   "closest": [],
    "verdict": {
     "verdict": "no-drawing",
     "reason": "Whole screens and frames of an app"
@@ -18062,11 +18651,11 @@
    "closest": [
     {
      "name": "MobileTitlePill",
-     "share": 24
+     "share": 23
     },
     {
      "name": "MobileLargeTitle",
-     "share": 21
+     "share": 20
     }
    ],
    "verdict": {
@@ -18118,6 +18707,60 @@
     "label",
     "tone",
     "children"
+   ],
+   "closest": [],
+   "verdict": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+   }
+  },
+  {
+   "id": "MobileStart",
+   "name": "MobileStart",
+   "package": "shell",
+   "tier": "",
+   "family": "Phone",
+   "kind": "component",
+   "source": "packages/shell/src/MobileStart.jsx",
+   "sharesFile": [],
+   "master": null,
+   "file": null,
+   "users": {
+    "packages": 0,
+    "apps": 0,
+    "showcase": 1,
+    "outside": 0,
+    "fxr": 0,
+    "website": 0,
+    "atlas": 0,
+    "hq": 0,
+    "mirror": 0,
+    "monitor": 0,
+    "branding": 0
+   },
+   "usedBy": {
+    "sameFile": [],
+    "packages": [],
+    "apps": [],
+    "showcase": [
+     "apps/showcase/src/blocks/layouts/mobile-views.jsx"
+    ],
+    "outside": {}
+   },
+   "lines": 100,
+   "props": 11,
+   "propNames": [
+    "name",
+    "line",
+    "icon",
+    "presses",
+    "files",
+    "onOpen",
+    "title",
+    "more",
+    "menu",
+    "defaultView",
+    "placeholder"
    ],
    "closest": [],
    "verdict": {
@@ -18230,11 +18873,152 @@
    "closest": [
     {
      "name": "MobileSectionHeader",
-     "share": 24
+     "share": 23
     }
    ],
    "verdict": {
     "verdict": "keep"
+   }
+  },
+  {
+   "id": "MobileTools",
+   "name": "MobileTools",
+   "package": "shell",
+   "tier": "",
+   "family": "Phone",
+   "kind": "component",
+   "source": "packages/shell/src/MobileTools.jsx",
+   "sharesFile": [],
+   "master": null,
+   "file": null,
+   "users": {
+    "packages": 2,
+    "apps": 0,
+    "showcase": 0,
+    "outside": 1,
+    "fxr": 1,
+    "website": 0,
+    "atlas": 0,
+    "hq": 0,
+    "mirror": 0,
+    "monitor": 0,
+    "branding": 0
+   },
+   "usedBy": {
+    "sameFile": [],
+    "packages": [
+     "packages/shell/src/MobileStart.jsx",
+     "packages/shell/src/MobileWork.jsx"
+    ],
+    "apps": [],
+    "showcase": [],
+    "outside": {
+     "fxr": [
+      "src/editor/phone/WorkHead.jsx"
+     ]
+    }
+   },
+   "lines": 34,
+   "props": 3,
+   "propNames": [
+    "tools",
+    "ariaLabel",
+    "className"
+   ],
+   "closest": [
+    {
+     "name": "RailFoot",
+     "share": 26
+    },
+    {
+     "name": "EnvelopeModeToggle",
+     "share": 23
+    },
+    {
+     "name": "BrowseControls",
+     "share": 22
+    }
+   ],
+   "verdict": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+   }
+  },
+  {
+   "id": "MobileWork",
+   "name": "MobileWork",
+   "package": "shell",
+   "tier": "",
+   "family": "Phone",
+   "kind": "component",
+   "source": "packages/shell/src/MobileWork.jsx",
+   "sharesFile": [],
+   "master": null,
+   "file": null,
+   "users": {
+    "packages": 0,
+    "apps": 0,
+    "showcase": 2,
+    "outside": 5,
+    "fxr": 3,
+    "website": 0,
+    "atlas": 0,
+    "hq": 0,
+    "mirror": 0,
+    "monitor": 2,
+    "branding": 0
+   },
+   "usedBy": {
+    "sameFile": [],
+    "packages": [],
+    "apps": [],
+    "showcase": [
+     "apps/showcase/src/blocks/layouts/mobile-views.jsx",
+     "apps/showcase/src/blocks/layouts/mobile.jsx"
+    ],
+    "outside": {
+     "fxr": [
+      "src/editor/pages/Labs.jsx",
+      "src/editor/pages/Morph.jsx",
+      "src/editor/randomiser/WorkRandomiser.jsx"
+     ],
+     "monitor": [
+      "src/chassis/WorkScreen.jsx",
+      "src/pages/PatchPage.jsx"
+     ]
+    }
+   },
+   "lines": 103,
+   "props": 18,
+   "propNames": [
+    "title",
+    "sub",
+    "onBack",
+    "onName",
+    "nameLabel",
+    "onStep",
+    "prevLabel",
+    "nextLabel",
+    "primary",
+    "more",
+    "top",
+    "zoom",
+    "moved",
+    "rail",
+    "tools",
+    "over",
+    "children",
+    "className"
+   ],
+   "closest": [
+    {
+     "name": "PhoneTopBar",
+     "share": 25
+    }
+   ],
+   "verdict": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
    }
   },
   {
@@ -18484,7 +19268,7 @@
     "sameFile": [],
     "packages": [
      "packages/framework/src/SiteLayout.jsx",
-     "packages/shell/src/AppHub.jsx"
+     "packages/shell/src/ClassicPages.jsx"
     ],
     "apps": [
      "apps/layouts/src/media/App.jsx",
@@ -18547,8 +19331,8 @@
     "packages": 1,
     "apps": 0,
     "showcase": 0,
-    "outside": 1,
-    "fxr": 1,
+    "outside": 2,
+    "fxr": 2,
     "website": 0,
     "atlas": 0,
     "hq": 0,
@@ -18565,7 +19349,8 @@
     "showcase": [],
     "outside": {
      "fxr": [
-      "src/editor/labs/ModalRollScopes.jsx"
+      "src/editor/labs/ModalRollScopes.jsx",
+      "src/editor/randomiser/WorkRandomiser.jsx"
      ]
     }
    },
@@ -20026,13 +20811,13 @@
     "packages": 0,
     "apps": 0,
     "showcase": 0,
-    "outside": 1,
+    "outside": 2,
     "fxr": 0,
     "website": 0,
     "atlas": 0,
     "hq": 0,
     "mirror": 0,
-    "monitor": 1,
+    "monitor": 2,
     "branding": 0
    },
    "usedBy": {
@@ -20042,6 +20827,7 @@
     "showcase": [],
     "outside": {
      "monitor": [
+      "src/chassis/moduleControls.js",
       "src/modules/control/JoystickModule.jsx"
      ]
     }
@@ -23237,7 +24023,7 @@
    "usedBy": {
     "sameFile": [],
     "packages": [
-     "packages/shell/src/AppShell.jsx"
+     "packages/shell/src/ClassicFrame.jsx"
     ],
     "apps": [],
     "showcase": [],
@@ -23298,7 +24084,7 @@
     "sameFile": [],
     "packages": [
      "packages/framework/src/SideNav.jsx",
-     "packages/shell/src/AppShell.jsx"
+     "packages/shell/src/ClassicFrame.jsx"
     ],
     "apps": [],
     "showcase": [],
@@ -23308,7 +24094,7 @@
      ]
     }
    },
-   "lines": 361,
+   "lines": 358,
    "props": 2,
    "propNames": [
     "variant",
@@ -24454,8 +25240,8 @@
     "sameFile": [],
     "packages": [
      "packages/notes/src/NoteEditor.jsx",
-     "packages/shell/src/AppStudio.jsx",
      "packages/shell/src/CatalogPage.jsx",
+     "packages/shell/src/ClassicStudio.jsx",
      "packages/shell/src/HubDev.jsx",
      "packages/shell/src/SettingsScaffold.jsx",
      "packages/shell/src/StudioCreate.jsx",
@@ -25013,8 +25799,8 @@
     "packages": 2,
     "apps": 0,
     "showcase": 0,
-    "outside": 3,
-    "fxr": 3,
+    "outside": 0,
+    "fxr": 0,
     "website": 0,
     "atlas": 0,
     "hq": 0,
@@ -25028,17 +25814,11 @@
     ],
     "packages": [
      "packages/folio/src/WriterPhone.jsx",
-     "packages/shell/src/PhoneScreens.jsx"
+     "packages/shell/src/MobileFiles.jsx"
     ],
     "apps": [],
     "showcase": [],
-    "outside": {
-     "fxr": [
-      "src/editor/pages/Labs.jsx",
-      "src/editor/pages/Morph.jsx",
-      "src/editor/phone/PhoneParts.jsx"
-     ]
-    }
+    "outside": {}
    },
    "lines": 8,
    "props": 7,
@@ -25051,7 +25831,12 @@
     "disabled",
     "className"
    ],
-   "closest": [],
+   "closest": [
+    {
+     "name": "StudioCreateAction",
+     "share": 26
+    }
+   ],
    "verdict": {
     "verdict": "keep"
    }
@@ -25066,7 +25851,6 @@
    "source": "packages/shell/src/PhoneScreen.jsx",
    "sharesFile": [
     "PhoneScreen",
-    "PhoneTitleBar",
     "PhoneFootBar",
     "PhoneTabs",
     "PhoneCard",
@@ -25079,8 +25863,6 @@
     "PhoneStack",
     "PhonePress",
     "PhoneListRow",
-    "PhoneWindow",
-    "PhoneWindowRail",
     "PhoneHero",
     "PhoneFigures"
    ],
@@ -25093,90 +25875,6 @@
    },
    "file": {
     "path": "figma/PhoneCaption.figma.js",
-    "linked": true
-   },
-   "users": {
-    "packages": 1,
-    "apps": 0,
-    "showcase": 0,
-    "outside": 0,
-    "fxr": 0,
-    "website": 0,
-    "atlas": 0,
-    "hq": 0,
-    "mirror": 0,
-    "monitor": 0,
-    "branding": 0
-   },
-   "usedBy": {
-    "sameFile": [],
-    "packages": [
-     "packages/shell/src/HomeListPhone.jsx"
-    ],
-    "apps": [],
-    "showcase": [],
-    "outside": {}
-   },
-   "lines": 3,
-   "props": 1,
-   "propNames": [
-    "children"
-   ],
-   "closest": [
-    {
-     "name": "PhoneStrip",
-     "share": 100
-    },
-    {
-     "name": "PhoneStack",
-     "share": 100
-    },
-    {
-     "name": "PhoneCard",
-     "share": 28
-    }
-   ],
-   "verdict": {
-    "verdict": "keep"
-   }
-  },
-  {
-   "id": "PhoneCard",
-   "name": "PhoneCard",
-   "package": "shell",
-   "tier": "",
-   "family": "Phone",
-   "kind": "component",
-   "source": "packages/shell/src/PhoneScreen.jsx",
-   "sharesFile": [
-    "PhoneScreen",
-    "PhoneTitleBar",
-    "PhoneFootBar",
-    "PhoneTabs",
-    "PhoneTable",
-    "PhoneValueRow",
-    "PhoneChips",
-    "PhoneStepper",
-    "PhoneSection",
-    "PhoneStrip",
-    "PhoneStack",
-    "PhonePress",
-    "PhoneListRow",
-    "PhoneCaption",
-    "PhoneWindow",
-    "PhoneWindowRail",
-    "PhoneHero",
-    "PhoneFigures"
-   ],
-   "master": {
-    "name": "PhoneCard",
-    "node": "668:1674",
-    "page": "Phone",
-    "published": true,
-    "others": 0
-   },
-   "file": {
-    "path": "figma/PhoneCard.figma.js",
     "linked": true
    },
    "users": {
@@ -25199,6 +25897,81 @@
     "showcase": [],
     "outside": {}
    },
+   "lines": 296,
+   "props": 0,
+   "propNames": [],
+   "closest": [
+    {
+     "name": "PhoneListRow",
+     "share": 100
+    },
+    {
+     "name": "PhoneCatalog",
+     "share": 25
+    }
+   ],
+   "verdict": {
+    "verdict": "keep"
+   }
+  },
+  {
+   "id": "PhoneCard",
+   "name": "PhoneCard",
+   "package": "shell",
+   "tier": "",
+   "family": "Phone",
+   "kind": "component",
+   "source": "packages/shell/src/PhoneScreen.jsx",
+   "sharesFile": [
+    "PhoneScreen",
+    "PhoneFootBar",
+    "PhoneTabs",
+    "PhoneTable",
+    "PhoneValueRow",
+    "PhoneChips",
+    "PhoneStepper",
+    "PhoneSection",
+    "PhoneStrip",
+    "PhoneStack",
+    "PhonePress",
+    "PhoneListRow",
+    "PhoneCaption",
+    "PhoneHero",
+    "PhoneFigures"
+   ],
+   "master": {
+    "name": "PhoneCard",
+    "node": "668:1674",
+    "page": "Phone",
+    "published": true,
+    "others": 0
+   },
+   "file": {
+    "path": "figma/PhoneCard.figma.js",
+    "linked": true
+   },
+   "users": {
+    "packages": 0,
+    "apps": 0,
+    "showcase": 1,
+    "outside": 0,
+    "fxr": 0,
+    "website": 0,
+    "atlas": 0,
+    "hq": 0,
+    "mirror": 0,
+    "monitor": 0,
+    "branding": 0
+   },
+   "usedBy": {
+    "sameFile": [],
+    "packages": [],
+    "apps": [],
+    "showcase": [
+     "apps/showcase/src/examples/mobile-home/mobile-browse-numbers.jsx"
+    ],
+    "outside": {}
+   },
    "lines": 13,
    "props": 5,
    "propNames": [
@@ -25211,15 +25984,15 @@
    "closest": [
     {
      "name": "PhoneWindow",
-     "share": 68
+     "share": 70
     },
     {
      "name": "PhoneChips",
      "share": 35
     },
     {
-     "name": "PhoneWindowRail",
-     "share": 30
+     "name": "PhoneStrip",
+     "share": 27
     }
    ],
    "verdict": {
@@ -25285,6 +26058,14 @@
     {
      "name": "PhoneRailPage",
      "share": 34
+    },
+    {
+     "name": "PhoneListRow",
+     "share": 25
+    },
+    {
+     "name": "PhoneCaption",
+     "share": 25
     }
    ],
    "verdict": {
@@ -25301,7 +26082,6 @@
    "source": "packages/shell/src/PhoneScreen.jsx",
    "sharesFile": [
     "PhoneScreen",
-    "PhoneTitleBar",
     "PhoneFootBar",
     "PhoneTabs",
     "PhoneCard",
@@ -25314,8 +26094,6 @@
     "PhonePress",
     "PhoneListRow",
     "PhoneCaption",
-    "PhoneWindow",
-    "PhoneWindowRail",
     "PhoneHero",
     "PhoneFigures"
    ],
@@ -25369,12 +26147,8 @@
      "share": 35
     },
     {
-     "name": "PhoneListRow",
-     "share": 33
-    },
-    {
      "name": "PhoneWindow",
-     "share": 28
+     "share": 29
     }
    ],
    "verdict": {
@@ -25444,7 +26218,6 @@
    "source": "packages/shell/src/PhoneScreen.jsx",
    "sharesFile": [
     "PhoneScreen",
-    "PhoneTitleBar",
     "PhoneFootBar",
     "PhoneTabs",
     "PhoneCard",
@@ -25458,8 +26231,6 @@
     "PhonePress",
     "PhoneListRow",
     "PhoneCaption",
-    "PhoneWindow",
-    "PhoneWindowRail",
     "PhoneHero"
    ],
    "master": {
@@ -25476,7 +26247,7 @@
    "users": {
     "packages": 0,
     "apps": 0,
-    "showcase": 0,
+    "showcase": 1,
     "outside": 0,
     "fxr": 0,
     "website": 0,
@@ -25490,7 +26261,9 @@
     "sameFile": [],
     "packages": [],
     "apps": [],
-    "showcase": [],
+    "showcase": [
+     "apps/showcase/src/examples/mobile-home/mobile-browse-numbers.jsx"
+    ],
     "outside": {}
    },
    "lines": 13,
@@ -25526,7 +26299,6 @@
    "source": "packages/shell/src/PhoneScreen.jsx",
    "sharesFile": [
     "PhoneScreen",
-    "PhoneTitleBar",
     "PhoneTabs",
     "PhoneCard",
     "PhoneTable",
@@ -25539,8 +26311,6 @@
     "PhonePress",
     "PhoneListRow",
     "PhoneCaption",
-    "PhoneWindow",
-    "PhoneWindowRail",
     "PhoneHero",
     "PhoneFigures"
    ],
@@ -25570,19 +26340,20 @@
    },
    "usedBy": {
     "sameFile": [
-     "PhoneScreen"
+     "PhoneScreen",
+     "PhoneListRow",
+     "PhoneCaption"
     ],
     "packages": [],
     "apps": [],
     "showcase": [],
     "outside": {}
    },
-   "lines": 20,
-   "props": 3,
+   "lines": 3,
+   "props": 2,
    "propNames": [
     "items",
-    "labels",
-    "className"
+    "labels"
    ],
    "closest": [],
    "verdict": {
@@ -25599,7 +26370,6 @@
    "source": "packages/shell/src/PhoneScreen.jsx",
    "sharesFile": [
     "PhoneScreen",
-    "PhoneTitleBar",
     "PhoneFootBar",
     "PhoneTabs",
     "PhoneCard",
@@ -25613,8 +26383,6 @@
     "PhonePress",
     "PhoneListRow",
     "PhoneCaption",
-    "PhoneWindow",
-    "PhoneWindowRail",
     "PhoneFigures"
    ],
    "master": {
@@ -25707,11 +26475,11 @@
     "showcase": [],
     "outside": {
      "fxr": [
-      "src/editor/phone/PhoneParts.jsx"
+      "src/editor/phone/WorkHead.jsx"
      ]
     }
    },
-   "lines": 60,
+   "lines": 59,
    "props": 4,
    "propNames": [
     "label",
@@ -25773,7 +26541,7 @@
      ]
     }
    },
-   "lines": 47,
+   "lines": 48,
    "props": 16,
    "propNames": [
     "places",
@@ -25809,7 +26577,6 @@
    "source": "packages/shell/src/PhoneScreen.jsx",
    "sharesFile": [
     "PhoneScreen",
-    "PhoneTitleBar",
     "PhoneFootBar",
     "PhoneTabs",
     "PhoneCard",
@@ -25822,8 +26589,6 @@
     "PhoneStack",
     "PhonePress",
     "PhoneCaption",
-    "PhoneWindow",
-    "PhoneWindowRail",
     "PhoneHero",
     "PhoneFigures"
    ],
@@ -25839,7 +26604,7 @@
     "linked": true
    },
    "users": {
-    "packages": 5,
+    "packages": 2,
     "apps": 0,
     "showcase": 2,
     "outside": 0,
@@ -25855,10 +26620,7 @@
     "sameFile": [],
     "packages": [
      "packages/folio/src/FolioPhone.jsx",
-     "packages/shell/src/DocsArticle.jsx",
-     "packages/shell/src/HomeListPhone.jsx",
-     "packages/shell/src/PhoneNav.jsx",
-     "packages/shell/src/PhoneScreens.jsx"
+     "packages/shell/src/DocsArticle.jsx"
     ],
     "apps": [],
     "showcase": [
@@ -25867,20 +26629,17 @@
     ],
     "outside": {}
    },
-   "lines": 12,
-   "props": 6,
-   "propNames": [
-    "icon",
-    "label",
-    "value",
-    "lit",
-    "variant",
-    "onClick"
-   ],
+   "lines": 296,
+   "props": 0,
+   "propNames": [],
    "closest": [
     {
-     "name": "PhoneChips",
-     "share": 33
+     "name": "PhoneCaption",
+     "share": 100
+    },
+    {
+     "name": "PhoneCatalog",
+     "share": 25
     }
    ],
    "verdict": {
@@ -25908,9 +26667,9 @@
     "linked": true
    },
    "users": {
-    "packages": 3,
+    "packages": 5,
     "apps": 0,
-    "showcase": 0,
+    "showcase": 2,
     "outside": 1,
     "fxr": 1,
     "website": 0,
@@ -25923,22 +26682,29 @@
    "usedBy": {
     "sameFile": [],
     "packages": [
-     "packages/shell/src/AppShell.jsx",
+     "packages/shell/src/ClassicFrame.jsx",
      "packages/shell/src/HubLanding.jsx",
-     "packages/shell/src/PhoneLayout.jsx"
+     "packages/shell/src/MobileWork.jsx",
+     "packages/shell/src/PhoneLayout.jsx",
+     "packages/shell/src/PhoneScreen.jsx"
     ],
     "apps": [],
-    "showcase": [],
+    "showcase": [
+     "apps/showcase/src/blocks/layouts/mobile-views.jsx",
+     "apps/showcase/src/examples/mobile-home/mobile-home.jsx"
+    ],
     "outside": {
      "fxr": [
       "src/editor/app/PhoneNav.jsx"
      ]
     }
    },
-   "lines": 57,
-   "props": 6,
+   "lines": 75,
+   "props": 8,
    "propNames": [
     "items",
+    "tools",
+    "labels",
     "currentPath",
     "onNavigate",
     "iconComponent",
@@ -25966,11 +26732,11 @@
    "master": null,
    "file": null,
    "users": {
-    "packages": 5,
+    "packages": 7,
     "apps": 0,
-    "showcase": 0,
-    "outside": 3,
-    "fxr": 2,
+    "showcase": 1,
+    "outside": 2,
+    "fxr": 1,
     "website": 0,
     "atlas": 0,
     "hq": 0,
@@ -25985,15 +26751,18 @@
     "packages": [
      "packages/folio/src/FolioPhone.jsx",
      "packages/shell/src/DocsArticle.jsx",
-     "packages/shell/src/HomeListPhone.jsx",
+     "packages/shell/src/MobileBrowse.jsx",
+     "packages/shell/src/MobileFiles.jsx",
+     "packages/shell/src/MobileHome.jsx",
      "packages/shell/src/PhoneLayout.jsx",
      "packages/shell/src/PhoneScreens.jsx"
     ],
     "apps": [],
-    "showcase": [],
+    "showcase": [
+     "apps/showcase/src/blocks/layouts/mobile-views.jsx"
+    ],
     "outside": {
      "fxr": [
-      "src/editor/mobile/screens/HomePhone.jsx",
       "src/editor/pages/Library.jsx"
      ],
      "monitor": [
@@ -26001,17 +26770,19 @@
      ]
     }
    },
-   "lines": 13,
-   "props": 8,
+   "lines": 14,
+   "props": 10,
    "propNames": [
     "title",
+    "head",
     "end",
     "bleed",
     "wide",
     "bar",
     "action",
     "children",
-    "className"
+    "className",
+    "onScroll"
    ],
    "closest": [],
    "verdict": {
@@ -26029,7 +26800,6 @@
    "source": "packages/shell/src/PhoneScreen.jsx",
    "sharesFile": [
     "PhoneScreen",
-    "PhoneTitleBar",
     "PhoneFootBar",
     "PhoneTabs",
     "PhoneCard",
@@ -26042,8 +26812,6 @@
     "PhoneStack",
     "PhoneListRow",
     "PhoneCaption",
-    "PhoneWindow",
-    "PhoneWindowRail",
     "PhoneHero",
     "PhoneFigures"
    ],
@@ -26061,7 +26829,7 @@
    "users": {
     "packages": 1,
     "apps": 0,
-    "showcase": 0,
+    "showcase": 1,
     "outside": 0,
     "fxr": 0,
     "website": 0,
@@ -26077,7 +26845,9 @@
      "packages/shell/src/HomeSections.jsx"
     ],
     "apps": [],
-    "showcase": [],
+    "showcase": [
+     "apps/showcase/src/blocks/layouts/mobile-views.jsx"
+    ],
     "outside": {}
    },
    "lines": 8,
@@ -26098,11 +26868,11 @@
   {
    "id": "PhoneRail",
    "name": "PhoneRail",
-   "package": "shell",
-   "tier": "",
+   "package": "component",
+   "tier": "organisms",
    "family": "Phone",
    "kind": "component",
-   "source": "packages/shell/src/PhoneRail.jsx",
+   "source": "packages/component/src/organisms/PhoneRail.jsx",
    "sharesFile": [],
    "master": {
     "name": "PhoneRail",
@@ -26116,38 +26886,31 @@
     "linked": true
    },
    "users": {
-    "packages": 1,
+    "packages": 3,
     "apps": 0,
-    "showcase": 1,
-    "outside": 2,
-    "fxr": 1,
+    "showcase": 0,
+    "outside": 0,
+    "fxr": 0,
     "website": 0,
     "atlas": 0,
     "hq": 0,
     "mirror": 0,
-    "monitor": 1,
+    "monitor": 0,
     "branding": 0
    },
    "usedBy": {
     "sameFile": [],
     "packages": [
-     "packages/shell/src/PhoneScreen.jsx"
+     "packages/component/src/organisms/PhoneWindowRail.jsx",
+     "packages/shell/src/MobileStart.jsx",
+     "packages/shell/src/MobileWork.jsx"
     ],
     "apps": [],
-    "showcase": [
-     "apps/showcase/src/blocks/layouts/mobile.jsx"
-    ],
-    "outside": {
-     "fxr": [
-      "src/editor/phone/PhoneRail.jsx"
-     ],
-     "monitor": [
-      "src/chassis/WorkScreen.jsx"
-     ]
-    }
+    "showcase": [],
+    "outside": {}
    },
-   "lines": 177,
-   "props": 12,
+   "lines": 214,
+   "props": 13,
    "propNames": [
     "rest",
     "onRest",
@@ -26159,6 +26922,7 @@
     "half",
     "bottomClear",
     "fit",
+    "modal",
     "label",
     "children"
    ],
@@ -26186,13 +26950,13 @@
     "packages": 0,
     "apps": 0,
     "showcase": 0,
-    "outside": 0,
+    "outside": 1,
     "fxr": 0,
     "website": 0,
     "atlas": 0,
     "hq": 0,
     "mirror": 0,
-    "monitor": 0,
+    "monitor": 1,
     "branding": 0
    },
    "usedBy": {
@@ -26200,7 +26964,11 @@
     "packages": [],
     "apps": [],
     "showcase": [],
-    "outside": {}
+    "outside": {
+     "monitor": [
+      "src/pages/PatchPage.jsx"
+     ]
+    }
    },
    "lines": 11,
    "props": 4,
@@ -26213,7 +26981,7 @@
    "closest": [
     {
      "name": "MobileNavBar",
-     "share": 44
+     "share": 42
     },
     {
      "name": "PhoneCatalog",
@@ -26221,7 +26989,7 @@
     },
     {
      "name": "PhoneSection",
-     "share": 29
+     "share": 28
     }
    ],
    "verdict": {
@@ -26254,9 +27022,9 @@
     "linked": true
    },
    "users": {
-    "packages": 5,
-    "apps": 1,
-    "showcase": 3,
+    "packages": 4,
+    "apps": 0,
+    "showcase": 2,
     "outside": 1,
     "fxr": 0,
     "website": 0,
@@ -26272,14 +27040,10 @@
      "packages/folio/src/FolioPhone.jsx",
      "packages/folio/src/FolioResume.jsx",
      "packages/folio/src/ResumeApplications.jsx",
-     "packages/shell/src/HomeListPhone.jsx",
      "packages/shell/src/HomeSections.jsx"
     ],
-    "apps": [
-     "apps/folio/src/fixture/pages.jsx"
-    ],
+    "apps": [],
     "showcase": [
-     "apps/showcase/src/blocks/layouts/mobile.jsx",
      "apps/showcase/src/blocks/layouts/schedule.jsx",
      "apps/showcase/src/examples/phone-screen/phone-layout.jsx"
     ],
@@ -26314,7 +27078,6 @@
    "kind": "component",
    "source": "packages/shell/src/PhoneScreen.jsx",
    "sharesFile": [
-    "PhoneTitleBar",
     "PhoneFootBar",
     "PhoneTabs",
     "PhoneCard",
@@ -26328,8 +27091,6 @@
     "PhonePress",
     "PhoneListRow",
     "PhoneCaption",
-    "PhoneWindow",
-    "PhoneWindowRail",
     "PhoneHero",
     "PhoneFigures"
    ],
@@ -26339,13 +27100,13 @@
     "packages": 2,
     "apps": 0,
     "showcase": 0,
-    "outside": 1,
+    "outside": 0,
     "fxr": 0,
     "website": 0,
     "atlas": 0,
     "hq": 0,
     "mirror": 0,
-    "monitor": 1,
+    "monitor": 0,
     "branding": 0
    },
    "usedBy": {
@@ -26356,11 +27117,7 @@
     ],
     "apps": [],
     "showcase": [],
-    "outside": {
-     "monitor": [
-      "src/chassis/WorkScreen.jsx"
-     ]
-    }
+    "outside": {}
    },
    "lines": 10,
    "props": 8,
@@ -26390,7 +27147,6 @@
    "source": "packages/shell/src/PhoneScreen.jsx",
    "sharesFile": [
     "PhoneScreen",
-    "PhoneTitleBar",
     "PhoneFootBar",
     "PhoneTabs",
     "PhoneCard",
@@ -26403,17 +27159,15 @@
     "PhonePress",
     "PhoneListRow",
     "PhoneCaption",
-    "PhoneWindow",
-    "PhoneWindowRail",
     "PhoneHero",
     "PhoneFigures"
    ],
    "master": null,
    "file": null,
    "users": {
-    "packages": 5,
+    "packages": 3,
     "apps": 0,
-    "showcase": 0,
+    "showcase": 1,
     "outside": 0,
     "fxr": 0,
     "website": 0,
@@ -26428,12 +27182,12 @@
     "packages": [
      "packages/folio/src/FolioPhone.jsx",
      "packages/shell/src/DocsArticle.jsx",
-     "packages/shell/src/HomeListPhone.jsx",
-     "packages/shell/src/HomeSections.jsx",
-     "packages/shell/src/PhoneScreens.jsx"
+     "packages/shell/src/HomeSections.jsx"
     ],
     "apps": [],
-    "showcase": [],
+    "showcase": [
+     "apps/showcase/src/blocks/layouts/mobile-views.jsx"
+    ],
     "outside": {}
    },
    "lines": 14,
@@ -26447,16 +27201,16 @@
    ],
    "closest": [
     {
-     "name": "PhoneRailPage",
-     "share": 29
-    },
-    {
      "name": "PhoneFigures",
      "share": 29
     },
     {
+     "name": "PhoneRailPage",
+     "share": 28
+    },
+    {
      "name": "MobileNavBar",
-     "share": 26
+     "share": 25
     }
    ],
    "verdict": {
@@ -26474,7 +27228,6 @@
    "source": "packages/shell/src/PhoneScreen.jsx",
    "sharesFile": [
     "PhoneScreen",
-    "PhoneTitleBar",
     "PhoneFootBar",
     "PhoneTabs",
     "PhoneCard",
@@ -26487,15 +27240,13 @@
     "PhonePress",
     "PhoneListRow",
     "PhoneCaption",
-    "PhoneWindow",
-    "PhoneWindowRail",
     "PhoneHero",
     "PhoneFigures"
    ],
    "master": null,
    "file": null,
    "users": {
-    "packages": 1,
+    "packages": 2,
     "apps": 0,
     "showcase": 0,
     "outside": 0,
@@ -26510,7 +27261,8 @@
    "usedBy": {
     "sameFile": [],
     "packages": [
-     "packages/shell/src/HomeSections.jsx"
+     "packages/shell/src/HomeSections.jsx",
+     "packages/shell/src/MobileStart.jsx"
     ],
     "apps": [],
     "showcase": [],
@@ -26528,12 +27280,8 @@
      "share": 100
     },
     {
-     "name": "PhoneCaption",
-     "share": 100
-    },
-    {
      "name": "PhoneCard",
-     "share": 28
+     "share": 27
     }
    ],
    "verdict": {
@@ -26551,7 +27299,6 @@
    "source": "packages/shell/src/PhoneScreen.jsx",
    "sharesFile": [
     "PhoneScreen",
-    "PhoneTitleBar",
     "PhoneFootBar",
     "PhoneTabs",
     "PhoneCard",
@@ -26564,8 +27311,6 @@
     "PhonePress",
     "PhoneListRow",
     "PhoneCaption",
-    "PhoneWindow",
-    "PhoneWindowRail",
     "PhoneHero",
     "PhoneFigures"
    ],
@@ -26624,7 +27369,6 @@
    "source": "packages/shell/src/PhoneScreen.jsx",
    "sharesFile": [
     "PhoneScreen",
-    "PhoneTitleBar",
     "PhoneFootBar",
     "PhoneTabs",
     "PhoneCard",
@@ -26637,8 +27381,6 @@
     "PhonePress",
     "PhoneListRow",
     "PhoneCaption",
-    "PhoneWindow",
-    "PhoneWindowRail",
     "PhoneHero",
     "PhoneFigures"
    ],
@@ -26647,7 +27389,7 @@
    "users": {
     "packages": 2,
     "apps": 0,
-    "showcase": 0,
+    "showcase": 1,
     "outside": 0,
     "fxr": 0,
     "website": 0,
@@ -26664,7 +27406,9 @@
      "packages/shell/src/HomeSections.jsx"
     ],
     "apps": [],
-    "showcase": [],
+    "showcase": [
+     "apps/showcase/src/blocks/layouts/mobile-views.jsx"
+    ],
     "outside": {}
    },
    "lines": 3,
@@ -26678,12 +27422,8 @@
      "share": 100
     },
     {
-     "name": "PhoneCaption",
-     "share": 100
-    },
-    {
      "name": "PhoneCard",
-     "share": 28
+     "share": 27
     }
    ],
    "verdict": {
@@ -26701,7 +27441,6 @@
    "source": "packages/shell/src/PhoneScreen.jsx",
    "sharesFile": [
     "PhoneScreen",
-    "PhoneTitleBar",
     "PhoneFootBar",
     "PhoneTabs",
     "PhoneCard",
@@ -26714,8 +27453,6 @@
     "PhonePress",
     "PhoneListRow",
     "PhoneCaption",
-    "PhoneWindow",
-    "PhoneWindowRail",
     "PhoneHero",
     "PhoneFigures"
    ],
@@ -26733,7 +27470,7 @@
    "users": {
     "packages": 0,
     "apps": 0,
-    "showcase": 0,
+    "showcase": 1,
     "outside": 0,
     "fxr": 0,
     "website": 0,
@@ -26747,7 +27484,9 @@
     "sameFile": [],
     "packages": [],
     "apps": [],
-    "showcase": [],
+    "showcase": [
+     "apps/showcase/src/examples/mobile-home/mobile-browse-numbers.jsx"
+    ],
     "outside": {}
    },
    "lines": 27,
@@ -26775,7 +27514,6 @@
    "source": "packages/shell/src/PhoneScreen.jsx",
    "sharesFile": [
     "PhoneScreen",
-    "PhoneTitleBar",
     "PhoneFootBar",
     "PhoneCard",
     "PhoneTable",
@@ -26788,8 +27526,6 @@
     "PhonePress",
     "PhoneListRow",
     "PhoneCaption",
-    "PhoneWindow",
-    "PhoneWindowRail",
     "PhoneHero",
     "PhoneFigures"
    ],
@@ -26850,30 +27586,14 @@
   {
    "id": "PhoneTitleBar",
    "name": "PhoneTitleBar",
-   "package": "shell",
-   "tier": "",
+   "package": "component",
+   "tier": "organisms",
    "family": "Phone",
    "kind": "component",
-   "source": "packages/shell/src/PhoneScreen.jsx",
+   "source": "packages/component/src/organisms/PhoneWindowRail.jsx",
    "sharesFile": [
-    "PhoneScreen",
-    "PhoneFootBar",
-    "PhoneTabs",
-    "PhoneCard",
-    "PhoneTable",
-    "PhoneValueRow",
-    "PhoneChips",
-    "PhoneStepper",
-    "PhoneSection",
-    "PhoneStrip",
-    "PhoneStack",
-    "PhonePress",
-    "PhoneListRow",
-    "PhoneCaption",
-    "PhoneWindow",
     "PhoneWindowRail",
-    "PhoneHero",
-    "PhoneFigures"
+    "PhoneWindow"
    ],
    "master": {
     "name": "PhoneTitleBar",
@@ -26887,7 +27607,7 @@
     "linked": true
    },
    "users": {
-    "packages": 0,
+    "packages": 1,
     "apps": 0,
     "showcase": 0,
     "outside": 0,
@@ -26901,15 +27621,16 @@
    },
    "usedBy": {
     "sameFile": [
-     "PhoneScreen",
      "PhoneWindow"
     ],
-    "packages": [],
+    "packages": [
+     "packages/shell/src/PhoneScreen.jsx"
+    ],
     "apps": [],
     "showcase": [],
     "outside": {}
    },
-   "lines": 23,
+   "lines": 21,
    "props": 9,
    "propNames": [
     "title",
@@ -26950,38 +27671,29 @@
     "linked": true
    },
    "users": {
-    "packages": 1,
+    "packages": 2,
     "apps": 0,
-    "showcase": 1,
-    "outside": 3,
-    "fxr": 2,
+    "showcase": 0,
+    "outside": 0,
+    "fxr": 0,
     "website": 0,
     "atlas": 0,
     "hq": 0,
     "mirror": 0,
-    "monitor": 1,
+    "monitor": 0,
     "branding": 0
    },
    "usedBy": {
     "sameFile": [],
     "packages": [
+     "packages/shell/src/MobileWork.jsx",
      "packages/shell/src/PhoneScreens.jsx"
     ],
     "apps": [],
-    "showcase": [
-     "apps/showcase/src/blocks/layouts/mobile.jsx"
-    ],
-    "outside": {
-     "fxr": [
-      "src/editor/pages/Labs.jsx",
-      "src/editor/pages/Morph.jsx"
-     ],
-     "monitor": [
-      "src/chassis/WorkScreen.jsx"
-     ]
-    }
+    "showcase": [],
+    "outside": {}
    },
-   "lines": 24,
+   "lines": 26,
    "props": 11,
    "propNames": [
     "title",
@@ -26996,7 +27708,12 @@
     "primary",
     "more"
    ],
-   "closest": [],
+   "closest": [
+    {
+     "name": "MobileWork",
+     "share": 25
+    }
+   ],
    "verdict": {
     "verdict": "keep"
    }
@@ -27011,7 +27728,6 @@
    "source": "packages/shell/src/PhoneScreen.jsx",
    "sharesFile": [
     "PhoneScreen",
-    "PhoneTitleBar",
     "PhoneFootBar",
     "PhoneTabs",
     "PhoneCard",
@@ -27024,8 +27740,6 @@
     "PhonePress",
     "PhoneListRow",
     "PhoneCaption",
-    "PhoneWindow",
-    "PhoneWindowRail",
     "PhoneHero",
     "PhoneFigures"
    ],
@@ -27043,7 +27757,7 @@
    "users": {
     "packages": 0,
     "apps": 0,
-    "showcase": 0,
+    "showcase": 1,
     "outside": 0,
     "fxr": 0,
     "website": 0,
@@ -27057,7 +27771,9 @@
     "sameFile": [],
     "packages": [],
     "apps": [],
-    "showcase": [],
+    "showcase": [
+     "apps/showcase/src/blocks/layouts/mobile-views.jsx"
+    ],
     "outside": {}
    },
    "lines": 10,
@@ -27075,30 +27791,14 @@
   {
    "id": "PhoneWindow",
    "name": "PhoneWindow",
-   "package": "shell",
-   "tier": "",
+   "package": "component",
+   "tier": "organisms",
    "family": "Phone",
    "kind": "component",
-   "source": "packages/shell/src/PhoneScreen.jsx",
+   "source": "packages/component/src/organisms/PhoneWindowRail.jsx",
    "sharesFile": [
-    "PhoneScreen",
-    "PhoneTitleBar",
-    "PhoneFootBar",
-    "PhoneTabs",
-    "PhoneCard",
-    "PhoneTable",
-    "PhoneValueRow",
-    "PhoneChips",
-    "PhoneStepper",
-    "PhoneSection",
-    "PhoneStrip",
-    "PhoneStack",
-    "PhonePress",
-    "PhoneListRow",
-    "PhoneCaption",
     "PhoneWindowRail",
-    "PhoneHero",
-    "PhoneFigures"
+    "PhoneTitleBar"
    ],
    "master": null,
    "file": null,
@@ -27136,15 +27836,15 @@
    "closest": [
     {
      "name": "PhoneCard",
-     "share": 68
+     "share": 70
     },
     {
      "name": "PhoneChips",
-     "share": 28
+     "share": 29
     },
     {
      "name": "PhoneWindowRail",
-     "share": 25
+     "share": 23
     }
    ],
    "verdict": {
@@ -27155,37 +27855,21 @@
   {
    "id": "PhoneWindowRail",
    "name": "PhoneWindowRail",
-   "package": "shell",
-   "tier": "",
+   "package": "component",
+   "tier": "organisms",
    "family": "Phone",
    "kind": "component",
-   "source": "packages/shell/src/PhoneScreen.jsx",
+   "source": "packages/component/src/organisms/PhoneWindowRail.jsx",
    "sharesFile": [
-    "PhoneScreen",
-    "PhoneTitleBar",
-    "PhoneFootBar",
-    "PhoneTabs",
-    "PhoneCard",
-    "PhoneTable",
-    "PhoneValueRow",
-    "PhoneChips",
-    "PhoneStepper",
-    "PhoneSection",
-    "PhoneStrip",
-    "PhoneStack",
-    "PhonePress",
-    "PhoneListRow",
-    "PhoneCaption",
     "PhoneWindow",
-    "PhoneHero",
-    "PhoneFigures"
+    "PhoneTitleBar"
    ],
    "master": null,
    "file": null,
    "users": {
-    "packages": 11,
+    "packages": 17,
     "apps": 0,
-    "showcase": 0,
+    "showcase": 2,
     "outside": 0,
     "fxr": 0,
     "website": 0,
@@ -27198,40 +27882,50 @@
    "usedBy": {
     "sameFile": [],
     "packages": [
+     "packages/component/src/organisms/Rail.jsx",
+     "packages/component/src/organisms/WindowFrame.jsx",
      "packages/folio/src/FolioPhone.jsx",
      "packages/folio/src/WriterPhone.jsx",
      "packages/folio/src/resume/components/KitOptions.jsx",
+     "packages/folio/src/resume/components/ResumeFrame.jsx",
      "packages/shell/src/CatalogHome.jsx",
+     "packages/shell/src/ClassicFrame.jsx",
      "packages/shell/src/DocsArticle.jsx",
-     "packages/shell/src/HomeListPhone.jsx",
+     "packages/shell/src/DocsPlaces.jsx",
      "packages/shell/src/HubSettingsRail.jsx",
+     "packages/shell/src/MobileFilterPress.jsx",
      "packages/shell/src/PhoneLayout.jsx",
      "packages/shell/src/PhoneNav.jsx",
      "packages/shell/src/PhoneScreens.jsx",
+     "packages/shell/src/ShellLayout.jsx",
      "packages/shell/src/WindowSignIn.jsx"
     ],
     "apps": [],
-    "showcase": [],
+    "showcase": [
+     "apps/showcase/src/blocks/layouts/mobile-views.jsx",
+     "apps/showcase/src/examples/mobile-home/mobile-work-tools.jsx"
+    ],
     "outside": {}
    },
-   "lines": 6,
-   "props": 6,
+   "lines": 7,
+   "props": 7,
    "propNames": [
     "title",
     "onClose",
     "end",
     "flush",
     "fit",
+    "modal",
     "children"
    ],
    "closest": [
     {
      "name": "PhoneCard",
-     "share": 30
+     "share": 26
     },
     {
      "name": "PhoneWindow",
-     "share": 25
+     "share": 23
     }
    ],
    "verdict": {
@@ -27320,7 +28014,7 @@
     "linked": true
    },
    "users": {
-    "packages": 8,
+    "packages": 9,
     "apps": 0,
     "showcase": 1,
     "outside": 6,
@@ -27342,7 +28036,8 @@
      "packages/component/src/organisms/WindowColorModes.jsx",
      "packages/component/src/organisms/WindowExport.jsx",
      "packages/folio/src/Rich.jsx",
-     "packages/folio/src/Writer.jsx"
+     "packages/folio/src/Writer.jsx",
+     "packages/print/src/PrintStudio.jsx"
     ],
     "apps": [],
     "showcase": [
@@ -27989,11 +28684,11 @@
     "packages": 4,
     "apps": 0,
     "showcase": 0,
-    "outside": 1,
+    "outside": 2,
     "fxr": 0,
     "website": 1,
     "atlas": 0,
-    "hq": 0,
+    "hq": 1,
     "mirror": 0,
     "monitor": 0,
     "branding": 0
@@ -28011,6 +28706,9 @@
     "outside": {
      "website": [
       "apps/record/src/components/DashboardCard.jsx"
+     ],
+     "hq": [
+      "apps/folio-hq/src/dashboard/Dashboard.jsx"
      ]
     }
    },
@@ -28309,7 +29007,7 @@
    "closest": [
     {
      "name": "RackRow",
-     "share": 21
+     "share": 22
     }
    ],
    "verdict": {
@@ -28365,7 +29063,7 @@
    "closest": [
     {
      "name": "RackCase",
-     "share": 21
+     "share": 22
     }
    ],
    "verdict": {
@@ -28564,7 +29262,7 @@
     "linked": true
    },
    "users": {
-    "packages": 19,
+    "packages": 21,
     "apps": 2,
     "showcase": 2,
     "outside": 17,
@@ -28589,10 +29287,12 @@
      "packages/component/src/organisms/RandomiserScreens.jsx",
      "packages/component/src/organisms/SettingsPanel.jsx",
      "packages/component/src/organisms/TypeScreenChrome.jsx",
-     "packages/component/src/organisms/WindowFrame.jsx",
      "packages/folio/src/Browser.jsx",
      "packages/folio/src/EditorChrome.jsx",
+     "packages/folio/src/FolioDocument.jsx",
      "packages/folio/src/Writer.jsx",
+     "packages/folio/src/resume/components/ResumeFrame.jsx",
+     "packages/print/src/PrintStudio.jsx",
      "packages/shell/src/DeckScreenChrome.jsx",
      "packages/shell/src/DocsRail.jsx",
      "packages/shell/src/ReaderPage.jsx",
@@ -28635,7 +29335,7 @@
      ]
     }
    },
-   "lines": 376,
+   "lines": 360,
    "props": 1,
    "propNames": [
     "role"
@@ -28668,7 +29368,7 @@
    "master": null,
    "file": null,
    "users": {
-    "packages": 3,
+    "packages": 2,
     "apps": 0,
     "showcase": 0,
     "outside": 1,
@@ -28689,8 +29389,7 @@
     ],
     "packages": [
      "packages/component/src/organisms/RailEffectRow.jsx",
-     "packages/component/src/organisms/Stroke.jsx",
-     "packages/shell/src/DocsRail.jsx"
+     "packages/component/src/organisms/Stroke.jsx"
     ],
     "apps": [],
     "showcase": [],
@@ -29125,13 +29824,13 @@
     "packages": 0,
     "apps": 0,
     "showcase": 0,
-    "outside": 3,
+    "outside": 2,
     "fxr": 1,
     "website": 0,
     "atlas": 0,
     "hq": 0,
     "mirror": 0,
-    "monitor": 2,
+    "monitor": 1,
     "branding": 0
    },
    "usedBy": {
@@ -29144,8 +29843,7 @@
       "src/editor/home/RailFile.jsx"
      ],
      "monitor": [
-      "src/pages/HomePage.jsx",
-      "src/pages/LibraryPage.jsx"
+      "src/pages/files.jsx"
      ]
     }
    },
@@ -29337,7 +30035,7 @@
    "master": null,
    "file": null,
    "users": {
-    "packages": 1,
+    "packages": 0,
     "apps": 0,
     "showcase": 0,
     "outside": 1,
@@ -29351,9 +30049,7 @@
    },
    "usedBy": {
     "sameFile": [],
-    "packages": [
-     "packages/shell/src/DocsRail.jsx"
-    ],
+    "packages": [],
     "apps": [],
     "showcase": [],
     "outside": {
@@ -29444,11 +30140,15 @@
    "closest": [
     {
      "name": "EnvelopeModeToggle",
-     "share": 31
+     "share": 30
     },
     {
      "name": "PhoneTabs",
      "share": 28
+    },
+    {
+     "name": "MobileTools",
+     "share": 26
     }
    ],
    "verdict": {
@@ -29583,7 +30283,7 @@
     "linked": true
    },
    "users": {
-    "packages": 13,
+    "packages": 15,
     "apps": 1,
     "showcase": 8,
     "outside": 6,
@@ -29607,9 +30307,11 @@
      "packages/component/src/organisms/TypeScreenChrome.jsx",
      "packages/folio/src/Browser.jsx",
      "packages/folio/src/FolioDashboard.jsx",
+     "packages/folio/src/FolioDocument.jsx",
      "packages/folio/src/Writer.jsx",
+     "packages/folio/src/resume/components/ResumeFrame.jsx",
+     "packages/print/src/PrintStudio.jsx",
      "packages/shell/src/DeckScreenChrome.jsx",
-     "packages/shell/src/DocsRail.jsx",
      "packages/shell/src/RightRail.jsx"
     ],
     "apps": [
@@ -30527,7 +31229,7 @@
     },
     {
      "name": "RailRackView",
-     "share": 22
+     "share": 21
     }
    ],
    "verdict": {
@@ -30652,7 +31354,7 @@
    "closest": [
     {
      "name": "RailRack",
-     "share": 22
+     "share": 21
     }
    ],
    "verdict": {
@@ -30776,7 +31478,7 @@
    "master": null,
    "file": null,
    "users": {
-    "packages": 2,
+    "packages": 3,
     "apps": 0,
     "showcase": 0,
     "outside": 6,
@@ -30792,7 +31494,8 @@
     "sameFile": [],
     "packages": [
      "packages/component/src/organisms/TypeScreenChrome.jsx",
-     "packages/database/src/DatabaseScreen.jsx"
+     "packages/database/src/DatabaseScreen.jsx",
+     "packages/folio/src/Writer.jsx"
     ],
     "apps": [],
     "showcase": [],
@@ -31374,7 +32077,7 @@
    "master": null,
    "file": null,
    "users": {
-    "packages": 3,
+    "packages": 4,
     "apps": 0,
     "showcase": 0,
     "outside": 0,
@@ -31391,13 +32094,14 @@
     "packages": [
      "packages/folio/src/FolioDocument.jsx",
      "packages/folio/src/WriterReader.jsx",
-     "packages/shell/src/DocsArticle.jsx"
+     "packages/shell/src/DocsArticle.jsx",
+     "packages/shell/src/DocsSite.jsx"
     ],
     "apps": [],
     "showcase": [],
     "outside": {}
    },
-   "lines": 143,
+   "lines": 141,
    "props": 25,
    "propNames": [
     "variant",
@@ -31581,7 +32285,7 @@
     }
    },
    "lines": 6,
-   "props": 12,
+   "props": 11,
    "propNames": [
     "withHandle",
     "axis",
@@ -31592,7 +32296,6 @@
     "value",
     "min",
     "max",
-    "grab",
     "label",
     "className"
    ],
@@ -31673,11 +32376,11 @@
     "packages": 0,
     "apps": 0,
     "showcase": 2,
-    "outside": 1,
+    "outside": 0,
     "fxr": 0,
     "website": 0,
     "atlas": 0,
-    "hq": 1,
+    "hq": 0,
     "mirror": 0,
     "monitor": 0,
     "branding": 0
@@ -31690,11 +32393,7 @@
      "apps/showcase/src/Shell.jsx",
      "apps/showcase/src/pages/IconsPage.jsx"
     ],
-    "outside": {
-     "hq": [
-      "apps/site/src/App.jsx"
-     ]
-    }
+    "outside": {}
    },
    "lines": 205,
    "props": 14,
@@ -32033,11 +32732,11 @@
     "packages": 1,
     "apps": 1,
     "showcase": 1,
-    "outside": 0,
+    "outside": 2,
     "fxr": 0,
-    "website": 0,
+    "website": 1,
     "atlas": 0,
-    "hq": 0,
+    "hq": 1,
     "mirror": 0,
     "monitor": 0,
     "branding": 0
@@ -32053,10 +32752,17 @@
     "showcase": [
      "apps/showcase/src/blocks/layouts/schedule.jsx"
     ],
-    "outside": {}
+    "outside": {
+     "website": [
+      "apps/record/src/components/DashboardCalendar.jsx"
+     ],
+     "hq": [
+      "apps/folio-hq/src/dashboard/Dashboard.jsx"
+     ]
+    }
    },
-   "lines": 100,
-   "props": 8,
+   "lines": 111,
+   "props": 10,
    "propNames": [
     "events",
     "view",
@@ -32065,6 +32771,8 @@
     "date",
     "onDate",
     "today",
+    "now",
+    "page",
     "className"
    ],
    "closest": [],
@@ -32109,7 +32817,7 @@
     "showcase": [],
     "outside": {
      "fxr": [
-      "src/editor/mobile/screens/HomePhone.jsx"
+      "src/editor/mobile/screens/ScreenHome.jsx"
      ]
     }
    },
@@ -32221,7 +32929,7 @@
     "showcase": [],
     "outside": {
      "fxr": [
-      "src/editor/mobile/screens/HomePhone.jsx"
+      "src/editor/mobile/screens/ScreenHome.jsx"
      ]
     }
    },
@@ -32276,7 +32984,7 @@
     "showcase": [],
     "outside": {
      "fxr": [
-      "src/editor/mobile/screens/HomePhone.jsx"
+      "src/editor/mobile/screens/ScreenHome.jsx"
      ]
     }
    },
@@ -32290,7 +32998,12 @@
     "start",
     "listFor"
    ],
-   "closest": [],
+   "closest": [
+    {
+     "name": "MobileFileList",
+     "share": 22
+    }
+   ],
    "verdict": {
     "verdict": "no-drawing",
     "reason": "Whole screens and frames of an app"
@@ -32418,11 +33131,11 @@
     "packages": 0,
     "apps": 1,
     "showcase": 0,
-    "outside": 1,
+    "outside": 0,
     "fxr": 0,
     "website": 0,
     "atlas": 0,
-    "hq": 1,
+    "hq": 0,
     "mirror": 0,
     "monitor": 0,
     "branding": 0
@@ -32434,11 +33147,7 @@
      "apps/layouts/src/previews/SearchPage.jsx"
     ],
     "showcase": [],
-    "outside": {
-     "hq": [
-      "apps/site/src/App.jsx"
-     ]
-    }
+    "outside": {}
    },
    "lines": 110,
    "props": 7,
@@ -32712,8 +33421,8 @@
     "linked": true
    },
    "users": {
-    "packages": 17,
-    "apps": 7,
+    "packages": 18,
+    "apps": 6,
     "showcase": 0,
     "outside": 6,
     "fxr": 0,
@@ -32729,6 +33438,7 @@
     "packages": [
      "packages/component/src/organisms/SectionHero.jsx",
      "packages/component/src/organisms/SectionSplit.jsx",
+     "packages/folio/src/FolioLibrary.jsx",
      "packages/folio/src/FolioResume.jsx",
      "packages/folio/src/ResumeApplications.jsx",
      "packages/folio/src/resume/pages/ResumeLibrary.jsx",
@@ -32736,17 +33446,16 @@
      "packages/framework/src/DocumentIndex.jsx",
      "packages/framework/src/PageHero.jsx",
      "packages/framework/src/PageSection.jsx",
-     "packages/shell/src/AppStudio.jsx",
      "packages/shell/src/CatalogHome.jsx",
      "packages/shell/src/CatalogLibrary.jsx",
      "packages/shell/src/CatalogPage.jsx",
+     "packages/shell/src/ClassicStudio.jsx",
      "packages/shell/src/HubDev.jsx",
      "packages/shell/src/SettingsScaffold.jsx",
      "packages/shell/src/StudioCreate.jsx",
      "packages/shell/src/StudioDetail.jsx"
     ],
     "apps": [
-     "apps/folio/src/fixture/pages.jsx",
      "apps/layouts/src/previews/SectionText.jsx",
      "apps/layouts/src/previews/apps/media/App.jsx",
      "apps/layouts/src/rails/App.jsx",
@@ -33548,7 +34257,7 @@
    "usedBy": {
     "sameFile": [],
     "packages": [
-     "packages/shell/src/AppShell.jsx"
+     "packages/shell/src/ClassicFrame.jsx"
     ],
     "apps": [],
     "showcase": [],
@@ -33796,11 +34505,11 @@
     "packages": 0,
     "apps": 1,
     "showcase": 1,
-    "outside": 1,
+    "outside": 0,
     "fxr": 0,
     "website": 0,
     "atlas": 0,
-    "hq": 1,
+    "hq": 0,
     "mirror": 0,
     "monitor": 0,
     "branding": 0
@@ -33814,14 +34523,10 @@
     "showcase": [
      "apps/showcase/src/Shell.jsx"
     ],
-    "outside": {
-     "hq": [
-      "apps/site/src/App.jsx"
-     ]
-    }
+    "outside": {}
    },
-   "lines": 447,
-   "props": 21,
+   "lines": 453,
+   "props": 22,
    "propNames": [
     "bar",
     "display",
@@ -33832,6 +34537,7 @@
     "mark",
     "brandLogoSrc",
     "brandLogoAlt",
+    "places",
     "renderSidebar",
     "searchItems",
     "searchPath",
@@ -34298,7 +35004,7 @@
      "packages/database/src/DatabaseHelp.jsx",
      "packages/folio/src/Shell.jsx",
      "packages/folio/src/Writer.jsx",
-     "packages/shell/src/AppHub.jsx"
+     "packages/shell/src/ClassicPages.jsx"
     ],
     "apps": [
      "apps/layouts/src/previews/apps/media/App.jsx",
@@ -34478,7 +35184,7 @@
     "showcase": [],
     "outside": {
      "website": [
-      "apps/media/src/main.jsx"
+      "apps/media/src/SignIn.jsx"
      ]
     }
    },
@@ -34867,7 +35573,7 @@
    "closest": [
     {
      "name": "Text",
-     "share": 39
+     "share": 38
     }
    ],
    "verdict": {
@@ -35589,7 +36295,7 @@
      ]
     }
    },
-   "lines": 210,
+   "lines": 212,
    "props": 8,
    "propNames": [
     "value",
@@ -36056,6 +36762,10 @@
     {
      "name": "PhoneHero",
      "share": 31
+    },
+    {
+     "name": "PhoneButton",
+     "share": 26
     }
    ],
    "verdict": {
@@ -36489,14 +37199,14 @@
    "users": {
     "packages": 10,
     "apps": 1,
-    "showcase": 5,
-    "outside": 13,
+    "showcase": 6,
+    "outside": 14,
     "fxr": 9,
     "website": 0,
     "atlas": 1,
     "hq": 0,
     "mirror": 0,
-    "monitor": 2,
+    "monitor": 3,
     "branding": 1
    },
    "usedBy": {
@@ -36517,6 +37227,7 @@
      "apps/layouts/src/previews/SettingsScaffold.jsx"
     ],
     "showcase": [
+     "apps/showcase/src/blocks/layouts/mobile-views.jsx",
      "apps/showcase/src/examples/canvas-guides/locked.jsx",
      "apps/showcase/src/examples/control-group/no-field.jsx",
      "apps/showcase/src/examples/labeled-control/checkbox.jsx",
@@ -36539,6 +37250,7 @@
       "apps/workspace/src/components/graphics/ColorLab.jsx"
      ],
      "monitor": [
+      "src/pages/PatchPage.jsx",
       "src/pages/StagePage.jsx",
       "src/stage/StageParams.jsx"
      ],
@@ -36642,13 +37354,13 @@
    },
    "users": {
     "packages": 11,
-    "apps": 5,
+    "apps": 4,
     "showcase": 2,
-    "outside": 19,
+    "outside": 18,
     "fxr": 0,
     "website": 2,
     "atlas": 2,
-    "hq": 1,
+    "hq": 0,
     "mirror": 2,
     "monitor": 0,
     "branding": 12
@@ -36669,7 +37381,6 @@
      "packages/shell/src/CatalogSearch.jsx"
     ],
     "apps": [
-     "apps/folio/src/fixture/pages.jsx",
      "apps/layouts/src/rails/App.jsx",
      "apps/layouts/src/tools/markdown/App.jsx",
      "apps/metric/src/MetricsDashboard.jsx",
@@ -36687,9 +37398,6 @@
      "atlas": [
       "apps/workspace/src/components/Sheet.jsx",
       "apps/workspace/src/components/graphics/TypeScale.jsx"
-     ],
-     "hq": [
-      "apps/site/src/card-blocks.jsx"
      ],
      "mirror": [
       "src/components/hall-of-mirrors/PatchTableOverlay.jsx",
@@ -36891,11 +37599,11 @@
     "linked": true
    },
    "users": {
-    "packages": 36,
+    "packages": 37,
     "apps": 2,
-    "showcase": 5,
-    "outside": 29,
-    "fxr": 9,
+    "showcase": 3,
+    "outside": 28,
+    "fxr": 8,
     "website": 8,
     "atlas": 3,
     "hq": 0,
@@ -36939,6 +37647,7 @@
      "packages/shell/src/DocsSite.jsx",
      "packages/shell/src/HubDev.jsx",
      "packages/shell/src/HubSettingsRail.jsx",
+     "packages/shell/src/MobileFiles.jsx",
      "packages/shell/src/PhoneScreens.jsx",
      "packages/shell/src/RightRail.jsx",
      "packages/shell/src/ShellLayout.jsx"
@@ -36950,16 +37659,13 @@
     "showcase": [
      "apps/showcase/src/ComponentPage.jsx",
      "apps/showcase/src/PreviewBar.jsx",
-     "apps/showcase/src/blocks/layouts/mobile.jsx",
-     "apps/showcase/src/examples/code-block/tabs.jsx",
-     "apps/showcase/src/examples/phone-rail/phone-screen.jsx"
+     "apps/showcase/src/examples/code-block/tabs.jsx"
     ],
     "outside": {
      "fxr": [
       "src/editor/labs/Params.jsx",
       "src/editor/pages/Home.jsx",
       "src/editor/pages/Labs.jsx",
-      "src/editor/phone/PhoneParts.jsx",
       "src/editor/shell/export/WindowClip.jsx",
       "src/editor/shell/properties/Parameters.jsx",
       "src/editor/shell/properties/Pattern.jsx",
@@ -37047,11 +37753,11 @@
     "packages": 12,
     "apps": 2,
     "showcase": 2,
-    "outside": 16,
+    "outside": 17,
     "fxr": 0,
     "website": 13,
     "atlas": 0,
-    "hq": 0,
+    "hq": 1,
     "mirror": 2,
     "monitor": 0,
     "branding": 1
@@ -37095,6 +37801,9 @@
       "apps/web/src/components/sections/foundry/FoundryNextKolbox.jsx",
       "apps/web/src/routes/Work.jsx",
       "apps/web/src/routes/prints/PrintsGrid.jsx"
+     ],
+     "hq": [
+      "apps/folio-hq/src/dashboard/Dashboard.jsx"
      ],
      "mirror": [
       "src/components/hall-of-mirrors/RoutingMatrix.jsx",
@@ -37285,11 +37994,11 @@
     "packages": 0,
     "apps": 0,
     "showcase": 0,
-    "outside": 1,
+    "outside": 0,
     "fxr": 0,
     "website": 0,
     "atlas": 0,
-    "hq": 1,
+    "hq": 0,
     "mirror": 0,
     "monitor": 0,
     "branding": 0
@@ -37299,11 +38008,7 @@
     "packages": [],
     "apps": [],
     "showcase": [],
-    "outside": {
-     "hq": [
-      "apps/site/src/App.jsx"
-     ]
-    }
+    "outside": {}
    },
    "lines": 125,
    "props": 4,
@@ -37334,11 +38039,11 @@
     "packages": 1,
     "apps": 0,
     "showcase": 0,
-    "outside": 1,
+    "outside": 0,
     "fxr": 0,
     "website": 0,
     "atlas": 0,
-    "hq": 1,
+    "hq": 0,
     "mirror": 0,
     "monitor": 0,
     "branding": 0
@@ -37350,11 +38055,7 @@
     ],
     "apps": [],
     "showcase": [],
-    "outside": {
-     "hq": [
-      "apps/site/src/App.jsx"
-     ]
-    }
+    "outside": {}
    },
    "lines": 25,
    "props": 1,
@@ -37454,11 +38155,11 @@
     "packages": 1,
     "apps": 1,
     "showcase": 0,
-    "outside": 0,
+    "outside": 1,
     "fxr": 0,
     "website": 0,
     "atlas": 0,
-    "hq": 0,
+    "hq": 1,
     "mirror": 0,
     "monitor": 0,
     "branding": 0
@@ -37472,7 +38173,11 @@
      "apps/folio/src/fixture/dashboard.jsx"
     ],
     "showcase": [],
-    "outside": {}
+    "outside": {
+     "hq": [
+      "apps/folio-hq/src/dashboard/Dashboard.jsx"
+     ]
+    }
    },
    "lines": 33,
    "props": 10,
@@ -37544,7 +38249,7 @@
     },
     {
      "name": "DeckSections",
-     "share": 26
+     "share": 27
     },
     {
      "name": "EffectChips",
@@ -37688,7 +38393,7 @@
     ],
     "outside": {}
    },
-   "lines": 364,
+   "lines": 365,
    "props": 27,
    "propNames": [
     "variant",
@@ -37761,12 +38466,13 @@
     ],
     "outside": {}
    },
-   "lines": 209,
-   "props": 5,
+   "lines": 212,
+   "props": 6,
    "propNames": [
     "program",
     "size",
     "frameless",
+    "fill",
     "theme",
     "className"
    ],
@@ -37833,11 +38539,15 @@
    "closest": [
     {
      "name": "Slot",
-     "share": 39
+     "share": 38
     },
     {
      "name": "Divider",
      "share": 22
+    },
+    {
+     "name": "A4Page",
+     "share": 21
     }
    ],
    "verdict": {
@@ -38220,9 +38930,9 @@
     "packages": 0,
     "apps": 1,
     "showcase": 0,
-    "outside": 1,
+    "outside": 0,
     "fxr": 0,
-    "website": 1,
+    "website": 0,
     "atlas": 0,
     "hq": 0,
     "mirror": 0,
@@ -38236,11 +38946,7 @@
      "apps/layouts/src/previews/TimeSet.jsx"
     ],
     "showcase": [],
-    "outside": {
-     "website": [
-      "apps/record/src/components/DashboardCalendar.jsx"
-     ]
-    }
+    "outside": {}
    },
    "lines": 26,
    "props": 7,
@@ -38456,7 +39162,7 @@
    "users": {
     "packages": 22,
     "apps": 1,
-    "showcase": 3,
+    "showcase": 4,
     "outside": 4,
     "fxr": 3,
     "website": 0,
@@ -38497,6 +39203,7 @@
     ],
     "showcase": [
      "apps/showcase/src/StatesPage.jsx",
+     "apps/showcase/src/blocks/BlockViewer.jsx",
      "apps/showcase/src/examples/icon-loader/in-use.jsx",
      "apps/showcase/src/examples/input-group/linked.jsx"
     ],
@@ -38556,11 +39263,11 @@
     "linked": true
    },
    "users": {
-    "packages": 21,
+    "packages": 25,
     "apps": 6,
-    "showcase": 4,
-    "outside": 9,
-    "fxr": 1,
+    "showcase": 6,
+    "outside": 12,
+    "fxr": 4,
     "website": 3,
     "atlas": 0,
     "hq": 0,
@@ -38586,11 +39293,15 @@
      "packages/component/src/organisms/Stroke.jsx",
      "packages/component/src/organisms/WindowAssets.jsx",
      "packages/component/src/organisms/pickerFillFreeform.jsx",
+     "packages/folio/src/FolioDocument.jsx",
      "packages/folio/src/resume/components/LangToggle.jsx",
      "packages/folio/src/resume/pages/CoverLetter.jsx",
      "packages/hardware/src/value/EnvelopeGenerator.jsx",
+     "packages/print/src/PrintStudio.jsx",
      "packages/shell/src/BrowseControls.jsx",
      "packages/shell/src/HubSettings.jsx",
+     "packages/shell/src/MobileTools.jsx",
+     "packages/shell/src/MobileWork.jsx",
      "packages/shell/src/Transport.jsx"
     ],
     "apps": [
@@ -38603,12 +39314,17 @@
     ],
     "showcase": [
      "apps/showcase/src/StatesPage.jsx",
-     "apps/showcase/src/blocks/BlockPage.jsx",
+     "apps/showcase/src/blocks/BlockViewer.jsx",
      "apps/showcase/src/examples/icon-loader/in-use.jsx",
+     "apps/showcase/src/examples/mobile-home/mobile-work.jsx",
+     "apps/showcase/src/examples/phone-rail/phone-screen.jsx",
      "apps/showcase/src/pages/TypePage.jsx"
     ],
     "outside": {
      "fxr": [
+      "src/editor/labs/Generative.jsx",
+      "src/editor/pages/Morph.jsx",
+      "src/editor/randomiser/WorkRandomiser.jsx",
       "src/typelab/RailSections.jsx"
      ],
      "website": [
@@ -39276,7 +39992,7 @@
    "users": {
     "packages": 2,
     "apps": 0,
-    "showcase": 2,
+    "showcase": 3,
     "outside": 0,
     "fxr": 0,
     "website": 0,
@@ -39294,6 +40010,7 @@
     ],
     "apps": [],
     "showcase": [
+     "apps/showcase/src/blocks/BlockViewer.jsx",
      "apps/showcase/src/blocks/layouts/sidebar-with-a-file-tree.jsx",
      "apps/showcase/src/blocks/layouts/sidebar-with-sections.jsx"
     ],
@@ -40174,7 +40891,7 @@
    "closest": [
     {
      "name": "WebsiteNavbar",
-     "share": 26
+     "share": 25
     }
    ],
    "verdict": {
@@ -40240,7 +40957,7 @@
    "closest": [
     {
      "name": "WebsiteLayout",
-     "share": 26
+     "share": 25
     }
    ],
    "verdict": {
@@ -40782,7 +41499,7 @@
      ]
     }
    },
-   "lines": 57,
+   "lines": 54,
    "props": 18,
    "propNames": [
     "movable",
@@ -41367,7 +42084,7 @@
      ]
     }
    },
-   "lines": 101,
+   "lines": 100,
    "props": 10,
    "propNames": [
     "title",
@@ -41739,9 +42456,9 @@
     "linked": true
    },
    "users": {
-    "packages": 1,
+    "packages": 3,
     "apps": 0,
-    "showcase": 0,
+    "showcase": 1,
     "outside": 0,
     "fxr": 0,
     "website": 0,
@@ -41754,10 +42471,14 @@
    "usedBy": {
     "sameFile": [],
     "packages": [
+     "packages/folio/src/resume/components/ResumeFrame.jsx",
+     "packages/print/src/PrintStudio.jsx",
      "packages/shell/src/StudioCreate.jsx"
     ],
     "apps": [],
-    "showcase": [],
+    "showcase": [
+     "apps/showcase/src/examples/a4-page/zoom.jsx"
+    ],
     "outside": {}
    },
    "lines": 56,
@@ -42469,8 +43190,8 @@
     "linked": true
    },
    "users": {
-    "in": 22,
-    "out": 5
+    "in": 24,
+    "out": 4
    }
   },
   {
@@ -42487,7 +43208,7 @@
     "linked": true
    },
    "users": {
-    "in": 24,
+    "in": 25,
     "out": 10
    }
   },
@@ -43369,7 +44090,7 @@
     "linked": true
    },
    "users": {
-    "in": 5,
+    "in": 4,
     "out": 6
    }
   },
@@ -43389,6 +44110,17 @@
    "users": {
     "in": 0,
     "out": 0
+   }
+  },
+  {
+   "name": "board",
+   "set": "interface",
+   "group": "square",
+   "master": null,
+   "file": null,
+   "users": {
+    "in": 2,
+    "out": 2
    }
   },
   {
@@ -43477,7 +44209,7 @@
     "linked": true
    },
    "users": {
-    "in": 0,
+    "in": 1,
     "out": 0
    }
   },
@@ -43495,8 +44227,8 @@
     "linked": true
    },
    "users": {
-    "in": 14,
-    "out": 16
+    "in": 15,
+    "out": 15
    }
   },
   {
@@ -43766,7 +44498,7 @@
    },
    "users": {
     "in": 1,
-    "out": 0
+    "out": 1
    }
   },
   {
@@ -44017,7 +44749,7 @@
     "linked": true
    },
    "users": {
-    "in": 0,
+    "in": 1,
     "out": 0
    }
   },
@@ -44431,7 +45163,7 @@
     "linked": true
    },
    "users": {
-    "in": 1,
+    "in": 0,
     "out": 1
    }
   },
@@ -44719,8 +45451,8 @@
     "linked": true
    },
    "users": {
-    "in": 27,
-    "out": 18
+    "in": 28,
+    "out": 19
    }
   },
   {
@@ -44791,6 +45523,17 @@
     "linked": true
    },
    "users": {
+    "in": 1,
+    "out": 0
+   }
+  },
+  {
+   "name": "chess-pawn-solid",
+   "set": "interface",
+   "group": "objects",
+   "master": null,
+   "file": null,
+   "users": {
     "in": 0,
     "out": 0
    }
@@ -44845,7 +45588,7 @@
     "linked": true
    },
    "users": {
-    "in": 40,
+    "in": 41,
     "out": 15
    }
   },
@@ -44863,7 +45606,7 @@
     "linked": true
    },
    "users": {
-    "in": 26,
+    "in": 29,
     "out": 11
    }
   },
@@ -44881,7 +45624,7 @@
     "linked": true
    },
    "users": {
-    "in": 39,
+    "in": 40,
     "out": 15
    }
   },
@@ -44989,7 +45732,7 @@
     "linked": true
    },
    "users": {
-    "in": 9,
+    "in": 10,
     "out": 8
    }
   },
@@ -45025,8 +45768,8 @@
     "linked": true
    },
    "users": {
-    "in": 1,
-    "out": 10
+    "in": 2,
+    "out": 12
    }
   },
   {
@@ -45349,7 +46092,7 @@
     "linked": true
    },
    "users": {
-    "in": 1,
+    "in": 2,
     "out": 0
    }
   },
@@ -45421,8 +46164,8 @@
     "linked": true
    },
    "users": {
-    "in": 24,
-    "out": 17
+    "in": 26,
+    "out": 18
    }
   },
   {
@@ -45768,6 +46511,17 @@
    }
   },
   {
+   "name": "columns-solid",
+   "set": "interface",
+   "group": "square",
+   "master": null,
+   "file": null,
+   "users": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  {
    "name": "columns-two",
    "set": "interface",
    "group": "square",
@@ -45854,7 +46608,7 @@
    },
    "users": {
     "in": 5,
-    "out": 2
+    "out": 3
    }
   },
   {
@@ -45997,8 +46751,8 @@
     "linked": true
    },
    "users": {
-    "in": 28,
-    "out": 25
+    "in": 31,
+    "out": 26
    }
   },
   {
@@ -46411,7 +47165,7 @@
     "linked": true
    },
    "users": {
-    "in": 7,
+    "in": 8,
     "out": 2
    }
   },
@@ -46573,8 +47327,8 @@
     "linked": true
    },
    "users": {
-    "in": 2,
-    "out": 5
+    "in": 3,
+    "out": 6
    }
   },
   {
@@ -46826,7 +47580,7 @@
    },
    "users": {
     "in": 0,
-    "out": 1
+    "out": 2
    }
   },
   {
@@ -47023,8 +47777,8 @@
     "linked": true
    },
    "users": {
-    "in": 23,
-    "out": 18
+    "in": 24,
+    "out": 22
    }
   },
   {
@@ -47185,8 +47939,8 @@
     "linked": true
    },
    "users": {
-    "in": 19,
-    "out": 19
+    "in": 23,
+    "out": 20
    }
   },
   {
@@ -47509,7 +48263,7 @@
     "linked": true
    },
    "users": {
-    "in": 4,
+    "in": 5,
     "out": 16
    }
   },
@@ -47527,7 +48281,7 @@
     "linked": true
    },
    "users": {
-    "in": 4,
+    "in": 5,
     "out": 10
    }
   },
@@ -47545,7 +48299,7 @@
     "linked": true
    },
    "users": {
-    "in": 9,
+    "in": 10,
     "out": 11
    }
   },
@@ -47635,7 +48389,7 @@
     "linked": true
    },
    "users": {
-    "in": 0,
+    "in": 1,
     "out": 0
    }
   },
@@ -47689,7 +48443,7 @@
     "linked": true
    },
    "users": {
-    "in": 56,
+    "in": 58,
     "out": 94
    }
   },
@@ -47852,6 +48606,28 @@
    },
    "users": {
     "in": 1,
+    "out": 0
+   }
+  },
+  {
+   "name": "file-nav",
+   "set": "interface",
+   "group": "pages",
+   "master": null,
+   "file": null,
+   "users": {
+    "in": 3,
+    "out": 2
+   }
+  },
+  {
+   "name": "file-nav-solid",
+   "set": "interface",
+   "group": "pages",
+   "master": null,
+   "file": null,
+   "users": {
+    "in": 0,
     "out": 0
    }
   },
@@ -48067,7 +48843,7 @@
     "linked": true
    },
    "users": {
-    "in": 9,
+    "in": 10,
     "out": 13
    }
   },
@@ -48139,8 +48915,8 @@
     "linked": true
    },
    "users": {
-    "in": 10,
-    "out": 15
+    "in": 12,
+    "out": 18
    }
   },
   {
@@ -48175,7 +48951,7 @@
     "linked": true
    },
    "users": {
-    "in": 17,
+    "in": 20,
     "out": 13
    }
   },
@@ -49435,8 +50211,8 @@
     "linked": true
    },
    "users": {
-    "in": 40,
-    "out": 16
+    "in": 44,
+    "out": 17
    }
   },
   {
@@ -49488,6 +50264,28 @@
     "path": "figma/icons/folder-minus.figma.js",
     "linked": true
    },
+   "users": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  {
+   "name": "folder-nav",
+   "set": "interface",
+   "group": "objects",
+   "master": null,
+   "file": null,
+   "users": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  {
+   "name": "folder-nav-solid",
+   "set": "interface",
+   "group": "objects",
+   "master": null,
+   "file": null,
    "users": {
     "in": 0,
     "out": 0
@@ -49615,7 +50413,7 @@
     "linked": true
    },
    "users": {
-    "in": 9,
+    "in": 11,
     "out": 65
    }
   },
@@ -50011,8 +50809,8 @@
     "linked": true
    },
    "users": {
-    "in": 10,
-    "out": 10
+    "in": 11,
+    "out": 9
    }
   },
   {
@@ -50173,8 +50971,19 @@
     "linked": true
    },
    "users": {
-    "in": 76,
+    "in": 78,
     "out": 90
+   }
+  },
+  {
+   "name": "grid-solid",
+   "set": "interface",
+   "group": "square",
+   "master": null,
+   "file": null,
+   "users": {
+    "in": 0,
+    "out": 0
    }
   },
   {
@@ -50389,7 +51198,7 @@
     "linked": true
    },
    "users": {
-    "in": 4,
+    "in": 6,
     "out": 16
    }
   },
@@ -50772,6 +51581,39 @@
    }
   },
   {
+   "name": "home-nav",
+   "set": "interface",
+   "group": "objects",
+   "master": null,
+   "file": null,
+   "users": {
+    "in": 3,
+    "out": 2
+   }
+  },
+  {
+   "name": "home-nav-solid",
+   "set": "interface",
+   "group": "objects",
+   "master": null,
+   "file": null,
+   "users": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  {
+   "name": "home-solid",
+   "set": "interface",
+   "group": "objects",
+   "master": null,
+   "file": null,
+   "users": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  {
    "name": "hourglass-empty",
    "set": "interface",
    "group": "objects",
@@ -50911,7 +51753,7 @@
     "linked": true
    },
    "users": {
-    "in": 48,
+    "in": 51,
     "out": 115
    }
   },
@@ -50984,7 +51826,7 @@
    },
    "users": {
     "in": 11,
-    "out": 11
+    "out": 12
    }
   },
   {
@@ -51272,7 +52114,7 @@
    },
    "users": {
     "in": 5,
-    "out": 17
+    "out": 18
    }
   },
   {
@@ -51505,8 +52347,8 @@
     "linked": true
    },
    "users": {
-    "in": 13,
-    "out": 13
+    "in": 15,
+    "out": 12
    }
   },
   {
@@ -51523,7 +52365,7 @@
     "linked": true
    },
    "users": {
-    "in": 14,
+    "in": 13,
     "out": 20
    }
   },
@@ -51560,7 +52402,7 @@
    },
    "users": {
     "in": 3,
-    "out": 3
+    "out": 4
    }
   },
   {
@@ -51667,8 +52509,8 @@
     "linked": true
    },
    "users": {
-    "in": 16,
-    "out": 29
+    "in": 19,
+    "out": 31
    }
   },
   {
@@ -51848,7 +52690,7 @@
    },
    "users": {
     "in": 11,
-    "out": 22
+    "out": 23
    }
   },
   {
@@ -51956,7 +52798,7 @@
    },
    "users": {
     "in": 1,
-    "out": 0
+    "out": 1
    }
   },
   {
@@ -51974,7 +52816,7 @@
    },
    "users": {
     "in": 5,
-    "out": 3
+    "out": 4
    }
   },
   {
@@ -52208,7 +53050,7 @@
    },
    "users": {
     "in": 11,
-    "out": 62
+    "out": 63
    }
   },
   {
@@ -52657,7 +53499,7 @@
     "linked": true
    },
    "users": {
-    "in": 3,
+    "in": 4,
     "out": 3
    }
   },
@@ -52765,7 +53607,7 @@
     "linked": true
    },
    "users": {
-    "in": 0,
+    "in": 1,
     "out": 7
    }
   },
@@ -53107,7 +53949,7 @@
     "linked": true
    },
    "users": {
-    "in": 15,
+    "in": 17,
     "out": 10
    }
   },
@@ -53845,6 +54687,17 @@
     "linked": true
    },
    "users": {
+    "in": 2,
+    "out": 2
+   }
+  },
+  {
+   "name": "panels-top-left-solid",
+   "set": "interface",
+   "group": "square",
+   "master": null,
+   "file": null,
+   "users": {
     "in": 0,
     "out": 0
    }
@@ -53899,8 +54752,8 @@
     "linked": true
    },
    "users": {
-    "in": 10,
-    "out": 9
+    "in": 11,
+    "out": 10
    }
   },
   {
@@ -54259,8 +55112,8 @@
     "linked": true
    },
    "users": {
-    "in": 18,
-    "out": 18
+    "in": 20,
+    "out": 19
    }
   },
   {
@@ -54385,7 +55238,7 @@
     "linked": true
    },
    "users": {
-    "in": 47,
+    "in": 51,
     "out": 32
    }
   },
@@ -54584,7 +55437,7 @@
    },
    "users": {
     "in": 1,
-    "out": 26
+    "out": 25
    }
   },
   {
@@ -54637,7 +55490,7 @@
     "linked": true
    },
    "users": {
-    "in": 2,
+    "in": 3,
     "out": 7
    }
   },
@@ -54836,7 +55689,7 @@
    },
    "users": {
     "in": 0,
-    "out": 1
+    "out": 4
    }
   },
   {
@@ -55213,7 +56066,7 @@
     "linked": true
    },
    "users": {
-    "in": 18,
+    "in": 22,
     "out": 22
    }
   },
@@ -55358,7 +56211,7 @@
    },
    "users": {
     "in": 1,
-    "out": 6
+    "out": 7
    }
   },
   {
@@ -55466,7 +56319,7 @@
    },
    "users": {
     "in": 8,
-    "out": 44
+    "out": 43
    }
   },
   {
@@ -55556,7 +56409,7 @@
    },
    "users": {
     "in": 12,
-    "out": 39
+    "out": 40
    }
   },
   {
@@ -55682,7 +56535,7 @@
    },
    "users": {
     "in": 6,
-    "out": 15
+    "out": 17
    }
   },
   {
@@ -55699,8 +56552,8 @@
     "linked": true
    },
    "users": {
-    "in": 5,
-    "out": 48
+    "in": 6,
+    "out": 49
    }
   },
   {
@@ -55843,7 +56696,7 @@
     "linked": true
    },
    "users": {
-    "in": 65,
+    "in": 69,
     "out": 43
    }
   },
@@ -56690,7 +57543,7 @@
    },
    "users": {
     "in": 0,
-    "out": 0
+    "out": 1
    }
   },
   {
@@ -57342,6 +58195,17 @@
    }
   },
   {
+   "name": "square-dashed",
+   "set": "interface",
+   "group": "square",
+   "master": null,
+   "file": null,
+   "users": {
+    "in": 1,
+    "out": 2
+   }
+  },
+  {
    "name": "square-pen",
    "set": "editor",
    "group": "design",
@@ -57428,7 +58292,7 @@
    },
    "users": {
     "in": 16,
-    "out": 37
+    "out": 38
    }
   },
   {
@@ -57463,7 +58327,7 @@
     "linked": true
    },
    "users": {
-    "in": 10,
+    "in": 9,
     "out": 2
    }
   },
@@ -57518,7 +58382,7 @@
    },
    "users": {
     "in": 7,
-    "out": 14
+    "out": 15
    }
   },
   {
@@ -57679,7 +58543,7 @@
     "linked": true
    },
    "users": {
-    "in": 4,
+    "in": 6,
     "out": 6
    }
   },
@@ -57733,7 +58597,7 @@
     "linked": true
    },
    "users": {
-    "in": 11,
+    "in": 12,
     "out": 23
    }
   },
@@ -57823,7 +58687,7 @@
     "linked": true
    },
    "users": {
-    "in": 12,
+    "in": 13,
     "out": 2
    }
   },
@@ -58381,8 +59245,8 @@
     "linked": true
    },
    "users": {
-    "in": 28,
-    "out": 8
+    "in": 32,
+    "out": 10
    }
   },
   {
@@ -58615,8 +59479,8 @@
     "linked": true
    },
    "users": {
-    "in": 27,
-    "out": 65
+    "in": 25,
+    "out": 64
    }
   },
   {
@@ -58723,8 +59587,8 @@
     "linked": true
    },
    "users": {
-    "in": 8,
-    "out": 16
+    "in": 10,
+    "out": 17
    }
   },
   {
@@ -58742,7 +59606,7 @@
    },
    "users": {
     "in": 13,
-    "out": 21
+    "out": 20
    }
   },
   {
@@ -58800,6 +59664,17 @@
    }
   },
   {
+   "name": "users-solid",
+   "set": "interface",
+   "group": "objects",
+   "master": null,
+   "file": null,
+   "users": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  {
    "name": "variant",
    "set": "interface",
    "group": "square",
@@ -58813,7 +59688,7 @@
     "linked": true
    },
    "users": {
-    "in": 2,
+    "in": 3,
     "out": 22
    }
   },
@@ -58958,7 +59833,7 @@
    },
    "users": {
     "in": 10,
-    "out": 63
+    "out": 62
    }
   },
   {
@@ -59584,6 +60459,16 @@
   },
   {
    "pkg": "component",
+   "name": "A4",
+   "file": "packages/component/src/atoms/A4Page.jsx"
+  },
+  {
+   "pkg": "component",
+   "name": "a4Fit",
+   "file": "packages/component/src/organisms/A4Canvas.jsx"
+  },
+  {
+   "pkg": "component",
    "name": "formatAge",
    "file": "packages/component/src/utilities/formatAge.js"
   },
@@ -59691,11 +60576,6 @@
    "pkg": "component",
    "name": "RATIOS",
    "file": "packages/component/src/utilities/ratios.js"
-  },
-  {
-   "pkg": "component",
-   "name": "useGrabEdge",
-   "file": "packages/component/src/hooks/useGrabEdge.js"
   },
   {
    "pkg": "component",
@@ -60754,6 +61634,16 @@
   },
   {
    "pkg": "framework",
+   "name": "formsText",
+   "file": "packages/framework/src/markdownForms.js"
+  },
+  {
+   "pkg": "framework",
+   "name": "formTargets",
+   "file": "packages/framework/src/markdownForms.js"
+  },
+  {
+   "pkg": "framework",
    "name": "documentTabs",
    "file": "packages/framework/src/documentTabs.js"
   },
@@ -61334,6 +62224,31 @@
   },
   {
    "pkg": "print",
+   "name": "sourceOf",
+   "file": "packages/print/src/edit.js"
+  },
+  {
+   "pkg": "print",
+   "name": "pageOf",
+   "file": "packages/print/src/page.js"
+  },
+  {
+   "pkg": "print",
+   "name": "FONTS",
+   "file": "packages/print/src/page.js"
+  },
+  {
+   "pkg": "print",
+   "name": "MARGINS",
+   "file": "packages/print/src/page.js"
+  },
+  {
+   "pkg": "print",
+   "name": "LAYOUTS",
+   "file": "packages/print/src/page.js"
+  },
+  {
+   "pkg": "print",
    "name": "SHEET_CSS",
    "file": "packages/print/src/sheetCss.js"
   },
@@ -61360,6 +62275,11 @@
   {
    "pkg": "print",
    "name": "sheetHtml",
+   "file": "packages/print/src/sheet.js"
+  },
+  {
+   "pkg": "print",
+   "name": "sheetsDocument",
    "file": "packages/print/src/sheet.js"
   },
   {

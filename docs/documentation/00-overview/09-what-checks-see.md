@@ -32,7 +32,7 @@ related:
 A green gate proves only what it reads. **Source** gates read text (code, CSS, docs, SVGs, generated
 files): a class that exists, a tone that exists and a third-party theme prop all pass, whatever the page
 then draws. **Page** gates open the page in Chrome and read what it computes. `pnpm validate` runs the
-53 gates in the first table, all of them source but `folio-parts`; the page gates run on their own, and
+54 gates in the first table, all of them source but `folio-parts`; the page gates run on their own, and
 `pnpm validate:render` runs once per job, on his yes (release pipeline, step 3). How often each runs, and what it costs, is in Running them.
 
 Written after the 50 source gates and the old render check passed a chess page that drew off-system in
@@ -57,7 +57,7 @@ A check is run as often as the table says and no more (his word, 2026-12-27: *"I
 
 ## Source gates
 
-The 53 gates `pnpm validate` runs.
+The 54 gates `pnpm validate` runs.
 
 | Gate | Reads | Holds |
 |---|---|---|
@@ -102,6 +102,7 @@ The 53 gates `pnpm validate` runs.
 | `no-middots` | source | no middot in the prose of `docs/`, the showcase's content pages and the package READMEs and changelogs; code, code spans and his quoted words are skipped |
 | `variants` | source | a component is given only variants it has |
 | `control-type` | source | a control's text size comes from its `size` |
+| `mobile-size` | source | on mobile a control's corner and height come from the theme: no app sets either in a class, a style or its own stylesheet |
 | `views` | source | nothing hidden |
 | `helper-text` | source | no `kol-helper-*` on a sentence |
 | `public` | source | every file in `public/` is loaded |
@@ -112,6 +113,7 @@ The 53 gates `pnpm validate` runs.
 | `tone-aliases` | source | no `tone="grey"` or `tone="faint"`, and none of their classes: both names are dropped |
 | `comments` | source | no comment the no-comments rule refuses |
 | `app-pages` | source and docs | every place in Folio's switcher has a page in 09-apps, with the same sections, and every page named in the chess repo is there |
+| `app-head` | source, and the other repos' apps on this machine | no app types its own status bar colour or Apple line; `headApp` writes them |
 | `folio-parts` | page, `apps/folio` | every part of his Folio designs is on the screen |
 | `resizable` | source | the Resizable split's arithmetic holds |
 

@@ -1,7 +1,7 @@
 import { lazy } from 'react'
 
 const Print = lazy(() => import('./Print.jsx'))
-const PRINT = { id: 'print', icon: 'file-text', label: 'Print', path: '/print', element: Print }
+const PRINT = { id: 'print', icon: 'file-text', label: 'Print', path: '/print', element: Print, frame: false }
 
 let own = [PRINT]
 let listed = []
@@ -10,6 +10,7 @@ let print = {}
 let account = null
 let bar = null
 let pictures = []
+let hero = false
 
 export const setPrintConfig = (p) => { print = p ?? {} }
 export const printConfig = () => print
@@ -18,6 +19,8 @@ export const accountOf = () => account
 export const setPhonePlaces = (places) => { bar = places ?? null }
 export const phonePlaces = () => bar ?? [{ icon: 'library', label: 'Library', path: '/' }, ...switcherPlaces().map((p) => ({ icon: p.icon ?? 'file', label: p.label, path: addressOf(p) }))]
 export const setShelfPictures = (list) => { pictures = list ?? [] }
+export const setHero = (on) => { hero = !!on }
+export const hasHero = () => hero
 export const shelfPicture = () => pictures[Math.floor(Math.random() * pictures.length)]
 
 export function setPlaces(features, pages = [], shelves = []) {

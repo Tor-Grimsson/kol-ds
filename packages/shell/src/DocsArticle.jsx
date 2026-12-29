@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
-import { Button, EDITOR_RAIL_KEYS, LeftRail, NavGroup, NavRow, useMediaQuery, useMobile, useRailKeys, useScrollSpy } from '@kolkrabbi/kol-component'
+import { Button, EDITOR_RAIL_KEYS, LeftRail, NavGroup, NavRow, PhoneWindowRail, useMediaQuery, useMobile, useRailKeys, useScrollSpy } from '@kolkrabbi/kol-component'
 import BrowserTopBar from './BrowserTopBar.jsx'
 import PhonePage from './PhonePage.jsx'
-import { PhoneListRow, PhoneSection, PhoneWindowRail } from './PhoneScreen.jsx'
+import { PhoneListRow, PhoneSection } from './PhoneScreen.jsx'
 import { CatalogFrame } from './CatalogHome.jsx'
 import ReaderPage from './ReaderPage.jsx'
 
@@ -26,6 +26,16 @@ function useFolders({ pages, current, foldersOpen, openFolders, onOpenFoldersCha
     onOpenFoldersChange?.(foldersIn(pages).filter((f) => (f.at === folder.at ? open : isOpen(f))).map((f) => f.at))
   }
   return { isOpen, setOpen }
+}
+
+function placesOf({ pages, current, headings, folders, onNavigate }) {
+  const row = (p) => (p.pages
+    ? { id: p.at, label: p.label, icon: p.icon ?? 'folder', open: folders.isOpen(p), children: p.pages.map(row), onClick: () => folders.setOpen(p, !folders.isOpen(p)), keep: true }
+    : { id: p.at, label: p.label, icon: p.icon, selected: p.at === current, onClick: () => { if (p.at !== current) onNavigate(p.href) } })
+  return [
+    { id: 'pages', items: pages.map(row) },
+    ...(headings.length ? [{ id: 'chapters', label: 'On this page', items: headings.map((h) => ({ id: h.id, label: indented(h), onClick: () => document.getElementById(h.id)?.scrollIntoView({ block: 'start' }) })) }] : []),
+  ]
 }
 
 function ArticleRail({ file, place, icon, pages, current, headings, folders, onNavigate }) {
@@ -55,10 +65,11 @@ function ArticleRail({ file, place, icon, pages, current, headings, folders, onN
 /**
  * DocsArticle: An app's written page. Drawn as Folio draws a document: the pages and the open page's chapters at the
  * left, the breadcrumb and the page's action over the text, the chapters again beside it (On this page), all on one ground.
+ * The text starts where the breadcrumb starts, and On this page is 192 wide, its long headings on two lines.
  * The title and the lede are in the `docs` text style: give MarkdownBody `variant="docs"`. Lifted from
  * apps/chess (`DocsFrame.jsx` and `RailArticle.jsx`, plan-2026-12-26-chess-phone-and-parts 3.1). It reads the chapters
  * (each `h2` with an `id`, or the levels in `headingLevels`) and the reading time off the text itself, and reads them again when the text changes. A docs
- * site of many pages is `ReaderPage` with `DocsRail`.
+ * site of many pages, outside the Chassis, is `DocsSite`.
  *
  * @param {Array}     pages      `[{ at, label, icon, href }]`, the pages in the rail; the ones not open are shut branches that go there. One with `pages` of its own is a folder: its pages stand under its name
  * @param {string}    current    the open page's `at`
@@ -73,7 +84,7 @@ function ArticleRail({ file, place, icon, pages, current, headings, folders, onN
  * @param {ReactNode} [byline]   over the reading time
  * @param {ReactNode} [meta]     under the reading time
  * @param {boolean}   [phone=false]  a phone: the page alone in one column under the status band, and a round button that opens a window in the rail: every page, the open one lit, a folder's pages under its name, then the open page's chapters
- * @param {boolean}   [leftOpen]   the left rail is shown; without it the page keeps count itself, open at the start. On mobile the rail opens from the top bar's Menu button whatever this says
+ * @param {boolean}   [leftOpen]   the left rail is shown; without it the page keeps count itself, open at the start. On mobile the top bar's Menu button lists the pages and the chapters
  * @param {Function}  [onLeftOpenChange]   `(open) => void`, from `railKeys`
  * @param {boolean}   [rightOpen]  On this page is shown, from 1024; without it the page keeps count itself, open at the start
  * @param {Function}  [onRightOpenChange]  `(open) => void`, from `railKeys`
@@ -154,8 +165,9 @@ export default function DocsArticle({ pages = [], current, onNavigate, file, pla
     : <ArticleRail file={file} place={place} icon={icon} pages={pages} current={current} headings={read.headings} folders={folders} onNavigate={onNavigate} />
   return (
     <div className="h-dvh" data-docs-article={current}>
-      <CatalogFrame sidebar={(left || narrow) && rail}>
+      <CatalogFrame sidebar={left && !narrow && rail} places={narrow ? placesOf({ pages, current, headings: read.headings, folders, onNavigate }) : undefined}>
         <ReaderPage ground={false} variant="docs" articleRef={article} title={title} lede={lede}
+          className="[&_article]:mx-0! [&_[data-on-this-page]]:w-48!"
           meta={about}
           top={<BrowserTopBar crumbs={crumbs} actions={actions} />}
           toc={hasRight && right ? read.headings.map((h) => ({ id: h.id, label: indented(h, 'block') })) : []}>

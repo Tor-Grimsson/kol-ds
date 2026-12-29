@@ -3,11 +3,11 @@
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** organisms
 - **Family:** Core
-- **Tags:** `family/core` `used-by/kol-branding` `used-by/kol-mirror` `used-by/kol-website`
-- **Real-world usages found:** 14 across 7 files in 3 apps
-- **Weighted inbound:** 25★ across 7 edges: 1×5★ · 2×4★ · 4×3★
-- **Used in:** kol-branding, kol-mirror, kol-website
-- **Drawn by:** AppItemMenuProvider, HubSettings, HubSettingsRail, MediaInspector, which reach kol-chess, kol-fxr, kol-hq, kol-monitor
+- **Tags:** `family/core` `used-by/kol-branding` `used-by/kol-chrome-vcap` `used-by/kol-foundry` `used-by/kol-mirror` `used-by/kol-website`
+- **Real-world usages found:** 18 across 9 files in 5 apps
+- **Weighted inbound:** 32★ across 9 edges: 1×5★ · 3×4★ · 5×3★
+- **Used in:** kol-branding, kol-chrome-vcap, kol-foundry, kol-mirror, kol-website
+- **Drawn by:** AppItemMenuProvider, HubSettings, HubSettingsRail, MediaInspector, which reach kol-chess, kol-fxr, kol-monitor
 
 ## Who depends on this
 
@@ -18,8 +18,10 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 5 | 3 | `kol-branding/packages/kol-styleguide/src/TypeLab.jsx` |
 | 4 | 3 | `kol-branding/packages/kol-styleguide/src/ColorLab.jsx` |
 | 4 | 3 | `kol-branding/packages/kol-styleguide/src/LockupLab.jsx` |
+| 4 | 3 | `kol-chrome-vcap/web/options/live.jsx` |
 | 3 | 2 | `kol-branding/packages/kol-styleguide/src/ComboLab.jsx` |
 | 3 | 1 | `kol-branding/apps/brand/src/hub/App.jsx` |
+| 3 | 1 | `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx` |
 | 3 | 1 | `kol-mirror/src/components/mirror/StudioRail.jsx` |
 | 3 | 1 | `kol-website/apps/metric/src/dashboard/Dashboard.jsx` |
 
@@ -39,6 +41,15 @@ From `kol-branding/packages/kol-styleguide/src/ColorLab.jsx`:
       ] }]} />
 ```
 
+From `kol-chrome-vcap/web/options/live.jsx`:
+
+```jsx
+<SettingsSections sections={[{ rows: [
+        { label: 'scale', type: 'choice', options: ['0.5', '1', '2'], value: form.scale, onChange: set('scale') },
+        { label: 'format', type: 'choice', options: ['auto', 'mp4', 'webm'], value: form.format, onChange: set('format') },
+        { label: 'margin', align: 'fill', render: () => <Input type="number" min={0} step={1} width="100%" aria-label="margin" value={form.margin} onChange={(e) => set('margin')(e.target.value)} />
+```
+
 From `kol-website/apps/metric/src/dashboard/Dashboard.jsx`:
 
 ```jsx
@@ -53,19 +64,8 @@ From `kol-mirror/src/components/mirror/StudioRail.jsx`:
 <SettingsSections divided sections={tab === 'studio' ? studio : halls} />
 ```
 
-From `kol-branding/packages/kol-styleguide/src/ColorLab.jsx`:
+From `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx`:
 
 ```jsx
-<SettingsSections divided sections={[pairSection, { label: 'Target', note: 'The foreground’s lightness moves until the pair reaches it.', rows: [
-        { id: 'target', label: 'Ratio', type: 'slider', min: 1, max: 21, step: 0.5, value: target ?? Math.round(ratio * 2) / 2, displayWidth: 4, onChange: (t) => { setTarget(t); editAt(fgI, solveFor(t)) } },
-      ] }]} />
-```
-
-From `kol-branding/packages/kol-styleguide/src/ComboLab.jsx`:
-
-```jsx
-<SettingsSections divided sections={[{ rows: [
-        { id: 'layout', label: 'Preset', type: 'choice', value: combo.layout, onChange: (v) => set({ layout: v }), options: COMBO_LAYOUTS.map((l) => ({ value: l.id, label: l.label })) },
-        { id: 'mark', label: logo ? 'Brand mark' : 'Mark slot', type: 'switch', on: !!combo.logo, onChange: (on) => set({ logo: on }) },
-      ] }]} />
+<SettingsSections sections={metricSections} />
 ```

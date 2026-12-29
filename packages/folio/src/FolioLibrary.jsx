@@ -1,73 +1,31 @@
 import { useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { Badge, Button, Input, MenuDropdown, Pagination, Table, TabsRow } from '@kolkrabbi/kol-component'
+import { Badge, Button, Input, Item, MenuDropdown, Pagination, SectionText, Table, TabsRow } from '@kolkrabbi/kol-component'
 import { Jacket } from './parts.jsx'
 import { VOLUMES, SHELVES } from './shelf.js'
 import { fmtDate } from './library.js'
-import { FEATURED, FRAUNCES, LandingHero, ORDER } from './LibraryFront.jsx'
+import { ORDER } from './LibraryFront.jsx'
 import { useReading } from './Browser.jsx'
-import { isListedShelf, shelfPicture } from './features.js'
+import { isListedShelf } from './features.js'
 
 const FRESH = 6
 const FRESH_PAGES = 8
 const PER_PAGE = 20
-const FEATURED_PAGE = 6
 const pad = (n) => String(n).padStart(2, '0')
 
 const Apart = ({ parts, className = '', ...rest }) => (
   <span {...rest} className={`inline-flex flex-wrap gap-x-[1.5ch] ${className}`.trim()}>{parts.filter(Boolean).map((p, i) => <span key={i}>{p}</span>)}</span>
 )
 
-function Heading({ n, title, sub, end }) {
-  return (
-    <div className="flex items-end justify-between gap-6">
-      <div className="flex min-w-0 items-baseline gap-4">
-        <span className="kol-ui-help tabular-nums text-oq-64">{n}</span>
-        <h2 className="kol-reader-section">{title}</h2>
-        {sub && <span className="kol-ui-help text-oq-64 max-md:hidden">{sub}</span>}
-      </div>
-      {end}
-    </div>
-  )
-}
+const Heading = ({ n, title, sub, end }) => (
+  <div className="flex items-end justify-between gap-6">
+    <SectionText inline className="min-w-0 max-md:whitespace-normal!" eyebrow={n} eyebrowClass="kol-ui-help tabular-nums text-oq-64"
+      headline={title} headlineClass="kol-reader-section" meta={sub} metaClass="kol-ui-help text-oq-64 max-md:hidden" />
+    {end}
+  </div>
+)
 
 const hasPdf = (book) => book.originals.some((f) => /\.pdf$/i.test(f.key))
-
-function Watercooler() {
-  const navigate = useNavigate()
-  const [image] = useState(shelfPicture)
-  const [page, setPage] = useState(0)
-  const pages = Math.ceil(FEATURED.length / FEATURED_PAGE)
-  return (
-    <div data-theme="light" className="flex flex-col gap-16 bg-surface-primary px-(--kol-shell-page-pad) pb-12 pt-16 text-(--kol-surface-on-primary)">
-      <LandingHero
-        headline={<h1 data-part="front-watercooler" className="text-[clamp(32px,6vw,72px)] leading-none" style={FRAUNCES}>
-          <span className="font-black">WATERCOOLER</span><br />
-          <span className="font-normal italic">Library of </span><span className="font-bold italic">tortoro</span>
-        </h1>}
-        media={image && <img data-part="front-pile" src={image} alt="Books, leaning and stacked, an open book among them" className="block h-auto max-h-[40vh] w-auto max-w-[min(100%,var(--kol-content-panel))] object-contain" />}
-        body={<p data-part="front-line" className="text-[clamp(16px,2.2vw,28px)] italic leading-none" style={FRAUNCES}>Library of Internal behaviour, workplace etiquette &amp; watercooler romance</p>} />
-      <section data-part="front-featured" aria-label="Featured stories" className="flex flex-col gap-4">
-        <div className="flex items-end justify-between border-b border-folio-rule pb-2">
-          <h2 className="kol-sans-heading-05">Featured stories</h2>
-          <div className="flex gap-2">
-            <Button variant="ghost" size="xs" iconOnly="arrow-left" aria-label="Previous" disabled={page === 0} onClick={() => setPage(page - 1)} />
-            <Button variant="ghost" size="xs" iconOnly="arrow-right" aria-label="Next" disabled={page >= pages - 1} onClick={() => setPage(page + 1)} />
-          </div>
-        </div>
-        <div className="grid grid-cols-6 gap-4 max-md:grid-cols-2">
-          {FEATURED.slice(page * FEATURED_PAGE, page * FEATURED_PAGE + FEATURED_PAGE).map((b) => (
-            <Link key={b.id} to={b.href} data-featured={b.id} className="group flex min-w-0 flex-col gap-2" onClick={(e) => { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); navigate(b.href) }}>
-              <Jacket book={b} width="fill" />
-              <span className="kol-sans-heading-04 truncate group-hover:underline">{b.title}</span>
-              <span className="kol-ui-help text-oq-64">{[b.shelfLabel, b.date?.slice(0, 4)].filter(Boolean).join(', ')}</span>
-            </Link>
-          ))}
-        </div>
-      </section>
-    </div>
-  )
-}
 
 function Spines({ shelves }) {
   const max = Math.max(1, ...shelves.map((s) => s.count))
@@ -114,7 +72,7 @@ const COLUMNS = [
 
 /**
  * FolioLibrary: Folio's front at `/`, built to his pictures (docs/documentation/09-apps/01-folio/10-design-reference.md):
- * the Watercooler head, then The Library with its four numbered sections and its foot. Every part carries its `data-part`;
+ * The Library, its four numbered sections and its foot, in the page's own theme. Every part carries its `data-part`;
  * parts.check.mjs fails when one goes missing.
  */
 export default function FolioLibrary() {
@@ -151,7 +109,6 @@ export default function FolioLibrary() {
 
   return (
     <div className="flex flex-col">
-      <Watercooler />
       <div className="flex flex-col gap-16 px-(--kol-shell-page-pad) pb-12 pt-16">
         <header className="flex flex-col gap-8">
           <div className="flex flex-wrap items-end justify-between gap-8">
@@ -236,12 +193,9 @@ export default function FolioLibrary() {
         {desk.length > 0 && (
           <section data-part="section-desk" className="flex flex-col gap-6">
             <Heading n="04" title="Reference desk" sub="The founder registry, the card index behind the shelves" />
-            <div className="grid grid-cols-4 gap-px max-lg:grid-cols-2">
+            <div className="grid grid-cols-4 gap-4 max-lg:grid-cols-2">
               {desk.map((d, i) => (
-                <Link key={d.key} to={d.href} data-part="desk-card" className="group flex flex-col gap-3 bg-folio-surface p-6">
-                  <span className="kol-ui-help tabular-nums text-oq-64">CARD {pad(i + 1)}</span>
-                  <span className="kol-reader-shelf group-hover:underline">{d.chapter ?? d.title}</span>
-                </Link>
+                <Item key={d.key} data-part="desk-card" filled href={d.href} linkComponent={Link} title={d.chapter ?? d.title} description={`CARD ${pad(i + 1)}`} />
               ))}
             </div>
           </section>

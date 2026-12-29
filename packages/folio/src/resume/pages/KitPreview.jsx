@@ -1,5 +1,5 @@
 import { useSearchParams } from 'react-router-dom'
-import { A4Pages as A4Page } from '@kolkrabbi/kol-component'
+import { A4Page, A4Pages } from '@kolkrabbi/kol-component'
 import { kitSections } from '../lib/kitSections.jsx'
 import { KIT_PAGES, readKitOptions } from '../lib/kitOptions.js'
 
@@ -14,10 +14,11 @@ import { KIT_PAGES, readKitOptions } from '../lib/kitOptions.js'
  *   - 'a4':         each section standardized to a true A4 sheet (1:√2), content
  *                   scaled to fit one page.
  *
+ * The pages only: lay it in an A4Canvas for the ground, the zoom and the drag.
+ *
  * Which sections are included, and the Role/Company the letter is addressed to,
  * come from the URL query (lib/kitOptions.js) so the headless export inherits
- * them by loading the same URL. The treatment route owns the overlays
- * (ExportButtons + KitOptions) that edit them.
+ * them by loading the same URL. The treatment route's rail edits them.
  *
  * The light theme is scoped to the preview container (data-theme), so opening it
  * does NOT flip the surrounding app chrome from dark to light.
@@ -41,11 +42,11 @@ export default function KitPreview({ mode = 'continuous', lang = 'en', pages: pa
     <div className="kol-kit-preview" data-theme="light" data-kit-mode={mode} lang={lang}>
       {pages.map(({ id, label }) =>
         mode === 'a4' ? (
-          <A4Page key={id} label={label}>{nodes[id]}</A4Page>
+          <A4Pages key={id} label={label}>{nodes[id]}</A4Pages>
         ) : (
-          <section key={id} className="kol-kit-page" aria-label={label}>
+          <A4Page key={id} grow margin={0} className="kol-kit-page" label={label}>
             {nodes[id]}
-          </section>
+          </A4Page>
         ),
       )}
     </div>

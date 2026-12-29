@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { Button, ControlGroup, ControlSlider, MenuDropdown, Input, InputGroup, LabeledControl, TabsRow } from '@kolkrabbi/kol-component'
+import { Button, ControlGroup, ControlSlider, MenuDropdown, Input, InputGroup, LabeledControl, ToggleGroup } from '@kolkrabbi/kol-component'
 import { PhoneButton, PhoneCatalog, PhoneHoldButton, PhoneRail, PhoneTopBar } from '@kolkrabbi/kol-shell'
 
 export const title = 'A phone screen'
@@ -45,8 +45,8 @@ export default function Example() {
           <span className="flex-1" />
           <PhoneHoldButton label="Roll" icon="dices" rows={[{ label: 'Roll all', run: roll('all') }, { label: 'Roll size', run: roll('size') }, { label: 'Roll spin', run: roll('spin') }]} />
         </>}
-        tabs={<TabsRow variant="track" fill className="w-full" tabs={[{ value: 'shape', label: 'Shape' }, { value: 'colour', label: 'Colour' }]} value={tab} onChange={setTab} />}>
-        <div className="flex flex-col gap-4 px-3">
+        tabs={<ToggleGroup ariaLabel="Section" className="w-full" options={[{ value: 'shape', label: 'Shape' }, { value: 'colour', label: 'Colour' }]} value={tab} onChange={setTab} />}>
+        <div className="flex flex-col gap-4 px-(--kol-phone-margin) pt-2">
           <LabeledControl horizontal label="Size"><ControlGroup aria-label="Size" value={size} onChange={setSize} min={10} max={100} readout="text"><ControlSlider /></ControlGroup></LabeledControl>
           <LabeledControl horizontal label="Spin"><ControlGroup aria-label="Spin" value={spin} onChange={setSpin} min={0} max={360} readout="text"><ControlSlider /></ControlGroup></LabeledControl>
           <InputGroup size="xs" aria-label="Blend" className="w-full">

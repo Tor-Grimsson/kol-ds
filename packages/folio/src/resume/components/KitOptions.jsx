@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { Button, Input, PopoverPanel, Checkbox, useMobile, usePopover } from '@kolkrabbi/kol-component'
+import { Button, Input, LabeledControlSection, PopoverPanel, Checkbox, useMobile, usePopover } from '@kolkrabbi/kol-component'
 import { PhoneWindowRail } from '@kolkrabbi/kol-shell'
 import { KIT_PAGES, KIT_PAGE_IDS, readKitOptions } from '../lib/kitOptions.js'
 import LangToggle from './LangToggle.jsx'
@@ -14,8 +14,8 @@ import LangToggle from './LangToggle.jsx'
  * and the headless export reloads the very same URL, so what is set here is
  * exactly what compiles. `kit` = false (a layout treatment) shows language only.
  *
- * Two shells: `KitOptionsFields` is the bare form (the Library renders it
- * inline); the default export is its button and popover, in a treatment's toolbar. Under 768 the button opens the phone's rail.
+ * Two shells: `KitOptionsFields` is the bare form (ResumeFrame's rail
+ * holds it); the default export is its button and popover, for a page of your own. Under 768 the button opens the phone's rail.
  *
  * ON THE SYSTEM'S PARTS (LayoutsAppPages, 2026-10-29, user: *"nothing here is DS, all inline"*): record had hand-built
  * the checkboxes, inputs and the floating panel; they are `Checkbox`, `Input`, `Button` and the `PopoverPanel` now.
@@ -37,33 +37,25 @@ export function KitOptionsFields({ kit = true }) {
   const togglePage = (id) =>
     set({ pages: KIT_PAGE_IDS.filter((p) => (p === id ? !pages.includes(id) : pages.includes(p))) })
 
-  const phone = useMobile()
-  const head = phone ? 'kol-ui-help text-oq-64' : 'kol-helper-10 text-meta uppercase'
-
   return (
-    <div className="flex flex-col gap-4">
-      <div className="flex flex-col gap-1.5">
-        <p className={head}>Language</p>
+    <>
+      <LabeledControlSection variant="editor" label="Language">
         <LangToggle className="max-w-[8rem]" />
-      </div>
-
+      </LabeledControlSection>
       {kit && (
         <>
-          <div className="flex flex-col gap-1.5">
-            <p className={head}>Pages in PDF</p>
+          <LabeledControlSection variant="editor" label="Pages in PDF">
             {KIT_PAGES.map((p, i) => (
               <Checkbox key={p.id} checked={pages.includes(p.id)} onChange={() => togglePage(p.id)} label={`${String(i + 1).padStart(2, '0')}  ${p.label}`} />
             ))}
-          </div>
-
-          <div className="flex flex-col gap-1.5">
-            <p className={head}>Cover letter</p>
+          </LabeledControlSection>
+          <LabeledControlSection variant="editor" label="Cover letter">
             <Input size="xs" placeholder="Role" value={role} onChange={(e) => set({ role: e.target.value })} />
             <Input size="xs" placeholder="Company" value={company} onChange={(e) => set({ company: e.target.value })} />
-          </div>
+          </LabeledControlSection>
         </>
       )}
-    </div>
+    </>
   )
 }
 

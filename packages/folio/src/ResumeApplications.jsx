@@ -1,16 +1,17 @@
 import { useEffect, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
-import { Button, MenuDropdown, EmptyState, Input, LabeledControl, Badge, SectionText, Table, Checkbox } from '@kolkrabbi/kol-component'
+import { Button, MenuDropdown, EmptyState, Input, LabeledControl, LabeledControlSection, Badge, SectionText, Table, Checkbox } from '@kolkrabbi/kol-component'
 import { PhoneRow } from '@kolkrabbi/kol-shell'
 import { useNarrow } from './Shell.jsx'
-import { KIT_PAGES, KIT_PAGE_IDS, TREATMENTS } from './resume/index.js'
-import ResumeKit, { sheetZoom } from './ResumeKit.jsx'
+import { KIT_PAGES, KIT_PAGE_IDS, ResumeFrame, TREATMENTS } from './resume/index.js'
+import ResumeKit from './ResumeKit.jsx'
 import ResumePdf from './ResumePdf.jsx'
 import { client } from './client.js'
 import { STATUS, applications, canWrite, createApplication, letterOf, onApplications, pdfName, starts, updateApplication } from './resumeData.js'
 
 const LANGS = [{ value: 'en', label: 'English' }, { value: 'is', label: 'Icelandic' }]
 const SHEETS = TREATMENTS.map((t) => ({ value: t.slug, label: t.label.replace(' · ', ', ') }))
+const sheetOf = (a) => SHEETS.find((s) => s.value === a.treatment)?.label
 const STATES = Object.entries(STATUS).map(([value, label]) => ({ value, label }))
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}` }
 
@@ -46,17 +47,18 @@ function List({ all, open }) {
   const [adding, setAdding] = useState(false)
   const narrow = useNarrow()
   return (
-    <main className="max-w-5xl p-8 md:p-12 mobile:px-(--kol-phone-margin) mobile:pt-2 mobile:pb-0">
+    <main className="max-w-5xl px-8 py-8 md:py-12 mobile:px-(--kol-phone-margin) mobile:pt-2 mobile:pb-0">
       {narrow ? <p className="kol-ui-body m-0 pb-4 text-oq-64">One file per job. Open one to see the kit that goes out.</p>
         : <SectionText variant="page" eyebrow="Resume" headline="Applications" body="One file per job. Open one to see the kit that goes out." />}
       {canWrite() && !adding && <div className="mb-8"><Button size="xs" onClick={() => setAdding(true)}>New application</Button></div>}
       {adding && <New onMade={open} onCancel={() => setAdding(false)} />}
       {all.length === 0 ? <EmptyState title="No applications yet" /> : narrow ? all.map((a) => (
-        <PhoneRow key={a.key} title={a.company} sub={[a.role, a.due].filter(Boolean).join(', ')} end={STATUS[a.status]} onClick={() => open(a.key)} />
+        <PhoneRow key={a.key} title={a.company} sub={[a.role, sheetOf(a), a.due].filter(Boolean).join(', ')} end={STATUS[a.status]} onClick={() => open(a.key)} />
       )) : (
         <Table width="column" variant="simple" rows={all} onOpen={(a) => open(a.key)} columns={[
           { header: 'Company', accessor: 'company', sortable: true, render: (a) => <a href={`?open=${encodeURIComponent(a.key)}`} onClick={(e) => { e.preventDefault(); e.stopPropagation(); open(a.key) }} className="underline-offset-2 hover:underline">{a.company}</a> },
           { header: 'Role', accessor: 'role', sortable: true, wrap: true },
+          { header: 'Layout', accessor: 'treatment', sortable: true, render: sheetOf },
           { header: 'Status', accessor: 'status', sortable: true, render: (a) => <Badge size="sm" variant="secondary">{STATUS[a.status]}</Badge> },
           { header: 'Due', accessor: 'due', sortable: true },
           { header: 'Sent', accessor: 'sent', sortable: true },
@@ -68,7 +70,6 @@ function List({ all, open }) {
 
 function One({ a, back }) {
   const navigate = useNavigate()
-  const narrow = useNarrow()
   const [made, setMade] = useState(null)
   const [error, setError] = useState(null)
   const write = canWrite()
@@ -82,30 +83,38 @@ function One({ a, back }) {
     setMade(null)
   })
   return (
-    <>
-      <div className="sticky top-0 z-20 flex flex-wrap items-center gap-2 border-b border-fg-08 bg-surface-primary px-6 py-3 mobile:static mobile:border-0 mobile:bg-transparent mobile:px-(--kol-phone-margin) print:hidden">
-        <Button size="xs" variant="outline" onClick={back}>Applications</Button>
-        {write ? (
-          <>
-            <MenuDropdown ariaLabel="Language" value={a.language} options={LANGS} onChange={(language) => set({ language })} />
-            <MenuDropdown ariaLabel="Sheet" value={a.treatment} options={SHEETS} onChange={(treatment) => set({ treatment })} />
-            <MenuDropdown ariaLabel="Status" value={a.status} options={STATES} onChange={(status) => set({ status })} />
-            <Input size="xs" type="date" aria-label="Due" value={String(a.due ?? '')} onChange={(e) => set({ due: e.target.value })} />
-            <Button size="xs" variant="outline" onClick={() => navigate(`/edit/${a.key}`)}>Edit letter</Button>
-          </>
-        ) : <Badge size="sm" variant="secondary">{STATUS[a.status]}</Badge>}
-        {a.ad && <a href={a.ad} target="_blank" rel="noreferrer" className="kol-sans-body-03 text-body underline underline-offset-2">The ad</a>}
-        <ResumePdf key={a.source} sheet={`/sheet/a/${encodeURIComponent(a.key)}`} name={pdfName(a)} onMade={setMade} />
-        {write && made && <Button size="xs" variant="outline" onClick={sent}>Mark sent</Button>}
-        {write && kit && (
-          <div className="flex basis-full flex-wrap items-center gap-x-5 gap-y-1">
-            {KIT_PAGES.map((p) => <Checkbox key={p.id} checked={a.parts.includes(p.id)} onChange={() => toggle(p.id)} label={p.label} />)}
-          </div>
-        )}
-        {error && <p role="alert" className="basis-full kol-sans-body-03 text-emphasis">{error}</p>}
-      </div>
-      <div className="overflow-x-auto" data-density="desk" style={sheetZoom(narrow)}><ResumeKit treatment={a.treatment} lang={a.language} parts={a.parts} role={a.role} company={a.company} letters={letterOf(a)} /></div>
-    </>
+    <ResumeFrame title={a.company}
+      controls={(
+        <>
+          <LabeledControlSection variant="editor" label="Application">
+            <Button size="xs" variant="outline" onClick={back}>Applications</Button>
+            {write ? (
+              <>
+                <LabeledControl label="Language"><MenuDropdown ariaLabel="Language" value={a.language} options={LANGS} onChange={(language) => set({ language })} /></LabeledControl>
+                <LabeledControl label="Sheet"><MenuDropdown ariaLabel="Sheet" value={a.treatment} options={SHEETS} onChange={(treatment) => set({ treatment })} /></LabeledControl>
+                <LabeledControl label="Status"><MenuDropdown ariaLabel="Status" value={a.status} options={STATES} onChange={(status) => set({ status })} /></LabeledControl>
+                <LabeledControl label="Due"><Input size="xs" type="date" aria-label="Due" value={String(a.due ?? '')} onChange={(e) => set({ due: e.target.value })} /></LabeledControl>
+                <Button size="xs" variant="outline" onClick={() => navigate(`/edit/${a.key}`)}>Edit letter</Button>
+              </>
+            ) : <Badge size="sm" variant="secondary">{STATUS[a.status]}</Badge>}
+            {a.ad && <a href={a.ad} target="_blank" rel="noreferrer" className="kol-sans-body-03 text-body underline underline-offset-2">The ad</a>}
+          </LabeledControlSection>
+          {write && kit && (
+            <LabeledControlSection variant="editor" label="Pages in PDF">
+              {KIT_PAGES.map((p) => <Checkbox key={p.id} checked={a.parts.includes(p.id)} onChange={() => toggle(p.id)} label={p.label} />)}
+            </LabeledControlSection>
+          )}
+        </>
+      )}
+      actions={(
+        <>
+          <ResumePdf key={a.source} sheet={`/sheet/a/${encodeURIComponent(a.key)}`} name={pdfName(a)} onMade={setMade} />
+          {write && made && <Button size="xs" variant="outline" onClick={sent}>Mark sent</Button>}
+          {error && <p role="alert" className="basis-full kol-sans-body-03 text-emphasis">{error}</p>}
+        </>
+      )}>
+      <ResumeKit treatment={a.treatment} lang={a.language} parts={a.parts} role={a.role} company={a.company} letters={letterOf(a)} />
+    </ResumeFrame>
   )
 }
 

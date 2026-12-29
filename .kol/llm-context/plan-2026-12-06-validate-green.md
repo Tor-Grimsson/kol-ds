@@ -8,7 +8,7 @@
 
 ## Measured, 2026-12-06
 
-- `pnpm validate`: 23 of 40 gates failing, 491 violations. Full output: `_local/tmp/153-validate-plan/validate.txt`.
+- `pnpm validate`: 23 of 40 gates failing, 491 violations. Full output: `_local/trash/153-validate-plan/validate.txt`.
 - By cause: component header comments 221, vault docs 136, code that landed without its gate 81, aliases past their date 42, showcase coverage 11.
 - `pnpm build` is green and does not run validate, so a gate that goes red is seen by nobody until someone runs it by hand.
 - 17 gates are clean and stay clean: every phase ends with the whole run, not its own gate alone.

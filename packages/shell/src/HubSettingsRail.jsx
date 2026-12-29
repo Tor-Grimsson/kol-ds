@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import ThemeToggle from '@kolkrabbi/kol-framework/src/ThemeToggle.jsx'
 import { useTheme } from '@kolkrabbi/kol-framework/src/theme.js'
-import { Button, LabeledControlSection, ModalDialog, RailFoot, SettingsFooter, SettingsPanel, SettingsSections, TabsRow, Tooltip, useMobile } from '@kolkrabbi/kol-component'
-import { PhoneWindowRail } from './PhoneScreen.jsx'
+import { Button, LabeledControlSection, ModalDialog, PhoneWindowRail, RailFoot, SettingsFooter, SettingsPanel, SettingsSections, TabsRow, Tooltip, useMobile } from '@kolkrabbi/kol-component'
 import { COLORS_OPTIONS, STYLE_OPTIONS, resetColors, resetStyle, useColors, useStyle } from './style.js'
 import SettingsLinks, { SettingsColophon } from './SettingsLinks.jsx'
 import About from './About.jsx'
@@ -10,7 +9,7 @@ import About from './About.jsx'
 /* taxonomy-ok: organism, nests SettingsLinks / About (relative) + kol-component's SettingsPanel / SettingsSections / TabsRow */
 
 /**
- * HubSettingsRail: The hub's settings rail. AppHub's rail tier, lifted out of AppHub as it was
+ * HubSettingsRail: The hub's settings rail. AppClassic's rail tier, lifted out of AppClassic as it was
  * (WorkshopSettingsRailAndBars, kol-hq 2026-10-29, user: *"this should be implemented on workshop as well … I dont want
  * any reinventions"*), so kol-workshop's `ShellLayout` opens the same rail: Settings · Shortcuts · About · Docs, the
  * theme toggle and a live reset in the footer.
@@ -18,7 +17,7 @@ import About from './About.jsx'
  * @param {boolean}  open · onClose
  * @param {string}   title       default `Settings`
  * @param {Array}    sections    the Settings tab's rows (`SettingsSections` shape); omitted, there is no Settings tab and
- *                               no named tabs (AppHub's account-only rail)
+ *                               no named tabs (AppClassic's account-only rail)
  * @param {string}   screen      the screen he is on. A section marked `screen: 'board'` (or a list of screens) shows only
  *                               there; an unmarked section holds everywhere and shows always (Chassis law, Settings)
  * @param {Object}   app         `{ name, about, links, docs }`: About draws from `about` + `links`, Docs from `docs`

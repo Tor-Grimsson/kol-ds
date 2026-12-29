@@ -1,13 +1,13 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
-import { devFavicon } from '@kolkrabbi/kol-framework/vite'
+import { devFavicon, headApp } from '@kolkrabbi/kol-framework/vite'
 
 // An apps/* member: Folio from kol-website record (src/folio), verbatim, on src/fixture (plan-2026-11-05-folio W1).
 // Runs on `pnpm folio`; publishes into the showcase's output at ui.kolkrabbi.io/apps/folio.
 // Rules: docs/operations/07-apps-tier/01-tier-rules.md
 export default defineConfig(({ command }) => ({
-  plugins: [devFavicon({ label: 'Fo' }), react(), tailwindcss()],
+  plugins: [devFavicon({ label: 'Fo' }), headApp({ name: 'Folio', icon: '/identity/apps' }), react(), tailwindcss()],
   base: '/', /* folio runs on `pnpm folio` only, never on the showcase */
   server: { port: 5217, host: true },
   build: { outDir: 'dist', emptyOutDir: true },

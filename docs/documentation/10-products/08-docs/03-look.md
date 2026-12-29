@@ -19,17 +19,17 @@ related:
 
 ## Desk
 
-At 1440 by 900. The title, the text column, the top bar and On this page are the same in Docs alone, whose left rail is `--kol-docs-rail-w` (264) wide.
+At 1440 by 900. These are Docs in the Chassis. Docs alone has its own frame: [[../../04-compositions/27-docs-set|Docs set]], DocsSite.
 
 | What | Measure |
 |---|---|
 | Switcher | x 0 to 49 |
 | Left rail | x 49 to 289 |
 | Top bar | x 289 to 1440, y 0 to 49: the breadcrumb at the left, the page's action at the right, 32 in |
-| On this page | x 1200 to 1440, under the top bar. No line, no head, no ground of its own |
+| On this page | x 1248 to 1440, 192 wide, under the top bar. No line, no head, no ground of its own |
 | Its title | 11 / 16, 32 under the top bar, level with the page's head |
 | Its inset | 16, for the title and the links |
-| Text column | 760 wide, centred in what the rail and On this page leave |
+| Text column | 760 wide, from where the path starts |
 | Title | 32 / 36, the docs text style's h1 |
 
 ## Narrower

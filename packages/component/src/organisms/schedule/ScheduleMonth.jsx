@@ -1,42 +1,34 @@
 import ButtonBase from '../../atoms/ButtonBase.jsx'
-import { toDate, addDays, sameDay, weekStart, daysBetween, WEEKDAYS } from '../../utilities/calendarDates.js'
+import { addDays, sameDay, weekStart, WEEKDAYS } from '../../utilities/calendarDates.js'
+import { barsIn } from './scheduleBars.js'
 
-export default function ScheduleMonth({ month, today, events = [], weekdays = WEEKDAYS, onSelect, className = '' }) {
-  const m = toDate(String(month).length === 7 ? `${month}-01` : month)
-  const first = new Date(m.getFullYear(), m.getMonth(), 1)
-  const last = new Date(m.getFullYear(), m.getMonth() + 1, 0)
-  const t = today ? toDate(today) : null
+const DATE = 38
+const BAR = 20
+
+export default function ScheduleMonth({ month, today, events = [], weekdays = WEEKDAYS, onSelect }) {
+  const first = new Date(month.getFullYear(), month.getMonth(), 1)
+  const last = new Date(month.getFullYear(), month.getMonth() + 1, 0)
   const weeks = []
   for (let ws = weekStart(first); ws <= last; ws = addDays(ws, 7)) weeks.push(ws)
-  const evs = events.map((e) => ({ ...e, s: toDate(e.start), e: toDate(e.end ?? e.start) }))
+  const line = (i) => (i > 0 ? 'border-l border-ui-line' : '')
+  const weekend = (i) => (i >= 5 ? 'bg-(--kol-schedule-weekend)' : '')
 
   return (
-    <div className={`overflow-hidden rounded-(--kol-radius-4) bg-surface-primary ${className}`.trim()}>
-      <div className="grid h-10 grid-cols-7 items-center">
-        {weekdays.map((d, i) => <span key={i} className="kol-mono-10 px-4 uppercase text-body">{d}</span>)}
+    <div data-schedule-month>
+      <div className="grid grid-cols-7">
+        {weekdays.map((d, i) => <span key={i} className={`kol-mono-10 flex h-8 items-center pl-4 uppercase text-body mobile:pl-3 ${line(i)} ${weekend(i)}`} data-schedule-weekday>{d}</span>)}
       </div>
       {weeks.map((ws) => {
-        const we = addDays(ws, 6)
-        const bars = evs.filter((e) => e.s <= we && e.e >= ws).map((e) => {
-          const a = Math.max(0, daysBetween(ws, e.s))
-          const b = Math.min(6, daysBetween(ws, e.e))
-          return { label: e.label, a, b }
-        })
-        const ends = []
-        for (const bar of bars) {
-          bar.lane = ends.findIndex((end) => end < bar.a)
-          if (bar.lane < 0) bar.lane = ends.length
-          ends[bar.lane] = bar.b
-        }
+        const { bars, lanes } = barsIn(events, ws, 7)
         return (
-          <div key={ws.toISOString()} className="relative grid grid-cols-7" style={{ minHeight: Math.max(60, 38 + ends.length * 20 + 2) }}>
+          <div key={ws.toISOString()} className="relative grid min-h-24 grid-cols-7 border-t border-ui-line mobile:min-h-16" style={{ gridTemplateRows: `minmax(${DATE + lanes * BAR + 6}px, 1fr)` }} data-schedule-week>
             {Array.from({ length: 7 }, (_, i) => {
               const day = addDays(ws, i)
-              const isToday = sameDay(day, t)
-              const out = day.getMonth() !== m.getMonth()
-              const cell = `flex items-start px-4 pt-[9px] text-left ${i >= 5 ? 'bg-ui-field' : ''}`
+              const isToday = sameDay(day, today)
+              const out = day.getMonth() !== month.getMonth()
+              const cell = `flex min-w-0 items-start pl-4 pt-2 text-left mobile:pl-3 ${line(i)} ${weekend(i)}`
               const date = (
-                <span className={`kol-mono-12 inline-flex h-[25px] min-w-[25px] items-center justify-center rounded-(--kol-radius-4) tabular-nums ${isToday ? '-ml-[7px] bg-[var(--kol-surface-on-primary)] text-[var(--kol-surface-primary)]' : out ? 'text-meta justify-start' : 'text-body justify-start'}`}>
+                <span className={`kol-mono-12 inline-flex h-[25px] min-w-[25px] items-center justify-center rounded-(--kol-radius-4) tabular-nums ${isToday ? '-ml-[5px] bg-[var(--kol-surface-on-primary)] text-[var(--kol-surface-primary)]' : out ? 'text-meta justify-start' : 'text-body justify-start'}`} data-schedule-today={isToday ? '' : undefined}>
                   {day.getDate()}
                 </span>
               )
@@ -45,9 +37,9 @@ export default function ScheduleMonth({ month, today, events = [], weekdays = WE
                 : <div key={i} className={cell}>{date}</div>
             })}
             {bars.map((b, i) => (
-              <span key={i} className="kol-mono-10 pointer-events-none absolute flex h-4 items-center truncate rounded-(--kol-radius-4) bg-ui-field-strong px-2 leading-none text-fg-emphasis"
-                style={{ top: 38 + b.lane * 20, left: `calc(${(b.a / 7) * 100}% + 8px)`, width: `calc(${((b.b - b.a + 1) / 7) * 100}% - 16px)` }}>
-                {b.label}
+              <span key={i} className="kol-mono-10 pointer-events-none absolute flex h-4 items-center rounded-(--kol-radius-4) bg-(--kol-schedule-event) px-[11px] text-fg-emphasis mobile:px-[7px]"
+                style={{ top: DATE + b.lane * BAR, left: `calc(${(b.a / 7) * 100}% + ${b.a > 0 ? 6 : 5}px)`, width: `calc(${((b.b - b.a + 1) / 7) * 100}% - ${b.a > 0 ? 10 : 9}px)` }}>
+                <span className="truncate">{b.label}</span>
               </span>
             ))}
           </div>

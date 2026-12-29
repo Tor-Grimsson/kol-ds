@@ -4,10 +4,10 @@
 - **Category:** flat
 - **Family:** Core
 - **Tags:** `family/core` `used-by/kol-chess` `used-by/kol-fxr`
-- **Real-world usages found:** 3 across 3 files in 2 apps
-- **Weighted inbound:** 9★ across 3 edges: 3×3★
+- **Real-world usages found:** 2 across 2 files in 2 apps
+- **Weighted inbound:** 6★ across 2 edges: 2×3★
 - **Used in:** kol-chess, kol-fxr
-- **Drawn by:** AppShell, PhoneLayout, which reach kol-branding, kol-mirror, kol-monitor, kol-website
+- **Drawn by:** MobileWork, PhoneCaption, PhoneCard, PhoneChips, PhoneFigures, PhoneFootBar, PhoneHero, PhoneLayout, PhoneListRow, PhonePress, PhoneScreen, PhoneSection and 6 more, which reach kol-branding, kol-foundry, kol-hq, kol-mirror, kol-monitor, kol-website
 
 ## Who depends on this
 
@@ -16,7 +16,6 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | ★ | uses | file |
 |---|---|---|
 | 3 | 1 | `kol-chess/src/screens/Frame.jsx` |
-| 3 | 1 | `kol-fxr/src/docs/DocsPage.jsx` |
 | 3 | 1 | `kol-fxr/src/editor/KolboxView.jsx` |
 
 ## Import
@@ -30,17 +29,9 @@ import { PhoneNav } from '@kolkrabbi/kol-shell'
 From `kol-chess/src/screens/Frame.jsx`:
 
 ```jsx
-<PhoneNav ariaLabel="Places" onNavigate={(to) => { setMore(false); go(to) }}
-            items={[
-              ...SCREENS.slice(0, IN_BAR).map((s) => ({ path: path(s.at), label: s.label, icon: s.icon, selected: !more && s.at === placeOf(screen) })),
-              { id: 'more', label: 'More', icon: 'more', selected: more || SCREENS.slice(IN_BAR).some((s) => s.at === screen), onPress: () => setMore((o) => !o) },
-            ]} />
-```
-
-From `kol-fxr/src/docs/DocsPage.jsx`:
-
-```jsx
-<PhoneNav items={places()} currentPath={FRONT} onNavigate={go} />
+<PhoneNav ariaLabel="Places" onNavigate={go}
+            items={[...SCREENS.map((s) => ({ path: path(s.at), label: s.label, icon: s.icon, selected: s.at === placeOf(screen) })),
+              { id: 'settings', label: 'Settings', icon: 'nav-settings', onPress: () => openSettings() }]} />
 ```
 
 From `kol-fxr/src/editor/KolboxView.jsx`:

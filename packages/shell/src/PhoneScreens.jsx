@@ -1,91 +1,45 @@
 import { useState } from 'react'
-import { IconLoader } from '@kolkrabbi/kol-icons'
-import { Avatar, Button, Divider, EmptyState, Input, MenuList, MenuPanel, MobileFileRow, MobileNotification, MobileSectionHeader, TabsRow } from '@kolkrabbi/kol-component'
-import { menuRows } from './menuRows.js'
+import { Divider, EmptyState, Input, MobileFileRow, MobileNotification, MobileSectionHeader, PhoneWindowRail, TabsRow } from '@kolkrabbi/kol-component'
 import MobileScreen from './MobileScreen.jsx'
-import HomeSections from './HomeSections.jsx'
-import { PhoneListRow, PhoneSection, PhoneWindowRail } from './PhoneScreen.jsx'
+import MobileFileList from './MobileFileList.jsx'
+import MobileHome from './MobileHome.jsx'
+import { PhoneListRow } from './PhoneListRow.jsx'
 import PhonePage from './PhonePage.jsx'
-import PhoneTopBar, { PhoneButton } from './PhoneTopBar.jsx'
+import PhoneTopBar from './PhoneTopBar.jsx'
 
 /* taxonomy-ok: organism, whole phone screens, each a layout over the kit */
 
-const GROUND = 'fixed inset-0 bg-surface-secondary font-[family-name:var(--kol-font-family-sans)] text-surface-on-primary'
-
-function PhoneMenu({ open, onClose, label, title = false, groups = [], className = '', style }) {
-  if (!open) return null
-  const rows = groups.flatMap((g, i) => [...(i > 0 ? [{ divider: true }] : []), ...menuRows(g, onClose)])
-  return (
-    <>
-      <button type="button" aria-label="Close" className="kol-phone-nav-scrim" onClick={onClose} />
-      <MenuPanel role="menu" aria-label={label} className={`fixed z-50 ${className}`} style={{ width: 'max-content', minWidth: 250, maxWidth: 'calc(100vw - 32px)', ...style }} data-density="phone" data-menu-mobile>
-        <MenuList beside={false} items={title ? [{ heading: title }, ...rows] : rows} />
-      </MenuPanel>
-    </>
-  )
-}
+const GROUND = 'fixed inset-0 bg-surface-primary font-[family-name:var(--kol-font-family-sans)] text-surface-on-primary'
 
 /**
- * HomePhone: Home on mobile. A PhonePage: the user button at the title's right, the app's sections, then the files newest
- * first as rows down the page (or "No files found"), each with a More button for the file's verbs, which a long press
- * opens too, and one Create button above the places bar with its menu.
+ * HomePhone: A file app's Home on mobile. `MobileHome` with the app's sections, then the files newest first as Recents (or "No files found"),
+ * each with its dots for the file's verbs, which a long press opens too.
  *
  * @param {Array}    files      `[{ id, name, cover, glyph, sub, starred, modified }]`
  * @param {Object}   [user]     `{ name, email, picture }`, signed in
  * @param {Function} onOpen     `(file)`
  * @param {Function} [onAvatar] the user button's press: Settings, or signed out the app's `WindowSignIn`; unset, no button
- * @param {Array}    createRows groups of `{ label, icon, run }` (Create's menu); none, no Create button
  * @param {Object}   [verbs]    `{ rename, duplicate, star, remove, folders(), placeOf(file), move(file, id), moveNew(file) }`
  * @param {Array}    [sections] HomeSections' `sections`, above Recents, which is then the last one; unset, the screen is Recents alone
  * @param {ReactNode} [title='Home'] the large title of a Home with sections
  */
-export function HomePhone({ sections, title = 'Home', files = [], user, onOpen, onAvatar, createRows = [], verbs }) {
-  const [menu, setMenu] = useState(null)
-  const [createOpen, setCreateOpen] = useState(false)
-  const close = () => setMenu(null)
-  const initial = (user?.name || user?.email)?.[0]?.toUpperCase()
+export function HomePhone({ sections, title = 'Home', files = [], user, onOpen, onAvatar, verbs }) {
   const recents = [...files].sort((a, b) => (b.modified ?? 0) - (a.modified ?? 0))
-  const f = menu?.file
+  const menu = verbs && ((f) => [[
+    { label: 'Rename', icon: 'edit', run: () => verbs.rename(f) },
+    { label: 'Duplicate', icon: 'copy', run: () => verbs.duplicate(f) },
+    { label: 'Move to', icon: 'folder', submenu: [[
+      ...verbs.folders().map((d) => ({ label: d.name, icon: 'folder', checked: verbs.placeOf(f) === d.id, run: () => verbs.move(f, d.id) })),
+      { label: 'New folder…', run: () => verbs.moveNew(f) },
+    ]] },
+    { label: f.starred ? 'Unstar' : 'Star', icon: 'star', run: () => verbs.star(f) },
+    { label: 'Delete', icon: 'trash', run: () => verbs.remove(f) },
+  ]])
   const sectioned = sections?.length > 0
-  const ask = (x) => (r) => setMenu({ file: x, top: Math.min(r.bottom, window.innerHeight - 330) })
-  const fileRows = f ? [[
-    { label: 'Rename', icon: 'edit', onPress: () => verbs.rename(f) },
-    { label: 'Duplicate', icon: 'copy', onPress: () => verbs.duplicate(f) },
-    { label: 'Move to', icon: 'folder', sub: [
-      ...verbs.folders().map((d) => ({ label: d.name, icon: 'folder', checked: verbs.placeOf(f) === d.id, onPress: () => verbs.move(f, d.id) })),
-      { label: 'New folder…', onPress: () => verbs.moveNew(f) },
-    ] },
-    { label: f.starred ? 'Unstar' : 'Star', icon: 'star', onPress: () => verbs.star(f) },
-    { label: 'Delete', icon: 'trash', onPress: () => verbs.remove(f) },
-  ]] : []
-  const list = recents.length
-    ? (
-      <div className="flex flex-col gap-4 px-(--kol-phone-margin)" data-recents-list>
-        {recents.map((x) => (
-          <div key={x.id} className="flex items-center gap-1">
-            <span className="min-w-0 flex-1"><MobileFileRow data-file-id={x.id} src={x.cover} glyph={x.glyph} name={x.name} sub={x.sub} starred={x.starred} onClick={() => onOpen?.(x)} onLongPress={verbs && ask(x)} /></span>
-            {verbs && <PhoneButton icon="more" label={`More for ${x.name}`} aria-haspopup="menu" className="-mr-3" onClick={(e) => ask(x)(e.currentTarget.getBoundingClientRect())} />}
-          </div>
-        ))}
-      </div>
-    )
-    : <EmptyState size="phone-sm" icon="folder" title="No files found" description={['Could not find any files associated', 'with this project.']} className={`mx-auto w-fit ${sectioned ? 'mt-8' : 'mt-[20vh]'}`} />
-  return (
-    <div className={GROUND} data-mobile-screen data-screen="recents">
-      <PhonePage bleed title={sectioned ? title : 'Recents'} end={onAvatar && (
-        <button type="button" aria-label={user ? 'Settings' : 'Log in'} onClick={onAvatar} className="flex size-11 items-center justify-end outline-none" data-avatar>
-          {user ? <Avatar size="xs" initial={initial} src={user.picture ?? undefined} /> : <IconLoader name="user" size={20} />}
-        </button>
-      )}>
-        {sectioned && <HomeSections sections={sections} phone />}
-        {sectioned ? <PhoneSection title="Recents">{list}</PhoneSection> : list}
-        {createRows.length > 0 && <Button variant="secondary" iconOnly="plus" iconSize={20} aria-label="Create" aria-haspopup="menu" className="fixed! right-(--kol-phone-margin) bottom-[calc(max(21px,var(--kol-safe-bottom))+78px)] z-30 [--kol-btn-layer:100%]" onClick={() => setCreateOpen((o) => !o)} />}
-      </PhonePage>
-      <PhoneMenu open={createOpen} onClose={() => setCreateOpen(false)} label="Create" className="right-4 bottom-[calc(max(21px,var(--kol-safe-bottom))+130px)]"
-        groups={createRows.map((g) => g.map((r) => ({ label: r.label, icon: r.icon, onPress: r.run })))} />
-      <PhoneMenu open={!!f} onClose={close} label="File" className="right-4" style={{ top: menu?.top }} groups={fileRows} />
-    </div>
-  )
+  const list = { id: 'recents', files: recents, onOpen, menu }
+  return sectioned
+    ? <MobileHome title={title} user={user} onAvatar={onAvatar} sections={[...sections, { ...list, title: 'Recents' }]} data-screen="recents" />
+    : <MobileHome title="Recents" user={user} onAvatar={onAvatar} data-screen="recents"><MobileFileList files={recents} onOpen={onOpen} menu={menu} /></MobileHome>
 }
 
 /**

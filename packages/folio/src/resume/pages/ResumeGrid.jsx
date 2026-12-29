@@ -1,3 +1,4 @@
+import { A4Page } from '@kolkrabbi/kol-component'
 import { useResume } from '../data.jsx'
 import { pick as f } from '../lib/i18n.js'
 import { yearLabel } from '../lib/resume.js'
@@ -19,8 +20,7 @@ export default function ResumeGrid({ lang = 'en' }) {
 
   return (
     <>
-    <div className="flow-root min-h-screen bg-[#5b5b60] print:bg-transparent">
-    <main data-theme="light" className="select-text mx-auto my-8 w-[794px] max-w-full min-h-[1123px] bg-surface-primary border border-fg-08 px-14 pt-12 pb-0 print:m-0 print:w-full print:min-h-0 print:border-0">
+    <A4Page as="main" grow margin="48px 56px 0" data-theme="light">
       <div className="flex items-start justify-between gap-6 pb-5 border-b-2 border-fg-80">
         <h1 className="kol-sans-display-01 text-emphasis leading-none tracking-tight">{BIO.displayName}</h1>
         <div className="text-right pt-1.5">
@@ -93,8 +93,7 @@ export default function ResumeGrid({ lang = 'en' }) {
           </FooterCell>
         ))}
       </div>
-    </main>
-    </div>
+    </A4Page>
     </>
   )
 }

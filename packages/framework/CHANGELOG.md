@@ -1,5 +1,19 @@
 # @kolkrabbi/kol-framework
 
+## 0.98.0: 2026-12-29
+
+- `MarkdownBody`: in a table whose first column is headed `keys`, each key in that column is a `Kbd`. A typed command stays text.
+- `formsText` and `formTargets` (new): a wikilink read the way `MarkdownBody` reads it, for code that works on the text.
+
+## 0.97.1: 2026-12-29
+
+- `headApp`: an app on the home screen has the whole screen's height. An icon added with a see-through status bar got a screen one status bar short, and the nav stood too high.
+
+## 0.97.0: 2026-12-29
+
+- `headApp({ name, icon })` (new, in `/vite`): writes an app's name, icons, screen fit, manifest and status bar colour into its page. The status bar is solid and has the page's own colour. An app types none of these lines itself.
+- `loaderApp` stands on the page's colour.
+
 ## 0.96.0: 2026-12-29
 
 - `MarkdownBody` draws the markdown preview in kol-component's `KindPreview`; importing the package is enough.

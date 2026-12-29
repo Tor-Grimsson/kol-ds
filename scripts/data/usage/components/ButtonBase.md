@@ -3,11 +3,11 @@
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** atoms
 - **Family:** none
-- **Tags:** `used-by/kol-chess` `used-by/kol-fxr` `used-by/kol-website`
-- **Real-world usages found:** 17 across 13 files in 3 apps
-- **Weighted inbound:** 40★ across 13 edges: 1×4★ · 12×3★
-- **Used in:** kol-chess, kol-fxr, kol-website
-- **Drawn by:** AppLanding, Badge, Breadcrumb, Button, Calendar, CodeBlock, DemoBar, DetailsOverlay, GlyphMetrics, HomeSections, Input, Item and 23 more, which reach kol-branding, kol-foundry, kol-hq, kol-mirror, kol-monitor
+- **Tags:** `used-by/kol-chess` `used-by/kol-foundry` `used-by/kol-fxr` `used-by/kol-website`
+- **Real-world usages found:** 19 across 15 files in 4 apps
+- **Weighted inbound:** 46★ across 15 edges: 1×4★ · 14×3★
+- **Used in:** kol-chess, kol-foundry, kol-fxr, kol-website
+- **Drawn by:** AppLanding, Badge, Breadcrumb, Button, Calendar, CodeBlock, DemoBar, DetailsOverlay, GlyphMetrics, HomeSections, Input, Item and 23 more, which reach kol-branding, kol-chrome-vcap, kol-hq, kol-mirror, kol-monitor
 
 ## Who depends on this
 
@@ -21,13 +21,13 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 3 | 1 | `kol-chess/src/chess/apparatus/ChessExploreRow.jsx` |
 | 3 | 1 | `kol-chess/src/chess/apparatus/ChessGameCardFull.jsx` |
 | 3 | 1 | `kol-chess/src/screens/Games.jsx` |
+| 3 | 1 | `kol-foundry/tg-tools/kol-typelab/src/lab/views/MarkSheet.jsx` |
 | 3 | 1 | `kol-fxr/src/editor/pages/Home.jsx` |
+| 3 | 1 | `kol-fxr/src/editor/randomiser/WorkRandomiser.jsx` |
 | 3 | 1 | `kol-fxr/src/editor/ui/KeepStrip.jsx` |
 | 3 | 1 | `kol-fxr/src/editor/ui/LeftRail.jsx` |
 | 3 | 1 | `kol-fxr/src/typelab/GenerateLetter.jsx` |
-| 3 | 1 | `kol-website/apps/metric/src/dashboard/AppsCard.jsx` |
-| 3 | 1 | `kol-website/apps/metric/src/dashboard/TopStats.jsx` |
-| … | | _1 more_ |
+| … | | _3 more_ |
 
 ## Import
 
@@ -60,17 +60,19 @@ From `kol-website/apps/metric/src/dashboard/Behaviours.jsx`:
                 <span className="grid sm:grid-cols-2 sm:gap-2 items-center"><span className="sm:truncate text-fg-88">{g.label}</span><Bar share={g.uniques / max} />
 ```
 
+From `kol-foundry/tg-tools/kol-typelab/src/lab/views/MarkSheet.jsx`:
+
+```jsx
+<ButtonBase key={m.name} onClick={() => onPick(m.char)} data-mark={m.name} data-taken={taken(m.char) || undefined}
+                  className="flex flex-col gap-1 rounded-lg border border-fg-08 bg-[var(--kol-surface-sunken)] p-2 text-left [--kol-press-hover-border:var(--kol-fg-24)]">
+                  <svg viewBox={`${-40} ${-top} ${w + 80} ${h}`} className="h-24 w-full text-fg-96">
+                    {[0, xHeight, capHeight].map((y) => <line key={y} x1={-40} x2={w + 40} y1={-y} y2={-y} stroke="var(--kol-fg-12)" strokeWidth={h / 300} />
+```
+
 From `kol-chess/src/screens/Games.jsx`:
 
 ```jsx
 <ButtonBase hover={false} className="block h-12 w-full min-w-0 text-left" onClick={() => openItem(i)} data-open-game
           onMouseEnter={(e) => pointAt(i.game, e)} onMouseLeave={() => setPointed(null)} onFocus={(e) => pointAt(i.game, e)} onBlur={() => setPointed(null)}>
           <GameRow game={i.game} />
-```
-
-From `kol-chess/src/screens/Home.jsx`:
-
-```jsx
-<ButtonBase hover={false} key={g.id} className="flex min-w-0 flex-col gap-2 text-left" onClick={() => load(g)}>
-                        <GameBoard game={g} className="w-full" />
 ```

@@ -25,7 +25,7 @@ related:
 
 The basics every family uses: buttons, fields, menus, rails, windows, layout. A part two families share is Core.
 
-191 components, 167 pictured. Default on the left, Kolbox on the right.
+190 components, 166 pictured. Default on the left, Kolbox on the right.
 
 | Component | Drawn |
 |---|---|
@@ -36,7 +36,6 @@ The basics every family uses: buttons, fields, menus, rails, windows, layout. A 
 | AlphaStrip | inside another part on the showcase |
 | AnimatedTitle | not on the showcase: a website or content part (kol-website and the site layouts); Blocks shows whole layouts, not these (plan 3.2) |
 | AppItemMenuProvider | not on the showcase: a context, provider, loader or slot: draws nothing of its own |
-| AppStudio | not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them |
 | AsciiCursor | not on the showcase: a website or content part (kol-website and the site layouts); Blocks shows whole layouts, not these (plan 3.2) |
 | AssetGrid | not on the showcase: a website or content part (kol-website and the site layouts); Blocks shows whole layouts, not these (plan 3.2) |
 | AssetPlaceholder | inside another part on the showcase |
@@ -264,12 +263,6 @@ A heading whose words fly in on scroll.
 One menu and one file rail.
 
 Not on the showcase: a context, provider, loader or slot: draws nothing of its own.
-
-## AppStudio
-
-The studio workstation.
-
-![[../_assets/families/core/app-studio--default.png|320]] ![[../_assets/families/core/app-studio--kolbox.png|320]]
 
 ## AsciiCursor
 
@@ -867,7 +860,7 @@ A dot showing a param is bound.
 
 ## PhoneNav
 
-An app's places on a phone.
+An app's places on mobile, or a working screen's tools.
 
 The phone-rail page.
 

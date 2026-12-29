@@ -30,7 +30,7 @@ The accent is blue in light, dark and kolbox, and green in folio. A brand that w
 - Stars draw the theme's accent: `ContentCard`, `FolderCard`, `FileTable`, `MobileFileRow`. `RailRecipe`'s numbers take the ink.
 
 ### 1.2: Nothing sets an accent beside the theme's ✅ built 2026-12-16
-- Measured (`_local/tmp/276-colour-w1/check.mjs`): 43 tokens and 4 scoped values in 12 scenes (six themes, brand layer on and off), 0 outside the accent, a mix of it or a neutral; kolbox selected and its ink read `229,244,255` `0,123,229` light and `57,67,96` `124,196,248` dark, same as before, brand layer on or off.
+- Measured (`_local/retired/407-theme-css-versions/276-colour-w1/check.mjs`): 43 tokens and 4 scoped values in 12 scenes (six themes, brand layer on and off), 0 outside the accent, a mix of it or a neutral; kolbox selected and its ink read `229,244,255` `0,123,229` light and `57,67,96` `124,196,248` dark, same as before, brand layer on or off.
 - `kol-brand-color.css` (kol-framework) sets the accent to yellow and its second to red over the theme. Both lines leave; yellow stays a brand colour in the ramp.
 - `.kol-design-editor` sets kolbox's accent to teal `#458488` (`kol-components-organisms.css:1101`). It takes the theme's.
 - The markdown page (`.kol-sheet`) and the lit inline control are typed yellow and orange. Both take the theme's accent.
@@ -41,14 +41,14 @@ Acceptance: in light, dark, kolbox and folio, every token named accent, selected
 ## W2: What each colour is for: read only
 
 ### 2.1: The working list ✅ built 2026-12-16
-- Measured (`_local/tmp/277-colour-tokens/tokens.md`): 620 colour tokens (107 theme roles, 50 brand ramp, 203 ladder, 22 reader, 238 component); 22 unread, 338 read only inside kol-theme CSS; 38 groups of duplicates (82 tokens); 175 tokens type a raw value (351 declarations); bases per hue across the six themes: grey 34, green 8, red 8, blue 6, yellow 6, orange 3, cream 3, purple 3, teal 2.
+- Measured (`_local/retired/407-theme-css-versions/277-colour-tokens/tokens.md`): 620 colour tokens (107 theme roles, 50 brand ramp, 203 ladder, 22 reader, 238 component); 22 unread, 338 read only inside kol-theme CSS; 38 groups of duplicates (82 tokens); 175 tokens type a raw value (351 declarations); bases per hue across the six themes: grey 34, green 8, red 8, blue 6, yellow 6, orange 3, cream 3, purple 3, teal 2.
 - Every colour token with its value in each theme: light, dark, kolbox light and dark, folio light and dark, and the brand layer. The reader's own palettes are listed apart.
 - Who reads each one, across the estate's source. Names built in code (`palette-${tone}-ink` in `IconFrame`, `Tag`) are traced by hand, since a search for the full name misses them.
 - Starts from what exists: `docs/documentation/01-foundations/11-color-lookup.md` (generated) and `scripts/extract-tokens.mjs`.
 - It is the agent's working file, in `_local/tmp/NNN-colour-tokens/`. He is not asked to read it.
 
 ### 2.2: The one picture ✅ built 2026-12-16
-- Measured: 79 roles in each panel; kolbox dark 54 joined and 25 apart, kolbox light 61 and 18, default light 52 and 27, default dark 51 and 28 (`_local/screenshots/397-colour-roles.png`, `398-colour-roles-default.png`).
+- Measured: 79 roles in each panel; kolbox dark 54 joined and 25 apart, kolbox light 61 and 18, default light 52 and 27, default dark 51 and 28 (`_local/trash/_media/screenshots/001-before-888/397-colour-roles.png`, `398-colour-roles-default.png`).
 - One image in `_local/screenshots/`: the base colours on the left, each role on the right joined to its base, kolbox dark and light. A role with no base is drawn apart. No ladders, no component variables.
 
 Acceptance: every colour token has one row with a reader count; the picture holds every role of `kol-color.css` in kolbox, each joined to a base or marked as having none.
@@ -64,7 +64,7 @@ Kolbox is a theme at the same level as default: both fill the same names, `--kol
 - Each theme's greys are one ramp in that theme's set; `--grey-*` and `--kol-neutral-*` keep their names as aliases.
 
 ### 3.2: Roles point at bases ✅ built 2026-12-16
-- Measured (`_local/tmp/278-colour-w3/snapshot.mjs`): 1,857 tokens in 36 scenes (six themes three ways, brand layer on and off), 66,720 of 66,852 readings identical, 108 the same black written `oklch(0 0 0)`, 24 the kolbox yellow and orange ink names resolving where they were unset; `kol-color.css` types 0 hexes outside the reader's palettes. The dark themes stay written twice: plain CSS cannot join an attribute and a media query in one rule, and `light-dark()` holds colours only.
+- Measured (`_local/retired/407-theme-css-versions/278-colour-w3/snapshot.mjs`): 1,857 tokens in 36 scenes (six themes three ways, brand layer on and off), 66,720 of 66,852 readings identical, 108 the same black written `oklch(0 0 0)`, 24 the kolbox yellow and orange ink names resolving where they were unset; `kol-color.css` types 0 hexes outside the reader's palettes. The dark themes stay written twice: plain CSS cannot join an attribute and a media query in one rule, and `light-dark()` holds colours only.
 - Accent, surface, line, status and palette name a base in each theme. A theme types no hex.
 - Each theme is written once, not a second time for the system's dark setting, if CSS allows it with the same result; otherwise one source generates both.
 - The ladders stay as they are.
@@ -76,7 +76,7 @@ Kolbox is a theme at the same level as default: both fill the same names, `--kol
 Acceptance: `kol-color.css` types 0 hexes outside the bases and the reader's palettes; every role computes to the same value in every theme before and after W3, read by script; a tile's ink is the same black or white as before on every palette colour.
 
 ### 3.4: Close the two gaps 3.1 to 3.3 left ✅ built 2026-12-16
-- Measured (`_local/tmp/280-colour-3-4/`): 0 per-colour ink overrides in any theme; kolbox dark's 11 tiles all draw the higher-contrast ink (blue, magenta and light-gray now `#212121`, were white, black, black); 18 tile readings changed, all those three in the six kolbox dark scenes; 70,188 of 70,236 token readings identical, the 48 others `--kol-palette-blue-ink` (new deprecated alias) and kolbox dark's three ink names. 23 tiles in default, folio and kolbox light draw white where WCAG 2 picks black (`picks-after.txt`), left as they are: flipping them is outside his ok.
+- Measured (`_local/retired/407-theme-css-versions/280-colour-3-4/`): 0 per-colour ink overrides in any theme; kolbox dark's 11 tiles all draw the higher-contrast ink (blue, magenta and light-gray now `#212121`, were white, black, black); 18 tile readings changed, all those three in the six kolbox dark scenes; 70,188 of 70,236 token readings identical, the 48 others `--kol-palette-blue-ink` (new deprecated alias) and kolbox dark's three ink names. 23 tiles in default, folio and kolbox light draw white where WCAG 2 picks black (`picks-after.txt`), left as they are: flipping them is outside his ok.
 - Dark written once: not every app sets `data-theme` (showcase, folio, metric, tools, kol-chess and brand stamp it only from a saved choice; `useTheme().clear()` removes it), so the copies stay and `scripts/generate-scheme-copies.mjs` writes them (14 blocks, 9 files), run by `pnpm lookups`, checked by the `scheme-copies` gate.
 - Tile ink: one formula on the tile's lightness in every theme, with kolbox dark set to always dark; no hand picks. Three kolbox dark tiles change, blue, magenta and light grey (his "ok", 2026-12-16).
 - Dark themes written once: if every KOL app sets `data-theme` itself, the `prefers-color-scheme` copies retire; if any app leaves it to the system, the theme is written once and a script generates the copy.
@@ -88,7 +88,7 @@ Acceptance: 0 per-colour ink overrides in any theme; every tile's ink comes from
 *"are brand colors defined in ds? because we dont need that, that can be ported to kol-branding? right?"* (2026-12-16)
 
 ### 4.1: KOL reads no brand colour ✅ built 2026-12-16
-- Measured: 0 reads of `--kol-color-<hue>-<n>`, `--grey-<n>` or `*-kol-<hue>-<n>` in `packages/` outside the two leaving files; kol-theme roles 66,852 of 66,852 readings the same as after W3 (`_local/tmp/279-colour-w4/`). Chess's marks and sideline read `--kol-palette-yellow`, the docs callout's rule `--kol-accent-primary`, WindowSwatches' AC palette `--kol-palette-*` and their lights, the showcase's colour and tokens pages, palette block and ramp previews the bases and the palette, media-fixture's deck its own grey hexes. The dated open-questions page (2026-09-30) is left as written; the showcase's tune-red section and `RampTuner` went to `_local/retired/233-brand-readers/`.
+- Measured: 0 reads of `--kol-color-<hue>-<n>`, `--grey-<n>` or `*-kol-<hue>-<n>` in `packages/` outside the two leaving files; kol-theme roles 66,852 of 66,852 readings the same as after W3 (`_local/trash/_media/279-colour-w4/`). Chess's marks and sideline read `--kol-palette-yellow`, the docs callout's rule `--kol-accent-primary`, WindowSwatches' AC palette `--kol-palette-*` and their lights, the showcase's colour and tokens pages, palette block and ramp previews the bases and the palette, media-fixture's deck its own grey hexes. The dated open-questions page (2026-09-30) is left as written; the showcase's tune-red section and `RampTuner` went to `_local/retired/233-brand-readers/`.
 - KOL's own files that use a brand step take a theme colour. `kol-typography.css`, `kol-components-atoms.css`, the workshop and chess sheets and the showcase's colour page are the readers.
 
 ### 4.2: Their new home ✅ built 2026-12-16, retired with all three tickets closed ✅ built 2026-12-16

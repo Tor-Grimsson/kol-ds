@@ -29,6 +29,7 @@ setWriterHost({
   Head,
   Menus,
   buckets: true,
+  print: '/print',
 })
 
 export default function WriterRoute() {

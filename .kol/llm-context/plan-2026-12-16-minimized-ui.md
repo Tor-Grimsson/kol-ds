@@ -26,7 +26,7 @@ What his picture shows (2026-12-16):
 
 Acceptance: every docked part has a row with its floating form named or marked missing; the radius and the inset have Figma's number and fxr's number side by side; the table is in `_local/tmp/` and linked here. He looks at it before W2.
 
-✅ built 2026-12-16: [`_local/tmp/274-minimized-ui/table.md`](../../_local/tmp/274-minimized-ui/table.md). 25 rows, 12 docked parts with no floating form in KOL; Figma's radius reads 12 (11.3 to 12.3), the same as KOL's, on a 48-high pill against KOL's 32; Figma's inset is 12 from the rulers' inner edge or the window's edge, fxr's is 12 from the window and sits 6 over its 18 rulers; fxr's gap is 8, Figma's is not in the pictures.
+✅ built 2026-12-16: [`_local/retired/413-notes-and-plan-drafts/274-minimized-ui/table.md`](../../_local/tmp/274-minimized-ui/table.md). 25 rows, 12 docked parts with no floating form in KOL; Figma's radius reads 12 (11.3 to 12.3), the same as KOL's, on a 48-high pill against KOL's 32; Figma's inset is 12 from the rulers' inner edge or the window's edge, fxr's is 12 from the window and sits 6 over its 18 rulers; fxr's gap is 8, Figma's is not in the pictures.
 
 ## W2 — Build the minimized UI in KOL, as Figma draws it
 
@@ -48,7 +48,7 @@ His pictures of 2026-12-16 (Figma minimized, a frame selected, and its main menu
 ### 2.3 — The inset follows the rulers
 - Both stacks and the dock sit 12 inside the canvas's rulers when they show and 12 from the window's edge when they are hidden; the rulers' state is read, not assumed.
 
-✅ built 2026-12-16: `EditorShell docked rulers` sets `--kol-canvas-ruler` (Canvas's `RULER`, 18) on the canvas; both stacks read it. Rulers on: pill left 30, both tops 30 (12 inside the 18 rulers), card right 12, dock foot 12. Rulers off: pill 12 and 12, card top 12 and right 12, dock foot 12. The dock needed no change: there is no bottom ruler. Showcase `EditorShell` variants `minimized` and `minimized-rulers-off`; pictures in `_local/tmp/275-minimized-ui-w2/`.
+✅ built 2026-12-16: `EditorShell docked rulers` sets `--kol-canvas-ruler` (Canvas's `RULER`, 18) on the canvas; both stacks read it. Rulers on: pill left 30, both tops 30 (12 inside the 18 rulers), card right 12, dock foot 12. Rulers off: pill 12 and 12, card top 12 and right 12, dock foot 12. The dock needed no change: there is no bottom ruler. Showcase `EditorShell` variants `minimized` and `minimized-rulers-off`; pictures in `_local/trash/_media/275-minimized-ui-w2/`.
 
 Acceptance: minimized at 1440×900 with a frame selected, the left pill is 48 high at radius 12 with the Layers piece under it; the right shows one card holding the same sections as the docked rail, its top equal to the pill's top; with rulers on, the left pill's left edge and both tops are 12 from the rulers' inner edges; with rulers off, 12 from the window's edges.
 

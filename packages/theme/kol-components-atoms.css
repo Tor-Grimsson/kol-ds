@@ -220,7 +220,7 @@
 }
 .kol-btn-icon:not(:disabled):hover::before { background-color: var(--kol-btn-layer-hover-bg, transparent); }
 .kol-btn-icon.kol-btn-pressed::before { background-color: var(--kol-btn-layer-pressed-bg, transparent); }
-.kol-btn[aria-expanded="true"]:not(:disabled, [aria-haspopup], .kol-btn-text, .kol-btn-pressed, .kol-btn-field, .kol-btn-split-menu, .kol-btn-tab, .kol-btn-tab-filled, .kol-dd-trigger) {
+.kol-btn[aria-expanded="true"]:not(:disabled, [aria-haspopup], :has(.kol-btn-chevron), .kol-btn-text, .kol-btn-pressed, .kol-btn-field, .kol-btn-split-menu, .kol-btn-tab, .kol-btn-tab-filled, .kol-dd-trigger) {
   background-color: var(--kol-press-hover-bg);
   background-image: var(--kol-press-hover-image);
   color: var(--kol-press-hover-fg);

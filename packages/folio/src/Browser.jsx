@@ -31,7 +31,7 @@ export function Head({ onKeys }) {
   return (
     <div className="flex h-12 items-center gap-2 px-2" data-rail-header>
       <Menu aria-label="Folio" rootClassName="flex min-w-0 flex-1" minWidth={224} offset={4} onSelect={(r) => r.run?.()}
-        groups={[[{ label: 'Library', icon: 'library', run: () => navigate('/') }, { label: 'New document', icon: 'plus', run: () => navigate('/new') }, { label: 'Landing', icon: 'home', run: () => navigate('/landing') }], [{ label: 'Shortcuts', shortcut: 'S', run: onKeys }]]}
+        groups={[[{ label: 'Library', icon: 'library', run: () => navigate('/') }, { label: 'New document', icon: 'plus', run: () => navigate('/new') }], [{ label: 'Shortcuts', shortcut: 'S', run: onKeys }]]}
         trigger={({ open, props }) => (
           <MenuTrigger open={open} size="xs" chevron leading={<Avatar size="24" ring initial={<Mark size={16} />} />} {...props} className="w-full min-w-0 justify-start!">
             <span className="kol-ui-document">Folio</span>
@@ -91,7 +91,7 @@ function LibraryRail({ place, trail, children }) {
   return (
     <HomeRail title="Folio" mark={MARK} starred={null}
       homeMenu={[
-        [{ label: 'Library', icon: 'library', run: () => navigate('/') }, { label: 'New document', icon: 'plus', run: () => navigate('/new') }, { label: 'Landing', icon: 'home', run: () => navigate('/landing') }],
+        [{ label: 'Library', icon: 'library', run: () => navigate('/') }, { label: 'New document', icon: 'plus', run: () => navigate('/new') }],
         panels,
       ]}
       headAction={themeAction}
@@ -118,12 +118,11 @@ export default function FolioBrowser({ place, crumbs = [], actions, rail, bar = 
   const trail = place ? [] : trailOf(pathname)
   if (narrow) return <FolioPagePhone title={crumbs.at(-1)?.label ?? crumbs.at(-1)}>{children}</FolioPagePhone>
   const sidebar = isHome(pathname) ? <LibraryRail place={place} trail={trail}>{rail}</LibraryRail>
-    : rail ? <Rail mode="docked" side="left" aria-label="Book"><div className="flex flex-col gap-1 px-2 pb-3 pt-2">{rail}</div></Rail>
-      : trail[0]?.children ? <PlaceRail place={trail[0]} trail={trail} /> : null
+    : rail ?? (trail[0]?.children ? <PlaceRail place={trail[0]} trail={trail} /> : null)
 
   return (
     <div className="h-dvh overflow-hidden" data-folio-browser>
-      <CatalogFrame home={pathname === '/' && !params.has('shelf') && !params.has('place')} sidebar={sidebar}>
+      <CatalogFrame sidebar={sidebar}>
         {bar && <BrowserTopBar crumbs={crumbs} actions={actions} />}
         {children}
       </CatalogFrame>

@@ -7,7 +7,7 @@
 - **Real-world usages found:** 6 across 6 files in 2 apps
 - **Weighted inbound:** 18★ across 6 edges: 6×3★
 - **Used in:** kol-branding, kol-website
-- **Drawn by:** CatalogPage, MediaInspector, MediaLibrary, MediaLibraryProvider, SettingsScaffold, StudioCreate, StudioCreateAction, which reach kol-chess, kol-fxr, kol-hq, kol-mirror, kol-monitor
+- **Drawn by:** CatalogPage, MediaInspector, MediaLibrary, MediaLibraryProvider, SettingsScaffold, StudioCreate, StudioCreateAction, which reach kol-chess, kol-chrome-vcap, kol-foundry, kol-fxr, kol-mirror, kol-monitor
 
 ## Who depends on this
 

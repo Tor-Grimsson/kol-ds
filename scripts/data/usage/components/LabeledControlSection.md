@@ -5,10 +5,10 @@
 - **Family:** Core
 - **Tags:** `family/core` `used-by/kol-branding` `used-by/kol-chess` `used-by/kol-foundry` `used-by/kol-fxr` `used-by/kol-mirror` `used-by/kol-monitor`
 - **Origin:** `kol-fxr/src/editor/nav/LabeledControlSection.jsx`
-- **Real-world usages found:** 173 across 50 files in 6 apps
+- **Real-world usages found:** 156 across 50 files in 6 apps
 - **Weighted inbound:** 172★ across 50 edges: 22×4★ · 28×3★
 - **Used in:** kol-branding, kol-chess, kol-foundry, kol-fxr, kol-mirror, kol-monitor
-- **Drawn by:** AppItemMenuProvider, DeckSections, EditBar, EffectBody, EffectChips, EffectSourceCard, EndPointSelect, FontBar, FontWindow, HubSettings, HubSettingsRail, KineticPanel and 37 more, which reach kol-hq, kol-website
+- **Drawn by:** AppItemMenuProvider, DeckSections, EditBar, EffectBody, EffectChips, EffectSourceCard, EndPointSelect, FontBar, FontWindow, HubSettings, HubSettingsRail, KineticPanel and 37 more, which reach kol-chrome-vcap, kol-website
 
 ## Who depends on this
 
@@ -16,7 +16,6 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 4 | 19 | `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx` |
 | 4 | 10 | `kol-fxr/src/editor/shell/Properties.jsx` |
 | 4 | 9 | `kol-fxr/src/editor/labs/Generative.jsx` |
 | 4 | 9 | `kol-fxr/src/typelab/RailSections.jsx` |
@@ -25,9 +24,10 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 4 | 7 | `kol-branding/apps/brand/src/deck/SlideInspector.jsx` |
 | 4 | 7 | `kol-fxr/src/editor/shell/properties/Parameters.jsx` |
 | 4 | 6 | `kol-fxr/src/editor/labs/Params.jsx` |
-| 4 | 6 | `kol-fxr/src/editor/pages/Morph.jsx` |
 | 4 | 6 | `kol-fxr/src/editor/shell/properties/Canvas.jsx` |
 | 4 | 5 | `kol-fxr/src/editor/labs/Parts.jsx` |
+| 4 | 5 | `kol-fxr/src/editor/pages/Morph.jsx` |
+| 4 | 5 | `kol-fxr/src/tune/Rules.jsx` |
 | … | | _38 more_ |
 
 ## Import
@@ -57,10 +57,8 @@ From `kol-chess/src/insights/OpeningAutopsy.jsx`:
 From `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx`:
 
 ```jsx
-<LabeledControlSection variant="float" label="Clip" rowGap={2}>
-        <LabeledControl variant="float" horizontal label="Seconds">
-          <Input variant="float" size="sm" className="w-full" type="number" min={1} max={60} value={motion.duration} data-duration
-            onChange={(e) => { const n = Number(e.target.value); if (n >= 1 && n <= 60) setMotion((m) => ({ ...(m || newMotion()), duration: n })) }} />
+<LabeledControlSection variant="editor">
+          {LAYER_LIST.map(([k, label]) => row(label, end(<span data-layer={k}><Switch size="sm" checked={!!layers[k]} onChange={() => toggleLayer(k)} aria-label={label} />
 ```
 
 From `kol-fxr/src/editor/labs/FromPicture.jsx`:

@@ -35,7 +35,7 @@
 **Status:** CLOSED 2026-12-06. W5 to W10 and 12.1 built; W11 folded into plan-2026-12-06-media-one-build W4 (masters rebuilt from the code, audit 0 errors, Kolbox screens from the same masters, the media file repointed), closed the same day.
 
 **Earlier status:** W1, W2, 3.1 and 3.2 built 2026-12-06 (validate 40 clean). W0 and 8.1 ruled 2026-12-06 (his own proposals, P27, P25, P29). 7.5 ruled 2026-12-06 (P30). W4 built 2026-12-06 (the doc, its gaps written into 5.1 to 10.1, new 5.4 and 7.7). Open: W5 to W12, nothing blocking, no TALK left.
-**Shape:** W › phase › list. Tightened 2026-12-06: phases regrouped by cause, open work renumbered (map at the foot; the plan as it stood is `_local/tmp/166-media-kolbox-plan-before-tighten/`).
+**Shape:** W › phase › list. Tightened 2026-12-06: phases regrouped by cause, open work renumbered (map at the foot; the plan as it stood is `_local/retired/413-notes-and-plan-drafts/166-media-kolbox-plan-before-tighten/`).
 **Laws carried:** one component set, a theme is values only (ARCHITECTURE §8); Default 0 pixels changed in every phase; copy untouched; never `rm`.
 **How a phase closes:** measurable acceptance line first, gates green, then Playwright against his own words; every "read live" is `getComputedStyle` on fxr (5165) and on media (5218), never by eye.
 
@@ -83,7 +83,7 @@
 ## W4 — fxr written down first (P24)
 
 ### 4.1 — The Kolbox reference doc — ✅ built 2026-12-06
-- Read live off fxr (5165) and media (5218), dark, 1440 by 900; pictures `_local/tmp/167-kolbox-reference/`. Light is kol-theme's block, not read live (fxr runs dark).
+- Read live off fxr (5165) and media (5218), dark, 1440 by 900; pictures `_local/trash/_media/167-kolbox-reference/`. Light is kol-theme's block, not read live (fxr runs dark).
 - Closed on: validate 40 clean; every row has a value, the element it was read on, and a variable or "none yet"; the nine menus, both tab tracks, the chip and the focus read; four fxr parts answered (Sign in and the style editor compose KOL parts; the colour picker differs; the search popover and Home rail are missing).
 - `docs/documentation/01-foundations/18-kolbox-reference.md` (reference archetype, lookup tables on top), from kol-theme's kolbox values, each checked against fxr's Home and editor read live.
 - Tables: surfaces, lines, ink roles, type roles, sizes, controls (buttons, ButtonSplit, field tones, tracks, wells), menus (P25's nine, row anatomy), windows and popovers, focus.
@@ -100,7 +100,7 @@
 ## W5 — Surfaces and lines read the theme (P8, P11, P12, P15, P20)
 
 ### 5.1 — One region rule for every media surface (P8, P12) — ✅ built 2026-12-06
-- Closed on: the window's only ground is its panel (#282828), a 1px #444 line under the head, the crumbs, the listing and the count, and between columns, the column lines meeting both; with the Rail open the page outside it 0 pixels changed, the Rail #282828 with a #444 edge, no scrim, a click outside closes; Default 0 pixels changed for the window and the open Rail (before and after pictures, `_local/tmp/167-kolbox-reference/w51-*`). Backups `_local/retired/167-media-kolbox-regions/`.
+- Closed on: the window's only ground is its panel (#282828), a 1px #444 line under the head, the crumbs, the listing and the count, and between columns, the column lines meeting both; with the Rail open the page outside it 0 pixels changed, the Rail #282828 with a #444 edge, no scrim, a click outside closes; Default 0 pixels changed for the window and the open Rail (before and after pictures, `_local/trash/_media/167-kolbox-reference/w51-*`). Backups `_local/retired/167-media-kolbox-regions/`.
 - Not taken: the page's own head and foot lines stay on `.kol-media-library` (they already match); folding them into `[data-region]` waits until the page is touched again.
 - Cause: 1.1 put the look on `.kol-media-library` alone, so each new surface draws its own. MediaPicker paints its listing `--kol-surface-primary` with no lines; the settings Rail reads fixed values (the menu panel's 29 32 33, a 48% black scrim).
 - The region look (one ground, the line between regions and columns) becomes one rule a surface opts into; the page, MediaPicker and the Rail opt in. The Rail's fill and scrim read variables: Kolbox sets fxr's rail panel and a clear scrim (a click outside still closes).
@@ -110,7 +110,7 @@
 - Acceptance: Default 0 pixels changed.
 
 ### 5.2 — Wells: where pictures and tools sit (P11, P20) — ✅ built 2026-12-06
-- Closed on: the preview frame #393939 for an image, a PDF, a folder and a text file; both tool groups and the gear, lock and trash in a well equal to fxr's view toggle (white 6%, radius 5, 24 cells, no gap, the pick #1d2021 in white, the rest #b2b2b2); Default 0 pixels changed with a preview open (`_local/tmp/167-kolbox-reference/w52-*`). Open: fxr's ticket to read `--kol-ui-selected-ink` (filed in W12).
+- Closed on: the preview frame #393939 for an image, a PDF, a folder and a text file; both tool groups and the gear, lock and trash in a well equal to fxr's view toggle (white 6%, radius 5, 24 cells, no gap, the pick #1d2021 in white, the rest #b2b2b2); Default 0 pixels changed with a preview open (`_local/trash/_media/167-kolbox-reference/w52-*`). Open: fxr's ticket to read `--kol-ui-selected-ink` (filed in W12).
 - Cause: the preview frame is a call-site utility (`bg-fg-04`, `ColumnBrowser.jsx` 330) that vanishes on the one ground; the tool wells were set to nothing (`--kol-media-tools-*`, `--kol-view-toggle-*`) after one fxr bar, though fxr keeps its tool groups in wells.
 - The frame reads `--kol-column-browser-preview-well` (unset fg-04; Kolbox `--kol-ui-canvas`, #393939). The tool group, the view group and the gear take fxr's well values.
 - Acceptance: the preview frame's fill equals `--kol-ui-canvas` for an image, a folder and a text file.
@@ -119,7 +119,7 @@
 - Acceptance: the two variables exist in kol-theme's Kolbox blocks, dark and light, and fxr's `--fxr-accent-on-selected` reads `--kol-ui-selected-ink` (ticket).
 
 ### 5.3 — One stroke (P15) — ✅ built 2026-12-06
-- Closed on: under kolbox the settings Rail's header rule, its section rules, its footer edge and the field edges all #444; the caret 8 by 8, 1px non-scaling, #b2b2b2; Default with the Rail open 0 pixels changed (`_local/tmp/167-kolbox-reference/w53-*`, the retaken after picture: the first caught Close's ink mid-transition).
+- Closed on: under kolbox the settings Rail's header rule, its section rules, its footer edge and the field edges all #444; the caret 8 by 8, 1px non-scaling, #b2b2b2; Default with the Rail open 0 pixels changed (`_local/trash/_media/167-kolbox-reference/w53-*`, the retaken after picture: the first caught Close's ink mid-transition).
 - Read live: the field edge #444 at 1px, the caret #b2b2b2 at 0.75px on screen (1.5 on a 24 box drawn at 12), the Rail's rule white 8% (`bg-fg-08` at the call site).
 - The rule reads `--kol-ui-line`; the caret's ink and on-screen weight read the theme's stroke, per 4.1's lines table.
 - Corrected by 4.1: fxr's caret is not the edge colour. It is `#b2b2b2` (`--kol-oq-64`), 8 by 8, 1px on screen (non-scaling); rules and field edges are `#444`. The menu divider is a third, on purpose: white 12%, full panel width.
@@ -134,7 +134,7 @@
 ## W6 — Text reads a role (P12, P16, P18, P19, P22, P23)
 
 ### 6.1 — Every text on media maps to 4.1's type table — ✅ built 2026-12-06
-- Closed on: under kolbox no mono text on the page, the Rail or the window (the README's own code and package card are file content); the title 13/22 550 over the crumb's 13/22 450; Rail title 13/22 550, tabs 11/16 450 (#b2b2b2, the open one white), headings 11/16 550 white, labels 11/16 400 #b2b2b2 as written, values 11/16 450 white; window meta and the count line 11/16 450 #b2b2b2; the Shortcuts keys `Kbd` at fxr's ⌘S (Inter 11/16 450 #b2b2b2, no plate, right-aligned); 0 `toUpperCase` in SettingsPanel; every type row in 4.1 names a variable. Default 0 pixels changed on the page, the Rail and the window; the Shortcuts tab changes on purpose (its keys are caps, labels 1px up), `_local/tmp/167-kolbox-reference/w6-*`.
+- Closed on: under kolbox no mono text on the page, the Rail or the window (the README's own code and package card are file content); the title 13/22 550 over the crumb's 13/22 450; Rail title 13/22 550, tabs 11/16 450 (#b2b2b2, the open one white), headings 11/16 550 white, labels 11/16 400 #b2b2b2 as written, values 11/16 450 white; window meta and the count line 11/16 450 #b2b2b2; the Shortcuts keys `Kbd` at fxr's ⌘S (Inter 11/16 450 #b2b2b2, no plate, right-aligned); 0 `toUpperCase` in SettingsPanel; every type row in 4.1 names a variable. Default 0 pixels changed on the page, the Rail and the window; the Shortcuts tab changes on purpose (its keys are caps, labels 1px up), `_local/trash/_media/167-kolbox-reference/w6-*`.
 - Cause: type set where it is drawn, not by role. The Rail's title, tabs and headings carry mono classes (`kol-helper-14`, `kol-helper-12`, `kol-eyebrow`); the control label is uppercased in code (`SettingsPanel.jsx` 158); the count line had only its ink set; the page title took fxr's small header (11/500) under lg crumbs; a shortcut's key is a bare string, not `Kbd`.
 - Each reads a role variable Kolbox sets from the table. The label renders its string as written, lighter than its value (his ruling: "Sentence case and light"); a shortcut row draws `Kbd` (media and kol-shell's HubSettingsRail).
 - Acceptance: under Kolbox 0 mono text on the page, the Rail and the window outside file keys and `Kbd`.
@@ -179,7 +179,7 @@
 - Acceptance: under Kolbox the Tags chip equals fxr's chip read live (font, size, case, fill, radius, height); in both skins its radius is the chip's (not `--kol-radius-full`) and the space left of the label equals the space right of the ×.
 
 ### 7.6 — Add a tag is KOL's Combobox (P10) — ✅ built 2026-12-06
-- Closed on: 0 `<datalist>` in kol-component; the field has no `list` and no caret; its list is the menu panel (#1d2021, radius 13, rows 24 in Inter 11/16 450); Enter on `zz-probe` added it and cleared the field (removed after). Default: the tag field is KOL's, 28 against the old 22, so the preview's picture is 6 shorter; the chips move only by 7.5's ruling (`_local/tmp/167-kolbox-reference/w7-preview-*`).
+- Closed on: 0 `<datalist>` in kol-component; the field has no `list` and no caret; its list is the menu panel (#1d2021, radius 13, rows 24 in Inter 11/16 450); Enter on `zz-probe` added it and cleared the field (removed after). Default: the tag field is KOL's, 28 against the old 22, so the preview's picture is 6 shorter; the chips move only by 7.5's ruling (`_local/trash/_media/167-kolbox-reference/w7-preview-*`).
 - Also closed here (6.1's preview roles, found with a file open): the preview's name 11/16 550 white, labels 11/16 450 #b2b2b2, values 11/16 450 white, no mono on the media page under kolbox; media's count-ink rule no longer catches the name (Default keeps its 80).
 - Cause: TagEditor hands its Input a native `<datalist>` (`MediaLibraryPages.jsx` 334), so Chrome draws the ▼ and its bubble popup; the only one in kol-component.
 - It becomes `Combobox` on the bucket's tags; Combobox gains Enter to commit typed text (comma-separated adds several), additive.
@@ -200,7 +200,7 @@ Read 2026-12-06: Dropdown draws its own list (`.kol-dd-list`, `Dropdown.jsx` 410
 - Parts any variant takes: a head (avatar 1, label 4, field 7), dividers, a key, a submenu chevron, a dimmed row (8's Morph), app tiles (9).
 
 ### 8.2 — Every trigger draws it and names its variant — ✅ built 2026-12-06
-- Closed on: 0 `<MenuRow>` outside `MenuList` (grep across packages and apps; Dropdown and Combobox keep `.kol-dd-list` as the frame their MenuList sits in); under kolbox the Kinds menu reads check 18, label 40, 0 trailing marks; the showcase Controls set has a Menu map page with the nine fxr pictures (`public/fxr-menus/`) beside KOL triggers, read live: sort 128 by 88, the play split 171 by 64 with check 18, icon 40, label 64, the file menu 160 by 229, Effects 160 by 184, icon rows label 44, large rows icon 20 label 48, all as fxr; an inventory table maps trigger to list and variant. Default 0 pixels changed (bucket, Kinds and file context menus, `_local/tmp/167-kolbox-reference/w8-*`). Backups `_local/retired/169-media-kolbox-menus/`. Open: fxr's `kolbox.css` 595 retires (W12 ticket).
+- Closed on: 0 `<MenuRow>` outside `MenuList` (grep across packages and apps; Dropdown and Combobox keep `.kol-dd-list` as the frame their MenuList sits in); under kolbox the Kinds menu reads check 18, label 40, 0 trailing marks; the showcase Controls set has a Menu map page with the nine fxr pictures (`public/fxr-menus/`) beside KOL triggers, read live: sort 128 by 88, the play split 171 by 64 with check 18, icon 40, label 64, the file menu 160 by 229, Effects 160 by 184, icon rows label 44, large rows icon 20 label 48, all as fxr; an inventory table maps trigger to list and variant. Default 0 pixels changed (bucket, Kinds and file context menus, `_local/trash/_media/167-kolbox-reference/w8-*`). Backups `_local/retired/169-media-kolbox-menus/`. Open: fxr's `kolbox.css` 595 retires (W12 ticket).
 - Dropdown, ButtonSplit, the menu button, ContextMenu and submenus draw the one list; Dropdown's `.kol-dd-list` retires into it. A multi-select is `choice`: its check in the left column, no trailing mark (P14: today label at x32, check at x138).
 - One inventory row per trigger naming its variant (`docs/documentation/03-components/01-inventory.md`); the 15 previews fold into one showcase page, each trigger beside fxr's picture of its menu.
 - Acceptance: 0 menu lists outside `MenuList` (grep); the nine fxr menus drawn in KOL with 0 values outside 4.1's menu table, read live.
@@ -240,7 +240,7 @@ Read 2026-12-06: Dropdown draws its own list (`.kol-dd-list`, `Dropdown.jsx` 410
 ## W12 — Close
 
 ### 12.1 — Pairs, log, tickets — ✅ built 2026-12-06
-- Closed on: four pairs in `_local/screenshots/`, fxr then ours under kolbox dark: the window 028 and 029, the bucket menu 030 and 031, the Rail 032 and 033, the page 034 (fxr's Home) and 035; working pictures stay in `_local/tmp/167-kolbox-reference/`. Tickets filed: kol-fxr `MediaKolboxDrawFromKol` (HomeRail and SearchPopover from KOL; retire `kolbox.css` 536, 588 to 591, 595; the selected ink), kol-website `ColumnsPreviewDock` (9.1); both in this lobby's Filed elsewhere. Gates 40 clean.
+- Closed on: four pairs in `_local/screenshots/`, fxr then ours under kolbox dark: the window 028 and 029, the bucket menu 030 and 031, the Rail 032 and 033, the page 034 (fxr's Home) and 035; working pictures stay in `_local/trash/_media/167-kolbox-reference/`. Tickets filed: kol-fxr `MediaKolboxDrawFromKol` (HomeRail and SearchPopover from KOL; retire `kolbox.css` 536, 588 to 591, 595; the selected ink), kol-website `ColumnsPreviewDock` (9.1); both in this lobby's Filed elsewhere. Gates 40 clean.
 - Pairs in `_local/screenshots/` (fxr then ours): the page, the bucket menu, the window, the Rail. Working pictures move to `_local/tmp/`.
 - Phase log entry; tickets to kol-fxr (draw from KOL's parts, retire its copies) and kol-website (9.1).
 - Acceptance: four pairs saved; both tickets filed; `pnpm validate` all gates clean.

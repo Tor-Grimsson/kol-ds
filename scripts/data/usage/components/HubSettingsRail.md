@@ -3,11 +3,11 @@
 - **Package:** `@kolkrabbi/kol-shell`
 - **Category:** flat
 - **Family:** Core
-- **Tags:** `family/core` `used-by/kol-chess` `used-by/kol-fxr` `used-by/kol-monitor` `used-by/kol-website`
-- **Real-world usages found:** 6 across 6 files in 4 apps
-- **Weighted inbound:** 18★ across 6 edges: 6×3★
-- **Used in:** kol-chess, kol-fxr, kol-monitor, kol-website
-- **Drawn by:** AppHub, ShellContentWidthContext, ShellFullHeightContext, ShellLayout, ShellNavCollapsedContext, ShellSearchScopeContext, which reach kol-branding, kol-hq, kol-mirror
+- **Tags:** `family/core` `used-by/kol-chess` `used-by/kol-foundry` `used-by/kol-fxr` `used-by/kol-monitor` `used-by/kol-website`
+- **Real-world usages found:** 7 across 7 files in 5 apps
+- **Weighted inbound:** 21★ across 7 edges: 7×3★
+- **Used in:** kol-chess, kol-foundry, kol-fxr, kol-monitor, kol-website
+- **Drawn by:** ShellContentWidthContext, ShellFullHeightContext, ShellLayout, ShellNavCollapsedContext, ShellSearchScopeContext
 
 ## Who depends on this
 
@@ -16,6 +16,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | ★ | uses | file |
 |---|---|---|
 | 3 | 1 | `kol-chess/src/screens/Frame.jsx` |
+| 3 | 1 | `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx` |
 | 3 | 1 | `kol-fxr/src/editor/shell/windows/WindowSettings.jsx` |
 | 3 | 1 | `kol-monitor/src/chassis/AppFrame.jsx` |
 | 3 | 1 | `kol-website/apps/media/src/App.jsx` |
@@ -29,6 +30,14 @@ import { HubSettingsRail } from '@kolkrabbi/kol-shell'
 ```
 
 ## Real usage
+
+From `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx`:
+
+```jsx
+<HubSettingsRail frame="window" open={overlay === 'settings'} onOpen={() => setOverlay('settings')} onClose={() => setOverlay(null)} display={false}
+        tab={settingsTab} onTabChange={setSettingsTab} sections={settingSections} shortcuts={SHORTCUTS}
+        extra={[{ id: 'metrics', label: 'Metrics', draw: () => <SettingsSections sections={metricSections} />
+```
 
 From `kol-fxr/src/editor/shell/windows/WindowSettings.jsx`:
 
@@ -78,11 +87,4 @@ From `kol-chess/src/screens/Frame.jsx`:
           shortcuts={SHORTCUTS}
           app={{ name: 'About', about: ABOUT, links: ABOUT_LINKS }}
         />
-```
-
-From `kol-website/apps/metric/src/dashboard/Dashboard.jsx`:
-
-```jsx
-<HubSettingsRail frame="window" display={{ styleDefault: 'kolbox' }} open={open} onOpen={onOpen} onClose={onClose}
-    sections={sections} shortcuts={SHORTCUTS} extra={extra} />
 ```

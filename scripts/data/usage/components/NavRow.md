@@ -7,7 +7,7 @@
 - **Real-world usages found:** 9 across 5 files in 2 apps
 - **Weighted inbound:** 16★ across 5 edges: 1×4★ · 4×3★
 - **Used in:** kol-fxr, kol-monitor
-- **Drawn by:** DeckScreenChrome, DocsArticle, DocsRail, EditBar, EffectBody, EffectChips, EffectSourceCard, FontBar, HomeRail, LeftRail, NavGroup, NavRail and 18 more, which reach kol-chess, kol-hq, kol-website
+- **Drawn by:** DeckScreenChrome, DocsArticle, DocsRail, EditBar, EffectBody, EffectChips, EffectSourceCard, FontBar, HomeRail, LeftRail, NavGroup, NavRail and 18 more, which reach kol-chess, kol-chrome-vcap, kol-foundry, kol-hq, kol-website
 
 ## Who depends on this
 

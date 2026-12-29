@@ -54,7 +54,7 @@ function Group({ variant = 'buttons', direction = 'row', wrap = false, columns, 
   return (
     <div {...rest} className={`${CONTAINER[align] || CONTAINER.center} ${className}`.trim()}>
       {title && <h3 className="kol-sans-heading-05 text-emphasis mb-6">{title}</h3>}
-      <div className={`flex flex-col gap-2 ${direction === 'stack' ? '' : `sm:flex-row sm:items-center ${JUSTIFY[align] || JUSTIFY.center}`}`.trim()}>{children}</div>
+      <div className={`flex flex-col gap-(--kol-btn-group-gap,8px) ${direction === 'stack' ? 'kol-btn-group--stack' : `sm:flex-row sm:items-center ${JUSTIFY[align] || JUSTIFY.center}`}`.trim()}>{children}</div>
     </div>
   )
 }
@@ -66,7 +66,7 @@ function Icons({ options, tone, size, disabled, ariaLabel, className, ...rest })
   if (sunken) warnOnce('ButtonGroup:sunken', 'ButtonGroup: tone="sunken" is now ToggleGroup')
   return (
     <div {...(ariaLabel && { role: 'group', 'aria-label': ariaLabel })} {...rest} style={size ? { '--kol-btn-group-h': GROUP_H[size], ...rest.style } : rest.style}
-      className={`kol-btn-group--icons${sunken ? ' kol-btn-group--icons-sunken' : ' overflow-hidden'} inline-flex shrink-0 ${className}`.trim()}>
+      className={`kol-btn-group--icons${sunken ? ' kol-btn-group--icons-sunken' : ''} inline-flex shrink-0 ${className}`.trim()}>
       {options.map(({ icon, ariaLabel: name, pressed, onPress, disabled: off, dividerBefore }) => (
         <Fragment key={name}>
           {dividerBefore && <span aria-hidden="true" className="kol-btn-group-rule" />}

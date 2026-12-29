@@ -25,7 +25,7 @@ related:
 
 # Reader
 
-One document, laid out to be read, with its chapters beside it. A book of two or more chapters opens in the ebook reader, a document of one chapter in the article reader; their parts are on [[10-design-reference|Design reference]].
+One document, laid out to be read, with its chapters beside it. A book of two or more chapters opens in the ebook reader, a document of one chapter in the article reader. The switch in the top bar, Ebook or Article, opens any text in the other; the choice is kept for each book. Their parts are on [[10-design-reference|Design reference]].
 
 ![[../_assets/folio/reader.png]]
 
@@ -41,7 +41,7 @@ The frame's own rules are on [[../../04-compositions/29-chassis|Chassis]].
 |---|---|
 | Switcher | the pages, none lit |
 | Left rail | back to the shelf; ebook: the book, Contents, Through the book, Reading position saved; article: In this article, Save to my library, Copy article link |
-| Top bar | the path, language, Originals (article), Print, Edit in a dev build |
+| Top bar | the path, language, the switch between Ebook and Article, Originals (article), Print, Edit in a dev build |
 | Canvas | the chapter label, title and text with highlights, footnotes and Previous and Next (ebook); headline, lede, byline, lead image and text (article); Stay a little longer in both |
 | Right rail | ebook: the cover, reading notes, Originals, tags, and the headings as a tick rail at its edge; article: The idea in brief |
 
@@ -51,7 +51,7 @@ The frame's own rules are on [[../../04-compositions/29-chassis|Chassis]].
 
 ## Parts
 
-`ReaderPage`, `MarkdownBody`, `CodeBlock`, `MediaViewer`. A brand book draws with kol-styleguide.
+`Rail`, `RailHeader`, `LabeledControlSection` and `NavRow` for the left rail, on the same left edge as the rail in Docs; `ToggleGroup`, `ReaderPage`, `MarkdownBody`, `CodeBlock`, `MediaViewer`. A brand book draws with kol-styleguide.
 
 ## Keys
 
@@ -65,7 +65,7 @@ None of its own. A tag opens the library's results for it; ⌘K searches every t
 
 A title bar with the way back to the shelf, the page's own name, Contents and More; no places bar. Under it the book and the page's number, the title, the text in one column, the pages before and after, and the cross references.
 
-Contents opens the rail from the foot: a book's chapters with the open one lit, how far through the book, the headings, the reading notes, the originals and the tags. A document of one chapter has its headings there. More holds Save to my library, Copy article link and Print.
+Contents opens the rail from the foot: a book's chapters with the open one lit, how far through the book, the headings, the reading notes, the originals and the tags. A document of one chapter has its headings there. More holds Ebook and Article, Save to my library, Copy article link and Print.
 
 ## States
 

@@ -1,17 +1,17 @@
 import { useLayoutEffect, useRef, useState } from 'react'
+import A4Page, { A4 } from '../atoms/A4Page.jsx'
 import QuickLookFrame from '../molecules/QuickLookFrame.jsx'
 
-const A4_H = 1123
-const MARGIN = 48
 const PRINT_SAFETY = 8
-const CONTENT_H = A4_H - MARGIN * 2 - PRINT_SAFETY
+const CONTENT_H = A4.height - A4.margin * 2 - PRINT_SAFETY
 const WHOLE = '.print\\:break-inside-avoid, li:has(img)'
 const HEADING = 'h1, h2, h3, p[class*="kol-sans-heading"], p[class*="kol-helper"]'
 
 function breaksOf(el) {
-  const top = el.getBoundingClientRect().top
+  const box = el.getBoundingClientRect()
+  const scale = box.width / (A4.width - A4.margin * 2) || 1
   const total = el.scrollHeight
-  const span = (r, more = 0) => [r.top - top, r.bottom - top + more]
+  const span = (r, more = 0) => [(r.top - box.top) / scale, (r.bottom - box.top) / scale + more]
   const lines = []
   const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT)
   const range = document.createRange()
@@ -51,7 +51,7 @@ function breaksOf(el) {
  * (`.print:break-inside-avoid`, `li:has(img)`) stays whole when that leaves the page at least half full, and a heading
  * takes the start of what it heads with it. The breaks run again on resize, on a picture's load and when a font
  * finishes loading. Each sheet shows its slice by a negative margin, never a transform, because Chrome drops pictures
- * inside a transform when it prints. Printing maps each sheet to one A4 page. Its look is kol-theme's `.kol-a4-*`.
+ * inside a transform when it prints. Printing maps each sheet to one A4 page. Each sheet is an A4Page.
  * Moved from kol-styleguide 2026-12-19, with kol-website record's breaks (A4PagesCutsLines).
  *
  * @param {object} props
@@ -87,11 +87,11 @@ export default function A4Pages({ children, label, paged = false }) {
     const from = breaks[k] ?? 0
     const to = breaks[k + 1] ?? from + CONTENT_H
     return (
-      <section key={k} className={`kol-a4-sheet${paged && k !== page ? ' hidden print:block' : ''}`} aria-label={`${label}, page ${k + 1} of ${pageCount}`}>
+      <A4Page key={k} className={paged && k !== page ? 'hidden print:block' : ''} label={`${label}, page ${k + 1} of ${pageCount}`}>
         <div className="kol-a4-clip" style={{ height: to - from }}>
           <div style={{ marginTop: -from }}>{children}</div>
         </div>
-      </section>
+      </A4Page>
     )
   })
 

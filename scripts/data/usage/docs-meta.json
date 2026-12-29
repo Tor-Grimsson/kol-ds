@@ -1027,6 +1027,22 @@
       "IconLoader"
     ]
   },
+  "FilledTriggers": {
+    "typeClasses": [
+      "kol-helper-12"
+    ],
+    "composes": [
+      "Button",
+      "IconGlyph",
+      "Divider",
+      "MenuList",
+      "MenuLabel",
+      "PopoverPanel",
+      "OVERLAY",
+      "TONE_VARS",
+      "IconLoader"
+    ]
+  },
   "Menu": {
     "typeClasses": [
       "kol-helper-12"
@@ -1189,7 +1205,8 @@
     "composes": [
       "Button",
       "Divider",
-      "ResizableHandle"
+      "ResizableHandle",
+      "PhoneWindowRail"
     ]
   },
   "RAIL_ROLES": {
@@ -1197,7 +1214,36 @@
     "composes": [
       "Button",
       "Divider",
-      "ResizableHandle"
+      "ResizableHandle",
+      "PhoneWindowRail"
+    ]
+  },
+  "PhoneRail": {
+    "typeClasses": [],
+    "composes": []
+  },
+  "PhoneWindowRail": {
+    "typeClasses": [],
+    "composes": [
+      "Button",
+      "Menu",
+      "PhoneRail"
+    ]
+  },
+  "PhoneWindow": {
+    "typeClasses": [],
+    "composes": [
+      "Button",
+      "Menu",
+      "PhoneRail"
+    ]
+  },
+  "PhoneTitleBar": {
+    "typeClasses": [],
+    "composes": [
+      "Button",
+      "Menu",
+      "PhoneRail"
     ]
   },
   "RailSwitcher": {
@@ -1904,27 +1950,20 @@
       "OptionRow",
       "KIND_LABEL",
       "ResizableHandle",
-      "GRAB_COLUMN",
       "IconLoader"
     ]
   },
   "ResizableGroup": {
     "typeClasses": [],
-    "composes": [
-      "GRAB_COLUMN"
-    ]
+    "composes": []
   },
   "ResizablePanel": {
     "typeClasses": [],
-    "composes": [
-      "GRAB_COLUMN"
-    ]
+    "composes": []
   },
   "ResizableHandle": {
     "typeClasses": [],
-    "composes": [
-      "GRAB_COLUMN"
-    ]
+    "composes": []
   },
   "KindPreview": {
     "typeClasses": [],
@@ -1964,6 +2003,20 @@
     "composes": [
       "ModalHeader",
       "ModalShell"
+    ]
+  },
+  "A4Page": {
+    "typeClasses": [],
+    "composes": []
+  },
+  "A4": {
+    "typeClasses": [],
+    "composes": []
+  },
+  "A4Canvas": {
+    "typeClasses": [],
+    "composes": [
+      "A4"
     ]
   },
   "A4Pages": {
@@ -2126,21 +2179,19 @@
   "WindowFrame": {
     "typeClasses": [],
     "composes": [
-      "Button",
       "ModalDialog",
       "Steps",
       "THIN_SCROLL",
-      "Rail"
+      "PhoneWindowRail"
     ]
   },
   "THIN_SCROLL": {
     "typeClasses": [],
     "composes": [
-      "Button",
       "ModalDialog",
       "Steps",
       "THIN_SCROLL",
-      "Rail"
+      "PhoneWindowRail"
     ]
   },
   "WindowGenerator": {

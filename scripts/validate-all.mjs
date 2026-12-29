@@ -66,6 +66,7 @@ const GATES = [
   ['no-middots', 'validate-no-middots.mjs'],
   ['variants', 'validate-variants.mjs'],
   ['control-type', 'validate-control-type.mjs'],
+  ['mobile-size', 'validate-mobile-size.mjs'],
   ['views', 'validate-views.mjs'],
   ['helper-text', 'validate-helper-text.mjs'],
   ['public', 'validate-public.mjs'],
@@ -76,6 +77,7 @@ const GATES = [
   ['tone-aliases', 'validate-tone-aliases.mjs'],
   ['comments', 'count-comments.mjs'],
   ['app-pages', 'validate-app-pages.mjs'],
+  ['app-head', 'validate-app-head.mjs'],
   ['folio-parts', '../packages/folio/src/parts.check.mjs'],
   ['resizable', '../packages/component/src/utilities/resizable.check.mjs'],
 ]

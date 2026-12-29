@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import useGrabEdge from './useGrabEdge.js'
 
 const CLICK_SLOP_PX = 3
 
@@ -55,8 +54,6 @@ export default function useDragResize(ref, options = {}) {
     return vertical ? { ...n, widthKey: `${token}-h`, wVar: `--${token}-h`, collapsedVar: `--${token}-h-collapsed` } : n
   }, [token, vertical])
 
-  const grabRef = useRef(null)
-  useGrabEdge(grabRef, { axis: vertical ? 'x' : 'y' })
   const drag = useRef(null)
   const defaultPx = useRef(null)
   const collapsedPx = useRef(null)
@@ -191,8 +188,7 @@ export default function useDragResize(ref, options = {}) {
     collapsed,
     toggleCollapsed,
     grabProps: {
-      ref: grabRef,
-      className: line ? 'kol-rail-grab kol-rail-grab--line' : 'kol-rail-grab',
+      className: 'kol-rail-grab',
       ...(line ? { onDoubleClick: toggleCollapsed } : {}),
       role: 'separator',
       'aria-orientation': vertical ? 'horizontal' : 'vertical',
