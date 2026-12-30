@@ -16,6 +16,7 @@
     "@kolkrabbi/kol-framework": "workspace:*",
     "@kolkrabbi/kol-icons": "workspace:*",
     "@kolkrabbi/kol-shell": "workspace:*",
+    "@kolkrabbi/kol-terminal": "workspace:*",
     "@kolkrabbi/kol-theme": "workspace:*",
     "@tailwindcss/vite": "^4.2.4",
     "gsap": "^3.15.0",

@@ -1552,3 +1552,12 @@ File: https://www.figma.com/design/n48kE2bJtrFjl7wxst30xH · status: `✓` done+
 - Against the browser: largest difference 1 (document tab bar, dark, 39 for 40). Light compared by the variable's value, dark by the paint.
 - `08-variables.md`: 197 variables; `ui/canvas` and `page/ground` were in the file and missing from the list.
 - Audit on the 4 pages: 0 errors, 0 fakes, 0 invalid assets. Unpublished.
+
+## 2026-12-29 18:48 library: everything on figma-owed
+
+- Plan `plan-2026-12-29-figma-owed.md`: 1.1, 1.2, 2.1, 3.1 to 3.4, 4.1 and 5.1 built and measured against the running code.
+- New sets on Layouts: DashboardBar `717:4672`, HomeSections `717:4977`, TerminalRail `717:5142`, TerminalWindow `717:5363`. New on Molecules and Organisms: `Table/data` `703:7738`, `Rail/grip` `719:8838`.
+- New screens on hub: Folio, Docs and Schedule in section `712:4871`, and Chassis Home on desktop and phone.
+- Learned: a layer can be flipped upside down and still read y 0. Schedule's Tuesday, Thursday and Saturday all-day columns were; read `relativeTransform`, not `y`.
+- Learned: `│` in the terminal's font draws nothing in Figma. It is set in JetBrains Mono, 8 wide as in the code.
+- 359 masters, 894 icons. Sync 0 violations. Invalid assets 0, fakes 0. Unpublished.

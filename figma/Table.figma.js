@@ -8,9 +8,10 @@ const variant = instance.getEnum('list', { "false": '', "true": ' variant="list"
 const simple = instance.getEnum('simple', { "false": '', "true": ' variant="simple"' })
 const compact = instance.getEnum('compact', { "true": ' compact', "false": '' })
 const footer = instance.getBoolean('showFooter') ? ' footer={footer}' : ''
+const caption = instance.getBoolean('showCaption') ? ` caption="${instance.getString('caption')}" captionSide="bottom"` : ''
 
 export default {
-  example: figma.code`<Table${simple || variant}${compact} columns={columns} rows={rows}${footer} />`,
+  example: figma.code`<Table${simple || variant}${compact} columns={columns} rows={rows}${footer}${caption} />`,
   imports: ["import { Table } from \"@kolkrabbi/kol-component\""],
   id: 'Table',
 }

@@ -29,6 +29,7 @@ here in the same pass that closes it.
 |---|---|---|---|
 | 2026-12-29 | [[2026-12-29-second-look\|Second look]] | his points P49 to P81: showcase, Schedule, docs alone, Folio, Resume, Print, mobile | published, the title's fade waits on his phone |
 | 2026-12-29 | [[2026-12-29-everything-left\|Everything left]] | the four tickets from kol-hq, Classic, vcap's pages, the interface board | published, nothing checked, on his word |
+| 2026-12-29 | [[2026-12-29-tables\|Tables]] | the table to its references: the cell, the row, the data table | published, measured on the showcase |
 | 2026-12-16 | [[2026-12-16-colour-cut\|Colour cut]] | one accent per theme, brand colours out, colour names 675 to 399, Figma 412 to 193 | published, Figma library waits on his publish |
 | 2026-12-15 | [[2026-12-15-one-search\|One search]] | one search for every app, Folio's switcher, the showcase points, a page for every app | published |
 | 2026-12-15 | [[2026-12-15-folio-host-pages\|Folio host pages]] | the host's pages in Folio, the Chassis named and written, the lobby cleared | published |

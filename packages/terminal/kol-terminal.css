@@ -175,7 +175,7 @@
 .kol-terminal[data-variant='window'][data-size='s'] { max-width: 44rem; }
 .kol-terminal[data-variant='window'][data-size='m'] { max-width: 72rem; }
 .kol-terminal[data-variant='window'][data-size='l'] { max-width: 84rem; }
-.kol-terminal[data-variant='window'][data-held='true'] { border-color: var(--kol-terminal-accent); }
+.kol-terminal[data-variant='window'][data-ring='true'] { border-color: var(--kol-terminal-accent); }
 .kol-terminal[data-variant='window']:is([data-frameless='true'], [data-fill='true']) { max-width: none; height: 100%; min-height: 0; border: 0; border-radius: 0; }
 .kol-terminal-window:is([data-frameless='true'], [data-fill='true']) .kol-terminal-window-stage { flex: 1; min-height: 0; margin: 0.75rem 1rem; }
 .kol-terminal-window[data-fill='true'][data-size='s'] .kol-terminal-window-stage { font-size: 11px; }

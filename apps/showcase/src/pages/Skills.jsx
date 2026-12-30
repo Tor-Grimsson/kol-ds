@@ -1,7 +1,7 @@
 import { CodeBlock } from '@kolkrabbi/kol-component'
 import { DocHeader, DocSection } from '@kolkrabbi/kol-workshop'
 
-const SKILL = 'https://raw.githubusercontent.com/Tor-Grimsson/kol-ds/main/skills/kol/SKILL.md'
+const SKILL = 'https://ui.kolkrabbi.io/skills/kol/SKILL.md'
 
 const PROJECT = `mkdir -p .claude/skills/kol
 curl -fsSL ${SKILL} -o .claude/skills/kol/SKILL.md`

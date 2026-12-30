@@ -1,6 +1,8 @@
 import { Fragment, useMemo, useState } from 'react'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import FileTable from './FileTable.jsx'
+import Checkbox from '../atoms/Checkbox.jsx'
+import { Menu, MenuTrigger } from '../molecules/Menu.jsx'
 
 const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' })
 
@@ -9,7 +11,15 @@ const WIDTHS = {
   column: '',
 }
 
-const TableDefault = ({ caption, columns, rows, footer, variant = 'default', className = '', width = 'panel', rowClassName, size = 'sm', compact = false, lastRule = false, onOpen, sort: heldKey, dir: heldDir = 'desc', onSort, empty }) => {
+const cellClass = (column, row) => [
+  (typeof column.className === 'function' ? column.className(row) : column.className) ?? (column.wrap ? 'kol-table-cell-text kol-table-cell-text--wrap' : 'kol-table-cell-text'),
+  column.align === 'right' && 'kol-table-cell--right',
+  column.tight && 'kol-table-cell--tight',
+].filter(Boolean).join(' ')
+
+const headClass = (column) => [column.headerClassName ?? 'kol-table-cell-title', column.align === 'right' && 'kol-table-cell--right', column.tight && 'kol-table-cell--tight'].filter(Boolean).join(' ')
+
+const TableDefault = ({ caption, captionSide, columns: given, rows, footer, variant = 'default', className = '', width = 'panel', rowClassName, size = 'sm', compact = false, lastRule = false, onOpen, sort: heldKey, dir: heldDir = 'desc', onSort, empty, selected, selection, onSelection, hidden, toolbar, foot }) => {
   const [own, setOwn] = useState({ key: null, dir: null })
   const sort = onSort ? { key: heldKey ?? null, dir: heldKey != null ? heldDir : null } : own
 
@@ -18,6 +28,26 @@ const TableDefault = ({ caption, columns, rows, footer, variant = 'default', cla
       prev.key !== key ? { key, dir: 'asc' }
       : prev.dir === 'asc' ? { key, dir: 'desc' }
       : { key: null, dir: null })
+
+  const picked = selection ?? []
+  const isPicked = (row) => (selected ? !!selected(row) : picked.includes(row.id))
+  const columns = useMemo(() => {
+    const shown = given.filter((c) => !hidden?.includes(c.accessor)).map((c) => (c.type !== 'actions' ? c : {
+      header: <span className="sr-only">{c.header ?? 'Actions'}</span>, tight: true, ...c,
+      render: (row) => (
+        <Menu placement="bottom-end" align="end" aria-label={c.label ?? 'Actions'} items={c.items(row)}
+          trigger={({ open, props }) => <MenuTrigger iconOnly="more-horizontal" size="xs" aria-label={c.label ?? 'Open menu'} open={open} {...props} />} />
+      ),
+    }))
+    if (!onSelection) return shown
+    const all = rows.length > 0 && rows.every((r) => picked.includes(r.id))
+    const pick = {
+      accessor: '__pick', tight: true,
+      header: <Checkbox aria-label="Pick every row" checked={all} onChange={(on) => onSelection(on ? [...new Set([...picked, ...rows.map((r) => r.id)])] : picked.filter((id) => !rows.some((r) => r.id === id)))} />,
+      render: (row) => <Checkbox aria-label="Pick this row" checked={picked.includes(row.id)} onChange={(on) => onSelection(on ? [...picked, row.id] : picked.filter((id) => id !== row.id))} />,
+    }
+    return [pick, ...shown]
+  }, [given, hidden, onSelection, rows, selection])
 
   const sorted = useMemo(() => {
     if (onSort || !sort.key || !sort.dir) return rows
@@ -32,21 +62,23 @@ const TableDefault = ({ caption, columns, rows, footer, variant = 'default', cla
     })
   }, [rows, columns, sort, onSort])
 
-  if (empty != null && !rows.length) return <div className="kol-dash-text text-[var(--kol-ui-meta-ink,var(--kol-fg-48))] py-10 text-center">{empty}</div>
+  const framed = toolbar != null || foot != null
+  if (empty != null && !rows.length && !framed) return <div className="kol-dash-text text-[var(--kol-ui-meta-ink,var(--kol-fg-48))] py-10 text-center">{empty}</div>
 
+  const marks = selected != null || onSelection != null
   const variantClass = variant === 'simple' ? 'kol-table--simple' : ''
-  const wrapperClass = ['kol-table-wrapper', variantClass, lastRule && 'kol-table--last-rule', size === 'md' && 'kol-table--md', compact && 'kol-table--compact', WIDTHS[width] ?? WIDTHS.panel, className].filter(Boolean).join(' ')
-  return (
+  const wrapperClass = ['kol-table-wrapper', variantClass, lastRule && 'kol-table--last-rule', size === 'md' && 'kol-table--md', compact && 'kol-table--compact', framed ? 'w-full' : WIDTHS[width] ?? WIDTHS.panel, !framed && className].filter(Boolean).join(' ')
+  const table = (
   <div className={wrapperClass}>
     <table className="kol-table">
-      {caption ? <caption className="sr-only">{caption}</caption> : null}
+      {caption ? <caption className={captionSide === 'bottom' ? 'kol-table-caption' : 'sr-only'}>{caption}</caption> : null}
       <thead className="kol-table-thead">
         <tr>
           {columns.map((column) => (
             <th
               key={column.accessor}
               scope="col"
-              className={column.headerClassName ?? 'kol-table-cell-title'}
+              className={headClass(column)}
               style={column.style}
               aria-sort={sort.key === column.accessor ? (sort.dir === 'asc' ? 'ascending' : 'descending') : undefined}
             >
@@ -67,27 +99,39 @@ const TableDefault = ({ caption, columns, rows, footer, variant = 'default', cla
         </tr>
       </thead>
       <tbody>
-        {sorted.map((row, rowIndex) => (
-          <tr key={row.id ?? row.token ?? rowIndex} className={`kol-table-row${onOpen ? ' cursor-pointer' : ''}${rowClassName ? ` ${rowClassName(row, rowIndex)}` : ''}`} onClick={onOpen ? () => onOpen(row) : undefined}>
+        {sorted.map((row, rowIndex) => {
+          const on = marks && isPicked(row)
+          return (
+          <tr key={row.id ?? row.token ?? rowIndex} className={`kol-table-row${onOpen ? ' cursor-pointer' : ''}${rowClassName ? ` ${rowClassName(row, rowIndex)}` : ''}`} data-selected={on || undefined} aria-selected={marks ? on : undefined} onClick={onOpen ? () => onOpen(row) : undefined}>
             {columns.map((column) => (
-              <td key={column.accessor} className={(typeof column.className === 'function' ? column.className(row) : column.className) ?? (column.wrap ? 'kol-table-cell-text kol-table-cell-text--wrap' : 'kol-table-cell-text')} style={column.style}>
+              <td key={column.accessor} className={cellClass(column, row)} style={column.style}>
                 {column.render ? column.render(row) : row[column.accessor] ?? 'None'}
               </td>
             ))}
           </tr>
-        ))}
+          )
+        })}
+        {framed && empty != null && !rows.length ? <tr className="kol-table-row"><td colSpan={columns.length} className="kol-table-cell-text kol-table-cell--empty">{empty}</td></tr> : null}
       </tbody>
       {footer ? (
         <tfoot className="kol-table-tfoot">
           <tr className="kol-table-row">
             {columns.map((column) => (
-              <td key={column.accessor} className={column.wrap ? 'kol-table-cell-text kol-table-cell-text--wrap' : 'kol-table-cell-text'} style={column.style}>{footer[column.accessor]}</td>
+              <td key={column.accessor} className={cellClass({ ...column, className: undefined })} style={column.style}>{footer[column.accessor]}</td>
             ))}
           </tr>
         </tfoot>
       ) : null}
     </table>
   </div>
+  )
+  if (!framed) return table
+  return (
+    <div className={`flex w-full flex-col gap-4 ${WIDTHS[width] ?? WIDTHS.panel} ${className}`.trim()} data-table-framed>
+      {toolbar != null ? <div className="flex items-center justify-between gap-4">{toolbar}</div> : null}
+      {table}
+      {foot != null ? <div className="flex items-center justify-between gap-4">{foot}</div> : null}
+    </div>
   )
 }
 
@@ -127,12 +171,19 @@ function TableList({ columns = [], rows = [], rowKey = (r) => r.id, onOpen, rowH
 /**
  * Table: Rows and columns of data. A column can sort the rows.
  *
- * @param {Array}                                          columns              `{ header, accessor, render, sortable, sortValue, wrap, style }` for each column
+ * @param {Array}                                          columns              `{ header, accessor, render, sortable, sortValue, wrap, align, style }` for each column; `align: 'right'` sets the head and the cells against the right edge; `{ type: 'actions', accessor, items: (row) => [] }` is a menu at the row's end
  * @param {Array}                                          rows                 one object per row, read by each column's `accessor`
- * @param {'default'|'simple'|'list'|'catalog'|'files'}    [variant='default']  `default` with lines and a header fill, `simple` with neither, `list` a row of 48 per item, `catalog` every row a link, `files` the file list
+ * @param {'default'|'simple'|'list'|'catalog'|'files'}    [variant='default']  `default` in a box with a line round it, `simple` without the box, `list` a row of 48 per item, `catalog` every row a link, `files` the file list
  * @param {Object}                                         [footer]             a last row read by each column's `accessor`, such as a total
  * @param {ReactNode}                                      [empty]              `default` and `simple`: the words in place of the table when there are no rows
  * @param {string}                                         [caption]            what the table holds, for screen readers
+ * @param {'bottom'}                                       [captionSide]        shows the caption under the table
+ * @param {Function}                                       [selected]           `(row) => boolean`; a picked row is lit
+ * @param {Array}                                          [selection]          the ids of the picked rows; with `onSelection` a checkbox column stands at the left
+ * @param {Function}                                       [onSelection]        `(ids) => void`
+ * @param {Array}                                          [hidden]             accessors of columns left out
+ * @param {ReactNode}                                      [toolbar]            a row over the table, such as a filter and a Columns menu
+ * @param {ReactNode}                                      [foot]               a row under the table, such as a count and Pagination
  * @param {'panel'|'column'}                               [width='panel']      as wide as a panel, or as its column
  * @param {'sm'|'md'}                                      [size='sm']          `default` and `simple`: the cells' text, the control text of that size
  * @param {boolean}                                        [compact=false]      shorter rows, and the `sm` text at every size

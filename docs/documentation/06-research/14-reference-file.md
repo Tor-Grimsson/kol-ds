@@ -3,7 +3,7 @@ title: The reference file
 type: reference
 status: active
 created: 2026-12-27
-updated: 2026-12-28
+updated: 2026-12-29
 description: His Figma file of UI references
 aliases:
   - ref-des-tols
@@ -17,6 +17,7 @@ related:
   - "[[INDEX|research]]"
   - "[[01-comparison|shadcn and KOL]]"
   - "[[../04-compositions/29-chassis|Chassis]]"
+  - "[[../../operations/09-phase-log/2026-12-29-tables|Tables]]"
 ---
 
 # The reference file
@@ -31,6 +32,8 @@ His Figma file `ref-des-tols` holds UI from several design systems: logins and s
 | shadcn: a sidebar with a collapsible file tree | https://www.figma.com/design/NzEN7gwu5UyjipXiItWzXs/ref-des-tols?node-id=24-50312 |
 | The Claude app: main content beside a side rail | https://www.figma.com/design/NzEN7gwu5UyjipXiItWzXs/ref-des-tols?node-id=23-21415 |
 | DesignHub, live | https://designhub-six.vercel.app/guidelines |
+| shadcn: Table | https://www.figma.com/design/NzEN7gwu5UyjipXiItWzXs/ref-des-tols?node-id=25-58178 |
+| shadcn: Data Table | https://www.figma.com/design/NzEN7gwu5UyjipXiItWzXs/ref-des-tols?node-id=25-73563 |
 
 ## Side rail
 
@@ -120,3 +123,50 @@ No frame is narrower than 1440, so what happens on a narrow screen is not shown.
 ## DesignHub
 
 The repo was `github.com/yakew7/DesignHub`; it answers 404 now. It was read on 2026-11-13 and planned as a port into kol-branding (`kol-branding/.kol/llm-plan/13-studio-port.md`; the review is `kol-atlas/.kol/llm-context/session-log/2026-11-13-designhub-review-and-studio-plan.md`). No copy of the source was found on this machine on 2026-12-27.
+
+## Tables
+
+shadcn draws two. The Table is frame `25:58178` on the page `shadcn`; its invoice example is `25:58258`. The Data Table is frame `25:73563` on the page beside it, `shadcn2`, so it is not under the "shadcn, whole" link. A second copy, `27:155005` on the page `design`, has the same layout and sizes.
+
+Measured from the nodes, 2026-12-29, in px. Both are drawn dark, so the colours are the dark ones. Text is Inter and reads size over weight, then line height. The names in brackets are the file's colour variables.
+
+| Thing | Table | Data Table |
+|---|---|---|
+| Head cell padding | 8 left and right, 0 top and bottom | The same |
+| Body cell padding | 8 on all four sides | The same |
+| Rule's left end to the first text | 8 | 8 to the checkbox, 40 to the first word |
+| Last text to the rule's right end | 8 | 49.26 from Amount, because the empty menu column (41.26) follows it |
+| Head row height | 40, its rule included | 40, its rule included |
+| Body row height | 37, its rule included | 37, its rule included |
+| Footer row height | 37 | No footer row |
+| Head text | 14/500, line 20, `#fafafa` (foreground) | The same |
+| Body text | 14/400, line 20, `#fafafa`; the first column is 14/500 | 14/400, line 20, `#fafafa`, every column |
+| Footer text | 14/500, line 20, `#fafafa` | No footer row |
+| Caption text | 14/400, line 20, `#a3a3a3` (muted-foreground) | No caption |
+| Rule | 1 thick, `#404040` (border), full opacity | The same |
+| Where the rules are | Under the head and under every body row, the one above the footer included. None under the footer, none at the sides. The Actions example has no footer, and its last row has no rule | Under the head and between rows, none under the last row; the box draws that edge |
+| Head fill | None | None |
+| Hovered fill | `#262626` (muted), full opacity, on the Hover variant of the head cell and the body cell. No example shows a hovered row | Not drawn |
+| Selected row fill | Not drawn | Not drawn |
+| Footer fill | `#262626` (muted), full opacity | No footer row |
+| Caption | Under the table, centred, 16 below the last row | No caption |
+| Right-aligned column | Amount: head, cells and total all end on the same x, 8 in from the table's right end | Amount: head and cells end on the same x, 8 in from the column's right end |
+| Text in a row | Middle | Middle |
+| Box | None. The 1 wide line at radius 18 is the example's frame, 40 out from the table | 1 wide line, `#404040`, radius 8, no fill |
+| Toolbar row to the box | None | 16 |
+| Box to the foot row | None | 16 |
+| Toolbar height | None | 32, or 64 with 16 above and below; the field at the left end, the button at the right end |
+| Filter field | None | 320 by 32, radius 10, padding 10 at the sides, 1 wide line `#404040`, text 14/400 in `#a3a3a3` |
+| Columns button | None | 99 by 32, radius 10, padding 10 at the sides, 1 wide line `#404040`, text 14/500, a 16 chevron 4 after the word |
+| Checkbox | None | 16 by 16, radius 4, 1 wide line `#404040`, in a column 32 wide |
+| Sort in the head | None | A button 76 by 32, radius 10, no visible fill; a 16 icon 4 after the word. Its padding of 10 puts Email 10 to the right of the addresses under it |
+| Three-dot button | 24 by 24, radius 6, a 12 icon, no fill, 8 in from the right end (the Actions example, `25:58289`) | Not drawn: the column is 41.26 wide and the button is switched off in every row |
+| Foot row height | None | 28, or 60 with 16 above and below |
+| Foot text | None | 14/400, line 20, `#a3a3a3` |
+| Previous and Next | None | 70 by 28 and 47 by 28, 8 apart, radius 6, padding 10 at the sides, 1 wide line `#404040`, text 12/500, line 16; both at half opacity |
+
+The body row is 37 because 8, a 20 line and 8 make 36, and the rule adds 1.
+
+![[_assets/14-reference-file/shadcn-table.png|shadcn: Table, the invoice example]]
+
+![[_assets/14-reference-file/shadcn-data-table.png|shadcn: Data Table]]

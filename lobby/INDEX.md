@@ -42,6 +42,10 @@ Live work only: every row here is a file in `inbox/`.
 | 🟢 | [WindowNewPerKind](done/WindowNewPerKind.md) | WindowNew: a kind may hide Transparent background (kol-fxr's Labs has no ground) | 2026-12-21 | 🔵 `filed` |
 | 🟢 | [KolTerminal](done/KolTerminal.md) | `@kolkrabbi/kol-terminal`: the kolkrabbi.io terminal's shell core (pipes, Ctrl+C, line editor, file tree) and its Rail frame as a package (kol-website) | 2026-12-21 | 🔵 `filed` |
 | 🟢 | [FolioLibraryToHisDesigns](done/FolioLibraryToHisDesigns.md) | Folio's front and two readers built to his 9 pictures, with a parts check that blocks a publish when one goes missing (kol-website) | 2026-12-21 | 🟢 closed 2026-12-21, kol-folio 0.17.0 |
+| 🔵 | [CalendarHeatmapPickAndColour](inbox/CalendarHeatmapPickAndColour.md) | CalendarHeatmap: a pick a day, a colour a day, and a calendar year in place of trailing weeks (kol-hq's recap wall) | 2026-12-29 | 🔵 `filed` |
+| 🔵 | [RadialBars](inbox/RadialBars.md) | A 24 hour dial: a bar an hour around a ring, a shaded span, a colour a group (kol-hq's recap clock) | 2026-12-29 | 🔵 `filed` |
+| 🔵 | [LineageChart](inbox/LineageChart.md) | What grew out of what: nodes on a time axis with links between them and an end mark (kol-hq's recap lines) | 2026-12-29 | 🔵 `filed` |
+| 🔵 | [ChartEntry](inbox/ChartEntry.md) | An entry motion for kol-dashboards' charts and lists, once, when they come on screen (kol-hq's recap) | 2026-12-29 | 🔵 `filed` |
 
 ## Closed
 
@@ -70,6 +74,8 @@ Tickets this repo filed into another lobby, while they are waiting there. A fini
 
 | | Receipt | Destination | Last known | Remainder here |
 |---|---|---|---|---|
+| 🔵 | [MirrorRetire](outbox/MirrorRetire.md) | kol-fxr | 🔵 filed 2026-12-30 | none |
+| 🔵 | [LofiAniTakeTheRest](outbox/LofiAniTakeTheRest.md) | kol-fxr | 🔵 filed 2026-12-30 | none |
 | 🔵 | [TypeLabOnKolParts](outbox/TypeLabOnKolParts.md) | **kol-foundry**: `~/dev/projects/kol-foundry/lobby/INDEX.md` | 🔵 `filed` 2026-12-29 | none until it returns |
 | 📌 | [RotMonoAtTiny](outbox/RotMonoAtTiny.md) | **kol-foundry**: `~/dev/projects/kol-foundry/lobby/INDEX.md` | 🟢 `closed` 2026-12-29 | 📌 copy `TGRotMonoVF.woff2` and `TGRotMonoItalicVF.woff2` from kol-foundry `tg-typefaces/typefaces-exports/web/tg-rot-mono/` into `public/fonts/tg-typefaces/` |
 | 🟠 | [PulseVercelToKolDsUi](outbox/PulseVercelToKolDsUi.md) | **kol-website**: `~/dev/projects/kol-website/lobby/INDEX.md` | 🟠 `addressed` 2026-12-28 | none until it returns |
@@ -123,6 +129,10 @@ Tickets this repo filed into another lobby, while they are waiting there. A fini
 
 | Date | Event |
 |---|---|
+| 2026-12-29 | **`CalendarHeatmapPickAndColour`** filed from kol-hq: CalendarHeatmap: a pick a day, a colour a day, and a calendar year in place of trailing weeks (kol-hq's recap wall). |
+| 2026-12-29 | **`RadialBars`** filed from kol-hq: A 24 hour dial: a bar an hour around a ring, a shaded span, a colour a group (kol-hq's recap clock). |
+| 2026-12-29 | **`LineageChart`** filed from kol-hq: What grew out of what: nodes on a time axis with links between them and an end mark (kol-hq's recap lines). |
+| 2026-12-29 | **`ChartEntry`** filed from kol-hq: An entry motion for kol-dashboards' charts and lists, once, when they come on screen (kol-hq's recap). |
 | 2026-12-29 | 🟢 **`DocsKbdInTables` closed**: kol-framework 0.98.0; receipt returned to kol-hq |
 | 2026-12-29 | 🟢 **`DocsSiteWikilinksAndLongPaths` closed**: kol-shell 0.192.0, kol-framework 0.98.0; receipt returned to kol-hq |
 | 2026-12-29 | 🟢 **`FolioTableWikilinks` closed**: kol-folio 0.24.2, kol-framework 0.98.0; receipt returned to kol-hq |

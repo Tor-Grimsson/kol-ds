@@ -1,5 +1,14 @@
 # @kolkrabbi/kol-component
 
+## 0.476.0: 2026-12-29
+
+- `Table` to the references (shadcn's Table and Data Table in `ref-des-tols`, frames `25:58178` and `25:73563`).
+- A column takes `align: 'right'`: its head and its cells end on the same edge.
+- `selected` lights the rows you name as picked and sets `aria-selected`.
+- `captionSide="bottom"` shows the caption under the table.
+- `toolbar` and `foot` put a row over the table and a row under it. `selection` and `onSelection` add a checkbox column, `hidden` leaves columns out, and a column of `type: 'actions'` draws a menu at the end of each row.
+- CHANGE OF LOOK: see kol-theme 0.316.0. Needs it.
+
 ## 0.475.1: 2026-12-29
 
 - A second press on the button that opened a menu closes it, also when the menu stands at the pointer.

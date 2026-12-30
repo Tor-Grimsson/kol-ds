@@ -43,6 +43,13 @@ export function TerminalWindow({ program, size: first = 'm', frameless = false, 
   const [state, setState] = useState('waiting')
   const [error, setError] = useState('')
   const [held, setHeld] = useState(false)
+  const [ring, setRing] = useState(false)
+  const pressed = useRef(false)
+  useEffect(() => {
+    const key = (e) => { if (e.key === 'Tab') pressed.current = false }
+    window.addEventListener('keydown', key, true)
+    return () => window.removeEventListener('keydown', key, true)
+  }, [])
 
   const redraw = useCallback(() => {
     const g = grid.current, cv = canvas.current
@@ -134,7 +141,7 @@ export function TerminalWindow({ program, size: first = 'm', frameless = false, 
   const running = state === 'running'
 
   return (
-    <section className={`kol-terminal kol-terminal-window ${className}`.trim()} data-variant="window" data-frameless={frameless} data-fill={fill} data-open="true" data-size={size} data-held={held} data-terminal-theme={theme} aria-label={`${program.title}, running in a terminal`}>
+    <section className={`kol-terminal kol-terminal-window ${className}`.trim()} data-variant="window" data-frameless={frameless} data-fill={fill} data-open="true" data-size={size} data-held={held} data-ring={ring} onPointerDownCapture={() => { pressed.current = true }} data-terminal-theme={theme} aria-label={`${program.title}, running in a terminal`}>
       {!frameless && <header className="kol-terminal-head">
         <p className="kol-terminal-window-name">
           <b>{program.title}</b>
@@ -172,8 +179,8 @@ export function TerminalWindow({ program, size: first = 'm', frameless = false, 
           inputMode="none"
           rows={1}
           defaultValue=" "
-          onFocus={() => setHeld(true)}
-          onBlur={() => setHeld(false)}
+          onFocus={() => { setHeld(true); setRing(!pressed.current); pressed.current = false }}
+          onBlur={() => { setHeld(false); setRing(false) }}
           onKeyDown={(e) => {
             if (e.nativeEvent.isComposing || !running) return
             const key = keyOfEvent(e)

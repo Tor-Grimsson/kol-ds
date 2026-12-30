@@ -1,10 +1,10 @@
 ---
-title: vcap app
+title: The vcap app
 type: reference
 status: active
 created: 2026-12-29
 updated: 2026-12-29
-description: The vcap extension, its page at vcap.kolkrabbi.io and its options page
+description: The vcap extension and its two pages
 sources:
   - apps/vcap/src/App.jsx
   - apps/vcap/options/Options.jsx
@@ -14,8 +14,9 @@ sources:
   - apps/vcap/extension/manifest.json
 tags:
   - domain/compositions
+  - domain/app-shell
 related:
-  - "[[INDEX|vcap page]]"
+  - "[[INDEX|The vcap page]]"
   - "[[../INDEX|Apps]]"
   - "[[../08-pulse/01-pulse|Pulse app]]"
   - "[[../../04-compositions/33-landing-pages|Landing pages]]"
@@ -41,21 +42,35 @@ The vcap Chrome extension, its page and its options page, all in `apps/vcap`. Ru
 
 ## Regions
 
-The landing page is [[../../04-compositions/33-landing-pages|Landing pages]], Split (D): the mark, what it is, the download and a picture. Under it is the reference, drawn by `MarkdownBody` with a contents list.
+Both pages are vcap's own page, as it looked before it came to this repo: a rail 200 wide at the left with the sections in groups, and a column 760 wide beside it. The whole page is 1080 wide at most, set in TG Rot Mono, in Classic's dark colours with vcap's own red.
 
-The options page is a `ReaderPage` with the same reference, settings rows for the defaults, the hotkey, what the browser can record, and the history.
+| Region | What it holds |
+|---|---|
+| The rail | the red dot, the name and the version; Setup, Settings and Links; a red arrow at the section in view |
+| The title | the name and one line, a rule under them |
+| A section | a red dot and its name, then steps, dash lines, terms, code or a table |
+| The console | a terminal window with vcap in Chrome's console, on the landing page only. A toggle over it picks still (all of it at once), typed (written out) or live (a prompt that answers vcap's calls; nothing is recorded) |
+| The foot | the studio's mark and name |
+
+The options page has one group, Settings, and adds four sections a live extension can fill: defaults, hotkey, capabilities and history. Its section names start with `> `.
 
 ## Host
 
 | Its own | File |
 |---|---|
-| The landing page's words | `src/App.jsx`, `src/landingText.js` |
-| The reference, shared by both pages | `src/reference/` |
+| The frame and its parts, written here and not in KOL | `src/Page.jsx` |
+| The sections both pages share | `src/sections.jsx` |
+| The console's program and its stand-in for `vcap` | `src/console.js` |
+| The landing page | `src/App.jsx` |
+| The red, the step numbers and the dash lines | `src/index.css` |
 | The options page | `options/` |
 | The extension: its manifest, scripts, `lib/` and icons | `extension/` |
 | The version the page names | `extension/manifest.json` |
 | The zip it offers, built and not kept | `public/vcap/` at the repo root |
 | Its icons and pictures | `public/vcap/` at the repo root |
+| Its share picture, 1200 by 630, from the article on kolkrabbi.io | `public/og/vcap.png` at the repo root |
+| The share tags and the canonical address | `index.html` |
+| Its `robots.txt` and `sitemap.xml`, written at build over the showcase's | `vite.config.js` |
 
 The options page reads the extension's defaults and storage keys from `extension/lib/config.js`. A zip of an older version is moved to `_local/tmp/592-vcap-zips/` when a new one is packed. How the extension works is in `apps/vcap/README.md`.
 
@@ -63,10 +78,14 @@ The options page reads the extension's defaults and storage keys from `extension
 
 | KOL part | Package | Where it draws |
 |---|---|---|
-| `AppLanding` | kol-shell | the landing page |
-| `MarkdownBody` | kol-framework | the reference on both pages |
-| `DocsToc` | kol-component | the contents list |
-| `ReaderPage` | kol-shell | the options page |
+| `CodeBlock` | kol-component | every block of code, with its copy button |
+| `Kbd` | kol-component | keys |
+| `Table` | kol-component | the api, the options, the notes, the source and the links, and the history on the options page |
+| `SettingsSections`, `Button`, `Input` | kol-component | the options page's live sections |
+| `TerminalWindow` | kol-terminal | the console |
+| `TabsRow`, chip | kol-component | the console's three ways |
+
+The console's lines are read from `help()` in `extension/content-main.js`, so the page prints what the extension prints.
 
 ## Keys
 
@@ -78,7 +97,7 @@ None.
 
 ## Mobile
 
-One column. The contents list is hidden.
+Under 768 wide the rail is hidden and the column has 16 at each side.
 
 ## States
 

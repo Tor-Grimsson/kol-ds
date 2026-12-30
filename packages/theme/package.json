@@ -1,6 +1,6 @@
 {
   "name": "@kolkrabbi/kol-theme",
-  "version": "0.315.1",
+  "version": "0.316.1",
   "description": "Tokens and base CSS",
   "license": "MIT",
   "type": "module",

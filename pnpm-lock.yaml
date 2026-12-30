@@ -476,6 +476,9 @@ importers:
       '@kolkrabbi/kol-shell':
         specifier: workspace:*
         version: link:../../packages/shell
+      '@kolkrabbi/kol-terminal':
+        specifier: workspace:*
+        version: link:../../packages/terminal
       '@kolkrabbi/kol-theme':
         specifier: workspace:*
         version: link:../../packages/theme

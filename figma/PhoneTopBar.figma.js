@@ -7,7 +7,7 @@ const instance = figma.selectedInstance
 const title = instance.getString('title')
 const sub = instance.getBoolean('show sub') ? ` sub="${instance.getString('sub')}"` : ''
 const step = instance.getBoolean('onStep') ? ' onStep={step}' : ''
-const primary = instance.getBoolean('show primary') ? ` primary={{ label: '${instance.getString('primary')}', onPress }}` : ''
+const primary = instance.getBoolean('show primary') ? ' primary={{ label, onPress }}' : ''
 
 export default {
   example: figma.code`<PhoneTopBar title="${title}"${sub} onName={openCatalog}${step}${primary} more={more} />`,

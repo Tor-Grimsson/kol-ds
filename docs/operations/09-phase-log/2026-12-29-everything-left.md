@@ -4,13 +4,14 @@ type: log
 status: active
 created: 2026-12-29
 updated: 2026-12-29
-description: The work left after the second look, built and published with no check run
+description: The work left after the second look
 tags:
   - domain/workflow
   - audience/agency-internal
 related:
   - "[[INDEX|Phase log]]"
   - "[[2026-12-29-second-look|Second look]]"
+  - "[[2026-12-29-tables|Tables]]"
   - "[[../01-release/04-retirements|Retirements]]"
 ---
 

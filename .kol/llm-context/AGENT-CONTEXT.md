@@ -24,7 +24,11 @@ KOL Figma pages follow `~/.claude/skills/kol-figma/PAGE-SETUP.md` (the kol-figma
 
 **Figma, his ruling 2026-12-09:** grab from fxr's Figma file `fxr--kol` (`uaSKxmR49yOgWg9c3fTwpi`), do not draw from scratch; correct against the code. Open from that session: empty Media states, the Folio landing, the variable and component sync since 12-05 (`session-log/2026-12-09-figma-media-folio-workshop.md`). LAW: dropping checks never drops a law; a brief holds only what was talked about.
 
-## Current state (2026-12-29, last: everything left, built with no checks; vcap lives here)
+## Current state (2026-12-29, last: tables to the references; vcap's page remade; Figma owed drawn)
+
+kol-theme 0.316.0 and kol-component 0.476.0 are on npm and in kol-branding, kol-mirror, kol-website, kol-fxr, kol-chess and kol-monitor: `Table` is drawn to shadcn's two tables and MiniMax's page, with the data table as `toolbar`, `foot`, `selection`, `hidden` and an `actions` column. vcap's pages are the old layout on KOL parts at their defaults. `plan-2026-12-29-figma-owed.md` is closed, 10 of 10; the Figma library is not published, his click. Published on 2026-12-30: kol-terminal 0.11.1 and kol-theme 0.316.1 (a table row's fill stays inside the table and is 4% of the ink; `simple` has its 8 at the outer edges again). Six validate gates fail on vcap's copy and built options page and on kol-shell's old names and header comments. The KOL skill is `public/skills/kol/SKILL.md`. kol-chrome-vcap is retired to `~/dev/_local/retired/`. Two tickets wait in kol-fxr (`LofiAniTakeTheRest`, `MirrorRetire`). A KOL part is used at its defaults and set beside its showcase page before anything is changed. Log: `session-log/2026-12-29-tables-to-the-references-and-figma-owed.md`.
+
+## Before that (2026-12-29: everything left, built with no checks; vcap lives here)
 
 `plan-2026-12-29-everything-left.md` is built and published, 15 of 15, with no check run and nothing looked at, on his word: kol-framework 0.98.0, kol-shell 0.192.1, kol-folio 0.24.2, installed in fxr, chess, Monitor, Mirror, the brand apps and the website's apps. `AppClassic` is the one app frame; `AppShell`, `AppHub` and `AppStudio` are its old names. All of vcap (extension, page, options page) is in `apps/vcap`; kol-chrome-vcap is empty and its host still has to build from here. The interface board in fxr's Labs has never been loaded, and kol-branding and kol-mirror jumped eleven kol-shell releases with no build. Open: everything under "His" in the plan, and the foundry's `RotMonoAtTiny` receipt (two font files to copy). Log: `session-log/2026-12-29-everything-left-and-vcap-comes-home.md`.
 
@@ -39,10 +43,6 @@ P10 and P24 to P48 are built and on npm (kol-theme 0.313.0, kol-component 0.473.
 ## Before that (2026-12-28: Pulse's large name on load only; published)
 
 kol-pulse 0.3.1 is on npm: the large name shows only on the load screen, for a second at least, and `--once` prints without it. No checks ran for the publish, on his word; pulse.kolkrabbi.io and the showcase change on their next deploy. Log: `session-log/2026-12-28-pulse-large-name-on-load-only.md`.
-
-## Before that (2026-12-28: Pulse has seven screens; published)
-
-`plan-2026-12-28-pulse-screens.md` W1 to W4 are BUILT and published: kol-pulse 0.3.0, kol-terminal 0.8.0. The feed is `/api/pulse?view=` in kol-website's `apps/metric`, live since a deploy of that app alone, from disk: the next kol-website push must hold its three files. Only the touched checks ran, on his word: a check covers what the code touched, never the hours-long run unasked. Log: `session-log/2026-12-28-pulse-seven-screens-published.md`.
 
 ## Repo standup (2026-06-15)
 

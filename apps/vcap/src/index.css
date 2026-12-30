@@ -3,5 +3,18 @@
 @source "../../../packages/framework/src";
 @source "../../../packages/shell/src";
 @source "../../../packages/icons/src";
+@source "../../../packages/terminal/src";
 @import "@kolkrabbi/kol-theme";
 @import "@kolkrabbi/kol-framework/kol-framework.css" layer(components);
+
+:root { --vcap-accent: #E74C3C; --vcap-rec: #ff3b30; --kol-codeblock-bg: var(--kol-ui-field); }
+@keyframes vcap-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+.vcap-link { text-decoration: none; border-bottom: 1px dotted var(--kol-ui-line); }
+.vcap-link:hover { border-bottom-color: currentColor; }
+
+.vcap-steps { counter-reset: step; }
+.vcap-steps > li { counter-increment: step; position: relative; padding: 16px 0 16px 40px; border-bottom: 1px solid var(--kol-ui-line); }
+.vcap-steps > li:last-child { border-bottom: 0; }
+.vcap-steps > li::before { content: counter(step, decimal-leading-zero); position: absolute; left: 0; top: 16px; color: var(--vcap-accent); font-weight: 500; font-size: 12px; }
+

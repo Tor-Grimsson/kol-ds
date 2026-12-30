@@ -1,4 +1,4 @@
-// url=https://www.figma.com/design/pkH8n7uJB7rIZltD92GtFk/kol-ds-ui--library?node-id=51-18602
+// url=https://www.figma.com/design/pkH8n7uJB7rIZltD92GtFk/kol-ds-ui--library?node-id=692-161
 // source=packages/component/src/molecules/Menu.jsx
 // component=MenuTrigger
 import figma from 'figma'
@@ -7,8 +7,10 @@ import figma from 'figma'
 const instance = figma.selectedInstance
 const leading = instance.getBoolean('showLeading') ? figma.code` leading={<>${instance.getSlot('leading')}</>}` : ''
 
+const chevron = instance.getEnum('chevron', { "false": '', "true": ' chevron' })
+
 export default {
-  example: figma.code`<MenuTrigger${leading}>{label}</MenuTrigger>`,
+  example: figma.code`<MenuTrigger${chevron}${leading}>{label}</MenuTrigger>`,
   imports: ["import { MenuTrigger } from \"@kolkrabbi/kol-component\""],
   id: 'MenuTrigger',
 }

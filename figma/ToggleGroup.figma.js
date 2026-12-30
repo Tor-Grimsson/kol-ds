@@ -5,7 +5,8 @@ import figma from 'figma'
 
 const instance = figma.selectedInstance
 // `options` is not read: a slot of Toggles, the `options` list in code
-const variant = instance.getEnum('joined', { "false": '', "true": ' variant="joined"' })
+const joined = instance.getEnum('joined', { "false": '', "true": ' variant="joined"' })
+const variant = instance.getEnum('segmented', { "false": '', "true": ' variant="segmented"' }) || joined
 const vertical = instance.getEnum('vertical', { "false": '', "true": ' vertical' })
 
 export default {

@@ -4,7 +4,7 @@
   overflow-x: auto;
   scrollbar-width: none;
   border: 1px solid var(--kol-ui-line);
-  border-radius: 4px;
+  border-radius: var(--kol-radius-8);
 }
 
 .kol-table-wrapper::-webkit-scrollbar { display: none; }
@@ -20,19 +20,20 @@
 }
 
 .kol-table-thead {
-  background: var(--kol-ui-field);
   border-bottom: 1px solid var(--kol-ui-line);
 }
 
 .kol-table-row {
   border-bottom: 1px solid var(--kol-ui-line);
-  vertical-align: top;
+  vertical-align: middle;
 }
 
 .kol-table-row:last-child { border-bottom: none; }
 
 .kol-table-cell-title {
-  padding: 12px 16px;
+  height: 40px;
+  padding: 0 var(--kol-table-pad-x, 8px);
+  vertical-align: middle;
   font-family: var(--kol-type-text-font, var(--kol-font-family-mono));
   font-size: var(--kol-ui-label-text, var(--kol-ramp-size-l6));
   font-weight: var(--kol-ui-label-weight, 400);
@@ -42,7 +43,7 @@
 }
 
 .kol-table-cell-text {
-  padding: 12px 16px;
+  padding: var(--kol-table-pad-y, 8px) var(--kol-table-pad-x, 8px);
   font-family: var(--kol-type-text-font, var(--kol-font-family-mono));
   font-size: var(--kol-ui-label-text, var(--kol-ramp-size-l6));
   font-weight: var(--kol-ui-list-row-weight, 400);
@@ -58,7 +59,7 @@
 }
 
 .kol-table-cell-meta {
-  padding: 12px 16px;
+  padding: var(--kol-table-pad-y, 8px) var(--kol-table-pad-x, 8px);
   font-family: var(--kol-type-text-font, var(--kol-font-family-mono));
   font-size: 0.625rem;
   font-weight: 400;
@@ -92,28 +93,27 @@
 }
 
 .kol-table-wrapper.kol-table--simple { border: none; border-radius: 0; }
-.kol-table-wrapper.kol-table--simple .kol-table-thead { background: none; border-bottom: 1px solid var(--kol-ui-line); }
 .kol-table-wrapper.kol-table--simple .kol-table-row   { border-bottom: 1px solid var(--kol-ui-line); }
 .kol-table-wrapper.kol-table--simple:not(.kol-table--last-rule) tbody .kol-table-row:last-child { border-bottom: none; }
-.kol-table-wrapper.kol-table--compact .kol-table th,
-.kol-table-wrapper.kol-table--compact .kol-table td { padding: 0.5rem 0.75rem; }
+.kol-table-wrapper.kol-table--compact .kol-table th { height: 32px; }
+.kol-table-wrapper.kol-table--compact .kol-table td { padding: 4px 8px; }
 .kol-table-wrapper.kol-table--md:not(.kol-table--compact) :is(.kol-table-cell-title, .kol-table-cell-text) { font-size: var(--kol-ctl-text-md); line-height: var(--kol-ctl-text-lh-md); }
 .kol-files--md { --kol-ui-text: var(--kol-ctl-text-md); --kol-ui-text-lh: var(--kol-ctl-text-lh-md); }
 .kol-files--md .kol-tree-row-count--list { font-size: var(--kol-ramp-size-u6); line-height: var(--kol-ramp-line-height-u6); }
 
-.kol-table-wrapper.kol-table--simple .kol-table th,
-.kol-table-wrapper.kol-table--simple .kol-table td { border-right: none; }
-.kol-table-tfoot { border-top: 1px solid var(--kol-ui-line); }
+.kol-table { --kol-table-fill: color-mix(in srgb, var(--kol-surface-on-primary) 4%, transparent); }
+.kol-table-tfoot { border-top: 1px solid var(--kol-ui-line); background: var(--kol-table-fill); }
+.kol-table :is(tbody, tfoot) .kol-table-row:hover,
+.kol-table tbody .kol-table-row[data-selected] { background: var(--kol-table-fill); }
+.kol-table tbody .kol-table-row[data-selected]:hover { background: linear-gradient(var(--kol-table-fill), var(--kol-table-fill)), var(--kol-table-fill); }
+.kol-table-cell--right { text-align: right; }
+.kol-table-cell--right .kol-table-sort { flex-direction: row-reverse; vertical-align: top; }
+.kol-table-cell--tight { width: 32px; padding-block: 4px; padding-right: 0; line-height: 0; }
+.kol-table-cell--empty { height: 96px; text-align: center; vertical-align: middle; color: var(--kol-fg-meta); }
+.kol-table-caption { caption-side: bottom; padding-top: 16px; text-align: center; font-size: var(--kol-ui-label-text, var(--kol-ramp-size-l6)); line-height: var(--kol-ui-label-text-lh, var(--kol-ramp-line-height-l6)); color: var(--kol-fg-meta); }
+.kol-table :is(code, .kol-table-token) { padding-block: 0; }
 .kol-table-wrapper .kol-table-tfoot .kol-table-row { border-bottom: none; }
 .kol-table-tfoot .kol-table-cell-text { color: var(--kol-surface-on-primary); font-weight: var(--kol-ui-title-weight, 500); }
-
-.kol-table th,
-/* oq, not fg: alpha verticals brightened over the thead's fg-04 tint while
- * the (already-converted) horizontals stayed flat. The fourth seam of the
- * 2026-07-15 chess-audit finding 4; the first three were converted then. */
-.kol-table td { border-right: 1px solid var(--kol-ui-line); }
-.kol-table th:last-child,
-.kol-table td:last-child { border-right: none; }
 
 .kol-table a {
   color: var(--kol-link);
@@ -124,11 +124,6 @@
 
 .kol-table a:hover { color: var(--kol-link-hover); }
 
-@media (max-width: 768px) {
-  .kol-table-cell-title,
-  .kol-table-cell-text,
-  .kol-table-cell-meta { padding: 8px 12px; }
-}
 
 @media (max-width: 480px) {
   .kol-table-cell-title,

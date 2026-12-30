@@ -1,5 +1,19 @@
 # @kolkrabbi/kol-theme
 
+## 0.316.1: 2026-12-30
+
+- CHANGE OF LOOK: a table row's fill stays inside the table, in `simple` too, whose first and last cells have their 8 at the outer edges again.
+- CHANGE OF LOOK: the hover, footer and picked fills are one fill at half strength. Hover adds to a footer or a picked row.
+
+## 0.316.0: 2026-12-29
+
+- CHANGE OF LOOK: a table's cells have 8 round them, where they had 12 by 16. The head is 40 high. Text stands in the middle of its row, where it stood at the top.
+- CHANGE OF LOOK: no lines between a table's columns and no fill on its head. The `default` look is the box, now with a corner of 8; `simple` is the same table without the box.
+- CHANGE OF LOOK: a table's row lights under the pointer, and its footer has a fill.
+- A picked row (`data-selected`) has a fill. A caption can stand under the table. A column can end on the right edge.
+- A code chip in a table cell is no taller than the line, so wrapped lines are evenly spaced.
+- `compact` is a head of 32 and cells of 4 by 8.
+
 ## 0.315.1: 2026-12-29
 
 - An open dropdown looks as it does closed: no fill on a button with a chevron, or on Home's name, while its menu is open.

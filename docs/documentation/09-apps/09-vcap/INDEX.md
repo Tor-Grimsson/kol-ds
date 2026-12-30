@@ -1,15 +1,16 @@
 ---
-title: vcap page
+title: The vcap page
 type: index
 status: active
 created: 2026-12-29
 updated: 2026-12-29
-description: The site at vcap.kolkrabbi.io and the extension's options page
+description: The vcap site and the options page
 tags:
   - domain/compositions
+  - domain/app-shell
 related:
   - "[[../INDEX|Apps]]"
-  - "[[01-vcap|vcap app]]"
+  - "[[01-vcap|The vcap app]]"
   - "[[../08-pulse/INDEX|Pulse page]]"
 ---
 

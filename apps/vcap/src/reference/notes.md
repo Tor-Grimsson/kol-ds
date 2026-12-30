@@ -1,5 +1,0 @@
-- vcap needs `<all_urls>` content scripts so `window.vcap` is present in every page's console. no network access, no page data is transmitted.
-- starting a recording requires a user gesture (the hotkey). console calls to `vcap.start()` can't start tabCapture directly — chrome blocks that for security.
-- mp4 in-browser (h264) does not support alpha. transparent output is always webm; transcode to prores 4444 if you need a davinci-friendly alpha file.
-- `scale` above device dpr (supersampling via the chrome debugger api) is not in v0.1. retina gives you 2x for free.
-- built for chromium browsers. not compatible with firefox or safari.

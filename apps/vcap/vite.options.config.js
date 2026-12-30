@@ -13,7 +13,7 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: { '/fonts': at('../../public/fonts') },
-    dedupe: ['react', 'react-dom', '@kolkrabbi/kol-component', '@kolkrabbi/kol-framework', '@kolkrabbi/kol-icons', '@kolkrabbi/kol-shell', '@kolkrabbi/kol-theme'],
+    dedupe: ['react', 'react-dom', '@kolkrabbi/kol-component', '@kolkrabbi/kol-framework', '@kolkrabbi/kol-icons', '@kolkrabbi/kol-shell', '@kolkrabbi/kol-terminal', '@kolkrabbi/kol-theme'],
   },
   build: { outDir: './extension/options', emptyOutDir: true, rolldownOptions: { input: at('./options.html') } },
 })

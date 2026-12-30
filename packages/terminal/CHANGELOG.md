@@ -1,5 +1,9 @@
 # @kolkrabbi/kol-terminal
 
+## 0.11.1: 2026-12-29
+
+- FIX: `TerminalWindow` lights its line only when the keys came to it by Tab. A click no longer lights it; the head still says Ctrl+] leaves.
+
 ## 0.11.0: 2026-12-29
 
 - `TerminalRail` takes `variant="slide-in"`: at the right edge, 36rem wide, the screen's height, a line at its left only.
