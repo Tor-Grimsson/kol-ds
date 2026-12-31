@@ -27,7 +27,11 @@ KOL Figma pages follow `~/.claude/skills/kol-figma/PAGE-SETUP.md` (the kol-figma
 
 **Figma, his ruling 2026-12-09:** grab from fxr's Figma file `fxr--kol` (`uaSKxmR49yOgWg9c3fTwpi`), do not draw from scratch; correct against the code. Open from that session: empty Media states, the Folio landing, the variable and component sync since 12-05 (`session-log/2026-12-09-figma-media-folio-workshop.md`). LAW: dropping checks never drops a law; a brief holds only what was talked about.
 
-## Current state (2026-12-31, last: fxr's gaps, the chess gaps and the type lab)
+## Current state (2026-12-31, last: a stale lockfile failed three deploys)
+
+The ds-0185 deploys of kol-ds, kol-pulse and kol-vcap failed at install: `pnpm-lock.yaml` still held kol-theme `>=0.300.0` for `packages/terminal` while its `package.json` asks `>=0.319.0`. The lockfile is refreshed and passes a frozen check; it is not pushed. LAW: a floor bump in any package's `package.json` needs `pnpm install --lockfile-only` in the same change, Vercel installs frozen. The inbox holds `FigmaLibraryRebuildLostParts` and `LeftRailFileNameOverlapsCollapse`. Log: `session-log/2026-12-31-stale-lockfile-failed-three-deploys.md`.
+
+## Before that (2026-12-31: fxr's gaps, the chess gaps and the type lab)
 
 `plan-2026-12-31-what-fxr-draws-that-kol-lacks.md` (W1 to W15) is built and published: kol-theme 0.324.0, kol-icons 0.92.0, kol-component 0.493.0, kol-shell 0.199.0, kol-folio 0.26.1, kol-dashboards 0.35.0, kol-framework 0.100.0; kol-fxr is on them. `MediaGridHighlightAndHomeListRows` and `ChassisGapsFromChess` are closed; the inbox holds `FigmaLibraryRebuildLostParts` alone. Open: his ruling on the type lab's lost Tune and Ink switches, three looks in fxr, the Morfx label side. The full validate did not run. Log: `session-log/2026-12-31-fxr-gaps-chess-gaps-and-the-type-lab.md`.
 
@@ -42,10 +46,6 @@ Seven more tickets are built, published and answered: kol-icons 0.91.0, kol-them
 ## Before that (2026-12-31: 13 inbox tickets built and published)
 
 `plan-2026-12-31-fourteen-inbox-tickets.md` is built and on npm: kol-theme 0.319.0, kol-component 0.485.0, kol-shell 0.195.0, kol-folio 0.25.0, kol-terminal 0.12.0, kol-print 0.3.1. No app is on them yet; each sender's receipt names its bump and what to take out. Looks that change: `ChassisHome` starts as a list, `EditorRightRail` fills its tabs, a docked `Rail` draws its foot, fields are 16 on mobile. No validate ran. The inbox holds one ticket, `FigmaLibraryRebuildLostParts`, waiting on his word. kol-phrm, kol-sp3d and kol-v1dr have a lobby now. Log: `session-log/2026-12-31-fourteen-inbox-tickets-built-and-published.md`.
-
-## Before that (2026-12-31: the after-his-review plan built and closed, W7 included)
-
-`plan-2026-12-31-after-his-review.md` is built in kol-fxr and published: kol-icons 0.90.0 and kol-component 0.484.0 are on npm and in kol-fxr. W7 is closed: a colour's code whole beside a diamond, the type lab's Position on `RailPosition`, Clouds' Mouse on a fill in the Editor, Form and Tune in a fixed size LYR file. **A publish runs no checks now**: `prepublishOnly` left all 18 packages on his ruling; checks run when he asks, by name, never the full run. Left: the Figma audit on fxr's file and 10 unexplained instances on its Panels page. His: the Figma paste of six sections (plan 5.2), then 5.3, 6.1 and his Publish click. Filed to kol-fxr: `OwnUiStillInFxr` (count the UI fxr still writes itself). Inbox: `ChassisGapsFromPhrm`, `ControlSliderTrack`, `DropZone`, `FigmaLibraryRebuildLostParts`, `FolioShellForPages`. `_local/screenshots` next is 1216, `_local/tmp` next is 626, `_local/retired` next is 439. Log: `session-log/2026-12-31-after-his-review-built-and-four-left.md`.
 
 ## Repo standup (2026-06-15)
 
