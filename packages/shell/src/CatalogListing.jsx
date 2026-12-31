@@ -2,14 +2,15 @@ import { useEffect, useRef, useState } from 'react'
 import { ContentCard, FolderCard } from '@kolkrabbi/kol-component'
 import CatalogGrid from './CatalogGrid.jsx'
 
-/* taxonomy-ok: organism, the listing of a file browser with its selection, shared by CatalogHome and CatalogLibrary */
+/* taxonomy-ok: organism, the listing of a file browser with its selection, shared by ChassisHome and CatalogLibrary */
 /**
- * CatalogListing: A file browser's listing and its selection. moved out of CatalogHome as it was (kol-fxr plan 115 3.1:
+ * CatalogListing: A file browser's listing and its selection. moved out of ChassisHome as it was (kol-fxr plan 115 3.1:
  * the Library's files act like Home's): the `cards` on the grid (a `folder` card is a FolderCard) or the host's `list`,
  * a function of the verbs, or a node. A click selects, Cmd adds, Shift takes the range, a drag on the ground draws a
  * band; the host holds the selection (`selected`, a Set of ids, and `onSelect(next)`), and a new `scope` forgets the
  * range's start. A right-click on a file not selected selects it first. `draggable` files drag as `dragType`, onto a
- * folder card (`onDropFolder(ids, folderId)`); Delete and Backspace hand the selection to `onDelete(ids)`.
+ * folder card (`onDropFolder(ids, folderId)`); Delete and Backspace hand the selection to `onDelete(ids)`. A card's
+ * `media` is its cover in place of `thumb` and its `meta` its line of text, as ContentCard's.
  */
 export default function CatalogListing({
   view = 'grid', cards = [], cardProps = {}, list, gridClassName,
@@ -97,7 +98,7 @@ export default function CatalogListing({
     <div ref={boxRef} className="relative flex min-h-0 flex-1 flex-col [&_[data-file-card][data-selected]]:border-accent-primary [&_[data-file-card][data-selected]]:outline-1 [&_[data-file-card][data-selected]]:outline-accent-primary [&_[data-file-card][data-selected]]:outline-solid [&_[data-file-card][data-drop-over]]:border-accent-primary [&_[data-file-card][data-drop-over]]:bg-accent-tint [&_[data-file-row][data-selected]]:bg-accent-tint"
       onClick={onBoxClick} onPointerDown={onBoxDown} onDragStart={onBoxDragStart} onDragOver={onBoxDragOver} onDragLeave={() => setDropOver(null)} onDrop={onBoxDrop} data-file-box>
       {view === 'grid'
-        ? <CatalogGrid browser className={gridClassName}>{cards.map((f) => (f.folder ? <FolderCard key={f.id} folder={f} {...verbs} /> : <ContentCard key={f.id} file={f} fit="cover" selected={sel.has(f.id)} onSelect={(x, e) => pick(x.id, e)} {...verbs} />))}</CatalogGrid>
+        ? <CatalogGrid browser className={gridClassName}>{cards.map((f) => (f.folder ? <FolderCard key={f.id} folder={f} {...verbs} /> : <ContentCard key={f.id} file={f} media={f.media} meta={f.meta} fit="cover" selected={sel.has(f.id)} onSelect={(x, e) => pick(x.id, e)} {...verbs} />))}</CatalogGrid>
         : typeof list === 'function' ? list(verbs) : list}
       {band?.moved && <div aria-hidden className="pointer-events-none fixed z-30 border border-accent-primary bg-accent-tint" style={{ left: band.left, top: band.top, width: band.right - band.left, height: band.bottom - band.top }} data-select-band />}
     </div>

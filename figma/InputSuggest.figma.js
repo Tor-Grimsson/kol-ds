@@ -1,4 +1,4 @@
-// url=https://www.figma.com/design/pkH8n7uJB7rIZltD92GtFk/kol-ds-ui--library?node-id=51-18248
+// url=https://www.figma.com/design/pkH8n7uJB7rIZltD92GtFk/kol-ds-ui--library?node-id=739-25530
 // source=packages/component/src/molecules/InputSuggest.jsx
 // component=InputSuggest
 import figma from 'figma'

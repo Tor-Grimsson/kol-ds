@@ -1,6 +1,6 @@
 import { Suspense, lazy } from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
-import { MOVED, SECTIONS, hrefOf, laterIn, pagesIn } from './catalog.js'
+import { MOVED, SECTIONS, hrefOf, pagesIn, written } from './catalog.js'
 import ComponentPage from './ComponentPage.jsx'
 import EmptyPage from './EmptyPage.jsx'
 import Home from './Home.jsx'
@@ -24,7 +24,7 @@ const OWN = {
   ...each(Object.keys(THEME), ThemePage), ...each(Object.keys(TYPE), TypePage),
   ...each(Object.keys(PROGRAMS), CliPage),
 }
-const pageFor = (section, name) => (section.components ? ComponentPage : OWN[name] ?? (section.id === 'docs' ? EmptyPage : BlockPage))
+const pageFor = (section, name) => (section.components && written(name) ? ComponentPage : OWN[name] ?? (section.id === 'docs' ? EmptyPage : BlockPage))
 
 export default function App() {
   return (
@@ -33,7 +33,7 @@ export default function App() {
       <Route element={<Shell />}>
         <Route path="/" element={<Home />} />
         {SECTIONS.map((s) => <Route key={s.id} path={s.path} element={s.id === 'icons' ? <IconsPage /> : <SectionPage key={s.id} section={s} />} />)}
-        {SECTIONS.flatMap((s) => [...pagesIn(s), ...laterIn(s)].map(({ name }) => {
+        {SECTIONS.flatMap((s) => pagesIn(s).map(({ name }) => {
           const Page = pageFor(s, name)
           return <Route key={s.id + name} path={hrefOf(s, name)} element={<Page key={name} name={name} />} />
         }))}

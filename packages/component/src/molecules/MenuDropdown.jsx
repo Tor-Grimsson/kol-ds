@@ -20,17 +20,19 @@ function DropdownField({ size, tone, value, options = [], onChange, menu, ariaLa
   const look = LEGACY_VARIANTS[variant] ?? variant
   const outlined = look == null ? tone !== 'primary' : !['primary', 'grey', 'raised'].includes(look)
   const xs = false
-  const all = options.map((o) => (typeof o === 'string' ? { value: o, label: o } : o)).filter((o) => !o?.heading)
-  const opts = all.filter((o) => !o?.divider)
+  const all = options.map((o) => (typeof o === 'string' ? { value: o, label: o } : o))
+  const opts = all.filter((o) => !o?.divider && !o?.heading)
   const current = opts.find((o) => String(o.value) === String(value)) ?? (value != null && value !== '' && opts.length ? { label: value } : opts[0]) ?? { label: value }
   const close = () => { setOpen(false); ref.current?.focus({ preventScroll: true }) }
-  const groups = [[]]
+  const rows = []
   const held = opts.includes(current)
   for (const o of all) {
-    if (o.divider) { if (groups.at(-1).length) groups.push([]); continue }
+    if (o.divider) { if (rows.length && !rows.at(-1).divider) rows.push({ divider: true }); continue }
+    if (o.heading) { rows.push({ heading: o.heading }); continue }
     const on = o === current
-    groups.at(-1).push({ label: o.label, value: o.value, check: held ? on : undefined, highlighted: on })
+    rows.push({ label: o.label, value: o.value, mark: o.mark, check: held ? on : undefined, highlighted: on })
   }
+  if (rows.at(-1)?.divider) rows.pop()
   return (
     <>
       <button
@@ -57,7 +59,7 @@ function DropdownField({ size, tone, value, options = [], onChange, menu, ariaLa
         open={open}
         onClose={close}
         onSelect={(row) => onChange?.(typeof row.value === 'number' ? row.value : String(row.value))}
-        groups={groups}
+        items={rows}
         placement={/right/.test(align) ? 'bottom-end' : 'bottom-start'}
         aria-label={ariaLabel}
         minWidth={ref.current?.offsetWidth}
@@ -69,7 +71,7 @@ function DropdownField({ size, tone, value, options = [], onChange, menu, ariaLa
 /**
  * MenuDropdown: Pick one value from a list.
  *
- * @param {Array} [options=[]] `{ value, label, icon?, shortcut?, disabled? }`, a word or a number, or `{ heading }` and `{ divider: true }` to group them
+ * @param {Array} [options=[]] `{ value, label, icon?, mark?, shortcut?, disabled? }`, `mark` a small node right after the name, a word or a number, or `{ heading }` and `{ divider: true }` to group them
  * @param {*} [value] the picked value
  * @param {Function} [onChange] `(value)` when a row is picked
  * @param {'xs'|'sm'|'md'|'lg'} [size=xs] the trigger's height, and its list's rows and text
@@ -227,6 +229,7 @@ const DropdownOn = ({
       onPointerLeave: onOptionHover ? () => reportHover(null) : undefined,
       onClick: () => handleSelect(option),
       disabled: option.disabled,
+      mark: option.mark,
       check: multiple ? isActive : undefined,
       indicator: isActive && !multiple ? 'dot' : undefined,
       shortcut: isActive && !multiple ? undefined : option.shortcut,

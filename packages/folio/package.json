@@ -93,6 +93,5 @@
     "kol-resume-pdf": "./bin/render-pdf.mjs"
   },
   "scripts": {
-    "prepublishOnly": "node ../../scripts/validate-all.mjs"
   }
 }

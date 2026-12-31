@@ -33,7 +33,7 @@ const OUT_DOC = join(REPO, 'docs/operations/10-figma/15-sync-table.md')
 const argAt = process.argv.indexOf('--masters')
 const MASTERS = argAt > 0 ? resolve(process.argv[argAt + 1]) : join(REPO, 'figma/masters.json')
 const VERDICTS = join(REPO, 'figma/sync-verdicts.json')
-const CONSUMERS = ['fxr', 'website', 'atlas', 'hq', 'mirror', 'monitor', 'branding']
+const CONSUMERS = ['fxr', 'website', 'atlas', 'hq', 'monitor', 'branding']
 const VERDICT_WORDS = ['keep', 'merge', 'retire', 'no-drawing']
 
 const rel = (f) => relative(REPO, f)

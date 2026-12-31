@@ -21,6 +21,7 @@ const HANDLE = { sm: 12, lg: 16 }
  * @param {1|2}                                 [knobs=1]                  `simple`: two handles, `value` as `[low, high]`; the part between them drags both
  * @param {'sm'|'lg'}                           [size='sm']                the handle: 12 or 16, with a ring of the ground around it
  * @param {number[]}                            [stops]                    one knob only: values marked on the track
+ * @param {number}                              [fillFrom]                 `simple` with one knob: the value the fill starts at, 0 on a track that crosses 0; unset, the low end
  * @param {number}                              [defaultValue]             where an Alt-click puts it back; unset, `min`
  * @param {boolean}                             [disabled=false]           cannot be moved
  * @param {'horizontal'|'vertical'}             [direction='horizontal']   `vertical` stands it upright
@@ -45,7 +46,7 @@ export default function ControlSlider({ variant: asked = 'simple', knobs, size =
     return <SliderPanel value={value} onChange={onChange} min={min} max={max} step={step} label={label} direction={direction} height={length} onHold={onHold} />
   }
   if (variant === 'fader') {
-    const { stops, playhead, onPlayheadChange, onDragState, style, id, ...rest } = props
+    const { stops, fillFrom, playhead, onPlayheadChange, onDragState, style, id, ...rest } = props
     return <ControlSliderGroup variant="fader" size={size} direction={direction} length={length} {...rest} />
   }
   const sized = `${size === 'lg' ? 'control-slider--lg ' : ''}${props.className ?? ''}`
@@ -56,7 +57,7 @@ ControlSlider.kolControl = 'slider'
 const at = (v, min, max) => (max > min ? Math.min(1, Math.max(0, (v - min) / (max - min))) : 0)
 const box = (className) => `control-slider flex min-w-0 shadow-none ${className}`.trim()
 
-function Single({ value = 0, onChange, min = 0, max = 100, step = 1, stops, defaultValue, disabled = false, scrub, vertical, length, onDragState, style, id, className = '', 'aria-label': ariaLabel, 'aria-describedby': describedBy }) {
+function Single({ value = 0, onChange, min = 0, max = 100, step = 1, stops, fillFrom, defaultValue, disabled = false, scrub, vertical, length, onDragState, style, id, className = '', 'aria-label': ariaLabel, 'aria-describedby': describedBy }) {
   const rangeRef = useRef(null)
   const touch = useRef(null)
   const [drag, setDrag] = useState(null)
@@ -120,6 +121,8 @@ function Single({ value = 0, onChange, min = 0, max = 100, step = 1, stops, defa
     onChange(defaultValue ?? min)
   }
 
+  const now = at(value, min, max)
+  const from = fillFrom == null ? 0 : at(fillFrom, min, max)
   const long = vertical ? length ?? 96 : length
   const input = (
     <input
@@ -135,7 +138,7 @@ function Single({ value = 0, onChange, min = 0, max = 100, step = 1, stops, defa
       aria-label={ariaLabel}
       aria-describedby={describedBy}
       className={`${scrub ? 'kol-playback-scrub' : 'slider-black cursor-pointer disabled:cursor-default'} disabled:opacity-50 ${vertical ? '-rotate-90 flex-none' : long ? 'flex-none' : 'flex-1 w-full min-w-0'}`}
-      style={{ '--p': `${at(value, min, max) * 100}%`, ...(long && { width: long, ...(vertical && { touchAction: 'pan-x' }) }) }}
+      style={{ '--p': `${Math.max(now, from) * 100}%`, ...(fillFrom != null && { '--p0': `${Math.min(now, from) * 100}%` }), ...(long && { width: long, ...(vertical && { touchAction: 'pan-x' }) }) }}
     />
   )
   if (vertical) return <div className={`inline-flex w-6 items-center justify-center ${className}`.trim()} style={{ height: long, ...style }} onClick={onReset}>{input}</div>

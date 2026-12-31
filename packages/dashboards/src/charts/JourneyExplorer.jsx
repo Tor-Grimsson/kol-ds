@@ -2,8 +2,10 @@ import { useState } from 'react'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import { ButtonBase, MenuDropdown, Input } from '@kolkrabbi/kol-component'
 import { formatCount } from '../shared/formatSeries.js'
+import useChartEntry from '../shared/useChartEntry.js'
 
-export default function JourneyExplorer({ journeys: raw = [], loading }) {
+export default function JourneyExplorer({ journeys: raw = [], loading, play = false, hidden = false }) {
+  const entry = useChartEntry(play, hidden)
   const [mode, setMode] = useState('start')
   const [q, setQ] = useState('')
   const [path, setPath] = useState([])
@@ -22,7 +24,7 @@ export default function JourneyExplorer({ journeys: raw = [], loading }) {
   const cols = [0, 1, 2]
   const titles = mode === 'start' ? ['Starting point', '1 step after', '2 steps after'] : ['End point', '1 step before', '2 steps before']
   return (
-    <div className="pt-4">
+    <div className={`pt-4 ${entry.uncover}`.trim()} {...entry.attr}>
       <h3 className="kol-helper-14 text-fg-96 pb-4">Explore user journeys</h3>
       <div className="grid gap-4" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(176px, 100%), 1fr))' }}>
         {cols.map((n) => {

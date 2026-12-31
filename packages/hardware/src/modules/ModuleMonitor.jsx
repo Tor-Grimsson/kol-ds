@@ -1,4 +1,4 @@
-import { Divider } from '@kolkrabbi/kol-component'
+import { Divider, Output } from '@kolkrabbi/kol-component'
 import FlipToggle from '../switches/FlipToggle.jsx'
 import JackSocket from '../indicators/JackSocket.jsx'
 import LabeledJack from '../indicators/LabeledJack.jsx'
@@ -14,11 +14,14 @@ function Scope({ jack, id, canvasRef, overlay, onOverlayChange, bipolar, onBipol
         <LabeledJack jackComponent={jack} type="out" port="a" moduleId={id} signalRef={outARef} label="a" labelPosition="left" />
         <LabeledJack jackComponent={jack} type="out" port="b" moduleId={id} signalRef={outBRef} label="b" labelPosition="left" />
       </div>
-      <canvas
-        ref={canvasRef}
+      <Output
+        canvasRef={canvasRef}
         width={200}
         height={80}
-        style={{ flex: 1, minWidth: 0, height: '100%', borderRadius: 2, border: 'var(--kol-hw-line) solid var(--kol-fg-08)' }}
+        aspect={null}
+        ground="none"
+        radius={0}
+        style={{ flex: 1, minWidth: 0, height: '100%', overflow: 'hidden', borderRadius: 2, border: 'var(--kol-hw-line) solid var(--kol-fg-08)' }}
       />
       <div style={{ display: 'flex', flexDirection: 'column', gap: 8, alignItems: 'center' }}>
         <Jack type="in" port="pen" moduleId={id} active={penConnected} signalRef={penRef} />
@@ -57,14 +60,18 @@ function Monitor({ jack, id, canvasRef, overlay, onOverlayChange, aConnected, in
       gap: 4,
     }}>
 
-      <canvas
-        data-monitor-canvas
-        ref={canvasRef}
+      <Output
+        canvasRef={canvasRef}
+        canvasAttrs={{ 'data-monitor-canvas': '' }}
         width={160}
         height={100}
+        aspect={null}
+        ground="none"
+        radius={0}
         style={{
           flex: 1,
           width: '100%',
+          overflow: 'hidden',
           borderRadius: 2,
           border: 'var(--kol-hw-line) solid var(--kol-fg-08)',
         }}

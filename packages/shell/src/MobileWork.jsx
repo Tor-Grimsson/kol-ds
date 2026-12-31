@@ -39,7 +39,7 @@ function Tabs({ label, options, value, onChange }) {
 }
 
 /**
- * MobileWork: A screen on mobile where one thing is made: a picture, a patch, a rack. The picture fills the whole screen behind the controls. It starts below
+ * MobileWork: A mobile screen where one thing is made. A picture, a patch or a rack. The picture fills the whole screen behind the controls. It starts below
  * the top row and goes behind it when it is moved or made bigger; then the status bar's blur is drawn and the name gets the buttons' fill. The controls
  * stand in a rail at the foot, or as `tools` in a bar.
  *

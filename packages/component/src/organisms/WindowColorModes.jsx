@@ -1,11 +1,12 @@
 import { useMemo, useRef, useState } from 'react'
-import { IconLoader } from '@kolkrabbi/kol-icons'
 import Button from '../atoms/Button.jsx'
 import Toggle from '../atoms/Toggle.jsx'
 import Input from '../atoms/Input.jsx'
 import ColorInputRow from '../molecules/ColorInputRow.jsx'
 import MenuDropdown from '../molecules/MenuDropdown.jsx'
 import LabeledControl from '../molecules/LabeledControl.jsx'
+import PaletteSpecimen from '../molecules/PaletteSpecimen.jsx'
+import { LabeledControlSection } from './SettingsPanel.jsx'
 import PickerFill from './PickerFill.jsx'
 import WindowFrame from './WindowFrame.jsx'
 
@@ -16,55 +17,6 @@ const fresh = ({ randomSeed, oklchToHex, generatePalette, mulberry32 }) => {
   const seed = randomSeed()
   const base = oklchToHex(0.62, 0.14, Math.random() * 360)
   return { seed, base, relation: 'analogous', items: generatePalette(mulberry32(seed), { base, relation: 'analogous', count: 5 }).map((hex) => ({ hex, locked: false })) }
-}
-
-function Section({ title, note, children }) {
-  return (
-    <section className="mb-5 flex flex-col gap-4 border-b border-ui-line pb-6 last:mb-0 last:border-b-0 last:pb-0" data-group={title}>
-      <header className="flex items-baseline justify-between gap-4">
-        <h3 className="kol-ui-section text-surface-on-primary">{title}</h3>
-        {note && <span className="kol-ui-help text-oq-64">{note}</span>}
-      </header>
-      {children}
-    </section>
-  )
-}
-
-function Preview({ colors, roles, rolesOf, contrast }) {
-  return (
-    <div className="flex flex-col" data-preview-column>
-      <header className="flex items-baseline justify-between pb-4">
-        <h3 className="kol-ui-section text-surface-on-primary">Preview</h3>
-        <span className="kol-ui-help text-oq-64">●  Live</span>
-      </header>
-      <div className="flex aspect-square w-full flex-col justify-between overflow-hidden rounded-[var(--kol-radius-4)] p-5" style={{ background: roles.bg }} data-palette-preview>
-        <div className="flex flex-col gap-2">
-          <span className="text-4xl leading-none" style={{ color: roles.fg }}>Aa</span>
-          <span className="h-1 w-3/4 rounded-full" style={{ background: roles.dim }} />
-          <span className="h-1 w-1/2 rounded-full" style={{ background: roles.dim }} />
-        </div>
-        <div className="flex items-end justify-between">
-          <span className="h-6 w-20 rounded-[var(--kol-radius-4)]" style={{ background: roles.accent }} />
-          <span className="size-6 rounded-full" style={{ background: roles.warm }} />
-        </div>
-      </div>
-      <div className="mt-3 flex h-6.5 overflow-hidden rounded-[var(--kol-radius-4)]" role="img" aria-label="Palette">
-        {colors.map((c, i) => <span key={i} className="flex-1" style={{ background: c }} />)}
-      </div>
-      <div className="flex flex-col gap-1.5 border-b border-ui-line pt-3 pb-5">
-        {colors.map((c, i) => (
-          <div key={i} className="flex justify-between gap-2">
-            <span className="kol-ui-help truncate text-oq-64">{rolesOf(c) || `Color ${i + 1}`}</span>
-            <span className="kol-ui-meta text-oq-64">{c.toUpperCase()}</span>
-          </div>
-        ))}
-      </div>
-      {contrast(roles.bg, roles.fg) < 4.5 && (
-        <span className="kol-ui-help inline-flex items-center gap-1 pt-4 text-oq-64"><IconLoader name="info" size={12} />Ink on background is under 4.5:1</span>
-      )}
-      <p className="kol-ui-help pt-4 text-oq-64">Updates as you adjust settings.</p>
-    </div>
-  )
 }
 
 export default function WindowColorModes({ onClose, engine, picker: Picker = PickerFill }) {
@@ -141,7 +93,11 @@ export default function WindowColorModes({ onClose, engine, picker: Picker = Pic
       steps={steps}
       step={step}
       onStep={setStep}
-      aside={<Preview colors={colors} roles={roles} rolesOf={rolesOf} contrast={contrast} />}
+      output={{
+        title: 'Preview', live: true, children: <PaletteSpecimen roles={roles} />, colors,
+        rows: colors.map((c, i) => ({ key: i, label: rolesOf(c) || `Color ${i + 1}`, value: c.toUpperCase() })),
+        notes: [contrast(roles.bg, roles.fg) < 4.5 && { icon: 'info', text: 'Ink on background is under 4.5:1' }, 'Updates as you adjust settings.'],
+      }}
       footer={(
         <>
           <Button onClick={reset}>Reset</Button>
@@ -154,7 +110,7 @@ export default function WindowColorModes({ onClose, engine, picker: Picker = Pic
       )}
     >
       {step === 'base' && (
-        <Section title="Base" note="One color makes the palette">
+        <LabeledControlSection variant="window" label="Base" end="One color makes the palette">
           <div className="grid grid-cols-2 gap-x-3 gap-y-2">
             <LabeledControl label="Base">
               <ColorInputRow joined picker={Picker} label="Base" value={base} onChange={changeBase} lit={picking?.at === 'base'} onSwatch={(e) => setPicking({ at: 'base', el: e.currentTarget })} />
@@ -166,10 +122,10 @@ export default function WindowColorModes({ onClose, engine, picker: Picker = Pic
               <MenuDropdown ariaLabel="Relationship" value={relation} options={RELATIONS.map((r) => ({ value: r.id, label: r.label }))} onChange={changeRelation} className="w-full" />
             </LabeledControl>
           </div>
-        </Section>
+        </LabeledControlSection>
       )}
       {step === 'colors' && (
-        <Section title="Colors" note="Lock keeps a color on Roll">
+        <LabeledControlSection variant="window" label="Colors" end="Lock keeps a color on Roll">
           <div className="flex flex-col gap-1" data-color-rows={items.length}>
             {items.map((x, i) => (
               <div key={i} className="flex items-center gap-2">
@@ -184,17 +140,17 @@ export default function WindowColorModes({ onClose, engine, picker: Picker = Pic
               </div>
             ))}
           </div>
-        </Section>
+        </LabeledControlSection>
       )}
       {step === 'palettes' && (
-        <Section title="Palettes" note="Saved in your library">
+        <LabeledControlSection variant="window" label="Palettes" end="Saved in your library">
           <div className="grid grid-cols-2 gap-x-3 gap-y-2">
             <LabeledControl label="Load">
               <MenuDropdown ariaLabel="Load palette" value="" options={[{ value: '', label: 'Load palette…' }, ...saved.map((p) => ({ value: p.id, label: p.name }))]} onChange={(v) => v && load(v)} className="w-full" />
             </LabeledControl>
             <Button className="self-end" onClick={() => addItem('palette', { name: palette.name, colors })}>Save</Button>
           </div>
-        </Section>
+        </LabeledControlSection>
       )}
       <Picker variant="panel" anchor={picking?.el} open={!!picking} onClose={() => setPicking(null)} color={pickValue?.toUpperCase()} onChange={onPick} />
     </WindowFrame>

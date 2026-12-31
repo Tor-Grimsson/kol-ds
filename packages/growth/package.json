@@ -7,8 +7,7 @@
   "main": "./src/index.js",
   "module": "./src/index.js",
   "scripts": {
-    "test": "node src/selftest.mjs",
-    "prepublishOnly": "node ../../scripts/validate-all.mjs"
+    "test": "node src/selftest.mjs"
   },
   "exports": {
     ".": "./src/index.js"

@@ -20,16 +20,16 @@ related:
 
 | Family | Components | Pictured | Belongs |
 |---|---|---|---|
-| [[01-core\|Core]] | 190 | 166 | The basics every family uses: buttons, fields, menus, rails, windows, layout. A part two families share is Core. |
-| [[02-editor\|Editor]] | 96 | 56 | kol-fxr's canvas editor: tools, layers, inspector, overlays, export. |
+| [[01-core\|Core]] | 189 | 164 | The basics every family uses: buttons, fields, menus, rails, windows, layout. A part two families share is Core. |
+| [[02-editor\|Editor]] | 96 | 54 | kol-fxr's canvas editor: tools, layers, inspector, overlays, export. |
 | [[03-type-lab\|Type lab]] | 10 | 5 | Font tools: glyph and kerning views, specimens drawn in a tool, the type tester. |
-| [[04-media\|Media]] | 14 | 14 | Pictures and video: viewers, galleries, the media window and library. |
+| [[04-media\|Media]] | 15 | 14 | Pictures and video: viewers, galleries, the media window and library. |
 | [[05-timeline\|Timeline]] | 6 | 6 | Time-based parts: curves, keyframes, scrubbers, function plots, selection measures. |
 | [[06-dashboard\|Dashboard]] | 28 | 28 | Metrics only: charts, live cards, legends (kol-dashboards). |
 | [[07-workbox\|Workbox]] | 3 | 3 | Tasks, planning and the overview of them: kanban, task and project cards, calendars. |
 | [[08-reader\|Reader]] | 2 | 1 | Folio's reading and writing parts (kol-folio). |
-| [[09-website\|Website]] | 13 | 13 | A public site: navbar, footers, Section parts, content cards. |
-| [[10-docs\|Docs]] | 19 | 15 | Documentation: the docs shell, search, the workshop's exhibit parts. |
+| [[09-website\|Website]] | 12 | 12 | A public site: navbar, footers, Section parts, content cards. |
+| [[10-docs\|Docs]] | 18 | 14 | Documentation: the docs shell, search, the workshop's exhibit parts. |
 | [[11-hardware\|Hardware]] | 79 | 74 | Hardware panels and instruments (kol-hardware). |
 
 Regenerate with `pnpm extract:families`. The pictures were taken on the old showcase, retired 2026-12-28; nothing retakes them.

@@ -121,6 +121,7 @@ A component's ground or line names a role. The skin sets the value in `packages/
 | `--kol-ui-field-hover` | `bg-ui-field-hover` | its hover |
 | `--kol-ui-field-strong` | `bg-ui-field-strong` | a stronger fill, or the picked cell in a track |
 | `--kol-ui-field-deep` | `bg-ui-field-deep` | a strong fill's own hover or press |
+| `--kol-row-fill` | none | a row's hover, its stripe and its grey picked state: 4% of the ink over whatever ground the row is on, never mixed over `--kol-ui-base`. Table, the file list, tree rows, nav rows and the Files browser use it. A row state is a wash of the ink, not a surface (2026-12-30) |
 | `--kol-ui-card` | none | a dashboard card's ground, set by kolbox: the ink over `--kol-surface-tertiary`, 2% in light and 4% in dark; a theme without it draws `--kol-surface-secondary` |
 | `--kol-ui-line` | `border-ui-line` | a divider or a part's edge |
 | `--kol-ui-line-strong` | `border-ui-line-strong` | an edge on hover or focus |
@@ -145,7 +146,7 @@ One set for every Style and mode, set once on `:root` in `packages/theme/kol-col
 
 `--kol-status-danger` reads `--ui-error`.
 
-`--kol-status-starred` is a starred item's star (`Toggle color="starred"`, the stars of `FileTable`, `FolderCard`, `ContentCard` and `MobileFileRow`): `#B57614` (`--kol-base-kolbox-yellow-618`) in light, `#FABD2F` (`--kol-base-kolbox-yellow-832`) in dark, in every theme. It is a meaning, not an accent (ticket StarredColourRole).
+`--kol-status-starred` is a starred item's star (`Toggle color="starred"`, the stars of `FilesList`, `FolderCard`, `ContentCard` and `MobileFileRow`): `#B57614` (`--kol-base-kolbox-yellow-618`) in light, `#FABD2F` (`--kol-base-kolbox-yellow-832`) in dark, in every theme. It is a meaning, not an accent (ticket StarredColourRole).
 
 ## Known gap
 

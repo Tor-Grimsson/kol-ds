@@ -12,7 +12,8 @@ const glyph = (name, fallback) => {
   const swap = instance.getInstanceSwap(name)
   return (swap && typeof swap.codeConnectId === 'function' && swap.codeConnectId()) || fallback
 }
-// The look is a variable mode on the instance, which Code Connect cannot read: set `variant` by hand.
+// The other looks are a variable mode on the instance, which Code Connect cannot read: set `variant` by hand.
+const bare = instance.getEnum('bare', { "false": '', "true": ' variant="bare"' })
 const size = instance.getEnum('size', { "xs": '', "sm": ' size="sm"', "md": ' size="md"', "lg": ' size="lg"' })
 const on = (flag, text) => (instance.getBoolean(flag) ? text : '')
 const icon = on('iconLeft', ` iconLeft="${glyph('iconLeft glyph', 'search')}"`)
@@ -24,7 +25,7 @@ const right = instance.getBoolean('show slotRight') ? figma.code` slotRight={<>$
 const rest = on('shortcut', ' shortcut="⌘K"') + on('stepper', ' stepper onCommit={commit}') + on('onClear', ' onClear={clear}') + on('error', ' error={error}')
 
 export default {
-  example: figma.code`<Input${size}${icon}${prefix}${left} value={value} onChange={setValue}${unit}${suffix}${right}${rest} />`,
+  example: figma.code`<Input${bare}${size}${icon}${prefix}${left} value={value} onChange={setValue}${unit}${suffix}${right}${rest} />`,
   imports: ["import { Input } from \"@kolkrabbi/kol-component\""],
   id: 'Input',
 }

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { AppClassic, CatalogPage, StudioCreate, StudioCreateAction, StudioDetail } from '@kolkrabbi/kol-shell'
-import { Button, CanvasStudio, GrowthLineStage, downloadBlob, useMobile } from '@kolkrabbi/kol-component'
+import { Button, CanvasStudio, LoaderGrowth, downloadBlob, useMobile } from '@kolkrabbi/kol-component'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import logomark from '@kolkrabbi/kol-identity/svg/kolkrabbi/kolkrabbi-logomark.svg?url'
 import { createFixtureClient } from 'media-fixture'
@@ -174,7 +174,7 @@ export default function App() {
     filterGroups: [{ label: 'Kind', key: 'kind', values: ['draft', 'final'], exclusive: true }],
     action: { label: 'New', onClick: () => navigate('/create') },
     signedOut: !signedIn,
-    stage: <GrowthLineStage intro shape="M50 0L93.3 25V75L50 100L6.7 75V25Z" className="text-fg-48" />,
+    stage: <LoaderGrowth intro shape="M50 0L93.3 25V75L50 100L6.7 75V25Z" className="text-fg-48" />,
     chromes: CHROMES.map((c) => ({ icon: c.icon, label: c.label, onPress: () => navigate(c.path) })),
     ...(quickLinks && { touch: { label: 'Select chrome', doors: CHROMES.map((c) => ({ icon: c.icon, label: c.label, onPress: () => navigate(c.path) })) } }),
   }

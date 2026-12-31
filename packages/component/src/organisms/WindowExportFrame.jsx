@@ -4,6 +4,7 @@ import Input from '../atoms/Input.jsx'
 import LabeledControl from '../molecules/LabeledControl.jsx'
 import TabsRow from '../molecules/TabsRow.jsx'
 import { downloadBlob } from '../hooks/svgExport.js'
+import { LabeledControlSection } from './SettingsPanel.jsx'
 import WindowFrame from './WindowFrame.jsx'
 
 const safeName = (t) => String(t ?? '').replace(/[\\/:*?"<>|]+/g, '-').replace(/\s+/g, ' ').trim().slice(0, 80) || 'Untitled'
@@ -46,22 +47,7 @@ export default function WindowExportFrame({ form, name: formName, frame, tweaks,
         {nameField}
         <Button variant="accent" iconLeft="download" className="w-full" disabled={!svg || busy} onClick={run}>Export</Button>
       </>}
-      aside={(
-        <div className="flex flex-col" data-preview-column>
-          <header className="flex items-baseline justify-between pb-4">
-            <h3 className="kol-ui-section text-surface-on-primary">Preview</h3>
-          </header>
-          <div className="flex aspect-square w-full items-center justify-center overflow-hidden rounded-[var(--kol-radius-4)] bg-[repeating-conic-gradient(var(--kol-ui-line)_0_25%,var(--kol-ui-field)_0_50%)] bg-size-[8px_8px] p-4" data-export-preview>
-            {preview
-              ? <img src={preview} alt={`Preview of ${name}`} className="max-h-full max-w-full object-contain" />
-              : <span className="kol-ui-help text-oq-64">Nothing to export yet.</span>}
-          </div>
-          <div className="flex justify-between pt-3 pb-5">
-            <span className="kol-ui-help text-oq-64">1 file</span>
-            <span className="kol-ui-meta font-[family-name:var(--kol-type-text-font,var(--kol-font-family-mono))] text-oq-64" data-export-size>{W} × {H} px</span>
-          </div>
-        </div>
-      )}
+      output={{ title: 'Preview', ground: 'checker', inset: true, src: preview, alt: `Preview of ${name}`, empty: 'Nothing to export yet.', caption: '1 file', size: <span data-export-size>{W} × {H} px</span> }}
       footer={(
         <>
           <Button onClick={() => setO({ ...frame.FRAME_START, format: 'svg' })}>Reset</Button>
@@ -73,11 +59,10 @@ export default function WindowExportFrame({ form, name: formName, frame, tweaks,
       <div className="-mx-4 -mt-2 flex flex-col [&>section:first-child]:before:hidden">
         {tweaks?.({ spec: frame.FRAME_SPEC, values: o, onChange: (k, v) => setO((x) => ({ ...x, [k]: k === 'fit' ? +v : v })) })}
       </div>
-      <section className="mt-5 flex flex-col gap-4" data-group="Format">
-        <h3 className="kol-ui-section text-surface-on-primary">Format</h3>
+      <LabeledControlSection variant="window" label="Format" className="mt-5">
         {formatField}
         {nameField}
-      </section>
+      </LabeledControlSection>
     </WindowFrame>
   )
 }

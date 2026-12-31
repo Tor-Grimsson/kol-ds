@@ -6,13 +6,13 @@ created: 2026-12-26
 updated: 2026-12-27
 description: Its frame, Home and working screens
 sources:
-  - packages/shell/src/CatalogHome.jsx
+  - packages/shell/src/ChassisHome.jsx
   - packages/shell/src/PhoneNav.jsx
   - packages/shell/src/OutputFrame.jsx
   - packages/component/src/organisms/RailFile.jsx
   - packages/component/src/organisms/RailModules.jsx
   - packages/component/src/organisms/RailRack.jsx
-  - packages/component/src/utilities/EditorShell.jsx
+  - packages/component/src/utilities/ChassisEditor.jsx
 tags:
   - domain/compositions
   - domain/app-shell
@@ -70,9 +70,9 @@ The modules and their registry, the routing, the render loop, the presets and sa
 
 ## Parts
 
-The frame: `RailSwitcher`, `HomeRail`, `CatalogHome`, `CatalogFrame`, `BrowserTopBar`, `PhoneNav`, `CommandOverlay`, `HubSettingsRail frame="window"`, `WindowSignIn`, `RailFile`, `MediaLibrary`.
+The frame: `RailSwitcher`, `HomeRail`, `ChassisHome`, `CatalogFrame`, `BrowserTopBar`, `PhoneNav`, `CommandOverlay`, `HubSettingsRail frame="window"`, `WindowSignIn`, `RailFile`, `MediaLibrary`.
 
-The working screens: `EditorShell docked`, `RailModules`, `RailRack`, `ToolRail`, and kol-hardware's module faces and controls.
+The working screens: `ChassisEditor docked`, `RailModules`, `RailRack`, `ToolRail`, and kol-hardware's module faces and controls.
 
 The output and the open field: `OutputFrame` (kol-shell, moves and resizes), `ModuleFrame variant="outline"`, `ModuleBody` and `ModuleUnit` (kol-hardware). The rails take their sections as children: [[../../03-components/01-inventory|inventory]].
 

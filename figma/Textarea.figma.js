@@ -1,4 +1,4 @@
-// url=https://www.figma.com/design/pkH8n7uJB7rIZltD92GtFk/kol-ds-ui--library?node-id=26-2064
+// url=https://www.figma.com/design/pkH8n7uJB7rIZltD92GtFk/kol-ds-ui--library?node-id=738-5839
 // source=packages/component/src/atoms/Textarea.jsx
 // component=Textarea
 import figma from 'figma'

@@ -1,4 +1,4 @@
-// url=https://www.figma.com/design/pkH8n7uJB7rIZltD92GtFk/kol-ds-ui--library?node-id=51-17109
+// url=https://www.figma.com/design/pkH8n7uJB7rIZltD92GtFk/kol-ds-ui--library?node-id=739-25526
 // source=packages/component/src/molecules/FolderCount.jsx
 // component=FolderCount
 import figma from 'figma'

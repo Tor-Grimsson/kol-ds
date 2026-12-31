@@ -1,4 +1,4 @@
-// url=https://www.figma.com/design/pkH8n7uJB7rIZltD92GtFk/kol-ds-ui--library?node-id=625-71061
+// url=https://www.figma.com/design/pkH8n7uJB7rIZltD92GtFk/kol-ds-ui--library?node-id=740-42691
 // source=packages/framework/src/PageHero.jsx
 // component=PageHero
 import figma from 'figma'

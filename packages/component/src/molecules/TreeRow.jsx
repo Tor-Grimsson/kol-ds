@@ -9,7 +9,8 @@ import IconGlyph from '../utilities/IconGlyph.jsx'
  *
  * @param {ReactNode}           label             the name
  * @param {string|ReactNode}    [icon]            an icon before the name, by name or your own at 16
- * @param {'xs'|'sm'|'md'|'lg'} [size='xs']       24, 28, 32 or 40 high; a row with an arrow and no size is 32
+ * @param {'xs'|'sm'|'md'|'lg'|'xl'} [size='xs']  24, 28, 32, 40 or 48 high; a row with an arrow and no size is 32. 48 is a row of
+ *                                                a list of files, its name 12 after its icon
  * @param {ReactNode}           [count]           a number at the right
  * @param {boolean}             [active=false]    the row you are on
  * @param {boolean}             [expanded]        set, the row has children and an arrow; true when they show
@@ -30,6 +31,7 @@ export const TREE_ROW = {
   sm: { h: 'h-7', icon: 16, gap: 'gap-2', lead: 'var(--kol-spacing-2)' },
   md: { h: 'h-8', icon: 16, gap: 'gap-2', lead: 'var(--kol-spacing-2)' },
   lg: { h: 'h-10', icon: 20, gap: 'gap-3', lead: 'var(--kol-spacing-3)' },
+  xl: { h: 'h-12', icon: 16, gap: 'gap-3', lead: 'var(--kol-spacing-3)' },
 }
 
 const OUT = 'ml-[calc(var(--kol-rail-row-out,0px)*-1)] w-[calc(100%+var(--kol-rail-row-out,0px)+var(--kol-rail-row-out-end,0px))]'

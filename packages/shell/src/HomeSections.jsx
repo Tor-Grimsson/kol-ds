@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { Badge, Button, ButtonBase, Menu, MobileFileRow, Text } from '@kolkrabbi/kol-component'
+import { Badge, Button, ButtonBase, Menu, MobileFileRow, Output, Text } from '@kolkrabbi/kol-component'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import MobileFileList from './MobileFileList.jsx'
 import { PhoneRow } from './PhonePage.jsx'
@@ -30,9 +30,9 @@ function PhoneHomeSection({ s }) {
         <div className="flex flex-col px-(--kol-phone-margin)">
           {s.cards.map((c) => (
             <PhoneRow key={c.id} title={c.name} sub={c.sub} onClick={c.onClick} lead={(c.src || c.icon) && (
-              <span className="flex size-11 items-center justify-center overflow-hidden rounded-(--kol-radius-8) bg-ui-field text-oq-64">
-                {c.src ? <img alt="" src={c.src} className="size-full object-cover" /> : <IconLoader name={c.icon} size={20} />}
-              </span>
+              <Output src={c.src} fit="cover" ground="field" radius={8} className="size-11">
+                {c.src ? null : <IconLoader name={c.icon} size={20} className="text-oq-64" />}
+              </Output>
             )} />
           ))}
         </div>
@@ -64,9 +64,9 @@ function DeskHomeSection({ s }) {
         <div className="grid grid-cols-2 gap-4 desk:grid-cols-3">
           {s.cards.map((c) => (
             <ButtonBase key={c.id} hover={false} onClick={c.onClick} className="flex min-w-0 flex-col gap-2 text-left">
-              <span className="flex aspect-video w-full items-center justify-center overflow-hidden rounded-(--kol-radius-4) bg-ui-field text-oq-48">
-                {c.src ? <img alt="" src={c.src} className="size-full object-cover" /> : c.icon && <IconLoader name={c.icon} size={24} />}
-              </span>
+              <Output src={c.src} fit="cover" aspect="16 / 9" ground="field" className="w-full">
+                {c.src ? null : c.icon && <IconLoader name={c.icon} size={24} className="text-oq-48" />}
+              </Output>
               <Text variant="row" ink="emphasis" className="w-full truncate">{c.name}</Text>
               {c.sub && <Text variant="meta" ink="body" className="w-full truncate">{c.sub}</Text>}
             </ButtonBase>
@@ -85,7 +85,7 @@ function DeskHomeSection({ s }) {
 }
 
 /**
- * HomeSections: The named runs a Home draws above Recents. The host passes them once and both Homes draw them: CatalogHome
+ * HomeSections: The named runs a Home draws above Recents. The host passes them once and both Homes draw them: ChassisHome
  * stacked in one column with nothing round them, MobileHome as PhoneSections, its cards as rows down the page.
  *
  * @param {Array}   sections  `[{ id?, title, count?, strip?, more?: { label?, onClick }, cards?: [{ id, name, sub?, src?, icon?, onClick }],

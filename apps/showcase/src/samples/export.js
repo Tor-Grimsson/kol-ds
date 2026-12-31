@@ -1,0 +1,38 @@
+/** A made-up picture and the things WindowExport asks of an engine. Nothing is written to disk. */
+const SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350"><rect width="1080" height="1350" fill="#1F3A5F"/><circle cx="540" cy="675" r="320" fill="#F2C14E"/></svg>'
+const REGION = { name: 'Poster', w: 1080, h: 1350, layers: [], framed: true }
+
+export const engine = {
+  state: { palette: null, aspect: '4:5', layers: [], selectedIds: [], pages: [{ id: 'one' }], currentPresetName: 'Poster' },
+  FORMATS: [{ value: 'png', label: 'PNG' }, { value: 'svg', label: 'SVG' }],
+  SCALES: [1, 2, 3],
+  RATES: [24, 30, 60],
+  LENGTH_MIN: 1,
+  LENGTH_MAX: 60,
+  MARK_RATIOS: [{ value: '1:1', label: '1:1' }],
+  renders: [],
+  marksOf: () => [],
+  targetsOf: () => [{ value: 'frame', label: 'Frame' }],
+  regionsOf: () => [REGION],
+  moves: () => false,
+  regionSvg: async () => SVG,
+  regionFile: async (region, { name, format }) => ({ name: `${name}.${format}`, blob: new Blob([SVG]) }),
+  render: async () => [],
+  renderFrames: (seconds, rate) => seconds * rate,
+  safeName: (name) => name,
+  webmSink: () => null,
+  writeFiles: async () => {},
+  atFullRes: (run) => run(),
+  hasFfmpeg: async () => false,
+  isMacApp: () => false,
+  pickFolder: async () => null,
+  showInFinder: () => {},
+  cancelRender: () => {},
+  leftLabel: () => '',
+  queueRender: () => {},
+  drawnMark: async () => null,
+  framedMark: () => null,
+  markFile: async () => null,
+  storedFolder: () => null,
+  storeFolder: () => {},
+}

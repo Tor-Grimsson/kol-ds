@@ -1,14 +1,18 @@
 /** Sparkline: One trend line in a box. one trend line in a box, no axes: the series normalised to the height, an optional fill under it. Inside
  * `StatTiles` it is the tile's trend (float-everything W10 row 154, 2026-11-04) at `strokeWidth` 1.5. */
 import { useMemo } from 'react'
+import useChartEntry from '../shared/useChartEntry.js'
 
 const Sparkline = ({
   data = [],
   color = 'var(--kol-surface-on-primary)',
   height = 24,
   fill = false,
-  strokeWidth = 2
+  strokeWidth = 2,
+  play = false,
+  hidden = false
 }) => {
+  const entry = useChartEntry(play, hidden)
   const path = useMemo(() => {
     if (data.length < 2) return ''
     const min = Math.min(...data)
@@ -35,6 +39,8 @@ const Sparkline = ({
       viewBox="0 0 100 100"
       preserveAspectRatio="none"
       style={{ display: 'block' }}
+      className={entry.uncover || undefined}
+      {...entry.attr}
     >
       {fill && (
         <>

@@ -1,4 +1,4 @@
-// url=https://www.figma.com/design/pkH8n7uJB7rIZltD92GtFk/kol-ds-ui--library?node-id=621-76154
+// url=https://www.figma.com/design/pkH8n7uJB7rIZltD92GtFk/kol-ds-ui--library?node-id=740-42688
 // source=packages/shell/src/DocsSite.jsx
 // component=DocsHome
 import figma from 'figma'

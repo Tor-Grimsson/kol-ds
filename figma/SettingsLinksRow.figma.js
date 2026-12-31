@@ -1,10 +1,10 @@
-// url=https://www.figma.com/design/pkH8n7uJB7rIZltD92GtFk/kol-ds-ui--library?node-id=583-7169
+// url=https://www.figma.com/design/pkH8n7uJB7rIZltD92GtFk/kol-ds-ui--library?node-id=740-8670
 // source=packages/shell/src/SettingsLinks.jsx
 // component=SettingsLinks
 import figma from 'figma'
 
 const instance = figma.selectedInstance
-// SettingsLinks/row is a part of SettingsLinks: in code it is one entry in `links`
+// SettingsLinksRow is a part of SettingsLinks: in code it is one entry in `links`
 const label = instance.getString('label')
 const link = instance.getString('link')
 

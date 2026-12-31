@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { formatCount, formatDuration, formatTick, formatBucket } from '../shared/formatSeries.js'
+import useChartEntry from '../shared/useChartEntry.js'
 
 const niceMax = (v) => {
   if (v <= 0) return 4
@@ -19,7 +20,17 @@ const fitMax = (v) => {
 const PAD = { top: 12, bottom: 28 }
 const LABEL_W = 48
 
-export default function TrendChart({ metric, series, loading, unit, period, onPick, color = 'var(--kol-palette-blue)', height: heightProp = H, fit = false, multi }) {
+const DRAW = {
+  hold: '[stroke-dasharray:1] [stroke-dashoffset:1]',
+  start: '[stroke-dasharray:1] [stroke-dashoffset:1]',
+  run: '[stroke-dasharray:1] [stroke-dashoffset:0] [transition:stroke-dashoffset_var(--kol-motion-open)]',
+}
+const BESIDE = { hold: 'opacity-0', start: 'opacity-0', run: '[transition:opacity_var(--kol-motion-open)]' }
+
+export default function TrendChart({ metric, series, loading, unit, period, onPick, color = 'var(--kol-palette-blue)', height: heightProp = H, fit = false, multi, play = false, hidden = false }) {
+  const entry = useChartEntry(play, hidden)
+  const draw = DRAW[entry.phase] ? { pathLength: 1, className: DRAW[entry.phase] } : null
+  const beside = BESIDE[entry.phase]
   const wrap = useRef(null)
   const [w, setW] = useState(800)
   const filling = heightProp === 'fill'
@@ -57,7 +68,8 @@ export default function TrendChart({ metric, series, loading, unit, period, onPi
   return (
     <div
       ref={wrap}
-      className={`relative mt-6 ${filling ? 'flex-1 min-h-[420px]' : ''}`}
+      className={`relative mt-6 ${filling ? 'flex-1 min-h-[420px]' : ''} ${entry.phase === 'hold' ? 'invisible' : ''}`}
+      {...entry.attr}
       style={{ height: filling ? undefined : height, cursor: clickable && shown != null ? 'pointer' : 'default' }}
       onPointerMove={(e) => pinned == null && setHover(pick(e))}
       onPointerLeave={() => setHover(null)}
@@ -74,15 +86,15 @@ export default function TrendChart({ metric, series, loading, unit, period, onPi
         {cur && cur.buckets.map((b, i) => (i % xEvery === 0 ? (
           <text key={b} x={x(i)} y={height - 6} textAnchor="middle" className="kol-dash-text kol-dash-text--sm" fill="var(--kol-ui-meta-ink, var(--kol-fg-48))">{formatTick(b, unit)}</text>
         ) : null))}
-        {prev && <path d={line(prev.values.slice(0, n))} fill="none" stroke={color} strokeOpacity="0.35" strokeWidth="1.5" />}
+        {prev && <path d={line(prev.values.slice(0, n))} fill="none" stroke={color} strokeOpacity="0.35" strokeWidth="1.5" {...draw} />}
         {multi && n > 0 && multi.map((m) => (
-          <path key={m.key} d={line(m.values)} fill="none" stroke={m.color} strokeWidth="2" />
+          <path key={m.key} d={line(m.values)} fill="none" stroke={m.color} strokeWidth="2" {...draw} />
         ))}
         {!multi && cur && n > 0 && (
           <>
-            <path d={`${line(cur.values)}L${x(n - 1)},${y(0)}L${x(0)},${y(0)}Z`} fill={color} fillOpacity="0.08" />
-            <path d={line(cur.values, 0, solidTo)} fill="none" stroke={color} strokeWidth="2" />
-            {incomplete && <path d={line(cur.values, n - 2, n)} fill="none" stroke={color} strokeWidth="2" strokeDasharray="3 4" />}
+            <path d={`${line(cur.values)}L${x(n - 1)},${y(0)}L${x(0)},${y(0)}Z`} fill={color} fillOpacity="0.08" className={beside} />
+            <path d={line(cur.values, 0, solidTo)} fill="none" stroke={color} strokeWidth="2" {...draw} />
+            {incomplete && <path d={line(cur.values, n - 2, n)} fill="none" stroke={color} strokeWidth="2" strokeDasharray="3 4" className={beside} />}
           </>
         )}
         {shown != null && cur && (

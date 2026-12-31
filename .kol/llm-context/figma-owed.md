@@ -2,8 +2,6 @@
 
 A silent log. Never raised with him; he says when Figma work starts.
 
-- 2026-12-27: masters for `ChessGameCard full`, `ChessResultMark` (verdict `no-drawing` for now).
-- 2026-12-28: the 41 rows of kol-chess left `figma/sync-verdicts.json`, named stale by `figma-sync` once the package went to the chess repo (all `no-drawing`, "Chess, left as it is on his word", or as written there): `AlternativeControlsMock`, `ChessAnalysisLayout`, `ChessAutopsyRow`, `ChessBoard`, `ChessBoardFullscreen`, `ChessBoardSet`, `ChessBoardThumb`, `ChessBoardWithControls`, `ChessBoardWithSidebar`, `ChessClock`, `ChessControlsProvider`, `ChessDeskSet`, `ChessEval`, `ChessExploreRow`, `ChessGameCard`, `ChessGameCell`, `ChessHero`, `ChessHoverBoard`, `ChessMoveStrip`, `ChessOpeningStrip`, `ChessPanelRow`, `ChessPhoneBoard`, `ChessPhoneSet`, `ChessPiece`, `ChessResultMark`, `ChessPlayerBar`, `ChessRatingTile`, `ChessResultBar`, `ChessReviewSummary`, `ChessSidebar`, `ChessTimeGrid`, `GameArchiveOverlay`, `GameArchiveTable`, `GamePaste`, `GamePicker`, `MaterialSummary`, `NotationPanel`, `PiecePalette`, `PlaybackControls`, `SetupPanel`, `VariationTree`. The masters owed for `ChessGameCard full` and `ChessResultMark` in the line above are no longer owed here.
 - 2026-12-28: the recount after the chess app, the Tools app and the old showcase left (plan-2026-12-27-next-chess-move-side-rail-folders 3.4). No row of `figma/sync-verdicts.json` went stale, none was removed. Waiting on one ruling: `CollectionTable`, `ProsePreview`, `SectionCardItem` and `WebsiteFooter` are drawn and used by nothing, proposed `retire`. The rest keep the verdict they have: 12 drawn and 6 undrawn parts only the chess app uses (it lives in kol-chess, which `figma-sync` does not read), `TerminalRail`, and the parts only the old showcase drew. The list is `_local/retired/410-docs-and-script-versions/566-old-showcase/figma-recount.md`.
 
 ## Carried from the Later list, 2026-12-27
@@ -16,5 +14,5 @@ A silent log. Never raised with him; he says when Figma work starts.
 - 2026-12-29: `FilledTriggers` added to `figma/sync-verdicts.json` as `no-drawing` by the agent, since it draws nothing. His to overrule.
 - 2026-12-29: `A4Page`, `A4Canvas` and `DocsSite` added to `figma/sync-verdicts.json` as `no-drawing` by the agent (whole frames). His to overrule.
 - 2026-12-29: `MobileHome`, `MobileFiles`, `MobileFileList`, `MobileBrowse`, `MobileWork`, `MobileTools`, `MobileStart` and `MobilePlaces` added to `figma/sync-verdicts.json` as `no-drawing` by the agent (whole screens). His to overrule.
-- 2026-12-29: chess's mobile Home has Start (two buttons) and no Play button.
 - 2026-12-29: `AppClassic` is `no-drawing` in `figma/sync-verdicts.json` by the agent, though that master draws its first step. His to overrule.
+- 2026-12-31: the icon `paint-shader` (kol-icons 0.90.0) has no master; it is in `figma/masters-owed.json`.

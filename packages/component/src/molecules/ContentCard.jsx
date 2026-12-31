@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import ContentMedia from './ContentMedia.jsx'
 import ContentText from './ContentText.jsx'
+import Output from './Output.jsx'
 import { useAppItem } from './AppItem.jsx'
 import { toneClass } from '../utilities/tone.js'
 import Button from '../atoms/Button.jsx'
@@ -228,6 +229,8 @@ function ContentCardDefault({
     fade: fade ?? MEDIA[variant]?.fade ?? false,
   }
 
+  const fillRatio = expanded ? { ratio: 'var(--kol-media-ratio)', className: 'md:h-full' } : { ratio: null }
+
   const controlNode = control ? <div className="kol-frame-control">{control}</div> : null
   const controlStartNode = controlStart
     ? <div className="kol-frame-control kol-frame-control--top-left">{controlStart}</div>
@@ -259,15 +262,15 @@ function ContentCardDefault({
       <>
         {!noMedia && (
         <div
-          className={`flex-1 min-w-0 min-h-0 relative overflow-hidden ${expanded ? 'max-md:flex-none max-md:aspect-[var(--kol-card-ratio)] md:flex-[0_0_50%]' : ''}`}
+          className={`flex-1 min-w-0 min-h-0 relative overflow-hidden ${expanded ? 'max-md:flex-none md:flex-[0_0_50%] [--kol-media-ratio:var(--kol-card-ratio)] md:[--kol-media-ratio:auto]' : ''}`}
           style={{ ...(expanded ? { '--kol-card-ratio': r ?? '3 / 2' } : null), ...(doFlip ? { perspective: '1000px' } : null) }}
         >
           {doFlip ? (
             <div className="h-full w-full" style={{ transformStyle: 'preserve-3d', backfaceVisibility: 'hidden', transition: 'transform 0.4s ease-out', transform: selected ? 'rotateY(180deg)' : 'rotateY(0deg)' }}>
-              <ContentMedia ratio={null} {...mediaProps}>{media}</ContentMedia>
+              <ContentMedia {...fillRatio} {...mediaProps}>{media}</ContentMedia>
             </div>
           ) : (
-            <ContentMedia ratio={null} {...mediaProps}>{media}</ContentMedia>
+            <ContentMedia {...fillRatio} {...mediaProps}>{media}</ContentMedia>
           )}
           {controlNode}
           {controlStartNode}
@@ -401,8 +404,8 @@ function ContentCardRecord({ file, media, meta, onOpen, onSelect, selected = fal
       style={ratio ? { aspectRatio: ratio } : undefined}
       data-file-card={file.id}
     >
-      <div className={`kol-content-card-cover min-h-0 shrink-0 ${ratio ? 'absolute inset-0' : 'relative aspect-video'}`} data-file-cover>
-        {media != null ? <div className="flex size-full items-center justify-center">{media}</div> : src && <img src={src} alt="" className={`size-full ${fit === 'cover' ? 'object-cover' : 'object-contain'}`} />}
+      <div className={`kol-content-card-cover min-h-0 shrink-0 ${ratio ? 'absolute inset-0' : 'relative'}`} data-file-cover>
+        <Output src={media == null ? src : undefined} fit={fit === 'cover' ? 'cover' : 'contain'} aspect={ratio ? null : '16 / 9'} ground="none" radius={0}>{media}</Output>
         {file.mark && (
           <span className="absolute top-4 left-4">
             <Tooltip label={file.mark.label}>

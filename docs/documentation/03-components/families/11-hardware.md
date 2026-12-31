@@ -39,7 +39,7 @@ Hardware panels and instruments (kol-hardware). Alias: `mirror`.
 | LedKey | the led page |
 | LedToggle | the led page |
 | Modulatable | not on the showcase: kol-hardware: the instrument rack, its frames and modules; the Analog page shows its panel controls, the rest comes with the tools |
-| ModuleAttenuator | not on the showcase: kol-hardware: the instrument rack, its frames and modules; the Analog page shows its panel controls, the rest comes with the tools |
+| ModuleAttenuator | inside another part on the showcase |
 | ModuleClock | not on the showcase: kol-hardware: the instrument rack, its frames and modules; the Analog page shows its panel controls, the rest comes with the tools |
 | ModuleClockDivider | not on the showcase: kol-hardware: the instrument rack, its frames and modules; the Analog page shows its panel controls, the rest comes with the tools |
 | ModuleColorizer | not on the showcase: kol-hardware: the instrument rack, its frames and modules; the Analog page shows its panel controls, the rest comes with the tools |
@@ -52,13 +52,13 @@ Hardware panels and instruments (kol-hardware). Alias: `mirror`.
 | ModuleEnvelope | not on the showcase: kol-hardware: the instrument rack, its frames and modules; the Analog page shows its panel controls, the rest comes with the tools |
 | ModuleExpression | not on the showcase: kol-hardware: the instrument rack, its frames and modules; the Analog page shows its panel controls, the rest comes with the tools |
 | ModuleFilter | not on the showcase: kol-hardware: the instrument rack, its frames and modules; the Analog page shows its panel controls, the rest comes with the tools |
-| ModuleFrame | not on the showcase: kol-hardware: the instrument rack, its frames and modules; the Analog page shows its panel controls, the rest comes with the tools |
+| ModuleFrame | the modular page |
 | ModuleGenHifi | not on the showcase: kol-hardware: the instrument rack, its frames and modules; the Analog page shows its panel controls, the rest comes with the tools |
 | ModuleGenLofi | not on the showcase: kol-hardware: the instrument rack, its frames and modules; the Analog page shows its panel controls, the rest comes with the tools |
 | ModuleJacks | not on the showcase: kol-hardware: the instrument rack, its frames and modules; the Analog page shows its panel controls, the rest comes with the tools |
 | ModuleJoystick | not on the showcase: kol-hardware: the instrument rack, its frames and modules; the Analog page shows its panel controls, the rest comes with the tools |
 | ModuleKaleidoscope | not on the showcase: kol-hardware: the instrument rack, its frames and modules; the Analog page shows its panel controls, the rest comes with the tools |
-| ModuleLFO | not on the showcase: kol-hardware: the instrument rack, its frames and modules; the Analog page shows its panel controls, the rest comes with the tools |
+| ModuleLFO | inside another part on the showcase |
 | ModuleLife | not on the showcase: kol-hardware: the instrument rack, its frames and modules; the Analog page shows its panel controls, the rest comes with the tools |
 | ModuleLogic | not on the showcase: kol-hardware: the instrument rack, its frames and modules; the Analog page shows its panel controls, the rest comes with the tools |
 | ModuleMagneto | not on the showcase: kol-hardware: the instrument rack, its frames and modules; the Analog page shows its panel controls, the rest comes with the tools |
@@ -68,7 +68,7 @@ Hardware panels and instruments (kol-hardware). Alias: `mirror`.
 | ModuleMonitor | not on the showcase: kol-hardware: the instrument rack, its frames and modules; the Analog page shows its panel controls, the rest comes with the tools |
 | ModuleMult | not on the showcase: kol-hardware: the instrument rack, its frames and modules; the Analog page shows its panel controls, the rest comes with the tools |
 | ModuleNoise | not on the showcase: kol-hardware: the instrument rack, its frames and modules; the Analog page shows its panel controls, the rest comes with the tools |
-| ModuleOscilloscope | not on the showcase: kol-hardware: the instrument rack, its frames and modules; the Analog page shows its panel controls, the rest comes with the tools |
+| ModuleOscilloscope | inside another part on the showcase |
 | ModuleOutput | not on the showcase: kol-hardware: the instrument rack, its frames and modules; the Analog page shows its panel controls, the rest comes with the tools |
 | ModulePatch | not on the showcase: kol-hardware: the instrument rack, its frames and modules; the Analog page shows its panel controls, the rest comes with the tools |
 | ModulePen | not on the showcase: kol-hardware: the instrument rack, its frames and modules; the Analog page shows its panel controls, the rest comes with the tools |
@@ -82,7 +82,7 @@ Hardware panels and instruments (kol-hardware). Alias: `mirror`.
 | ModuleRecorder | not on the showcase: kol-hardware: the instrument rack, its frames and modules; the Analog page shows its panel controls, the rest comes with the tools |
 | ModuleReverb | not on the showcase: kol-hardware: the instrument rack, its frames and modules; the Analog page shows its panel controls, the rest comes with the tools |
 | ModuleRingMod | not on the showcase: kol-hardware: the instrument rack, its frames and modules; the Analog page shows its panel controls, the rest comes with the tools |
-| ModuleRow | not on the showcase: kol-hardware: the instrument rack, its frames and modules; the Analog page shows its panel controls, the rest comes with the tools |
+| ModuleRow | inside another part on the showcase |
 | ModuleRuttEtra | not on the showcase: kol-hardware: the instrument rack, its frames and modules; the Analog page shows its panel controls, the rest comes with the tools |
 | ModuleS2V | not on the showcase: kol-hardware: the instrument rack, its frames and modules; the Analog page shows its panel controls, the rest comes with the tools |
 | ModuleSMX3 | not on the showcase: kol-hardware: the instrument rack, its frames and modules; the Analog page shows its panel controls, the rest comes with the tools |
@@ -100,9 +100,9 @@ Hardware panels and instruments (kol-hardware). Alias: `mirror`.
 | ModuleWireframe | not on the showcase: kol-hardware: the instrument rack, its frames and modules; the Analog page shows its panel controls, the rest comes with the tools |
 | ParamSheet | inside another part on the showcase |
 | PatchCableOverlay | the jack-socket page |
-| RackCase | not on the showcase: kol-hardware: the instrument rack, its frames and modules; the Analog page shows its panel controls, the rest comes with the tools |
-| RackRow | not on the showcase: kol-hardware: the instrument rack, its frames and modules; the Analog page shows its panel controls, the rest comes with the tools |
-| RackSlot | not on the showcase: kol-hardware: the instrument rack, its frames and modules; the Analog page shows its panel controls, the rest comes with the tools |
+| RackCase | the modular page |
+| RackRow | the modular page |
+| RackSlot | the modular page |
 | RackSlotArrows | not on the showcase: kol-hardware: the instrument rack, its frames and modules; the Analog page shows its panel controls, the rest comes with the tools |
 | RockerSwitch | the flip-toggle page |
 | Scrubber | not on the showcase: kol-hardware: the instrument rack, its frames and modules; the Analog page shows its panel controls, the rest comes with the tools |
@@ -509,7 +509,7 @@ Pictured in Modules.
 
 A centred row of controls.
 
-Not on the showcase: kol-hardware: the instrument rack, its frames and modules; the Analog page shows its panel controls, the rest comes with the tools.
+Inside another part on the showcase.
 
 ## ModuleRuttEtra
 

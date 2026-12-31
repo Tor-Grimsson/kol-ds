@@ -1,4 +1,4 @@
-import { Input, Stepper, Button } from '@kolkrabbi/kol-component'
+import { Input, Output, Stepper, Button } from '@kolkrabbi/kol-component'
 import FlipToggle from '../switches/FlipToggle.jsx'
 import LabeledJack from '../indicators/LabeledJack.jsx'
 import { ModuleKnob } from './ModuleGeneratorsParts.jsx'
@@ -44,14 +44,18 @@ export default function ModuleRecorder({
   return (
     <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
 
-      <canvas
-        ref={canvasRef}
+      <Output
+        canvasRef={canvasRef}
         width={240}
         height={140}
+        aspect={null}
+        ground="none"
+        radius={0}
         style={{
           flex: 1,
           width: '100%',
           minHeight: 0,
+          overflow: 'hidden',
           borderRadius: 2,
           border: 'var(--kol-hw-line) solid var(--kol-fg-08)',
         }}

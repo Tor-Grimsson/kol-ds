@@ -48,7 +48,7 @@ UI packages, an engine tier and a clients tier. Every content/domain system that
 | | `@kolkrabbi/kol-database-cli` | the database viewer in a terminal (`npx @kolkrabbi/kol-database-cli shop.db`), on kol-database's core and kol-terminal's program parts; `./program` runs on a page too |
 | **Engines** (plain JS) | `@kolkrabbi/kol-markdown` | markdown parser, frontmatter read + round-trip, inventory, tag counts: proved in `apps/layouts` (`/tools/markdown`) |
 | | `@kolkrabbi/kol-search` | query language, ranking with reasons, disjunctive facets: proved in `apps/layouts` (`/tools/search`) |
-| | `@kolkrabbi/kol-growth` | the growing line (differential growth into any shape), its seeded rng and shape sources; kol-component's `GrowthLineStage` draws it: proved in `apps/layouts` (`/tools/growth`) |
+| | `@kolkrabbi/kol-growth` | the growing line (differential growth into any shape), its seeded rng and shape sources; kol-component's `LoaderGrowth` draws it: proved in `apps/layouts` (`/tools/growth`) |
 | **Clients** | `@kolkrabbi/kol-*-client` | headless service SDKs (one per contract) |
 
 **Static assets (ARCHITECTURE §7, 2026-07-15):** ONE `public/` at the repo root (fonts, images, favicons): every app points at it via Vite `publicDir: '../public'`; symlink only for tools that can't be configured. Never a second per-app `public/`.

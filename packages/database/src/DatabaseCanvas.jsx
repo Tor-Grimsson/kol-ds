@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Button } from '@kolkrabbi/kol-component'
+import { Button, StatusBar } from '@kolkrabbi/kol-component'
 import { MAX_SHOWN, gridOf } from './core/grid.js'
 import { keyFor } from './core/keymap.js'
 import { sortOf } from './core/sql.js'
@@ -10,6 +10,8 @@ import { DatabasePeek } from './DatabasePeek.jsx'
 import { DatabaseFilter } from './DatabaseFilter.jsx'
 import { DatabaseHelp } from './DatabaseHelp.jsx'
 import { DatabaseSearch } from './DatabaseSearch.jsx'
+
+const STATE = { loading: 'loading', ready: 'ready', error: 'failed' }
 
 const many = (n, word) => `${n.toLocaleString('en')} ${word}${n === 1 ? '' : 's'}`
 
@@ -24,7 +26,7 @@ const statusOf = (tab, grid) => {
 const isTyping = (target) => !!target?.closest?.('input, textarea, [contenteditable="true"]')
 
 /**
- * DatabaseCanvas: The viewer's working side. Its tabs, the open tab's query and result.
+ * DatabaseCanvas: The viewer's working side. Its tabs, the open tab's query and result, and at its foot the engine's state with the last run's time.
  *
  * It owns the viewer's keys while it is on the page, and draws the help, peek and search windows they open.
  *
@@ -40,6 +42,7 @@ export function DatabaseCanvas({ db, drawCell, rowActions, peekRow, searchRows }
   const { tab } = db
   const grid = useMemo(() => gridOf(tab?.result, { filter: tab?.filter, draw: drawCell }), [tab?.result, tab?.filter, drawCell])
   const peeked = open?.id === 'peek' ? grid.rows[open.row] : undefined
+  const state = [db.adapter.name, STATE[db.status], db.lastMs != null && `last run ${db.lastMs} ms`].filter(Boolean).join(', ')
   const focusGrid = () => root.current?.querySelector('[data-database-grid]')?.focus()
 
   const acts = {
@@ -89,6 +92,7 @@ export function DatabaseCanvas({ db, drawCell, rowActions, peekRow, searchRows }
       ) : (
         <p className="flex-1 p-4 text-oq-64">{db.bootError ?? (db.status === 'loading' ? 'Loading…' : 'Open a table or a query from the rail.')}</p>
       )}
+      <StatusBar left={<span role="status" data-database-state>{state}</span>} />
       <DatabasePeek row={peeked} columns={grid.columns} title={`Row ${(open?.row ?? 0) + 1}`} onClose={() => { setOpen(null); focusGrid() }} actions={peeked && rowActions?.(peeked.raw)}>
         {peeked && peekRow?.(peeked.raw)}
       </DatabasePeek>

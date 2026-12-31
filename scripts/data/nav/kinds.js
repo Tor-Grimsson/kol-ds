@@ -12,8 +12,8 @@ export const NO_UI = [
 ]
 
 export const PAGES = [
-  'AppClassic', 'CatalogHome', 'CatalogPage', 'CatalogSearch', 'CategoryPage', 'CategoryScreen', 'DocPage',
-  'DocsCopyPage', 'DocsHome', 'DocsSite', 'EditorShell', 'EffectScreen', 'EntryScreen', 'HubHome', 'HubLanding', 'Layout', 'MarkdownPage',
+  'AppClassic', 'ChassisHome', 'CatalogPage', 'CatalogSearch', 'CategoryPage', 'CategoryScreen', 'DocPage',
+  'DocsCopyPage', 'DocsHome', 'DocsSite', 'ChassisEditor', 'EffectScreen', 'EntryScreen', 'HubHome', 'HubLanding', 'Layout', 'MarkdownPage',
   'MobileScreen', 'ModuleLayout', 'PageLayout', 'PageShell', 'RailLayout', 'ReaderPage', 'SearchPage', 'ShellLayout',
   'SignInPage', 'SiteLayout', 'SourceScreen', 'WebsiteLayout',
 ]

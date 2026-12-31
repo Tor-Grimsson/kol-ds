@@ -31,11 +31,15 @@ const splitWhen = (v) => {
   return [d, t ? t.slice(0, 5) : null]
 }
 
+/** What a pressable event is called: its label and its day */
+export const eventName = (label, d) => `${label}, ${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`
+
+/** One event as the views read it. `source` is the event as the caller gave it */
 export const readEvent = (e, day) => {
   const [sd, st] = splitWhen(e.start ?? e.date)
   const [ed, et] = splitWhen(e.end)
   const first = sd ? toDate(sd) : day
   const last = ed ? toDate(ed) : first
   const from = st ?? (CLOCK.test(e.time ?? '') ? e.time : null)
-  return { ...e, first, last, from, to: et, long: last > first }
+  return { ...e, source: e, first, last, from, to: et, long: last > first }
 }

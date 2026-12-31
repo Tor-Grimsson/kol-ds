@@ -28,7 +28,7 @@ Pictures and video: viewers, galleries, the media window and library.
 
 How the family works together: [[../../04-compositions/15-media-uploads|Media uploads]].
 
-14 components, 14 pictured. Default on the left, Kolbox on the right.
+15 components, 14 pictured. Default on the left, Kolbox on the right.
 
 | Component | Drawn |
 |---|---|
@@ -38,13 +38,14 @@ How the family works together: [[../../04-compositions/15-media-uploads|Media up
 | Image | inside another part on the showcase |
 | KindPreview | inside another part on the showcase |
 | MediaInspector | not on the showcase: an app's own panel or rail (media library, settings, boards, collections, the nav rail, the older calendar views); the apps draw it |
-| MediaLibrary | not on the showcase: an app's own panel or rail (media library, settings, boards, collections, the nav rail, the older calendar views); the apps draw it |
-| MediaLibraryProvider | not on the showcase: a context, provider, loader or slot: draws nothing of its own |
+| MediaLibrary | inside another part on the showcase |
+| MediaLibraryProvider | inside another part on the showcase |
 | MediaPicker | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
 | MediaPlayer | the media page |
-| MediaTile | the files page |
+| MediaTile | the asset-grid page |
 | MediaViewer | the media page |
-| SettingsMulti | not on the showcase: an app's own panel or rail (media library, settings, boards, collections, the nav rail, the older calendar views); the apps draw it |
+| Output | the output page |
+| SettingsMulti | inside another part on the showcase |
 | SettingsPanel | inside another part on the showcase |
 
 ---
@@ -124,6 +125,12 @@ One file in the grid view.
 The one media viewer in three variants.
 
 ![[../_assets/families/media/media-viewer--default.png|320]] ![[../_assets/families/media/media-viewer--kolbox.png|320]]
+
+## Output
+
+A box with a picture in it.
+
+The output page.
 
 ## SettingsMulti
 

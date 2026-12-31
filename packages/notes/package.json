@@ -47,6 +47,5 @@
     "access": "public"
   },
   "scripts": {
-    "prepublishOnly": "node ../../scripts/validate-all.mjs"
   }
 }

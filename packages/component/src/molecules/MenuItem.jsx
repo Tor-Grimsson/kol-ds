@@ -72,6 +72,8 @@ export function MenuItem({
  * @param {'checkbox'|'radio'} [kind] a row that ticks on its own, or one pick of a group; `check` is then true, false or 'mixed'
  * @param {boolean} [stay] true keeps the menu open on a pick, false closes it whatever the menu says
  * @param {'dot'|'check'|'chevron'} [indicator] the picked one of several, a row that is on, or a row that opens more
+ * @param {ReactNode} [mark] a small mark right after the text, such as a Badge
+ * @param {'end'|'start'|'checkbox'} [tickVariant=end] where a ticked row draws its tick: at the end, before the text, or as a checkbox at the end
  * @param {string} [kbd] a key, drawn as `Kbd`
  * @param {'danger'} [tone] a row that deletes or signs out
  * @param {boolean} [disabled] cannot be picked
@@ -82,7 +84,7 @@ const ROW_SM = 'kol-control-xs px-[var(--kol-menu-item-px,calc(var(--spacing)*2)
 const ROW_BY_SIZE = { xs: ROW_SM, sm: ROW_SM, md: ROW_SM, lg: ROW_SM }
 const INDICATOR = { dot: 'ascii-dot', check: 'check', chevron: 'chevron-right' }
 
-export function MenuRow({ kind, stay, href, onClick, onPointerEnter, onPointerLeave, onPointerMove, disabled, prefix, iconLeft, indicator, kbd, shortcut, hover = true, height, size = 'xs', rowClass, tone, check, lead = false, tag, flyout = false, expanded, chosen, rowRef, children }) {
+export function MenuRow({ kind, stay, href, onClick, onPointerEnter, onPointerLeave, onPointerMove, disabled, prefix, iconLeft, indicator, kbd, shortcut, hover = true, height, size = 'xs', rowClass, tone, check, lead = false, tickVariant = 'end', mark, tag, flyout = false, expanded, chosen, rowRef, children }) {
   const caps = kbd != null || typeof shortcut === 'string'
   return (
     <ButtonBase
@@ -108,8 +110,11 @@ export function MenuRow({ kind, stay, href, onClick, onPointerEnter, onPointerLe
     >
       {prefix && <span className="shrink-0 inline-flex items-center">{prefix}</span>}
       {iconLeft && <span className="kol-menu-lead-icon shrink-0 inline-flex items-center justify-center">{iconLeft}</span>}
-      <span className="flex-1 truncate leading-normal">{children}</span>
-      {lead && <span className="kol-menu-check">{check === 'mixed' ? <IconLoader name="minus" size={14} /> : check ? <IconLoader name="check" size={14} /> : null}</span>}
+      {mark != null
+        ? <span className="flex min-w-0 flex-1 items-center gap-1.5"><span className="truncate leading-normal">{children}</span><span className="inline-flex shrink-0 items-center">{mark}</span></span>
+        : <span className="flex-1 truncate leading-normal">{children}</span>}
+      {tickVariant === 'checkbox' && check !== undefined && <MenuCheckbox check={check} />}
+      {lead && tickVariant !== 'checkbox' && <span className={`kol-menu-check${tickVariant === 'start' ? ' kol-menu-check--start' : ''}`}>{check === 'mixed' ? <IconLoader name="minus" size={14} /> : check ? <IconLoader name="check" size={14} /> : null}</span>}
       {indicator === 'dot' && <span aria-hidden="true" className="kol-menu-pick-check"><IconLoader name="check" size={14} /></span>}
       {(indicator || caps || (shortcut && typeof shortcut !== 'string')) && (
         <span className="shrink-0 inline-flex items-center gap-2 text-oq-88">
@@ -123,6 +128,18 @@ export function MenuRow({ kind, stay, href, onClick, onPointerEnter, onPointerLe
       {tag && <span className="kol-menu-tag shrink-0 px-1">{tag}</span>}
       {flyout && <IconLoader name="chevron-right" size={10} className="kol-menu-chevron text-emphasis shrink-0" />}
     </ButtonBase>
+  )
+}
+
+function MenuCheckbox({ check }) {
+  return (
+    <span aria-hidden="true" className={`toggle-checkbox toggle-checkbox--bare kol-menu-checkbox order-1 shrink-0${check ? ' is-active' : ''}`}>
+      <span className="toggle-checkbox-indicator">
+        <svg viewBox="0 0 12 9" width="12" height="9">
+          <polyline points={check === 'mixed' ? '2 4.5 10 4.5' : '1 5 4 8 11 1'} fill="none" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" pathLength="1" />
+        </svg>
+      </span>
+    </span>
   )
 }
 

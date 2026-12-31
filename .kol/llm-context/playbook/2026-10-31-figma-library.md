@@ -1561,3 +1561,68 @@ File: https://www.figma.com/design/n48kE2bJtrFjl7wxst30xH · status: `✓` done+
 - Learned: a layer can be flipped upside down and still read y 0. Schedule's Tuesday, Thursday and Saturday all-day columns were; read `relativeTransform`, not `y`.
 - Learned: `│` in the terminal's font draws nothing in Figma. It is set in JetBrains Mono, 8 wide as in the code.
 - 359 masters, 894 icons. Sync 0 violations. Invalid assets 0, fakes 0. Unpublished.
+
+## 2026-12-30 21:21 library: no slash in a name, lost parts moved in, not closed
+
+- Plan `plan-2026-12-30-leftovers-charts-and-figma.md` 4.5, 4.4, 3.1 and the coordinator's icon, rename and retire items.
+- 4.5: every master on the 17 master pages is a set, 0 slashed names apart from 33 underscore inner parts, 0 lone components. Iconset was left as it is. Rule written in `PAGE-SETUP.md`, section Names and sets.
+- 3.1: the 23 names stand as sets, 0 parts of the earlier file inside. Root boxes equal the running parts for 19; DeckSections, EditBar and WindowExport could not be rendered without an engine.
+- Learned: `swapComponent` to a local master with other variant names drops the instance's overrides. Rows in HomeRail, LeftRail and RailSwitcher all show one icon, WindowNew shows ModalDialog's own content, ChassisEditor docked=false is empty. These need their content set again from the code.
+- Learned: `validate-figma-sync` stops when a consumer repo folder is missing (`kol-mirror`), so the sync table was not rebuilt.
+- Icons home, file, folder take the nav drawings; old drawings and nav sets are on the trash page. New variable `row/fill`; no row fill was bound to `fg/04`, so no row state follows it yet.
+- 383 masters, 891 icons. Invalid assets 0, fakes 0 on 4 pages, audit 10 errors (5 in new or renamed sets). Unpublished.
+
+## 2026-12-30 21:26 library: lost contents carried over in part, 3.1 still open
+
+- Slot contents and instance properties of the earlier masters were carried onto the published inner parts by script: a slot's children can be cloned out of a detached copy and appended into the new instance's slot.
+- Not enough: the published NavRow, TreeRow and ModalDialog are other parts than the earlier file used (NavRow draws a chevron, ModalDialog is a ModalShell with three slots). HomeRail's rows still show one icon and WindowNew is still ModalDialog's own content. These masters need building again on the published parts, from the showcase pages at `/components/<slug>`.
+- Eleven verdict rows went back to `no-drawing` until their masters are right. New variables `construction/line` and `construction/guide`. Sync check: 2 violations, LineageChart and RadialBars kept with no master.
+
+## 2026-12-30 22:11 library: the 23 rebuilt by hand, two charts drawn
+
+- Plan `plan-2026-12-30-leftovers-charts-and-figma.md` 3.1: HomeRail, LeftRail, EditBar, WindowNew, WindowFrame, WindowExport, RailSwitcher, TypeScreenChrome, ChassisEditor, RailPosition and DeckSections built again on the published parts. 23 of 23 within 1 of the running part, 0 instances from the earlier file. Eleven verdict rows back to `keep`.
+- New masters: RadialBars `774:3655`, LineageChart `774:3725`, the inner part `_DeckSections/swatch` `771:11002`. Code link files written for the two charts, not published.
+- Section and doc frame AppClassic now read Classic. The set keeps its code name.
+- Six fills in TableRow are bound to `row/fill`. NavRow, TreeRow, FileRow, FilesList and Files draw no row state, so there was nothing to bind.
+- Shared masters changed on the way: Input, LabeledControlSection, NavRow (`trailing slot`), RailHeader (`titleSlot`), RailAct, GlyphCell.
+- Learned: `createSlot` makes its own property; adding a second one leaves an unused property. A swapped instance keeps the old instance's fill override and paints it behind the new part.
+- Learned: DeckSections measured right while its swatch still showed 16 wide, because of that old fill. Only the screenshot found it. Look and measure.
+- Learned: the snapshot returns more than one result may hold. Send hashes of the old rows and read back only the rows that changed.
+- 386 masters, 891 icons. Sync 0 violations. Invalid assets 0, fakes 0. Audit 13 errors read, then the ToolRail shadow one fixed and not read again; the other 12 are the code against LAW 5 and 16, or were there before. Unpublished.
+
+## 2026-12-30 23:20 library: props and slots of 3.2, eight mobile screens, the canvas marks
+
+- Plan `plan-2026-12-30-leftovers-charts-and-figma.md` 3.2, 3.3, 4.1, 4.2, 5.1 and 4.3. The state of each is one line in the plan.
+- 26 new masters: eight mobile screens on Phone, A4Page, A4Canvas and DocsSite on Layouts, 13 marks on Canvas, GlyphArt on Foundry, WheelTriangle on Color. Root sizes equal the running part. Nodes in `docs/operations/10-figma/16-design-tools.md`.
+- 29 code link files written, 11 updated, none published.
+- Audit: 46 errors, 24 fixed (clip off on 22, two dead ModalDialog properties, OptionRow's doc frame). Left, the code says so:
+  - no gap in a list: CmsCollection 621:64340 (`CmsCollection.jsx:237`, a Table), RailSwitcher 744:10310 (`RailSwitcher.jsx:67`), SwitcherTools 744:10414 (`RailSwitcher.jsx:68`), RailResizeSplit 744:15083 (`RailResize.jsx:37`), ColumnBrowserColumn 51:68125 (`kol-components-molecules.css:1271`), FilesList 785:82358 (`FilesList.jsx:115`), HomeSections 717:4887 (`HomeSections.jsx:30`), MobilePlaces 792:4425 and 792:4441 (`MobilePlaces.jsx:26`).
+  - row fill `row/fill`: TableRow 702:7281, 702:7286, 702:7306, 702:7311 (`kol-components-organisms.css:104` to 107), TreeRow 784:383, 784:394, 784:405, 784:422 (`kol-components-molecules.css:2190` and 2191).
+  - two lit rows: LayerRow 695:57, one selected row and the two tinted rows of its group (`LayerRow.jsx:80`).
+  - text beside a field: TypeInfoSelection 744:14879 and 744:14882 (`TypeInfoBoxes.jsx:65` and 66).
+  - shadow inside a clip: PhoneRail in MobileWork 796:4858 (`MobileWork.jsx:81`) and MobileStart 796:10449 (`MobileStart.jsx:81`).
+- Found on the way: 31 paints in 13 masters followed another file's variables. They now follow this library's variable of the same name. 10 paints have no variable of that name here and were left: `state/on` in RailAct, RailSizeRow and `_RailAppearance/headAct`, `line/ui-line` in RailSwitcher, WindowFrame and `_WindowExport/group`, the overlay of SiteHero.
+- Learned: a paint bound by script keeps its old stored colour, and the screenshot shows that one. Write the resolved colour with the binding.
+- Learned: white ink with no ground does not show in a screenshot. Put an instance on a dark board on the trash page, look, remove the board.
+- 412 masters, 891 icons. Sync 0 violations of 633. Invalid assets 0. Name check 6 fakes read, all six changed, not read again. Unpublished.
+
+## 2026-12-31 05:31 the audit follows the code, and the rack is gathered for the library
+
+- Plan `plan-2026-12-31-fills-effects-tuner.md` 8.1 and 8.4.
+- 8.1: 14 exceptions in `audit.js`, each with its code file and line, cover the 22 errors. The departures are written into laws 4, 5 and 16. A run on the 17 master pages gave 1 error, LayerRow's picked group, because my pattern was wrong: the picked row has no fill on its root, so the audit counts 2 of 3 rows lit, not 3. The pattern is corrected and that one rule read again on that list: exempt. The whole audit was run again at 05:36 on the 17 pages: 0 errors, 87 exempt, the 22 among them.
+- 8.4: section `To KOL library: rack` `473:9045` on Panels in fxr's file holds Rack parts (13 masters), Stand-ins (6), Rack modules (47) and NavRow (1, from the Frame page, because RowAction places it). 67 masters, 825 instances of masters inside the section, 0 of a local master outside it, 0 unlinked.
+- The two sections the move emptied, Monitor and NavRow, are on fxr's trash page as `_Monitor` and `_NavRow`.
+- Learned: the doc frame says 22 modules and holds 47. KOL's code has 55; four faces are a setting of another KOL module (LineGen, Ramp, S+O, Scope).
+- Learned: a KOL module can be read without a browser: bundle it with its jacks, knobs and switches replaced by stubs, render to a string, count. Contents only, no places.
+
+## 2026-12-31 07:16 fxr's masters are sorted, and the parts gathered in sections
+
+- Plan `plan-2026-12-31-after-his-review.md` 5.1. Only fxr's file was written; the library was read.
+- 211 masters: 89 parts, 20 screens, 102 copies. The list is `_local/tmp/622-figma-sort/table.md`, 211 rows.
+- Six sections on Panels: rack `473:9045` (was there), Organisms `482:53226`, Layouts `482:53227`, Files `482:53228`, Phone `482:53229`, Foundry `482:53230`. 0 local masters used from outside a section, 0 unlinked, 0 detached, no section over another.
+- RowAction, RailModulesTabs, RailModulesSearch and NavRow left the rack section for Organisms, because TypeLeftBar also places NavRow.
+- Three emptied sections are on fxr's trash page: `_Inspector`, `_BrowserTopBar`, `_RightRailTop`.
+- All 23 parts of the ticket's section 1 already have a set in the library.
+- Open: the file has 1545 placed instances. The count before the move was 1543 and 12 were added, so 10 are not accounted for, all on Panels. No call removed anything, every node id read before the move that was looked up again is still there, and the 143 masters with a recorded size keep it. The first count can not be made again: the same call now counts nested instances too.
+- `audit.js` was not run on Panels: it is over the 50000 characters one call takes.
+- Learned: labels placed by hand over a set move when a wrap frame reflows. Place them after the last part is in.

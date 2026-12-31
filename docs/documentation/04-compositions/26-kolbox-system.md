@@ -78,7 +78,7 @@ The parts, by family.
 | Floating | Menu → `Menu` (+ `MenuScroll`, new), MenuDropdown → `MenuDropdown`, DropdownStepper (new), Tooltip → `Tooltip`, Popover → `PopoverPanel` (its shell `ModalShell`, its layer `PopoverLayer`), Modal → `ModalDialog`, the confirm and the prompt → `ModalProvider`, Toast (new), AccountChip → `AccountMenu` | kol-component | 4 |
 | Color | ColorField → `SBSquare`, HueSlider → `HueStrip`, OpacitySlider → `AlphaStrip`, ColorWheel → `WheelTriangle`, SwatchGrid (new), SwatchStack → `SwatchStack`, FillRow → `ColorInputRow`, PopoverColor → `PickerFill` | kol-component | 2, 4, 5 |
 | Rails | Rail → `Rail`, RailHeader → `RailHeader` (`size` md, sm), RailSection → `LabeledControlSection`, ListRow → `TreeRow` (`size` xs, sm, md, lg) | kol-component | 5 |
-| Editor chrome | Shell → `EditorShell`, ToolDock → `ToolRail` (its cell `ToolSplit`), ToolbarTransport → `Transport`, MotionTimeline → `TimelineDock`, RailPhone → `PhoneNav`, the top rail's document title → `RailHeader`, ModalSearch → `CommandOverlay`, BindDot → `ParamBindDot` | kol-component, kol-shell | 5 |
+| Editor chrome | Shell → `ChassisEditor`, ToolDock → `ToolRail` (its cell `ToolSplit`), ToolbarTransport → `Transport`, MotionTimeline → `TimelineDock`, RailPhone → `PhoneNav`, the top rail's document title → `RailHeader`, ModalSearch → `CommandOverlay`, BindDot → `ParamBindDot` | kol-component, kol-shell | 5 |
 | Home | Browser → `CatalogFrame`, BrowserTitleRow → `SectionText`, FileGrid → `CatalogGrid`, FileCard → `ContentCard`, FileList with its head and rows → `Table` | kol-component, kol-shell | 5 |
 
 What is kolbox's own, in the editor engine since C3 (plan-2026-11-19-kolbox-whats-left, 2026-11-19): kol-fxr's

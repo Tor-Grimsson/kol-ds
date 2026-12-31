@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from 'react'
 import Button from '../atoms/Button.jsx'
 import LabeledControl from '../molecules/LabeledControl.jsx'
-import MediaTile from '../molecules/MediaTile.jsx'
+import AssetGrid from '../molecules/AssetGrid.jsx'
 import { PopoverPanel } from '../utilities/Popover.jsx'
 import {LabeledControlSection } from './SettingsPanel.jsx'
 
@@ -50,12 +50,9 @@ export default function LineSwellSettings({ form, label, presets = [], values = 
         )}
         {presets.length > 0 && (
           <PopoverPanel anchor={presetAnchor} open={picking} onClose={() => setPicking(false)} title="Preset" aria-label="Preset" className="max-h-120">
-            <div className="grid grid-cols-2 gap-2 px-4 pb-4" data-line-swell-presets>
-              {presets.map((p) => (
-                <MediaTile variant="pick" key={p.id} aspect="3/2" nameWrap data-preset={p.id} selected={p === current} onClick={() => { onValues?.(p.values); setPicking(false) }}
-                  preview={picture?.(p)} name={p.label} />
-              ))}
-            </div>
+            <AssetGrid cols={2} aspect="3/2" nameWrap className="px-4 pb-4" data-line-swell-presets value={current?.id}
+              tiles={presets.map((p) => ({ id: p.id, label: p.label, preview: picture?.(p), 'data-preset': p.id }))}
+              onPick={(t) => { onValues?.(presets.find((p) => p.id === t.id).values); setPicking(false) }} />
           </PopoverPanel>
         )}
       </LabeledControlSection>)}

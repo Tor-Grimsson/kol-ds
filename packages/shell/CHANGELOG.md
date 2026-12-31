@@ -1,5 +1,21 @@
 # @kolkrabbi/kol-shell
 
+## 0.194.0: 2026-12-31
+
+- `DeckScreenChrome`: its file head is `RailHeader`'s `file`. Same props.
+- `OutputFrame` is the old name of a floating `Output`. Same props. Its marks `data-output-place` and `data-output-frame` are gone.
+- `HomeSections` draws its covers with `Output`. Needs the kol-component that ships `Output`.
+
+## 0.193.0: 2026-12-30
+
+- `Transport`: `showLength` draws `length` after the time, to read only, in the picked unit (`1.20 s / 5.00 s`). With `onLength` it stays editable in the window.
+- `Transport`: `lengthLabel` is the length as text, for a `time` that is text.
+- `Transport`: `onStep` is drawn when `time` is a number too, one step on each side of the time and its length, off with `atStart` and `atEnd`.
+- `ChassisHome` handed `cards` alone holds the view: it draws the grid and list switch, keeps the choice (`viewKey`), and draws the list as a `FilesList` of the same cards (`columns`). `switch={false}` is one view. A card takes `media` and `meta`.
+- `ChassisHome` with its own `list`, no `controls.onView` and no `switch={false}` warns in dev. `ToolRail` inside a `ToolRail` warns in dev. `CatalogFrame` passes extra attributes to its root.
+- `ShellLayout`: the header's sections are links. A command-click opens the section in a new tab; a plain click routes as before.
+- `ChassisHome` (new name of `CatalogHome`): the same part, the same props. `CatalogHome` resolves for one release.
+
 ## 0.192.1: 2026-12-29
 
 - `HomeSections`: on mobile, a Start button with a menu has no pressed state.

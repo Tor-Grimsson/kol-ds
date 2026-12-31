@@ -8,6 +8,7 @@ parts:
   - TabsRow
 examples:
   - track
+  - choice
   - basic
   - chip
   - text
@@ -26,6 +27,6 @@ import { TabsRow } from '@kolkrabbi/kol-component'
 />
 ```
 
-Use tabs to switch between views of the same page. Arrow keys move between them. For a choice that sets a value, use a ToggleGroup.
+Use tabs to switch between views of the same page. Arrow keys move between them. For a choice that sets a value, use a ToggleGroup, or `variant="track"` with `choice` for two or three short options.
 
 `variant="cell"` is for the few main views of one column: filled cells that share its width, each an icon over its word. The lit cell is on the ground behind the row, the unlit ones on a darker one.

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import ToggleGroup from '../molecules/ToggleGroup.jsx'
+import OverlayMark from '../utilities/OverlayMark.jsx'
 import { SPREAD, colorAt, drawFreeform, freeformFlip, freeformMove, freeformRemove, freeformRotate, freeformSet, linePath } from '../hooks/freeform.js'
 
 const TOOLS = [{ value: 'points', icon: 'pointer-node', ariaLabel: 'Points' }, { value: 'line', icon: 'bezier', ariaLabel: 'Line' }]
@@ -97,8 +98,8 @@ export default function FreeformBody({ gradient: g, alpha, Bar, Window, beside, 
           )}
         </svg>
         {points.map((q, i) => (
-          <button key={i} type="button" aria-label={`Point ${i + 1}: ${q.color}`} aria-expanded={edit?.i === i} data-selected={i === at || undefined}
-            className="kol-mesh-point absolute touch-none" style={{ left: `${q.x * 100}%`, top: `${q.y * 100}%`, '--kol-mesh-point': q.color }}
+          <OverlayMark key={i} as="button" type="button" aria-label={`Point ${i + 1}: ${q.color}`} aria-expanded={edit?.i === i} data-selected={i === at || undefined}
+            x={`${q.x * 100}%`} y={`${q.y * 100}%`} size={14} hit={8} fill={q.color} picked={i === at} className="touch-none"
             onFocus={() => setAt(i)}
             onKeyDown={(e) => {
               if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); return take(i) }

@@ -36,7 +36,7 @@ sources:
   - packages/theme/kol-design-tokens.css
   - tools/phone-check.js
   - tools/phone-showcase.json
-  - packages/component/src/utilities/EditorShell.jsx
+  - packages/component/src/utilities/ChassisEditor.jsx
 tags:
   - domain/compositions
   - domain/app-shell
@@ -113,7 +113,7 @@ Pick one of these before building a screen. Each is a frame: the app says what s
 | `MobileWork` | One thing being made: a picture, a patch, a rack | The top row's props, `children` for the picture, and `rail` or `tools` |
 | `MobileStart` | A start with its files in a rail | `name`, `line`, `icon`, `presses`, `files`. In no app yet |
 
-`HomePhone` and `CatalogHome` keep their names and draw `MobileHome`. `MobileFileList` is the rows both Home and Files have; `MobileTools` is the joined tools in a rail's head.
+`HomePhone` and `ChassisHome` keep their names and draw `MobileHome`. `MobileFileList` is the rows both Home and Files have; `MobileTools` is the joined tools in a rail's head.
 
 In `MobileWork` the picture starts below the top row (`--kol-mobile-work-top`) and goes behind it when it is moved. With `zoom` KOL moves it. Without, the app moves its own and passes `moved`.
 
@@ -125,13 +125,13 @@ fxr's files are under `kol-fxr/src/editor/`, Folio's under `packages/folio/src/`
 |---|---|---|---|---|---|---|
 | Places | A bar at the foot in place of the switcher. Up to four places; with more, three and More. A place with several pages opens them as a menu 8 above the bar. One item lit, its icon and name one colour, on a round accent fill | The app's places, icon over name, Settings among them | The switcher, a second nav made in the app, a screen's own presses | `PhoneNav` | `app/PhoneNav.jsx`, `nav/spaces.js` | `Shell.jsx`: `PhoneLayout` with the host's `places` |
 | A list screen | A large title at the left, what stands beside it at the right, one column under the places bar | Files, games, results, settings of the screen | The desk's top bar, a desk rail | `PhonePage`, `PhoneRow` | `mobile/screens/HomePhone.jsx` | `FolioPhone.jsx`: a shelf, a place |
-| Home | `MobileHome` draws it, for `CatalogHome` and `HomePhone` too: a large title, the app's sections, then one list, each file its glyph with its name over its date. The filters, sort and order stand behind one press, the rail behind another, and each opens a rail from the foot | What the desk's Home takes, the same props. A section's cards are rows down the page; `strip` on a section puts them in a sideways row, for a Home with several sections, and View all is drawn only when a section gives `more` | A table, the grid or list switch, a View all that leads nowhere new | `CatalogHome`; `HomePhone` where an app draws its own Recents | `mobile/screens/HomePhone.jsx` | `FolioPhone.jsx`: covers in strips, shelves as a list |
+| Home | `MobileHome` draws it, for `ChassisHome` and `HomePhone` too: a large title, the app's sections, then one list, each file its glyph with its name over its date. The filters, sort and order stand behind one press, the rail behind another, and each opens a rail from the foot | What the desk's Home takes, the same props. A section's cards are rows down the page; `strip` on a section puts them in a sideways row, for a Home with several sections, and View all is drawn only when a section gives `more` | A table, the grid or list switch, a View all that leads nowhere new | `ChassisHome`; `HomePhone` where an app draws its own Recents | `mobile/screens/HomePhone.jsx` | `FolioPhone.jsx`: covers in strips, shelves as a list |
 | Settings | The settings window as a page in the rail, the same tabs and rows | The app's settings | A window over the work | `HubSettingsRail frame="window"`, the same in every app | `app/SettingsHost.jsx` | `Chrome.jsx` |
 | An editing screen's top | What is open, a step either way, More, on the margin under the status band, over the picture. More opens and closes its menu; every control is round | The name of the thing, its second line, the steps | A band that hides the work | `MobileWork`, which draws `PhoneTopBar`; `ScreenFile` for a file opened to look at: Back, the name over its page, the pages in the rail | `mobile/screens/ScreenFile.jsx`, `phone/PhoneParts.jsx` | Not solved yet |
 | Work and its rail | The work is the screen, one rail under it. Rests: min (the handle and the tabs or head row), half (45% or under a named part), full (up to the top bar) | Tabs and their content, the settings of the work | A second rail, a rail beside the work, a foot bar | `PhoneRail` | `pages/Labs.jsx`, `phone/PhoneRail.jsx` | Not solved yet |
 | A screen's own actions | More in the top bar or a button at the title's right | The few presses the screen is used with | A dock floating over the work, a row of buttons made in the app | `PhoneTopBar` (`more`), `PhonePage` (`end`) | `pages/Labs.jsx` | More in the reader's title bar; the writer's file name menu |
 | A window that opens | A page or a two-level list standing in the rail at full. It covers the places bar | A form, a list to pick from, a screen's chapters | A desk popover, dialog or floating box | `PhoneRailPage`, `PhoneCatalog` in `PhoneRail`'s `catalog` | `pages/Labs.jsx`, `phone/PhoneParts.jsx` | `FolioPhone.jsx`: Contents; `KitOptions.jsx`: a sheet's options |
-| A written page | The page in one column, its chapters in the rail | The text | Chapters or contents beside the text | `DocsArticle` with `phone`; `EditorShell` (kol-component) folds | `pages/Write.jsx`: the desk screen at touch size | `FolioPhone.jsx`: a title bar with the way back, Contents in the rail |
+| A written page | The page in one column, its chapters in the rail | The text | Chapters or contents beside the text | `DocsArticle` with `phone`; `ChassisEditor` (kol-component) folds | `pages/Write.jsx`: the desk screen at touch size | `FolioPhone.jsx`: a title bar with the way back, Contents in the rail |
 | Sign in | The window's fields and buttons in the rail, as tall as the form | The app's sign-in | A floating window | `WindowSignIn` | Not on KOL's yet | Not solved yet |
 | Search | A full page: the field with a close button beside it, the tabs, rows 44 high, every result as a button at the foot. The results' table takes the phone's text | What ⌘K finds, the app's keys | A floating window, a row of key hints | `CommandOverlay` (kol-component), `CatalogSearch` | Not on KOL's yet | `Chrome.jsx`, `FolioShelf.jsx` |
 | Canvas | A rack, a board, a picture keeps its own sizes: `data-density="desk"` on it, and every phone rule leaves it and what stands on it alone | The work | Touch sizes on a module's front | `RackCase`, `ModuleFrame` and `ModuleUnit` (kol-hardware) carry it on their own | Not used | Not used |

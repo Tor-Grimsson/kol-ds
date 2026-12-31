@@ -62,6 +62,11 @@ const rendered = (src) => new Set([...src.matchAll(/<([A-Z][A-Za-z0-9]*)[\s/>.]|
 const pkgFiles = readdirSync(join(REPO, 'packages')).flatMap((d) => walk(join(REPO, 'packages', d, 'src')))
   .map((f) => ({ name: f.split('/').pop().replace(/\.(jsx?|mjs)$/, ''), renders: rendered(readFileSync(f, 'utf8')) }))
 
+/* An old name kept as a thin wrapper (`@deprecated <date> → New` over its one function) is on the retirement ledger, not a view of its own. */
+const OLD_NAMES = new Set(readdirSync(join(REPO, 'packages')).flatMap((d) => walk(join(REPO, 'packages', d, 'src'))).map((f) => readFileSync(f, 'utf8'))
+  .filter((src) => /@deprecated \d{4}-\d{2}-\d{2} → /.test(src) && (src.match(/export default function /g) ?? []).length === 1 && src.split('\n').length < 20)
+  .map((src) => src.match(/export default function ([A-Za-z0-9]+)/)[1]))
+
 const errors = []
 let checked = 0
 for (const dir of readdirSync(join(REPO, 'packages'))) {
@@ -83,6 +88,7 @@ for (const dir of readdirSync(join(REPO, 'packages'))) {
     }
   }
   for (const view of views) {
+    if (OLD_NAMES.has(view)) continue
     checked++
     const mounted = reached.has(view) || (ALIASES.get(view) ?? []).some((a) => reached.has(a))
     if (!mounted) errors.push(`${pkg}  ${view}: exported, mounted nowhere (no app renders it, nor anything they render)`)

@@ -9,7 +9,7 @@
  * the old behaviour.
  *
  * THE INTRO (LoaderAppIntro, kol-fxr 2026-11-01, the loader is the line): `loaderApp({ intro })` stamps `kol-intro`
- * on <html> before paint and the loader shows its ground only. A stage claims it (`claimIntro()`, GrowthLineStage
+ * on <html> before paint and the loader shows its ground only. A stage claims it (`claimIntro()`, LoaderGrowth
  * `intro`) and hides the loader on its own first frame; while it is stamped and unclaimed, `hideLoaderApp()` waits a
  * beat (600 ms) and, still unclaimed, ends the intro and goes the plain way, so an app calls it exactly as before.
  *

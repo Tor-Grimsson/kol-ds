@@ -46,7 +46,7 @@ A check is run as often as the table says and no more (his word, 2026-12-27: *"I
 |---|---|---|
 | `pnpm validate <gate> <gate>` | The session that edits, or an agent whose brief names them, after the last edit: only the gates that read the files touched | A second or two a gate; `folio-parts` 20, `icon-duplicates` 12 |
 | `pnpm validate` | The session that publishes, once per wave | 26 seconds (the gates run at once, one per core) |
-| `pnpm validate`, nothing changed since a clean run | Each package's `prepublishOnly` in a wave | At once: the clean run is remembered against the tree |
+| `pnpm validate`, nothing changed since a clean run | A second run he asks for | At once: the clean run is remembered against the tree. A publish runs no checks since 2026-12-31 (`prepublishOnly` left every package) |
 | `pnpm validate:render` | The session that publishes, once per job, on his yes | Only the apps whose files or used packages changed, in Kolbox dark, each at most once a day after a clean run; a changelog or a version number is no change |
 | `pnpm validate --force`, `pnpm validate:render --force` | Only when he asks; `validate:render --every-look` adds Classic and light | The full run |
 

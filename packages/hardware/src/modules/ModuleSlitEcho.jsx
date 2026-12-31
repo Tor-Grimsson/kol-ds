@@ -1,3 +1,4 @@
+import { Output } from '@kolkrabbi/kol-component'
 import FlipToggle from '../switches/FlipToggle.jsx'
 import LabeledJack from '../indicators/LabeledJack.jsx'
 import { ModuleKnob, ModuleCvKnob } from './ModuleGeneratorsParts.jsx'
@@ -20,11 +21,14 @@ export default function ModuleSlitEcho({ jack, id, canvasRef, trail, echo, space
   inConn, inRef, penConn, penRef, trigConn, trigRef, sltConn, sltRef, skwConn, skwRef, rllConn, rllRef, splConn, splRef, wobConn, wobRef }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', height: '100%', gap: 4 }}>
-      <canvas
-        ref={canvasRef}
+      <Output
+        canvasRef={canvasRef}
         width={320}
         height={180}
-        style={{ flex: 1, minHeight: 0, width: '100%', borderRadius: 2, border: 'var(--kol-hw-line) solid var(--kol-fg-08)' }}
+        aspect={null}
+        ground="none"
+        radius={0}
+        style={{ flex: 1, minHeight: 0, width: '100%', overflow: 'hidden', borderRadius: 2, border: 'var(--kol-hw-line) solid var(--kol-fg-08)' }}
       />
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
         <ModuleKnob value={trail} onChange={onTrail} label="trail" />

@@ -1,14 +1,16 @@
 import { useRef, useState } from 'react'
 import WORLD from './world.json'
 import { formatCount } from '../shared/formatSeries.js'
+import useChartEntry from '../shared/useChartEntry.js'
 
-export default function WorldMap({ rows, loading, onFilter, shapes = WORLD, unit = 'visitors' }) {
+export default function WorldMap({ rows, loading, onFilter, shapes = WORLD, unit = 'visitors', play = false, hidden = false }) {
+  const entry = useChartEntry(play, hidden)
   const wrap = useRef(null)
   const [hover, setHover] = useState(null)
   const byCc = new Map((rows || []).map((r) => [r.key, r]))
   const max = Math.max(1, ...(rows || []).map((r) => r.value))
   return (
-    <div ref={wrap} className="relative pt-6 flex-1 flex items-center" onPointerLeave={() => setHover(null)}>
+    <div ref={wrap} className={`relative pt-6 flex-1 flex items-center ${entry.uncover}`.trim()} {...entry.attr} onPointerLeave={() => setHover(null)}>
       <svg viewBox={`0 0 ${shapes.w} ${shapes.h}`} className="w-full h-auto block">
         {shapes.countries.map((c) => {
           const r = byCc.get(c.id)

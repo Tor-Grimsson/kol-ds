@@ -24,7 +24,7 @@ import OptionRow from './OptionRow.jsx'
  * object back through onChange untouched.
  *
  * Without `onChange` a text, status or select field is read-only: its value (a select's option label) shows as
- * text, no input (a read-only CollectionTable, plan-2026-12-13-chess-ui-match 5.1).
+ * text, no input (a read-only CmsCollection, plan-2026-12-13-chess-ui-match 5.1).
  */
 
 export function StatusChip({ value, options = [], onChange, variant = 'neutral', size = 'xs', cycle = false, placeholder, ariaLabel }) {

@@ -23,6 +23,7 @@ const ESCAPES = new RegExp(ESCAPE, 'gi')
 const TEXT = /\.(jsx?|mjs|cjs|tsx?|mdx?|css|json|html|txt|py|sh|svg|ya?ml)$/
 const CODE = /\.(jsx?|mjs|cjs|tsx?)$/
 const SKIP = new Set(['node_modules', 'dist', '_local', '.git', '.kol', '.vercel', '.turbo'])
+const BUILT = /apps\/vcap\/extension\/options$/
 const QUOTE = /"[^"]{1,700}"|\u201c[^\u201d]{1,700}\u201d/g
 const HIS = /\b(user(?:'s)?|his words?|his points?|he said|he asked|verbatim)\b/i
 
@@ -30,6 +31,7 @@ const walk = (dir, out = []) => {
   for (const e of readdirSync(dir, { withFileTypes: true })) {
     if (SKIP.has(e.name)) continue
     const p = join(dir, e.name)
+    if (BUILT.test(p)) continue
     if (e.isDirectory()) walk(p, out)
     else if (e.isFile() && TEXT.test(e.name)) out.push(p)
   }

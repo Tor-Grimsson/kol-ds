@@ -1,4 +1,4 @@
-// url=https://www.figma.com/design/pkH8n7uJB7rIZltD92GtFk/kol-ds-ui--library?node-id=51-28900
+// url=https://www.figma.com/design/pkH8n7uJB7rIZltD92GtFk/kol-ds-ui--library?node-id=740-8654
 // source=packages/component/src/organisms/CommandOverlay.jsx
 // component=CommandOverlay
 import figma from 'figma'

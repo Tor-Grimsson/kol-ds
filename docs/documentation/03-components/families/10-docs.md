@@ -28,7 +28,7 @@ Documentation: the docs shell, search, the workshop's exhibit parts. Alias: `wor
 
 How the family works together: [[../../04-compositions/04-workshop-system|Workshop system]].
 
-19 components, 15 pictured. Default on the left, Kolbox on the right.
+18 components, 14 pictured. Default on the left, Kolbox on the right.
 
 | Component | Drawn |
 |---|---|
@@ -45,7 +45,6 @@ How the family works together: [[../../04-compositions/04-workshop-system|Worksh
 | DocumentIndex | not on the showcase: kol-framework: a website's frame and pages; kol-website and apps/layouts draw them |
 | DocumentationReader | not on the showcase: kol-workshop: the docs viewer, its shell and tag system; a docs site draws them |
 | MarkdownBody | inside another part on the showcase |
-| ProsePreview | not on the showcase: a website or content part (kol-website and the site layouts); Blocks shows whole layouts, not these (plan 3.2) |
 | RightRail | inside another part on the showcase |
 | ShellHeader | inside another part on the showcase |
 | TagGraph | not on the showcase: kol-workshop: the docs viewer, its shell and tag system; a docs site draws them |
@@ -133,12 +132,6 @@ The docs render surface, decoupled from Vite.
 A markdown text drawn as its blocks.
 
 ![[../_assets/families/docs/markdown-body--default.png|320]] ![[../_assets/families/docs/markdown-body--kolbox.png|320]]
-
-## ProsePreview
-
-One style collection shown as a reading surface.
-
-![[../_assets/families/docs/prose-preview--default.png|320]] ![[../_assets/families/docs/prose-preview--kolbox.png|320]]
 
 ## RightRail
 

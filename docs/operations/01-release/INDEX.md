@@ -3,7 +3,7 @@ title: Release pipeline
 type: playbook
 status: active
 created: 2026-07-31
-updated: 2026-12-29
+updated: 2026-12-31
 audience: internal
 description: How to ship a new package version
 providers:
@@ -51,7 +51,7 @@ skippable**:
    dark, and measures an app at most once a day after a clean run. A red line stops the release: fix it and run it
    again, and only the app that failed is opened. `--force` and `--every-look` (Classic and light too) are his to
    ask for. Screenshots follow the same rule: Kolbox dark, and only the ones he has to judge.
-4. `pnpm publish --no-git-checks` from the package dir. Every package runs `pnpm validate` first (`prepublishOnly`, since 2026-12-06): a failing gate stops the publish. The gates run once for the wave: a clean run is remembered against the tree, so the second package onward gets its answer at once.
+4. `pnpm publish --no-git-checks` from the package dir. **A publish runs no checks and waits on none** (his ruling 2026-12-31: "if this blocks work because I dont allow checks THEN ITS BROKEN"). `prepublishOnly` left every package that day; it had run `pnpm validate` since 2026-12-06. The checks run when he asks for them.
 5. **Verify on the registry**: `npm view @kolkrabbi/kol-<name> version`.
 6. **Update [[02-shipped-packages|SHIPPED-PACKAGES.md]]** in the same pass, and where
    the wave answers a lobby ticket, close the ticket with the version cited.

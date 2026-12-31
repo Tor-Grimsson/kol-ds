@@ -35,15 +35,27 @@ function ParamSelect({ value, options, onChange, className = 'min-w-0 flex-1' })
 }
 
 const OFF_ON = [{ value: 'off', label: 'Off' }, { value: 'on', label: 'On' }]
-function OffOn({ on, onChange }) {
-  return <TabsRow variant="track" choice className="w-full" tabs={OFF_ON} value={on ? 'on' : 'off'} onChange={(v) => onChange(v === 'on')} />
+/**
+ * OffOn: A choice of Off or On.
+ *
+ * @param {boolean}  on        On is picked
+ * @param {Function} onChange  `(on) => void`
+ * @param {string}   [label]   the choice's name, for a screen reader
+ */
+export function OffOn({ on, onChange, label }) {
+  return <TabsRow variant="track" choice ariaLabel={label} className="w-full" tabs={OFF_ON} value={on ? 'on' : 'off'} onChange={(v) => onChange(v === 'on')} />
 }
 
 function CommitInput({ value, onCommit, lead, ...rest }) {
   return <Input size="xs" prefix={lead} className="min-w-0 flex-1" value={String(value)} onCommit={(text) => { if (text !== '') onCommit(text) }} {...rest} />
 }
 
-function AboutButton({ about }) {
+/**
+ * AboutButton: A button that opens a short text.
+ *
+ * @param {Object} [about]  `{ kind, engine, dimension, basis }`: the first three on one quiet line, `basis` under it; unset, no button
+ */
+export function AboutButton({ about }) {
   const [id] = useState(() => `about-${Math.random().toString(36).slice(2)}`)
   if (!about) return null
   return (
@@ -57,7 +69,15 @@ function AboutButton({ about }) {
   )
 }
 
-function RollScopes({ scopes, onRoll, onReset, extra = null }) {
+/**
+ * RollScopes: Buttons that roll one group each.
+ *
+ * @param {Object[]}  scopes   `[{ id, label }]`, two to a row
+ * @param {Function}  onRoll   `(scope) => void`, a press
+ * @param {Function}  onReset  `(scope) => void`, a press with Alt held
+ * @param {ReactNode} [extra]  buttons after them
+ */
+export function RollScopes({ scopes, onRoll, onReset, extra = null }) {
   if (!scopes.length && !extra) return null
   return (
     <ButtonGroup columns={2} data-roll-scopes>

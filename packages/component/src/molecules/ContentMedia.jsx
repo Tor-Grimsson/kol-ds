@@ -1,8 +1,12 @@
 import { cloneElement, isValidElement, useEffect, useRef, useState } from 'react'
 import AssetPlaceholder from '../utilities/AssetPlaceholder.jsx'
+import Output from './Output.jsx'
 
 /**
  * ContentMedia: the media slot of the content-card system.
+ *
+ * The picture is drawn by `Output`; the size, the ratio, the border, the tint and
+ * the placeholder are this part's.
  *
  * Ratio is the only knob (`fit` was cut 2026-08-15: a card image covers,
  * full stop). No children → AssetPlaceholder at the same ratio, so a card
@@ -116,11 +120,12 @@ export default function ContentMedia({
   const round = radius ? 'rounded-[var(--kol-radius-4)]' : ''
   return (
     <div
-      className={`relative ${fillHeight ? 'h-full w-auto' : 'w-full'} overflow-hidden ${round} ${FIT[fit] ?? FIT.cover} ${frame ? 'bg-ui-field border border-ui-line' : ''} ${border ? 'border border-ui-line' : ''} ${zoom ? `kol-media-zoom${zoom === 'hero' ? ' is-hero' : ''}` : ''} ${borderHover ? 'transition-colors hover:border-ui-line' : ''} ${ratio == null ? 'h-full' : ''} ${className}`.trim()}
+      className={`relative ${fillHeight ? 'h-full w-auto' : 'w-full'} overflow-hidden ${round} ${frame ? 'bg-ui-field border border-ui-line' : ''} ${border ? 'border border-ui-line' : ''} ${borderHover ? 'transition-colors hover:border-ui-line' : ''} ${ratio == null ? 'h-full' : ''} ${className}`.trim()}
       style={{ ...(ratio != null ? { aspectRatio: ratio } : null), background: bg }}
     >
-      {fade ? withFade(children) : children}
-      {ring && <div className={`kol-media-ring pointer-events-none absolute inset-0 border border-ui-line ${round}`} />}
+      <Output aspect="auto" ground="none" radius={radius ? 4 : 0} line={ring} className="h-full">
+        <span className={`block size-full ${FIT[fit] ?? FIT.cover} ${zoom ? `kol-media-zoom${zoom === 'hero' ? ' is-hero' : ''}` : ''}`.trim()}>{fade ? withFade(children) : children}</span>
+      </Output>
     </div>
   )
 }

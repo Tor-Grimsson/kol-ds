@@ -24,7 +24,7 @@ export function TabsTrack({ tabs = [], value, onChange, size = 'xs', className =
     onChange?.(ids[all.indexOf(to)])
   }
   return (
-    <div role={choice ? 'group' : 'tablist'} aria-label={ariaLabel} onKeyDown={choice ? undefined : onKeyDown} className={`kol-tabs-track kol-tabs-track--${md ? 'md' : 'sm kol-tabs--kolbox-sm'} ${wide ? 'flex w-full' : choice ? 'flex' : 'inline-flex'} items-center ${md ? 'h-8' : 'gap-px'} p-[var(--kol-tabs-track-inset)] ${className}`}>
+    <div role={choice ? 'group' : 'tablist'} aria-label={ariaLabel} onKeyDown={choice ? undefined : onKeyDown} className={`kol-tabs-track kol-tabs-track--${md ? 'md' : 'sm kol-tabs--kolbox-sm'} ${wide ? 'flex w-full' : choice ? 'flex' : 'inline-flex'} items-center ${md ? 'h-8' : choice ? '' : 'gap-px'} ${choice ? 'kol-tabs-track--choice p-0!' : 'p-[var(--kol-tabs-track-inset)]'} ${className}`}>
       {tabs.map((t) => {
         const { value: v, label, disabled, ariaLabel: name, tooltip = typeof label === 'string' ? undefined : name } = typeof t === 'string' ? { value: t, label: t } : t
         const on = v === value
@@ -53,7 +53,7 @@ export function TabsTrack({ tabs = [], value, onChange, size = 'xs', className =
 /**
  * TabsRow: Tabs that switch what a page shows. A row of tabs that switches what a page shows, with the one you are on lit.
  *
- * @param {Array}                                        tabs                     `{ id, label, icon }` for each; `value` works in place of `id`
+ * @param {Array}                                        tabs                     `{ id, label, icon }` for each; `value` works in place of `id`; `chip`: a tab with an `href` is a link, so it opens in a new tab and its address copies
  * @param {string}                                       value                    the tab you are on
  * @param {Function}                                     onChange                 `(id) => void`, on a press or an arrow key
  * @param {'underline'|'chip'|'text'|'track'|'cell'}     [variant='underline']    a line under the lit tab, a fill on it, bright text, a track with the lit tab inside, or `cell`: filled cells sharing the width, each an icon over its word, the lit one on the ground behind the row
@@ -62,19 +62,20 @@ export function TabsTrack({ tabs = [], value, onChange, size = 'xs', className =
  * @param {boolean}                                      [filled=false]           `chip`: every chip shows its fill at rest
  * @param {boolean}                                      [tracked=false]          `text`: wider letter spacing
  * @param {'scroll'|'wrap'}                              [overflow='scroll']      a row too wide scrolls sideways, or breaks onto a second line
- * @param {boolean}                                      [choice=false]           `track`: a choice between options, not tabs
+ * @param {boolean}                                      [choice=false]           `track`: a choice between options, not tabs; the picked one is darker than the track, edge to edge, with a line around it
  * @param {boolean}                                      [fill]                   `track` and `underline`: the tabs share the width
  * @param {ElementType}                                  [iconComponent]          your own icon in place of KOL's, given `{ name, size, className }`
+ * @param {ElementType}                                  [linkComponent]          `chip`: a router's Link for the tabs with an `href`, given `to` in place of `href`
  * @param {string}                                       [ariaLabel]              the name of the row
  * @param {string}                                       [className]              extra classes
  */
-export default function TabsRow({ tabs: raw = [], value, onChange, variant, look: lookLegacy, type, filled = false, size, tracked = false, overflow = 'scroll', ariaLabel, className, style, iconComponent, choice = false, fill }) {
+export default function TabsRow({ tabs: raw = [], value, onChange, variant, look: lookLegacy, type, filled = false, size, tracked = false, overflow = 'scroll', ariaLabel, className, style, iconComponent, linkComponent, choice = false, fill }) {
   if (variant === 'track') return <TabsTrack tabs={raw} value={value} onChange={onChange} size={size} className={className} choice={choice} fill={fill} ariaLabel={ariaLabel} />
   const tabs = raw.map((t) => ({ ...t, id: t.id ?? t.value }))
   const look = variant ?? lookLegacy ?? 'underline'
   const wrap = overflow === 'wrap'
   if (look === 'cell') return <CellTabs tabs={tabs} value={value} onChange={onChange} ariaLabel={ariaLabel} iconComponent={iconComponent} className={className} />
-  if (look === 'chip') return <Overflow mode={overflow} value={value}><ChipTabs tabs={tabs} value={value} onChange={onChange} size={size ?? 'xs'} filled={filled} ariaLabel={ariaLabel} className={`${wrap ? 'flex-wrap ' : ''}${className ?? ''}`} /></Overflow>
+  if (look === 'chip') return <Overflow mode={overflow} value={value}><ChipTabs tabs={tabs} value={value} onChange={onChange} size={size ?? 'xs'} filled={filled} ariaLabel={ariaLabel} linkComponent={linkComponent} className={`${wrap ? 'flex-wrap ' : ''}${className ?? ''}`} /></Overflow>
   if (look === 'text') return <Overflow mode={overflow} value={value}><TextTabs tabs={tabs} value={value} onChange={onChange} size={size ?? 14} tracked={tracked} className={`${wrap ? 'flex-wrap gap-y-2 ' : ''}${className ?? 'gap-6'}`} style={style} /></Overflow>
   return <Overflow mode={overflow} value={value}><UnderlineTabs tabs={tabs} value={value} onChange={onChange} wrap={wrap} type={type ?? 'mono'} size={size} fill={fill} iconComponent={iconComponent} /></Overflow>
 }
@@ -96,13 +97,13 @@ function Overflow({ mode, value, children }) {
   return <div ref={ref} className="kol-tabs-scroll kol-scroll-fade--x">{children}</div>
 }
 
-function ChipTabs({ tabs, value, onChange, size, filled, ariaLabel, className }) {
+function ChipTabs({ tabs, value, onChange, size, filled, ariaLabel, linkComponent, className }) {
   return (
     <div className={`flex items-center ${filled ? 'gap-2' : 'gap-1'} ${className}`.trim()} role="tablist" aria-label={ariaLabel}>
       {tabs.map((t) => {
         const active = t.id === value
         return (
-          <Button key={t.id} className={`${filled ? 'kol-btn-tab-filled' : 'kol-btn-tab'}${active ? ' kol-btn-pressed' : ''}`} size={size} role="tab" aria-selected={active} data-active={active || undefined} onClick={() => onChange?.(t.id)}>
+          <Button key={t.id} className={`${filled ? 'kol-btn-tab-filled' : 'kol-btn-tab'}${active ? ' kol-btn-pressed' : ''}`} size={size} role="tab" aria-selected={active} data-active={active || undefined} {...(t.href ? { href: t.href, linkComponent } : { onClick: () => onChange?.(t.id) })}>
             {t.label}
           </Button>
         )

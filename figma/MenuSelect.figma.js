@@ -1,4 +1,4 @@
-// url=https://www.figma.com/design/pkH8n7uJB7rIZltD92GtFk/kol-ds-ui--library?node-id=235-11741
+// url=https://www.figma.com/design/pkH8n7uJB7rIZltD92GtFk/kol-ds-ui--library?node-id=739-25534
 // source=packages/component/src/molecules/MenuSelect.jsx
 // component=MenuSelect
 import figma from 'figma'

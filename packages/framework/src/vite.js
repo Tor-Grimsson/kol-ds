@@ -46,7 +46,7 @@ export function devFavicon({ label = 'K', ground = '#7C5CFF', ink = '#FFFFFF' } 
  * @param {number} [opts.size=64] the mark's edge in px
  * @param {boolean|string|string[]} [opts.intro] THE LOADER IS THE LINE (LoaderAppIntro, kol-fxr 2026-11-01): on these
  *                                paths (`true` = `/`) with motion allowed, a pre-paint script stamps `kol-intro` on <html>
- *                                and the loader shows its ground only: a stage that claims the intro (GrowthLineStage
+ *                                and the loader shows its ground only: a stage that claims the intro (LoaderGrowth
  *                                `intro`) draws over it and hides it on its first frame; unclaimed, `hideLoaderApp()`
  *                                lets it go after 600 ms. Off (default), the HTML is byte-identical to the plain loader
  */

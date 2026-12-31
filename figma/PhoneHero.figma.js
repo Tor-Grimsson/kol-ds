@@ -1,4 +1,4 @@
-// url=https://www.figma.com/design/pkH8n7uJB7rIZltD92GtFk/kol-ds-ui--library?node-id=669-1825
+// url=https://www.figma.com/design/pkH8n7uJB7rIZltD92GtFk/kol-ds-ui--library?node-id=740-40003
 // source=packages/shell/src/PhoneScreen.jsx
 // component=PhoneHero
 import figma from 'figma'

@@ -99,11 +99,11 @@ Every page that fits AppClassic, from `scripts/data/nav/placements.js` (the list
 | `CatalogPage` | runs here today |
 | `CatalogFile` | fits, placed for review |
 | `CatalogLibrary` | fits, placed for review |
-| `CatalogHome` | fits, placed for review |
+| `ChassisHome` | fits, placed for review |
 | `CatalogFrame` | fits, placed for review |
 | `CatalogSearch` | fits, placed for review |
 | `SettingsScaffold` | fits, placed for review |
-| `EditorShell` | fits, placed for review |
+| `ChassisEditor` | fits, placed for review |
 | `MediaLibrary` | runs here today |
 | `Notes` | runs here today |
 | `TimeSet` | fits, placed for review |

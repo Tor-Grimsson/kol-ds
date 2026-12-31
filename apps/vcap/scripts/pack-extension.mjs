@@ -6,7 +6,7 @@
 // Zip structure: vcap/ at root, so recipients can drag-load-unpacked the
 // extracted folder directly.
 //
-// Uses an explicit whitelist — only the files/folders actually part of the
+// Uses an explicit whitelist: only the files/folders actually part of the
 // extension get included. Robust across environments (local mac, Vercel
 // build image, etc.) because it doesn't depend on filesystem layout or the
 // system `zip` CLI.
@@ -38,8 +38,8 @@ for (const f of readdirSync(publicDir)) {
 }
 
 // Explicit whitelist of what goes in the extension zip.
-// Anything outside this list — docs/, web/, .git/, node_modules/, .pnpm-store/,
-// .claude/, LLM_RULES.md, etc. — is automatically excluded.
+// Anything outside this list (docs/, web/, .git/, node_modules/, .pnpm-store/,
+// .claude/, LLM_RULES.md and so on) is automatically excluded.
 const INCLUDE = [
   { type: 'file', name: 'manifest.json' },
   { type: 'file', name: 'background.js' },

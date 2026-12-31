@@ -9,6 +9,7 @@ parts:
 examples:
   - basic
   - description
+  - sizes
   - disabled
 tags:
   - domain/components

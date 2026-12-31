@@ -81,7 +81,7 @@ The second half of the same day's re-rule ([[00-taxonomy|taxonomy]] § An atom P
 | atoms | `AssetGrid`, `Popover`, `OverlayGlassPanel`, `TiltCard` | Paint nothing of their own: a grid wrapper, a positioning mechanism, a surface treatment, a transform wrapper |
 | atoms | `AssetPlaceholder`, `TransparentX`, `ExitPreview`, `ProsePreview` | Paint, but never stand alone: Image/Graphic's fallback state, a mark drawn onto a slot, fixed-position chrome (its CSS ships from kol-framework), a type specimen |
 | molecules | `ButtonGroup`, `FullscreenOverlay`, `LoaderOverlay`, `ErrorBoundary` | A group of Buttons, row, stack or joined: the segmented control (2026-11-06); the scrim+overlay mechanism five components wear; a slot pass-through; a guard that paints only on crash |
-| organisms | `EditorShell` | A slot frame: AssetGrid at region scale |
+| organisms | `ChassisEditor` | A slot frame: AssetGrid at region scale |
 
 Struck by the user: `MenuPopover` (renders a MenuItem, visual; dies on its own deprecation track), the `Section`/`LabeledControl` merge flag (group header vs field label, different roles). `FullscreenOverlay` is the one row held on the placement test alone: it does paint, but is only ever worn. *(2026-11-07: `FullscreenOverlay` and `LoaderOverlay` moved to molecules, FullscreenOverlay composes the CloseButton molecule, and a utility may not import a molecule; see [[00-taxonomy|taxonomy]].)*
 

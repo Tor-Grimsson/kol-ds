@@ -1,9 +1,9 @@
 {
-  "generated": "2026-12-29",
+  "generated": "2026-12-31",
   "counts": {
     "atoms": 58,
-    "molecules": 149,
-    "organisms": 255,
+    "molecules": 150,
+    "organisms": 261,
     "modules": 5,
     "utilities": 29
   },
@@ -70,7 +70,7 @@
     {
       "name": "AssetGrid",
       "pkg": "@kolkrabbi/kol-component",
-      "tier": "utilities",
+      "tier": "molecules",
       "function": "structure",
       "description": "A responsive grid for asset figures.",
       "props": [
@@ -3021,53 +3021,6 @@
       ]
     },
     {
-      "name": "ProsePreview",
-      "pkg": "@kolkrabbi/kol-component",
-      "tier": "utilities",
-      "function": "display",
-      "description": "One style collection shown as a reading surface.",
-      "props": [
-        {
-          "prop": "collection",
-          "type": "none",
-          "def": "'prose'",
-          "desc": ""
-        },
-        {
-          "prop": "quote",
-          "type": "none",
-          "def": "'Above as below: justice is a starfield.'",
-          "desc": ""
-        },
-        {
-          "prop": "h1",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "paragraph",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "code",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "pullout",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        }
-      ],
-      "usedBy": [],
-      "textStyles": []
-    },
-    {
       "name": "SectionText",
       "pkg": "@kolkrabbi/kol-component",
       "tier": "molecules",
@@ -5422,6 +5375,16 @@
       "textStyles": []
     },
     {
+      "name": "OverlayMark",
+      "pkg": "@kolkrabbi/kol-component",
+      "tier": "utilities",
+      "function": null,
+      "description": "One handle on a canvas.",
+      "props": [],
+      "usedBy": [],
+      "textStyles": []
+    },
+    {
       "name": "OverlayLineSwell",
       "pkg": "@kolkrabbi/kol-component",
       "tier": "utilities",
@@ -6450,98 +6413,6 @@
       ],
       "usedBy": [],
       "textStyles": []
-    },
-    {
-      "name": "SectionCardItem",
-      "pkg": "@kolkrabbi/kol-component",
-      "tier": "molecules",
-      "function": "structure",
-      "description": "A feature card with an icon and visual.",
-      "props": [
-        {
-          "prop": "imageAspectRatio",
-          "type": "none",
-          "def": "'auto'",
-          "desc": ""
-        },
-        {
-          "prop": "coarseReveal",
-          "type": "none",
-          "def": "'in-view'",
-          "desc": ""
-        },
-        {
-          "prop": "imagePosition",
-          "type": "none",
-          "def": "'center'",
-          "desc": ""
-        },
-        {
-          "prop": "className",
-          "type": "none",
-          "def": "''",
-          "desc": ""
-        },
-        {
-          "prop": "title",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "icon",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "visual",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "description",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "backgroundColor",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "href",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "onNavigate",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "zoom",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "style",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        }
-      ],
-      "usedBy": [],
-      "textStyles": [
-        "kol-helper-16",
-        "kol-mono-12"
-      ]
     },
     {
       "name": "CodeBlock",
@@ -10588,11 +10459,21 @@
       "textStyles": []
     },
     {
-      "name": "EditorShell",
+      "name": "ChassisEditor",
       "pkg": "@kolkrabbi/kol-component",
       "tier": "utilities",
       "function": "structure",
       "description": "The two-rail editor layout frame.",
+      "props": [],
+      "usedBy": [],
+      "textStyles": []
+    },
+    {
+      "name": "EditorShell",
+      "pkg": "@kolkrabbi/kol-component",
+      "tier": "utilities",
+      "function": null,
+      "description": "The old name of `ChassisEditor`, the same props.",
       "props": [
         {
           "prop": "railWidth",
@@ -11162,11 +11043,21 @@
       "textStyles": []
     },
     {
-      "name": "GrowthLineStage",
+      "name": "LoaderGrowth",
       "pkg": "@kolkrabbi/kol-component",
       "tier": "organisms",
       "function": "display",
-      "description": "",
+      "description": "The app loader's growing line.",
+      "props": [],
+      "usedBy": [],
+      "textStyles": []
+    },
+    {
+      "name": "GrowthLineStage",
+      "pkg": "@kolkrabbi/kol-component",
+      "tier": "organisms",
+      "function": null,
+      "description": "The old name of `LoaderGrowth`, the same props.",
       "props": [
         {
           "prop": "shape",
@@ -13566,6 +13457,16 @@
       "textStyles": []
     },
     {
+      "name": "Output",
+      "pkg": "@kolkrabbi/kol-component",
+      "tier": "molecules",
+      "function": "media",
+      "description": "A box with a picture in it.",
+      "props": [],
+      "usedBy": [],
+      "textStyles": []
+    },
+    {
       "name": "DocPage",
       "pkg": "@kolkrabbi/kol-component",
       "tier": "molecules",
@@ -13717,11 +13618,21 @@
       ]
     },
     {
-      "name": "CollectionTable",
+      "name": "CmsCollection",
       "pkg": "@kolkrabbi/kol-component",
       "tier": "organisms",
       "function": "display",
       "description": "A full-screen CMS record editor.",
+      "props": [],
+      "usedBy": [],
+      "textStyles": []
+    },
+    {
+      "name": "CollectionTable",
+      "pkg": "@kolkrabbi/kol-component",
+      "tier": "organisms",
+      "function": null,
+      "description": "The old name of `CmsCollection`, the same props.",
       "props": [
         {
           "prop": "columns",
@@ -13989,11 +13900,21 @@
       "textStyles": []
     },
     {
-      "name": "FileTable",
+      "name": "FilesList",
       "pkg": "@kolkrabbi/kol-component",
       "tier": "organisms",
       "function": "display",
       "description": "A list of files.",
+      "props": [],
+      "usedBy": [],
+      "textStyles": []
+    },
+    {
+      "name": "FileTable",
+      "pkg": "@kolkrabbi/kol-component",
+      "tier": "organisms",
+      "function": null,
+      "description": "The old name of `FilesList`, the same props.",
       "props": [
         {
           "prop": "rows",
@@ -14119,7 +14040,7 @@
       "pkg": "@kolkrabbi/kol-component",
       "tier": "organisms",
       "function": "overlay",
-      "description": "",
+      "description": "The one window, with content in it.",
       "props": [
         {
           "prop": "steps",
@@ -14499,6 +14420,16 @@
           "desc": ""
         }
       ],
+      "usedBy": [],
+      "textStyles": []
+    },
+    {
+      "name": "FieldRange",
+      "pkg": "@kolkrabbi/kol-component",
+      "tier": "organisms",
+      "function": null,
+      "description": "Two numbers, from and to.",
+      "props": [],
       "usedBy": [],
       "textStyles": []
     },
@@ -18715,6 +18646,36 @@
       "textStyles": []
     },
     {
+      "name": "OffOn",
+      "pkg": "@kolkrabbi/kol-component",
+      "tier": "organisms",
+      "function": null,
+      "description": "A choice of Off or On.",
+      "props": [],
+      "usedBy": [],
+      "textStyles": []
+    },
+    {
+      "name": "AboutButton",
+      "pkg": "@kolkrabbi/kol-component",
+      "tier": "organisms",
+      "function": null,
+      "description": "A button that opens a short text.",
+      "props": [],
+      "usedBy": [],
+      "textStyles": []
+    },
+    {
+      "name": "RollScopes",
+      "pkg": "@kolkrabbi/kol-component",
+      "tier": "organisms",
+      "function": null,
+      "description": "Buttons that roll one group each.",
+      "props": [],
+      "usedBy": [],
+      "textStyles": []
+    },
+    {
       "name": "StackCards",
       "pkg": "@kolkrabbi/kol-component",
       "tier": "organisms",
@@ -21418,7 +21379,7 @@
       "pkg": "@kolkrabbi/kol-dashboards",
       "tier": "molecules",
       "function": "display",
-      "description": "",
+      "description": "Days as tiles, weeks as columns.",
       "props": [
         {
           "prop": "days",
@@ -22738,23 +22699,6 @@
       "usedBy": [
         "WebsiteNavbar"
       ],
-      "textStyles": []
-    },
-    {
-      "name": "WebsiteFooter",
-      "pkg": "@kolkrabbi/kol-framework",
-      "tier": "organisms",
-      "function": "wayfinding",
-      "description": "",
-      "props": [
-        {
-          "prop": "owner",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        }
-      ],
-      "usedBy": [],
       "textStyles": []
     },
     {
@@ -33900,7 +33844,7 @@
       "pkg": "@kolkrabbi/kol-shell",
       "tier": "organisms",
       "function": "navigation",
-      "description": "An app's places on mobile, or a working screen's tools.",
+      "description": "An app's places on mobile.",
       "props": [
         {
           "prop": "items",
@@ -34981,169 +34925,12 @@
       "textStyles": []
     },
     {
-      "name": "CatalogHome",
+      "name": "ChassisHome",
       "pkg": "@kolkrabbi/kol-shell",
       "tier": "organisms",
       "function": "structure",
       "description": "An app's Home file browser.",
-      "props": [
-        {
-          "prop": "listTop",
-          "type": "none",
-          "def": "false",
-          "desc": ""
-        },
-        {
-          "prop": "view",
-          "type": "none",
-          "def": "'grid'",
-          "desc": ""
-        },
-        {
-          "prop": "cardProps",
-          "type": "none",
-          "def": "{}",
-          "desc": ""
-        },
-        {
-          "prop": "selected",
-          "type": "none",
-          "def": "new Set()",
-          "desc": ""
-        },
-        {
-          "prop": "draggable",
-          "type": "none",
-          "def": "false",
-          "desc": ""
-        },
-        {
-          "prop": "sidebar",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "places",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "topBar",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "lead",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "controls",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "filters",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "title",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "glyph",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "mark",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "tag",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "titleMenu",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "cards",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "list",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "gridClassName",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "onSelect",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "scope",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "dragType",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "onDropFolder",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "onDelete",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "sections",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        },
-        {
-          "prop": "children",
-          "type": "none",
-          "def": "none",
-          "desc": ""
-        }
-      ],
+      "props": [],
       "usedBy": [],
       "textStyles": []
     },

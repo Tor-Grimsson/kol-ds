@@ -1,8 +1,10 @@
-import { toDate } from '../../utilities/calendarDates.js'
+import ButtonBase from '../../atoms/ButtonBase.jsx'
+import { toDate, eventName } from '../../utilities/calendarDates.js'
+import { PRESS_ROW } from './scheduleBars.js'
 
 const MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
-export default function ScheduleTimeline({ year, rows = [], today, label = 'Phase', months = MONTHS_SHORT }) {
+export default function ScheduleTimeline({ year, rows = [], today, label = 'Phase', months = MONTHS_SHORT, onEvent }) {
   const t = today ? toDate(today) : null
   const yr = year ?? (t ?? new Date()).getFullYear()
   const at = (d, end = false) => {
@@ -25,14 +27,16 @@ export default function ScheduleTimeline({ year, rows = [], today, label = 'Phas
         {rows.map((r, i) => {
           const a = at(toDate(r.start))
           const b = at(toDate(r.end ?? r.start), true)
+          const Row = onEvent ? ButtonBase : 'div'
+          const press = onEvent ? { onClick: () => onEvent(r.source ?? r), 'aria-label': eventName(r.label, toDate(r.start)) } : null
           return (
-            <div key={i} className="flex h-[26px] items-center">
+            <Row key={i} {...press} className={`flex h-[26px] items-center ${onEvent ? `text-left ${PRESS_ROW}` : ''}`.trim()}>
               <span className={`w-[172px] mobile:w-[92px] shrink-0 truncate pl-4 mobile:pl-3 ${r.emphasis ? 'kol-mono-12 text-fg-emphasis' : 'kol-mono-10 text-body'}`}>{r.label}</span>
               <div className="relative h-full flex-1">
                 <span className={`absolute top-1/2 -translate-y-1/2 ${r.emphasis ? 'h-[7px] rounded-[var(--kol-radius-4)] bg-fg-64' : 'h-[18px] rounded-(--kol-radius-4) bg-(--kol-schedule-event)'}`}
                   style={{ left: `calc(${pct(a)} + 4px)`, width: `max(4px, calc(${pct(b - a)} - 8px))` }} />
               </div>
-            </div>
+            </Row>
           )
         })}
         {t && t.getFullYear() === yr && (

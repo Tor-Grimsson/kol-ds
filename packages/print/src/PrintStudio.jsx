@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { A4Canvas, Button, ColorInputRow, EditorShell, Input, LabeledControl, LabeledControlSection, Menu, MenuDropdown, PickerFill, Rail, RailHeader, Textarea, ToggleGroup, ZoomBar, useMobile } from '@kolkrabbi/kol-component'
+import { A4Canvas, Button, ColorInputRow, ChassisEditor, Input, LabeledControl, LabeledControlSection, Menu, MenuDropdown, PickerFill, Rail, RailHeader, Textarea, ToggleGroup, ZoomBar, useMobile } from '@kolkrabbi/kol-component'
 import { FONTS, LAYOUTS, flow, footLine, pageOf, paginateInDocument, sheetHtml, sheetsDocument, sourceOf, toDocxBlob, toMarkdown } from './index.js'
 import { logoOf, ownLogo } from './logo.js'
 import { SAMPLE } from './sample.js'
@@ -272,10 +272,10 @@ export default function PrintStudio({ studio = NONE, logoSvg = '', logoPngUrl, m
   }
   return (
     <div ref={box} className={`h-full min-h-0 ${className}`.trim()} data-print-studio>
-      <EditorShell docked leftHidden={hidden} onLeftHidden={setHidden}
+      <ChassisEditor docked leftHidden={hidden} onLeftHidden={setHidden}
         left={<Rail mode="docked" side="left" aria-label="Print" header={<RailHeader docked title="Print" />} footer={actions}>{sections}</Rail>}>
         <A4Canvas zoom={zoom} onZoom={setZoom}>{sheets}</A4Canvas>
-      </EditorShell>
+      </ChassisEditor>
       {more}
     </div>
   )

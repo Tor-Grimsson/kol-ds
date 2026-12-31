@@ -6,7 +6,7 @@ import { SECTIONS, hrefOf, pagesIn } from './catalog.js'
 import { pageOf } from './content.js'
 
 const COMPONENTS = SECTIONS.find((s) => s.id === 'components')
-const CORE = ['Atoms', 'Molecules', 'Organisms', 'Charts']
+const CORE = ['Atoms', 'Molecules', 'Organisms', 'Charts', 'Navigation', 'Files']
 const EMPTY = [148, 268, 210, 184, 232, 160, 200, 252, 168, 220, 190]
 
 /** A place on the wall with no component in it yet. */

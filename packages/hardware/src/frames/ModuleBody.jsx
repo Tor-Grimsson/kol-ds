@@ -1,3 +1,4 @@
+import { Output } from '@kolkrabbi/kol-component'
 import JackSocket from '../indicators/JackSocket.jsx'
 import LED from '../indicators/LED.jsx'
 import FlipToggle from '../switches/FlipToggle.jsx'
@@ -59,8 +60,8 @@ export default function ModuleBody({
   return (
     <div data-module-parts className={`flex flex-col gap-2 ${compact ? '' : 'p-1.5'}`.trim()}>
       {screen && (
-        <canvas {...screen.attrs} ref={screen.canvasRef} width={screen.width ?? 320} height={screen.height ?? 180}
-          className={`kol-hw-screen ${compact ? 'hidden' : 'block'}`} style={{ width: screen.width ?? 320, height: screen.height ?? 180 }} />
+        <Output canvasRef={screen.canvasRef} canvasAttrs={screen.attrs} width={screen.width ?? 320} height={screen.height ?? 180} aspect={null} ground="none" radius={0}
+          className="kol-hw-screen" style={{ display: compact ? 'none' : 'flex', flex: 'none', width: screen.width ?? 320, height: screen.height ?? 180, overflow: 'hidden' }} />
       )}
       <div className="flex items-stretch gap-4">
         {ins.length > 0 && (

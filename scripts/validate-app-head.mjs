@@ -20,11 +20,10 @@ import { fileURLToPath } from 'node:url'
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const REPOS = join(ROOT, '..')
 const OTHERS = [
-  'kol-mirror', 'kol-chess', 'kol-atlas/apps/workspace', 'kol-fxr', 'kol-monitor', 'kol-branding/apps/site', 'kol-branding/apps/brand',
+  'kol-chess', 'kol-atlas/apps/workspace', 'kol-fxr', 'kol-monitor', 'kol-branding/apps/site', 'kol-branding/apps/brand',
   'kol-website/apps/media', 'kol-website/apps/web', 'kol-website/apps/metric', 'kol-website/apps/cli', 'kol-website/apps/record',
 ]
 const WAITING = {
-  'kol-mirror': 'on an older KOL: moves when it takes 0.97.0 of kol-framework',
   'kol-atlas/apps/workspace': 'on an older KOL: moves when it takes 0.97.0 of kol-framework',
   'kol-branding/apps/site': 'on an older KOL: moves when it takes 0.97.0 of kol-framework',
   'kol-branding/apps/brand': 'on an older KOL: moves when it takes 0.97.0 of kol-framework',

@@ -11,8 +11,10 @@ import LabeledControl from '../molecules/LabeledControl.jsx'
 import { Menu } from '../molecules/Menu.jsx'
 import ControlGroup from '../molecules/ControlGroup.jsx'
 import ControlSlider from '../molecules/ControlSlider.jsx'
+import FileRow from '../molecules/FileRow.jsx'
 import TabsRow from '../molecules/TabsRow.jsx'
 import {LabeledControlSection } from './SettingsPanel.jsx'
+import Bezier from './Bezier.jsx'
 
 /**
  * KineticPanel: A kinetic type layer's controls. A kinetic type layer's controls, from kol-fxr's `src/editor/labs/Kinetic.jsx` (kol-ds-ui
@@ -34,12 +36,11 @@ import {LabeledControlSection } from './SettingsPanel.jsx'
  *   knobs         the tab's knobs [{ key, label, section, type: 'color' | 'select' | 'range', value, resolved, options,
  *                 min, max, step, bound, mixed, onChange(v) }]
  *   openType      { features: [{ tag, label }], value: { tag: on }, onToggle(tag, on) }, drawn before the `arrangement` knob
- *   path          { points: [[x, y]], onPoints(points) }, drawn after the `showPath` knob; null hides it
+ *   path          { points: [[x, y]], onPoints(points) }, drawn with `Bezier` after the `showPath` knob, a drag written once on release; null hides it
  *   morphBlend    { value, bound, onChange } on the Animation tab; null hides it
  */
 const EDIT_TIP = 'Edit elements on the canvas (click to select, drag to move, corners to scale)'
 const OFF_ON = [{ value: 'off', label: 'Off' }, { value: 'on', label: 'On' }]
-const LABEL = 'text-[length:var(--kol-kolbox-text)] leading-[var(--kol-kolbox-text-lh)] tracking-[var(--kol-kolbox-text-ls)] font-[var(--kol-kolbox-label-weight,500)]'
 const HELP = 'text-[11px] leading-[15px]'
 const META = 'font-[family-name:var(--kol-type-text-font,var(--kol-font-family-mono))] text-[10px] leading-[14px]'
 const groupTag = (gid, groups) => (gid ? String.fromCharCode(97 + (groups.indexOf(gid) % 26)) : null)
@@ -67,7 +68,7 @@ export default function KineticPanel({
     for (const k of knobs) {
       if (k.key === 'arrangement' && openType) push('OpenType', <OpenTypeMenu key="opentype" {...openType} />)
       push(k.section, <KineticKnob key={k.key} knob={k} picker={picker} />)
-      if (k.key === 'showPath' && path) push(k.section, <CustomPathPoints key="points" {...path} />)
+      if (k.key === 'showPath' && path) push(k.section, <PathPoints key="points" {...path} />)
     }
   }
 
@@ -182,24 +183,30 @@ function ElementList({ insts, idx, onSelect, marked, onMark, onGroup, onUngroup,
   const groupIds = [...new Set(insts.map((x) => x.group).filter(Boolean))]
   return (
     <>
-      <div className="flex flex-col">
+      <ul className="flex flex-col">
         {insts.map((ins, i) => {
           const tag = groupTag(ins.group, groupIds)
           return (
-            <div key={ins.id ?? i} onClick={() => onSelect?.(i)}
-              className={`flex h-(--kol-kolbox-ctl) cursor-pointer items-center gap-1 rounded-[var(--kol-radius-4)] pr-1 ${LABEL} ${i === idx ? 'bg-ui-field text-surface-on-primary' : 'text-oq-64 hover:bg-(--kol-fg-04) hover:text-surface-on-primary'}`}>
-              <span onClick={(e) => e.stopPropagation()} className="contents"><Checkbox aria-label={`Mark element ${i + 1}`} checked={marked.includes(ins.id)} onChange={() => onMark?.(ins.id)} /></span>
-              <span className={`w-4 shrink-0 ${META} text-oq-64`}>{i + 1}</span>
-              <span className="min-w-0 flex-1 truncate">{ins.text || 'Empty'}</span>
-              {tag && <span className={`shrink-0 ${META} text-oq-64`}>grp {tag}</span>}
-              <Button iconOnly="copy" aria-label="Duplicate element" onClick={(e) => { e.stopPropagation(); onDuplicate?.(i) }} />
-              <span className={insts.length <= 1 ? 'invisible pointer-events-none' : 'contents'} aria-hidden={insts.length <= 1 || undefined}>
-                <Button iconOnly="x" aria-label="Delete element" onClick={(e) => { e.stopPropagation(); onRemove?.(i) }} />
-              </span>
-            </div>
+            <FileRow
+              key={ins.id ?? i}
+              className="h-(--kol-kolbox-ctl)"
+              tree={false}
+              lead={<Checkbox aria-label={`Mark element ${i + 1}`} checked={marked.includes(ins.id)} onChange={() => onMark?.(ins.id)} />}
+              icon={<span className={`w-4 shrink-0 ${META} text-oq-64`}>{i + 1}</span>}
+              name={ins.text || 'Empty'}
+              columns={[...(tag ? [{ text: `grp ${tag}`, className: `${META} text-oq-64` }] : []), { text: '', width: insts.length > 1 ? 40 : 16 }]}
+              selected={i === idx}
+              onClick={() => onSelect?.(i)}
+              actions={(
+                <>
+                  <Button iconOnly="copy" aria-label="Duplicate element" onClick={() => onDuplicate?.(i)} />
+                  {insts.length > 1 && <Button iconOnly="x" aria-label="Delete element" onClick={() => onRemove?.(i)} />}
+                </>
+              )}
+            />
           )
         })}
-      </div>
+      </ul>
       {marked.length > 0 && (
         <ButtonGroup columns={2}>
           {marked.length >= 2 && <Button variant="primary" onClick={onGroup}>Group</Button>}
@@ -261,30 +268,37 @@ function OpenTypeMenu({ features = [], value = {}, onToggle }) {
   )
 }
 
-function CustomPathPoints({ points = [], onPoints }) {
+const toNodes = (points) => points.map(([x, y]) => ({ x, y }))
+const toPairs = (nodes) => nodes.map(({ x, y }) => [Math.round(x * 100) / 100, Math.round(y * 100) / 100])
+
+function PathPoints({ points = [], onPoints }) {
   const [moving, setMoving] = useState(null)
+  const live = useRef(null)
   const shown = moving ?? points
-  const box = useRef(null)
-  const down = (i) => (e) => {
-    if (e.button !== 0) return
-    e.preventDefault()
-    const r = box.current.getBoundingClientRect()
-    let live = shown
-    const at = (ev) => [Math.round(Math.min(1, Math.max(0, (ev.clientX - r.left) / r.width)) * 100) / 100, Math.round(Math.min(1, Math.max(0, (ev.clientY - r.top) / r.height)) * 100) / 100]
-    const move = (ev) => { live = live.map((p, j) => (j === i ? at(ev) : p)); setMoving(live) }
-    const up = () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); setMoving(null); if (live !== shown) onPoints?.(live) }
-    window.addEventListener('pointermove', move); window.addEventListener('pointerup', up)
+  const down = () => {
+    live.current = { next: null }
+    const up = () => {
+      window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up)
+      const { next } = live.current
+      live.current = null
+      setMoving(null)
+      if (next) onPoints?.(next)
+    }
+    window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up)
+  }
+  const change = (nodes) => {
+    const next = toPairs(nodes)
+    if (!live.current) {
+      if (String(next) !== String(points)) onPoints?.(next)
+      return
+    }
+    live.current.next = next
+    setMoving(next)
   }
   return (
     <div className="flex flex-col gap-2">
-      <svg ref={box} viewBox="0 0 100 100" preserveAspectRatio="none" aria-label={`Path, ${shown.length} points`} className="h-24 w-full touch-none overflow-visible rounded-[var(--kol-radius-4)] bg-ui-field" data-path-points>
-        <polyline points={shown.map(([x, y]) => `${x * 100},${y * 100}`).join(' ')} fill="none" stroke="var(--kol-oq-64)" strokeWidth="1" vectorEffect="non-scaling-stroke" />
-      </svg>
-      <div className="pointer-events-none relative -mt-26 h-24 w-full">
-        {shown.map(([x, y], i) => (
-          <span key={i} onPointerDown={down(i)} data-path-point={i} aria-label={`Point ${i + 1}`}
-            className="pointer-events-auto absolute size-2.5 -translate-1/2 cursor-grab rounded-full bg-accent-primary active:cursor-grabbing" style={{ left: `${x * 100}%`, top: `${y * 100}%` }} />
-        ))}
+      <div className="h-24" data-path-points onPointerDownCapture={(e) => { if (e.button === 0 && !live.current) down() }}>
+        <Bezier controls={false} value={toNodes(shown)} onChange={change} ariaLabel={`Path, ${shown.length} points`} className="[--kol-tone-bg:var(--kol-ui-field)]" />
       </div>
       <ButtonGroup columns={2}>
         <Button variant="primary" onClick={() => onPoints?.([...shown, [0.5, 0.5]])}>Add point</Button>

@@ -64,8 +64,8 @@ Shadows a part writes itself instead of reading the set (`pnpm validate:shadows`
 
 | Where | What | Allowed |
 | --- | --- | --- |
-| `packages/component/src/utilities/OverlayShapeHandles.jsx:10` | `<line key={i + 1} x1={dots[0].x} y1={dots[0].y} x2={p.x} y2={p.y} stroke="#fff" strokeWidt` | a gradient line drawn over the canvas, haloed black so it reads on any picture |
+| `packages/component/src/utilities/OverlayShapeHandles.jsx:12` | `<line key={i + 1} x1={dots[0].x} y1={dots[0].y} x2={p.x} y2={p.y} stroke="#fff" strokeWidt` | a gradient line drawn over the canvas, haloed black so it reads on any picture |
 | `packages/folio/src/resume/pages/Backside.jsx:23` | `<div className="w-full max-w-[560px] aspect-[1/1.4142] bg-surface-secondary border border-` | the resume's back page, a sheet of paper on the desk, as .kol-a4-sheet (moved from kol-resume 2026-12-21) |
 | `packages/folio/src/resume/pages/Cover.jsx:16` | `<div className="w-full max-w-[560px] aspect-[1/1.4142] bg-surface-secondary border border-` | the resume's cover, a sheet of paper on the desk, as .kol-a4-sheet (moved from kol-resume 2026-12-21) |
-| `packages/theme/kol-components-atoms.css:977` | `box-shadow: 0 0 4px 3.5px rgba(0, 0, 0, 0.4);` | the play disc sits on media, so its halo is black on any page |
-| `packages/theme/kol-components-organisms.css:1161` | `box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);` | a sheet of paper on the desk, white with a black shadow in either mode, as kol-styleguide drew it |
+| `packages/theme/kol-components-atoms.css:973` | `box-shadow: 0 0 4px 3.5px rgba(0, 0, 0, 0.4);` | the play disc sits on media, so its halo is black on any page |
+| `packages/theme/kol-components-organisms.css:1158` | `box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);` | a sheet of paper on the desk, white with a black shadow in either mode, as kol-styleguide drew it |

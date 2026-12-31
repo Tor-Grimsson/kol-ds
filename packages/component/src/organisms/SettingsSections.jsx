@@ -1,4 +1,6 @@
+import { useEffect, useRef } from 'react'
 import { LabeledControlSection } from './SettingsPanel.jsx'
+import { warnOnce } from '../atoms/buttonOldNames.jsx'
 import Switch from '../atoms/Switch.jsx'
 import MenuDropdown from '../molecules/MenuDropdown.jsx'
 import LabeledControl from '../molecules/LabeledControl.jsx'
@@ -74,8 +76,10 @@ const rowAlign = (row, fallback) => row.align ?? (row.type === 'choice' || row.t
  */
 export default function SettingsSections({ sections = [], divided = false, labelWidth, align, className = '' }) {
   const mobile = useMobile()
+  const root = useRef(null)
+  useEffect(() => { if (root.current?.closest('.kol-rail--docked')) warnOnce('SettingsSections:docked', 'SettingsSections: the settings window\'s rows in a docked Rail. A rail\'s sections are LabeledControlSections') }, [])
   return (
-    <div className={`kol-settings-sections flex flex-col gap-6 ${className}`.trim()}>
+    <div ref={root} className={`kol-settings-sections flex flex-col gap-6 ${className}`.trim()}>
       {sections.map((sec, i) => (
         <LabeledControlSection key={sec.id ?? `${i}:${sec.label ?? ''}`} label={sec.label} divided={divided} rowGap={sec.rowGap ?? (sec.rows?.length && sec.rows.every((r) => r.type === 'switch') ? 1 : undefined)}>
           {sec.note != null && notes(sec.note)}

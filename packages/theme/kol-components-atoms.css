@@ -309,20 +309,22 @@
 .toggle-switch-indicator {
   width: var(--kol-switch-w, 20px);
   height: var(--kol-switch-h, 12px);
+  border: var(--kol-switch-line-w) solid var(--kol-switch-line);
   border-radius: var(--kol-radius-full);
-  background-color: var(--kol-ui-field-strong);
+  background-color: var(--kol-switch-track);
   position: relative;
   flex-shrink: 0;
-  transition: background-color var(--kol-transition-base);
+  transition: background-color var(--kol-transition-base),
+              border-color var(--kol-transition-base);
 }
 
 .toggle-switch-indicator::after {
   content: '';
   position: absolute;
-  top: var(--kol-switch-inset, 2px);
-  left: var(--kol-switch-inset, 2px);
-  width: var(--kol-switch-knob, 8px);
-  height: var(--kol-switch-knob, 8px);
+  top: calc(var(--kol-switch-inset) - var(--kol-switch-line-w));
+  left: calc(var(--kol-switch-inset) - var(--kol-switch-line-w));
+  width: var(--kol-switch-knob);
+  height: var(--kol-switch-knob-h);
   border-radius: var(--kol-radius-full);
   background-color: var(--kol-switch-knob-color, var(--kol-surface-primary));
   transition: transform var(--kol-transition-base),
@@ -334,37 +336,34 @@
   cursor: not-allowed;
 }
 
-.toggle-switch--xs .toggle-switch-indicator { width: var(--kol-switch-w, 12px); height: var(--kol-switch-h, 8px); }
-.toggle-switch--xs .toggle-switch-indicator::after { width: var(--kol-switch-knob, 4px); height: var(--kol-switch-knob, 4px); }
-.toggle-switch--sm .toggle-switch-indicator { width: var(--kol-switch-w, 16px); height: var(--kol-switch-h, 10px); }
-.toggle-switch--sm .toggle-switch-indicator::after { width: var(--kol-switch-knob, 6px); height: var(--kol-switch-knob, 6px); }
-.toggle-switch--lg .toggle-switch-indicator { width: var(--kol-switch-w, 24px); height: var(--kol-switch-h, 14px); }
-.toggle-switch--lg .toggle-switch-indicator::after { width: var(--kol-switch-knob, 10px); height: var(--kol-switch-knob, 10px); }
+@media (hover: hover) {
+  .toggle-switch[data-state='off']:not(:disabled):hover .toggle-switch-indicator { background-color: var(--kol-switch-track-hover); }
+}
+.toggle-switch[data-state='off']:not(:disabled):active .toggle-switch-indicator { background-color: var(--kol-switch-track-down); }
 
 .toggle-switch[data-state='on'] .toggle-switch-indicator {
-  background-color: var(--kol-switch-track-on, var(--kol-surface-on-primary));
+  background-color: var(--kol-switch-track-on);
+  border-color: var(--kol-switch-line-on);
 }
 
 .toggle-switch[data-state='on'] .toggle-switch-indicator::after {
-  transform: translateX(var(--kol-switch-travel, 8px));
-  background-color: var(--kol-switch-knob-on, var(--kol-surface-primary));
+  transform: translateX(var(--kol-switch-travel));
+  background-color: var(--kol-switch-knob-on);
 }
 
-.toggle-switch--xs[data-state='on'] .toggle-switch-indicator::after { transform: translateX(var(--kol-switch-travel, 4px)); }
-.toggle-switch--sm[data-state='on'] .toggle-switch-indicator::after { transform: translateX(var(--kol-switch-travel, 6px)); }
-.toggle-switch--lg[data-state='on'] .toggle-switch-indicator::after { transform: translateX(var(--kol-switch-travel, 10px)); }
-
-.toggle-switch { --kol-switch-h: 16px; --kol-switch-hit: var(--kol-ctl); --kol-switch-w: 28px; --kol-switch-knob: 12px; --kol-switch-inset: 2px; --kol-switch-travel: 12px; --kol-switch-px: 4px; --kol-switch-gap: 0px; --kol-switch-border-w: 0px; }
+.toggle-switch { --kol-switch-h: 16px; --kol-switch-hit: var(--kol-ctl); --kol-switch-w: 28px; --kol-switch-knob: 12px; --kol-switch-knob-h: 8px; --kol-switch-inset: 4px; --kol-switch-travel: 8px; --kol-switch-px: 4px; --kol-switch-gap: 0px; --kol-switch-border-w: 0px; }
+.toggle-switch {
+  --kol-switch-line-w: 1px; --kol-switch-line: var(--kol-ui-line-strong); --kol-switch-line-on: color-mix(in srgb, var(--kol-accent-on-primary) 20%, var(--kol-accent-primary));
+  --kol-switch-track: var(--kol-ui-field); --kol-switch-track-hover: var(--kol-ui-field-hover); --kol-switch-track-down: var(--kol-ui-field-deep); --kol-switch-track-on: var(--kol-accent-primary);
+  --kol-switch-knob-color: var(--kol-surface-on-primary); --kol-switch-knob-on: var(--kol-accent-on-primary);
+}
+.toggle-switch--xs { --kol-switch-h: 12px; --kol-switch-w: 20px; --kol-switch-knob: 8px; --kol-switch-knob-h: 6px; --kol-switch-inset: 3px; --kol-switch-travel: 6px; }
 :is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) .toggle-switch {
   --kol-switch-focus-w: 1px; --kol-switch-focus-offset: 0px;
   --kol-switch-disabled-opacity: 0.4;
 }
-:is([data-theme-colors="kolbox"], :where([data-theme-variant="kolbox"], html:not([data-theme-variant])):not(:where([data-theme-colors], [data-theme-colors] *))) .toggle-switch {
-  --kol-switch-track-on: var(--kol-surface-on-primary);
-  --kol-switch-knob-color: var(--kol-surface-on-primary); --kol-switch-knob-on: var(--kol-surface-primary);
-}
 
-.toggle-switch.toggle-switch--touch { --kol-switch-w: 51px; --kol-switch-h: 31px; --kol-switch-knob: 27px; --kol-switch-inset: 2px; --kol-switch-travel: 20px; --kol-switch-hit: 44px; --kol-switch-px: 0px; --kol-switch-knob-color: var(--kol-surface-on-primary); }
+.toggle-switch.toggle-switch--touch { --kol-switch-w: 51px; --kol-switch-h: 31px; --kol-switch-knob: 27px; --kol-switch-knob-h: 27px; --kol-switch-inset: 2px; --kol-switch-travel: 20px; --kol-switch-hit: 44px; --kol-switch-px: 0px; --kol-switch-line-w: 0px; --kol-switch-track: var(--kol-ui-field-strong); --kol-switch-track-hover: var(--kol-ui-field-strong); --kol-switch-track-down: var(--kol-ui-field-strong); --kol-switch-track-on: var(--kol-surface-on-primary); --kol-switch-knob-on: var(--kol-surface-primary); }
 
 .kol-switch-field { display: inline-flex; align-items: flex-start; gap: 8px; cursor: pointer; }
 .kol-switch-field--end { display: flex; justify-content: space-between; gap: 16px; }
@@ -413,7 +412,7 @@
   height: var(--kol-check-size, 16px);
   border-radius: var(--kol-check-r, var(--kol-radius-4));
   border: 1px solid var(--kol-check-line, var(--kol-ui-line-strong));
-  background-color: var(--kol-check-bg, transparent);
+  background-color: var(--kol-check-bg, var(--kol-ui-field));
   transition: background-color var(--kol-transition-base),
               border-color var(--kol-transition-base);
 }
@@ -421,7 +420,7 @@
 .toggle-checkbox-indicator svg {
   width: var(--kol-check-mark-w, 10px);
   height: var(--kol-check-mark-h, 8px);
-  stroke: var(--kol-check-mark, var(--kol-color-ab-black));
+  stroke: var(--kol-check-mark, var(--kol-accent-on-primary));
   stroke-width: var(--kol-check-mark-stroke, revert-layer);
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
@@ -429,9 +428,13 @@
   transition: stroke-dashoffset var(--kol-transition-base), opacity var(--kol-transition-base);
 }
 
+@media (hover: hover) {
+  .toggle-checkbox:not(.is-active, .is-disabled):hover .toggle-checkbox-indicator { background-color: var(--kol-check-hover-bg, var(--kol-ui-field-hover)); }
+}
+
 .toggle-checkbox.is-active .toggle-checkbox-indicator {
-  background-color: var(--kol-check-on-bg, var(--kol-color-ab-white));
-  border-color: var(--kol-check-on-line, transparent);
+  background-color: var(--kol-check-on-bg, var(--kol-accent-primary));
+  border-color: var(--kol-check-on-line, color-mix(in srgb, var(--kol-accent-on-primary) 10%, var(--kol-accent-primary)));
 }
 
 .toggle-checkbox.is-active .toggle-checkbox-indicator svg {
@@ -443,13 +446,7 @@
 .toggle-checkbox.is-disabled { opacity: 0.4; cursor: default; }
 @media (prefers-reduced-motion: reduce) { .toggle-checkbox-indicator, .toggle-checkbox-indicator svg { transition: none; } }
 
-.toggle-checkbox--media .toggle-checkbox-indicator {
-  background-color: var(--kol-ui-field-strong);
-  border-color: transparent;
-}
-.toggle-checkbox--media.is-active .toggle-checkbox-indicator {
-  background-color: var(--kol-color-ab-white);
-}
+.toggle-checkbox--media { --kol-check-bg: var(--kol-ui-field-strong); --kol-check-hover-bg: var(--kol-ui-field-deep); --kol-check-line: transparent; }
 
 .toggle-checkbox--bare {
   align-items: center;
@@ -465,8 +462,7 @@
   --kol-check-focus-w: 1px; --kol-check-focus-offset: 4px;
 }
 :is([data-theme-colors="kolbox"], :where([data-theme-variant="kolbox"], html:not([data-theme-variant])):not(:where([data-theme-colors], [data-theme-colors] *))) .toggle-checkbox {
-  --kol-check-on-bg: var(--kol-surface-on-primary); --kol-check-on-line: var(--kol-surface-on-primary);
-  --kol-check-mark: var(--kol-surface-primary); --kol-check-focus-color: var(--kol-focus-ring);
+  --kol-check-focus-color: var(--kol-focus-ring);
 }
 
 .kol-radio { --kol-radio-on-line: transparent; position: relative; display: inline-flex; align-items: flex-start; gap: 8px; cursor: pointer; }
@@ -541,13 +537,13 @@
 }
 
 .slider-black::-webkit-slider-runnable-track {
-  background: linear-gradient(to right, var(--kol-slider-run, var(--kol-track-bg)) var(--p, 0%), var(--kol-track-bg) var(--p, 0%));
+  background: linear-gradient(to right, var(--kol-track-bg) var(--p0, 0%), var(--kol-slider-run, var(--kol-track-bg)) var(--p0, 0%), var(--kol-slider-run, var(--kol-track-bg)) var(--p, 0%), var(--kol-track-bg) var(--p, 0%));
   height: var(--kol-track-h);
   border-radius: var(--kol-track-r);
 }
 
 .slider-black::-moz-range-track {
-  background: linear-gradient(to right, var(--kol-slider-run, var(--kol-track-bg)) var(--p, 0%), var(--kol-track-bg) var(--p, 0%));
+  background: linear-gradient(to right, var(--kol-track-bg) var(--p0, 0%), var(--kol-slider-run, var(--kol-track-bg)) var(--p0, 0%), var(--kol-slider-run, var(--kol-track-bg)) var(--p, 0%), var(--kol-track-bg) var(--p, 0%));
   height: var(--kol-track-h);
   border-radius: var(--kol-track-r);
 }

@@ -1,4 +1,4 @@
-// url=https://www.figma.com/design/pkH8n7uJB7rIZltD92GtFk/kol-ds-ui--library?node-id=355-1379
+// url=https://www.figma.com/design/pkH8n7uJB7rIZltD92GtFk/kol-ds-ui--library?node-id=740-34578
 // source=packages/hardware/src/indicators/PatchCableOverlay.jsx
 // component=PatchCableOverlay
 import figma from 'figma'

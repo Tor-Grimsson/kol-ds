@@ -37,8 +37,8 @@
  *       another alpha.
  *       Transparent is skipped. Out of scope, with why: PAINT_SKIP.
  *   R6  SCREEN (desktop): a route that declares its fxr screen (`screen` in ROUTES; kol-fxr is the origin of every Kolbox
- *       screen, ARCHITECTURE §12) draws that screen's regions by their shell markers: `home` is fxr's Home (CatalogHome:
- *       the browser, its left Rail, the top bar, the listing), `editor` is fxr's Editor (EditorShell: left Rail, canvas,
+ *       screen, ARCHITECTURE §12) draws that screen's regions by their shell markers: `home` is fxr's Home (ChassisHome:
+ *       the browser, its left Rail, the top bar, the listing), `editor` is fxr's Editor (ChassisEditor: left Rail, canvas,
  *       right Rail with its rail top, the floating dock), `article` is a written page (left Rail, top bar, the page, On this page
  *       at the right), `page` draws no Rail of its own. `without` names the regions the app's page in 09-apps rules out: they
  *       must not be there. A route marked `switcher` (a frame fxr draws with its RailSwitcher: every screen but Home) carries it. In every Rail, text sits in

@@ -36,16 +36,11 @@ Live work only: every row here is a file in `inbox/`.
 
 | | Entry | About | Staged | State |
 |---|---|---|---|---|
-| 🟢 | [FigmaLibraryForFxrScreens](done/FigmaLibraryForFxrScreens.md) | The Figma library parts and variants fxr's screens use and the library lacks: 34 parts, 22 variants (kol-fxr) | 2026-12-21 | 🔵 `filed` |
-| 🟢 | [KolPulse](done/KolPulse.md) | `@kolkrabbi/kol-pulse`: a client's live visitors and deploys as a terminal dashboard, `npx`-runnable, on kol-terminal's banner (kol-website) | 2026-12-21 | 🔵 `filed` |
-| 🟢 | [WindowNew](done/WindowNew.md) | The New file window with size presets, built in source through kol-fxr's link; publish it (kol-fxr) | 2026-12-21 | 🔵 `filed` |
-| 🟢 | [WindowNewPerKind](done/WindowNewPerKind.md) | WindowNew: a kind may hide Transparent background (kol-fxr's Labs has no ground) | 2026-12-21 | 🔵 `filed` |
-| 🟢 | [KolTerminal](done/KolTerminal.md) | `@kolkrabbi/kol-terminal`: the kolkrabbi.io terminal's shell core (pipes, Ctrl+C, line editor, file tree) and its Rail frame as a package (kol-website) | 2026-12-21 | 🔵 `filed` |
-| 🟢 | [FolioLibraryToHisDesigns](done/FolioLibraryToHisDesigns.md) | Folio's front and two readers built to his 9 pictures, with a parts check that blocks a publish when one goes missing (kol-website) | 2026-12-21 | 🟢 closed 2026-12-21, kol-folio 0.17.0 |
-| 🔵 | [CalendarHeatmapPickAndColour](inbox/CalendarHeatmapPickAndColour.md) | CalendarHeatmap: a pick a day, a colour a day, and a calendar year in place of trailing weeks (kol-hq's recap wall) | 2026-12-29 | 🔵 `filed` |
-| 🔵 | [RadialBars](inbox/RadialBars.md) | A 24 hour dial: a bar an hour around a ring, a shaded span, a colour a group (kol-hq's recap clock) | 2026-12-29 | 🔵 `filed` |
-| 🔵 | [LineageChart](inbox/LineageChart.md) | What grew out of what: nodes on a time axis with links between them and an end mark (kol-hq's recap lines) | 2026-12-29 | 🔵 `filed` |
-| 🔵 | [ChartEntry](inbox/ChartEntry.md) | An entry motion for kol-dashboards' charts and lists, once, when they come on screen (kol-hq's recap) | 2026-12-29 | 🔵 `filed` |
+| 🔵 | [FigmaLibraryRebuildLostParts](inbox/FigmaLibraryRebuildLostParts.md) | The published Figma library lacks 21 parts the earlier library file had, and about 30 props, variants or slots fxr's screens use (kol-fxr) | 2026-12-30 | 🔵 `filed` |
+| 🔵 | [FolioShellForPages](inbox/FolioShellForPages.md) | `useShell` exported from kol-folio, so a host's page reaches Folio's Settings, keys, search and main menu (kol-hq) | 2026-12-31 | 🔵 `filed` |
+| 🔵 | [DropZone](inbox/DropZone.md) | A place to drop files on: a frame and one line while files are held over it. KOL and kol-fxr write it by hand in four places (kol-phrm) | 2026-12-31 | 🔵 `filed` |
+| 🔵 | [ControlSliderTrack](inbox/ControlSliderTrack.md) | `ControlSlider` takes a gradient as its track, for temperature and tint; today a gradient draws no track (kol-phrm) | 2026-12-31 | 🔵 `filed` |
+| 🔵 | [ChassisGapsFromPhrm](inbox/ChassisGapsFromPhrm.md) | The editor's rails take a foot, a `LeftRail` section can start closed, and `ChassisEditor docked` has a place for a full width bottom Rail (kol-phrm) | 2026-12-31 | 🔵 `filed` |
 
 ## Closed
 
@@ -74,61 +69,26 @@ Tickets this repo filed into another lobby, while they are waiting there. A fini
 
 | | Receipt | Destination | Last known | Remainder here |
 |---|---|---|---|---|
-| 🔵 | [MirrorRetire](outbox/MirrorRetire.md) | kol-fxr | 🔵 filed 2026-12-30 | none |
-| 🔵 | [LofiAniTakeTheRest](outbox/LofiAniTakeTheRest.md) | kol-fxr | 🔵 filed 2026-12-30 | none |
-| 🔵 | [TypeLabOnKolParts](outbox/TypeLabOnKolParts.md) | **kol-foundry**: `~/dev/projects/kol-foundry/lobby/INDEX.md` | 🔵 `filed` 2026-12-29 | none until it returns |
-| 📌 | [RotMonoAtTiny](outbox/RotMonoAtTiny.md) | **kol-foundry**: `~/dev/projects/kol-foundry/lobby/INDEX.md` | 🟢 `closed` 2026-12-29 | 📌 copy `TGRotMonoVF.woff2` and `TGRotMonoItalicVF.woff2` from kol-foundry `tg-typefaces/typefaces-exports/web/tg-rot-mono/` into `public/fonts/tg-typefaces/` |
-| 🟠 | [PulseVercelToKolDsUi](outbox/PulseVercelToKolDsUi.md) | **kol-website**: `~/dev/projects/kol-website/lobby/INDEX.md` | 🟠 `addressed` 2026-12-28 | none until it returns |
-| 🔵 | [AppRailNewLook-mirror](outbox/AppRailNewLook-mirror.md) | **kol-mirror**: `~/dev/projects/kol-mirror/lobby/INDEX.md` | 🔵 `filed` 2026-12-28 | none until it returns |
+| 🔵 | [OwnUiStillInFxr](outbox/OwnUiStillInFxr.md) | **kol-fxr**: `~/dev/projects/kol-fxr/lobby/INDEX.md` | 🔵 `filed` 2026-12-31 | none until it returns |
+| 🔵 | [KolNames1231-monitor](outbox/KolNames1231-monitor.md) | **kol-monitor**: `~/dev/projects/kol-monitor/lobby/INDEX.md` | 🔵 `filed` 2026-12-31 | none until it returns |
+| 🔵 | [KolNames1231-chess](outbox/KolNames1231-chess.md) | **kol-chess**: `~/dev/projects/kol-chess/lobby/INDEX.md` | 🔵 `filed` 2026-12-31 | none until it returns |
+| 🔵 | [KolNames1231-foundry](outbox/KolNames1231-foundry.md) | **kol-foundry**: `~/dev/projects/kol-foundry/lobby/INDEX.md` | 🔵 `filed` 2026-12-31 | none until it returns |
+| 🔵 | [KolNames1231-web](outbox/KolNames1231-web.md) | **kol-website**: `~/dev/projects/kol-website/lobby/INDEX.md` | 🔵 `filed` 2026-12-31 | none until it returns |
 | 🔵 | [AppRailNewLook-branding](outbox/AppRailNewLook-branding.md) | **kol-branding**: `~/dev/projects/kol-branding/lobby/INDEX.md` | 🔵 `filed` 2026-12-28 | none until it returns |
-| 🔵 | [claude-speaks-asd-ste100](outbox/claude-speaks-asd-ste100.md) | dotfiles | 🔵 `filed` 2026-12-27 | none |
-| 🔵 | [claude-md-no-em-dash](outbox/claude-md-no-em-dash.md) | dotfiles | 🔵 `filed` 2026-12-27 | none |
 | 🔵 | [ResumeBuilderInFolio-branding](outbox/ResumeBuilderInFolio-branding.md) | **kol-branding** — `~/dev/projects/kol-branding/lobby/INDEX.md` | 🔵 `filed` 2026-12-21 | none until it returns |
-| 🟢 | [ButtonSevenLooks-website](outbox/ButtonSevenLooks-website.md) | **kol-website** — `~/dev/projects/kol-website/lobby/INDEX.md` | 🟢 `closed` 2026-12-21 | none |
 | 🔵 | [ButtonSevenLooks-branding](outbox/ButtonSevenLooks-branding.md) | **kol-branding** — `~/dev/projects/kol-branding/lobby/INDEX.md` | 🔵 `filed` 2026-12-19 | none until it returns |
-| 🔵 | [ButtonSevenLooks-fxr](outbox/ButtonSevenLooks-fxr.md) | **kol-fxr** — `~/dev/projects/kol-fxr/lobby/INDEX.md` | 🔵 `filed` 2026-12-19 | none until it returns |
-| 🟢 | [RecordOffDocumentLibraryAndDeck-website](outbox/RecordOffDocumentLibraryAndDeck-website.md) | **kol-website** — `~/dev/projects/kol-website/lobby/INDEX.md` | 🟢 `closed` 2026-12-19 | plan 2.5 is free to go |
-| 🟢 | [A4PagesCutsLines-branding](outbox/A4PagesCutsLines-branding.md) | **kol-branding** — `~/dev/projects/kol-branding/lobby/INDEX.md` | 🟢 `closed` 2026-12-19 — moved to KOL from here | FolioResumeApplications part 3 now rides on RecordOffDocumentLibraryAndDeck |
-| 🟢 | [BrandColoursHome-branding](outbox/BrandColoursHome-branding.md) | **kol-branding** — `~/dev/projects/kol-branding/lobby/INDEX.md` | 🟢 `closed` 2026-12-16 — kol-brand 0.3.0 | none — retired 2026-12-16, kol-theme 0.294.0, kol-framework 0.88.0 |
-| 🔵 | [OldColourNames-fxr](outbox/OldColourNames-fxr.md) | **kol-fxr** — `~/dev/projects/kol-fxr/lobby/INDEX.md` | 🔵 `filed` 2026-12-16 | none until it returns |
-| 🔵 | [OldColourNames-website](outbox/OldColourNames-website.md) | **kol-website** — `~/dev/projects/kol-website/lobby/INDEX.md` | 🔵 `filed` 2026-12-16 | none until it returns |
-| 🟢 | [OldColourNames-branding](outbox/OldColourNames-branding.md) | **kol-branding** — `~/dev/projects/kol-branding/lobby/INDEX.md` | 🟢 `closed` 2026-12-16 — kol-brand 0.4.0, kol-deck 0.4.4 | none |
-| 🔵 | [OldColourNames-mirror](outbox/OldColourNames-mirror.md) | **kol-mirror** — `~/dev/projects/kol-mirror/lobby/INDEX.md` | 🔵 `filed` 2026-12-16 | none until it returns |
-| 🔵 | [OldColourNames-monitor](outbox/OldColourNames-monitor.md) | **kol-monitor** — `~/dev/projects/kol-monitor/lobby/INDEX.md` | 🔵 `filed` 2026-12-16 | none until it returns |
-| 🟢 | [ColourOwnSwatches-fxr](outbox/ColourOwnSwatches-fxr.md) | **kol-fxr** — `~/dev/projects/kol-fxr/lobby/INDEX.md` | 🟢 closed 2026-12-16 | **none** |
-| 🟢 | [ColourOwnValues-website](outbox/ColourOwnValues-website.md) | **kol-website** — `~/dev/projects/kol-website/lobby/INDEX.md` | 🟢 closed 2026-12-16 | **none** |
-| 🔵 | [MinimizedUI-fxr](outbox/MinimizedUI-fxr.md) | **kol-fxr** — `~/dev/projects/kol-fxr/lobby/INDEX.md` | 🔵 `filed` 2026-12-16 | none until it returns |
-| 🟢 | [BrowseAlignment-website](outbox/BrowseAlignment-website.md) | **kol-website** — `~/dev/projects/kol-website/lobby/INDEX.md` | 🟢 closed 2026-12-15 | **none** |
-| 🟢 | [BrowseAlignment-fxr](outbox/BrowseAlignment-fxr.md) | **kol-fxr** — `~/dev/projects/kol-fxr/lobby/INDEX.md` | 🟢 closed 2026-12-15 | **none** |
-| ⚫ | [SignInProtocol-atlas](outbox/SignInProtocol-atlas.md) | **kol-atlas** — `~/dev/projects/kol-atlas/lobby/INDEX.md` | ⚫ `retired` 2026-12-25, Atlas is frozen | none |
-| 🔵 | [SignInProtocol-fxr](outbox/SignInProtocol-fxr.md) | **kol-fxr** — `~/dev/projects/kol-fxr/lobby/INDEX.md` | 🔵 `filed` 2026-12-15 | none until it returns |
-| 🟢 | [OneSearch-monitor](outbox/OneSearch-monitor.md) | **kol-monitor** — `~/dev/projects/kol-monitor/lobby/INDEX.md` | 🟢 `closed` 2026-12-26 | **none** |
-| 🟢 | [OneSearch-website](outbox/OneSearch-website.md) | **kol-website** — `~/dev/projects/kol-website/lobby/INDEX.md` | 🟢 closed 2026-12-15 | **none** |
-| 🟢 | [OneSearch-fxr](outbox/OneSearch-fxr.md) | **kol-fxr** — `~/dev/projects/kol-fxr/lobby/INDEX.md` | 🟢 closed 2026-12-15 | **none** |
-| 🔵 | [lobby-done-means-gone](outbox/lobby-done-means-gone.md) | **dotfiles** — `~/.dotfiles/lobby/INDEX.md` | 🔵 filed 2026-12-15 | none |
-| 🟢 | [TgRotMono-fxr](outbox/TgRotMono-fxr.md) | **kol-fxr** — `~/dev/projects/kol-fxr/lobby/INDEX.md` | 🟢 closed 2026-12-15 | none |
-| 🔵 | [TgRotMono-branding](outbox/TgRotMono-branding.md) | **kol-branding** — `~/dev/projects/kol-branding/lobby/INDEX.md` | 🔵 filed 2026-12-14 | none |
-| 🔵 | [TgRotMono-hq](outbox/TgRotMono-hq.md) | **kol-hq** — `~/dev/projects/kol-hq/lobby/INDEX.md` | 🔵 filed 2026-12-14 | none |
-| ⚫ | [OldNamesIconMenuRow-atlas](outbox/OldNamesIconMenuRow-atlas.md) | **kol-atlas** — `~/dev/projects/kol-atlas/lobby/INDEX.md` | ⚫ `retired` 2026-12-25, Atlas is frozen | none |
-| 🟢 | [OldNamesIconMenuRow-fxr](outbox/OldNamesIconMenuRow-fxr.md) | **kol-fxr** — `~/dev/projects/kol-fxr/lobby/INDEX.md` | 🟢 closed 2026-12-15 | none, follow-up in plan-2026-12-27-next-chess-move-side-rail-folders 6.3 |
-| 🔵 | [OldNamesIconMenuRow-hq](outbox/OldNamesIconMenuRow-hq.md) | **kol-hq** — `~/dev/projects/kol-hq/lobby/INDEX.md` | 🔵 filed 2026-12-13 | none, follow-up in plan-2026-12-27-next-chess-move-side-rail-folders 6.3 |
-| 🔵 | [OldNamesIconMenuRow-mirror](outbox/OldNamesIconMenuRow-mirror.md) | **kol-mirror** — `~/dev/projects/kol-mirror/lobby/INDEX.md` | 🔵 filed 2026-12-13 | none, follow-up in plan-2026-12-27-next-chess-move-side-rail-folders 6.3 |
-| 🟢 | [OldNamesIconMenuRow-monitor](outbox/OldNamesIconMenuRow-monitor.md) | **kol-monitor** — `~/dev/projects/kol-monitor/lobby/INDEX.md` | 🟢 `closed` 2026-12-26 | none |
-| 🔵 | [ToneGreyFaintToPrimary-mirror](outbox/ToneGreyFaintToPrimary-mirror.md) | **kol-mirror** — `~/dev/projects/kol-mirror/lobby/INDEX.md` | 🔵 filed 2026-12-13 | none, follow-up in plan-2026-12-27-next-chess-move-side-rail-folders 6.3 |
-| 🟢 | [ToneGreyFaintToPrimary-monitor](outbox/ToneGreyFaintToPrimary-monitor.md) | **kol-monitor** — `~/dev/projects/kol-monitor/lobby/INDEX.md` | 🟢 `closed` 2026-12-26 | none |
-| 🔵 | [session-start-load-earns-its-keep](outbox/session-start-load-earns-its-keep.md) | **dotfiles** — `~/.dotfiles/lobby/INDEX.md` | 🔵 filed 2026-12-13 | none |
-| 🟢 | [MarkdownPageComesToBranding](outbox/MarkdownPageComesToBranding.md) | **kol-branding** — `~/dev/projects/kol-branding/lobby/INDEX.md` | 🟢 `closed` 2026-12-15, kol-styleguide 0.34.0 holds its own `MarkdownPage` | none |
 | ⚪ | [MarkdownPageFromStyleguide](outbox/MarkdownPageFromStyleguide.md) | **kol-website** — `~/dev/projects/kol-website/lobby/INDEX.md` | ⚪ parked 2026-12-09 (on hold until kol-branding publishes) | none, follow-up in plan-2026-12-27-next-chess-move-side-rail-folders 6.3 |
-| 🔵 | [TgFontsWoff2-hq](outbox/TgFontsWoff2-hq.md) | **kol-hq** — `~/dev/projects/kol-hq/lobby/INDEX.md` | 🔵 filed 2026-12-06 | none |
-| 🔵 | [MenuPartsAndPickers-fxr](outbox/MenuPartsAndPickers-fxr.md) | **kol-fxr** — `~/dev/projects/kol-fxr/lobby/INDEX.md` | 🔵 filed 2026-12-21 |
-| 🔵 | [TgTtfRetired-branding](outbox/TgTtfRetired-branding.md) | **kol-branding** — `~/dev/projects/kol-branding/lobby/INDEX.md` | 🔵 filed 2026-12-06 | none |
-| 🔵 | [IdentityMarksMoveToKolIdentity-monitor](outbox/IdentityMarksMoveToKolIdentity-monitor.md) | **kol-monitor** — `~/dev/projects/kol-monitor/lobby/INDEX.md` | 🔵 filed 2026-12-05 | **none** |
-| 🔵 | [IdentityMarksMoveToKolIdentity-mirror](outbox/IdentityMarksMoveToKolIdentity-mirror.md) | **kol-mirror** — `~/dev/projects/kol-mirror/lobby/INDEX.md` | 🔵 filed 2026-12-05 | **none** |
 
 ## History
 
 | Date | Event |
 |---|---|
+| 2026-12-31 | 🔵 **`DropZone`**, **`ControlSliderTrack`** and **`ChassisGapsFromPhrm`** filed by kol-phrm. |
+| 2026-12-31 | 🔵 **`FolioShellForPages`** filed by kol-hq. |
+| 2026-12-31 | 🟢 **`KolNames1231-hq`** closed in kol-hq, nothing owed here; the receipt moved to the history. |
+| 2026-12-31 | **`KolRelease1231-windows-and-parts`**: what it left here is done in kol-component 0.481.0 (no gradient menu with one kind); the receipt moved to the history. |
+| 2026-12-31 | The outbox read against each repo's ledger (plan-2026-12-31-after-his-review 6.3): 14 receipts their repos had finished moved to `.kol/llm-context/lobby-history/outbox/`, 11 closed, 2 deleted in kol-foundry on the user's word, and 1 kol-website archived when it cleared its lobby. |
+| 2026-12-30 | Finished work left the lobby (`lobby-done-means-gone`, plan-2026-12-30 1.3): 6 rows from the Queue, 21 tickets from `done/` and 28 receipts from `outbox/` moved to `.kol/llm-context/lobby-history/`. |
 | 2026-12-29 | **`CalendarHeatmapPickAndColour`** filed from kol-hq: CalendarHeatmap: a pick a day, a colour a day, and a calendar year in place of trailing weeks (kol-hq's recap wall). |
 | 2026-12-29 | **`RadialBars`** filed from kol-hq: A 24 hour dial: a bar an hour around a ring, a shaded span, a colour a group (kol-hq's recap clock). |
 | 2026-12-29 | **`LineageChart`** filed from kol-hq: What grew out of what: nodes on a time axis with links between them and an end mark (kol-hq's recap lines). |
@@ -1252,3 +1212,28 @@ Verified from the published tarball, not the version doc: npm was serving 200 on
 | 2026-12-28 | 🟢 **`DocsArticleRailsControlled` closed** → **kol-shell 0.186.0**: `DocsArticle`: the app holds its rails and its folders; receipt returned to kol-monitor |
 | 2026-12-28 | 🟢 **`FileTableColumnsAsData` closed** → **kol-component 0.470.0**: `FileTable`: its columns as data, and Active in file drawn; receipt returned to kol-monitor |
 | 2026-12-28 | 🟢 **`FloatingResizeFromEdges` closed** → **kol-component 0.470.0, kol-shell 0.186.0**: a floating frame resizes from any edge or corner, with no grip; receipt returned to kol-monitor |
+| 2026-12-30 | ⚫ **Six kol-mirror tickets returned as retired**: the repo is retired (kol-monitor plan 29) |
+| 2026-12-30 | 🔵 **`FigmaLibraryRebuildLostParts` filed from kol-fxr**: 21 parts built for `FigmaLibraryForFxrScreens` are not in the library file that is published now |
+| 2026-12-31 | 🔵 **`SwitchXsAndRowStatesFromLabs` filed from kol-fxr**: The smaller `xs` Switch, a colour row that can be picked and dragged, and three gaps in MenuDropdown, Menu and CanvasFrame |
+| 2026-12-30 | 🔵 **`CatalogHomeSwitchRowsAndLiveCovers` filed from kol-hq**: CatalogHome: the row and grid switch by default, rows from the same cards, and a live cover on a card (kol-hq social, Typelab) |
+| 2026-12-30 | 🔵 **`ChassisEditorExampleAndLayerRows` filed from kol-hq**: One filled-in chassis editor to copy, and LeftRail's own layer rows drawn with LayerRow (kol-hq social) |
+| 2026-12-30 | 🔵 **`ChassisRulesCheck` filed from kol-hq**: A script any app runs that fails on four chassis mistakes the parts accept today (kol-hq social) |
+| 2026-12-30 | 🔵 **`EditorShellDockRoomToken` filed from kol-hq**: Room for the floating dock as a token on the docked canvas, so an app that fits a picture to the canvas stops guessing (kol-hq social) |
+| 2026-12-30 | 🔵 **`TransportFixedLength` filed from kol-hq**: Transport: a film's fixed length shown beside the time, and the step buttons drawn when the time is a number (kol-hq social) |
+| 2026-12-30 | 🔵 **`WindowNewNameAndFormats` filed from kol-hq**: WindowNew: a name field and several sizes picked at once, for a new post (kol-hq social) |
+| 2026-12-30 | 🔵 **`ScheduleEventPress` filed from kol-hq**: Schedule: an event that can be pressed, where today only a whole day can (kol-hq social) |
+| 2026-12-30 | 🔵 **`EditorShellDockedResizable` filed from kol-hq**: The frame's `resizable` does nothing with `docked`; each app wraps both rails in RailResize and must know two token names (kol-hq social) |
+| 2026-12-31 | **`ChartEntry` closed** → **kol-dashboards@0.34.0**. Every chart and RankedList take play and hidden: a chart held at nothing, then its entry. TrendChart draws its line, RankedList grows its bars, the rest uncover from the left on the open motion token. Nothing moves under reduced motion. Needs kol-theme 0.317.0. |
+| 2026-12-31 | **`CalendarHeatmapPickAndColour` closed** → **kol-dashboards@0.34.0**. CalendarHeatmap takes onPick, colorOf, year and bands, and the day's label takes a function. With onPick a counted day is a button with Enter, Space and the focus ring. Not taken from the ticket: the five square-root depth steps, the 14 percent gap and the quiet tile at fg-06, because the chart has other users and the ticket says the depth steps still apply. |
+| 2026-12-31 | **`RadialBars` closed** → **kol-dashboards@0.34.0**. RadialBars is new: bars round a dial, the first at 12 o'clock and clockwise, inner radius 30 percent, with data, colorOf, shade, ticks, onPick, play, label and legend. It knows positions, not hours. |
+| 2026-12-31 | **`LineageChart` closed** → **kol-dashboards@0.34.0**. LineageChart is new: chains of ids over time, one row an id, the recap's own layOut, with chains, ends, colorOf, from, to, onPick, play and legend. A name is cut by its measured width. A link still runs through a name where a child is older than its parent, as in the recap. |
+| 2026-12-31 | **`CatalogHomeSwitchRowsAndLiveCovers` closed** → **kol-shell@0.193.0**. CatalogHome is now ChassisHome (the old name resolves for one release). Handed cards alone it holds the view: it draws the grid and list switch, keeps the choice in localStorage under viewKey, and draws the list as a FilesList of the same cards (columns). switch={false} is one view. A card takes media and meta. A Home with its own list, no controls.onView and no switch={false} stays as it draws and warns in dev. Needs kol-component 0.477.0 and kol-theme 0.317.0. |
+| 2026-12-31 | **`ChassisEditorExampleAndLayerRows` closed** → **kol-component@0.477.0**. LeftRail's layers rows take visible, onToggleVisible, locked, onToggleLock, onRename and onToggle; with any of them the row is a LayerRow. layers given beside sections draws the Layers section after them. The whole editor to copy is on the showcase at /components/chassis-editor and in docs/documentation/10-products/02-chassis/01-overview.md, with the what never goes in column beside it. EditorShell is now ChassisEditor (the old name resolves for one release). The example's timeline starts closed, because the frame's timeline covers the dock. |
+| 2026-12-31 | **`ChassisRulesCheck` closed** → **kol-shell@0.193.0**. tools/chassis-check.js in kol-ds-ui reads an address and a JSON list of screens and counts four mistakes: a bar inside a bar, a rail width set by the app, SettingsSections inside a docked Rail, a Home with one view. The ticket's failing case reads 4, the showcase's Chassis screens read 0. The fifth (a setting in the dock) is not counted: a page does not say which toggle is a tool. ToolRail inside a ToolRail, SettingsSections inside a docked Rail and a one-view Home also warn in dev. Run: node _local/retired/418-phone-check-runner/run.mjs tools/chassis-check.js <address> <screens.json>. |
+| 2026-12-31 | **`EditorShellDockedResizable` closed** → **kol-component@0.477.0**. ChassisEditor (EditorShell's new name) takes resizable with docked: the frame wraps left and right in RailResize with KOL's two tokens. The default stays false, a rail handed over already in a RailResize is not wrapped again, and a phone has no edge. |
+| 2026-12-31 | **`EditorShellDockRoomToken` closed** → **kol-component@0.477.0**. The docked canvas sets --kol-canvas-dock: 60 with a toolbar (the bar's 48 and the 12 under it), 0px with none and on a phone. The canvasFooter is not in the token and has none yet. |
+| 2026-12-31 | **`ScheduleEventPress` closed** → **kol-component@0.477.0**. Schedule takes onEvent: every event in all four views is a button, and so are its rows under the week. A press hands back the event as given, with its id, and does not call onSelect. href on an event is not built. In the week, Tab goes in date order inside each region (all-day row, hours, rows under the week), not across them. |
+| 2026-12-31 | **`TransportFixedLength` closed** → **kol-shell@0.193.0**. Transport takes showLength (the length after the time, read only, as 1.20 s / 5.00 s) and lengthLabel (the length as text). onStep is drawn when time is a number too: step back, the time, the length, step forward, in one bar. Needs kol-theme 0.317.0. |
+| 2026-12-31 | **`WindowNewNameAndFormats` closed** → **kol-component@0.477.0**. WindowNew takes name, onName, nameLabel and nameError (a field over the size fields; Create is off while empty or in error) and multiple, picked and onPicked (a press adds or takes away; no Width, Height or swap). onCreate gets name, and with multiple sizes: [{ id, name, w, h }]. Enter in the name field creates. |
+| 2026-12-31 | **`SwitchXsAndRowStatesFromLabs` closed** → **kol-theme@0.318.0**. All five points shipped in kol-theme 0.318.0 with kol-component 0.480.0: Switch xs is 20 by 12 (it drew at 28 by 16), the switch and checkbox take the looks from Figma, and the choice control draws its picked cell edge to edge. |
+| 2026-12-31 | 🔵 **`KolRelease1231-windows-and-parts` filed to kol-fxr**: KOL 0.480.0, and the copies fxr can drop |

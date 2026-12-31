@@ -1,4 +1,4 @@
-// url=https://www.figma.com/design/pkH8n7uJB7rIZltD92GtFk/kol-ds-ui--library?node-id=480-2643
+// url=https://www.figma.com/design/pkH8n7uJB7rIZltD92GtFk/kol-ds-ui--library?node-id=740-30039
 // source=packages/component/src/molecules/PaletteHarmonyWheel.jsx
 // component=PaletteHarmonyWheel
 import figma from 'figma'

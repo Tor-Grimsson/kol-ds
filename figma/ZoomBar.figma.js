@@ -1,4 +1,4 @@
-// url=https://www.figma.com/design/pkH8n7uJB7rIZltD92GtFk/kol-ds-ui--library?node-id=584-1763
+// url=https://www.figma.com/design/pkH8n7uJB7rIZltD92GtFk/kol-ds-ui--library?node-id=740-25924
 // source=packages/component/src/molecules/ZoomBar.jsx
 // component=ZoomBar
 import figma from 'figma'

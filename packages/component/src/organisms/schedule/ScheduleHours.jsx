@@ -1,13 +1,13 @@
 import ButtonBase from '../../atoms/ButtonBase.jsx'
-import { addDays, sameDay, toHours, WEEKDAYS } from '../../utilities/calendarDates.js'
-import { barsIn, sideBySide } from './scheduleBars.js'
+import { addDays, sameDay, toHours, eventName, WEEKDAYS } from '../../utilities/calendarDates.js'
+import { barsIn, byDate, sideBySide, PRESS_BAR } from './scheduleBars.js'
 
 const HOUR = 40
 const TOP = 12
 const BAR = 24
 const GUTTER = 'w-14 shrink-0 mobile:w-11'
 
-export default function ScheduleHours({ start, count, today, now, allDay = [], events = [], empty, from = 7, to = 19, allDayLabel = 'All day', weekdays = WEEKDAYS, onSelect }) {
+export default function ScheduleHours({ start, count, today, now, allDay = [], events = [], empty, from = 7, to = 19, allDayLabel = 'All day', weekdays = WEEKDAYS, onSelect, onEvent }) {
   const days = Array.from({ length: count }, (_, i) => addDays(start, i))
   const lit = days.findIndex((d) => sameDay(d, today))
   const at = now != null && lit >= 0 ? toHours(now) : null
@@ -24,6 +24,8 @@ export default function ScheduleHours({ start, count, today, now, allDay = [], e
   const weekend = (d) => (d.getDay() % 6 === 0 ? 'bg-(--kol-schedule-weekend)' : '')
   const column = 'min-w-0 border-l border-ui-line'
   const grid = { gridTemplateColumns: `repeat(${count}, minmax(0, 1fr))` }
+  const Event = onEvent ? ButtonBase : 'span'
+  const press = (label, e) => (onEvent ? { onClick: () => onEvent(e.source), 'aria-label': eventName(label, e.first) } : null)
 
   return (
     <div data-schedule-hours>
@@ -48,11 +50,11 @@ export default function ScheduleHours({ start, count, today, now, allDay = [], e
         <span className={`${GUTTER} kol-mono-10 pr-2 pt-2 text-right text-body`}>{allDayLabel}</span>
         <div className="relative grid min-w-0 flex-1" style={{ ...grid, minHeight: Math.max(1, lanes) * BAR + 4 }}>
           {days.map((d, i) => <div key={i} className={`${column} ${weekend(d)}`} />)}
-          {bars.map((b, i) => (
-            <span key={i} className="kol-mono-10 absolute flex h-5 items-center rounded-(--kol-radius-4) bg-(--kol-schedule-event) px-3 text-fg-emphasis mobile:px-2"
+          {(onEvent ? byDate(bars) : bars).map((b, i) => (
+            <Event key={i} {...press(b.label, b)} className={`kol-mono-10 absolute flex h-5 items-center rounded-(--kol-radius-4) bg-(--kol-schedule-event) px-3 text-fg-emphasis mobile:px-2 ${onEvent ? PRESS_BAR : ''}`.trim()}
               style={{ top: 4 + b.lane * BAR, left: `calc(${(b.a / count) * 100}% + 5px)`, width: `calc(${((b.b - b.a + 1) / count) * 100}% - 9px)` }}>
               <span className="truncate">{b.label}</span>
-            </span>
+            </Event>
           ))}
         </div>
       </div>
@@ -82,11 +84,11 @@ export default function ScheduleHours({ start, count, today, now, allDay = [], e
             const w = 100 / count / e.lanes
             const height = Math.max(20, (e.to - e.from) * HOUR - 3)
             return (
-              <span key={`${i}-${k}`} className={`kol-mono-10 absolute flex flex-col overflow-hidden rounded-(--kol-radius-4) bg-(--kol-schedule-event) py-1 text-fg-emphasis ${count > 1 ? 'px-[13px]' : 'px-3'} ${count > 1 ? 'mobile:px-0.5' : 'mobile:px-2'}`}
+              <Event key={`${i}-${k}`} {...press(e.label, e)} className={`kol-mono-10 absolute flex flex-col overflow-hidden rounded-(--kol-radius-4) bg-(--kol-schedule-event) py-1 text-fg-emphasis ${count > 1 ? 'px-[13px]' : 'px-3'} ${count > 1 ? 'mobile:px-0.5' : 'mobile:px-2'} ${onEvent ? `text-left ${PRESS_BAR}` : ''}`.trim()}
                 style={{ top: y(e.from) + 2, height, left: `calc(${(i / count) * 100 + e.lane * w}% + ${count > 1 ? 4 : 5}px)`, width: `calc(${w}% - ${count > 1 ? 7 : 13}px)` }}>
                 <span className={count > 1 ? 'truncate mobile:whitespace-normal mobile:wrap-anywhere' : 'truncate'}>{e.label}</span>
                 {height >= 34 && <span className={`truncate text-body ${count > 1 ? 'mobile:hidden' : ''}`.trim()}>{e.time}</span>}
-              </span>
+              </Event>
             )
           }))}
         </div>

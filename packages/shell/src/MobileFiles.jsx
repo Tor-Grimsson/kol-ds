@@ -11,7 +11,7 @@ import { PhoneButton } from './PhoneTopBar.jsx'
  * MobileFiles: An app's files on mobile. Tabs under the title, such as My files and Library, over the rows Recents has, dots included.
  *
  * @param {ReactNode} [title='Files']
- * @param {Array}     tabs        `[{ value, label, files, onOpen?, menu?, empty?, controls?, content? }]`: `files` are MobileFileList's; `content` is the app's own list in their place; `controls` is CatalogHome's `{ filters, sort }`, behind one press at the title's right
+ * @param {Array}     tabs        `[{ value, label, files, onOpen?, menu?, empty?, controls?, content? }]`: `files` are MobileFileList's; `content` is the app's own list in their place; `controls` is ChassisHome's `{ filters, sort }`, behind one press at the title's right
  * @param {string}    [value]     the tab that is open; unset, the page keeps it
  * @param {Function}  [onChange]  `(value)`
  * @param {Function}  [onBack]    set while a folder is open: an arrow before the title, which is then the folder's name, and no tabs

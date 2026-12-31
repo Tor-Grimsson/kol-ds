@@ -13,6 +13,7 @@ examples:
   - docked
   - resize
   - rail-header
+  - file
 tags:
   - domain/components
 ---
@@ -24,3 +25,5 @@ import { Rail, RailHeader } from '@kolkrabbi/kol-component'
 ```
 
 A Rail enters from an edge over the page, pushes the page aside, or stays docked at its edge. Escape and a press on the scrim close one that is over the page.
+
+The head of an open file is a RailHeader with `file`: its name, its menu and when it was saved.

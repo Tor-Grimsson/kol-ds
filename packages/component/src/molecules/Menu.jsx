@@ -138,7 +138,7 @@ const GAP = { 'left-start': 8, 'right-start': 8 }
  *
  * @param {Function} [trigger] `({ open, props })`, the button that opens it; spread `props` on it
  * @param {Element|Object} [anchor] in place of a trigger: an element, a ref, or a point `{ x, y }`
- * @param {Array} [items] the rows: `{ label, onClick, icon, kbd, checked, indicator, disabled, tooltip, tone, items }`, `{ heading }`, `{ divider: true }`; a row with `items` opens a submenu.
+ * @param {Array} [items] the rows: `{ label, onClick, icon, kbd, checked, indicator, mark, disabled, tooltip, tone, items }`, `{ heading }`, `{ divider: true }`; a row with `items` opens a submenu; `mark` is a small node right after the name.
  *   `type: 'checkbox'` with `checked` (true, false or 'mixed') ticks on its own; `{ group, value, onChange, rows }` is a radio group under a heading.
  *   Checkbox and radio rows keep the menu open on a press and on Space; Enter picks and closes; a row's `closeOnSelect` overrides
  * @param {Array} [groups] rows in groups, `[[row], { title, rows }]`, in place of `items`
@@ -150,6 +150,8 @@ const GAP = { 'left-start': 8, 'right-start': 8 }
  * @param {Object} [search] `{ placeholder, empty }`: a field above the rows that filters them
  * @param {boolean} [beside=true] a submenu opens beside its row; `false` opens it in place of the rows, for a menu with no room at its side
  * @param {boolean|Object} [motion] the list's enter and leave, as PopoverPanel's
+ * @param {'end'|'start'|'checkbox'} [tickVariant=end] where ticked rows draw their tick: at the end, before the name as in a settings menu, or as a checkbox at the end as in a filter
+ * @param {Object} [foot] `{ label, onClick, disabled }`: one button under the rows that stays while they scroll, such as Clear all; the menu stays open
  * @param {ReactNode} [head] a node above the rows that stays while they scroll, such as `MenuHead`
  * @param {boolean} [open] open, when you keep the state
  * @param {boolean} [defaultOpen=false] opens on mount
@@ -168,7 +170,7 @@ const GAP = { 'left-start': 8, 'right-start': 8 }
 export function Menu({
   items, groups, onSelect, trigger, anchor, placement, align = 'start', minWidth, offset, defaultOpen = false,
   open: openProp, onOpenChange, onClose, stayOpen = false, closeOnSelect = true, fused = false, search, role = 'menu',
-  panelClassName = '', panelStyle, rootClassName, className = '', 'aria-label': ariaLabel, nested = false, head, size, ground, beside, motion,
+  panelClassName = '', panelStyle, rootClassName, className = '', 'aria-label': ariaLabel, nested = false, head, foot, tickVariant, size, ground, beside, motion,
   children,
 }) {
   const [own, setOwn] = useState(defaultOpen)
@@ -304,6 +306,7 @@ export function Menu({
   const onKeyDown = (e) => {
     if (e.key === 'Escape') return
     e.stopPropagation()
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.closest?.('[data-menu-foot]')) return
     const back = e.key === 'ArrowLeft' && e.target.tagName !== 'INPUT' && panel.current?.querySelector('[data-menu-back] > button')
     if (back) { e.preventDefault(); back.click(); return }
     if (e.key === 'ArrowLeft' && nested) { e.preventDefault(); setOpen(false); return }
@@ -354,10 +357,17 @@ export function Menu({
           }}>
           <div role="none" className="flex flex-col gap-[var(--kol-menu-gap,var(--kol-spacing-0-5))] min-h-0" onClick={(e) => { const item = e.target.closest('[data-menu-item]'); if (!item || item.hasAttribute('data-stay')) return; if (item.hasAttribute('data-close') || closeOnSelect) close() }}>
             {head != null && <div data-menu-head="" className="kol-menu-head sticky z-[1] shrink-0">{head}</div>}
-            <MenuList items={rows} beside={beside} search={search} onSelect={onSelect}>
+            <MenuList items={rows} beside={beside} tickVariant={tickVariant} search={search} onSelect={onSelect}>
               {typeof children === 'function' ? children({ close }) : children}
             </MenuList>
-            {more && <MenuScroll panel={panel} />}
+            {more && !foot && <MenuScroll panel={panel} />}
+            {foot && (
+              <div data-menu-foot="" className="kol-menu-foot sticky z-[1] shrink-0">
+                {more && <MenuScroll panel={panel} />}
+                <Divider ink="oq" className="kol-menu-rule" />
+                <Button variant="outline" size={size} className="w-full" disabled={foot.disabled} onClick={(e) => { foot.onClick?.(e); panel.current?.focus({ preventScroll: true }) }}>{foot.label}</Button>
+              </div>
+            )}
           </div>
         </PopoverPanel>
         </Root.Provider>

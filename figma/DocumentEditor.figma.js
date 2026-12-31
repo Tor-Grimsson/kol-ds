@@ -1,4 +1,4 @@
-// url=https://www.figma.com/design/pkH8n7uJB7rIZltD92GtFk/kol-ds-ui--library?node-id=625-73498
+// url=https://www.figma.com/design/pkH8n7uJB7rIZltD92GtFk/kol-ds-ui--library?node-id=740-20849
 // source=packages/component/src/organisms/DocumentEditor.jsx
 // component=DocumentEditor
 import figma from 'figma'

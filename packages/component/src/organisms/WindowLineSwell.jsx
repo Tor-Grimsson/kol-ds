@@ -1,7 +1,7 @@
 import Input from '../atoms/Input.jsx'
 import { useState } from 'react'
 import DividerLabel from '../molecules/DividerLabel.jsx'
-import MediaTile from '../molecules/MediaTile.jsx'
+import AssetGrid from '../molecules/AssetGrid.jsx'
 import { PopoverPanel } from '../utilities/Popover.jsx'
 
 /**
@@ -27,12 +27,8 @@ export default function WindowLineSwell({ anchor, groups = [], picture, onPick, 
         {shown.map((g) => (
           <section key={g.group} className="flex flex-col gap-2" aria-label={g.group}>
             <DividerLabel>{g.group}</DividerLabel>
-            <div className="grid grid-cols-2 gap-2">
-              {g.items.map((t) => (
-                <MediaTile variant="pick" key={t.id} aspect="3/2" data-tile={t.id} onClick={() => onPick?.(t)}
-                  preview={picture?.(t)} name={t.label} />
-              ))}
-            </div>
+            <AssetGrid cols={2} aspect="3/2" tiles={g.items.map((t) => ({ id: t.id, label: t.label, preview: picture?.(t), 'data-tile': t.id }))}
+              onPick={({ id }) => onPick?.(g.items.find((t) => t.id === id))} />
           </section>
         ))}
       </div>

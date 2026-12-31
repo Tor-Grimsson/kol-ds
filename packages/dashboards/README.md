@@ -11,6 +11,7 @@ SVG visualisations, a card family and a responsive dashboard grid. Their [rules]
 | `Card`, `RankedList`, `StatTiles`, `DetailsOverlay` | the card set: metric's look, for any dashboard (0.9.0) |
 | `DashMetricCard`, `DashChartCard`, `DashStackedBarCard` | the card family |
 | `LineChart`, `DonutChart`, `Sparkline`, `Heatmap`, `Histogram`, `ScatterPlot` | SVG chart primitives |
+| `CalendarHeatmap`, `RadialBars`, `LineageChart` | a year of days, counts around a dial, things on a time axis and the lines between them |
 | `DashboardBar` | the row over the cards, one row of chips on mobile |
 | `DashboardGrid`, `GridCard` | responsive grid (container queries) |
 | `RANGES`, `DEPLOY_STATE_COLORS`, `PALETTE`, `formatB2Size`, `timeAgo`, … | view-level tokens + formatters |

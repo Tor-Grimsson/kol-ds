@@ -37,7 +37,7 @@ kolkrabbi.io's frame, carried verbatim into the design system (LayoutsAndWebsite
 | `WebsiteLayout` | kol-framework | the frame: skip link, the bar, the page (`children`, or the router's `<Outlet />`), the footer, the cursor layer when `cursor` is on |
 | `WebsiteNavbar` | kol-framework | the one top bar: wordmark, the tools slot on its routes, the menu button; hides on scroll down, returns on scroll up |
 | `TakeoverMenu` | kol-framework | the full-bleed menu: the big mark, the studio lines and blurb, the social link, the theme toggle, the links bottom-right |
-| `WebsiteFooter` | kol-framework | `© <year> <owner>` and back to top |
+| the foot (not exported since 2026-12-30) | kol-framework | `© <year> <owner>` and back to top |
 | `WebsiteIntroLoader` | kol-website (`apps/web/src/components/foundry/`; kol-foundry, which carried it here, retired 2026-12-05) | the intro curtain: the word in a variable font (TextPressure), the arrow, scroll, swipe or a key slides it away |
 | `RouteLoader` | kol-framework | a no-op, kept so the site's mount needs no diff |
 | `CursorProvider`, `useCursor`, `CursorOverlay`, `CursorTrail` | kol-framework | the cursor layer: the pointer's position, the ring a page lights, the intro's spring trail |

@@ -8,7 +8,7 @@ import MobileHome from './MobileHome.jsx'
 const crumbOf = (topBar) => { const last = topBar?.props?.crumbs?.at?.(-1); return last?.label ?? last }
 
 /**
- * HomeListPhone: CatalogHome's page on mobile. `MobileHome` from the props CatalogHome has: the title, its sections, then its files as rows,
+ * HomeListPhone: ChassisHome's page on mobile. `MobileHome` from the props ChassisHome has: the title, its sections, then its files as rows,
  * the filters and the order behind one press that opens a rail from the foot, and room for the places bar.
  */
 export default function HomeListPhone({ topBar, menu, lead, controls, filters, title, titleMenu, cards, cardProps = {}, list, scope, sections }) {

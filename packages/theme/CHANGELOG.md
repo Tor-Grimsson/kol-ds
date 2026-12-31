@@ -1,5 +1,24 @@
 # @kolkrabbi/kol-theme
 
+## 0.318.0: 2026-12-31
+
+- Change of look: `TabsRow variant="track" choice` draws the picked cell darker than the track in dark, edge to edge, with a 1 px line.
+- Change of look: `Checkbox` fills a little on hover, and is the accent with a white tick when on, `variant="media"` included.
+- Change of look: `Switch` has a 1 px line, an oval knob, a lighter fill on hover and on press, and the accent when on. `touch` is unchanged.
+- Fix: `Switch size="xs"` is 20 by 12. It drew at 28 by 16.
+- New `.kol-menu-foot`, `.kol-menu-check--start`, `.kol-menu-checkbox`, `.kol-menu-select--ticked`.
+- New `.kol-overlay-mark`. `.kol-mesh-point` and `.kol-control-gradient-dot` are old names kept for the window; nothing in kol-component draws them.
+- The slider track can fill from a point other than its low end.
+- `.kol-media-ring` is an old name kept for the window: `ContentMedia` draws its hairline with `Output`.
+
+## 0.317.0: 2026-12-30
+
+- `.kol-card-feature-visual`, `.kol-card-feature--text` and `.kol-doc-code` are old names: their parts are retired. `--kol-surface-absolute-split` is gone; nothing read it.
+- `.kol-transport-length` (new): the type of Transport's length.
+- `.kol-database-type` is an old name: Database no longer writes it.
+- `--kol-row-fill` (new): 4% of the ink over whatever ground a row is on. CHANGE OF LOOK: a row's hover, stripe and grey picked state use it in `Table`, the file list, tree rows, nav rows, the Files browser, the plain rail, the timeline and the layer stack, in place of `--kol-ui-field`, which in Kolbox is a solid grey mixed over `--kol-ui-base`.
+- CHANGE OF LOOK: Database's grid has no stripe and takes Table's hover.
+
 ## 0.316.1: 2026-12-30
 
 - CHANGE OF LOOK: a table row's fill stays inside the table, in `simple` too, whose first and last cells have their 8 at the outer edges again.

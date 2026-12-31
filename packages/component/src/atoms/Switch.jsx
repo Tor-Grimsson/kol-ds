@@ -9,7 +9,7 @@
  * @param {ReactNode}                   [hint]            a small note after the label
  * @param {boolean}                     [disabled=false]  cannot be changed
  * @param {'bare'|'primary'|'outline'}  [variant='bare']  the switch alone, in a filled box or in a border
- * @param {'xs'|'sm'|'md'|'lg'|'touch'} [size='md']       the size of the switch; `touch` is the phone's
+ * @param {'xs'|'sm'|'md'|'lg'|'touch'} [size='md']       the size of the switch; `xs` is the small one, `touch` is the phone's
  * @param {string}                      [aria-label]      its name, when there is no label
  * @param {string}                      [className]       extra classes
  */

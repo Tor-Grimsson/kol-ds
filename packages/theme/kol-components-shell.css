@@ -159,6 +159,7 @@
 .kol-tool-rail--dock .kol-tool-rail-rule { background-color: var(--kol-rail-line); }
 .kol-tool-rail--dock { --kol-rail-line: var(--kol-ui-line); }
 .kol-tool-rail--dock .kol-btn-split--icon .kol-btn.kol-btn { --kol-btn-r: var(--kol-radius-4); }
+.kol-transport-length { font-size: var(--kol-ctl-text-md); line-height: var(--kol-ctl-text-lh-md); }
 
 /* @deprecated 2026-12-20 → kol-tool-rail--dock */
 .kol-transport--toolbar { --kol-transport-time-size: 12px; }

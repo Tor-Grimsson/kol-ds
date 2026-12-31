@@ -1,6 +1,6 @@
 # vcap
 
-Console-driven skinless tab recording for Chromium browsers. Type `vcap.start()` in DevTools, press the hotkey, get an mp4 or webm out — no browser chrome, no "share this tab" prompt, no overlay UI.
+Console-driven skinless tab recording for Chromium browsers. Type `vcap.start()` in DevTools, press the hotkey, get an mp4 or webm out: no browser chrome, no "share this tab" prompt, no overlay UI.
 
 ```
 vcap.start('.dialog', { margin: 20, duration: 5000 })
@@ -27,8 +27,8 @@ Two paths, same end result.
 ```
 apps/vcap/extension/
 ├── manifest.json           Manifest V3 config
-├── background.js           service worker — hotkey, orchestration
-├── content-main.js         MAIN-world script — window.vcap API
+├── background.js           service worker: hotkey, orchestration
+├── content-main.js         MAIN-world script: window.vcap API
 ├── content-isolated.js     ISOLATED-world bridge to the service worker
 ├── offscreen.html/js       MediaRecorder host (MV3 needs a DOM context)
 ├── lib/config.js           shared defaults + storage keys
@@ -67,7 +67,7 @@ vcap.stop() or hotkey ────►  STOP_CAPTURE  ───►   OFFSCREEN_ST
 
 ## why the hotkey
 
-Chrome's `tabCapture` API requires a real user gesture (action click, registered command, or context menu) to start a capture. A console call to `vcap.start()` doesn't qualify — that's enforced by the browser for security, and no extension can bypass it. So the pattern is: console *arms* the capture with all its options, hotkey *triggers* it.
+Chrome's `tabCapture` API requires a real user gesture (action click, registered command, or context menu) to start a capture. A console call to `vcap.start()` doesn't qualify: that's enforced by the browser for security, and no extension can bypass it. So the pattern is: console *arms* the capture with all its options, hotkey *triggers* it.
 
 ## format notes
 
@@ -92,7 +92,7 @@ Chrome's `tabCapture` API requires a real user gesture (action click, registered
 - `isolate: 'clone'` (falls back to `'hide'` with a warning)
 - `trackElement: true` (crop follows moving elements)
 - Supersampling above device DPR (needs `debugger` permission, opt-in later)
-- Native messaging for ffmpeg pipeline (out of scope — transcode externally)
+- Native messaging for ffmpeg pipeline (out of scope: transcode externally)
 
 ## hacking on it
 

@@ -262,6 +262,27 @@ export function smoothNode(nodes, i, closed) {
   }
 }
 
+const HANDLE_MODES = ['none', 'angle', 'mirror']
+
+/** What a node's handles do to each other: `none`, `angle` or `mirror`, its `mode`, unset for `mirror`. */
+export const modeOf = (n) => (HANDLE_MODES.includes(n?.mode) ? n.mode : 'mirror')
+
+/** The handle across from `side` (`in` or `out`) once that one stands at `x`, `y`. */
+export function otherHandle(n, side, x, y, mode = modeOf(n)) {
+  const other = side === 'out' ? n.in : n.out
+  if (mode === 'none') return other
+  if (mode === 'mirror') return { x: 2 * n.x - x, y: 2 * n.y - y }
+  const len = dist(x, y, n.x, n.y) || 1
+  const keep = other ? dist(other.x, other.y, n.x, n.y) : len
+  return { x: n.x - ((x - n.x) / len) * keep, y: n.y - ((y - n.y) / len) * keep }
+}
+
+/** The node in another mode, its handles brought into line with it. */
+export function nodeMode(n, mode) {
+  if (mode === 'none' || (!n.in && !n.out)) return { ...n, mode }
+  return n.out ? { ...n, mode, in: otherHandle(n, 'out', n.out.x, n.out.y, mode) } : { ...n, mode, out: otherHandle(n, 'in', n.in.x, n.in.y, mode) }
+}
+
 export const pointOnSegment = (a, b, t) => segPoint(a, b, t)
 
 export function pointInPolygon(x, y, poly) {

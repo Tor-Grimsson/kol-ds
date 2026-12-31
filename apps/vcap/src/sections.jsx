@@ -54,7 +54,7 @@ const OPTIONS = [
   ['margin', 'number', '0', 'css px of surrounding context added to the crop rect.'],
   ['scale', '0.5 | 1 | 2', '2', <>output px per css px. capped at device dpr (retina = 2). use <C>1</C> or <C>0.5</C> for smaller files.</>],
   ['duration', 'number | null', 'null', <>milliseconds. null = manual stop via hotkey or <C>vcap.stop()</C>.</>],
-  ['format', "'auto' | 'mp4' | 'webm'", "'auto'", 'auto picks mp4/h264 when opaque, webm/vp9 when transparent. mp4 has no alpha — transparent recording forces webm.'],
+  ['format', "'auto' | 'mp4' | 'webm'", "'auto'", 'auto picks mp4/h264 when opaque, webm/vp9 when transparent. mp4 has no alpha: transparent recording forces webm.'],
   ['isolate', "false | 'hide' | 'clone'", 'false', "false = record in-context. 'hide' hides other elements via visibility. 'clone' is reserved (falls back to 'hide' in v0.1)."],
   ['background', 'string | null', 'null', <>only valid with <C>isolate</C>. <C>'transparent'</C> forces webm. otherwise a css color string.</>],
   ['stripEffects', 'boolean', 'false', <>removes <C>filter</C>, <C>backdrop-filter</C>, <C>box-shadow</C>, <C>mix-blend-mode</C> on ancestors of the target. recompose in post.</>],
@@ -102,7 +102,7 @@ export const Lines = ({ title, rows }) => (
 
 const NOTES = [
   <>vcap needs <C>{'<all_urls>'}</C> content scripts so <C>window.vcap</C> is present in every page's console. no network access, no page data is transmitted.</>,
-  <>starting a recording requires a user gesture (the hotkey). console calls to <C>vcap.start()</C> can't start tabCapture directly — chrome blocks that for security.</>,
+  <>starting a recording requires a user gesture (the hotkey). console calls to <C>vcap.start()</C> can't start tabCapture directly: chrome blocks that for security.</>,
   'mp4 in-browser (h264) does not support alpha. transparent output is always webm; transcode to prores 4444 if you need a davinci-friendly alpha file.',
   <><C>scale</C> above device dpr (supersampling via the chrome debugger api) is not in v0.1. retina gives you 2x for free.</>,
   'built for chromium browsers. not compatible with firefox or safari.',

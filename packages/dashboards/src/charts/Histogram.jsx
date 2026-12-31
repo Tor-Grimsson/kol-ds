@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import useChartLabel from '../shared/useChartLabel.jsx'
+import useChartEntry from '../shared/useChartEntry.js'
 
 /**
  * Histogram: A bar for each range. With its count on hover.
@@ -7,12 +8,17 @@ import useChartLabel from '../shared/useChartLabel.jsx'
  * @param {Array}  data        `[{ range, count }]`
  * @param {string} [barColor]  the bars
  * @param {string} [current]   the `range` you are in; its bar takes the ink and the others go quiet
+ * @param {boolean} [play]     run the entry once
+ * @param {boolean} [hidden]   hold at nothing before it plays
  */
 const Histogram = ({
   data = [],
   current,
-  barColor = 'var(--kol-accent-primary)'
+  barColor = 'var(--kol-accent-primary)',
+  play = false,
+  hidden = false
 }) => {
+  const entry = useChartEntry(play, hidden)
   const maxCount = Math.max(...data.map(d => d.count), 1)
   const { markProps, chartLabel } = useChartLabel()
   const labels = useRef(null)
@@ -31,7 +37,7 @@ const Histogram = ({
   }, [data])
 
   return (
-    <div className="flex min-w-0 flex-1 min-h-0">
+    <div className={`flex min-w-0 flex-1 min-h-0 ${entry.uncover}`.trim()} {...entry.attr}>
       <div className="flex flex-col justify-between pr-2 shrink-0">
         <span className="dash-caption text-fg-64 text-right">{maxCount}</span>
         <span className="dash-caption text-fg-64 text-right">{Math.round(maxCount / 2)}</span>

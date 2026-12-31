@@ -139,6 +139,13 @@
   padding: var(--kol-menu-pad, var(--kol-spacing-1)) var(--kol-menu-pad, var(--kol-spacing-1)) 0;
   background-color: var(--kol-menu-bg, var(--kol-tone-panel-bg, var(--kol-surface-secondary)));
 }
+.kol-menu-foot {
+  bottom: calc(var(--kol-menu-pad, var(--kol-spacing-1)) * -1);
+  margin-bottom: calc(var(--kol-menu-pad, var(--kol-spacing-1)) * -1);
+  padding-bottom: var(--kol-menu-pad, var(--kol-spacing-1));
+  background-color: var(--kol-menu-bg, var(--kol-tone-panel-bg, var(--kol-surface-secondary)));
+}
+.kol-menu-foot .kol-menu-scroll { margin-bottom: 0; }
 .kol-menu-head-label {
   color: var(--kol-fg-emphasis);
   font-family: var(--kol-menu-row-font, var(--kol-font-family-mono));
@@ -578,6 +585,7 @@
   color: var(--kol-fg-emphasis);
 }
 
+/* @deprecated 2026-12-30 → none */
 .kol-card-feature--text {
   transition: background-color 300ms ease, border-color 300ms ease;
 }
@@ -1058,19 +1066,24 @@ img.kol-quicklook-media--fill { width: var(--kol-ql-max-w); height: auto; max-he
 .kol-slider-stops-thumb::before { content: ''; position: absolute; inset: 5px; border-radius: var(--kol-radius-2); background-color: var(--kol-slider-stop); box-shadow: inset 0 0 0 1px var(--kol-ui-line); }
 .kol-slider-stops-thumb::after { content: ''; position: absolute; top: 100%; left: 50%; width: 12px; height: 6px; translate: -50% -0.5px; clip-path: polygon(0 0, 100% 0, 50% 100%); background-color: inherit; }
 .kol-slider-stops-thumb[data-selected] { z-index: 1; background-color: var(--kol-accent-primary); }
-.kol-control-gradient-line { fill: none; stroke: var(--kol-color-ab-white); stroke-width: 1.5px; filter: drop-shadow(0 0 1px rgb(0 0 0 / 0.48)); pointer-events: none; }
+.kol-control-gradient-line { fill: none; stroke: var(--kol-color-ab-white); stroke-width: calc(1.5px * var(--kol-control-gradient-px, 1)); filter: drop-shadow(0 0 1px rgb(0 0 0 / 0.48)); pointer-events: none; }
 circle.kol-control-gradient-line { filter: none; }
 .kol-control-gradient { pointer-events: none; }
-.kol-control-gradient-hit { fill: none; stroke: transparent; stroke-width: 12px; pointer-events: stroke; cursor: copy; }
-.kol-control-gradient-dot { width: 8px; height: 8px; translate: -50% -50%; padding: 0; border: 0; border-radius: 50%; outline: none; cursor: grab; pointer-events: auto; background-color: var(--kol-color-ab-white); box-shadow: 0 0 2px rgb(0 0 0 / 0.64); }
-.kol-control-gradient-dot::before { content: ''; position: absolute; inset: -6px; }
-.kol-control-gradient-dot:focus-visible { box-shadow: 0 0 0 2px var(--kol-accent-primary); }
+.kol-control-gradient-hit { fill: none; stroke: transparent; stroke-width: calc(12px * var(--kol-control-gradient-px, 1)); pointer-events: stroke; cursor: copy; }
 .kol-control-gradient-flag { width: 24px; height: 24px; outline: none; cursor: grab; pointer-events: auto; background-color: var(--kol-base-kolbox-grey-876); }
 .kol-control-gradient-flag::before { content: ''; position: absolute; inset: 2px; background: var(--kol-gradient-flag); }
 .kol-control-gradient-flag::after { content: ''; position: absolute; right: 100%; top: 50%; width: 4px; height: 8px; translate: 0.5px -50%; clip-path: polygon(100% 0, 100% 100%, 0 50%); background-color: inherit; }
 .kol-control-gradient-flag[data-selected] { z-index: 1; background-color: var(--kol-accent-primary); }
 .kol-control-gradient-flag:focus-visible { box-shadow: 0 0 0 1px var(--kol-accent-primary); }
-.kol-control-gradient :is(.kol-control-gradient-dot, .kol-control-gradient-flag):active { cursor: grabbing; }
+.kol-control-gradient-flag:active { cursor: grabbing; }
+/* @deprecated 2026-12-31 → kol-overlay-mark */
+.kol-control-gradient-dot { width: 8px; height: 8px; translate: -50% -50%; padding: 0; border: 0; border-radius: 50%; outline: none; cursor: grab; pointer-events: auto; background-color: var(--kol-color-ab-white); box-shadow: 0 0 2px rgb(0 0 0 / 0.64); }
+.kol-overlay-mark { outline: none; }
+.kol-overlay-mark::before { content: ''; position: absolute; inset: calc(-1 * var(--kol-overlay-mark-hit, 0px)); }
+.kol-overlay-mark:focus-visible { outline: 2px solid var(--kol-accent-primary); }
+.kol-overlay-mark[data-selected] { z-index: 1; }
+button.kol-overlay-mark { cursor: grab; }
+button.kol-overlay-mark:active { cursor: grabbing; }
 .kol-slider-stops-grip { position: absolute; inset: auto 0 -8px; height: 12px; cursor: ns-resize; touch-action: none; outline: none; }
 .kol-slider-stops-grip::after { content: ''; position: absolute; bottom: 2px; left: 50%; width: 24px; height: 2px; translate: -50% 0; border-radius: 1px; background-color: var(--kol-ui-line-strong); }
 .kol-slider-stops-grip:is(:hover, :active, :focus-visible)::after { background-color: var(--kol-surface-on-primary); }
@@ -1261,9 +1274,9 @@ circle.kol-control-gradient-line { filter: none; }
 
 .kol-column-browser-row:hover,
 .kol-column-browser-row.is-cursor { background-color: transparent; }
-.kol-column-browser-row.is-selected { background-color: var(--kol-ui-field); }
+.kol-column-browser-row.is-selected { background-color: var(--kol-row-fill); }
 .kol-column-browser-column:not(:has(~ .kol-column-browser-column .is-selected)) > .is-selected,
-.kol-row-browser li.is-selected { background-color: var(--kol-ui-field); }
+.kol-row-browser li.is-selected { background-color: var(--kol-row-fill); }
 .kol-column-browser-column > .kol-column-browser-row[data-drop-over] { background-color: var(--kol-ui-field-strong); }
 .kol-column-browser-column[data-drop-over] { box-shadow: inset 0 0 0 2px var(--kol-ui-line); }
 
@@ -1775,6 +1788,9 @@ article[role="button"]:focus-visible {
 :is([data-theme-colors="kolbox"], :where([data-theme-variant="kolbox"], html:not([data-theme-variant])):not(:where([data-theme-colors], [data-theme-colors] *))) .kol-tabs-track--sm { --kol-tabs-track-active: var(--kol-fg-12); }
 .kol-tabs-track { --kol-tabs-track-md-active: var(--kol-ui-track-active, var(--kol-ui-field)); }
 .kol-tabs-track { --kol-tabs-track-md-bg: var(--kol-ui-track, var(--kol-surface-primary)); }
+.kol-tabs-track.kol-tabs-track--choice { --kol-tabs-track-inset: 0px; background-color: var(--kol-tabs-track-bg, var(--kol-ui-field)); }
+.kol-tabs-track--choice .kol-tabs-tab { --kol-press-hover-border: transparent; border: 1px solid transparent; }
+.kol-tabs-track--choice .kol-tabs-tab.is-active { border-color: var(--kol-ui-line); background-color: var(--kol-tabs-track-choice-active, var(--kol-ui-base, var(--kol-surface-primary))); }
 
 .kol-tabs-document { background-color: var(--kol-doctabs-bg, var(--kol-surface-secondary)); }
 .kol-tabs-document::after { background-color: var(--kol-ui-field); }
@@ -2089,6 +2105,13 @@ article[role="button"]:focus-visible {
 .kol-menu-panel :is([role="menuitemcheckbox"], [role="menuitemradio"]) > .kol-menu-check:empty { display: inline-flex; }
 .kol-menu-panel .kol-menu-check svg { width: 12px; }
 .kol-menu-panel .kol-menu-check svg { height: 12px; }
+.kol-menu-panel .kol-menu-check.kol-menu-check--start { order: -1; display: inline-flex; width: 12px; margin-inline: 0 -4px; }
+.kol-menu-panel .kol-menu-checkbox.toggle-checkbox { --kol-check-hit: 0px; cursor: inherit; }
+:is([data-theme-colors="kolbox"], :where([data-theme-variant="kolbox"], html:not([data-theme-variant])):not(:where([data-theme-colors], [data-theme-colors] *))) :is(.kol-menu-panel .kol-menu-row:is([data-active], [aria-expanded="true"]), .kol-menu-panel:not([data-keys]) .kol-menu-row:hover) .kol-menu-checkbox.toggle-checkbox { --kol-check-line: var(--kol-accent-on-primary); --kol-check-on-line: var(--kol-accent-on-primary); }
+.kol-btn.kol-menu-select.kol-menu-select--ticked {
+  --kol-btn-tone-bg: var(--kol-accent-tint); --kol-btn-tone-fg: var(--kol-accent-primary); --kol-btn-tone-border: var(--kol-accent-primary); --kol-btn-tone-border-w: 1px;
+  --kol-btn-tone-hover-bg: var(--kol-accent-tint); --kol-btn-tone-hover-fg: var(--kol-accent-primary); --kol-btn-tone-hover-border: var(--kol-accent-primary); --kol-btn-tone-active-bg: var(--kol-accent-tint); --kol-btn-tone-pressed-bg: var(--kol-accent-tint); --kol-btn-pressed-fg: var(--kol-accent-primary);
+}
 :is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) .kol-menu-panel :is(.kol-menu-icon, .kol-menu-check) [stroke-width] { stroke-width: 1px; vector-effect: non-scaling-stroke; }
 :is([data-theme-colors="kolbox"], :where([data-theme-variant="kolbox"], html:not([data-theme-variant])):not(:where([data-theme-colors], [data-theme-colors] *))) .kol-menu-panel .kol-menu-row .text-oq-88 { color: inherit; }
 :is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) .kol-menu-panel .kol-menu-kbd { font: inherit; letter-spacing: inherit; }
@@ -2187,7 +2210,7 @@ article[role="button"]:focus-visible {
 .kol-rail-header--docked .kol-rail-header-meta { font-family: var(--kol-type-text-font, var(--kol-font-family-mono)); font-size: 10px; line-height: 14px; color: var(--kol-oq-64); }
 :is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) .kol-rail-header--docked { --kol-rail-text: var(--kol-ui-text); }
 
-.kol-tree-row, /* alias */ .kol-tree-row--list-xs, /* alias */ .kol-tree-row--list-sm, /* alias */ .kol-tree-row--list-md { --kol-tree-row-field: var(--kol-ui-field); --kol-press-hover-bg: var(--kol-tree-row-field); --kol-press-hover-fg: var(--kol-surface-on-primary); --kol-press-disabled-opacity: 0.4; border-radius: var(--kol-radius-4); color: var(--kol-surface-on-primary); font-size: var(--kol-tree-row-text, 11px); line-height: var(--kol-tree-row-text-lh, var(--kol-ui-text-lh)); letter-spacing: var(--kol-tree-row-text-ls, var(--kol-ui-text-ls)); font-weight: var(--kol-tree-row-weight, var(--kol-ui-list-row-weight, 400)); }
+.kol-tree-row, /* alias */ .kol-tree-row--list-xs, /* alias */ .kol-tree-row--list-sm, /* alias */ .kol-tree-row--list-md { --kol-tree-row-field: var(--kol-row-fill); --kol-press-hover-bg: var(--kol-tree-row-field); --kol-press-hover-fg: var(--kol-surface-on-primary); --kol-press-disabled-opacity: 0.4; border-radius: var(--kol-radius-4); color: var(--kol-surface-on-primary); font-size: var(--kol-tree-row-text, 11px); line-height: var(--kol-tree-row-text-lh, var(--kol-ui-text-lh)); letter-spacing: var(--kol-tree-row-text-ls, var(--kol-ui-text-ls)); font-weight: var(--kol-tree-row-weight, var(--kol-ui-list-row-weight, 400)); }
 .kol-tree-row.is-active { background-color: var(--kol-tree-row-field); font-weight: var(--kol-tree-row-title-weight, var(--kol-ui-title-weight, 500)); }
 .kol-tree-row.kol-tree-row--list-lg { font-size: 16px; line-height: 22px; font-weight: var(--kol-tree-row-label-weight, var(--kol-ui-label-weight, 500)); }
 .kol-tree-row--list-lg:not(.is-active) { color: var(--kol-oq-64); }
@@ -2198,11 +2221,12 @@ article[role="button"]:focus-visible {
 .kol-tree-row-chevron { color: var(--kol-oq-64); transition: rotate var(--kol-motion-swap), transform var(--kol-motion-swap); }
 @media (prefers-reduced-motion: reduce) { .kol-tree-row-chevron { transition: none; } }
 [data-layers-list] .kol-tree-row-toggle { left: var(--kol-spacing-0-5) !important; }
+@media (hover: hover) { .kol-file-row:has(:is(.kol-file-row-lead, .kol-file-row-actions):hover) .kol-tree-row.kol-press--hover:not(:disabled) { background-color: var(--kol-press-hover-bg); } }
 :is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) .kol-tree-row { --kol-tree-row-text: var(--kol-ui-text); }
 
 .kol-nav-row { border-radius: var(--kol-radius-4); color: var(--kol-surface-on-primary); font-family: var(--kol-ui-row-font, inherit); font-size: var(--kol-ui-text, 11px); line-height: var(--kol-ui-text-lh, 16px); letter-spacing: var(--kol-ui-text-ls, 0.005em); font-weight: var(--kol-ui-list-row-weight, 400); outline: none; }
-.kol-nav-row { --kol-press-hover-bg: var(--kol-ui-field); --kol-press-hover-fg: var(--kol-surface-on-primary); --kol-press-disabled-opacity: 0.4; --kol-press-focus-offset: 0px; }
-.kol-nav-row.is-lit { background-color: var(--kol-ui-field, var(--kol-ui-field)); }
+.kol-nav-row { --kol-press-hover-bg: var(--kol-row-fill); --kol-press-hover-fg: var(--kol-surface-on-primary); --kol-press-disabled-opacity: 0.4; --kol-press-focus-offset: 0px; }
+.kol-nav-row.is-lit { background-color: var(--kol-row-fill); }
 .kol-nav-row.is-selected { background-color: var(--kol-ui-selected); }
 .kol-reader-page .shell-nav-item,
 .kol-rail--docked .shell-nav-item { font-family: var(--kol-ui-row-font, inherit); font-size: var(--kol-ui-text, 11px); line-height: var(--kol-ui-text-lh, 16px); font-weight: var(--kol-ui-row-weight, 400); padding-inline: 8px; }

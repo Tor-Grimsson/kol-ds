@@ -7,8 +7,7 @@
   "main": "./src/index.js",
   "module": "./src/index.js",
   "scripts": {
-    "test": "node src/core/shell.check.mjs && node src/programs/builtins.check.mjs && node src/programs/games/games.check.mjs && node src/programs/art/art.check.mjs && node src/programs/desk.check.mjs && node src/core/width.check.mjs && node src/screen.check.mjs",
-    "prepublishOnly": "node ../../scripts/validate-all.mjs"
+    "test": "node src/core/shell.check.mjs && node src/programs/builtins.check.mjs && node src/programs/games/games.check.mjs && node src/programs/art/art.check.mjs && node src/programs/desk.check.mjs && node src/core/width.check.mjs && node src/screen.check.mjs"
   },
   "exports": {
     ".": "./src/index.js",

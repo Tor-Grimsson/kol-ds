@@ -1,3 +1,5 @@
+import OverlayMark, { OverlayTag } from './OverlayMark.jsx'
+
 /* taxonomy-ok: canvas chrome beside SelectionOverlay, inline-styled dots and their readout chips, no KOL part nested */
 const DOT = 10
 
@@ -11,16 +13,12 @@ function LineDots({ dots, scale, layerId, onDotDown }) {
         ))}
       </svg>
       {dots.map((p, i) => (
-        <div
-          key={p.id ?? i}
+        <OverlayMark
+          key={p.id ?? i} as="div" x={p.x} y={p.y} size={DOT + 2} px={px} picked={i === 0}
           data-gradient-handle={p.id ?? i}
           data-layer-id={layerId}
           onMouseDown={(e) => onDotDown(p.id ?? i, e)}
-          style={{
-            position: 'absolute', left: p.x - (DOT / 2) * px, top: p.y - (DOT / 2) * px, width: DOT * px, height: DOT * px,
-            borderRadius: '50%', background: i === 0 ? 'var(--kol-accent-primary)' : '#fff', boxShadow: `0 0 0 ${px}px var(--kol-accent-primary)`,
-            cursor: 'default', zIndex: 102,
-          }}
+          style={{ cursor: 'default', zIndex: 102 }}
         />
       ))}
     </>
@@ -48,30 +46,15 @@ export default function OverlayShapeHandles({ dots, scale, onDotDown, onHover, l
   const px = 1 / scale
   return dots.map((d) => (
     <div key={d.id}>
-      <div
+      <OverlayMark
+        as="div" x={d.x} y={d.y} size={DOT} px={px}
         data-shape-handle={d.id}
         onMouseDown={(e) => onDotDown(d.id, e)}
         onMouseEnter={() => onHover?.(d.id)}
         onMouseLeave={() => onHover?.(null)}
-        style={{
-          position: 'absolute', left: d.x - (DOT / 2) * px, top: d.y - (DOT / 2) * px, width: DOT * px, height: DOT * px,
-          borderRadius: '50%', background: 'var(--kol-color-ab-white)', boxShadow: `inset 0 0 0 ${px}px var(--kol-accent-primary)`,
-          cursor: 'default', zIndex: 101,
-        }}
+        style={{ cursor: 'default', zIndex: 101 }}
       />
-      {d.tagged && (
-        <span
-          data-shape-tag={d.id}
-          style={{
-            position: 'absolute', left: d.x + (DOT / 2 + 6) * px, top: d.y - 9 * px, transform: `scale(${px})`, transformOrigin: 'top left',
-            display: 'flex', alignItems: 'center', height: 18, padding: '2px 8px', boxSizing: 'border-box', borderRadius: 4,
-            fontFamily: 'var(--kol-font-family-sans)', fontSize: 10, lineHeight: '14px', fontWeight: 500, whiteSpace: 'nowrap',
-            background: 'var(--kol-accent-primary)', color: 'var(--kol-accent-on-primary)', pointerEvents: 'none', zIndex: 101,
-          }}
-        >
-          {d.tag}
-        </span>
-      )}
+      {d.tagged && <OverlayTag x={d.x} y={d.y} data-shape-tag={d.id}>{d.tag}</OverlayTag>}
     </div>
   ))
 }

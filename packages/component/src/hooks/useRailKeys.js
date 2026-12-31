@@ -10,7 +10,7 @@ import { useEffect, useRef } from 'react'
  *   `[`   the left rail         → `onLeft()`   only when the caller names it (`EDITOR_RAIL_KEYS`)
  *   `]`   the right rail        → `onRight()`  only when the caller names it
  *
- * `[` and `]` are the Chassis's (plan-2026-12-25-chess-board-rail 16.1): EditorShell calls the hook with
+ * `[` and `]` are the Chassis's (plan-2026-12-25-chess-board-rail 16.1): ChassisEditor calls the hook with
  * `EDITOR_RAIL_KEYS`, so every app on the editor frame has them and none writes its own. They are not in `RAIL_KEYS`,
  * so the nav rails' callers are unchanged.
  *

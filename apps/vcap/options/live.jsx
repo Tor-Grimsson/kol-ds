@@ -63,7 +63,7 @@ export function Hotkey() {
       <div className="mb-4 w-full max-w-(--kol-rail-w-app)">
         <SettingsSections sections={[{ rows: [{ label: 'current binding:', ...(binding.keys ? { type: 'key', value: binding.keys } : { value: binding.text }) }] }]} />
       </div>
-      <p>rebinding lives in chrome's native shortcut manager — it's authoritative, so vcap doesn't try to reimplement it.</p>
+      <p>rebinding lives in chrome's native shortcut manager: it's authoritative, so vcap doesn't try to reimplement it.</p>
       <Button className="self-start" onClick={() => chrome.tabs.create({ url: 'chrome://extensions/shortcuts' })}>open chrome://extensions/shortcuts →</Button>
     </>
   )
@@ -93,7 +93,7 @@ const stampOf = (ms) => {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`
 }
 const lengthOf = (ms) => {
-  if (!ms || !Number.isFinite(ms)) return '—'
+  if (!ms || !Number.isFinite(ms)) return '–'
   const s = ms / 1000
   if (s < 60) return `${s.toFixed(1)}s`
   const m = Math.floor(s / 60)

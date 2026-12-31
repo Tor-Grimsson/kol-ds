@@ -1,4 +1,4 @@
-// background.js — MV3 service worker.
+// background.js: MV3 service worker.
 // Handles hotkey, obtains media stream IDs, coordinates the offscreen document.
 
 import { DEFAULT_CONFIG, STORAGE_KEYS, SCHEMA_VERSION } from './lib/config.js';
@@ -85,7 +85,7 @@ chrome.commands.onCommand.addListener(async (command) => {
     } else if (state.mode === 'armed') {
       await startCapture();
     } else {
-      // not armed — brief indicator via title badge
+      // not armed: brief indicator via title badge
       await flashBadge('?', '#888');
     }
   } catch (err) {

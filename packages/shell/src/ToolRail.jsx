@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Button, Menu, Toggle, ToolSplit } from '@kolkrabbi/kol-component'
 
 /* taxonomy-ok: molecule, a bar of ToolSplits, or of Toggles with words */
@@ -58,6 +58,8 @@ function HoldTool({ size, menuLabel, open, onOpen, ...tool }) {
 export default function ToolRail({ tools = [], value, onChange, orientation = 'horizontal', variant = 'tools', labels: oldLabels, size: oldSize, onClose, closeLabel = 'Done', onVariants, variantsOpen, end, children, className = '' }) {
   const [open, setOpen] = useState(null)
   const [last, setLast] = useState({})
+  const bar = useRef(null)
+  useEffect(() => { if (bar.current?.parentElement?.closest('[data-kol-dock]')) warnOnce('ToolRail: a bar inside a bar. The dock holds tools, or a Transport, never one inside the other') }, [])
   if (variant === 'dock') warnOnce('ToolRail: variant="dock" is now variant="tools", the default')
   if (oldLabels != null) warnOnce('ToolRail: labels is now variant="labels"')
   if (oldSize != null) warnOnce('ToolRail: size is gone, the bar has one size')
@@ -98,7 +100,7 @@ export default function ToolRail({ tools = [], value, onChange, orientation = 'h
   }
 
   return (
-    <div data-kol-dock className={`kol-tool-rail--dock kol-overlay-surface inline-flex items-center gap-2 p-2 ${vertical ? '' : 'mobile:max-w-full'} ${row} ${words ? '[--kol-btn-gap:4px] [--kol-btn-px:7px] [&_.kol-toggle]:[--kol-btn-px:8px]' : ''} ${className}`.trim()}>
+    <div ref={bar} data-kol-dock className={`kol-tool-rail--dock kol-overlay-surface inline-flex items-center gap-2 p-2 ${vertical ? '' : 'mobile:max-w-full'} ${row} ${words ? '[--kol-btn-gap:4px] [--kol-btn-px:7px] [&_.kol-toggle]:[--kol-btn-px:8px]' : ''} ${className}`.trim()}>
       <div className={`flex items-center gap-2 ${row}`}>
         {children ?? tools.map((t, i) => (t.divider ? rule(`d${i}`) : words ? word(t) : tool(t)))}
       </div>

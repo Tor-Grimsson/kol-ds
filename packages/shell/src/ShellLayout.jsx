@@ -428,10 +428,9 @@ const ShellLayout = ({ bar = 'tabs', display, routes = [], basePath = '/', brand
     icon: r.icon,
   }))
   const handleNavigate = (event, item) => {
-    if (item.href) {
-      event.preventDefault()
-      navigate(item.href)
-    }
+    if (!item.href || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    event.preventDefault()
+    navigate(item.href)
   }
   const brand = brandProp ?? (brandLogoSrc ? (
     <Link to={basePath} className="shell-header-logo flex items-center text-emphasis">
@@ -524,8 +523,8 @@ const ShellLayout = ({ bar = 'tabs', display, routes = [], basePath = '/', brand
               )}
               {!tabsHidden && (
                 <nav aria-label="Sections" className="min-w-0 max-lg:hidden">
-                  <TabsRow variant="chip" size={site ? 'md' : undefined} className={site ? '[&_[role=tab]]:rounded-[var(--kol-radius-8)]! [&_[role=tab]:not(:hover)]:bg-transparent! [&_[role=tab]:hover]:bg-[var(--kol-ui-field)]!' : undefined} ariaLabel="Sections" tabs={navItems.map((n) => ({ id: n.href, label: n.label }))} value={navItems.find((n) => isActive?.(n.href))?.href ?? (activeRoute?.path ? joinPath(activeRoute.path) : undefined)}
-                    onChange={(href) => navigate(href)} />
+                  <TabsRow variant="chip" size={site ? 'md' : undefined} className={site ? '[&_[role=tab]]:rounded-[var(--kol-radius-8)]! [&_[role=tab]:not(:hover)]:bg-transparent! [&_[role=tab]:hover]:bg-[var(--kol-ui-field)]!' : undefined} ariaLabel="Sections" tabs={navItems.map((n) => ({ id: n.href, href: n.href, label: n.label }))} value={navItems.find((n) => isActive?.(n.href))?.href ?? (activeRoute?.path ? joinPath(activeRoute.path) : undefined)}
+                    linkComponent={Link} />
                 </nav>
               )}
               <div className="ml-auto flex shrink-0 items-center gap-2">

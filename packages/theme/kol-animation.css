@@ -162,16 +162,16 @@
   [data-back^="flip"] .kol-card-turn-inner { transition: none; }
 }
 
-.kol-media-zoom > :not(.kol-media-ring) {
+.kol-media-zoom > * {
   transition: transform 600ms var(--kol-ease-house);
   transform-origin: var(--kol-media-focus, center);
 }
 
 @media (hover: hover) {
-  .group:hover .kol-media-zoom > :not(.kol-media-ring) {
+  .group:hover .kol-media-zoom > * {
     transform: scale(1.06);
   }
-  .group:hover .kol-media-zoom.is-hero > :not(.kol-media-ring) {
+  .group:hover .kol-media-zoom.is-hero > * {
     transform: scale(1.02);
   }
 }
@@ -198,14 +198,15 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .kol-media-zoom > :not(.kol-media-ring) {
+  .kol-media-zoom > * {
     transition: none;
   }
-  .group:hover .kol-media-zoom > :not(.kol-media-ring) {
+  .group:hover .kol-media-zoom > * {
     transform: none;
   }
 }
 
+/* @deprecated 2026-12-30 → none */
 .kol-card-feature-visual {
   transition: transform 300ms ease;
 }
@@ -371,4 +372,9 @@
     transition: none;
   }
   .kol-btn.kol-btn-float.kol-tone-inverted:not(:disabled):active:not(.kol-dd-trigger), .kol-btn.kol-float-action:not(:disabled):active:not(.kol-dd-trigger) { scale: none; }
+}
+
+/* @deprecated 2026-12-31 → none */
+.kol-media-ring {
+  pointer-events: none;
 }

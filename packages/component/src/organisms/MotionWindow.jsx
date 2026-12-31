@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useMemo, useState } from 'react'
 import Button from '../atoms/Button.jsx'
 import Input from '../atoms/Input.jsx'
 import Switch from '../atoms/Switch.jsx'
@@ -7,6 +7,7 @@ import MenuDropdown from '../molecules/MenuDropdown.jsx'
 import LabeledControl from '../molecules/LabeledControl.jsx'
 import ControlGroup from '../molecules/ControlGroup.jsx'
 import ControlSlider from '../molecules/ControlSlider.jsx'
+import { LabeledControlSection } from './SettingsPanel.jsx'
 import PickerFill from './PickerFill.jsx'
 import WindowFrame from './WindowFrame.jsx'
 
@@ -27,26 +28,6 @@ function Control({ r, value, set, picker }) {
     case 'text': return <Input size="xs" aria-label={r.label} value={value ?? ''} onChange={(e) => set(e.target.value)} className="w-full" />
     default: return null
   }
-}
-
-function LoopPreview({ def, params }) {
-  const ref = useRef(null)
-  const live = useRef(params)
-  live.current = params
-  useEffect(() => {
-    const cv = ref.current
-    const ctx = cv.getContext('2d')
-    let raf = 0
-    const t0 = performance.now()
-    const tick = (now) => {
-      const u = (((now - t0) / 1000) / (def.duration || 3)) % 1
-      try { def.draw(ctx, u, cv.width, cv.height, live.current) } catch {   }
-      raf = requestAnimationFrame(tick)
-    }
-    raf = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(raf)
-  }, [def])
-  return <canvas ref={ref} width={512} height={512} className="aspect-square w-full rounded-[var(--kol-radius-4)] bg-surface-primary" data-preview-pad />
 }
 
 export default function MotionWindow({ onClose, generators: g, addLayer, plainLabel, picker = PickerFill }) {
@@ -71,6 +52,8 @@ export default function MotionWindow({ onClose, generators: g, addLayer, plainLa
     addLayer('loop', { ...g.presetLayerPatch(preset, GROUP), ...params })
     onClose()
   }
+  const seconds = def.duration || 3
+  const draw = (ctx, t, w, h) => { try { def.draw(ctx, (t / seconds) % 1, w, h, params) } catch { return } }
   const rows = def.params.filter((r) => (r.section ?? 'Settings') === current).map(named)
   const presetOptions = presets.filter((p) => p.loop === def.id).map((p) => ({ value: p.id, label: p.label }))
 
@@ -95,20 +78,7 @@ export default function MotionWindow({ onClose, generators: g, addLayer, plainLa
           </LabeledControl>
         </div>
       )}
-      aside={(
-        <div className="flex flex-col" data-preview-column>
-          <header className="flex items-baseline justify-between pb-4">
-            <h3 className="kol-ui-section text-surface-on-primary">Preview</h3>
-            <span className="kol-ui-help text-oq-64">●  Live</span>
-          </header>
-          <LoopPreview def={def} params={params} />
-          <div className="flex justify-between border-b border-ui-line pt-3 pb-5">
-            <span className="kol-ui-help text-oq-64">{def.duration || 3} s loop</span>
-            <span className="kol-ui-meta text-oq-64">512 × 512 px</span>
-          </div>
-          {def.about && <p className="kol-ui-help pt-6 text-oq-64">{def.about}</p>}
-        </div>
-      )}
+      output={{ title: 'Preview', live: true, draw, caption: `${seconds} s loop`, size: '512 × 512 px', notes: [def.about] }}
       footer={(
         <>
           <Button onClick={() => pick(preset)}>Reset</Button>
@@ -118,8 +88,7 @@ export default function MotionWindow({ onClose, generators: g, addLayer, plainLa
         </>
       )}
     >
-      <section className="flex flex-col gap-4" data-group={current}>
-        <h3 className="kol-ui-section text-surface-on-primary">{current}</h3>
+      <LabeledControlSection variant="window" label={current}>
         <div className="grid grid-cols-2 gap-x-3 gap-y-2">
           {rows.map((r) => (
             <div key={r.key} data-control={r.label}>
@@ -129,7 +98,7 @@ export default function MotionWindow({ onClose, generators: g, addLayer, plainLa
             </div>
           ))}
         </div>
-      </section>
+      </LabeledControlSection>
     </WindowFrame>
   )
 }

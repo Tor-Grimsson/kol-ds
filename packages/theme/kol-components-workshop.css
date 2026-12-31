@@ -494,4 +494,4 @@ html:has(.shell-rail--toc.shell-rail--plain) { --kol-shell-toc-w: 264px; }
 .shell-rail--toc.shell-rail--plain .shell-rail-toc-list .shell-rail-row:not([class*="pl-6"]) { padding-left: 0 !important; }
 .shell-rail--toc.shell-rail--plain .shell-rail-toc-list .shell-rail-row:is(:hover, .is-selected) { color: var(--kol-fg-emphasis); box-shadow: none; }
 .shell-rail--nav.shell-rail--plain .kol-nav-row { width: fit-content !important; max-width: 100%; padding-right: 12px !important; font-weight: var(--kol-ui-label-weight, 500); }
-.shell-rail--nav.shell-rail--plain .kol-nav-row.is-selected { background-color: var(--kol-ui-field); }
+.shell-rail--nav.shell-rail--plain .kol-nav-row.is-selected { background-color: var(--kol-row-fill); }

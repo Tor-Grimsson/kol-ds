@@ -1,4 +1,4 @@
-import { Divider } from '@kolkrabbi/kol-component'
+import { Divider, Output } from '@kolkrabbi/kol-component'
 import LedToggle from '../switches/LedToggle.jsx'
 import LabeledJack from '../indicators/LabeledJack.jsx'
 import { ModuleKnob, ModuleFader } from './ModuleGeneratorsParts.jsx'
@@ -80,11 +80,14 @@ export default function ModuleConsole({ jack, id, canvasRef, lvlA, lvlB, lvlC, l
       </div>
 
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4, flex: 1, minHeight: 0 }}>
-        <canvas
-          ref={canvasRef}
+        <Output
+          canvasRef={canvasRef}
           width={200}
           height={120}
-          style={{ flex: 1, minHeight: 0, width: '100%', borderRadius: 2, border: 'var(--kol-hw-line) solid var(--kol-fg-08)' }}
+          aspect={null}
+          ground="none"
+          radius={0}
+          style={{ flex: 1, minHeight: 0, width: '100%', overflow: 'hidden', borderRadius: 2, border: 'var(--kol-hw-line) solid var(--kol-fg-08)' }}
         />
         <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
           <LabeledJack jackComponent={jack} type="in" port="bgCV" moduleId={id} active={bgConn} signalRef={bgInRef} label="cv" />

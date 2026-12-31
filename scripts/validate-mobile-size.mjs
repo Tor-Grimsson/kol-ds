@@ -43,6 +43,7 @@ function walk(dir, out = []) {
   for (const e of readdirSync(dir)) {
     if (['node_modules', 'dist', '_tmp', '_local'].includes(e) || e.startsWith('.')) continue
     const p = join(dir, e)
+    if (/apps\/vcap\/extension\/options$/.test(p)) continue
     if (statSync(p).isDirectory()) walk(p, out)
     else if (/\.(jsx|css)$/.test(e)) out.push(p)
   }

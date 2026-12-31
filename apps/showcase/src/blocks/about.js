@@ -16,7 +16,7 @@ export const ABOUT = {
   chassis: {
     text: 'The frame an app stands in.',
     choice: { name: 'variant', label: 'Screen', options: [{ value: 'home', label: 'Home' }, { value: 'editor', label: 'Working screen' }], default: 'home' },
-    made: ['Rail', 'ToolRail', 'NavRow', 'FileTable', 'Menu'],
+    made: ['Rail', 'ToolRail', 'NavRow', 'FilesList', 'Menu'],
     also: 'mobile',
   },
   mobile: {

@@ -3,7 +3,7 @@ title: Retirements
 type: reference
 status: active
 created: 2026-08-26
-updated: 2026-12-29
+updated: 2026-12-31
 audience: internal
 description: Every shipped alias and when it drops
 tags:
@@ -40,11 +40,19 @@ What counts as an alias is detected from source: a barrel line exporting one def
 
 | Alias | Package | Replacement | Since |
 |---|---|---|---|
+| `OutputFrame` | shell | `<Output floating aspect="auto" ground="black">` (kol-component): `onGo` is `onClick`, `label` is the whole name, and `corner`, `storageKey`, `resize`, `handles` and the resize's `aspect` go in `floating` (plan-2026-12-31-fills-effects-tuner 7.3). kol-monitor imports it | 2026-12-31 |
+| `GrowthLineStage` | component | `LoaderGrowth`, the same props: it is the app loader's growing line, and the name says so. `apps/layouts` moved; kol-atlas names it in a comment only and is frozen | 2026-12-31 |
+| `FileTable` | component | `FilesList`, the same props: it is the file list beside `Files`, not a table (plan-2026-12-30 7.2). kol-fxr and kol-monitor import it | 2026-12-30 |
+| `CollectionTable` | component | `CmsCollection`, the same props: it is the whole set, the table and the editor at its side (plan-2026-12-30 8.3) | 2026-12-30 |
+| `CatalogHome` | shell | `ChassisHome`, the same props: the Chassis's two parts say Chassis (plan-2026-12-30 8.2). kol-fxr, kol-monitor and every Chassis app import it | 2026-12-30 |
+| `EditorShell` | component | `ChassisEditor`, the same props (plan-2026-12-30 8.2) | 2026-12-30 |
 | `AppShell` | shell | `<AppClassic step="frame">`, the same props (plan-2026-12-29-everything-left 3.1) | 2026-12-29 |
 | `AppHub` | shell | `<AppClassic step="pages">`, the same props (plan-2026-12-29-everything-left 3.1) | 2026-12-29 |
 | `AppStudio` | shell | `<AppClassic step="studio">`, the same props (plan-2026-12-29-everything-left 3.1) | 2026-12-29 |
 | ControlKnob's `variant="dial"` | hardware | `variant="flat"`, which it draws, warning once; a number for `size` takes the nearest of `xs`, `md`, `lg` (plan-2026-12-20-finish-page-and-sync 8.3) | 2026-12-20 |
 | ControlSlider's `variant="range"` and `variant="single"` | component | `knobs={2}` and `variant="simple"`, warning once (8.3) | 2026-12-20 |
+| `kol-control-gradient-dot` | theme | `kol-overlay-mark` (drawn by `OverlayMark`) | 2026-12-31 |
+| `kol-mesh-point` | theme | `kol-overlay-mark` (drawn by `OverlayMark`) | 2026-12-31 |
 | `kol-expand` | theme | `kol-motion-open` | 2026-12-21 |
 | `kol-expand--open` | theme | `kol-motion-open` | 2026-12-21 |
 | `kol-expand-trigger` | theme | `kol-open-trigger` | 2026-12-21 |
@@ -53,6 +61,7 @@ What counts as an alias is detected from source: a barrel line exporting one def
 | `kol-inline-control` | theme | `<Button variant="ghost">` | 2026-12-21 |
 | `kol-inline-control--on` | theme | Toggle with a `color` | 2026-12-21 |
 | `kol-media-control--pressed` | theme | `[data-confirmed]`, which Button sets while its tick shows | 2026-12-21 |
+| `home-nav`, `file-nav`, `folder-nav` and their `-solid` icons | icons | `home`, `file`, `folder`: the same drawing, one name (plan-2026-12-30 8.1). kol-fxr and kol-monitor name them | 2026-12-30 |
 | `preview`, `preview-pause` and their `-solid` icons | icons | `<IconLoader name="play" scale="large">`, `pause` the same; never released | 2026-12-20 |
 | `kol-btn-quiet` | theme | `kol-tone-ghost`: a quiet button is a ghost one (plan-2026-12-19-button-seven-looks 2.2) | 2026-12-19 |
 | Button's looks `nav`, `control` | component | `variant="ghost"` (plan-2026-12-19-button-seven-looks 1.4, 1.6); `.kol-btn-nav` stays in the theme until they drop | 2026-12-19 |
@@ -99,6 +108,9 @@ On 2026-12-20 every old component name left at once, on his word ("we are REMOVI
 
 | Package | Name | Replacement |
 |---|---|---|
+| component | `ProsePreview` | nothing: `MarkdownBody` on the Rich text page shows the same blocks. Dropped 2026-12-30 with no window, nothing imported it (plan-2026-12-30 5.2); `_local/retired/425-three-unused-parts/` |
+| component | `SectionCardItem` | nothing: `Card` and `CardSection`. Dropped 2026-12-30, the same |
+| framework | `WebsiteFooter` | nothing: `WebsiteLayout` draws its own foot; a Banner part is to take the one-row job. Dropped 2026-12-30, the same |
 | component | `Knob` | `ControlKnob` (kol-hardware), same props |
 | hardware | `IconButton` | `LedKey`, same props |
 | hardware | `IconButtonSelect` | a css grid around `LedKey` |
@@ -488,6 +500,11 @@ Type and chrome classes retire the same way: the marker line above the rule is t
 
 | Alias | Package | Replacement | Since |
 |---|---|---|---|
+| `kol-media-ring` | theme | nothing: `ContentMedia` draws its hairline with `Output`'s `line` (plan-2026-12-31-fills-effects-tuner 7.2); the rule stays for the window | 2026-12-31 |
+| `kol-card-feature-visual` | theme | nothing: `SectionCardItem` was its one user and is retired (plan-2026-12-30 5.2); the rule stays for the window | 2026-12-30 |
+| `kol-card-feature--text` | theme | nothing: `SectionCardItem` was its one user and is retired (plan-2026-12-30 5.2); the rule stays for the window | 2026-12-30 |
+| `kol-doc-code` | theme | `kol-doc-code-inline`: `ProsePreview` was its one user and is retired (plan-2026-12-30 5.2); the rule stays for the window | 2026-12-30 |
+| `kol-database-type` | theme | nothing: the grid's head is the column's name, and the type is in a Tooltip on it (plan-2026-12-30 7.6). Database no longer writes the class; the rule stays for the window | 2026-12-30 |
 | class `kol-dd-panel` | theme | `kol-menu-panel kol-menu-panel--fused`: the list under a MenuDropdown; the old name stays beside the rule. The `kol-dd-panel--` looks are not aliases, MenuDropdown stamps them | 2026-12-25 |
 | `kol-column-browser-resize-x`, `kol-column-browser-resize-y` | theme | `kol-resizable-handle-x`, `kol-resizable-handle-y`: the edge line of ResizableHandle, which ColumnBrowser now uses; the old names stay beside the new rules (plan-2026-12-21-resizable 1.3) | 2026-12-21 |
 | `kol-swatch-grid-cell` | theme | `kol-color-swatch`: SwatchGrid draws Swatches, whose corner follows their size; the published rule is kept for markup of your own | 2026-12-21 |

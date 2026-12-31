@@ -124,6 +124,8 @@ export default function SettingsPanel({
  *  user ruling: it named the place it was first used, not what it is; kol-fxr
  *  took it for a params rail the same day). RENAMED, NO ALIAS: the render is
  *  the 0.104.0 locked composition, untouched.
+ *  `variant="window"` is a section of a `WindowFrame`'s content: the title, `end` as a quiet line at its end, 16 to the
+ *  rows, and a hairline under it when another follows.
  *  Label optional (variant="inspector" took in `InspectorSection`). Renamed `LabeledControlSection` on
  *  2026-12-13 and named back the same day on his word ("I only know it as LabeledControlSection");
  *  `LabeledControlSection` is an alias on the retirement ledger.
@@ -187,7 +189,22 @@ function ControlSectionInspector({ label, end, actions = end, children, divided 
   )
 }
 
+function ControlSectionWindow({ label, end, className = '', children, ...rest }) {
+  return (
+    <section data-group={typeof label === 'string' ? label : ''} {...rest} className={`mb-5 flex flex-col gap-4 border-b border-ui-line pb-6 last:mb-0 last:border-b-0 last:pb-0 ${className}`.trim()}>
+      {(label || end) && (
+        <header className="flex items-baseline justify-between gap-4">
+          {label && <h3 className="kol-ui-section text-surface-on-primary">{label}</h3>}
+          {typeof end === 'string' ? <span className="kol-ui-help text-oq-64">{end}</span> : end}
+        </header>
+      )}
+      {children}
+    </section>
+  )
+}
+
 export function LabeledControlSection({ variant, ...props }) {
+  if (variant === 'window') return <ControlSectionWindow {...props} />
   if (variant === 'inspector') return <ControlSectionInspector {...props} />
   if (variant === 'rail' || variant === 'editor') return <ControlSectionRail editor={variant === 'editor'} {...props} />
   return <ControlSectionBody variant={variant} {...props} />

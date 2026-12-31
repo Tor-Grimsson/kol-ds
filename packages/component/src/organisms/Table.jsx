@@ -1,6 +1,6 @@
 import { Fragment, useMemo, useState } from 'react'
 import { IconLoader } from '@kolkrabbi/kol-icons'
-import FileTable from './FileTable.jsx'
+import FilesList from './FilesList.jsx'
 import Checkbox from '../atoms/Checkbox.jsx'
 import { Menu, MenuTrigger } from '../molecules/Menu.jsx'
 
@@ -199,7 +199,7 @@ function TableList({ columns = [], rows = [], rowKey = (r) => r.id, onOpen, rowH
  * @param {string}                                         [className]          extra classes
  */
 const Table = (props) => {
-  if (props.variant === 'files') return <FileTable {...props} />
+  if (props.variant === 'files') return <FilesList {...props} />
   if (props.variant === 'catalog') return <TableList {...props} />
   return props.variant === 'list' ? <TableList {...props} /> : <TableDefault {...props} />
 }

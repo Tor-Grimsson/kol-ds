@@ -8,7 +8,7 @@ import PhonePage from './PhonePage.jsx'
 /**
  * MobileHome: An app's Home on mobile. The title with the user's picture, then the app's sections in the order it gives them, over the nav.
  * Start is a section of `presses`, big buttons in a stack, and one can open a menu. Recents is a section of `files`. A
- * section with `content` is the app's own part and can stand in any place. `HomePhone` and `CatalogHome` draw it on mobile.
+ * section with `content` is the app's own part and can stand in any place. `HomePhone` and `ChassisHome` draw it on mobile.
  *
  * @param {ReactNode} [title='Home']
  * @param {Object}    [user]      `{ name, email, picture }`, signed in

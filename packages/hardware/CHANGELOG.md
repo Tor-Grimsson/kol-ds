@@ -1,5 +1,9 @@
 # @kolkrabbi/kol-hardware
 
+## 0.19.0: 2026-12-31
+
+- Every module screen (`ModuleLife`, `ModuleRecorder`, `ModuleRaster`, `ModuleSlitEcho`, `ModuleConsole`, `ModuleOscilloscope`, `ModuleOutput`, `ModuleMonitor`) and `ModuleBody`'s `screen` draw `Output`. Same props, same hairline and radius. Needs the kol-component that ships `Output` with `canvasAttrs`.
+
 ## 0.18.1: 2026-12-29
 
 - `Modulatable`'s menu is drawn by `.kol-menu-panel`. Needs kol-theme 0.315.0.

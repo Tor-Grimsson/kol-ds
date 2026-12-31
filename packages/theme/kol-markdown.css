@@ -227,3 +227,5 @@
 [data-markdown="workshop"][data-markdown] > * + h2{margin-top:40px}
 [data-markdown="workshop"][data-markdown] > * + h3{margin-top:32px}
 [data-markdown="workshop"][data-markdown] > h2 + h3{margin-top:16px}
+/* @deprecated 2026-12-30 → kol-doc-code-inline */
+.kol-doc-code { font-family: var(--kol-md-pre-font); }

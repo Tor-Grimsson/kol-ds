@@ -11,10 +11,12 @@ const label = instance.getString('label')
 const count = instance.getBoolean('count') ? ` count={${instance.getString('countText')}}` : ''
 // toggle: the arrow, drawn when the row has children
 const toggle = instance.getBoolean('toggle') ? instance.getEnum('expanded', { "false": ' expanded={false} onToggle={toggle}', "true": ' expanded onToggle={toggle}' }) : ''
+const leading = instance.getEnum('lead', { "false": false, "true": true }) ? figma.code` leading={<>${instance.getSlot('leading')}</>}` : ''
+const active = instance.getEnum('active', { "false": '', "true": ' active' })
 const trailing = instance.getBoolean('showTrailing') ? figma.code` trailing={<>${instance.getSlot('trailing')}</>}` : ''
 
 export default {
-  example: figma.code`<TreeRow label="${label}"${count}${tree}${toggle}${trailing} onClick={select} />`,
+  example: figma.code`<TreeRow${leading} label="${label}"${count}${tree}${toggle}${active}${trailing} onClick={select} />`,
   imports: ["import { TreeRow } from \"@kolkrabbi/kol-component\""],
   id: 'TreeRow',
 }

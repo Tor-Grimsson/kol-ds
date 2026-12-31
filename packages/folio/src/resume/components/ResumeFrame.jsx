@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { A4Canvas, Button, EditorShell, LabeledControlSection, Rail, RailHeader, ZoomBar, useMobile } from '@kolkrabbi/kol-component'
+import { A4Canvas, Button, ChassisEditor, LabeledControlSection, Rail, RailHeader, ZoomBar, useMobile } from '@kolkrabbi/kol-component'
 import { PhoneWindowRail } from '@kolkrabbi/kol-shell'
 
 const UNFRAME = 'print:h-auto print:overflow-visible print:[&_main[data-canvas]]:overflow-visible print:[&_div:has(>main[data-canvas])]:block'
@@ -33,7 +33,7 @@ export default function ResumeFrame({ title, controls, actions, children, classN
   }
   return (
     <div className={`print:h-auto ${className}`} data-resume-frame>
-      <EditorShell docked className={UNFRAME} rightHidden={hidden} onRightHidden={setHidden}
+      <ChassisEditor docked className={UNFRAME} rightHidden={hidden} onRightHidden={setHidden}
         right={(
           <Rail mode="docked" side="right" aria-label={title} className="print:hidden" header={<RailHeader docked title={title} />}>
             {controls}
@@ -42,7 +42,7 @@ export default function ResumeFrame({ title, controls, actions, children, classN
           </Rail>
         )}>
         <A4Canvas zoom={zoom} onZoom={setZoom}>{children}</A4Canvas>
-      </EditorShell>
+      </ChassisEditor>
     </div>
   )
 }

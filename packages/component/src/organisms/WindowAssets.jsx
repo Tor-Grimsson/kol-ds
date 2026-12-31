@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import ToggleGroup from '../molecules/ToggleGroup.jsx'
-import MediaTile from '../molecules/MediaTile.jsx'
 import NavRow from '../molecules/NavRow.jsx'
+import AssetGrid from '../molecules/AssetGrid.jsx'
 import { PopoverPanel } from '../utilities/Popover.jsx'
 
 /**
@@ -37,12 +37,8 @@ function ImageThumbs({ loadImages, onImage }) {
     <section className="flex flex-col gap-2" data-assets-images>
       <Title>Images</Title>
       {state.status === 'loading' ? <p className="kol-ui-help text-oq-64">Loading…</p> : (
-        <div className="grid grid-cols-3 gap-2">
-          {state.items.map((o) => (
-            <MediaTile variant="pick" key={o.key} onClick={() => onImage?.(o)}
-              preview={<img src={o.src} alt="" loading="lazy" />} name={o.name} />
-          ))}
-        </div>
+        <AssetGrid cols={3} tiles={state.items.map((o) => ({ id: o.key, label: o.name, preview: <img src={o.src} alt="" loading="lazy" /> }))}
+          onPick={({ id }) => onImage?.(state.items.find((o) => o.key === id))} />
       )}
     </section>
   )
@@ -56,12 +52,8 @@ export default function WindowAssets({ logos = [], onLogo, loadImages, onImage, 
       <section className="flex flex-col gap-2" data-assets-logos>
         <Title actions={<ToggleGroup ariaLabel="View" value={view} onChange={setView} options={VIEWS.map(([v, icon, label]) => ({ value: v, icon, ariaLabel: label }))}/>}>Logos</Title>
         {view === 'grid' ? (
-          <div className="grid grid-cols-2 gap-2">
-            {logos.map((l) => (
-              <MediaTile variant="pick" key={l.name} onClick={() => onLogo?.(l.name)}
-                preview={<span className="flex size-full bg-ui-field p-3">{logo(l.logo, 'h-full w-full')}</span>} name={l.name} />
-            ))}
-          </div>
+          <AssetGrid cols={2} onPick={({ id }) => onLogo?.(id)}
+            tiles={logos.map((l) => ({ id: l.name, label: l.name, preview: <span className="flex size-full bg-ui-field p-3">{logo(l.logo, 'h-full w-full')}</span> }))} />
         ) : (
           <div className="-mx-2 flex flex-col">
             {logos.map((l) => (

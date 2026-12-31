@@ -25,7 +25,7 @@ related:
 
 The basics every family uses: buttons, fields, menus, rails, windows, layout. A part two families share is Core.
 
-190 components, 166 pictured. Default on the left, Kolbox on the right.
+189 components, 164 pictured. Default on the left, Kolbox on the right.
 
 | Component | Drawn |
 |---|---|
@@ -37,28 +37,28 @@ The basics every family uses: buttons, fields, menus, rails, windows, layout. A 
 | AnimatedTitle | not on the showcase: a website or content part (kol-website and the site layouts); Blocks shows whole layouts, not these (plan 3.2) |
 | AppItemMenuProvider | not on the showcase: a context, provider, loader or slot: draws nothing of its own |
 | AsciiCursor | not on the showcase: a website or content part (kol-website and the site layouts); Blocks shows whole layouts, not these (plan 3.2) |
-| AssetGrid | not on the showcase: a website or content part (kol-website and the site layouts); Blocks shows whole layouts, not these (plan 3.2) |
+| AssetGrid | the asset-grid page |
 | AssetPlaceholder | inside another part on the showcase |
 | BackgroundVideo | inside another part on the showcase |
 | Badge | the badge page |
 | ButtonGroup | the button-group page |
 | CanvasFrame | inside another part on the showcase |
 | CatalogGrid | inside another part on the showcase |
+| CmsCollection | the cms-collection page |
 | CodeBlock | the code-block page |
 | CodeCell | inside another part on the showcase |
-| CollectionTable | not on the showcase: an app's own panel or rail (media library, settings, boards, collections, the nav rail, the older calendar views); the apps draw it |
 | ColorInputRow | inside another part on the showcase |
 | ColorRamp | inside another part on the showcase |
 | ConstructionAnchor | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
 | ConstructionDimension | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
 | ConstructionForm | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
-| ConstructionFrameLine | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
-| ConstructionScale | not on the showcase: a context, provider, loader or slot: draws nothing of its own |
+| ConstructionFrameLine | the construction-frame-line page |
+| ConstructionScale | inside another part on the showcase |
 | ConstructionUnitBlock | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
 | ContentCard | inside another part on the showcase |
 | ContentCollection | not on the showcase: a website or content part (kol-website and the site layouts); Blocks shows whole layouts, not these (plan 3.2) |
 | ContentMedia | inside another part on the showcase |
-| ContentRow | not on the showcase: a website or content part (kol-website and the site layouts); Blocks shows whole layouts, not these (plan 3.2) |
+| ContentRow | inside another part on the showcase |
 | ContentText | inside another part on the showcase |
 | ContextMenu | the context-menu page |
 | CopyButton | not on the showcase: no package exports it |
@@ -74,7 +74,7 @@ The basics every family uses: buttons, fields, menus, rails, windows, layout. A 
 | FlipCard | not on the showcase: a website or content part (kol-website and the site layouts); Blocks shows whole layouts, not these (plan 3.2) |
 | FloatActionMenu | not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them |
 | FolderCard | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
-| FpsChip | the output-frame page |
+| FpsChip | the output page |
 | HubSettingsRail | inside another part on the showcase |
 | HueStrip | inside another part on the showcase |
 | Icon | not on the showcase: no package exports it |
@@ -89,7 +89,7 @@ The basics every family uses: buttons, fields, menus, rails, windows, layout. A 
 | LabeledControl | the labeled-control page |
 | LabeledControlSection | the labeled-control page |
 | LayerRow | the tree page |
-| LeftRail | inside another part on the showcase |
+| LeftRail | the left-rail page |
 | Link | not on the showcase: no package exports it |
 | LinkPreview | the link-preview page |
 | Menu | the menu page |
@@ -113,7 +113,7 @@ The basics every family uses: buttons, fields, menus, rails, windows, layout. A 
 | ModalProvider | inside another part on the showcase |
 | ModalShell | the modal-shell page |
 | MultiSelect | not on the showcase: no package exports it |
-| NavGroup | the nav-group page |
+| NavGroup | the nav-row page |
 | NavRail | not on the showcase: an app's own panel or rail (media library, settings, boards, collections, the nav rail, the older calendar views); the apps draw it |
 | NavRow | the nav-row page |
 | OriginPicker | the origin-picker page |
@@ -129,7 +129,7 @@ The basics every family uses: buttons, fields, menus, rails, windows, layout. A 
 | PageHero | not on the showcase: kol-framework: a website's frame and pages; kol-website and apps/layouts draw them |
 | PageSection | not on the showcase: kol-framework: a website's frame and pages; kol-website and apps/layouts draw them |
 | PaletteHarmonyWheel | inside another part on the showcase |
-| ParamBindDot | inside another part on the showcase |
+| ParamBindDot | the rail-tweaks page |
 | PasswordInput | not on the showcase: no package exports it |
 | PhoneNav | the phone-rail page |
 | PlaybackBar | the media page |
@@ -139,9 +139,9 @@ The basics every family uses: buttons, fields, menus, rails, windows, layout. A 
 | ProgressBar | not on the showcase: no package exports it |
 | QuickLookFrame | the media page |
 | Rail | the rail page |
-| RailAct | inside another part on the showcase |
+| RailAct | the rail-act page |
 | RailAlignment | inside another part on the showcase |
-| RailAppearance | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| RailAppearance | the rail-appearance page |
 | RailDim | inside another part on the showcase |
 | RailField | not on the showcase: no package exports it |
 | RailFieldMode | not on the showcase: no package exports it |
@@ -151,20 +151,19 @@ The basics every family uses: buttons, fields, menus, rails, windows, layout. A 
 | RailHeaderActions | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
 | RailHint | not on the showcase: a member of a part on the showcase (Menu, Rail) that none of its examples uses yet |
 | RailNav | not on the showcase: a member of a part on the showcase (Menu, Rail) that none of its examples uses yet |
-| RailPosition | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| RailPosition | the rail-position page |
 | RailRecipe | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
-| RailResize | inside another part on the showcase |
-| RailResizeSplit | inside another part on the showcase |
+| RailResize | the rail-resize page |
+| RailResizeSplit | the rail-resize-split page |
 | RailSchema | inside another part on the showcase |
-| RailSizeRow | inside another part on the showcase |
+| RailSizeRow | the rail-size-row page |
 | RailStrokeLine | inside another part on the showcase |
 | RowMenuButton | not on the showcase: no package exports it |
 | SBSquare | inside another part on the showcase |
 | SearchInput | not on the showcase: no package exports it |
-| SectionCardItem | not on the showcase: a website or content part (kol-website and the site layouts); Blocks shows whole layouts, not these (plan 3.2) |
 | SectionSplit | inside another part on the showcase |
 | SectionText | inside another part on the showcase |
-| SelectionOverlay | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| SelectionOverlay | the selection-overlay page |
 | SettingsChoice | not on the showcase: no package exports it |
 | SettingsColophon | inside another part on the showcase |
 | SettingsFooter | inside another part on the showcase |
@@ -181,8 +180,8 @@ The basics every family uses: buttons, fields, menus, rails, windows, layout. A 
 | SortHeader | inside another part on the showcase |
 | SortableGrid | not on the showcase: an app's own panel or rail (media library, settings, boards, collections, the nav rail, the older calendar views); the apps draw it |
 | SpecList | inside another part on the showcase |
-| StatusBar | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
-| StatusChip | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| StatusBar | inside another part on the showcase |
+| StatusChip | inside another part on the showcase |
 | Stepper | the stepper page |
 | StudioCreate | not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them |
 | StudioCreateAction | not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them |
@@ -190,7 +189,7 @@ The basics every family uses: buttons, fields, menus, rails, windows, layout. A 
 | SwatchCaption | inside another part on the showcase |
 | SwatchGrid | inside another part on the showcase |
 | SwatchTile | inside another part on the showcase |
-| SwitcherTools | inside another part on the showcase |
+| SwitcherTools | the switcher-tools page |
 | Table | the table page |
 | Textarea | the textarea page |
 | ThemeToggle | inside another part on the showcase |
@@ -209,9 +208,9 @@ The basics every family uses: buttons, fields, menus, rails, windows, layout. A 
 | WindowAssets | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
 | WindowBatchExport | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
 | WindowColor | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
-| WindowExport | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| WindowExport | the window-export page |
 | WindowFile | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
-| WindowFrame | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| WindowFrame | the window-frame page |
 | WindowHistory | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
 | WindowLayerEffects | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
 | WindowNavigator | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
@@ -314,6 +313,12 @@ The catalog's measured card grid.
 
 Inside another part on the showcase.
 
+## CmsCollection
+
+A full-screen CMS record editor.
+
+The cms-collection page.
+
 ## CodeBlock
 
 Code in color.
@@ -325,12 +330,6 @@ Code in color.
 An editable code cell.
 
 ![[../_assets/families/core/code-cell--default.png|320]] ![[../_assets/families/core/code-cell--kolbox.png|320]]
-
-## CollectionTable
-
-A full-screen CMS record editor.
-
-![[../_assets/families/core/collection-table--default.png|320]] ![[../_assets/families/core/collection-table--kolbox.png|320]]
 
 ## ColorInputRow
 
@@ -602,7 +601,7 @@ One layer in a layers list.
 
 The Pages and Layers rail.
 
-Inside another part on the showcase.
+The left-rail page.
 
 ## Link
 
@@ -754,7 +753,7 @@ The window every dialog draws.
 
 A Rail's row with rows under it.
 
-The nav-group page.
+The nav-row page.
 
 ## NavRail
 
@@ -860,7 +859,7 @@ A dot showing a param is bound.
 
 ## PhoneNav
 
-An app's places on mobile, or a working screen's tools.
+An app's places on mobile.
 
 The phone-rail page.
 
@@ -1018,13 +1017,13 @@ The type lab's Code rail.
 
 
 
-Inside another part on the showcase.
+The rail-resize page.
 
 ## RailResizeSplit
 
 
 
-Inside another part on the showcase.
+The rail-resize-split page.
 
 ## RailSchema
 
@@ -1065,12 +1064,6 @@ Inside another part on the showcase.
 
 
 ![[../_assets/families/core/search-input--default.png|320]] ![[../_assets/families/core/search-input--kolbox.png|320]]
-
-## SectionCardItem
-
-A feature card with an icon and visual.
-
-![[../_assets/families/core/section-card-item--default.png|320]] ![[../_assets/families/core/section-card-item--kolbox.png|320]]
 
 ## SectionSplit
 
@@ -1254,7 +1247,7 @@ A color swatch with its name and value.
 
 
 
-Inside another part on the showcase.
+The switcher-tools page.
 
 ## Table
 
@@ -1372,7 +1365,7 @@ The editor's Color window.
 
 
 
-Not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53).
+The window-export page.
 
 ## WindowFile
 
@@ -1382,7 +1375,7 @@ Not on the showcase: a part of the design tools or of kol-fxr's screens taken in
 
 ## WindowFrame
 
-
+The one window, with content in it.
 
 ![[../_assets/families/core/window-frame--default.png|320]] ![[../_assets/families/core/window-frame--kolbox.png|320]]
 

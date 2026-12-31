@@ -142,9 +142,10 @@ function Example({ Demo, code: written, source, page, fill, choices = [], height
   )
 }
 
-const Section = ({ id, title, children }) => (
+/** A part of the page under its heading. `preview` marks the heading of a live example, and "On this page" draws a dot at it. */
+const Section = ({ id, title, preview, children }) => (
   <section id={id} className="flex scroll-mt-20 flex-col gap-4">
-    <h2 className="kol-doc-section-title"><HeadingLink id={id}>{title}</HeadingLink></h2>
+    <h2 className="kol-doc-section-title" data-preview={preview ? '' : undefined}><HeadingLink id={id}>{title}</HeadingLink></h2>
     {children}
   </section>
 )
@@ -168,7 +169,7 @@ export default function ComponentPage({ name }) {
     <article className="mx-auto flex w-full min-w-0 max-w-[640px] flex-col gap-10 [&_.kol-codeblock:not(.kol-codeblock--bare)]:rounded-[var(--kol-radius-12)]">
       <header className="-mb-2 flex flex-col gap-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h1 className="kol-doc-heading">{title}</h1>
+          <h1 className="kol-doc-heading" data-preview={first ? '' : undefined}>{title}</h1>
           <PageActions page={page} />
         </div>
         {description && <p className="kol-doc-lede">{description}</p>}
@@ -181,7 +182,7 @@ export default function ComponentPage({ name }) {
       </Section>
       {usage && <Section id="usage" title="Usage"><MarkdownBody source={usage} variant="workshop" /></Section>}
       {rest.map((e) => (
-        <Section key={e.id} id={slugOf(e.title)} title={e.title}>
+        <Section key={e.id} id={slugOf(e.title)} title={e.title} preview>
           {e.text && <p className="kol-doc-body">{inline(e.text)}</p>}
           <Example {...e} page={title} />
         </Section>

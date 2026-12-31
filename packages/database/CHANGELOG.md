@@ -1,5 +1,11 @@
 # @kolkrabbi/kol-database
 
+## 0.4.0: 2026-12-30
+
+- CHANGE OF LOOK: the status line is a `StatusBar` at the foot, so the tabs keep the width.
+- CHANGE OF LOOK: a column's head is its name only; its type is in a Tooltip on the name.
+- CHANGE OF LOOK: the editor is on `CodeBlock`'s surface (`CodeCell` at `sm`).
+
 ## 0.3.1: 2026-12-29
 
 - The list in the query editor has no line round it, as every menu. Needs kol-theme 0.315.0.

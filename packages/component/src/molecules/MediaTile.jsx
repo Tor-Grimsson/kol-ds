@@ -1,6 +1,7 @@
-/* taxonomy-ok: molecule, lays out a caller's preview node and a name; its one DS part is the touch `···`. */
+/* taxonomy-ok: molecule, lays out a caller's preview node and a name; its KOL parts are `Output` and the touch more button. */
 import useCoarsePointer from '../hooks/useCoarsePointer.js'
 import Button from '../atoms/Button.jsx'
+import Output from './Output.jsx'
 import '../utilities/keyTravel.js'
 
 /**
@@ -39,7 +40,9 @@ export default function MediaTile({ preview, name, selected = false, markKey, on
     return (
       <button type="button" aria-pressed={selected} disabled={disabled} onClick={onClick} onContextMenu={onContextMenu} {...rest}
         className={`kol-media-tile-pick${selected ? ' is-selected' : ''} flex min-w-0 cursor-pointer flex-col gap-1 rounded-[var(--kol-radius-4)] border-0 p-1 text-left ${className}`.trim()}>
-        <span className={`${nameInside ? 'flex flex-col items-center justify-center gap-1' : 'block'} w-full overflow-hidden rounded-[var(--kol-radius-4)] [&>img]:size-full [&>img]:object-cover`} style={{ aspectRatio: aspect }}>{preview}{nameInside && caption}</span>
+        <Output aspect={aspect ?? 'auto'} ground="none" className="w-full">
+          <span className={`${nameInside ? 'flex flex-col items-center justify-center gap-1' : 'block'} size-full [&>img]:size-full [&>img]:object-cover`}>{preview}{nameInside && caption}</span>
+        </Output>
         {!nameInside && caption}
       </button>
     )
@@ -50,7 +53,7 @@ export default function MediaTile({ preview, name, selected = false, markKey, on
       onClick={(e) => { if (e.detail === 2 && onDoubleClick) { onDoubleClick(e); return } onClick?.(e) }}
       onContextMenu={onContextMenu}
       onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); onDoubleClick?.(e) } }}>
-      <div className="kol-media-tile-thumb">{preview}</div>
+      <Output aspect="1 / 1" ground="none" className="w-full"><span className="kol-media-tile-thumb">{preview}</span></Output>
       <span className="kol-media-tile-name kol-item-name">{name}</span>
       {touch && onContextMenu && <Button variant="primary" iconOnly="more" aria-label="More actions" onClick={onContextMenu} className="shrink-0 absolute top-1 right-1" />}
     </div>

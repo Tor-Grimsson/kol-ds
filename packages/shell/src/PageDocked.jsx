@@ -2,7 +2,7 @@
  * PageDocked: A page between a docked screen's rails. The ground, the title with its controls, and what scrolls
  * under them.
  *
- * It fills the middle an `EditorShell docked` gives it. `PageShell` is a page that is the whole window, and `DocsArticle` a
+ * It fills the middle an `ChassisEditor docked` gives it. `PageShell` is a page that is the whole window, and `DocsArticle` a
  * written one. Lifted from chess's Statistics (plan-2026-12-26-chess-phone-and-parts 4.2).
  *
  * @param {ReactNode} title      the page's h1

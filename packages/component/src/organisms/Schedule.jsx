@@ -44,11 +44,11 @@ const drawn = {
       <ScheduleWeek {...rest} week={d}
         allDay={evs.filter((e) => e.long || !e.from)}
         events={evs.filter((e) => e.from && !e.long)}
-        running={[...running, ...long.map((e) => ({ label: e.label, meta: e.meta, range: `${short(e.first)} – ${short(e.last)}` }))]} />
+        running={[...running, ...long.map((e) => ({ label: e.label, meta: e.meta, range: `${short(e.first)} – ${short(e.last)}`, first: e.first, source: e.source }))]} />
     )
   },
   month: (d, evs, rest) => <ScheduleMonth {...rest} month={d} events={evs} />,
-  timeline: (d, evs, rest) => <ScheduleTimeline {...rest} year={d.getFullYear()} rows={evs.map((e) => ({ label: e.label, start: e.first, end: e.last, emphasis: e.emphasis }))} />,
+  timeline: (d, evs, rest) => <ScheduleTimeline {...rest} year={d.getFullYear()} rows={evs.map((e) => ({ label: e.label, start: e.first, end: e.last, emphasis: e.emphasis, source: e.source }))} />,
 }
 
 /**
@@ -58,7 +58,9 @@ const drawn = {
  * at the time now. Every view draws the same events. One that runs over several days is a bar, and is listed with its
  * dates under the week.
  *
- * @param {Array}       [events=[]]     `[{ label, start, end?, time?, meta?, emphasis? }]`; `start` and `end` as `YYYY-MM-DD`, `YYYY-MM-DDTHH:MM`, or `HH:MM` on the shown day
+ * An event is pressed, never a link: `href` on an event is not read. Open it from `onEvent`, by its `id`.
+ *
+ * @param {Array}       [events=[]]     `[{ label, start, end?, time?, meta?, emphasis?, id? }]`; `id` is yours and is handed back untouched; `start` and `end` as `YYYY-MM-DD`, `YYYY-MM-DDTHH:MM`, or `HH:MM` on the shown day
  * @param {string}      [view='week']   the view shown: `day`, `week`, `month` or `timeline`
  * @param {Function}    [onView]        `(view) => void`; set with `view`, the view is yours
  * @param {string[]}    [views]         the views the switch offers; with one, there is no bar over it
@@ -68,6 +70,7 @@ const drawn = {
  * @param {string}      [now]           `HH:MM`, the line across today's hours; unset, the real time when today is the real day
  * @param {Array}       [running]       `[{ label, meta?, range? }]`, more things under the week
  * @param {Function}    [onSelect]      `(date) => void`; set, every day of the month and every day's head in the week is a button
+ * @param {Function}    [onEvent]       `(event) => void`, with the event as you gave it; set, every event in all four views is a button, and pressing one does not select its day
  * @param {boolean}     [page=false]    it is the whole page: the page's ground and margins come with it
  * @param {string}      [className]     extra classes
  */
@@ -91,7 +94,7 @@ export default function Schedule({ events = [], view, onView, views = ['day', 'w
   const body = drawn[shown](d, evs, { ...rest, today: t, now: now ?? (real ? time : undefined) })
   const inset = shown === 'day' || shown === 'week' ? 'pl-[73px] mobile:pl-[57px]' : 'pl-4 mobile:pl-3'
   const card = (
-    <div className={`min-w-0 overflow-hidden rounded-(--kol-radius-12) bg-(--kol-schedule-card) [--kol-schedule-card:var(--kol-ui-card,var(--kol-surface-secondary))] [--kol-schedule-weekend:var(--kol-fg-04)] [--kol-schedule-event:color-mix(in_srgb,var(--kol-surface-on-primary)_16%,var(--kol-schedule-card))] ${page ? '' : className}`.trim()} data-schedule={shown}>
+    <div className={`min-w-0 overflow-hidden rounded-(--kol-radius-12) bg-(--kol-schedule-card) [--kol-schedule-card:var(--kol-ui-card,var(--kol-surface-secondary))] [--kol-schedule-weekend:var(--kol-fg-04)] [--kol-schedule-event:color-mix(in_srgb,var(--kol-surface-on-primary)_16%,var(--kol-schedule-card))] [--kol-schedule-event-hover:color-mix(in_srgb,var(--kol-surface-on-primary)_24%,var(--kol-schedule-card))] ${page ? '' : className}`.trim()} data-schedule={shown}>
       {views.length > 1 && (
         <div className={`flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-ui-line py-3 pr-4 mobile:pr-3 ${inset}`}>
           <span className="kol-field-label grow whitespace-nowrap" aria-live="polite" data-schedule-title>{titleOf(shown, d)}</span>

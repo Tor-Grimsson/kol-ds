@@ -31,13 +31,13 @@ Font tools: glyph and kerning views, specimens drawn in a tool, the type tester.
 |---|---|
 | FontBar | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
 | FontWindow | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
-| GlyphArt | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
-| GlyphCell | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| GlyphArt | inside another part on the showcase |
+| GlyphCell | the glyph-cell page |
 | OverlayLetterTool | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
 | PopoverTypeSettings | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
-| TypeInfoLetter | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
-| TypeInfoSelection | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
-| TypeScreenChrome | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| TypeInfoLetter | the type-info-letter page |
+| TypeInfoSelection | the type-info-selection page |
+| TypeScreenChrome | the type-screen-chrome page |
 | TypeTester | the type-tester page |
 
 ---
@@ -58,13 +58,13 @@ Not on the showcase: a part of the design tools or of kol-fxr's screens taken in
 
 
 
-Not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53).
+Inside another part on the showcase.
 
 ## GlyphCell
 
 One glyph of a font in its grid.
 
-Not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53).
+The glyph-cell page.
 
 ## OverlayLetterTool
 
@@ -94,7 +94,7 @@ The selection's info box.
 
 
 
-Not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53).
+The type-screen-chrome page.
 
 ## TypeTester
 

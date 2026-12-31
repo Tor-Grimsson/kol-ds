@@ -121,66 +121,66 @@ export const OFF_SHOWCASE = {
   ...off('Refused', 'kol-database-cli: the error a file or a query it will not take throws; a terminal program, nothing to draw'),
   ...off('RailGrip', 'kol-terminal\'s grip for a host\'s own command line rail; kol-website\'s rail draws it'),
   ...off('A4Pages', 'a print part: content over A4 sheets, drawn by Folio\'s Resume and kol-branding\'s kit preview'),
-  ...off(`ConstructionForm ConstructionFrameLine ConstructionAnchor ConstructionDimension ConstructionUnitBlock
-    IconPlate CropOverlay OverlayShapeHandles OverlayLineSwell
-    OverlayKineticElement OverlaySoftforms OverlayLetterTool OverlayCropChip FindBar StatusBar SelectionOverlay PageControls
-    StatusChip WheelTriangle DocumentEditor CanvasStudio TimeSet WindowFrame
-    WindowGenerator WindowExport MotionWindow WindowColorModes ModalColorModes WindowFile WindowAssets
-    WindowColor WindowSwatches WindowVersions WindowSaveAs WindowBatchExport WindowLayerEffects WindowBaking DeckSections TemplateWindow
-    WindowNewSlide WindowNew PresentChrome WindowExportFrame GlyphCell GlyphArt EditBar FontBar
-    FontWindow TypeScreenChrome TypeInfoLetter TypeInfoSelection RailRecipe WindowHistory WindowNavigator WindowOutput
-    WindowStroke ModalRollScopes StepPicker EntryScreen CategoryScreen EffectScreen SourceScreen RailRandomiser WindowLineSwell
-    LineSwellSettings PopoverEffect PopoverStyles PopoverTypeSettings RailFind RailFile RailFileInfo RailFileImages RailFileDetails PresentFrame
-    RailPosition RailLayout RailAppearance RailHeaderActions RailPaintField RailForms RailCameraPoses RailEffectRow
-    KineticPanel EffectBody StackCards EffectChips EffectSourceCard RailModules RailModulesCase RailModulesParked PatchTable RailRack RailRackView RailRackPresets
-    FolderCard MediaPicker`,
+  ...off(`ConstructionForm ConstructionAnchor ConstructionDimension ConstructionUnitBlock
+ IconPlate CropOverlay OverlayShapeHandles OverlayLineSwell
+ OverlayKineticElement OverlaySoftforms OverlayLetterTool OverlayCropChip FindBar PageControls
+ WheelTriangle DocumentEditor CanvasStudio TimeSet 
+ ModalColorModes WindowFile WindowAssets
+ WindowColor WindowSwatches WindowVersions WindowSaveAs WindowBatchExport WindowLayerEffects WindowBaking TemplateWindow
+ WindowNewSlide PresentChrome FontBar
+ FontWindow RailRecipe WindowHistory WindowNavigator WindowOutput
+ WindowStroke ModalRollScopes StepPicker EntryScreen CategoryScreen EffectScreen SourceScreen RailRandomiser WindowLineSwell
+ LineSwellSettings PopoverEffect PopoverStyles PopoverTypeSettings RailFind RailFile RailFileInfo RailFileImages RailFileDetails PresentFrame
+ RailHeaderActions RailPaintField RailForms RailCameraPoses RailEffectRow
+ KineticPanel EffectBody StackCards OffOn AboutButton RollScopes EffectChips EffectSourceCard RailModules RailModulesCase RailModulesParked PatchTable RailRack RailRackView RailRackPresets
+ FolderCard MediaPicker`,
   'a part of the design tools or of kol-fxr\'s screens taken into KOL; it comes with the tools, after Core (plan 2.53)'),
-  ...off(`AnimatedTitle AssetGrid ProsePreview TiltCard SectionCardItem ContentRow ContentCollection
-    AsciiCursor GrowthLineStage FlipCard ProfileCard
-    SizeOrDownload`,
+  ...off(`AnimatedTitle TiltCard ContentCollection
+ AsciiCursor LoaderGrowth FlipCard ProfileCard
+ SizeOrDownload`,
   'a website or content part (kol-website and the site layouts); Blocks shows whole layouts, not these (plan 3.2)'),
-  ...off(`MediaLibrary MediaInspector SettingsMulti Kanban SortableGrid CollectionTable
-    NavRail`,
+  ...off(`MediaInspector Kanban SortableGrid 
+ NavRail`,
   'an app\'s own panel or rail (media library, settings, boards, collections, the nav rail, the older calendar views); the apps draw it'),
   ...off('SettingsAccount',
     'a layout\'s own part: Blocks drew it in its settings window and media grid until Blocks kept the two sidebars only (plan-2026-12-20-menu-parts 4.4); the apps draw it'),
   ...off(`MobileScreen MobileNavBar MobileSettingsRow MobileSectionHeader MobileTitlePill
-    MobileNotification`,
+ MobileNotification`,
     'a phone app\'s own screen part; the phone apps draw it, PhoneRail shows the phone\'s rail'),
   ...off('RailHint RailNav',
     'a member of a part on the showcase (Menu, Rail) that none of its examples uses yet'),
-  ...off('MastheadContext NavHiddenContext SettingsToggleContext RailSlotProvider Slot ConstructionScale MediaLibraryProvider AppItemMenuProvider TagModeProvider WorkViewProvider CursorProvider RouteLoader',
+  ...off('NavHiddenContext SettingsToggleContext RailSlotProvider Slot AppItemMenuProvider TagModeProvider WorkViewProvider CursorProvider RouteLoader',
     'a context, provider, loader or slot: draws nothing of its own'),
   ...off(`DashMetricCard DashStackedBarCard DashChartCard RankedList
-    DetailsOverlay DeltaBadge Behaviours TaskCard
-    KanbanColumn DashboardGrid DashboardBar GridCard`,
+ DetailsOverlay DeltaBadge Behaviours TaskCard
+ KanbanColumn DashboardGrid DashboardBar GridCard`,
   'kol-dashboards: a dashboard\'s cards and frame; apps/metric draws them, the Chart page shows the charts'),
   ...off('DashboardWall', 'kol-dashboards: a whole screen for a big monitor; the Folio demo draws it at /dashboard (plan 6.4)'),
   ...off('Folio', 'kol-folio: the texts app and its writer; apps/folio runs it'),
   ...off(`SiteLayout PageSection PageHero SiteHero CategoryPage MarkdownPage DocumentIndex
-    DocumentHeader WebsiteLayout WebsiteNavbar TakeoverMenu WebsiteFooter CursorOverlay CursorTrail`,
+ DocumentHeader WebsiteLayout WebsiteNavbar TakeoverMenu CursorOverlay CursorTrail`,
   'kol-framework: a website\'s frame and pages; kol-website and apps/layouts draw them'),
   ...off('Growth', 'kol-growth: the growing line engine; it comes with the tools, after Core (plan 2.53)'),
-  ...off(`Modulatable ModuleFrame ModuleBody ModuleUnit Scrubber RackCase RackRow RackSlot RackSlotArrows ModuleLayout ModuleControls
-    ModuleRow ModuleJacks ModulePatch ModulePerf ModulePower ModuleAttenuator ModuleClock ModuleClockDivider ModuleColorizer
-    ModuleComparator ModuleConsole ModuleConstant ModuleDelay ModuleDither ModuleEnvelope ModuleExpression ModuleFilter ModuleGenHifi
-    ModuleGenLofi ModuleJoystick ModuleKaleidoscope ModuleLFO ModuleLife ModuleLogic ModuleMagneto ModuleMaths ModuleMixer
-    ModuleModulatorGen ModuleMonitor ModuleMult ModuleNoise ModuleOscilloscope ModuleOutput ModulePen ModuleQuadVCA ModuleQuantizer
-    ModuleRGBOscillator ModuleRadialGen ModuleRaster ModuleRecorder ModuleReverb ModuleRingMod ModuleRuttEtra ModuleS2V
-    ModuleSMX3 ModuleSVG ModuleSampleHold ModuleSequencer ModuleSlitEcho ModuleSwitch ModuleTransform
-    ModuleV2S ModuleVCA ModuleWaveform ModuleWaveshaper ModuleWindow ModuleWireframe SignalScope SignalReference EnvelopeGenerator
-    EnvelopeModeToggle`,
+  ...off(`Modulatable ModuleBody ModuleUnit Scrubber RackSlotArrows ModuleLayout ModuleControls
+ ModuleJacks ModulePatch ModulePerf ModulePower ModuleClock ModuleClockDivider ModuleColorizer
+ ModuleComparator ModuleConsole ModuleConstant ModuleDelay ModuleDither ModuleEnvelope ModuleExpression ModuleFilter ModuleGenHifi
+ ModuleGenLofi ModuleJoystick ModuleKaleidoscope ModuleLife ModuleLogic ModuleMagneto ModuleMaths ModuleMixer
+ ModuleModulatorGen ModuleMonitor ModuleMult ModuleNoise ModuleOutput ModulePen ModuleQuadVCA ModuleQuantizer
+ ModuleRGBOscillator ModuleRadialGen ModuleRaster ModuleRecorder ModuleReverb ModuleRingMod ModuleRuttEtra ModuleS2V
+ ModuleSMX3 ModuleSVG ModuleSampleHold ModuleSequencer ModuleSlitEcho ModuleSwitch ModuleTransform
+ ModuleV2S ModuleVCA ModuleWaveform ModuleWaveshaper ModuleWindow ModuleWireframe SignalScope SignalReference EnvelopeGenerator
+ EnvelopeModeToggle`,
   'kol-hardware: the instrument rack, its frames and modules; the Analog page shows its panel controls, the rest comes with the tools'),
   ...off('Notes', 'kol-notes: the notes tool; it reads its own client, so the app draws it'),
-  ...off(` RailTop RightRailTop RailPillRight
-    ReaderPage DocsArticle DocsPlaces DocsRail DocsSearch DocsCards DocsTopRail DocsSearchField DocsHome DocsSite DocsCopyPage DemoBar HomePhone
-    ScreenActivity ScreenMirror ScreenSearch ScreenFile DeckScreenChrome FloatActionMenu
-    PageBleed PageDocked WalkthroughPanel CatalogFile CatalogLibrary
-    CatalogPage SettingsShortcuts AccountForm SignInPage HubSettings HubDev StudioCreate
-    StudioCreateAction StudioDetail`,
+  ...off(`RailPillRight
+ ReaderPage DocsArticle DocsPlaces DocsRail DocsSearch DocsCards DocsTopRail DocsSearchField DocsHome DocsSite DocsCopyPage DemoBar HomePhone
+ ScreenActivity ScreenMirror ScreenSearch ScreenFile DeckScreenChrome FloatActionMenu
+ PageBleed PageDocked WalkthroughPanel CatalogFile CatalogLibrary
+ CatalogPage SettingsShortcuts AccountForm SignInPage HubSettings HubDev StudioCreate
+ StudioCreateAction StudioDetail`,
   'kol-shell: an app\'s own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them'),
   ...off(`DocumentationReader
-    SearchPage TagGraph TagModeContext TagModeOverlay TagPath`,
+ SearchPage TagGraph TagModeContext TagModeOverlay TagPath`,
   'kol-workshop: the docs viewer, its shell and tag system; a docs site draws them'),
 }
 

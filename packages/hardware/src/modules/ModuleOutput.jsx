@@ -1,4 +1,4 @@
-import { Divider } from '@kolkrabbi/kol-component'
+import { Divider, Output } from '@kolkrabbi/kol-component'
 import LabeledJack from '../indicators/LabeledJack.jsx'
 import { ModuleKnob } from './ModuleGeneratorsParts.jsx'
 
@@ -26,14 +26,18 @@ export default function ModuleOutput({ jack, id, canvasRef, bg, trails, onBgChan
       gap: 4,
     }}>
 
-      <canvas
-        data-output-canvas
-        ref={canvasRef}
+      <Output
+        canvasRef={canvasRef}
+        canvasAttrs={{ 'data-output-canvas': '' }}
         width={240}
         height={140}
+        aspect={null}
+        ground="none"
+        radius={0}
         style={{
           flex: 1,
           width: '100%',
+          overflow: 'hidden',
           borderRadius: 2,
           border: 'var(--kol-hw-line) solid var(--kol-fg-08)',
         }}

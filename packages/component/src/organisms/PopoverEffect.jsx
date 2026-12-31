@@ -21,6 +21,7 @@ import IconGlyph from '../utilities/IconGlyph.jsx'
  *   params    `[{ key, label, type, min, max, step, options, default }]`; values `{ key: value }`; onChange(key, value)
  *   mixed     the keys whose value differs across the layers it was opened on: their field reads Mixed
  *   types, onType   the header's chevron opens a Menu of `types` (Menu groups), the picked row to onType
+ *   onName          `() => void`: a press on the name calls it, to open a picker of your own; no menu opens, and `types` is not read
  *   more, onMore    the header's more opens a Menu of `more` rows the same way; without them the header is the icon and name
  *   head, foot      nodes above and after the rows; tabs, tab, onTab: a tab track under `head`
  *   width     the panel's, when the rows need more; dot(param): a node after a single row's control
@@ -57,13 +58,13 @@ const Half = ({ p, lead, value, onChange, mixed }) => (
     onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()} />
 )
 
-export default function PopoverEffect({ anchor, open, onClose, name = 'Effect', icon = 'sparkles', params = [], values = {}, mixed = [], onChange, types, onType, more: moreRows, onMore, head, tabs, tab, onTab, foot, width, dot, picker }) {
+export default function PopoverEffect({ anchor, open, onClose, name = 'Effect', icon = 'sparkles', params = [], values = {}, mixed = [], onChange, types, onType, onName, more: moreRows, onMore, head, tabs, tab, onTab, foot, width, dot, picker }) {
   const typeRef = useRef(null), moreRef = useRef(null)
   const [menu, setMenu] = useState(null)
-  const canType = !!(types && onType), canMore = !!(moreRows && onMore)
+  const canType = !onName && !!(types && onType), canMore = !!(moreRows && onMore)
   const type = (
     <span ref={typeRef} className="inline-flex min-w-0">
-      <MenuTrigger open={menu === 'type'} icon={icon} chevron onClick={() => setMenu(menu === 'type' ? null : 'type')} disabled={!canType} aria-haspopup="menu" aria-expanded={menu === 'type'} aria-label={`${name}, change effect`}>{name}</MenuTrigger>
+      <MenuTrigger open={menu === 'type'} icon={icon} chevron onClick={onName ? () => onName() : () => setMenu(menu === 'type' ? null : 'type')} aria-haspopup={onName ? 'dialog' : 'menu'} aria-expanded={onName ? undefined : menu === 'type'} aria-label={`${name}, change effect`}>{name}</MenuTrigger>
     </span>
   )
   const more = <span ref={moreRef} className="inline-flex"><Button iconOnly="more" aria-label="More" aria-expanded={menu === 'more'} onClick={() => setMenu(menu === 'more' ? null : 'more')} disabled={!canMore} /></span>
@@ -73,7 +74,7 @@ export default function PopoverEffect({ anchor, open, onClose, name = 'Effect', 
       open={open}
       onClose={onClose}
       aria-label={name}
-      leading={<span className="mr-auto inline-flex min-w-0">{canType ? type : (
+      leading={<span className="mr-auto inline-flex min-w-0">{canType || onName ? type : (
         <span className="kol-ui-section flex h-(--kol-ctl) min-w-0 items-center gap-2 text-surface-on-primary">
           <IconGlyph name={icon} className="text-oq-64" />
           <span className="min-w-0 truncate">{name}</span>

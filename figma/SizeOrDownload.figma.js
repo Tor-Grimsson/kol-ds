@@ -1,4 +1,4 @@
-// url=https://www.figma.com/design/pkH8n7uJB7rIZltD92GtFk/kol-ds-ui--library?node-id=620-37040
+// url=https://www.figma.com/design/pkH8n7uJB7rIZltD92GtFk/kol-ds-ui--library?node-id=738-5840
 // source=packages/component/src/atoms/SizeOrDownload.jsx
 // component=SizeOrDownload
 import figma from 'figma'

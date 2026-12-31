@@ -18,7 +18,9 @@ import SwatchGrid from '../molecules/SwatchGrid.jsx'
 import TabsRow from '../molecules/TabsRow.jsx'
 import ToggleGroup from '../molecules/ToggleGroup.jsx'
 import { PopoverPanel, Tooltip, usePopover } from '../utilities/Popover.jsx'
+import OverlayMark from '../utilities/OverlayMark.jsx'
 import PickerColor from './PickerColor.jsx'
+import RailTweaks, { ShapeRow } from './RailTweaks.jsx'
 import { hexToHsva, hsvaToHex } from '../hooks/colorMath.js'
 import { parseColor } from '../hooks/colorText.js'
 import { resolveCssColor } from '../hooks/cssVar.js'
@@ -35,6 +37,7 @@ const PAINTS = [
   { value: 'Pattern', icon: 'paint-pattern' },
   { value: 'Image', icon: 'paint-image' },
   { value: 'Video', icon: 'paint-video' },
+  { value: 'Shader', icon: 'paint-shader' },
 ]
 const PAGE_TOKENS = ['--kol-surface-primary', '--kol-surface-secondary', '--kol-oq-08', '--kol-oq-16', '--kol-oq-24', '--kol-surface-on-primary', '--kol-oq-64', '--kol-accent-primary', '--ui-info', '--ui-success', '--ui-error', '--color-link']
 const BLENDS = [['normal'], ['darken', 'multiply', 'color-burn'], ['lighten', 'screen', 'plus-lighter', 'color-dodge'], ['overlay', 'soft-light', 'hard-light'], ['difference', 'exclusion'], ['hue', 'saturation', 'color', 'luminosity']]
@@ -51,7 +54,7 @@ function cssToHex(css) {
 }
 
 /**
- * PickerFill: Picks a fill of any kind. Picks a fill: a color, a gradient, a pattern, an image or a video.
+ * PickerFill: Picks a fill of any kind. Picks a fill: a color, a gradient, a pattern, an image, a video or a shader.
  *
  * A solid is a PickerColor. A gradient is its ramp and a list of its stops; a press on a stop's color opens a PickerColor.
  * With one fill in `kinds` there is no row of icons.
@@ -75,14 +78,15 @@ function cssToHex(css) {
  * @param {boolean|'panel'} [inline=false]  the picker in the page; `panel` in a window of its own
  * @param {ReactNode} [title]         a title over the picker
  * @param {boolean}  [modes=false]    a choice of HEX, RGB, HSB and Lab over the picker, each with its own sliders
- * @param {string}   [kind='Solid']   the fill shown: Solid, Gradient, Pattern, Image or Video
- * @param {string[]|'all'} [kinds]    the fills offered, in a row of icons on top, or `all` of them; unset, Solid alone
+ * @param {string}   [kind='Solid']   the fill shown: Solid, Gradient, Pattern, Image, Video or Shader
+ * @param {string[]|'all'} [kinds]    the fills offered, in a row of icons on top, or `all` of them; unset, Solid alone. Shader is offered only with `shader`
  * @param {Function} [onKind]         `(kind) => void`
  * @param {string}   [blend='normal'] the blend mode, as CSS `mix-blend-mode` names it
  * @param {Function} [onBlend]        `(blend) => void`; with it, a drop at the end of the icons opens the blend modes
  * @param {Object}   [gradient]       `{ kind, kinds, onKind, stops, selected, onSelect, background, onMove(stops), onCommit, onAdd(pos, color, opacity), onRemove(i), onColor({ value, opacity }, i), onRotate }`; with no `onRotate` there is no rotate button. When its kind is `mesh`: `mesh`, the points from `meshFromStops`, and `onMesh(points)`; a press on the mesh adds a row and a column, Delete on an inner point takes them away. When its kind is `freeform`: `freeform`, `{ points, lines }` from `freeformFromStops`, and `onFreeform(freeform)`
  * @param {Object}   [media]          `{ src, preview, onFile, onLibrary, mode, modes, onMode, tile, onTile }`
  * @param {Object}   [pattern]        `{ src, onSelect, tile, direction, scale, spacing, align, onChange }`: the image, the `grid` or `hexagonal` tile, the `horizontal` or `vertical` direction of a hexagonal one, the scale and `[x, y]` spacing in percent, and the `[x, y]` point it starts from; or a list of your own, `{ source, sources, onSource, params }`
+ * @param {Object}   [shader]         `{ source, sources, onSource, spec, values, onChange(key, value) }` and any other prop of RailTweaks, which draws the rows from `spec`; `sources` is `[{ value, label }]`, a menu, or with a `preview`, or a `before` and an `after`, tiles with a search, under each `group`
  * @param {Object}   [library]        `{ styles, colors, onPick, onAdd }`; with it, Custom and Libraries tabs on top
  * @param {string[]} [swatches]       the colours under "On this page"; unset, the theme's own. In `swatches`, `[name, hex]` pairs
  * @param {ReactNode} [hexEnd]        a control at the end of the colour field
@@ -126,7 +130,7 @@ function PickerFillWindow({ anchor, open = false, onClose, placement = 'left-sta
   useEffect(() => setShown({ value: color, opacity }), [color, opacity])
   return (
     <PopoverPanel anchor={anchor} open={open} onClose={onClose} placement={placement} header={false} aria-label="Color"
-      width={body.kind === 'Pattern' && body.pattern?.sources ? 'var(--spacing-pane, 320px)' : undefined}>
+      width={(body.kind === 'Pattern' && body.pattern?.sources) || body.kind === 'Shader' ? 'var(--spacing-pane, 320px)' : undefined}>
       <Body {...body} color={shown.value} opacity={shown.opacity} onChange={(v) => { setShown(v); onChange?.(v) }} onClose={onClose} />
     </PopoverPanel>
   )
@@ -172,9 +176,9 @@ function PickerFillInline({ className = '', ...body }) {
   return <div className={`flex w-full flex-col ${className}`.trim()}><Body {...body} flat /></div>
 }
 
-function Body({ kind = 'Solid', kinds: offered = ['Solid'], onKind, blend = 'normal', onBlend, color, opacity = 100, onChange, alpha = true, gradient, media, pattern, library, swatches, slot,
+function Body({ kind = 'Solid', kinds: offered = ['Solid'], onKind, blend = 'normal', onBlend, color, opacity = 100, onChange, alpha = true, gradient, media, pattern, shader, library, swatches, slot,
   title, modes = false, hexEnd, footer, onClose, close, flat = false }) {
-  const kinds = offered === 'all' ? PAINTS.map((p) => p.value) : offered
+  const kinds = (offered === 'all' ? PAINTS.map((p) => p.value) : offered).filter((k) => k !== 'Shader' || shader)
   const [tab, setTab] = useState('Custom')
   const [mode, setMode] = useState('hex')
   const isMesh = kind === 'Gradient' && gradient?.kind === 'mesh', isFreeform = kind === 'Gradient' && gradient?.kind === 'freeform'
@@ -235,8 +239,21 @@ function Body({ kind = 'Solid', kinds: offered = ['Solid'], onKind, blend = 'nor
           {pattern.params && <div className="-mx-4 flex flex-col">{pattern.params}</div>}
         </div>
       )}
+      {custom && kind === 'Shader' && shader && <div className={`flex flex-col gap-3 ${pad}`}>{row}<ShaderBody {...shader} /></div>}
       {extras && <div className={`flex flex-col gap-2 ${flat ? 'pt-3' : 'px-4 pb-4'}`}>{extras}</div>}
     </div>
+  )
+}
+
+function ShaderBody({ source, sources = [], onSource, ...rows }) {
+  const pick = (s) => s !== source && onSource?.(s)
+  return (
+    <>
+      {sources.some((s) => s.preview || s.before || s.after)
+        ? <div className="flex"><ShapeRow name="Shader" cols={2} s={{ options: sources }} value={source} onChange={pick} /></div>
+        : <MenuDropdown value={source ?? ''} options={sources} className="w-full" ariaLabel="Shader" onChange={pick} />}
+      {rows.spec && <RailTweaks key={source} picker={PickerFill} {...rows} bare />}
+    </>
   )
 }
 
@@ -251,7 +268,7 @@ const besideShell = (el) => ({
 function GradientBar({ gradient: g, onFlip, onRotate }) {
   return (
     <div className="kol-picker-edge flex items-center gap-1">
-      <MenuDropdown value={g.kind} options={g.kinds} onChange={g.onKind} ariaLabel="Gradient type" className="mr-auto w-24" />
+      {g.kinds?.length === 1 ? <span className="mr-auto" /> : <MenuDropdown value={g.kind} options={g.kinds} onChange={g.onKind} ariaLabel="Gradient type" className="mr-auto w-24" />}
       <Button variant="ghost" iconOnly="swap" aria-label="Flip gradient" onClick={onFlip} />
       {onRotate && <Button variant="ghost" iconOnly="rotate-object-right" aria-label="Rotate gradient" onClick={onRotate} />}
     </div>
@@ -297,8 +314,8 @@ function MeshBody({ gradient: g, alpha, bare = false }) {
             requestAnimationFrame(() => box.current?.querySelectorAll('button')[next.at]?.focus({ preventScroll: true }))
           }} />
         {points.map((p, i) => (
-          <button key={i} type="button" aria-label={`Point ${i + 1}: ${p.color}`} aria-expanded={edit?.i === i} data-selected={i === at || undefined}
-            className="kol-mesh-point absolute touch-none" style={{ left: `${p.x * 100}%`, top: `${p.y * 100}%`, '--kol-mesh-point': p.color }}
+          <OverlayMark key={i} as="button" type="button" aria-label={`Point ${i + 1}: ${p.color}`} aria-expanded={edit?.i === i} data-selected={i === at || undefined}
+            x={`${p.x * 100}%`} y={`${p.y * 100}%`} size={14} hit={8} fill={p.color} picked={i === at} className="touch-none"
             onFocus={() => setAt(i)} onKeyDown={(e) => onKeyDown(e, i)}
             onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); setAt(i); drag.current = { x: e.clientX, y: e.clientY, moved: false } }}
             onPointerMove={(e) => {

@@ -7,6 +7,7 @@ import FieldPair from './FieldPair.jsx'
 import InputGroup from './InputGroup.jsx'
 import { useOneMenu } from './Menu.jsx'
 import { usePopover, PopoverPanel, Tooltip } from '../utilities/Popover.jsx'
+import { RowMarks, rowPick } from '../utilities/rowPick.jsx'
 
 /**
  * ColorInputRow: swatch chip + `#` hex input row. The single merged form of
@@ -81,6 +82,14 @@ import { usePopover, PopoverPanel, Tooltip } from '../utilities/Popover.jsx'
  *   disabled: opacity-30 + pointer-events-none + aria-disabled
  *   unused: muted slot: transparent swatch, label/token drop to
  *                     text-meta/text-subtle, input dims
+ *   selected: the row is picked: a wash behind it, out to the
+ *                     rail section's edges. In every variant
+ *   onSelect: () => void, a press anywhere on the row
+ *   grip: a grip at the row's left, seen while the pointer is on
+ *                     it: { label, onPointerDown, onMove } as ButtonGrip's,
+ *                     `dragging` while this row is dragged, `drop`
+ *                     ('before' | 'after') where the dragged row would land;
+ *                     with usePointerSort
  */
 function ColorInputRowDefault({
   value,
@@ -98,8 +107,12 @@ function ColorInputRowDefault({
   unused = false,
   picker: Picker,
   inline = false,
+  selected,
+  onSelect,
+  grip,
   className = '',
 }) {
+  const pick = rowPick({ selected, onSelect, grip })
   const hasRefs = Array.isArray(refs) && refs.length > 0
   const hasPopover = !Picker && (hasRefs || autoValue != null)
   const isLockToggle = !Picker && !hasPopover && typeof onToggleLock === 'function'
@@ -233,12 +246,13 @@ function ColorInputRowDefault({
     />
   )
 
-  const stateCls = `items-center gap-2 ${disabled ? 'opacity-30 pointer-events-none' : ''} ${className}`
+  const stateCls = `items-center gap-2 ${disabled ? 'opacity-30 pointer-events-none' : ''} ${pick.className} ${className}`
 
   return (
     <>
       {inline ? (
-        <div className={`flex ${stateCls}${inBar ? '' : ' gap-3'}`} aria-disabled={disabled || undefined}>
+        <div className={`flex ${stateCls}${inBar ? '' : ' gap-3'}`} aria-disabled={disabled || undefined} {...pick.props}>
+          <RowMarks grip={grip} />
           {!inBar && swatchCell}
           {labelVisible && <span className="kol-eyebrow text-meta whitespace-nowrap">{label}</span>}
           {!inBar && <div className="flex-1" />}
@@ -250,7 +264,9 @@ function ColorInputRowDefault({
           className={`grid ${stateCls}`}
           style={{ gridTemplateColumns: '24px 1fr 1fr 1fr' }}
           aria-disabled={disabled || undefined}
+          {...pick.props}
         >
+          <RowMarks grip={grip} />
           {swatchCell}
           <span className={labelCls}>{labelVisible ? label : ''}</span>
           <span className={`kol-helper-10 truncate leading-normal ${unused ? 'text-subtle' : 'text-meta'}`}>
@@ -259,7 +275,8 @@ function ColorInputRowDefault({
           {hexInput}
         </div>
       ) : (
-        <div className={`flex ${stateCls}`} aria-disabled={disabled || undefined}>
+        <div className={`flex ${stateCls}`} aria-disabled={disabled || undefined} {...pick.props}>
+          <RowMarks grip={grip} />
           {swatchCell}
           {labelVisible && <span className={`${labelCls} flex-1 min-w-0`}>{label}</span>}
           {hexInput}
@@ -332,7 +349,8 @@ export function expandHex(raw) {
   if (d.length === 3) return [...d].map((c) => c + c).join('')
   return d.length === 6 ? d : null
 }
-function ColorInputRowJoined({ size = 'xs', label, value, resolved, onChange, onSwatch, opacity, onOpacity, actions, lit = false, hidden = false, clearable = false, picker: Picker }) {
+function ColorInputRowJoined({ size = 'xs', label, value, resolved, onChange, onSwatch, opacity, onOpacity, actions, lit = false, hidden = false, clearable = false, picker: Picker, selected, onSelect, grip }) {
+  const pick = rowPick({ selected, onSelect, grip })
   const hex = HEX_KOLBOX.test(String(value ?? '').replace('#', '')) ? String(value).replace('#', '').toUpperCase() : null
   const swatch = resolved ?? (hex ? `#${hex}` : null)
   const swatchRef = useRef(null)
@@ -351,6 +369,7 @@ function ColorInputRowJoined({ size = 'xs', label, value, resolved, onChange, on
     if (d) onChange?.(`#${d.toLowerCase()}`)
   }, { step: false })
   const op = opacity == null ? null : Math.round(opacity)
+  const gives = size === 'xs' && op != null
   const setOp = (text) => { const n = parseFloat(text); if (Number.isFinite(n)) onOpacity?.(Math.min(100, Math.max(0, n))) }
   const chip = (
     <Swatch
@@ -366,10 +385,10 @@ function ColorInputRowJoined({ size = 'xs', label, value, resolved, onChange, on
   )
   const field = (
     <InputGroup size={size} aria-label={label} className="w-full flex-1" data-fill-field>
-      <Input size={size} slotLeft={chip} aria-label={`${label} hex`} {...hexField} className="min-w-0 flex-1" inputClassName="uppercase" data-fill-hex />
+      <Input size={size} slotLeft={chip} aria-label={`${label} hex`} {...hexField} className={`min-w-0 ${gives ? 'flex-[1_1_82px] desk:pr-0!' : 'flex-1'}`} inputClassName="uppercase" data-fill-hex />
       {op != null && (
         <Input size={size} preset={size === 'xs' ? 'rail' : undefined} suffix="%" aria-label={`${label} opacity`} value={op} readOnly={!onOpacity} onCommit={setOp}
-          className={`shrink-0 ${size === 'xs' ? 'w-14' : size === 'lg' ? 'w-22' : 'w-18'}`} inputClassName="kol-color-row-opacity" data-fill-opacity />
+          className={size === 'xs' ? 'w-14 min-w-12.5! shrink-[99]' : `shrink-0 ${size === 'lg' ? 'w-22' : 'w-18'}`} inputClassName="kol-color-row-opacity" data-fill-opacity />
       )}
     </InputGroup>
   )
@@ -385,13 +404,15 @@ function ColorInputRowJoined({ size = 'xs', label, value, resolved, onChange, on
       )
   const root = `kol-color-row--joined min-w-0 flex-1 ${hidden ? 'is-hidden' : ''}`
   return actions
-    ? <><FieldPair span className={root} data-fill-row first={field} trailing={actions} />{picker}</>
-    : <div className={`${root} flex items-center`} data-fill-row>{field}{picker}</div>
+    ? <><FieldPair span className={root} selected={selected} onSelect={onSelect} grip={grip} data-fill-row first={field} trailing={actions} />{picker}</>
+    : <div className={`${root} flex items-center ${pick.className}`.trim()} data-fill-row {...pick.props}><RowMarks grip={grip} />{field}{picker}</div>
 }
 
-function ColorInputRowReadonly({ label, value, swatches, onChange, picker: Picker, className = '' }) {
+function ColorInputRowReadonly({ label, value, swatches, onChange, picker: Picker, selected, onSelect, grip, className = '' }) {
+  const pick = rowPick({ selected, onSelect, grip })
   return (
-    <div className={`kol-color-row--readonly flex w-full items-center gap-[12px] ${className}`.trim()}>
+    <div className={`kol-color-row--readonly flex w-full items-center gap-[12px] ${pick.className} ${className}`.trim()} {...pick.props}>
+      <RowMarks grip={grip} />
       {Picker && <Picker variant="swatches" label={label} color={value} swatches={swatches} onChange={onChange} />}
       <p className="kol-color-row-label min-w-0 flex-1 truncate">{label}</p>
       <p className="kol-color-row-value shrink-0 uppercase">{value}</p>

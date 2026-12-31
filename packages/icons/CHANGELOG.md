@@ -1,5 +1,14 @@
 # @kolkrabbi/kol-icons
 
+## 0.90.0: 2026-12-31
+
+- `paint-shader` (new): two waves in the frame the other `paint-` icons have, for a shader fill.
+
+## 0.89.0: 2026-12-30
+
+- One folder, one file, one home: `folder`, `file` and `home`, line and solid, take the drawings of `folder-nav`, `file-nav` and `home-nav` (the small mark). CHANGE OF LOOK for the three and their solids.
+- `home-nav`, `file-nav`, `folder-nav` and their `-solid` are old names: they resolve to the plain names and leave in the release after this one.
+
 ## 0.88.0: 2026-12-29
 
 - `home-nav`, `file-nav` and `folder-nav` (new), each with its `-solid`: Home, file and folder with a small mark, for the mobile nav.

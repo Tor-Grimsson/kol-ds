@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import useChartLabel from '../shared/useChartLabel.jsx'
+import useChartEntry from '../shared/useChartEntry.js'
 
 const SVG_HEIGHT = 100
 
@@ -33,8 +34,11 @@ const LineChart = ({
   xLabels,
   yLabels,
   showArea = false,
-  showDots = false
+  showDots = false,
+  play = false,
+  hidden = false
 }) => {
+  const entry = useChartEntry(play, hidden)
   const resolvedSeries = useMemo(() => {
     if (series) return series
     if (data) return [{ data, color: 'var(--kol-accent-primary)' }]
@@ -57,7 +61,7 @@ const LineChart = ({
   const gradientIds = normalizedSeries.map((_, i) => `line-area-grad-${i}`)
 
   return (
-    <div className={`flex min-w-0${fill ? ' h-full' : ''}`}>
+    <div className={`flex min-w-0${fill ? ' h-full' : ''} ${entry.uncover}`.trim()} {...entry.attr}>
       {yLabels && (
         <div className="flex flex-col justify-between pr-2 shrink-0" style={fill ? undefined : { height }}>
           {[...yLabels].reverse().map((label, i) => (

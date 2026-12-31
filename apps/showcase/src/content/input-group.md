@@ -14,6 +14,7 @@ examples:
   - button
   - menu
   - steps
+  - field-pair
 tags:
   - domain/components
 ---

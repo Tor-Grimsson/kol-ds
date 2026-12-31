@@ -3,7 +3,7 @@ title: Dashboards system
 type: reference
 status: canonical
 created: 2026-07-31
-updated: 2026-12-29
+updated: 2026-12-30
 verified: 2026-07-09
 description: Hand-rolled SVG charts and the dashboard grid
 aliases:
@@ -16,6 +16,10 @@ sources:
   - packages/dashboards/src/index.js
   - packages/dashboards/src/wall/DashboardWall.jsx
   - packages/dashboards/README.md
+  - packages/dashboards/src/shared/useChartEntry.js
+  - packages/dashboards/src/charts/Heatmap.jsx
+  - packages/dashboards/src/charts/RadialBars.jsx
+  - packages/dashboards/src/charts/LineageChart.jsx
 tags:
   - domain/compositions
   - domain/dashboards
@@ -26,6 +30,7 @@ related:
   - "[[../10-products/04-metric/INDEX|Metric product]]"
   - "[[../10-products/04-metric/01-overview|Metric overview]]"
   - "[[../10-products/04-metric/03-look|Metric look]]"
+  - "[[../../operations/09-phase-log/2026-12-30-recap-charts|Recap charts]]"
 ---
 
 # Dashboards system: `@kolkrabbi/kol-dashboards`
@@ -104,11 +109,90 @@ The float look on the card set and the card kinds the exploration added (float-e
 | `Sparkline` | inline trend line (`strokeWidth`); the stat tile's trend in `StatTiles variant="float"` (row 154) |
 | `Legend` | a series key: a 16 × 2 swatch per `items` `{ label, color?, dashed? }`, `interval` at the end (row 157); `variant="dots"` a dot, the label and the item's `value`, for a card's foot or under a chart |
 | `ProportionBar` | one 8px bar split into `segments` `{ value, color?, label? }` down the ink ladder (row 156). `variant="labelled"`: as tall as a control, the percent and label inside each part, 12 in from the ends, its corners `--kol-radius-8`, `label` and `count` on the line over it, a segment's `ink` for its text |
-| `Heatmap` | grid heatmap |
+| `Heatmap` | grid heatmap; `variant="dots"` a dot a cell, its size the value |
+| `CalendarHeatmap` | days as tiles, weeks as columns, Monday on top; the props are in the next section |
+| `RadialBars` | counts around a dial (Unreleased); the props are in the next section |
+| `LineageChart` | things on a time axis and the lines between them (Unreleased); the props are in the next section |
 | `Histogram` | binned distribution, `current` one bar in the ink |
 | `ScatterPlot` | XY scatter |
 
-The number on a mark is kol-component's `Tooltip`, standing 18 from the pointer and following it (`packages/dashboards/src/shared/useChartLabel.jsx`, not exported). A tap on a mark opens it too, and the next press anywhere closes it. `LineChart`, `DonutChart`, `Heatmap`, `CalendarHeatmap`, `Histogram` and `ScatterPlot` use it. `DashTooltip` and `useChartTooltip` left (plan-2026-12-25-chess-board-rail 17.1).
+The number on a mark is kol-component's `Tooltip`, standing 18 from the pointer and following it (`packages/dashboards/src/shared/useChartLabel.jsx`, not exported). A tap on a mark opens it too, and the next press anywhere closes it. `LineChart`, `DonutChart`, `Heatmap`, `CalendarHeatmap`, `Histogram`, `ScatterPlot`, `RadialBars` and `LineageChart` use it. `DashTooltip` and `useChartTooltip` left (plan-2026-12-25-chess-board-rail 17.1).
+
+### The entry and the recap's charts (Unreleased, 2026-12-30)
+
+Built for kol-hq's recap (plan-2026-12-30-leftovers-charts-and-figma W2). Not published yet. The run: [[../../operations/09-phase-log/2026-12-30-recap-charts|Recap charts]].
+
+**The entry.** Every chart and `RankedList` take the same two props.
+
+| Prop | Default | What it does |
+|------|---------|--------------|
+| `play` | `false` | runs the chart's entry once, when it turns true |
+| `hidden` | `false` | holds the chart at nothing until `play` is true |
+
+| Part | Its entry |
+|------|-----------|
+| `TrendChart` | the line draws itself on `--kol-motion-open`; what stands beside it fades in |
+| `RankedList` | each bar grows from the left on `--kol-motion-open` |
+| `CalendarHeatmap` | the counted days fade in across the span, each on `--kol-motion-swap` |
+| `RadialBars` | each bar grows outward from the ring on `--kol-motion-open` |
+| `LineChart`, `DonutChart`, `Sparkline`, `Heatmap`, `Histogram`, `ScatterPlot`, `ProportionBar`, `FunnelChart`, `JourneyExplorer`, `WorldMap`, `LineageChart` | the shared one: the chart is uncovered from the left on `--kol-motion-open` |
+
+**`CalendarHeatmap`.**
+
+| Prop | Default | What it does |
+|------|---------|--------------|
+| `days` | an empty `Map` | the count of each day, by `YYYY-MM-DD` |
+| `end` | today | the last day drawn; `weeks` run back from it |
+| `weeks` | `53` | how many weeks |
+| `year` | none | draws 1 January to 31 December of that year in place of `weeks` back from `end` |
+| `bands` | `1` | breaks the weeks into rows; a number, or `auto`: one row from 800 wide, two from 480, three under 480 |
+| `color` | `var(--kol-palette-blue)` | the one colour of the counted days |
+| `colorOf` | none | `(key) => string`, the colour of one day in place of `color` |
+| `label` | `deploys` | the unit after a day's count, or `({ key, date, value }) => string` for the whole label |
+| `onPick` | none | `(key) => void`; a counted day becomes a button |
+| `play`, `hidden` | `false` | the entry |
+
+**`RadialBars`** (new).
+
+| Prop | Default | What it does |
+|------|---------|--------------|
+| `data` | `[]` | `[{ key, label, value }]`, a bar each |
+| `colorOf` | none | `(row, i) => string`, a bar's colour; `--kol-accent-primary` without it |
+| `shade` | none | `[from, to]`, the shaded span, in positions |
+| `ticks` | every quarter | which positions carry their number outside the dial; none when the count of rows does not divide by four |
+| `label` | none | the unit after a bar's count, or `(row) => string` for the whole label |
+| `legend` | none | `Legend`'s items, drawn as dots under the dial |
+| `onPick` | none | `(row) => void`; a bar's whole slot is the button |
+| `play`, `hidden` | `false` | the entry |
+
+**`LineageChart`** (new).
+
+| Prop | Default | What it does |
+|------|---------|--------------|
+| `chains` | `[]` | `[{ chain: [{ id, date }], note }]`, each a line through nodes, oldest first |
+| `ends` | `[]` | `[{ id, date, into, label }]`, the nodes that ended and what took them |
+| `colorOf` | none | `(id) => string`, a dot's colour; `--kol-oq-48` without it |
+| `from` | the first date in the data | where the axis starts, a `Date` or a date string |
+| `to` | the last date in the data | where the axis ends |
+| `legend` | none | `Legend`'s items, drawn as dots above the chart |
+| `onPick` | none | `(id) => void`; a node's dot and name are one button |
+| `play`, `hidden` | `false` | the entry |
+
+```jsx
+import { CalendarHeatmap, RadialBars, LineageChart } from '@kolkrabbi/kol-dashboards'
+
+<CalendarHeatmap days={days} year={2026} bands="auto" colorOf={colourOfDay} onPick={openDay} play={seen} hidden />
+<RadialBars data={hours} shade={[0, 6]} label="commits" onPick={openHour} play={seen} hidden />
+<LineageChart chains={chains} ends={ends} from="2026-01-01" to="2026-12-31" onPick={openRepo} play={seen} hidden />
+```
+
+How the entry runs (`packages/dashboards/src/shared/useChartEntry.js`, not exported): a chart with `hidden` and no `play` draws nothing. When `play` turns true it paints once at its start, moves, and then carries nothing of the entry. The run lasts the time in `--kol-motion-open`; CalendarHeatmap's lasts `--kol-motion-swap` longer. With `play` or `hidden` set, the root carries `data-chart-entry` with the phase: `hold`, `start`, `run` or `end`. Under reduced motion a played chart is at `end` at once and nothing moves.
+
+`CalendarHeatmap`: a day's depth is its count, in four steps of the day's colour. With `onPick`, each counted day is a button with the day's label as its name; a day with no count is not a button, and without `onPick` no day is. With `year` the chart draws every day of that year, 365 or 366.
+
+`RadialBars`: a bar a row, clockwise from 12 o'clock, its length its share of the busiest row. The ring's radius is 30% of the dial's. The dial knows positions, not hours: 24 rows are the hours of a day, 7 the days of a week, 12 the months of a year. A bar stands in the middle of its slot, so a tick marks the line between two slots. With `onPick` a slot takes Tab, Enter and Space, and shows the focus ring.
+
+`LineageChart`: one node an id, a dot at its earliest date with its name to the right, and a link to each node that grew out of it. Rows run depth first, a node above what grew out of it, so only a node with two parents can cause a crossing. A node in `ends` runs out to its end date: to a bar, or into the row of the node in `into`. A name is cut by its measured width where it would reach the edge or the next dot on its row. Rows are 34 high, and 26 past thirty nodes. The layout follows its box up to 1200 wide. With `onPick` a node takes Tab, Enter and Space, and shows the focus ring.
 
 ### Layout, shared & compositions
 

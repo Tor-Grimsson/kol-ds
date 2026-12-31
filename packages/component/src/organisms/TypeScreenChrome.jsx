@@ -1,13 +1,11 @@
 import { useRef } from 'react'
-import { IconLoader } from '@kolkrabbi/kol-icons'
 import Button from '../atoms/Button.jsx'
-import ButtonSplit from '../molecules/ButtonSplit.jsx'
 import MenuDropdown from '../molecules/MenuDropdown.jsx'
 import RailHeader from '../molecules/RailHeader.jsx'
 import TabsDocument from '../molecules/TabsDocument.jsx'
 import TabsRow from '../molecules/TabsRow.jsx'
 import { Tooltip } from '../utilities/Popover.jsx'
-import EditorShell from '../utilities/EditorShell.jsx'
+import ChassisEditor from '../utilities/ChassisEditor.jsx'
 import RailResize from '../utilities/RailResize.jsx'
 import { CanvasRuler } from './Canvas.jsx'
 import Rail from './Rail.jsx'
@@ -40,17 +38,8 @@ export default function TypeScreenChrome({ rulers = true,
 }) {
   const tokens = { ...RAIL_TOKENS, ...railTokens }
   const header = (
-    <RailHeader docked size="sm"
-      title={(
-        <span ref={projectMenuRef} className="-my-px -ml-1.5 flex min-w-0 max-w-[calc(100%+0.375rem)]">
-          <ButtonSplit variant="ghost" menuLabel="Project menu" aria-expanded={projectMenuOpen}
-            onClick={onProjectMenu} onMenu={onProjectMenu} onRename={onRename} renameValue={onRename && projectName}
-            className={`min-w-0 [&>button]:px-[5px]! [&>button:first-child]:min-w-0 ${projectMenuOpen ? 'is-open' : ''}`}>
-            <span className="truncate">{projectName}</span>
-          </ButtonSplit>
-        </span>
-      )}
-      subtitle={place != null ? <span data-file-place>{place}</span> : <span role="status" className="flex items-center gap-1">{saveFailed ? 'Not saved' : savedAgo ? <><IconLoader name="check" size={14} />Saved {savedAgo}</> : 'Not saved yet'}</span>}
+    <RailHeader
+      file={{ name: projectName, onRename, onMenu: onProjectMenu, menuOpen: projectMenuOpen, menuRef: projectMenuRef, menuLabel: 'Project menu', place, savedAgo: savedAgo || null, failed: saveFailed }}
       actions={<Tooltip label="Hide the left rail" shortcut="[" triggerClassName="mt-1 mr-2 inline-flex"><Button iconOnly="panel-left" aria-label="Hide the left rail" onClick={() => onLeft?.(false)} iconSize={16} /></Tooltip>} />
   )
   const railRow = <>
@@ -83,7 +72,7 @@ export default function TypeScreenChrome({ rulers = true,
     <div className="h-full overflow-hidden [&_[data-canvas]]:min-w-[200px]" data-type-screen>
       <SwitcherTools items={[{ value: FONT_TAB, icon: 'font', label: 'Font home' }]} value={inFont ? FONT_TAB : null} onSelect={onFontHome} />
       {hosts}
-      <EditorShell docked
+      <ChassisEditor docked
         left={left && (
           <RailResize token={tokens.left} side="left">
             <Rail mode="docked" side="left" aria-label="Glyphs" header={header}>{leftBar}</Rail>
@@ -121,7 +110,7 @@ export default function TypeScreenChrome({ rulers = true,
             {stageOverlay}
           </div>
         </div>
-      </EditorShell>
+      </ChassisEditor>
     </div>
   )
 }

@@ -1,3 +1,4 @@
+import { Output } from '@kolkrabbi/kol-component'
 import LedToggle from '../switches/LedToggle.jsx'
 import LabeledJack from '../indicators/LabeledJack.jsx'
 import { ModuleCvKnob } from './ModuleGeneratorsParts.jsx'
@@ -17,19 +18,17 @@ export default function ModuleLife({ jack: Jack, words = {}, canvasRef, wrap, sh
   return (
     <div style={{ display: 'flex', flexDirection: 'column', height: '100%', gap: 4, paddingBlock: 2, paddingInline: 4 }}>
 
-      <canvas
-        ref={canvasRef}
-        width={160}
-        height={100}
-        onClick={onSeedA}
-        style={{
-          flex: 1,
-          width: '100%',
-          borderRadius: 2,
-          border: 'var(--kol-hw-line) solid var(--kol-fg-08)',
-          cursor: 'pointer',
-        }}
-      />
+      <div onClick={onSeedA} style={{ display: 'flex', flexDirection: 'column', flex: 1, width: '100%', cursor: 'pointer' }}>
+        <Output
+          canvasRef={canvasRef}
+          width={160}
+          height={100}
+          aspect={null}
+          ground="none"
+          radius={0}
+          style={{ flex: 1, width: '100%', overflow: 'hidden', borderRadius: 2, border: 'var(--kol-hw-line) solid var(--kol-fg-08)' }}
+        />
+      </div>
 
       <div className="kol-hw-read" style={{ textAlign: 'center', opacity: 0.5, lineHeight: 1 }}>
         {ruleName}

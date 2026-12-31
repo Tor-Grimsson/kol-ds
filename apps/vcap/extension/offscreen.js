@@ -1,4 +1,4 @@
-// offscreen.js — hosts MediaRecorder in a DOM context (required in MV3).
+// offscreen.js: hosts MediaRecorder in a DOM context (required in MV3).
 // Receives OFFSCREEN_START / OFFSCREEN_STOP from the service worker,
 // captures the tab stream, optionally crops via canvas, and posts the
 // resulting blob back as a data URL.
@@ -287,14 +287,14 @@ function buildMimeChain(config) {
   const { format, isolate, background } = config;
   const wantAlpha = isolate && background === 'transparent';
   const webm = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
-  // avc1 unspecified — let Chrome pick profile/level for the stream.
+  // avc1 unspecified: let Chrome pick profile/level for the stream.
   const mp4 = ['video/mp4;codecs=avc1', 'video/mp4'];
 
   let list;
   if (wantAlpha) list = webm; // h264 has no alpha
   else if (format === 'webm') list = webm;
   else if (format === 'mp4') list = mp4;
-  else list = [...mp4, ...webm]; // 'auto' — prefer mp4, fall back to webm
+  else list = [...mp4, ...webm]; // 'auto': prefer mp4, fall back to webm
 
   return list.filter((m) => MediaRecorder.isTypeSupported(m));
 }

@@ -1,4 +1,4 @@
-// content-main.js — runs in the page's MAIN world.
+// content-main.js: runs in the page's MAIN world.
 // Exposes window.vcap so it's callable from the DevTools console.
 // Communicates with the ISOLATED world via window CustomEvents.
 
@@ -146,7 +146,7 @@
     }
 
     if (opts.isolate === 'hide') {
-      // (0,0,2,1) specificity — beats a bare `body *` (0,0,1,1).
+      // (0,0,2,1) specificity: beats a bare `body *` (0,0,1,1).
       rules.push(`
         body *:not([data-vcap-keep]) {
           visibility: hidden !important;
@@ -275,7 +275,7 @@
 
   function help() {
     const lines = [
-      'vcap — console-driven tab recording',
+      'vcap: console-driven tab recording',
       '',
       'quickstart:',
       '  vcap.start(".dialog", { margin: 20, duration: 5000 })',
@@ -292,11 +292,11 @@
       'options (see extension options page for full reference):',
       '  selector       CSS selector, must be unique',
       '  margin         px around element, default 0',
-      '  scale          0.5 | 1 | 2 — output px per CSS px, default 2',
+      '  scale          0.5 | 1 | 2: output px per CSS px, default 2',
       '  duration       ms, null = manual stop',
       '  format         auto | mp4 | webm',
       '  isolate        false | "hide" | "clone"',
-      '  background     "transparent" | CSS color — isolate only',
+      '  background     "transparent" | CSS color: isolate only',
       '  stripEffects   strip filter/shadow/backdrop on ancestors',
       '  scrollIntoView scroll target into view first, default true',
     ];
@@ -314,7 +314,7 @@
 
   window.vcap = Object.freeze({ start, stop, config, status, capabilities, help });
 
-  // quiet ready marker — only logs once per page load
+  // quiet ready marker: only logs once per page load
   console.log(
     '%cvcap%c ready. vcap.help() for usage.',
     'color:#ff3b30;font-weight:bold;',

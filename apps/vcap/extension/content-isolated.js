@@ -1,4 +1,4 @@
-// content-isolated.js — runs in the extension's ISOLATED world.
+// content-isolated.js: runs in the extension's ISOLATED world.
 // Bridges CustomEvents from content-main.js (page world) to the service worker.
 
 const OUT = '__vcap_out__';

@@ -22,7 +22,7 @@ const GROUPS = [
 const LINKS = [
   ['vcap', 'https://vcap.kolkrabbi.io', 'vcap.kolkrabbi.io', "the landing page you're on. hosted on vercel, packages the extension into a versioned zip on every deploy."],
   ['github', REPO, REPO_TEXT, 'source. issues, pull requests, release tags.'],
-  ['kolkrabbi', 'https://kolkrabbi.io', 'kolkrabbi.io', 'kolkrabbi vinnustofa — the studio behind vcap and the rest of the kol- toolchain.'],
+  ['kolkrabbi', 'https://kolkrabbi.io', 'kolkrabbi.io', 'kolkrabbi vinnustofa: the studio behind vcap and the rest of the kol- toolchain.'],
   ['contact', 'mailto:kolkrabbi@kolkrabbi.io', 'kolkrabbi@kolkrabbi.io', 'questions, bugs, feature ideas. direct line.'],
 ].map(([id, href, address, about]) => ({ id, href, address, about }))
 const LINK_COLUMNS = [
@@ -38,7 +38,7 @@ export default function App() {
       <Section id="download">
         <div className="mt-2.5 mb-6 flex flex-col gap-2">
           <a href={`/vcap/${ZIP}`} download className="self-start rounded-[2px] border border-(--vcap-accent) px-5 py-3.5 text-[14px] font-medium tracking-[0.02em] text-(--vcap-accent) no-underline">[download] {ZIP}</a>
-          <Muted>chromium extension — unpacked install. chrome, edge, brave, arc, vivaldi, opera.</Muted>
+          <Muted>chromium extension: unpacked install. chrome, edge, brave, arc, vivaldi, opera.</Muted>
         </div>
       </Section>
       <Section id="install">
@@ -62,7 +62,7 @@ export default function App() {
       <Options />
       <Section id="hotkey">
         <p className="my-2 mb-3">default binding: <K>⌘⇧V</K> on mac, <K>ctrl⇧V</K> elsewhere.</p>
-        <Muted>rebinding lives in chrome's native shortcut manager — it's authoritative, so vcap doesn't try to reimplement it. paste <C>chrome://extensions/shortcuts</C> into the address bar (chrome-scheme urls can't be linked from web pages) and edit the binding there.</Muted>
+        <Muted>rebinding lives in chrome's native shortcut manager: it's authoritative, so vcap doesn't try to reimplement it. paste <C>chrome://extensions/shortcuts</C> into the address bar (chrome-scheme urls can't be linked from web pages) and edit the binding there.</Muted>
       </Section>
       <Recipes />
       <NotesSection />

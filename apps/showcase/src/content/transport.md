@@ -8,6 +8,7 @@ parts:
 examples:
   - basic
   - moves
+  - length
 tags:
   - domain/components
 ---

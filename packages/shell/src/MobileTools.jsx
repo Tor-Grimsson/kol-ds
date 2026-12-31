@@ -4,7 +4,7 @@ import { Menu, ToggleGroup } from '@kolkrabbi/kol-component'
 /* taxonomy-ok: organism, a mobile screen's joined tools with the menus they open */
 
 /**
- * MobileTools: A screen's tools on mobile, joined in one round bar. Each is an icon, a word or both. One can open a menu.
+ * MobileTools: A screen's tools on mobile, in one bar. Each is an icon, a word or both. One can open a menu.
  *
  * @param {Array}  tools        `[{ icon, label, text?, onPress, pressed?, disabled?, menu? }]`: `label` is its accessible name, `text` stands beside the icon, `menu` is groups of `{ label, icon?, run }`
  * @param {string} [ariaLabel='Tools']

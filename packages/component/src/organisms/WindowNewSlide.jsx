@@ -2,11 +2,12 @@ import Input from '../atoms/Input.jsx'
 import { useEffect, useRef, useState } from 'react'
 import Button from '../atoms/Button.jsx'
 import ModalShell from '../molecules/ModalShell.jsx'
+import Output from '../molecules/Output.jsx'
 
 function Tile({ thumb, name, onClick, ...rest }) {
   return (
     <button type="button" onClick={onClick} className="flex min-w-0 flex-col gap-2 rounded-[var(--kol-radius-4)] text-left outline-none focus-visible:outline-solid focus-visible:outline-1" {...rest}>
-      <span className="block w-full overflow-hidden rounded-[var(--kol-radius-4)] border border-(--kol-oq-16)" data-option-thumb>{thumb}</span>
+      <Output aspect="auto" ground="none" radius={0} className="w-full overflow-hidden rounded-[var(--kol-radius-4)] border border-(--kol-oq-16)" data-option-thumb>{thumb}</Output>
       <span className="truncate text-[11px] leading-4 text-surface-on-primary">{name}</span>
     </button>
   )

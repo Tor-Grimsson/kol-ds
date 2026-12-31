@@ -27,13 +27,21 @@ import {LabeledControlSection } from './SettingsPanel.jsx'
  *   RailHeadSplit    the selection head's boolean: the operation and the ⌄ that opens the menu
  *   RailDim          a group of controls dimmed with its reason, one tip over the group
  *   RailAlignment    the alignment strips (`onAlign(axis, mode)`)
- *   RailPosition     alignment, X and Y, rotation, rotate 90 and the flips
+ *   RailPosition     alignment, X and Y, rotation, rotate 90 and the flips, then `children`; `alignable`, `rotatable` and
+ *                    `flippable` false leave each out, and with no turn and no flip the row is gone
  *   RailSizeRow      W and H (each with its sizing when given) and a trailing action; `link` draws the bridge between them
  *   RailLayout       the size row with Constrain proportions, then `children`
  *   RailAppearance   eye and blend in the head; opacity, corner radius and Independent corners
  *   RailHeaderActions  Use as mask, the boolean, Edit object
  *   RailPaintField   a paint that is not solid: its swatch (`swatch`, a style) and its name (`label`); a press opens it
  *   RailStrokeLine   the stroke's position and weight, its settings and Individual sides
+ *
+ * A value of `null` reads Mixed, for several layers whose values differ; what is typed then goes to the write as ever. So for x,
+ * y, rotation, w, h, opacity, radius and each of `radii`.
+ *
+ * `ends` puts a node of yours at a field's end, inside it, by the field's name, such as a keyframe diamond. A field not in it
+ * has none. RailPosition: `{ x, y, rotation }`. RailSizeRow and RailLayout: `{ w, h }`. RailAppearance:
+ * `{ opacity, radius, radii }`, `radii` a list in the order of the `radii` prop.
  */
 
 const HeadButton = ({ icon, label, lit, open, onClick, ...props }) => (lit == null
@@ -63,6 +71,7 @@ export const RailDim = ({ reason, children }) => (
 )
 
 const FIELD = { size: 'xs', className: 'w-full', hug: true, scrub: true }
+const shown = (v, unit) => (v === null ? { value: '', placeholder: 'Mixed' } : { value: unit ? `${Math.round(v ?? 0)}${unit}` : Math.round(v ?? 0) })
 
 function SizeField({ value, onCommit, lead, sizing, ...rest }) {
   const field = <Input {...FIELD} prefix={lead} value={value} onCommit={onSum(onCommit)} {...rest} />
@@ -104,7 +113,7 @@ export function RailAlignment({ onAlign, reason, onDistribute, distributeReason,
   return reason || !onAlign ? <RailDim reason={reason ?? 'Nothing to align to'}>{grid}</RailDim> : grid
 }
 
-export function RailPosition({ x, y, rotation = 0, onX, onY, onRotation, onAlign, alignReason, onDistribute, distributeReason, onRotate, onFlip, flipX = false, flipY = false, rotatable = true, alignable = true }) {
+export function RailPosition({ x, y, rotation = 0, onX, onY, onRotation, onAlign, alignReason, onDistribute, distributeReason, onRotate, onFlip, flipX = false, flipY = false, rotatable = true, alignable = true, flippable = true, ends = {}, children }) {
   const flips = [
     { icon: 'flip-horizontal', ariaLabel: 'Flip horizontal', pressed: flipX, onPress: () => onFlip?.('h') },
     { icon: 'flip-vertical', ariaLabel: 'Flip vertical', pressed: flipY, onPress: () => onFlip?.('v') },
@@ -113,28 +122,31 @@ export function RailPosition({ x, y, rotation = 0, onX, onY, onRotation, onAlign
     <LabeledControlSection variant="editor" label="Position">
       {alignable && <RailAlignment onAlign={onAlign} reason={alignReason} onDistribute={onDistribute} distributeReason={distributeReason} />}
       <FieldPair size="xs"
-        first={<Input {...FIELD} prefix="X" aria-label="X position" value={Math.round(x ?? 0)} onCommit={onSum((n) => onX(Math.round(n)))} />}
-        second={<Input {...FIELD} prefix="Y" aria-label="Y position" value={Math.round(y ?? 0)} onCommit={onSum((n) => onY(Math.round(n)))} />}
+        first={<Input {...FIELD} prefix="X" aria-label="X position" {...shown(x)} onCommit={onSum((n) => onX(Math.round(n)))} slotRight={ends.x} />}
+        second={<Input {...FIELD} prefix="Y" aria-label="Y position" {...shown(y)} onCommit={onSum((n) => onY(Math.round(n)))} slotRight={ends.y} />}
       />
-      <FieldPair size="xs"
-        first={rotatable ? <Input {...FIELD} iconLeft="angle" aria-label="Rotation" value={`${Math.round(rotation)}°`} onCommit={onSum(onRotation)} /> : <ButtonGroup variant="icons" className="w-full" options={flips}/>}
-        second={rotatable ? <ButtonGroup variant="icons" className="w-full" options={[{ icon: 'rotate-object', ariaLabel: 'Rotate 90° right', onPress: onRotate }, ...flips]}/> : null}
-      />
+      {(rotatable || flippable) && (
+        <FieldPair size="xs"
+          first={rotatable ? <Input {...FIELD} iconLeft="angle" aria-label="Rotation" {...shown(rotation, '°')} onCommit={onSum(onRotation)} slotRight={ends.rotation} /> : <ButtonGroup variant="icons" className="w-full" options={flips}/>}
+          second={rotatable ? <ButtonGroup variant="icons" className="w-full" options={[{ icon: 'rotate-object', ariaLabel: 'Rotate 90° right', onPress: onRotate }, ...(flippable ? flips : [])]}/> : null}
+        />
+      )}
+      {children}
     </LabeledControlSection>
   )
 }
 
-export function RailSizeRow({ w, h, onW, onH, sizing, link, trailing }) {
+export function RailSizeRow({ w, h, onW, onH, sizing, link, trailing, ends = {} }) {
   return <FieldPair size="xs" link={link}
-    first={<SizeField lead="W" aria-label="Width" value={Math.round(w ?? 0)} onCommit={onW} sizing={sizing?.w} />}
-    second={<SizeField lead="H" aria-label="Height" value={Math.round(h ?? 0)} onCommit={onH} sizing={sizing?.h} />}
+    first={<SizeField lead="W" aria-label="Width" {...shown(w)} onCommit={onW} sizing={sizing?.w} slotRight={ends.w} />}
+    second={<SizeField lead="H" aria-label="Height" {...shown(h)} onCommit={onH} sizing={sizing?.h} slotRight={ends.h} />}
     trailing={trailing}
   />
 }
-export function RailLayout({ w, h, onW, onH, locked = false, onLock, lockReason, sizing, children }) {
+export function RailLayout({ w, h, onW, onH, locked = false, onLock, lockReason, sizing, ends, children }) {
   return (
     <LabeledControlSection variant="editor" label="Layout">
-      <RailSizeRow w={w} h={h} onW={onW} onH={onH} sizing={sizing} link={locked}
+      <RailSizeRow w={w} h={h} onW={onW} onH={onH} sizing={sizing} link={locked} ends={ends}
         trailing={<RailAct icon="aspect-ratio" label="Constrain proportions" lit={locked} className={locked ? 'bg-(--kol-ui-selected)! [&_.kol-btn-svg]:text-(--kol-ui-selected-ink)!' : ''} onClick={onLock} reason={onLock ? undefined : lockReason ?? 'This layer has no size to keep'} />} />
       {children}
     </LabeledControlSection>
@@ -142,13 +154,12 @@ export function RailLayout({ w, h, onW, onH, locked = false, onLock, lockReason,
 }
 
 const CORNER_FIELDS = [[0, 'corner-top-left', 'Top left radius'], [1, 'corner-top-right', 'Top right radius'], [3, 'corner-bottom-left', 'Bottom left radius'], [2, 'corner-bottom-right', 'Bottom right radius']]
-export function RailAppearance({ visible = true, onVisible, blendRef, blendLit = false, onBlend, opacity = 100, onOpacity, radius = 0, onRadius, radii = null, onRadii, radiusReason = 'This layer has no corners', children }) {
+export function RailAppearance({ visible = true, onVisible, blendRef, blendLit = false, onBlend, opacity = 100, onOpacity, radius = 0, onRadius, radii = null, onRadii, radiusReason = 'This layer has no corners', ends = {}, children }) {
   const [corners, setCorners] = useState(false)
-  const mixed = radius == null || (Array.isArray(radii) && radii.some((r) => r !== radii[0]))
-  const opacityMixed = opacity == null
-  const corner = (i) => Math.round((Array.isArray(radii) ? radii[i] : radius) ?? 0)
-  const cornerField = ([i, icon, label]) => <Input {...FIELD} iconLeft={icon} aria-label={label} value={corner(i)} onCommit={onSum((n) => onRadii?.(i, Math.max(0, Math.round(n))))} />
-  const radiusField = <Input {...FIELD} iconLeft="corner-independent" aria-label="Corner radius" value={mixed ? '' : Math.round(radius)} placeholder={mixed ? 'Mixed' : undefined} onCommit={onSum((n) => onRadius?.(Math.max(0, Math.round(n))))} disabled={!onRadius} />
+  const mixed = radius == null || (Array.isArray(radii) && radii.some((r) => r == null || r !== radii[0]))
+  const corner = (i) => (Array.isArray(radii) ? radii[i] : radius)
+  const cornerField = ([i, icon, label]) => <Input {...FIELD} iconLeft={icon} aria-label={label} {...shown(corner(i))} onCommit={onSum((n) => onRadii?.(i, Math.max(0, Math.round(n))))} slotRight={ends.radii?.[i]} />
+  const radiusField = <Input {...FIELD} iconLeft="corner-independent" aria-label="Corner radius" {...shown(mixed ? null : radius)} onCommit={onSum((n) => onRadius?.(Math.max(0, Math.round(n))))} disabled={!onRadius} slotRight={onRadius ? ends.radius : undefined} />
   return (
     <LabeledControlSection variant="editor"
       label="Appearance"
@@ -160,7 +171,7 @@ export function RailAppearance({ visible = true, onVisible, blendRef, blendLit =
       )}
     >
       <FieldPair size="xs"
-        first={<Input {...FIELD} iconLeft="opacity" aria-label="Opacity" value={opacityMixed ? '' : `${Math.round(opacity)}%`} placeholder={opacityMixed ? 'Mixed' : undefined} onCommit={onSum((n) => onOpacity?.(Math.min(100, Math.max(0, n))))} />}
+        first={<Input {...FIELD} iconLeft="opacity" aria-label="Opacity" {...shown(opacity, '%')} onCommit={onSum((n) => onOpacity?.(Math.min(100, Math.max(0, n))))} slotRight={ends.opacity} />}
         second={onRadius ? radiusField : <RailDim reason={radiusReason}>{radiusField}</RailDim>}
         trailing={<RailAct icon="corner-independent" label="Independent corners" lit={corners} onClick={() => setCorners((c) => !c)} reason={onRadii ? undefined : radiusReason} />}
       />

@@ -1342,7 +1342,7 @@
  },
  "typedShadows": [
   {
-   "at": "packages/component/src/utilities/OverlayShapeHandles.jsx:10",
+   "at": "packages/component/src/utilities/OverlayShapeHandles.jsx:12",
    "text": "<line key={i + 1} x1={dots[0].x} y1={dots[0].y} x2={p.x} y2={p.y} stroke=\"#fff\" strokeWidth={px} style={{ filter: 'drop-shadow(0 0 1px rgba(0,0,0,0.6))' }} />",
    "allowed": "a gradient line drawn over the canvas, haloed black so it reads on any picture"
   },
@@ -1357,12 +1357,12 @@
    "allowed": "the resume's cover, a sheet of paper on the desk, as .kol-a4-sheet (moved from kol-resume 2026-12-21)"
   },
   {
-   "at": "packages/theme/kol-components-atoms.css:977",
+   "at": "packages/theme/kol-components-atoms.css:973",
    "text": "box-shadow: 0 0 4px 3.5px rgba(0, 0, 0, 0.4);",
    "allowed": "the play disc sits on media, so its halo is black on any page"
   },
   {
-   "at": "packages/theme/kol-components-organisms.css:1161",
+   "at": "packages/theme/kol-components-organisms.css:1158",
    "text": "box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);",
    "allowed": "a sheet of paper on the desk, white with a black shadow in either mode, as kol-styleguide drew it"
   }

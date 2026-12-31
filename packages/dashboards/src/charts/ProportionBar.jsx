@@ -1,3 +1,5 @@
+import useChartEntry from '../shared/useChartEntry.js'
+
 const LADDER = ['var(--kol-fg-96)', 'var(--kol-fg-48)', 'var(--kol-fg-16)', 'var(--kol-fg-08)']
 
 /**
@@ -13,15 +15,18 @@ const LADDER = ['var(--kol-fg-96)', 'var(--kol-fg-48)', 'var(--kol-fg-16)', 'var
  * @param {string}      [count]        under `labelled`, the figure after `label`
  * @param {number}      [height=8]     the thin bar's height
  * @param {string}      [className]    extra classes
+ * @param {boolean}     [play]         run the entry once
+ * @param {boolean}     [hidden]       hold at nothing before it plays
  */
-export default function ProportionBar({ segments = [], variant, label, count, height = 8, className = '' }) {
+export default function ProportionBar({ segments = [], variant, label, count, height = 8, className = '', play = false, hidden = false }) {
+  const entry = useChartEntry(play, hidden)
   const total = segments.reduce((n, s) => n + (s.value ?? 0), 0) || 1
   const percent = (s) => `${Math.round(((s.value ?? 0) / total) * 100)}%`
   const spoken = segments.map((s) => `${s.label ?? ''} ${percent(s)}`).join(', ')
   if (variant === 'labelled') {
     const parts = segments.filter((s) => s.value > 0)
     return (
-      <div className={`kol-dash-text flex w-full flex-col gap-1 ${className}`.trim()}>
+      <div className={`kol-dash-text flex w-full flex-col gap-1 ${entry.uncover} ${className}`.trim()} {...entry.attr}>
         {label && <p className="text-fg-64">{label} {count != null && <span className="text-fg-96">{count}</span>}</p>}
         <div className="flex h-(--kol-size-md) w-full overflow-hidden rounded-[var(--kol-radius-8)]" role="img" aria-label={spoken}>
           {parts.map((s, i) => (
@@ -38,7 +43,7 @@ export default function ProportionBar({ segments = [], variant, label, count, he
     )
   }
   return (
-    <div className={`flex w-full gap-[3px] ${className}`.trim()} style={{ height }} role="img" aria-label={spoken}>
+    <div className={`flex w-full gap-[3px] ${entry.uncover} ${className}`.trim()} {...entry.attr} style={{ height }} role="img" aria-label={spoken}>
       {segments.map((s, i) => (
         <span key={s.key ?? s.label ?? i} title={s.label} className="block h-full"
           style={{ width: `${((s.value ?? 0) / total) * 100}%`, background: s.color ?? LADDER[Math.min(i, LADDER.length - 1)] }} />

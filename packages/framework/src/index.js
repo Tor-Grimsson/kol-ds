@@ -33,7 +33,6 @@ export { default as documentLibrary, matchOriginals, kindAndTitle, libraryLinks,
 export { default as WebsiteLayout } from './website/WebsiteLayout.jsx'
 export { default as WebsiteNavbar } from './website/Navbar.jsx'
 export { default as TakeoverMenu } from './website/TakeoverMenu.jsx'
-export { default as WebsiteFooter } from './website/Footer.jsx'
 export { default as RouteLoader } from './website/RouteLoader.jsx'
 export { CursorProvider, useCursor } from './website/CursorContext.jsx'
 export { default as CursorOverlay } from './website/CursorOverlay.jsx'

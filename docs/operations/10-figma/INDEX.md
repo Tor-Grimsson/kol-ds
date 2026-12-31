@@ -27,6 +27,8 @@ related:
 | [[13-remaining-groups\|13: Remaining groups]] | The showcase groups after Organisms: the pile on each old page, what is drawn nowhere, what has no page. |
 | [[14-showcase-pages\|14: Showcase pages]] | How a showcase page is built as a frame in the rebuilt library, and all 95 pages with their counts and node ids. |
 | [[15-sync-table\|15: Sync table]] | Every code part and icon against its master and its Code Connect file, with who uses it. Generated. |
+| [[16-design-tools\|16: Design tools list]] | The undrawn parts read again: which get a master, which stay without one, and why. |
+| [[17-fxr-audit\|17: fxr UI audit]] | Every piece of UI that kol-fxr draws itself, by screen, and whether KOL has the part. |
 | [[01-file-setup\|01: File setup]] | Moved to the kol-figma skill: `FILE-SETUP.md`. |
 | [[02-issues\|02: Issues]] | His questions on the built library pages, parked to revisit. |
 | [[03-icon-work\|03: Icon work]] | Moved to the kol-figma skill: `ICON-WORK.md`. |

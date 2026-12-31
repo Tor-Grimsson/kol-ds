@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { Table } from '@kolkrabbi/kol-component'
+import { Table, Tooltip } from '@kolkrabbi/kol-component'
 import { moveCell } from './core/grid.js'
 
 const ARROW = { asc: '↑', desc: '↓' }
@@ -12,7 +12,7 @@ function Cell({ cell, lit }) {
 }
 
 /**
- * DatabaseGrid: A query's result as a grid. Row numbers, each column's type beside its name and one lit cell the arrow keys move.
+ * DatabaseGrid: A query's result as a grid. Row numbers, each column's name with its type in a tooltip, and one lit cell the arrow keys move.
  *
  * @param {object}   grid        what `gridOf` returns
  * @param {object}   cell        `{ row, col }`, the lit cell
@@ -56,7 +56,7 @@ export function DatabaseGrid({ grid, cell, onCell, onPeek, onSort, sort }) {
           { accessor: 'n', header: '#', render: (r) => <span className="text-oq-64">{r.n + 1}</span> },
           ...columns.map((c, j) => ({
             accessor: `c${j}`,
-            header: <>{c.name}{sort?.column === c.name && ` ${ARROW[sort.dir]}`} <span className="kol-database-type text-oq-64">{String(c.type).toLowerCase()}</span></>,
+            header: <Tooltip label={String(c.type).toLowerCase()}>{sort?.column === c.name ? `${c.name} ${ARROW[sort.dir]}` : c.name}</Tooltip>,
             render: (r) => <Cell cell={r.cells[j]} lit={r.n === cell.row && j === cell.col} />,
           })),
         ]}

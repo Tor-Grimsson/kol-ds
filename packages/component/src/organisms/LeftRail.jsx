@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import Button from '../atoms/Button.jsx'
+import LayerRow from '../molecules/LayerRow.jsx'
 import NavRow from '../molecules/NavRow.jsx'
 import RailHeader from '../molecules/RailHeader.jsx'
 import TreeRow from '../molecules/TreeRow.jsx'
@@ -19,7 +20,10 @@ import {LabeledControlSection } from './SettingsPanel.jsx'
  *   file, onCollapse (the header's Dock / undock button); collapsed: nothing (the screen draws RailPill over the canvas);
  *   pages [{ id, label, selected, onClick, onContextMenu }], onAddPage, onMovePage(id, delta) (a page row dragged, one
  *   undo step); layers [{ id, label, icon, depth, open, selected, onClick }] (open undefined for a layer with no
- *   children). list: a node drawn in the Layers section in the place of those rows. float { pages, layers }: draws only
+ *   children). A layers row also takes visible (off, the row is dimmed and its eye stays shown), onToggleVisible (the eye;
+ *   unset, no eye), locked and onToggleLock (the lock, the same way), onRename(name) (rename in place) and onToggle (the
+ *   chevron). With any of them the row is a `LayerRow`; with none it is drawn as before.
+ *   list: a node drawn in the Layers section in the place of those rows. float { pages, layers }: draws only
  *   those sections, each its own floating piece (the undocked state), with no header and no Rail.
  *   finding, find (a node), onFind: while `finding`, `find` takes the place of Pages and Layers (undocked as the one
  *   piece); Pages' search icon calls `onFind`. onCollapseAll: the Layers header's collapse-all button, drawn only while
@@ -33,6 +37,7 @@ import {LabeledControlSection } from './SettingsPanel.jsx'
  *   sections [{ id, label, end, children }]: a screen whose own things are not Pages and Layers (a game's Moves,
  *   Variations and Games; a dashboard's sections) draws these `LabeledControlSection`s in their place, each foldable;
  *   while `finding`, `find` takes their place too, and a section's own search icon is its `end`.
+ *   With `layers` or `list` beside `sections`, the Layers section is drawn after them.
  * variant labs: the lab picker alone. rows: the catalog [{ key, icon, label, run, active, sub? }], a row with `sub`
  *   opens its list; onPick(row).
  */
@@ -40,6 +45,7 @@ export default function LeftRail({ variant = 'editor', ...props }) {
   return variant === 'labs' ? <LabsPicker {...props} /> : <Document {...props} />
 }
 
+const LAYER_FIELDS = ['visible', 'onToggleVisible', 'locked', 'onToggleLock', 'onRename', 'onToggle']
 const action = (icon, label, onClick) => <Button iconOnly={icon} aria-label={label} onClick={onClick} className="size-4!" />
 const pageActions = (onFind, onAddPage) => <span className="flex items-center gap-1">{onFind && action('search', 'Find', onFind)}{onAddPage && action('plus', 'Add page', onAddPage)}</span>
 
@@ -56,7 +62,12 @@ function Document({
   )
   const layersSection = (
     <LabeledControlSection variant="editor" label={listLabel} collapsible end={onCollapseAll && anyOpen && <Tooltip label="Collapse layers" shortcut={shortcuts.collapseLayers} triggerClassName="inline-flex">{action('collapse-layers', 'Collapse layers', onCollapseAll)}</Tooltip>}>
-      {list ?? layers.map((l) => <TreeRow list key={l.id} tree icon={l.icon} label={l.label} depth={l.depth} expanded={l.open} active={l.selected} onClick={l.onClick} />)}
+      {list ?? layers.map((l) => (LAYER_FIELDS.some((k) => l[k] !== undefined)
+        ? <div key={l.id} className="ml-[calc(var(--kol-rail-row-out,0px)*-1)] w-[calc(100%+var(--kol-rail-row-out,0px)+var(--kol-rail-row-out-end,0px))] min-w-0 shrink-0">
+            <LayerRow icon={l.icon} name={l.label} depth={l.depth} expanded={l.open} onToggle={l.onToggle} selected={l.selected} onClick={l.onClick}
+              visible={l.visible} onToggleVisible={l.onToggleVisible} locked={l.locked} onToggleLock={l.onToggleLock} onRename={l.onRename} />
+          </div>
+        : <TreeRow list key={l.id} tree icon={l.icon} label={l.label} depth={l.depth} expanded={l.open} active={l.selected} onClick={l.onClick} />))}
     </LabeledControlSection>
   )
   if (float) {
@@ -71,9 +82,9 @@ function Document({
       header={<RailHeader docked size="sm" title={file} subtitle={<span data-file-place>{place}</span>} actions={onCollapse && <Tooltip label="Dock / undock" shortcut={shortcuts.minimize} triggerClassName="mt-1 mr-2 inline-flex"><Button iconOnly="panel-left" aria-label="Dock / undock" onClick={onCollapse} iconSize={16} /></Tooltip>} />}
     >
       <SwitcherTools items={inserts ? tools : []} value={tool} onSelect={(r) => onTool?.(tool === r.value ? null : r.value)} />
-      {tool === 'inserts' ? inserts : sections && findSection ? findSection : sections ? sections.map((sec) => (
+      {tool === 'inserts' ? inserts : sections && findSection ? findSection : sections ? <>{sections.map((sec) => (
         <LabeledControlSection key={sec.id ?? sec.label} variant="editor" label={sec.label} collapsible end={sec.end}>{sec.children}</LabeledControlSection>
-      )) : <>
+      ))}{(list || layers.length > 0) && layersSection}</> : <>
       {finding ? findSection : pages.length > 1 ? <RailResizeSplit token={splitToken}>{pagesSection}{layersSection}</RailResizeSplit> : <>{pagesSection}{layersSection}</>}
       </>}
     </Rail>
@@ -158,7 +169,7 @@ function Pages({ label = 'Pages', pages, onAddPage, onMovePage, onFind }) {
  * canvas at its top left, on the one floating surface, 48 high as Figma's minimized UI draws it: the mark (the accent
  * tile at the lg control, 32), the file `name`, and the same panel icon the rail's header carries, which brings the rail
  * back (`onExpand`). With `onMark` (and `markRef`) the mark opens the main menu; `children` stack under it.
- * It sits 12 inside the canvas's rulers: the host sets `--kol-canvas-ruler` (EditorShell `docked rulers` does), unset 0.
+ * It sits 12 inside the canvas's rulers: the host sets `--kol-canvas-ruler` (ChassisEditor `docked rulers` does), unset 0.
  */
 export function RailPill({ name, onExpand, onMark, markRef, children }) {
   const mark = <span className="inline-flex size-(--kol-size-md) shrink-0 items-center justify-center rounded-[var(--kol-radius-4)] bg-accent-primary text-(--kol-accent-on-primary)"><IconLoader name="wave" size={16} /></span>

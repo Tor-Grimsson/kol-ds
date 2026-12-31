@@ -3,7 +3,7 @@ title: Phase log
 type: index
 status: active
 created: 2026-09-30
-updated: 2026-12-29
+updated: 2026-12-30
 description: Every run of work, newest first
 tags:
   - domain/workflow
@@ -27,6 +27,8 @@ here in the same pass that closes it.
 
 | Date | Run | What was done | State |
 |---|---|---|---|
+| 2026-12-31 | [[2026-12-31-after-his-review\|After his review]] | a frame's fill, one Clouds, Generate over the open file, keys on what lacked them | published and in kol-fxr; the Figma paste waits for him |
+| 2026-12-30 | [[2026-12-30-recap-charts\|Recap charts]] | kol-dashboards for the recap: an entry on every chart, CalendarHeatmap's pick, colour and year, RadialBars, LineageChart | built and measured, not published; the motion is not recorded |
 | 2026-12-29 | [[2026-12-29-second-look\|Second look]] | his points P49 to P81: showcase, Schedule, docs alone, Folio, Resume, Print, mobile | published, the title's fade waits on his phone |
 | 2026-12-29 | [[2026-12-29-everything-left\|Everything left]] | the four tickets from kol-hq, Classic, vcap's pages, the interface board | published, nothing checked, on his word |
 | 2026-12-29 | [[2026-12-29-tables\|Tables]] | the table to its references: the cell, the row, the data table | published, measured on the showcase |

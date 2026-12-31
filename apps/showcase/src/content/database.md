@@ -2,7 +2,7 @@
 aka: [SQL, Query editor, DuckDB, SQLite, Data viewer]
 title: Database
 description: A database viewer in a window.
-related: [Terminal, Table, TabsDocument, CommandOverlay, ModalShell]
+related: [Terminal, Table, CmsCollection, TabsDocument, CommandOverlay, ModalShell]
 source: packages/database/src/DatabaseWindow.jsx
 parts:
   - DatabaseWindow
@@ -15,15 +15,13 @@ parts:
   - DatabaseTabs
   - DatabaseSearch
   - DatabaseHelp
+  - CmsCollection
 examples:
   - window
-  - run
   - grid
   - editor
   - schema
-  - tabs
-  - search
-  - help
+  - collection
 tags:
   - domain/components
 ---

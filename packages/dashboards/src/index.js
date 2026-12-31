@@ -27,6 +27,8 @@ export { default as JourneyExplorer } from './charts/JourneyExplorer.jsx'
 export { default as WorldMap } from './charts/WorldMap.jsx'
 export { default as Legend } from './charts/Legend.jsx'
 export { default as ProportionBar } from './charts/ProportionBar.jsx'
+export { default as RadialBars } from './charts/RadialBars.jsx'
+export { default as LineageChart } from './charts/LineageChart.jsx'
 
 export { default as DashboardBar } from './layout/DashboardBar.jsx'
 export { default as DashboardGrid } from './layout/DashboardGrid.jsx'

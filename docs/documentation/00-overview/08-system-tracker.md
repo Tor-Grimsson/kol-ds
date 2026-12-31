@@ -3,7 +3,7 @@ title: System tracker
 type: reference
 status: active
 created: 2026-12-13
-updated: 2026-12-29
+updated: 2026-12-31
 description: Every component against the one-system test
 covers:
   - how many components are on the system, failing, or unknown
@@ -30,7 +30,7 @@ control that takes `size`: height, text, geometry.
 
 ## Totals
 
-**422 of 460 components on the system (92%).** 6 failing, 32 unknown.
+**418 of 458 components on the system (91%).** 7 failing, 33 unknown.
 
 Not counted: 26 pages, 17 with no UI, 33 aliases (`scripts/data/nav/kinds.js`).
 
@@ -38,16 +38,16 @@ Not counted: 26 pages, 17 with no UI, 33 aliases (`scripts/data/nav/kinds.js`).
 
 | Family | Components | On | Failing | Unknown |
 |---|---|---|---|---|
-| Core | 190 | 162 | 3 | 25 |
+| Core | 189 | 159 | 4 | 26 |
 | Editor | 96 | 89 | 3 | 4 |
 | Type lab | 10 | 10 | 0 | 0 |
-| Media | 14 | 14 | 0 | 0 |
+| Media | 15 | 15 | 0 | 0 |
 | Timeline | 6 | 6 | 0 | 0 |
 | Dashboard | 28 | 26 | 0 | 2 |
 | Workbox | 3 | 3 | 0 | 0 |
 | Reader | 2 | 2 | 0 | 0 |
-| Website | 13 | 12 | 0 | 1 |
-| Docs | 19 | 19 | 0 | 0 |
+| Website | 12 | 11 | 0 | 1 |
+| Docs | 18 | 18 | 0 | 0 |
 | Hardware | 79 | 79 | 0 | 0 |
 
 ## Components
@@ -64,17 +64,17 @@ Not counted: 26 pages, 17 with no UI, 33 aliases (`scripts/data/nav/kinds.js`).
 | `AnimatedTitle` | on |  |
 | `AppItemMenuProvider` | on |  |
 | `AsciiCursor` | on |  |
-| `AssetGrid` | on |  |
+| `AssetGrid` | unknown | source: can't tell, no file defines it |
 | `AssetPlaceholder` | on |  |
 | `BackgroundVideo` | on |  |
 | `Badge` | on | size: ruled its own scale, a count and a key cap, sized to their text (09-sizes § Sweep) |
 | `ButtonGroup` | on |  |
 | `CanvasFrame` | on |  |
 | `CatalogGrid` | on |  |
+| `CmsCollection` | on |  |
 | `CodeBlock` | failing | face: the mono face typed in place (packages/component/src/molecules/CodeBlock.jsx:37) |
-| `CodeCell` | on |  |
-| `CollectionTable` | on |  |
-| `ColorInputRow` | failing | classes: writes the theme-era class kol-color-row--joined (packages/component/src/molecules/ColorInputRow.jsx:386) |
+| `CodeCell` | on | size: n/a, not a control: nothing to press or type in |
+| `ColorInputRow` | failing | classes: writes the theme-era class kol-color-row--joined (packages/component/src/molecules/ColorInputRow.jsx:405) |
 | `ColorRamp` | on |  |
 | `ConstructionAnchor` | on |  |
 | `ConstructionDimension` | on |  |
@@ -174,7 +174,7 @@ Not counted: 26 pages, 17 with no UI, 33 aliases (`scripts/data/nav/kinds.js`).
 | `RailFieldMode` | unknown | source: can't tell, no file defines it |
 | `RailFoot` | on |  |
 | `RailHeadSplit` | on |  |
-| `RailHeader` | on | size: n/a, not a control: nothing to press or type in |
+| `RailHeader` | failing | height: can't tell, takes size but reads no size step and renders no ladder control; text: can't tell, takes size but reads no text step and renders no ladder control; geometry: a fixed corner, height or padding (packages/component/src/molecules/RailHeader.jsx:22) |
 | `RailHeaderActions` | on |  |
 | `RailHint` | on |  |
 | `RailNav` | on |  |
@@ -188,7 +188,6 @@ Not counted: 26 pages, 17 with no UI, 33 aliases (`scripts/data/nav/kinds.js`).
 | `RowMenuButton` | unknown | source: can't tell, no file defines it |
 | `SBSquare` | on |  |
 | `SearchInput` | unknown | source: can't tell, no file defines it |
-| `SectionCardItem` | on |  |
 | `SectionSplit` | on |  |
 | `SectionText` | on |  |
 | `SelectionOverlay` | on | colour: ruled, a label chip on a canvas, not a scrim (sweep 2026-09-03) |
@@ -283,9 +282,8 @@ Not counted: 26 pages, 17 with no UI, 33 aliases (`scripts/data/nav/kinds.js`).
 | `EffectSourceCard` | on |  |
 | `EndPointSelect` | on |  |
 | `EyedropPick` | unknown | source: can't tell, no file defines it |
-| `FileTable` | on |  |
+| `FilesList` | on |  |
 | `FullscreenOverlay` | on |  |
-| `GrowthLineStage` | on |  |
 | `HomePhone` | on |  |
 | `HomeRail` | on |  |
 | `IconFrame` | on |  |
@@ -293,6 +291,7 @@ Not counted: 26 pages, 17 with no UI, 33 aliases (`scripts/data/nav/kinds.js`).
 | `KineticPanel` | on |  |
 | `LayerStack` | on |  |
 | `LineSwellSettings` | on |  |
+| `LoaderGrowth` | on |  |
 | `MenuBar` | on |  |
 | `MenuTrigger` | on |  |
 | `MobileNavBar` | on |  |
@@ -379,6 +378,7 @@ Not counted: 26 pages, 17 with no UI, 33 aliases (`scripts/data/nav/kinds.js`).
 | `MediaPlayer` | on |  |
 | `MediaTile` | on |  |
 | `MediaViewer` | on |  |
+| `Output` | on |  |
 | `SettingsMulti` | on |  |
 | `SettingsPanel` | on |  |
 
@@ -455,7 +455,6 @@ Not counted: 26 pages, 17 with no UI, 33 aliases (`scripts/data/nav/kinds.js`).
 | `StickyNavCard` | on |  |
 | `TakeoverMenu` | on |  |
 | `TimeSet` | on |  |
-| `WebsiteFooter` | on |  |
 | `WebsiteNavbar` | on |  |
 | `WorkViewToggle` | unknown | source: can't tell, no file defines it |
 
@@ -476,7 +475,6 @@ Not counted: 26 pages, 17 with no UI, 33 aliases (`scripts/data/nav/kinds.js`).
 | `DocumentIndex` | on |  |
 | `DocumentationReader` | on |  |
 | `MarkdownBody` | on |  |
-| `ProsePreview` | on |  |
 | `RightRail` | on |  |
 | `ShellHeader` | on |  |
 | `TagGraph` | on |  |
@@ -583,3 +581,5 @@ Not counted: 26 pages, 17 with no UI, 33 aliases (`scripts/data/nav/kinds.js`).
 | 2026-12-27 | 488 | 455 | 1 | 32 | plan-2026-12-13-family-pages, plan-2026-12-13-tracker-to-green W3 |
 | 2026-12-28 | 466 | 430 | 4 | 32 | plan-2026-12-13-family-pages, plan-2026-12-13-tracker-to-green W3 |
 | 2026-12-29 | 460 | 422 | 6 | 32 | plan-2026-12-13-family-pages, plan-2026-12-13-tracker-to-green W3 |
+| 2026-12-30 | 457 | 419 | 6 | 32 | plan-2026-12-13-family-pages, plan-2026-12-13-tracker-to-green W3 |
+| 2026-12-31 | 458 | 418 | 7 | 33 | plan-2026-12-13-family-pages, plan-2026-12-13-tracker-to-green W3 |

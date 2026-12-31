@@ -1,4 +1,4 @@
-// url=https://www.figma.com/design/pkH8n7uJB7rIZltD92GtFk/kol-ds-ui--library?node-id=51-66540
+// url=https://www.figma.com/design/pkH8n7uJB7rIZltD92GtFk/kol-ds-ui--library?node-id=739-25558
 // source=packages/component/src/utilities/AssetPlaceholder.jsx
 // component=AssetPlaceholder
 import figma from 'figma'

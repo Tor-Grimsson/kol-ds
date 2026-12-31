@@ -9,12 +9,14 @@ import { tags as t } from '@lezer/highlight'
 const LANGUAGES = { sql: () => sql() }
 
 const look = EditorView.theme({
-  '&': { color: 'var(--kol-surface-on-primary)', backgroundColor: 'transparent', fontSize: 'var(--kol-ramp-size-l6)' },
+  '&': { color: 'var(--kol-surface-on-primary)', backgroundColor: 'transparent' },
   '&.cm-focused': { outline: 'none' },
-  '.cm-scroller': { fontFamily: 'var(--kol-font-family-mono)', lineHeight: '1.6' },
-  '.cm-content': { caretColor: 'var(--kol-surface-on-primary)', padding: '8px 0' },
+  '.cm-scroller': { fontFamily: 'inherit', lineHeight: '1.5' },
+  '.cm-content': { caretColor: 'var(--kol-surface-on-primary)', padding: 'var(--kol-codeblock-pad) var(--kol-codeblock-pad) var(--kol-codeblock-pad) 0' },
+  '.cm-line': { padding: '0' },
   '.cm-cursor, .cm-dropCursor': { borderLeftColor: 'var(--kol-surface-on-primary)' },
-  '.cm-gutters': { backgroundColor: 'transparent', border: 'none', color: 'var(--kol-oq-48)' },
+  '.cm-gutters': { backgroundColor: 'transparent', border: 'none', color: 'var(--kol-fg-meta)', paddingLeft: 'var(--kol-codeblock-pad)' },
+  '.cm-lineNumbers .cm-gutterElement': { boxSizing: 'content-box', minWidth: '2ch', padding: '0 3ch 0 0' },
   '.cm-activeLine': { backgroundColor: 'var(--kol-ui-field)' },
   '.cm-activeLineGutter': { backgroundColor: 'transparent', color: 'var(--kol-oq-64)' },
   '.cm-selectionBackground, &.cm-focused .cm-selectionBackground, .cm-content ::selection': { backgroundColor: 'var(--kol-accent-tint) !important' },
@@ -30,21 +32,23 @@ const ink = syntaxHighlighting(HighlightStyle.define([
 ]))
 
 /**
- * CodeCell: An editable code cell. CodeMirror on KOL's surfaces: the ink, the field and the accent tint come from the
- * Style's tokens, the face is the Style's mono, and keywords, strings and numbers take the palette's teal, orange and
- * purple, so it follows light, dark, Default and Kolbox with no theme of its own.
+ * CodeCell: An editable code cell. CodeMirror on CodeBlock's surface: the box wears `.kol-codeblock`, so the ground, the
+ * line, the corner, the padding, the number column, the face and the size are CodeBlock's and the two cannot drift.
+ * Keywords, strings and numbers take the palette's teal, orange and purple, so it follows light, dark, Default and
+ * Kolbox with no theme of its own.
  *
  * @param {string}    value         the code (controlled)
  * @param {Function}  onChange      (next) on every edit
  * @param {Function}  [onRun]       ⌘ + Enter (Ctrl + Enter) runs it
  * @param {'sql'}     [language='sql']
+ * @param {'sm'|'md'} [size='md']   the size of the box and the text, as CodeBlock's
  * @param {string}    [placeholder] shown while empty
  * @param {string}    [minHeight='120px']
  * @param {boolean}   [wrap=false]  long lines wrap to the cell's width (a Rail's 240) in place of scrolling
  * @param {object}    [ref]         `{ insert(text), focus(), view }`: `insert` puts text at the cursor
  * @param {string}    [className]
  */
-export default function CodeCell({ value, onChange, onRun, language = 'sql', placeholder, minHeight = '120px', wrap = false, ref, className = '' }) {
+export default function CodeCell({ value, onChange, onRun, language = 'sql', size = 'md', placeholder, minHeight = '120px', wrap = false, ref, className = '' }) {
   const host = useRef(null)
   const view = useRef(null)
   const latest = useRef({})
@@ -91,7 +95,7 @@ export default function CodeCell({ value, onChange, onRun, language = 'sql', pla
   return (
     <div
       ref={host}
-      className={`kol-code-cell overflow-hidden rounded bg-ui-field [&_.cm-editor]:min-h-(--kol-code-cell-min-h) ${className}`.trim()}
+      className={`kol-code-cell kol-codeblock kol-codeblock--${size} overflow-hidden [&_.cm-editor]:min-h-(--kol-code-cell-min-h) ${className}`.trim()}
       style={{ '--kol-code-cell-min-h': minHeight }}
     />
   )

@@ -1,4 +1,4 @@
-import { Input, Button, Divider, MenuItem, MenuRow } from '@kolkrabbi/kol-component'
+import { Input, Button, Divider, MenuItem, MenuRow, Output } from '@kolkrabbi/kol-component'
 import LabeledJack from '../indicators/LabeledJack.jsx'
 
 function NumField({ label, value, onChange }) {
@@ -83,9 +83,7 @@ export default function ModuleOscilloscope({
         <RefDropdown label="Ref" groups={groups} onSelect={onExprChange} />
       </div>
 
-      <div className="border border-fg-08" style={{ flex: 1, minHeight: 80, background: 'var(--kol-ctl-hw-well)', borderRadius: 2, position: 'relative', overflow: 'hidden' }}>
-        <canvas ref={canvasRef} width={400} height={160} style={{ width: '100%', height: '100%' }} />
-      </div>
+      <Output canvasRef={canvasRef} width={400} height={160} aspect={null} ground="none" radius={0} className="border border-fg-08" style={{ flex: 1, minHeight: 80, background: 'var(--kol-ctl-hw-well)', borderRadius: 2, position: 'relative', overflow: 'hidden' }} />
 
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', height: 16, paddingTop: 2 }}>
         <IconAction label="Fit" onClick={onFit} />

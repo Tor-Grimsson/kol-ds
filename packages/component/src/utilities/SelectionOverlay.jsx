@@ -1,6 +1,7 @@
-import { useContext } from 'react'
+import { useContext, useLayoutEffect, useRef } from 'react'
 import { CanvasZoomContext } from '../hooks/canvasZoom.js'
 import { Tooltip } from '../utilities/Popover.jsx'
+import OverlayMark, { OVERLAY_CHIP as CHIP } from './OverlayMark.jsx'
 
 /* taxonomy-ok: presentational transform-chrome overlay. It nests no KOL
  * component (pure inline-styled squares + label), so by the letter of the
@@ -48,12 +49,19 @@ import { Tooltip } from '../utilities/Popover.jsx'
  * @param {boolean}  showRotate   render the rotate handle (default: follows `showHandles`), independent because a path hides the resize handles, node-edit owning their geometry, and still rotates
  * @param {boolean}  showLabel    render the `W × H` dimension label (default true)
  * @param {number}   handleSize   handle square size in virtual px BEFORE zoom compensation (default 10)
- * @param {string}   accentColor  outline + handle + label color (default var(--kol-accent-primary))
+ * @param {string}   accentColor  outline + handle + label color (default var(--kol-accent-primary)); a `snap` line's default is the canvas guide's colour, else magenta
  * @param {Function} labelFormatter (box) => string: dimension readout (default `${round(w)} × ${round(h)}`)
  * @param {string}   rotateTitle  tooltip on the rotate handle (default 'Rotate')
- * @param {'corners'} variant  the corner build (see CORNERS below); unset, the default build.
+ * @param {'corners'|'area'|'distance'|'snap'} variant  the corner build (see CORNERS below); `area`, the box of a drag to select;
+ *                                `distance`, lines from `box` to `to` with their length on a chip; `snap`, lines across the whole layer
+ *                                at `box.x` and `box.y`, either left out; unset, the default build.
+ * @param {{x:number,y:number,w:number,h:number}} to  `distance` only: the other box. Apart on an axis, the one gap; overlapping, both edges
  * @param {number}   scale        screen px per virtual px (default: the zoom); a host whose stage is also fitted passes
  *                                fit × zoom so 1 screen px stays 1
+ * @param {number|number[]} radius  the corner build only: the box's corner radius in virtual px, one number or four in
+ *                                the order NW, NE, SE, SW; set, the four radius handles are drawn (see RADIUS); unset, none
+ * @param {'NW'|'NE'|'SE'|'SW'|'all'} radiusActive  the corner build only: the corner whose radius is being dragged, or
+ *                                `'all'`; set, the `Radius 10` chip and the rounded outline are drawn; unset, neither
  *
  * CORNERS (`variant="corners"`, was `variant="kolbox"`, plan-2026-11-19-kolbox-whats-left R2, his Figma reference "this is
  * how shape looks like in figma"; its plain name since plan-2026-11-29-one-set-fold W3, decided for his review): one solid 1 screen px accent line, four white 6 squares with a 1px accent edge at the corners only
@@ -62,6 +70,28 @@ import { Tooltip } from '../utilities/Popover.jsx'
  * answer the pointer: an 8 px band on each side (`data-handle` N, E, S, W, the resize cursors) and a 16 px zone just
  * outside each corner (`data-handle="ROT"`, the host's `--kol-cursor-rotate`). `showHandles` false draws the line
  * alone (hover, a multi-selection's member).
+ *
+ * PIXEL SNAP (the corner build, 2026-12-31, his Figma comparison: "do the shape containers corner boxes in editor snap
+ * to pixel? I see them changing ratio on zoom?"). The chrome used to be sized in virtual px inside the zoomed layer
+ * (`6 / scale` squares at a fraction of the box), so on screen its edges fell between device pixels and each square
+ * drew a different size. Now the chrome's root is counter-scaled (`scale(1 / scale)`) and laid out in SCREEN px: the
+ * line is 1 px, a square 6 px, and the root's width and height are the box's size on screen. A layout effect measures
+ * the root's screen rect and corrects its offset and size by the sub-pixel remainder, so with no rotation the line and
+ * every square land on whole device pixels at any zoom and pan. It runs after every render (before paint, so a dragged
+ * box has no frame of lag) and again when an ancestor's `style` or `class` changes or an ancestor resizes (a pan that
+ * does not re-render this part; a mutation observer answers before paint too). The size snaps on its own, apart from
+ * the offset, so a pan never changes it. Where the box is already on whole pixels the correction is 0 and nothing is
+ * written. A rotated box, its own `rotation` or a turned ancestor, is not snapped. The size chip is not snapped.
+ *
+ * RADIUS (the corner build, 2026-12-31, his Figma reference: "it also gives you corner control on screen, and if you
+ * hold alt you get individual control"). With `radius` set and `showHandles` on, four round handles stand inside the
+ * corners: a 10 screen px white disc with a 1 px accent edge (OverlayShapeHandles' dot), its centre in from the corner
+ * along the diagonal by the corner's radius on screen, 12 px at the least (so it clears the square) and half the
+ * shorter side at the most; hidden when the shorter side is under 34 screen px. Each carries
+ * `data-handle="RAD-NW|RAD-NE|RAD-SE|RAD-SW"`. Chrome only: the host's pointer router starts the drag, works out the
+ * radius (all four by default, one alone while Alt is held) and passes `radius` and `radiusActive` back. While
+ * `radiusActive` is set the box's rounded outline is drawn over the line and a chip reads `Radius 10` (that corner's
+ * value, rounded; NW's for `'all'`) 6 px right of the handle, upright on a rotated box, in the size chip's look.
  */
 const HANDLE_DIRS = [
   { dir: 'NW', cursor: 'nwse-resize', x: 0,    y: 0    },
@@ -76,22 +106,62 @@ const HANDLE_DIRS = [
 
 const ROTATE_OFFSET = 22
 
+const spans = (a0, a1, b0, b1) => (b0 >= a1 ? [[a1, b0]] : b1 <= a0 ? [[b1, a0]] : [[Math.min(a0, b0), Math.max(a0, b0)], [Math.min(a1, b1), Math.max(a1, b1)]])
+  .filter(([from, end]) => end - from > 0.5)
+const across = (a0, a1, b0, b1) => {
+  const from = Math.max(a0, b0), end = Math.min(a1, b1)
+  return end > from ? (from + end) / 2 : (a0 + a1) / 2
+}
+
+function SelectionDistance({ a, b, px, color }) {
+  const y = across(a.y, a.y + a.h, b.y, b.y + b.h), x = across(a.x, a.x + a.w, b.x, b.x + b.w)
+  const lines = [
+    ...spans(a.x, a.x + a.w, b.x, b.x + b.w).map(([from, end]) => ({ n: end - from, left: from, top: y - px / 2, width: end - from, height: px })),
+    ...spans(a.y, a.y + a.h, b.y, b.y + b.h).map(([from, end]) => ({ n: end - from, left: x - px / 2, top: from, width: px, height: end - from })),
+  ]
+  return lines.map(({ n, ...line }, i) => (
+    <div key={i} data-selection="distance" className="pointer-events-none absolute flex items-center justify-center" style={{ ...line, background: color, zIndex: 100 }}>
+      <span className="shrink-0" style={{ ...CHIP, background: color, transform: `scale(${px})` }}>{Math.round(n)}</span>
+    </div>
+  ))
+}
+
+function SelectionSnap({ x, y, px, color }) {
+  const line = { background: color, zIndex: 100 }
+  return (
+    <>
+      {x != null && <div data-selection="snap" className="pointer-events-none absolute top-0 h-full" style={{ ...line, left: x - px / 2, width: px }} />}
+      {y != null && <div data-selection="snap" className="pointer-events-none absolute left-0 w-full" style={{ ...line, top: y - px / 2, height: px }} />}
+    </>
+  )
+}
+
 export default function SelectionOverlay({
   box,
+  to,
   showHandles = true,
   showRotate,
   showLabel = true,
   handleSize = 10,
-  accentColor = 'var(--kol-accent-primary)',
+  accentColor: color,
   labelFormatter = (b) => `${Math.round(b.w)} × ${Math.round(b.h)}`,
   rotateTitle = 'Rotate',
   variant,
   scale,
+  radius,
+  radiusActive,
 }) {
   const zoom = useContext(CanvasZoomContext)
+  const accentColor = color ?? 'var(--kol-accent-primary)'
+  const px = 1 / (scale || zoom || 1)
 
+  if (variant === 'snap') return box ? <SelectionSnap x={box.x} y={box.y} px={px} color={color ?? 'var(--kol-canvas-guide, var(--kol-palette-magenta))'} /> : null
   if (!box || box.x == null) return null
-  if (variant === 'corners') return <SelectionCorners box={box} s={scale || zoom || 1} showHandles={showHandles} showRotate={showRotate} showLabel={showLabel} labelFormatter={labelFormatter} />
+  if (variant === 'distance') return to ? <SelectionDistance a={box} b={to} px={px} color={accentColor} /> : null
+  if (variant === 'area') {
+    return <div data-selection="area" className="pointer-events-none absolute" style={{ left: box.x, top: box.y, width: box.w, height: box.h, outline: `${px}px solid ${accentColor}`, background: `color-mix(in srgb, ${accentColor} 8%, transparent)`, zIndex: 100 }} />
+  }
+  if (variant === 'corners') return <SelectionCorners box={box} s={scale || zoom || 1} showHandles={showHandles} showRotate={showRotate} showLabel={showLabel} labelFormatter={labelFormatter} radius={radius} radiusActive={radiusActive} />
 
   const { x, y, w, h } = box
   const size = handleSize / zoom
@@ -129,38 +199,18 @@ export default function SelectionOverlay({
       />
       {rotate && (
         <Tooltip label={rotateTitle} asChild>
-        <div
+        <OverlayMark
+          as="div" x="50%" y={size / 2 - ROTATE_OFFSET / zoom} size={handleSize} px={hairline} edge={accentColor}
           data-handle="ROT"
-          style={{
-            position: 'absolute',
-            left: `calc(50% - ${size / 2}px)`,
-            top: -(ROTATE_OFFSET / zoom),
-            width: size,
-            height: size,
-            borderRadius: '50%',
-            background: 'white',
-            border: `${hairline}px solid ${accentColor}`,
-            cursor: 'grab',
-            pointerEvents: 'auto',
-          }}
+          style={{ cursor: 'grab', pointerEvents: 'auto' }}
         />
         </Tooltip>
       )}
       {showHandles && HANDLE_DIRS.map(({ dir, cursor, x: hx, y: hy }) => (
-        <div
-          key={dir}
+        <OverlayMark
+          key={dir} as="div" shape="square" x={`${hx * 100}%`} y={`${hy * 100}%`} size={handleSize} px={hairline} edge={accentColor}
           data-handle={dir}
-          style={{
-            position: 'absolute',
-            left:   `calc(${hx * 100}% - ${size / 2}px)`,
-            top:    `calc(${hy * 100}% - ${size / 2}px)`,
-            width:  size,
-            height: size,
-            background: 'white',
-            border: `${hairline}px solid ${accentColor}`,
-            cursor,
-            pointerEvents: 'auto',
-          }}
+          style={{ cursor, pointerEvents: 'auto' }}
         />
       ))}
     </div>
@@ -197,20 +247,94 @@ const CORNERS = [
   { dir: 'SE', cursor: 'nwse-resize', x: 1, y: 1 },
   { dir: 'SW', cursor: 'nesw-resize', x: 0, y: 1 },
 ]
-function SelectionCorners({ box, s, showHandles = true, showRotate, showLabel = true, labelFormatter }) {
+const RADIUS_DOT = 10
+const RADIUS_MIN = 12
+function SelectionCorners({ box, s, showHandles = true, showRotate, showLabel = true, labelFormatter, radius, radiusActive }) {
   const { x, y, w, h } = box
   const px = 1 / s
-  const hs = 6 * px, band = 8 * px, rz = 16 * px
+  const W = w * s, H = h * s
+  const hs = 6, band = 8, rz = 16
   const rotate = showRotate ?? showHandles
   const rot = typeof box.rotation === 'number' ? box.rotation : 0
   const rad = (rot * Math.PI) / 180
   const halfBoundsH = (Math.abs(w * Math.sin(rad)) + Math.abs(h * Math.cos(rad))) / 2
   const accent = 'var(--kol-accent-primary)'
   const zone = { position: 'absolute', pointerEvents: 'auto' }
+
+  const rootRef = useRef(null)
+  const originRef = useRef(null)
+  const fitRef = useRef(null)
+  const place = (tx, ty, pw, ph) => rot
+    ? `translate(${x + w / 2}px, ${y + h / 2}px) rotate(${rot}deg) scale(${px}) translate(${-pw / 2}px, ${-ph / 2}px)`
+    : `translate(${tx}px, ${ty}px) scale(${px})`
+
+  useLayoutEffect(() => {
+    const el = rootRef.current
+    if (!el) return
+    let at = null
+    const write = (n) => {
+      at = n
+      el.style.transform = place(n.tx, n.ty, n.W, n.H)
+      el.style.width = `${n.W}px`
+      el.style.height = `${n.H}px`
+    }
+    const natural = { tx: x, ty: y, W, H }
+    const same = (a, b) => Math.abs(a.tx - b.tx) < 1e-6 && Math.abs(a.ty - b.ty) < 1e-6 && Math.abs(a.W - b.W) < 1e-6 && Math.abs(a.H - b.H) < 1e-6
+    write(natural)
+    const fit = () => {
+      if (rot) return
+      const r = el.getBoundingClientRect()
+      const o = originRef.current.getBoundingClientRect()
+      const sx = at.W >= 1 ? (r.width * s) / at.W : s
+      const sy = at.H >= 1 ? (r.height * s) / at.H : s
+      if (!(sx > 0) || !(sy > 0) || Math.abs(o.left - r.left) > 0.01 || Math.abs(o.top - r.top) > 0.01) {
+        if (!same(at, natural)) write(natural)
+        return
+      }
+      const dpr = window.devicePixelRatio || 1
+      const q = (v) => Math.round(v * dpr) / dpr
+      const left = r.left + sx * (x - at.tx)
+      const top = r.top + sy * (y - at.ty)
+      const next = {
+        tx: x + (q(left) - left) / sx,
+        ty: y + (q(top) - top) / sy,
+        W: (w > 0 ? Math.max(q(w * sx), 1 / dpr) : 0) * (s / sx),
+        H: (h > 0 ? Math.max(q(h * sy), 1 / dpr) : 0) * (s / sy),
+      }
+      if (!same(at, next)) write(next)
+    }
+    fitRef.current = fit
+    fit()
+  })
+
+  useLayoutEffect(() => {
+    const el = rootRef.current
+    if (!el) return
+    const run = () => fitRef.current?.()
+    const mo = new MutationObserver(run)
+    const ro = new ResizeObserver(run)
+    for (let a = el.parentElement; a; a = a.parentElement) {
+      mo.observe(a, { attributes: true, attributeFilter: ['style', 'class'] })
+      ro.observe(a)
+    }
+    window.addEventListener('resize', run)
+    return () => { mo.disconnect(); ro.disconnect(); window.removeEventListener('resize', run) }
+  }, [])
+
+  const radii = radius == null ? null : (Array.isArray(radius) ? radius : [radius, radius, radius, radius]).map((r) => Math.max(0, Number(r) || 0))
+  const side = Math.min(W, H)
+  const inset = (i) => Math.round(Math.min(Math.max(radii[i] * s, RADIUS_MIN), side / 2))
+  const active = !radii || radiusActive == null ? -1 : radiusActive === 'all' ? 0 : CORNERS.findIndex((c) => c.dir === radiusActive)
+  const showRadius = radii && showHandles && side >= 2 * RADIUS_MIN + RADIUS_DOT
+
   return (
     <>
-      <div data-selection="corners" style={{ position: 'absolute', left: x, top: y, width: w, height: h, transform: rot ? `rotate(${rot}deg)` : undefined, pointerEvents: 'none', zIndex: 100 }}>
-        <div data-selection-line style={{ position: 'absolute', inset: 0, boxShadow: `0 0 0 ${px}px ${accent}` }} />
+      <div ref={rootRef} data-selection="corners" style={{ position: 'absolute', left: 0, top: 0, width: W, height: H, transformOrigin: '0 0', transform: place(x, y, W, H), pointerEvents: 'none', zIndex: 100 }}>
+        <i ref={originRef} aria-hidden style={{ position: 'absolute', left: 0, top: 0, width: 0, height: 0 }} />
+        <div data-selection-line style={{ position: 'absolute', inset: 0, boxShadow: `0 0 0 1px ${accent}` }} />
+        {active >= 0 && (
+          <div data-selection-radius-line style={{ position: 'absolute', inset: 0, borderRadius: radii.map((r) => `${Math.min(r * s, side / 2)}px`).join(' '), boxShadow: `0 0 0 1px ${accent}` }} />
+        )}
         {rotate && CORNERS.map(({ dir, x: cx, y: cy }) => (
           <div key={`r${dir}`} data-handle="ROT" style={{ ...zone, left: cx ? '100%' : -rz, top: cy ? '100%' : -rz, width: rz, height: rz, cursor: 'var(--kol-cursor-rotate, grab)' }} />
         ))}
@@ -221,27 +345,41 @@ function SelectionCorners({ box, s, showHandles = true, showRotate, showLabel = 
             <div data-handle="W" style={{ ...zone, top: hs, bottom: hs, left: -band / 2, width: band, cursor: 'ew-resize' }} />
             <div data-handle="E" style={{ ...zone, top: hs, bottom: hs, right: -band / 2, width: band, cursor: 'ew-resize' }} />
             {CORNERS.map(({ dir, cursor, x: cx, y: cy }) => (
-              <div
-                key={dir}
+              <OverlayMark
+                key={dir} as="div" shape="square" x={`${cx * 100}%`} y={`${cy * 100}%`} size={hs}
                 data-handle={dir}
                 data-selection-handle
-                style={{ ...zone, left: `calc(${cx * 100}% - ${hs / 2}px)`, top: `calc(${cy * 100}% - ${hs / 2}px)`, width: hs, height: hs, background: '#fff', boxShadow: `inset 0 0 0 ${px}px ${accent}`, cursor }}
+                style={{ cursor, pointerEvents: 'auto' }}
               />
             ))}
           </>
         )}
+        {showRadius && CORNERS.map(({ dir, x: cx, y: cy }, i) => (
+          <OverlayMark
+            key={`rad${dir}`} as="div" size={RADIUS_DOT}
+            x={cx ? `calc(100% - ${inset(i)}px)` : inset(i)} y={cy ? `calc(100% - ${inset(i)}px)` : inset(i)}
+            data-handle={`RAD-${dir}`}
+            data-selection-radius-handle
+            style={{ cursor: 'default', pointerEvents: 'auto' }}
+          />
+        ))}
+        {active >= 0 && (
+          <div
+            style={{
+              position: 'absolute', width: 0, height: 0, transform: rot ? `rotate(${-rot}deg)` : undefined,
+              left: CORNERS[active].x ? `calc(100% - ${inset(active)}px)` : inset(active),
+              top: CORNERS[active].y ? `calc(100% - ${inset(active)}px)` : inset(active),
+            }}
+          >
+            <span data-selection-radius style={{ ...CHIP, position: 'absolute', left: RADIUS_DOT / 2 + 6, top: -9 }}>
+              {`Radius ${Math.round(radii[active])}`}
+            </span>
+          </div>
+        )}
       </div>
       {showLabel && (
         <div style={{ position: 'absolute', left: x + w / 2, top: y + h / 2 + halfBoundsH + 8 * px, width: 0, height: 0, zIndex: 100, pointerEvents: 'none' }}>
-          <span
-            data-selection-size
-            style={{
-              position: 'absolute', left: 0, top: 0, transform: `translateX(-50%) scale(${px})`, transformOrigin: 'top center',
-              display: 'flex', alignItems: 'center', height: 18, padding: '2px 8px', boxSizing: 'border-box', borderRadius: 4,
-              fontFamily: 'var(--kol-font-family-sans)', fontSize: 10, lineHeight: '14px', fontWeight: 500, whiteSpace: 'nowrap',
-              background: accent, color: 'var(--kol-accent-on-primary)',
-            }}
-          >
+          <span data-selection-size style={{ ...CHIP, position: 'absolute', left: 0, top: 0, transform: `translateX(-50%) scale(${px})`, transformOrigin: 'top center' }}>
             {labelFormatter(box)}
           </span>
         </div>

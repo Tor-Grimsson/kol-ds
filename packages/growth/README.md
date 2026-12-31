@@ -2,7 +2,7 @@
 
 The growing line: differential growth, one closed line that grows, folds and never crosses itself, packing tighter
 where a density field is darker. Plain ESM, no React, no dependencies. Engine tier (ARCHITECTURE §3): the stage that
-draws it on a page is kol-component's `GrowthLineStage`; kol-fxr's generator and effect run it in their own loops.
+draws it on a page is kol-component's `LoaderGrowth`; kol-fxr's generator and effect run it in their own loops.
 
 ```js
 import { Growth, densityFrom, mulberry32, orbCanvas, outline, pathCanvas, pathRing } from '@kolkrabbi/kol-growth'

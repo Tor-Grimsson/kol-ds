@@ -6,9 +6,6 @@ import { CodeCell } from '@kolkrabbi/kol-component'
 import { completionsOf, opensList } from './core/complete.js'
 
 const look = Prec.highest(EditorView.theme({
-  '.cm-scroller': { fontFamily: 'var(--kol-font-family-sans)' },
-  '.cm-content': { fontFamily: 'var(--kol-font-family-mono)' },
-  '.cm-gutters': { fontVariantNumeric: 'tabular-nums' },
   '.cm-tooltip.cm-tooltip-autocomplete': {
     border: 0, color: 'var(--kol-surface-on-primary)', backgroundColor: 'var(--kol-menu-bg, var(--kol-surface-secondary))', boxShadow: 'var(--kol-menu-shadow, var(--kol-shadow-float))',
   },
@@ -56,5 +53,5 @@ export function DatabaseEditor({ value, onChange, onRun, tables = [], editorRef 
     editorRef.current = own.current
     return () => { editorRef.current = null }
   }, [editorRef])
-  return <CodeCell ref={own} value={value} onChange={onChange} onRun={onRun} minHeight="72px" className="max-h-[40vh] overflow-y-auto" />
+  return <CodeCell ref={own} value={value} onChange={onChange} onRun={onRun} size="sm" minHeight="72px" className="max-h-[40vh] overflow-y-auto" />
 }

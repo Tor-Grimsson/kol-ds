@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { EditorShell, LeftRail, RailPill, RailResize } from '@kolkrabbi/kol-component'
+import { ChassisEditor, LeftRail, RailPill, RailResize } from '@kolkrabbi/kol-component'
 import { DatabaseCanvas } from './DatabaseCanvas.jsx'
 import { databaseSections } from './databaseSections.jsx'
 import { useDatabase } from './useDatabase.js'
@@ -30,13 +30,13 @@ export function DatabaseScreen({ adapter, groups, suggested, storageKey, title =
     openQuery(run.sql)
   }, [run, openQuery])
   return (
-    <EditorShell docked left={collapsed ? null : (
+    <ChassisEditor docked left={collapsed ? null : (
       <RailResize token="kol-kolbox-rail-left" side="left">
         <LeftRail file={title} place={place} onCollapse={() => setCollapsed(true)} sections={databaseSections(db)} />
       </RailResize>
     )}>
       <div className={`h-full bg-surface-secondary ${collapsed ? 'pt-16' : ''}`}><DatabaseCanvas db={db} {...canvas} /></div>
       {collapsed && <RailPill name={title} onExpand={() => setCollapsed(false)} />}
-    </EditorShell>
+    </ChassisEditor>
   )
 }

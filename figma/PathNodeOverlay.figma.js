@@ -1,4 +1,4 @@
-// url=https://www.figma.com/design/pkH8n7uJB7rIZltD92GtFk/kol-ds-ui--library?node-id=51-47995
+// url=https://www.figma.com/design/pkH8n7uJB7rIZltD92GtFk/kol-ds-ui--library?node-id=740-24208
 // source=packages/component/src/organisms/PathNodeOverlay.jsx
 // component=PathNodeOverlay
 import figma from 'figma'

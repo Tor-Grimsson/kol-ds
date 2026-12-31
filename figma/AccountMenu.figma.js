@@ -8,9 +8,10 @@ import figma from 'figma'
 const instance = figma.selectedInstance
 const compact = instance.getEnum('compact', { "false": false, "true": true })
 const showName = instance.getEnum('showName', { "false": false, "true": true })
+const detail = instance.getEnum('detail', { "false": false, "true": true }) ? ` detail="${instance.getString('detail text')}"` : ''
 const name = instance.getString('name')
 export default {
-  example: figma.code`<AccountMenu name="${name}" initial={account.name[0]}${compact ? ' compact' : ''}${showName ? ' showName' : ''} items={items} />`,
+  example: figma.code`<AccountMenu name="${name}" initial={account.name[0]}${compact ? ' compact' : ''}${showName ? ' showName' : ''}${detail} items={items} />`,
   imports: ["import { AccountMenu } from \"@kolkrabbi/kol-component\""],
   id: 'AccountMenu',
 }

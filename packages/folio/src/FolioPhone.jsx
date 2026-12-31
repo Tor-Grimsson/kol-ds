@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { Button, Menu, MobileLargeTitle, Progress } from '@kolkrabbi/kol-component'
 import { IconLoader } from '@kolkrabbi/kol-icons'
-import { CatalogHome, HomeSections, PhoneChips, PhoneListRow, PhonePage, PhoneRow, PhoneScreen, PhoneSection, PhoneStrip, PhoneWindowRail } from '@kolkrabbi/kol-shell'
+import { ChassisHome, HomeSections, PhoneChips, PhoneListRow, PhonePage, PhoneRow, PhoneScreen, PhoneSection, PhoneStrip, PhoneWindowRail } from '@kolkrabbi/kol-shell'
 import { useReading } from './Browser.jsx'
 import { useShell } from './Shell.jsx'
 import { accountOf, addressOf, isListedShelf, listedPlaces, ownPlaces, phonePlaces } from './features.js'
@@ -85,12 +85,12 @@ export function BookRow({ book, title = book.title, sub, starred, onClick }) {
   )
 }
 
-/** FolioShelfPhone: a shelf, or what a search found, on mobile: CatalogHome's phone page with each book as its cover, its name and its date. */
+/** FolioShelfPhone: a shelf, or what a search found, on mobile: ChassisHome's phone page with each book as its cover, its name and its date. */
 export function FolioShelfPhone({ title, scope, field, controls, books, dateOf, empty, results }) {
   const navigate = useNavigate()
   const { starred } = useSettings()
   return (
-    <CatalogHome title={line(title)} scope={scope} lead={field} controls={results ? undefined : controls} list={() => results || (books.length
+    <ChassisHome title={line(title)} scope={scope} lead={field} controls={results ? undefined : controls} list={() => results || (books.length
       ? (
         <div className={LIST} data-home-list>
           {books.map((b) => (

@@ -1,15 +1,17 @@
 {
   "A4Canvas": {
-    "verdict": "no-drawing",
-    "reason": "Whole screens and frames of an app"
+    "verdict": "keep"
   },
   "A4Page": {
-    "verdict": "no-drawing",
-    "reason": "Whole screens and frames of an app"
+    "verdict": "keep"
   },
   "A4Pages": {
     "verdict": "no-drawing",
     "reason": "Whole screens and frames of an app"
+  },
+  "AboutButton": {
+    "verdict": "no-drawing",
+    "reason": "Not drawn yet, owed in figma-owed.md"
   },
   "Accordion": {
     "verdict": "keep"
@@ -44,8 +46,7 @@
     "reason": "Motion and layout only"
   },
   "AppClassic": {
-    "verdict": "no-drawing",
-    "reason": "Whole screens and frames of an app"
+    "verdict": "keep"
   },
   "AppHub": {
     "verdict": "no-drawing",
@@ -198,7 +199,7 @@
   },
   "CatalogHome": {
     "verdict": "no-drawing",
-    "reason": "Whole screens and frames of an app"
+    "reason": "The old name of ChassisHome"
   },
   "CatalogLibrary": {
     "verdict": "no-drawing",
@@ -223,7 +224,17 @@
   "ChartHead": {
     "verdict": "keep"
   },
+  "ChassisEditor": {
+    "verdict": "keep"
+  },
+  "ChassisHome": {
+    "verdict": "no-drawing",
+    "reason": "Whole screens and frames of an app"
+  },
   "Checkbox": {
+    "verdict": "keep"
+  },
+  "CmsCollection": {
     "verdict": "keep"
   },
   "CodeBlock": {
@@ -236,7 +247,8 @@
     "verdict": "keep"
   },
   "CollectionTable": {
-    "verdict": "keep"
+    "verdict": "no-drawing",
+    "reason": "The old name of CmsCollection"
   },
   "ColorInputRow": {
     "verdict": "keep"
@@ -251,27 +263,23 @@
     "verdict": "keep"
   },
   "ConstructionAnchor": {
-    "verdict": "no-drawing",
-    "reason": "Handles and marks on a canvas"
+    "verdict": "keep"
   },
   "ConstructionDimension": {
     "verdict": "keep"
   },
   "ConstructionForm": {
-    "verdict": "no-drawing",
-    "reason": "Handles and marks on a canvas"
+    "verdict": "keep"
   },
   "ConstructionFrameLine": {
-    "verdict": "no-drawing",
-    "reason": "Handles and marks on a canvas"
+    "verdict": "keep"
   },
   "ConstructionScale": {
     "verdict": "no-drawing",
     "reason": "Contexts, providers and pure logic"
   },
   "ConstructionUnitBlock": {
-    "verdict": "no-drawing",
-    "reason": "Handles and marks on a canvas"
+    "verdict": "keep"
   },
   "ContentCard": {
     "verdict": "keep"
@@ -314,8 +322,7 @@
     "verdict": "keep"
   },
   "CropOverlay": {
-    "verdict": "no-drawing",
-    "reason": "Handles and marks on a canvas"
+    "verdict": "keep"
   },
   "CursorOverlay": {
     "verdict": "no-drawing",
@@ -344,8 +351,7 @@
     "verdict": "keep"
   },
   "DashboardBar": {
-    "verdict": "no-drawing",
-    "reason": "Whole screens and frames of an app"
+    "verdict": "keep"
   },
   "DashboardGrid": {
     "verdict": "no-drawing",
@@ -403,8 +409,7 @@
     "reason": "Whole screens and frames of an app"
   },
   "DeckSections": {
-    "verdict": "no-drawing",
-    "reason": "One app's rail contents"
+    "verdict": "keep"
   },
   "DeltaBadge": {
     "verdict": "keep"
@@ -460,14 +465,14 @@
     "verdict": "no-drawing",
     "reason": "Whole screens and frames of an app"
   },
-  "DocsSearch": {
-    "verdict": "no-drawing",
-    "reason": "CommandOverlay is the drawing; this hands it a docs site's pages"
-  },
   "DocsRail": {
     "verdict": "keep",
     "reason": "his ruling 2026-12-25: the Docs set ships whole (27-docs-set.md)",
     "ruled": true
+  },
+  "DocsSearch": {
+    "verdict": "no-drawing",
+    "reason": "CommandOverlay is the drawing; this hands it a docs site's pages"
   },
   "DocsSearchField": {
     "verdict": "keep",
@@ -475,8 +480,7 @@
     "ruled": true
   },
   "DocsSite": {
-    "verdict": "no-drawing",
-    "reason": "Whole screens and frames of an app"
+    "verdict": "keep"
   },
   "DocsToc": {
     "verdict": "keep"
@@ -503,24 +507,23 @@
     "verdict": "keep"
   },
   "EditBar": {
-    "verdict": "no-drawing",
-    "reason": "One app's rail contents"
+    "verdict": "keep"
   },
   "EditorRightRail": {
     "verdict": "no-drawing",
-    "reason": "One app's rail contents"
+    "reason": "Existing parts with one app's content: it draws nothing of its own"
   },
   "EditorShell": {
     "verdict": "no-drawing",
-    "reason": "Whole screens and frames of an app"
+    "reason": "The old name of ChassisEditor"
   },
   "EffectBody": {
     "verdict": "no-drawing",
-    "reason": "One app's rail contents"
+    "reason": "Existing parts with one app's content: it draws nothing of its own"
   },
   "EffectChips": {
     "verdict": "no-drawing",
-    "reason": "One app's rail contents"
+    "reason": "Existing parts with one app's content: it draws nothing of its own"
   },
   "EffectScreen": {
     "verdict": "no-drawing",
@@ -528,14 +531,14 @@
   },
   "EffectSourceCard": {
     "verdict": "no-drawing",
-    "reason": "One app's rail contents"
+    "reason": "Existing parts with one app's content: it draws nothing of its own"
   },
   "EmptyState": {
     "verdict": "keep"
   },
   "EndPointSelect": {
     "verdict": "no-drawing",
-    "reason": "One app's rail contents"
+    "reason": "Existing parts with one app's content: it draws nothing of its own"
   },
   "EntryScreen": {
     "verdict": "no-drawing",
@@ -543,11 +546,11 @@
   },
   "EnvelopeGenerator": {
     "verdict": "no-drawing",
-    "reason": "Module bodies and the rack"
+    "reason": "The rack's modules: shown on the Modular page, not drawn one by one"
   },
   "EnvelopeModeToggle": {
     "verdict": "no-drawing",
-    "reason": "Module bodies and the rack"
+    "reason": "The rack's modules: shown on the Modular page, not drawn one by one"
   },
   "Eyedropper": {
     "verdict": "keep"
@@ -564,6 +567,10 @@
   },
   "FieldPair": {
     "verdict": "keep"
+  },
+  "FieldRange": {
+    "verdict": "no-drawing",
+    "reason": "Not drawn yet, owed in figma-owed.md"
   },
   "FieldSeparator": {
     "verdict": "keep",
@@ -583,9 +590,13 @@
     "verdict": "keep"
   },
   "FileTable": {
-    "verdict": "keep"
+    "verdict": "no-drawing",
+    "reason": "The old name of FilesList"
   },
   "Files": {
+    "verdict": "keep"
+  },
+  "FilesList": {
     "verdict": "keep"
   },
   "FilledTriggers": {
@@ -610,8 +621,7 @@
     "reason": "Draws nothing: the hit bands a floating frame resizes from"
   },
   "FloatingGrip": {
-    "verdict": "no-drawing",
-    "reason": "Handles and marks on a canvas"
+    "verdict": "keep"
   },
   "FolderCard": {
     "verdict": "keep"
@@ -625,15 +635,14 @@
   },
   "FontBar": {
     "verdict": "no-drawing",
-    "reason": "One app's rail contents"
+    "reason": "Existing parts with one app's content: it draws nothing of its own"
   },
   "FontWindow": {
     "verdict": "no-drawing",
-    "reason": "Editor windows, modals and popovers"
+    "reason": "Existing parts with one app's content: it draws nothing of its own"
   },
   "FpsChip": {
-    "verdict": "no-drawing",
-    "reason": "Handles and marks on a canvas"
+    "verdict": "keep"
   },
   "FullscreenOverlay": {
     "verdict": "keep"
@@ -645,12 +654,10 @@
     "verdict": "keep"
   },
   "GlyphArt": {
-    "verdict": "no-drawing",
-    "reason": "Handles and marks on a canvas"
+    "verdict": "keep"
   },
   "GlyphCell": {
-    "verdict": "no-drawing",
-    "reason": "Handles and marks on a canvas"
+    "verdict": "keep"
   },
   "GlyphMetrics": {
     "verdict": "keep"
@@ -665,7 +672,7 @@
   },
   "GrowthLineStage": {
     "verdict": "no-drawing",
-    "reason": "One app's rail contents"
+    "reason": "The old name of LoaderGrowth"
   },
   "HeadingLink": {
     "verdict": "no-drawing",
@@ -682,12 +689,10 @@
     "reason": "Whole screens and frames of an app"
   },
   "HomeRail": {
-    "verdict": "no-drawing",
-    "reason": "One app's rail contents"
+    "verdict": "keep"
   },
   "HomeSections": {
-    "verdict": "no-drawing",
-    "reason": "Whole screens and frames of an app"
+    "verdict": "keep"
   },
   "HubDev": {
     "verdict": "no-drawing",
@@ -710,8 +715,7 @@
     "verdict": "keep"
   },
   "IconPlate": {
-    "verdict": "no-drawing",
-    "reason": "Handles and marks on a canvas"
+    "verdict": "keep"
   },
   "Image": {
     "verdict": "keep"
@@ -756,8 +760,7 @@
     "reason": "The terminal"
   },
   "KeylineGuide": {
-    "verdict": "no-drawing",
-    "reason": "Handles and marks on a canvas"
+    "verdict": "keep"
   },
   "KindPreview": {
     "verdict": "no-drawing",
@@ -765,7 +768,7 @@
   },
   "KineticPanel": {
     "verdict": "no-drawing",
-    "reason": "One app's rail contents"
+    "reason": "Existing parts with one app's content: it draws nothing of its own"
   },
   "KnobCv": {
     "verdict": "keep"
@@ -795,8 +798,7 @@
     "verdict": "keep"
   },
   "LeftRail": {
-    "verdict": "no-drawing",
-    "reason": "One app's rail contents"
+    "verdict": "keep"
   },
   "Legend": {
     "verdict": "keep"
@@ -806,10 +808,17 @@
   },
   "LineSwellSettings": {
     "verdict": "no-drawing",
-    "reason": "One app's rail contents"
+    "reason": "Existing parts with one app's content: it draws nothing of its own"
+  },
+  "LineageChart": {
+    "verdict": "keep"
   },
   "LinkPreview": {
     "verdict": "keep"
+  },
+  "LoaderGrowth": {
+    "verdict": "no-drawing",
+    "reason": "The app loader's effect: a canvas that kol-growth paints, nothing to draw"
   },
   "MarkdownBody": {
     "verdict": "keep"
@@ -824,7 +833,7 @@
   },
   "MediaInspector": {
     "verdict": "no-drawing",
-    "reason": "Editor windows, modals and popovers"
+    "reason": "Existing parts with one app's content: it draws nothing of its own"
   },
   "MediaLibrary": {
     "verdict": "keep"
@@ -835,7 +844,7 @@
   },
   "MediaPicker": {
     "verdict": "no-drawing",
-    "reason": "Editor windows, modals and popovers"
+    "reason": "Existing parts with one app's content: it draws nothing of its own"
   },
   "MediaPlayer": {
     "verdict": "keep"
@@ -892,23 +901,19 @@
     "reason": "The terminal"
   },
   "MobileBrowse": {
-    "verdict": "no-drawing",
-    "reason": "Whole screens and frames of an app"
+    "verdict": "keep"
   },
   "MobileFileList": {
-    "verdict": "no-drawing",
-    "reason": "Whole screens and frames of an app"
+    "verdict": "keep"
   },
   "MobileFileRow": {
     "verdict": "keep"
   },
   "MobileFiles": {
-    "verdict": "no-drawing",
-    "reason": "Whole screens and frames of an app"
+    "verdict": "keep"
   },
   "MobileHome": {
-    "verdict": "no-drawing",
-    "reason": "Whole screens and frames of an app"
+    "verdict": "keep"
   },
   "MobileLargeTitle": {
     "verdict": "keep"
@@ -921,8 +926,7 @@
     "verdict": "keep"
   },
   "MobilePlaces": {
-    "verdict": "no-drawing",
-    "reason": "Whole screens and frames of an app"
+    "verdict": "keep"
   },
   "MobileScreen": {
     "verdict": "no-drawing",
@@ -936,8 +940,7 @@
     "reason": "Whole screens and frames of an app"
   },
   "MobileStart": {
-    "verdict": "no-drawing",
-    "reason": "Whole screens and frames of an app"
+    "verdict": "keep"
   },
   "MobileThumbnail": {
     "verdict": "keep"
@@ -946,16 +949,14 @@
     "verdict": "keep"
   },
   "MobileTools": {
-    "verdict": "no-drawing",
-    "reason": "Whole screens and frames of an app"
+    "verdict": "keep"
   },
   "MobileWork": {
-    "verdict": "no-drawing",
-    "reason": "Whole screens and frames of an app"
+    "verdict": "keep"
   },
   "ModalColorModes": {
     "verdict": "no-drawing",
-    "reason": "Editor windows, modals and popovers"
+    "reason": "Existing parts with one app's content: it draws nothing of its own"
   },
   "ModalDialog": {
     "verdict": "keep"
@@ -969,7 +970,7 @@
   },
   "ModalRollScopes": {
     "verdict": "no-drawing",
-    "reason": "Editor windows, modals and popovers"
+    "reason": "Existing parts with one app's content: it draws nothing of its own"
   },
   "ModalShell": {
     "verdict": "keep"
@@ -980,255 +981,255 @@
   },
   "ModuleAttenuator": {
     "verdict": "no-drawing",
-    "reason": "Module bodies and the rack"
+    "reason": "The rack's modules: shown on the Modular page, not drawn one by one"
   },
   "ModuleBody": {
     "verdict": "no-drawing",
-    "reason": "Module bodies and the rack"
+    "reason": "The rack's modules: shown on the Modular page, not drawn one by one"
   },
   "ModuleClock": {
     "verdict": "no-drawing",
-    "reason": "Module bodies and the rack"
+    "reason": "The rack's modules: shown on the Modular page, not drawn one by one"
   },
   "ModuleClockDivider": {
     "verdict": "no-drawing",
-    "reason": "Module bodies and the rack"
+    "reason": "The rack's modules: shown on the Modular page, not drawn one by one"
   },
   "ModuleColorizer": {
     "verdict": "no-drawing",
-    "reason": "Module bodies and the rack"
+    "reason": "The rack's modules: shown on the Modular page, not drawn one by one"
   },
   "ModuleComparator": {
     "verdict": "no-drawing",
-    "reason": "Module bodies and the rack"
+    "reason": "The rack's modules: shown on the Modular page, not drawn one by one"
   },
   "ModuleConsole": {
     "verdict": "no-drawing",
-    "reason": "Module bodies and the rack"
+    "reason": "The rack's modules: shown on the Modular page, not drawn one by one"
   },
   "ModuleConstant": {
     "verdict": "no-drawing",
-    "reason": "Module bodies and the rack"
+    "reason": "The rack's modules: shown on the Modular page, not drawn one by one"
   },
   "ModuleControls": {
     "verdict": "no-drawing",
-    "reason": "Module bodies and the rack"
+    "reason": "The rack's modules: shown on the Modular page, not drawn one by one"
   },
   "ModuleDelay": {
     "verdict": "no-drawing",
-    "reason": "Module bodies and the rack"
+    "reason": "The rack's modules: shown on the Modular page, not drawn one by one"
   },
   "ModuleDither": {
     "verdict": "no-drawing",
-    "reason": "Module bodies and the rack"
+    "reason": "The rack's modules: shown on the Modular page, not drawn one by one"
   },
   "ModuleEnvelope": {
     "verdict": "no-drawing",
-    "reason": "Module bodies and the rack"
+    "reason": "The rack's modules: shown on the Modular page, not drawn one by one"
   },
   "ModuleExpression": {
     "verdict": "no-drawing",
-    "reason": "Module bodies and the rack"
+    "reason": "The rack's modules: shown on the Modular page, not drawn one by one"
   },
   "ModuleFilter": {
     "verdict": "no-drawing",
-    "reason": "Module bodies and the rack"
+    "reason": "The rack's modules: shown on the Modular page, not drawn one by one"
   },
   "ModuleFrame": {
     "verdict": "no-drawing",
-    "reason": "Module bodies and the rack"
+    "reason": "The rack's modules: shown on the Modular page, not drawn one by one"
   },
   "ModuleGenHifi": {
     "verdict": "no-drawing",
-    "reason": "Module bodies and the rack"
+    "reason": "The rack's modules: shown on the Modular page, not drawn one by one"
   },
   "ModuleGenLofi": {
     "verdict": "no-drawing",
-    "reason": "Module bodies and the rack"
+    "reason": "The rack's modules: shown on the Modular page, not drawn one by one"
   },
   "ModuleJacks": {
     "verdict": "no-drawing",
-    "reason": "Module bodies and the rack"
+    "reason": "The rack's modules: shown on the Modular page, not drawn one by one"
   },
   "ModuleJoystick": {
     "verdict": "no-drawing",
-    "reason": "Module bodies and the rack"
+    "reason": "The rack's modules: shown on the Modular page, not drawn one by one"
   },
   "ModuleKaleidoscope": {
     "verdict": "no-drawing",
-    "reason": "Module bodies and the rack"
+    "reason": "The rack's modules: shown on the Modular page, not drawn one by one"
   },
   "ModuleLFO": {
     "verdict": "no-drawing",
-    "reason": "Module bodies and the rack"
+    "reason": "The rack's modules: shown on the Modular page, not drawn one by one"
   },
   "ModuleLayout": {
     "verdict": "no-drawing",
-    "reason": "Module bodies and the rack"
+    "reason": "The rack's modules: shown on the Modular page, not drawn one by one"
   },
   "ModuleLife": {
     "verdict": "no-drawing",
-    "reason": "Module bodies and the rack"
+    "reason": "The rack's modules: shown on the Modular page, not drawn one by one"
   },
   "ModuleLogic": {
     "verdict": "no-drawing",
-    "reason": "Module bodies and the rack"
+    "reason": "The rack's modules: shown on the Modular page, not drawn one by one"
   },
   "ModuleMagneto": {
     "verdict": "no-drawing",
-    "reason": "Module bodies and the rack"
+    "reason": "The rack's modules: shown on the Modular page, not drawn one by one"
   },
   "ModuleMaths": {
     "verdict": "no-drawing",
-    "reason": "Module bodies and the rack"
+    "reason": "The rack's modules: shown on the Modular page, not drawn one by one"
   },
   "ModuleMixer": {
     "verdict": "no-drawing",
-    "reason": "Module bodies and the rack"
+    "reason": "The rack's modules: shown on the Modular page, not drawn one by one"
   },
   "ModuleModulatorGen": {
     "verdict": "no-drawing",
-    "reason": "Module bodies and the rack"
+    "reason": "The rack's modules: shown on the Modular page, not drawn one by one"
   },
   "ModuleMonitor": {
     "verdict": "no-drawing",
-    "reason": "Module bodies and the rack"
+    "reason": "The rack's modules: shown on the Modular page, not drawn one by one"
   },
   "ModuleMult": {
     "verdict": "no-drawing",
-    "reason": "Module bodies and the rack"
+    "reason": "The rack's modules: shown on the Modular page, not drawn one by one"
   },
   "ModuleNoise": {
     "verdict": "no-drawing",
-    "reason": "Module bodies and the rack"
+    "reason": "The rack's modules: shown on the Modular page, not drawn one by one"
   },
   "ModuleOscilloscope": {
     "verdict": "no-drawing",
-    "reason": "Module bodies and the rack"
+    "reason": "The rack's modules: shown on the Modular page, not drawn one by one"
   },
   "ModuleOutput": {
     "verdict": "no-drawing",
-    "reason": "Module bodies and the rack"
+    "reason": "The rack's modules: shown on the Modular page, not drawn one by one"
   },
   "ModulePatch": {
     "verdict": "no-drawing",
-    "reason": "Module bodies and the rack"
+    "reason": "The rack's modules: shown on the Modular page, not drawn one by one"
   },
   "ModulePen": {
     "verdict": "no-drawing",
-    "reason": "Module bodies and the rack"
+    "reason": "The rack's modules: shown on the Modular page, not drawn one by one"
   },
   "ModulePerf": {
     "verdict": "no-drawing",
-    "reason": "Module bodies and the rack"
+    "reason": "The rack's modules: shown on the Modular page, not drawn one by one"
   },
   "ModulePower": {
     "verdict": "no-drawing",
-    "reason": "Module bodies and the rack"
+    "reason": "The rack's modules: shown on the Modular page, not drawn one by one"
   },
   "ModuleQuadVCA": {
     "verdict": "no-drawing",
-    "reason": "Module bodies and the rack"
+    "reason": "The rack's modules: shown on the Modular page, not drawn one by one"
   },
   "ModuleQuantizer": {
     "verdict": "no-drawing",
-    "reason": "Module bodies and the rack"
+    "reason": "The rack's modules: shown on the Modular page, not drawn one by one"
   },
   "ModuleRGBOscillator": {
     "verdict": "no-drawing",
-    "reason": "Module bodies and the rack"
+    "reason": "The rack's modules: shown on the Modular page, not drawn one by one"
   },
   "ModuleRadialGen": {
     "verdict": "no-drawing",
-    "reason": "Module bodies and the rack"
+    "reason": "The rack's modules: shown on the Modular page, not drawn one by one"
   },
   "ModuleRaster": {
     "verdict": "no-drawing",
-    "reason": "Module bodies and the rack"
+    "reason": "The rack's modules: shown on the Modular page, not drawn one by one"
   },
   "ModuleRecorder": {
     "verdict": "no-drawing",
-    "reason": "Module bodies and the rack"
+    "reason": "The rack's modules: shown on the Modular page, not drawn one by one"
   },
   "ModuleReverb": {
     "verdict": "no-drawing",
-    "reason": "Module bodies and the rack"
+    "reason": "The rack's modules: shown on the Modular page, not drawn one by one"
   },
   "ModuleRingMod": {
     "verdict": "no-drawing",
-    "reason": "Module bodies and the rack"
+    "reason": "The rack's modules: shown on the Modular page, not drawn one by one"
   },
   "ModuleRow": {
     "verdict": "no-drawing",
-    "reason": "Module bodies and the rack"
+    "reason": "The rack's modules: shown on the Modular page, not drawn one by one"
   },
   "ModuleRuttEtra": {
     "verdict": "no-drawing",
-    "reason": "Module bodies and the rack"
+    "reason": "The rack's modules: shown on the Modular page, not drawn one by one"
   },
   "ModuleS2V": {
     "verdict": "no-drawing",
-    "reason": "Module bodies and the rack"
+    "reason": "The rack's modules: shown on the Modular page, not drawn one by one"
   },
   "ModuleSMX3": {
     "verdict": "no-drawing",
-    "reason": "Module bodies and the rack"
+    "reason": "The rack's modules: shown on the Modular page, not drawn one by one"
   },
   "ModuleSVG": {
     "verdict": "no-drawing",
-    "reason": "Module bodies and the rack"
+    "reason": "The rack's modules: shown on the Modular page, not drawn one by one"
   },
   "ModuleSampleHold": {
     "verdict": "no-drawing",
-    "reason": "Module bodies and the rack"
+    "reason": "The rack's modules: shown on the Modular page, not drawn one by one"
   },
   "ModuleSequencer": {
     "verdict": "no-drawing",
-    "reason": "Module bodies and the rack"
+    "reason": "The rack's modules: shown on the Modular page, not drawn one by one"
   },
   "ModuleSlitEcho": {
     "verdict": "no-drawing",
-    "reason": "Module bodies and the rack"
+    "reason": "The rack's modules: shown on the Modular page, not drawn one by one"
   },
   "ModuleSwitch": {
     "verdict": "no-drawing",
-    "reason": "Module bodies and the rack"
+    "reason": "The rack's modules: shown on the Modular page, not drawn one by one"
   },
   "ModuleTransform": {
     "verdict": "no-drawing",
-    "reason": "Module bodies and the rack"
+    "reason": "The rack's modules: shown on the Modular page, not drawn one by one"
   },
   "ModuleUnit": {
     "verdict": "no-drawing",
-    "reason": "Module bodies and the rack"
+    "reason": "The rack's modules: shown on the Modular page, not drawn one by one"
   },
   "ModuleV2S": {
     "verdict": "no-drawing",
-    "reason": "Module bodies and the rack"
+    "reason": "The rack's modules: shown on the Modular page, not drawn one by one"
   },
   "ModuleVCA": {
     "verdict": "no-drawing",
-    "reason": "Module bodies and the rack"
+    "reason": "The rack's modules: shown on the Modular page, not drawn one by one"
   },
   "ModuleWaveform": {
     "verdict": "no-drawing",
-    "reason": "Module bodies and the rack"
+    "reason": "The rack's modules: shown on the Modular page, not drawn one by one"
   },
   "ModuleWaveshaper": {
     "verdict": "no-drawing",
-    "reason": "Module bodies and the rack"
+    "reason": "The rack's modules: shown on the Modular page, not drawn one by one"
   },
   "ModuleWindow": {
     "verdict": "no-drawing",
-    "reason": "Module bodies and the rack"
+    "reason": "The rack's modules: shown on the Modular page, not drawn one by one"
   },
   "ModuleWireframe": {
     "verdict": "no-drawing",
-    "reason": "Module bodies and the rack"
+    "reason": "The rack's modules: shown on the Modular page, not drawn one by one"
   },
   "MotionWindow": {
     "verdict": "no-drawing",
-    "reason": "Editor windows, modals and popovers"
+    "reason": "WindowFrame filled for the motion loop: existing parts, and a canvas the app paints"
   },
   "NavGroup": {
     "verdict": "keep"
@@ -1250,42 +1251,48 @@
   "ObjectControlGradient": {
     "verdict": "keep"
   },
+  "OffOn": {
+    "verdict": "no-drawing",
+    "reason": "Not drawn yet, owed in figma-owed.md"
+  },
   "OptionRow": {
     "verdict": "keep"
   },
   "OriginPicker": {
     "verdict": "keep"
   },
-  "OutputFrame": {
+  "Output": {
     "verdict": "keep"
   },
-  "OverlayCropChip": {
+  "OutputFrame": {
     "verdict": "no-drawing",
-    "reason": "Handles and marks on a canvas"
+    "reason": "The old name of a floating Output"
+  },
+  "OverlayCropChip": {
+    "verdict": "keep"
   },
   "OverlayGlassPanel": {
     "verdict": "no-drawing",
     "reason": "Motion and layout only"
   },
   "OverlayKineticElement": {
-    "verdict": "no-drawing",
-    "reason": "Handles and marks on a canvas"
+    "verdict": "keep"
   },
   "OverlayLetterTool": {
-    "verdict": "no-drawing",
-    "reason": "Handles and marks on a canvas"
+    "verdict": "keep"
   },
   "OverlayLineSwell": {
+    "verdict": "keep"
+  },
+  "OverlayMark": {
     "verdict": "no-drawing",
-    "reason": "Handles and marks on a canvas"
+    "reason": "A mark on the canvas, drawn inside the overlays"
   },
   "OverlayShapeHandles": {
-    "verdict": "no-drawing",
-    "reason": "Handles and marks on a canvas"
+    "verdict": "keep"
   },
   "OverlaySoftforms": {
-    "verdict": "no-drawing",
-    "reason": "Handles and marks on a canvas"
+    "verdict": "keep"
   },
   "PageBleed": {
     "verdict": "no-drawing",
@@ -1322,14 +1329,14 @@
   },
   "ParamSheet": {
     "verdict": "no-drawing",
-    "reason": "Module bodies and the rack"
+    "reason": "The rack's modules: shown on the Modular page, not drawn one by one"
   },
   "PatchCableOverlay": {
     "verdict": "keep"
   },
   "PatchTable": {
     "verdict": "no-drawing",
-    "reason": "One app's rail contents, as RailRack; proposed 2026-12-26, for his review"
+    "reason": "Existing parts with one app's content: it draws nothing of its own"
   },
   "PathNodeOverlay": {
     "verdict": "keep"
@@ -1445,22 +1452,21 @@
   },
   "PopoverEffect": {
     "verdict": "no-drawing",
-    "reason": "Editor windows, modals and popovers"
+    "reason": "Existing parts with one app's content: it draws nothing of its own"
   },
   "PopoverLayer": {
-    "verdict": "no-drawing",
-    "reason": "Contexts, providers and pure logic"
+    "verdict": "keep"
   },
   "PopoverPanel": {
     "verdict": "keep"
   },
   "PopoverStyles": {
     "verdict": "no-drawing",
-    "reason": "Editor windows, modals and popovers"
+    "reason": "Existing parts with one app's content: it draws nothing of its own"
   },
   "PopoverTypeSettings": {
     "verdict": "no-drawing",
-    "reason": "Editor windows, modals and popovers"
+    "reason": "Existing parts with one app's content: it draws nothing of its own"
   },
   "PresentChrome": {
     "verdict": "no-drawing",
@@ -1479,9 +1485,6 @@
   "ProportionBar": {
     "verdict": "keep"
   },
-  "ProsePreview": {
-    "verdict": "keep"
-  },
   "Questionnaire": {
     "verdict": "keep"
   },
@@ -1490,19 +1493,22 @@
   },
   "RackCase": {
     "verdict": "no-drawing",
-    "reason": "Module bodies and the rack"
+    "reason": "The rack's modules: shown on the Modular page, not drawn one by one"
   },
   "RackRow": {
     "verdict": "no-drawing",
-    "reason": "Module bodies and the rack"
+    "reason": "The rack's modules: shown on the Modular page, not drawn one by one"
   },
   "RackSlot": {
     "verdict": "no-drawing",
-    "reason": "Module bodies and the rack"
+    "reason": "The rack's modules: shown on the Modular page, not drawn one by one"
   },
   "RackSlotArrows": {
     "verdict": "no-drawing",
-    "reason": "Module bodies and the rack"
+    "reason": "The rack's modules: shown on the Modular page, not drawn one by one"
+  },
+  "RadialBars": {
+    "verdict": "keep"
   },
   "RadioGroup": {
     "verdict": "keep"
@@ -1511,147 +1517,138 @@
     "verdict": "keep"
   },
   "RailAct": {
-    "verdict": "no-drawing",
-    "reason": "One app's rail contents"
+    "verdict": "keep"
   },
   "RailAlignment": {
-    "verdict": "no-drawing",
-    "reason": "One app's rail contents"
+    "verdict": "keep"
   },
   "RailAppearance": {
-    "verdict": "no-drawing",
-    "reason": "One app's rail contents"
+    "verdict": "keep"
   },
   "RailCameraPoses": {
     "verdict": "no-drawing",
-    "reason": "One app's rail contents"
+    "reason": "Existing parts with one app's content: it draws nothing of its own"
   },
   "RailDim": {
     "verdict": "no-drawing",
-    "reason": "One app's rail contents"
+    "reason": "Existing parts with one app's content: it draws nothing of its own"
   },
   "RailEffectRow": {
     "verdict": "no-drawing",
-    "reason": "One app's rail contents"
+    "reason": "Existing parts with one app's content: it draws nothing of its own"
   },
   "RailFieldButton": {
     "verdict": "keep"
   },
   "RailFile": {
     "verdict": "no-drawing",
-    "reason": "One app's rail contents"
+    "reason": "Existing parts with one app's content: it draws nothing of its own"
   },
   "RailFileDetails": {
     "verdict": "no-drawing",
-    "reason": "One app's rail contents"
+    "reason": "Existing parts with one app's content: it draws nothing of its own"
   },
   "RailFileImages": {
     "verdict": "no-drawing",
-    "reason": "One app's rail contents"
+    "reason": "Existing parts with one app's content: it draws nothing of its own"
   },
   "RailFileInfo": {
     "verdict": "no-drawing",
-    "reason": "One app's rail contents"
+    "reason": "Existing parts with one app's content: it draws nothing of its own"
   },
   "RailFind": {
     "verdict": "no-drawing",
-    "reason": "One app's rail contents"
+    "reason": "Existing parts with one app's content: it draws nothing of its own"
   },
   "RailFoot": {
     "verdict": "no-drawing",
-    "reason": "One app's rail contents"
+    "reason": "Existing parts with one app's content: it draws nothing of its own"
   },
   "RailForms": {
     "verdict": "no-drawing",
-    "reason": "One app's rail contents"
+    "reason": "Existing parts with one app's content: it draws nothing of its own"
   },
   "RailGrip": {
-    "verdict": "no-drawing",
-    "reason": "The terminal"
+    "verdict": "keep"
   },
   "RailHeadSplit": {
     "verdict": "no-drawing",
-    "reason": "One app's rail contents"
+    "reason": "Existing parts with one app's content: it draws nothing of its own"
   },
   "RailHeader": {
     "verdict": "keep"
   },
   "RailHeaderActions": {
     "verdict": "no-drawing",
-    "reason": "One app's rail contents"
+    "reason": "Existing parts with one app's content: it draws nothing of its own"
   },
   "RailHint": {
     "verdict": "keep"
   },
   "RailLayout": {
-    "verdict": "no-drawing",
-    "reason": "Whole screens and frames of an app"
+    "verdict": "keep"
   },
   "RailModules": {
     "verdict": "no-drawing",
-    "reason": "One app's rail contents"
+    "reason": "Existing parts with one app's content: it draws nothing of its own"
   },
   "RailModulesCase": {
     "verdict": "no-drawing",
-    "reason": "One app's rail contents"
+    "reason": "Existing parts with one app's content: it draws nothing of its own"
   },
   "RailModulesParked": {
     "verdict": "no-drawing",
-    "reason": "One app's rail contents"
+    "reason": "Existing parts with one app's content: it draws nothing of its own"
   },
   "RailNav": {
     "verdict": "keep"
   },
   "RailPaintField": {
     "verdict": "no-drawing",
-    "reason": "One app's rail contents"
+    "reason": "Existing parts with one app's content: it draws nothing of its own"
   },
   "RailPill": {
     "verdict": "no-drawing",
-    "reason": "One app's rail contents"
+    "reason": "Existing parts with one app's content: it draws nothing of its own"
   },
   "RailPillRight": {
     "verdict": "no-drawing",
-    "reason": "One app's rail contents"
+    "reason": "Existing parts with one app's content: it draws nothing of its own"
   },
   "RailPosition": {
-    "verdict": "no-drawing",
-    "reason": "One app's rail contents"
+    "verdict": "keep"
   },
   "RailRack": {
     "verdict": "no-drawing",
-    "reason": "One app's rail contents"
+    "reason": "Existing parts with one app's content: it draws nothing of its own"
   },
   "RailRackPresets": {
     "verdict": "no-drawing",
-    "reason": "One app's rail contents"
+    "reason": "Existing parts with one app's content: it draws nothing of its own"
   },
   "RailRackView": {
     "verdict": "no-drawing",
-    "reason": "One app's rail contents"
+    "reason": "Existing parts with one app's content: it draws nothing of its own"
   },
   "RailRandomiser": {
     "verdict": "no-drawing",
-    "reason": "One app's rail contents"
+    "reason": "Existing parts with one app's content: it draws nothing of its own"
   },
   "RailRecipe": {
     "verdict": "no-drawing",
-    "reason": "One app's rail contents"
+    "reason": "Existing parts with one app's content: it draws nothing of its own"
   },
   "RailResize": {
-    "verdict": "no-drawing",
-    "reason": "Motion and layout only"
+    "verdict": "keep"
   },
   "RailResizeSplit": {
-    "verdict": "no-drawing",
-    "reason": "Motion and layout only"
+    "verdict": "keep"
   },
   "RailSchema": {
     "verdict": "keep"
   },
   "RailSizeRow": {
-    "verdict": "no-drawing",
-    "reason": "One app's rail contents"
+    "verdict": "keep"
   },
   "RailSlotProvider": {
     "verdict": "no-drawing",
@@ -1659,19 +1656,18 @@
   },
   "RailStrokeLine": {
     "verdict": "no-drawing",
-    "reason": "One app's rail contents"
+    "reason": "Existing parts with one app's content: it draws nothing of its own"
   },
   "RailSwitcher": {
-    "verdict": "no-drawing",
-    "reason": "One app's rail contents"
+    "verdict": "keep"
   },
   "RailTop": {
     "verdict": "no-drawing",
-    "reason": "One app's rail contents"
+    "reason": "Existing parts with one app's content: it draws nothing of its own"
   },
   "RailTweaks": {
     "verdict": "no-drawing",
-    "reason": "One app's rail contents"
+    "reason": "Existing parts with one app's content: it draws nothing of its own"
   },
   "RankedList": {
     "verdict": "keep"
@@ -1695,14 +1691,18 @@
   },
   "RightRail": {
     "verdict": "no-drawing",
-    "reason": "One app's rail contents"
+    "reason": "Existing parts with one app's content: it draws nothing of its own"
   },
   "RightRailTop": {
     "verdict": "no-drawing",
-    "reason": "One app's rail contents"
+    "reason": "Existing parts with one app's content: it draws nothing of its own"
   },
   "RockerSwitch": {
     "verdict": "keep"
+  },
+  "RollScopes": {
+    "verdict": "no-drawing",
+    "reason": "Not drawn yet, owed in figma-owed.md"
   },
   "RouteLoader": {
     "verdict": "no-drawing",
@@ -1738,14 +1738,11 @@
   },
   "Scrubber": {
     "verdict": "no-drawing",
-    "reason": "Module bodies and the rack"
+    "reason": "The rack's modules: shown on the Modular page, not drawn one by one"
   },
   "SearchPage": {
     "verdict": "no-drawing",
     "reason": "Whole screens and frames of an app"
-  },
-  "SectionCardItem": {
-    "verdict": "keep"
   },
   "SectionHero": {
     "verdict": "keep"
@@ -1763,8 +1760,7 @@
     "verdict": "keep"
   },
   "SelectionOverlay": {
-    "verdict": "no-drawing",
-    "reason": "Handles and marks on a canvas"
+    "verdict": "keep"
   },
   "SettingsAccount": {
     "verdict": "no-drawing",
@@ -1842,11 +1838,11 @@
   },
   "SignalReference": {
     "verdict": "no-drawing",
-    "reason": "Module bodies and the rack"
+    "reason": "The rack's modules: shown on the Modular page, not drawn one by one"
   },
   "SignalScope": {
     "verdict": "no-drawing",
-    "reason": "Module bodies and the rack"
+    "reason": "The rack's modules: shown on the Modular page, not drawn one by one"
   },
   "SiteHero": {
     "verdict": "keep"
@@ -1896,7 +1892,7 @@
   },
   "StackCards": {
     "verdict": "no-drawing",
-    "reason": "One app's rail contents"
+    "reason": "Existing parts with one app's content: it draws nothing of its own"
   },
   "StatTiles": {
     "verdict": "keep"
@@ -1912,7 +1908,7 @@
   },
   "StepPicker": {
     "verdict": "no-drawing",
-    "reason": "Editor windows, modals and popovers"
+    "reason": "Existing parts with one app's content: it draws nothing of its own"
   },
   "Stepper": {
     "verdict": "keep"
@@ -1954,8 +1950,7 @@
     "verdict": "keep"
   },
   "SwitcherTools": {
-    "verdict": "no-drawing",
-    "reason": "One app's rail contents"
+    "verdict": "keep"
   },
   "Table": {
     "verdict": "keep"
@@ -2001,7 +1996,7 @@
   },
   "TemplateWindow": {
     "verdict": "no-drawing",
-    "reason": "Editor windows, modals and popovers"
+    "reason": "Existing parts with one app's content: it draws nothing of its own"
   },
   "TerminalEditor": {
     "verdict": "no-drawing",
@@ -2012,12 +2007,10 @@
     "reason": "The terminal"
   },
   "TerminalRail": {
-    "verdict": "no-drawing",
-    "reason": "The terminal"
+    "verdict": "keep"
   },
   "TerminalWindow": {
-    "verdict": "no-drawing",
-    "reason": "The terminal"
+    "verdict": "keep"
   },
   "Text": {
     "verdict": "keep"
@@ -2092,16 +2085,13 @@
     "reason": "The terminal"
   },
   "TypeInfoLetter": {
-    "verdict": "no-drawing",
-    "reason": "One app's rail contents"
+    "verdict": "keep"
   },
   "TypeInfoSelection": {
-    "verdict": "no-drawing",
-    "reason": "One app's rail contents"
+    "verdict": "keep"
   },
   "TypeScreenChrome": {
-    "verdict": "no-drawing",
-    "reason": "Whole screens and frames of an app"
+    "verdict": "keep"
   },
   "TypeTester": {
     "verdict": "keep"
@@ -2118,9 +2108,6 @@
   "WalkthroughPanel": {
     "verdict": "keep"
   },
-  "WebsiteFooter": {
-    "verdict": "keep"
-  },
   "WebsiteLayout": {
     "verdict": "keep"
   },
@@ -2128,80 +2115,76 @@
     "verdict": "keep"
   },
   "WheelTriangle": {
-    "verdict": "no-drawing",
-    "reason": "Handles and marks on a canvas"
+    "verdict": "keep"
   },
   "WindowAssets": {
     "verdict": "no-drawing",
-    "reason": "Editor windows, modals and popovers"
+    "reason": "Existing parts with one app's content: it draws nothing of its own"
   },
   "WindowBaking": {
     "verdict": "no-drawing",
-    "reason": "Editor windows, modals and popovers"
+    "reason": "Existing parts with one app's content: it draws nothing of its own"
   },
   "WindowBatchExport": {
     "verdict": "no-drawing",
-    "reason": "Editor windows, modals and popovers"
+    "reason": "Existing parts with one app's content: it draws nothing of its own"
   },
   "WindowColor": {
     "verdict": "no-drawing",
-    "reason": "Editor windows, modals and popovers"
+    "reason": "Existing parts with one app's content: it draws nothing of its own"
   },
   "WindowColorModes": {
     "verdict": "no-drawing",
-    "reason": "Editor windows, modals and popovers"
+    "reason": "Existing parts with one app's content: it draws nothing of its own"
   },
   "WindowExport": {
-    "verdict": "no-drawing",
-    "reason": "Editor windows, modals and popovers"
+    "verdict": "keep"
   },
   "WindowExportFrame": {
     "verdict": "no-drawing",
-    "reason": "Editor windows, modals and popovers"
+    "reason": "Existing parts with one app's content: it draws nothing of its own"
   },
   "WindowFile": {
     "verdict": "no-drawing",
-    "reason": "Editor windows, modals and popovers"
+    "reason": "Existing parts with one app's content: it draws nothing of its own"
   },
   "WindowFrame": {
-    "verdict": "no-drawing",
-    "reason": "Editor windows, modals and popovers"
+    "verdict": "keep"
   },
   "WindowGenerator": {
     "verdict": "no-drawing",
-    "reason": "Editor windows, modals and popovers"
+    "reason": "WindowFrame filled for the generator: existing parts, and a preview the app paints"
   },
   "WindowHistory": {
     "verdict": "no-drawing",
-    "reason": "Editor windows, modals and popovers"
+    "reason": "Existing parts with one app's content: it draws nothing of its own"
   },
   "WindowLayerEffects": {
     "verdict": "no-drawing",
-    "reason": "Editor windows, modals and popovers"
+    "reason": "Existing parts with one app's content: it draws nothing of its own"
   },
   "WindowLineSwell": {
     "verdict": "no-drawing",
-    "reason": "Editor windows, modals and popovers"
+    "reason": "Existing parts with one app's content: it draws nothing of its own"
   },
   "WindowNavigator": {
     "verdict": "no-drawing",
-    "reason": "Editor windows, modals and popovers"
+    "reason": "Existing parts with one app's content: it draws nothing of its own"
   },
   "WindowNew": {
-    "verdict": "no-drawing",
-    "reason": "Editor windows, modals and popovers"
+    "verdict": "keep"
   },
   "WindowNewSlide": {
     "verdict": "no-drawing",
-    "reason": "Editor windows, modals and popovers"
+    "reason": "Existing parts with one app's content: it draws nothing of its own"
   },
   "WindowOutput": {
     "verdict": "no-drawing",
-    "reason": "Editor windows, modals and popovers"
+    "reason": "Existing parts with one app's content: it draws nothing of its own"
   },
   "WindowSaveAs": {
     "verdict": "no-drawing",
-    "reason": "Editor windows, modals and popovers"
+    "reason": "Existing parts with one app's content: it draws nothing of its own"
   },
   "WindowSignIn": {
     "verdict": "no-drawing",
@@ -2209,15 +2192,15 @@
   },
   "WindowStroke": {
     "verdict": "no-drawing",
-    "reason": "Editor windows, modals and popovers"
+    "reason": "Existing parts with three line samples: not a part of its own"
   },
   "WindowSwatches": {
     "verdict": "no-drawing",
-    "reason": "Editor windows, modals and popovers"
+    "reason": "Existing parts with one app's content: it draws nothing of its own"
   },
   "WindowVersions": {
     "verdict": "no-drawing",
-    "reason": "Editor windows, modals and popovers"
+    "reason": "Existing parts with one app's content: it draws nothing of its own"
   },
   "WorkViewProvider": {
     "verdict": "no-drawing",

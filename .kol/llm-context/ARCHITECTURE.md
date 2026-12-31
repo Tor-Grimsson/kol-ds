@@ -229,7 +229,7 @@ His words: *"I need you to also ASK ME before you … decide to run 100 million 
 
 Read first: `docs/documentation/04-compositions/29-chassis.md`. The frame is called the Chassis (2026-12-15); Kolbox is only its Style.
 
-kol-fxr is where the Kolbox screens began; Folio came after, and every other app is a child. For any screen, region, part or choice in a Kolbox app, the first reference is how fxr deals with it (`kol-fxr/src/editor/pages/`: `Home.jsx` on `CatalogHome`, `Editor.jsx` on `EditorShell`); Folio (`packages/folio`) is read second, and where they differ fxr wins. Reference pictures from elsewhere are for logic, never for the look or the layout. His words: *"fxr is best because it is the beginning, the original folio came after … try to alwasy think 'how is fxr dealing with it'"*.
+kol-fxr is where the Kolbox screens began; Folio came after, and every other app is a child. For any screen, region, part or choice in a Kolbox app, the first reference is how fxr deals with it (`kol-fxr/src/editor/pages/`: `Home.jsx` on `ChassisHome`, `Editor.jsx` on `ChassisEditor`); Folio (`packages/folio`) is read second, and where they differ fxr wins. Reference pictures from elsewhere are for logic, never for the look or the layout. His words: *"fxr is best because it is the beginning, the original folio came after … try to alwasy think 'how is fxr dealing with it'"*.
 
 A new app screen is planned at phone width in the same plan as its desk width: `docs/documentation/10-products/02-chassis/04-phone.md`.
 

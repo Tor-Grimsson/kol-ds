@@ -1,4 +1,4 @@
-// url=https://www.figma.com/design/pkH8n7uJB7rIZltD92GtFk/kol-ds-ui--library?node-id=240-12244
+// url=https://www.figma.com/design/pkH8n7uJB7rIZltD92GtFk/kol-ds-ui--library?node-id=739-25536
 // source=packages/component/src/molecules/Resizable.jsx
 // component=ResizablePanel
 import figma from 'figma'

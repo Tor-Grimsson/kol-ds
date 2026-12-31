@@ -1,11 +1,11 @@
 import ButtonBase from '../../atoms/ButtonBase.jsx'
-import { addDays, sameDay, weekStart, WEEKDAYS } from '../../utilities/calendarDates.js'
-import { barsIn } from './scheduleBars.js'
+import { addDays, sameDay, weekStart, eventName, WEEKDAYS } from '../../utilities/calendarDates.js'
+import { barsIn, byDate, PRESS_BAR } from './scheduleBars.js'
 
 const DATE = 38
 const BAR = 20
 
-export default function ScheduleMonth({ month, today, events = [], weekdays = WEEKDAYS, onSelect }) {
+export default function ScheduleMonth({ month, today, events = [], weekdays = WEEKDAYS, onSelect, onEvent }) {
   const first = new Date(month.getFullYear(), month.getMonth(), 1)
   const last = new Date(month.getFullYear(), month.getMonth() + 1, 0)
   const weeks = []
@@ -36,12 +36,16 @@ export default function ScheduleMonth({ month, today, events = [], weekdays = WE
                 ? <ButtonBase key={i} onClick={() => onSelect(day)} className={`${cell} [--kol-press-focus-offset:-2px] [--kol-press-hover-bg:var(--kol-ui-field-hover)]`}>{date}</ButtonBase>
                 : <div key={i} className={cell}>{date}</div>
             })}
-            {bars.map((b, i) => (
-              <span key={i} className="kol-mono-10 pointer-events-none absolute flex h-4 items-center rounded-(--kol-radius-4) bg-(--kol-schedule-event) px-[11px] text-fg-emphasis mobile:px-[7px]"
-                style={{ top: DATE + b.lane * BAR, left: `calc(${(b.a / 7) * 100}% + ${b.a > 0 ? 6 : 5}px)`, width: `calc(${((b.b - b.a + 1) / 7) * 100}% - ${b.a > 0 ? 10 : 9}px)` }}>
-                <span className="truncate">{b.label}</span>
-              </span>
-            ))}
+            {(onEvent ? byDate(bars) : bars).map((b, i) => {
+              const Bar = onEvent ? ButtonBase : 'span'
+              const press = onEvent ? { onClick: () => onEvent(b.source), 'aria-label': eventName(b.label, b.first) } : null
+              return (
+                <Bar key={i} {...press} className={`kol-mono-10 ${onEvent ? PRESS_BAR : 'pointer-events-none'} absolute flex h-4 items-center rounded-(--kol-radius-4) bg-(--kol-schedule-event) px-[11px] text-fg-emphasis mobile:px-[7px]`}
+                  style={{ top: DATE + b.lane * BAR, left: `calc(${(b.a / 7) * 100}% + ${b.a > 0 ? 6 : 5}px)`, width: `calc(${((b.b - b.a + 1) / 7) * 100}% - ${b.a > 0 ? 10 : 9}px)` }}>
+                  <span className="truncate">{b.label}</span>
+                </Bar>
+              )
+            })}
           </div>
         )
       })}

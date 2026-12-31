@@ -6,7 +6,7 @@ import Chassis from './chassis.jsx'
 const HOUR = 3600000
 const file = (id, name, photo, hours) => ({ id, name, thumb: `/samples/photos/${photo}.jpg`, modified: Date.now() - hours * HOUR, created: Date.now() - hours * 9 * HOUR })
 const FILES = [file('harbour', 'Harbour', 'tt-01', 2), file('dawn', 'Dawn', 'tt-02', 26), file('small-room', 'Small room', 'tt-03', 75), file('shore', 'Shore', 'tt-04', 190)]
-const PLACES = [{ path: '/', icon: 'home-nav', label: 'Home' }, { path: '/files', icon: 'file-nav', label: 'Files' }]
+const PLACES = [{ path: '/', icon: 'home', label: 'Home' }, { path: '/files', icon: 'file', label: 'Files' }]
 const TABS = [{ value: 'settings', label: 'Settings' }, { value: 'layers', label: 'Layers' }]
 const LAYERS = [{ id: 'picture', icon: 'image', label: 'Picture' }, { id: 'ground', icon: 'frame', label: 'Ground' }]
 const START = { home: { path: '/' }, list: { path: '/files' }, file: { path: '/', open: FILES[0], rest: 'min' }, rail: { path: '/', open: FILES[0], rest: 'half' } }

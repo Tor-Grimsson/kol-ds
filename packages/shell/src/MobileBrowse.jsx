@@ -28,7 +28,7 @@ function Dots({ label, menu, onPress }) {
 }
 
 /**
- * MobileBrowse: A page on mobile that looks through one place's content: a bucket's files, a site's numbers. One row with the app's name in the
+ * MobileBrowse: A mobile page through one place's content. A bucket's files, or a site's numbers. One row with the app's name in the
  * condensed type, the place as a split button, and Settings; the search under it, full width; then a row of the app's own buttons, or the list's
  * own row with its dots at the right; then the content.
  *

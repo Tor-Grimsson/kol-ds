@@ -13,6 +13,7 @@ examples:
   - variant
   - show-transparent
   - color-input-row
+  - color-input-row-sort
   - color-ramp
   - swatch-grid
   - swatch-tile

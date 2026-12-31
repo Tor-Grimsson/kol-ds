@@ -1,4 +1,5 @@
 import useChartLabel from '../shared/useChartLabel.jsx'
+import useChartEntry from '../shared/useChartEntry.js'
 
 const ScatterPlot = ({
   data = [],
@@ -7,8 +8,11 @@ const ScatterPlot = ({
   xLabels = [],
   yLabels = [],
   pointColor = 'var(--kol-palette-blue)',
-  height = 320
+  height = 320,
+  play = false,
+  hidden = false
 }) => {
+  const entry = useChartEntry(play, hidden)
   const { markProps, chartLabel } = useChartLabel()
   const formatY = (v) => v === 0 ? '0' : v >= 1000 ? `${(v / 1000).toFixed(1).replace('.0', '')}K` : v
 
@@ -18,7 +22,7 @@ const ScatterPlot = ({
   const scaleX = (v) => (v / maxX) * 100
 
   return (
-    <div className="flex">
+    <div className={`flex ${entry.uncover}`.trim()} {...entry.attr}>
       <div className="relative pr-2 shrink-0 w-10" style={{ height }}>
         {yLabels.map((yValue) => (
           <span

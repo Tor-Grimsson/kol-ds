@@ -9,8 +9,8 @@ const LIBRARY = [['North light', 3], ['Low tide', 4], ['Morning', 2]].map(([name
 const FOLDERS = [{ id: 'posters', name: 'Posters', count: 2, files: FILES.slice(0, 2) }, { id: 'studies', name: 'Studies', count: 2, files: FILES.slice(2) }, ...LIBRARY]
 const CHROME = [{ label: 'Labs', icon: 'globe', path: '/labs' }, { label: 'Morph', icon: 'swap', path: '/morph' }]
 const PLACES = [
-  { path: '/', label: 'Home', icon: 'home-nav' },
-  { path: '/files', label: 'Files', icon: 'file-nav' },
+  { path: '/', label: 'Home', icon: 'home' },
+  { path: '/files', label: 'Files', icon: 'file' },
   { id: 'chrome', label: 'Chrome', icon: 'panels-top-left', menu: CHROME },
   { path: '/docs', label: 'Docs', icon: 'book-open' },
   { path: '/settings', label: 'Settings', icon: 'settings-01' },

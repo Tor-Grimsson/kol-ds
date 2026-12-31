@@ -1,5 +1,5 @@
 import { AppClassic } from '@kolkrabbi/kol-shell'
-import { GrowthLineStage } from '@kolkrabbi/kol-component'
+import { LoaderGrowth } from '@kolkrabbi/kol-component'
 import logomark from '@kolkrabbi/kol-identity/svg/kolkrabbi/kolkrabbi-logomark.svg?url'
 import { useSubPath } from '../../subpath.js'
 
@@ -42,7 +42,7 @@ export default function App() {
       dev={{ tabs: [] }}
     >
       <div className="h-dvh min-h-0">
-        <GrowthLineStage key={path} {...PAGES[path]} className="text-fg-48" />
+        <LoaderGrowth key={path} {...PAGES[path]} className="text-fg-48" />
       </div>
     </AppClassic>
   )

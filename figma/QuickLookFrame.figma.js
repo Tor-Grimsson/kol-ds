@@ -1,4 +1,4 @@
-// url=https://www.figma.com/design/pkH8n7uJB7rIZltD92GtFk/kol-ds-ui--library?node-id=51-18532
+// url=https://www.figma.com/design/pkH8n7uJB7rIZltD92GtFk/kol-ds-ui--library?node-id=739-25531
 // source=packages/component/src/molecules/QuickLookFrame.jsx
 // component=QuickLookFrame
 import figma from 'figma'

@@ -2,7 +2,7 @@
 title: Chart
 description: The charts a dashboard is built from, in a card with its totals.
 was: [ChartWithLegend, WeeklyBars]
-related: [Table, Card]
+related: [Table, Card, RadialBars, LineageChart]
 source: packages/dashboards/src/cards/TopStats.jsx
 parts:
   - TopStats
@@ -28,12 +28,14 @@ examples:
   - funnel
   - heatmap
   - calendar
+  - calendar-year
   - donut
   - scatter
   - sparkline
   - world-map
   - journey
   - proportion
+  - play
 tags:
   - domain/components
 ---

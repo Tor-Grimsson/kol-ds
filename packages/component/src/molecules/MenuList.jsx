@@ -16,6 +16,8 @@ import { Tooltip } from '../utilities/Popover.jsx'
  *   and `type: 'checkbox' | 'radio'` with `checked` (true, false or 'mixed'), which keeps the menu open on a pick unless the row says `closeOnSelect`
  *   and `avatar` (a picture's address, initials or a node) in place of an icon. A row with `items` opens them as its next level
  * @param {boolean} [beside=true] a row's next level opens beside it; `false` opens it in place of the rows, under a row that goes back
+ *   A row's `mark` is a small node right after its name, such as a Badge
+ * @param {'end'|'start'|'checkbox'} [tickVariant=end] where a ticked row draws its tick: at the end, before the name, or as a checkbox at the end
  * @param {Object} [search] `{ placeholder, empty }`: a field above the rows that filters them by label
  * @param {Function} [onSelect] `(row)` on a pick, before the row's own `onClick`
  * @param {string} [dividerClassName=kol-menu-rule] the rule's class
@@ -36,7 +38,7 @@ const pictureOf = (avatar) => (typeof avatar === 'string' ? <Avatar {...(/[/.:]/
 const levelKey = (it) => it.key ?? it.label
 const focusPanel = (el) => el?.closest('[data-menu-panel]')?.focus({ preventScroll: true })
 
-export function MenuList({ items = [], beside = true, search, onSelect, dividerClassName = 'kol-menu-rule', headingClassName, children }) {
+export function MenuList({ items = [], beside = true, tickVariant, search, onSelect, dividerClassName = 'kol-menu-rule', headingClassName, children }) {
   const [q, setQ] = useState('')
   const [flyout, setFlyout] = useState(null)
   const [rowEl, setRowEl] = useState(null)
@@ -74,7 +76,7 @@ export function MenuList({ items = [], beside = true, search, onSelect, dividerC
         const icon = it.icon ? <span className="kol-menu-icon inline-flex">{glyph(it.icon, GLYPH)}</span> : it.inset ? <span className="size-4" /> : null
         const cls = it.rowClass === null ? undefined : it.rowClass ?? `${ROW}${it.current ? ' kol-menu-row--current' : ''}${it.tone === 'danger' ? ' kol-menu-row--danger' : ''}`
         const common = {
-          rowClass: cls, iconLeft: it.iconLeft ?? (it.avatar != null ? null : icon), prefix: it.prefix ?? (it.avatar != null ? pictureOf(it.avatar) : undefined), disabled: it.disabled, check: checkOf(it), lead, tag: it.tag,
+          rowClass: cls, iconLeft: it.iconLeft ?? (it.avatar != null ? null : icon), prefix: it.prefix ?? (it.avatar != null ? pictureOf(it.avatar) : undefined), disabled: it.disabled, check: checkOf(it), lead, tickVariant, mark: it.mark, tag: it.tag,
           kind: it.type === 'radio' ? 'radio' : it.type === 'checkbox' ? 'checkbox' : undefined, stay: stayOf(it),
           chosen: it.highlighted, hover: it.hover, size: it.size, height: it.height, kbd: it.kbd, tone: it.tone,
         }
@@ -91,7 +93,7 @@ export function MenuList({ items = [], beside = true, search, onSelect, dividerC
             </MenuRow>
             {open && rowEl && (
               <Menu nested anchor={rowEl} open placement="flyout" aria-label={typeof it.label === 'string' ? it.label : undefined}
-                items={it.items} onSelect={onSelect} panelClassName="kol-menu-flyout"
+                items={it.items} onSelect={onSelect} tickVariant={tickVariant} panelClassName="kol-menu-flyout"
                 onClose={() => { setFlyout(null); focusPanel(rowEl) }} />
             )}
           </>

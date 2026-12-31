@@ -1,6 +1,5 @@
 import { useState } from 'react'
-import { Button, ButtonSplit, MenuDropdown, EditorShell, MediaTile, Menu, NavRow, Rail, RailHeader, SwitcherTools, TabsRow, Textarea, ToolSplit, Tooltip, Toggle } from '@kolkrabbi/kol-component'
-import { IconLoader } from '@kolkrabbi/kol-icons'
+import { Button, MenuDropdown, ChassisEditor, MediaTile, Menu, NavRow, Rail, RailHeader, SwitcherTools, TabsRow, Textarea, ToolSplit, Tooltip, Toggle } from '@kolkrabbi/kol-component'
 import ToolRail from './ToolRail.jsx'
 
 export const DECK_TOOLS = [
@@ -44,17 +43,8 @@ export default function DeckScreenChrome({
   const [ctx, setCtx] = useState(null)
 
   const header = (
-    <RailHeader docked size="sm"
-      title={(
-        <span ref={projectMenuRef} className="-my-px -ml-1.5 flex min-w-0 max-w-[calc(100%+0.375rem)]">
-          <ButtonSplit variant="ghost" menuLabel="Project menu" aria-expanded={projectMenuOpen}
-            onClick={onProjectMenu} onMenu={onProjectMenu} onRename={onRename} renameValue={onRename && name}
-            className={`min-w-0 [&>button]:px-[5px]! [&>button:first-child]:min-w-0 ${projectMenuOpen ? 'is-open' : ''}`}>
-            <span className="truncate">{name}</span>
-          </ButtonSplit>
-        </span>
-      )}
-      subtitle={<span role="status" className="flex items-center gap-1">{failed ? 'Not saved' : savedAgo != null ? <><IconLoader name="check" size={14} />Saved {savedAgo}</> : 'Not saved yet'}</span>}
+    <RailHeader
+      file={{ name, onRename, onMenu: onProjectMenu, menuOpen: projectMenuOpen, menuRef: projectMenuRef, menuLabel: 'Project menu', savedAgo, failed }}
       actions={<Tooltip label="Grid view" triggerClassName="mt-1 mr-2 inline-flex"><Toggle icon="grid-two-by-two" label="Grid view" pressed={view === 'grid'} onChange={() => onView(view === 'grid' ? 'slide' : 'grid')} iconSize={16} data-head-grid /></Tooltip>} />
   )
 
@@ -102,7 +92,7 @@ export default function DeckScreenChrome({
       {children}
       <SwitcherTools items={DECK_SWITCHER_TOOLS} value={panel} onSelect={(r) => onPanel(panel === r.value ? null : r.value)} />
       <Menu aria-label="Slide" anchor={ctxAnchor} open={!!ctx} onClose={() => setCtx(null)} onSelect={(row) => row.run?.()} groups={ctxRows} />
-      <EditorShell docked
+      <ChassisEditor docked
         left={left && wrapLeft(
           <Rail mode="docked" side="left" aria-label="Slides" header={<>
             {header}
@@ -139,7 +129,7 @@ export default function DeckScreenChrome({
           <div className="flex shrink-0 justify-center py-3" data-toolbar>{dock}</div>
           {newSlideOpen && newSlideWindow}
         </div>
-      </EditorShell>
+      </ChassisEditor>
     </div>
   )
 }

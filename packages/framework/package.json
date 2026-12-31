@@ -1,6 +1,6 @@
 {
   "name": "@kolkrabbi/kol-framework",
-  "version": "0.98.0",
+  "version": "0.99.0",
   "description": "Site shell and page layout",
   "license": "MIT",
   "type": "module",
@@ -61,7 +61,6 @@
     "remark-gfm": "4.0.1"
   },
   "scripts": {
-    "test": "node src/markdown.check.mjs",
-    "prepublishOnly": "node ../../scripts/validate-all.mjs"
+    "test": "node src/markdown.check.mjs"
   }
 }

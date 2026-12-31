@@ -3,7 +3,7 @@ import { Button, EDITOR_RAIL_KEYS, LeftRail, NavGroup, NavRow, PhoneWindowRail, 
 import BrowserTopBar from './BrowserTopBar.jsx'
 import PhonePage from './PhonePage.jsx'
 import { PhoneListRow, PhoneSection } from './PhoneScreen.jsx'
-import { CatalogFrame } from './CatalogHome.jsx'
+import { CatalogFrame } from './ChassisHome.jsx'
 import ReaderPage from './ReaderPage.jsx'
 
 /* taxonomy-ok: organism, a whole page: a written page beside the rail of its chapters, its top bar and On this page */

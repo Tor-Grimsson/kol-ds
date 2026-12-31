@@ -282,11 +282,11 @@ function RailShell({
         ref={panelRef}
         data-rail-role={roleAttr}
         aria-hidden={!open || undefined}
-        className={`relative shrink-0 overflow-hidden bg-surface-primary border-ui-line ${open ? edgeCls : ''} ${reduced ? '' : 'transition-[width,height] duration-200 ease-out'} ${className}`}
+        className={`relative shrink-0 ${resizable && open ? '' : 'overflow-hidden'} bg-surface-primary border-ui-line ${open ? edgeCls : ''} ${reduced ? '' : 'transition-[width,height] duration-200 ease-out'} ${className}`}
         style={{ ...sizeStyle, ...pad, ...style }}
       >
         {grab}
-        <div className="flex h-full flex-col p-[var(--kol-pad-rail)]">
+        <div className="flex h-full flex-col overflow-hidden p-[var(--kol-pad-rail)]">
           {header != null && <div className="mb-3 min-w-0">{header}</div>}
           {header != null && <Divider className="mb-6" color="var(--kol-rail-rule, var(--kol-fg-08))" />}
           <div className="flex-1 overflow-auto" style={{ overflowAnchor: 'none' }}>{children}</div>
@@ -302,9 +302,10 @@ function RailShell({
   const motionPanel = reduced
     ? ''
     : `transition-transform duration-200 ease-out ${shown ? (vertical ? 'translate-y-0' : 'translate-x-0') : slideOut}`
+  const clip = resizable ? '' : 'overflow-hidden'
   const place = vertical
-    ? `inset-x-2 ${side === 'bottom' ? 'bottom-2' : 'top-2'} max-h-[calc(100%-16px)] overflow-hidden rounded-[var(--kol-radius-16)]`
-    : `inset-y-2 max-w-[calc(100%-16px)] ${side === 'right' ? 'right-2' : 'left-2'} overflow-hidden rounded-[var(--kol-radius-16)] ${extent == null ? 'w-[calc(100%-16px)]' : ''}`
+    ? `inset-x-2 ${side === 'bottom' ? 'bottom-2' : 'top-2'} max-h-[calc(100%-16px)] ${clip} rounded-[var(--kol-radius-16)]`
+    : `inset-y-2 max-w-[calc(100%-16px)] ${side === 'right' ? 'right-2' : 'left-2'} ${clip} rounded-[var(--kol-radius-16)] ${extent == null ? 'w-[calc(100%-16px)]' : ''}`
   const safe = vertical
     ? (side === 'bottom' ? { paddingBottom: 'calc(var(--kol-pad-rail) + env(safe-area-inset-bottom, 0px))' } : { paddingTop: 'calc(var(--kol-pad-rail) + env(safe-area-inset-top, 0px))' })
     : undefined
@@ -335,6 +336,7 @@ function RailShell({
         style={{ ...size, ...pad, ...style }}
       >
         {grab}
+        <div className={resizable && nav != null ? 'flex min-h-0 min-w-0 flex-1 overflow-hidden rounded-[inherit]' : 'contents'}>
         {nav}
         <div className={nav != null ? 'flex min-h-0 min-w-0 flex-1 flex-col p-[var(--kol-pad-rail)]' : 'contents'} style={nav != null ? safe : undefined}>
         <div className={`mb-3 flex items-center gap-4${closeSide === 'start' ? ' pt-3 pl-2' : ''}`}>
@@ -351,6 +353,7 @@ function RailShell({
           {children}
         </div>
         {footer != null && <div className="kol-rail-foot shrink-0 -mx-[var(--kol-pad-rail)] px-[var(--kol-pad-rail)] pt-4">{footer}</div>}
+        </div>
         </div>
       </div>
     </>,

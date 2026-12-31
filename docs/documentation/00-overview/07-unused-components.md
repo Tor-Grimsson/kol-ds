@@ -47,7 +47,7 @@ Built by `node scripts/build-unused-page.mjs` from `scripts/data/usage/usage-ind
 
 | Component | Package | Decision | Use | Default | Kolbox |
 |---|---|---|---|---|---|
-| CollectionTable | kol-component | Keep | none |  |  |
+| CmsCollection | kol-component | Keep | none |  |  |
 | PasswordInput | kol-component | Keep | none | ![[_assets/unused-components/password-input--default.png\|320]] | ![[_assets/unused-components/password-input--kolbox.png\|320]] |
 | Toast | kol-component | Keep | through ToastHost | ![[_assets/unused-components/toast--default.png\|320]] | ![[_assets/unused-components/toast--kolbox.png\|320]] |
 
@@ -55,7 +55,7 @@ Unused, not ruled (65): AssetGrid, CompareGrid, ConstructionAnchor, Construction
 
 ## Editor
 
-Unused, not ruled (8): AddLayerButton, BezierPathEditor, CanvasEditor, EditorRightRail, EyedropPick, GrowthLineStage, InspectorRail, SwatchStack.
+Unused, not ruled (8): AddLayerButton, BezierPathEditor, CanvasEditor, EditorRightRail, EyedropPick, LoaderGrowth, InspectorRail, SwatchStack.
 
 ## Type lab
 

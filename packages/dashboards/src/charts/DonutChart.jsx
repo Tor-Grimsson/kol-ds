@@ -1,13 +1,17 @@
 import { useMemo } from 'react'
 import useChartLabel from '../shared/useChartLabel.jsx'
+import useChartEntry from '../shared/useChartEntry.js'
 
 const DonutChart = ({
   segments = [],
   size = 120,
   thickness = 20,
   centerLabel,
-  showLegend = false
+  showLegend = false,
+  play = false,
+  hidden = false
 }) => {
+  const entry = useChartEntry(play, hidden)
   const total = useMemo(() => segments.reduce((sum, s) => sum + s.value, 0), [segments])
 
   const radius = (size - thickness) / 2
@@ -29,7 +33,7 @@ const DonutChart = ({
   const { markProps, chartLabel } = useChartLabel()
 
   return (
-    <div className="inline-flex flex-col items-center gap-3">
+    <div className={`inline-flex flex-col items-center gap-3 ${entry.uncover}`.trim()} {...entry.attr}>
       <div
         className="relative"
         style={{ width: size, height: size }}

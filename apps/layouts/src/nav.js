@@ -31,7 +31,7 @@ export const groupOf = (f, page) => f.groups.find((g) => g.pages.includes(page))
 
 export const PAGE_ICON = {
   HubSettings: 'settings-01', HubDev: 'code', StudioCreate: 'nav-create', StudioDetail: 'info',
-  CatalogPage: 'grid', SettingsScaffold: 'slider-01', EditorShell: 'edit', MediaLibrary: 'image', Decks: 'desktop',
+  CatalogPage: 'grid', SettingsScaffold: 'slider-01', ChassisEditor: 'edit', MediaLibrary: 'image', Decks: 'desktop',
   Notes: 'journal', DeckEditor: 'layers', PrintStudio: 'file',
   ResumeLibrary: 'library', ResumeSource: 'database', ResumeTreatment: 'columns', KitPreview: 'layout',
   SiteHero: 'home-02', CategoryPage: 'folder', PageHero: 'maximize', SectionText: 'type', PageSection: 'rows', Brand: 'book-open',

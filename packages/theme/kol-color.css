@@ -51,6 +51,7 @@
   --kol-border-default: color-mix(in srgb, var(--kol-surface-on-primary) 8%, transparent);
   --kol-focus-ring-quiet: var(--kol-fg-32);
   --kol-ui-field:        var(--kol-fg-04);
+  --kol-row-fill:        color-mix(in srgb, var(--kol-surface-on-primary) 4%, transparent);
   --kol-menu-bg:         color-mix(in srgb, var(--kol-surface-on-primary) 4%, var(--kol-tone-ground, var(--kol-surface-primary)));
   --kol-ui-field-strong: var(--kol-fg-12);
   --kol-ui-line:         var(--kol-oq-08);

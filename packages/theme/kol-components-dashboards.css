@@ -250,6 +250,11 @@
   transition: opacity 0.2s ease, filter 0.2s ease;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  [data-chart-entry],
+  [data-chart-entry] * { transition: none !important; animation: none !important; }
+}
+
 [data-stats-wall] { --kol-ui-card: var(--kol-surface-secondary); }
 
 .kol-dash-text {

@@ -24,6 +24,9 @@ import { barrelExports, readShowcase, drawnParts, SHOWCASE } from './lib/new-sho
 const CONTENT_COLOUR = {
   'picker-fill': 'the colours picked and shown are the content',
   eyedropper: 'the picked colour is the content',
+  output: 'the picture drawn in the box is the content',
+  'rail-tweaks': 'the colours a row holds are the content',
+  'window-frame': 'the picture drawn in the output is the content',
   'palette-generator': 'the palette built from a colour is the content',
   stroke: 'the stroke\'s colour is the content',
   swatch: 'the swatch\'s colour is the content',

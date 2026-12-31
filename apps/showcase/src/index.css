@@ -48,3 +48,19 @@ body {
 .kol-popover-layer-dim:has(.kol-command-panel) {
   background-color: transparent;
 }
+
+.shell-rail-toc-list .shell-rail-row:has([data-preview]) {
+  position: relative;
+}
+
+.shell-rail-toc-list .shell-rail-row:has([data-preview])::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: calc(var(--spacing) * -3);
+  width: var(--spacing);
+  height: var(--spacing);
+  margin-top: calc(var(--spacing) / -2);
+  border-radius: var(--kol-radius-full);
+  background: currentColor;
+}

@@ -12,6 +12,7 @@ examples:
   - month
   - timeline
   - open-a-day
+  - press
   - running
   - views
   - switch

@@ -1,5 +1,12 @@
 # @kolkrabbi/kol-dashboards
 
+## 0.34.0: 2026-12-30
+
+- Every chart and `RankedList` take `play` and `hidden`: a chart held at nothing, then its entry. TrendChart draws its line, RankedList grows its bars, the rest uncover from the left. Nothing moves under reduced motion.
+- `CalendarHeatmap`: `onPick`, `colorOf`, `year` and `bands`; the day's label takes a function. With `onPick` a counted day is a button.
+- `RadialBars` (new): bars round a dial, the first at 12 o'clock, with `shade`, `ticks`, `colorOf`, `onPick`.
+- `LineageChart` (new): chains of ids over time, one row an id, with `ends`, `colorOf`, `from`, `to`, `onPick`.
+
 ## 0.33.0: 2026-12-29
 
 - CHANGE OF LOOK: `DashboardBar`'s mobile row has the shared mobile sizes, and `ChartHead`'s dots lie flat on mobile.

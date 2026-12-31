@@ -7,7 +7,7 @@ import { useTheme } from '@kolkrabbi/kol-framework/src/theme.js'
 
 import { ago, useSettings, setSettings, useSKey, CanvasTheme } from './settings.js'
 import { CodeLine, CODE_LANGS, prismOf, useCodeTheme } from './Fence.jsx'
-import { Button, ButtonSplit, ColorInputRow, MenuDropdown, EditorShell, FindBar, Input, LabeledControl, LabeledControlSection, Menu, PickerFill, Rail, RailHeader, RailResize, ShortcutsOverlay, StatusBar, TabsRow, Textarea, ToolSplit, Tooltip, useMobile, Toggle } from '@kolkrabbi/kol-component'
+import { Button, ButtonSplit, ColorInputRow, MenuDropdown, ChassisEditor, FindBar, Input, LabeledControl, LabeledControlSection, Menu, PickerFill, Rail, RailHeader, RailResize, ShortcutsOverlay, StatusBar, TabsRow, Textarea, ToolSplit, Tooltip, useMobile, Toggle } from '@kolkrabbi/kol-component'
 import { RailLibrary, CommandPalette, ToolRow, mainMenus, menuItems } from './EditorChrome.jsx'
 import CodeEditor, { formatDocument } from './CodeEditor.jsx'
 import { undo as cmUndo, redo as cmRedo, toggleComment, selectAll as cmSelectAll } from '@codemirror/commands'
@@ -887,7 +887,7 @@ function WriterDocument({ routeKey }) {
       </div>
     )
     return (
-      <EditorShell docked
+      <ChassisEditor docked
         topbar={null}
         left={tree && (
           <RailResize token={`${rails}-left`} side="left">
@@ -929,7 +929,7 @@ function WriterDocument({ routeKey }) {
             {m.status}
           </StatusBar>}
         </div>
-      </EditorShell>
+      </ChassisEditor>
     )
   }
 

@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import Button from '../atoms/Button.jsx'
 import Input from '../atoms/Input.jsx'
 import Switch from '../atoms/Switch.jsx'
@@ -11,6 +11,7 @@ import ControlSlider from '../molecules/ControlSlider.jsx'
 import TabsRow from '../molecules/TabsRow.jsx'
 import { Tooltip } from '../utilities/Popover.jsx'
 import Collapsible from '../molecules/Collapsible.jsx'
+import { LabeledControlSection } from './SettingsPanel.jsx'
 import WindowFrame from './WindowFrame.jsx'
 
 /* taxonomy-ok: organism, composes WindowFrame, the base controls and Collapsible */
@@ -49,13 +50,32 @@ import WindowFrame from './WindowFrame.jsx'
  */
 const num = (s, fallback) => { const n = parseFloat(String(s).replace(',', '.')); return Number.isFinite(n) ? n : fallback }
 const fmt = (x) => x.format ?? ((v) => Number(v).toFixed(String(x.step ?? 1).split('.')[1]?.length ?? 0))
-const r2 = (n) => Math.round(n * 100) / 100
-const SECTION = 'text-[length:var(--kol-kolbox-text)] leading-[var(--kol-kolbox-text-lh)] tracking-[var(--kol-kolbox-text-ls)] font-[var(--kol-kolbox-title-weight,500)]'
-const LABEL = 'text-[length:var(--kol-kolbox-text)] leading-[var(--kol-kolbox-text-lh)] tracking-[var(--kol-kolbox-text-ls)] font-[var(--kol-kolbox-label-weight,500)]'
 const HELP = 'text-[11px] leading-[15px]'
 
 function CommitInput({ value, onCommit, lead, ...rest }) {
   return <Input size="xs" prefix={lead} className="min-w-0 flex-1" value={String(value)} onCommit={(text) => { if (text !== '') onCommit(text) }} {...rest} />
+}
+
+/**
+ * FieldRange: Two numbers, from and to.
+ *
+ * @param {number[]} value     `[from, to]`
+ * @param {Function} onChange  `([from, to]) => void`; from never passes to
+ * @param {string}   label     the fields' name, for a screen reader
+ * @param {Function} [format]  `(number) => string`
+ * @param {boolean}  [point]   the two are X and Y, each led by its letter and kept between `min` and `max`
+ * @param {number}   [min]     with `point`: the least
+ * @param {number}   [max]     with `point`: the most
+ */
+export function FieldRange({ value, onChange, label, format = String, point = false, min = -Infinity, max = Infinity }) {
+  const [a, b] = value
+  const clamp = (n) => Math.min(max, Math.max(min, n))
+  return (
+    <div className="grid w-full grid-cols-2 gap-2">
+      <CommitInput lead={point ? 'X' : undefined} aria-label={`${label} ${point ? 'X' : 'from'}`} value={format(a)} onCommit={(s) => onChange([point ? clamp(num(s, a)) : Math.min(num(s, a), b), b])} />
+      <CommitInput lead={point ? 'Y' : undefined} aria-label={`${label} ${point ? 'Y' : 'to'}`} value={format(b)} onCommit={(s) => onChange([a, point ? clamp(num(s, b)) : Math.max(num(s, b), a)])} />
+    </div>
+  )
 }
 
 function Control({ x, t, w }) {
@@ -64,24 +84,11 @@ function Control({ x, t, w }) {
   const aria = x.name
   switch (x.type) {
     case 'slider': return <ControlGroup aria-label={aria} value={Number(value)} min={x.min} max={x.max} step={x.step} formatValue={fmt(x)} onChange={set} className="w-full"><ControlSlider /></ControlGroup>
-    case 'range': return (
-      <div className="grid w-full grid-cols-2 gap-2">
-        <CommitInput aria-label={`${aria} from`} value={(x.format ?? String)(value[0])} onCommit={(s) => set([Math.min(num(s, value[0]), value[1]), value[1]])} />
-        <CommitInput aria-label={`${aria} to`} value={(x.format ?? String)(value[1])} onCommit={(s) => set([value[0], Math.max(num(s, value[1]), value[0])])} />
-      </div>
-    )
+    case 'range': return <FieldRange label={aria} value={value} onChange={set} format={x.format} />
     case 'segmented': return <TabsRow variant="track" tabs={x.options} value={value} onChange={set} className="w-full" />
     case 'select': return <MenuDropdown fused={false} ariaLabel={aria} value={value} options={x.options} onChange={set} className="w-full" />
     case 'toggle': return <Switch variant="bare" aria-label={aria} checked={!!value} onChange={set} />
-    case 'point': {
-      const clamp = (n) => Math.min(x.max ?? Infinity, Math.max(x.min ?? -Infinity, n))
-      return (
-        <div className="grid w-full grid-cols-2 gap-2">
-          <CommitInput lead="X" aria-label={`${aria} X`} value={String(value[0])} onCommit={(s) => set([clamp(num(s, value[0])), value[1]])} />
-          <CommitInput lead="Y" aria-label={`${aria} Y`} value={String(value[1])} onCommit={(s) => set([value[0], clamp(num(s, value[1]))])} />
-        </div>
-      )
-    }
+    case 'point': return <FieldRange point label={aria} value={value} onChange={set} min={x.min} max={x.max} />
     case 'text': return <CommitInput aria-label={aria} value={value ?? ''} onCommit={set} />
     case 'color': return <ColorInputRow variant="joined" picker={w.picker} label={aria} value={value ?? ''} opacity={null} clearable={!x.def} onChange={set} />
     case 'lights': return <Lights value={value} onChange={set} />
@@ -198,119 +205,9 @@ function Group({ g, t, w }) {
   const table = ramps.length > 0 && <Ramps ramps={ramps} t={t} w={w} />
   const grid = rest.length > 0 && <div className="grid grid-cols-2 gap-x-3 gap-y-2">{rest.map((x) => <Row key={x.id} x={x} t={t} w={w} />)}</div>
   return (
-    <section className="mb-5 flex flex-col gap-4 border-b border-ui-line pb-6 last:mb-0 last:border-b-0 last:pb-0" data-group={g.title ?? ''}>
-      {(g.title || g.note) && (
-        <header className="flex items-baseline justify-between gap-4">
-          {g.title && <h3 className={`${SECTION} text-surface-on-primary`}>{g.title}</h3>}
-          {g.note && <span className={`${HELP} text-oq-64`}>{g.note}</span>}
-        </header>
-      )}
+    <LabeledControlSection variant="window" label={g.title} end={g.note}>
       {grid}{table && <div className={grid ? 'pt-3' : ''}>{table}</div>}
-    </section>
-  )
-}
-
-function PreviewPad({ preview, ratio = 1, centre, onCentre, lights: lightList, onLights, wide }) {
-  const box = useRef(null)
-  const hasLights = Array.isArray(lightList)
-  const lights = lightList ?? []
-  const [size, setSize] = useState({ w: 0, h: 0 })
-  useLayoutEffect(() => {
-    const el = box.current
-    if (!el) return undefined
-    const ro = new ResizeObserver(() => setSize({ w: el.clientWidth, h: el.clientHeight }))
-    ro.observe(el)
-    return () => ro.disconnect()
-  }, [])
-  const img = (() => {
-    const { w, h } = size
-    const iw = ratio >= 1 ? w : h * ratio, ih = ratio >= 1 ? w / ratio : h
-    return { x: (w - iw) / 2, y: (h - ih) / 2, w: iw, h: ih }
-  })()
-  const at = (e) => { const r = box.current.getBoundingClientRect(); return { px: e.clientX - r.left, py: e.clientY - r.top } }
-  const uv = ({ px, py }) => [r2((px - img.x) / img.w), r2((py - img.y) / img.h)]
-  const down = (e) => {
-    if (e.button !== 0 || (!centre && !hasLights) || !img.w) return
-    const p0 = at(e)
-    let drag = null
-    lights.forEach((l, i) => {
-      const lx = img.x + l.x * img.w, ly = img.y + l.y * img.h, rr = l.radius * img.h
-      const d = Math.hypot(p0.px - lx, p0.py - ly)
-      if (!drag && Math.abs(d - rr) <= 6 && rr > 12) drag = { i, kind: 'radius' }
-      else if (!drag && d <= 10) drag = { i, kind: 'move', dx: l.x - (p0.px - img.x) / img.w, dy: l.y - (p0.py - img.y) / img.h }
-    })
-    if (!drag && !centre) return
-    e.preventDefault()
-    e.currentTarget.setPointerCapture(e.pointerId)
-    const apply = (pt) => {
-      if (!drag) return onCentre?.(...uv(pt))
-      const list = lights.map((l) => ({ ...l }))
-      const l = list[drag.i]
-      if (drag.kind === 'move') { l.x = r2((pt.px - img.x) / img.w + drag.dx); l.y = r2((pt.py - img.y) / img.h + drag.dy) }
-      else l.radius = Math.max(0.02, r2(Math.hypot(pt.px - (img.x + l.x * img.w), pt.py - (img.y + l.y * img.h)) / img.h))
-      onLights?.(list)
-    }
-    apply(p0)
-    const el = e.currentTarget
-    const move = (ev) => apply(at(ev))
-    const up = () => { el.removeEventListener('pointermove', move); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up) }
-    el.addEventListener('pointermove', move); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up)
-  }
-  return (
-    <div ref={box} onPointerDown={down} data-preview-pad
-      className={`relative flex ${wide ? 'min-h-70 flex-1' : 'aspect-square'} w-full items-center justify-center overflow-hidden rounded-[var(--kol-radius-4)] bg-surface-primary ${centre || hasLights ? 'cursor-crosshair' : ''}`}>
-      {wide ? <div className="absolute inset-0 flex items-center justify-center p-4">{preview}</div> : preview}
-      {(centre || lights.length > 0) && img.w > 0 && (
-        <svg aria-hidden className="pointer-events-none absolute inset-0 size-full overflow-visible">
-          {hasLights ? lights.map((l, i) => (
-            <g key={i} data-light-handle={i}>
-              <circle cx={img.x + l.x * img.w} cy={img.y + l.y * img.h} r={Math.max(4, l.radius * img.h)} fill="none" stroke="var(--kol-accent-primary)" strokeWidth="1" strokeDasharray="3 3" />
-              <circle cx={img.x + l.x * img.w} cy={img.y + l.y * img.h} r="4" fill="var(--kol-accent-primary)" />
-            </g>
-          )) : centre && (
-            <g data-centre-handle>
-              <circle cx={img.x + centre[0] * img.w} cy={img.y + centre[1] * img.h} r="5" fill="none" stroke="var(--kol-accent-primary)" strokeWidth="1.5" />
-            </g>
-          )}
-        </svg>
-      )}
-    </div>
-  )
-}
-
-function Aside({ live, caption, fieldMap, onFieldMap, description, below, size = '512 × 512 px', ...pad }) {
-  const mapDown = (e) => {
-    if (!onFieldMap) return
-    const r = e.currentTarget.getBoundingClientRect()
-    onFieldMap(r2((e.clientX - r.left) / r.width))
-  }
-  return (
-    <div className={`flex flex-col ${pad.wide ? 'min-h-0 flex-1' : ''} [--kol-fg-64:var(--kol-oq-64)] [--kol-fg-96:var(--kol-surface-on-primary)] [--kol-oq-16:var(--kol-ui-field)]`} data-preview-column>
-      <header className="flex items-baseline justify-between pb-4">
-        <h3 className={`${SECTION} text-surface-on-primary`}>Preview</h3>
-        <span className={`${HELP} text-oq-64`}>{live ? '●  Live' : '○  Paused'}</span>
-      </header>
-      <PreviewPad {...pad} />
-      {(caption || size) && (
-        <div className="flex justify-between border-b border-ui-line pt-3 pb-5">
-          <span className={`${HELP} text-oq-64`}>{caption}</span>
-          {size && <span className="font-[family-name:var(--kol-type-text-font,var(--kol-font-family-mono))] text-[10px] leading-[14px] text-oq-64">{size}</span>}
-        </div>
-      )}
-      {below}
-      {fieldMap && (
-        <div className="flex flex-col pt-4" data-field-map>
-          <span className={`pb-2 ${HELP} text-oq-64 uppercase`}>Field map</span>
-          <div className={`h-6.5 rounded-[var(--kol-radius-4)] bg-surface-primary ${onFieldMap ? 'cursor-crosshair' : ''}`} style={{ background: fieldMap.background }} role="img" aria-label={`Field map: ${fieldMap.left ?? ''}`} onPointerDown={mapDown} data-field-map-strip />
-          <div className="flex justify-between gap-2 pt-2.5">
-            <span className={`${LABEL} text-surface-on-primary`}>{fieldMap.left}</span>
-            <span className={`${HELP} text-oq-64`}>{fieldMap.right}</span>
-          </div>
-        </div>
-      )}
-      {description && <p className={`pt-6 ${HELP} text-oq-64`} data-control="Description">{description}</p>}
-      <p className={`pt-2 ${HELP} text-oq-64`}>Updates as you adjust settings.</p>
-    </div>
+    </LabeledControlSection>
   )
 }
 
@@ -318,8 +215,8 @@ const ADVANCED = new Map()
 
 export default function WindowGenerator({ tool, title, kind, dock, steps, step, onStep, params, groups = [], advanced = [], advancedKey,
   onExpand, canApply, applyHint, style, preset, live, onLive, onReset, onRandomise, onCancel, onApply,
-  preview, ratio, centre, onCentre, lights, onLights, caption, fieldMap, onFieldMap, description,
-  picker, mediaControl, onFromMedia, noParam, curves, wide = false, below, size, fill, randomiseScopes, ...rest }) {
+  preview, ratio = 1, centre, onCentre, lights, onLights, caption, fieldMap, onFieldMap, description,
+  picker, mediaControl, onFromMedia, noParam, curves, wide = false, below, size = '512 × 512 px', fill, randomiseScopes, ...rest }) {
   const [, redraw] = useState(0)
   const w = { picker, mediaControl, onFromMedia, noParam, curves, wide }
   const advOpen = !!ADVANCED.get(advancedKey)
@@ -340,8 +237,13 @@ export default function WindowGenerator({ tool, title, kind, dock, steps, step, 
       params={params}
       bodyKey={step}
       wide={wide}
-      aside={<Aside live={live} caption={caption} fieldMap={fieldMap} onFieldMap={onFieldMap} description={description} below={below} size={size}
-        preview={preview} ratio={ratio} centre={centre} onCentre={onCentre} lights={lights} onLights={onLights} wide={wide} />}
+      output={{
+        title: 'Preview', live: !!live, children: preview, pictureRatio: ratio, caption, size,
+        points: lights ?? (centre ? [{ x: centre[0], y: centre[1] }] : undefined),
+        onPoints: lights ? onLights : undefined, onPlace: centre ? onCentre : undefined, below,
+        strip: fieldMap && { label: 'Field map', ...fieldMap, onPick: onFieldMap },
+        notes: [description, 'Updates as you adjust settings.'],
+      }}
       actions={(
         <div className="mr-1 flex items-center gap-3">
           {onExpand && (
@@ -378,11 +280,11 @@ export default function WindowGenerator({ tool, title, kind, dock, steps, step, 
       <div>{groups.map((g, i) => <Group key={`${step}-${i}`} g={g} t={tool} w={w} />)}</div>
       {wide && fill && <div className="mt-5 flex min-h-0 flex-1 flex-col border-t border-ui-line pt-5" data-fill>{fill}</div>}
       {advCount > 0 && (
-        <section className={`flex flex-col gap-4 ${groups.length ? 'mt-5 border-t border-ui-line pt-5' : ''}`} data-group="Advanced">
+        <LabeledControlSection variant="window" className={groups.length ? 'mt-5 border-t pt-5' : ''} data-group="Advanced">
           <Collapsible size="sm" label="Advanced" note={`${advCount} more`} open={advOpen} onToggle={(v) => { ADVANCED.set(advancedKey, v); redraw((n) => n + 1) }}>
             <div className="flex flex-col">{advanced.map((g, i) => <Group key={`${step}-adv-${i}`} g={g} t={tool} w={w} />)}</div>
           </Collapsible>
-        </section>
+        </LabeledControlSection>
       )}
     </WindowFrame>
   )

@@ -1,4 +1,4 @@
-// url=https://www.figma.com/design/pkH8n7uJB7rIZltD92GtFk/kol-ds-ui--library?node-id=51-47956
+// url=https://www.figma.com/design/pkH8n7uJB7rIZltD92GtFk/kol-ds-ui--library?node-id=738-1198
 // source=packages/component/src/organisms/TransformationsPanel.jsx
 // component=TransformationsPanel
 import figma from 'figma'

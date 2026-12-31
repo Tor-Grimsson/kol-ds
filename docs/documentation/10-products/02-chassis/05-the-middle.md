@@ -3,7 +3,7 @@ title: What the middle may hold
 type: reference
 status: active
 created: 2026-12-26
-updated: 2026-12-28
+updated: 2026-12-30
 description: What the app may put between the rails
 aliases:
   - the middle
@@ -76,7 +76,7 @@ kol-monitor on 2026-12-26: 140 hits, 88 of them in its dev pages, so 52 count.
 |---|---|---|
 | 7 | The open field's module frame, body and closed unit | `ModuleFrame variant="outline"`, `ModuleBody`, `ModuleUnit` (kol-hardware) |
 | 5 | The field's level path, Group and Ungroup | `Breadcrumb` and `Button size="xs"` (kol-component) |
-| 7 | The canvas ground on four screens | `EditorShell docked`, with `canvasBg` for another ground |
+| 7 | The canvas ground on four screens | `ChassisEditor docked`, with `canvasBg` for another ground |
 | 5 | The rack's case | `RackCase` and `RackRow` (kol-hardware) |
 | 2 | The cables | `PatchCableOverlay` (kol-hardware) |
 | 4 | The patch table's rail that no screen opens | Out of the app; the docked one is on KOL parts |
@@ -101,11 +101,29 @@ The count of hand-made markup in the app's files is 0.
 
 A hit goes onto a KOL part or token. Where no part does the job, make it in the package it belongs to, never in the app.
 
+That count does not see a KOL part in the wrong place. `tools/chassis-check.js` does, on live screens at desk width, and its total is 0:
+
+```sh
+node _local/retired/418-phone-check-runner/run.mjs tools/chassis-check.js <address> <screens.json>
+```
+
+| Counts as a hit | Looked for |
+|---|---|
+| A bar inside a bar | a `ToolRail`'s root inside another's, which is what a `Transport` in a `ToolRail` draws |
+| A rail width set by the app | `--kol-rail-docked-w`, `--kol-editor-left-w` or `--kol-editor-right-w` set by anything but the theme or the rail's own drag |
+| The settings window's rows in a rail | a `SettingsSections` inside a docked `Rail` |
+| A Home with one view | a `ChassisHome` with its own `list`, no `controls.onView` and no `switch={false}` |
+
+1. The screens are a JSON list of `{ name, at, open, wait }`, as the phone check's. The showcase's is `tools/chassis-showcase.json`.
+2. The process ends on 0 only at total 0.
+3. `ToolRail`, `SettingsSections` and `ChassisHome` say the same in the console in dev, once each.
+4. A setting in the dock (a menu, a switch) is not counted: the page does not say which toggle is a tool.
+
 ## Wrong builds
 
 | Build | Do this |
 |---|---|
 | The board squeezed into rail sizes | Give it the middle, at the size the canvas allows |
-| A ground painted on a box inside the canvas | None: `EditorShell docked` paints `--kol-ui-canvas`. Another ground is its `canvasBg` |
+| A ground painted on a box inside the canvas | None: `ChassisEditor docked` paints `--kol-ui-canvas`. Another ground is its `canvasBg` |
 | A look written on a plain element in the app | Use the KOL part or token; where none exists, make it in a package |
 | A part that only one screen can use because it reads app files | Pass what it needs as props (`settings`, `labels`, `pages`) and move it into a package |

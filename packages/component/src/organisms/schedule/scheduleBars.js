@@ -10,10 +10,20 @@ export const barsIn = (events, start, count) => {
     let lane = ends.findIndex((x) => x < a)
     if (lane < 0) lane = ends.length
     ends[lane] = b
-    return { label: e.label, a, b, lane }
+    return { label: e.label, a, b, lane, first: e.first, source: e.source }
   })
   return { bars, lanes: ends.length }
 }
+
+/** The bars in date order, the order Tab reaches them */
+export const byDate = (bars) => [...bars].sort((x, y) => x.first - y.first)
+
+/** A pressable event bar: the ring inside it, a step up on hover. The bar has a ground of its own, so the hover is a class */
+export const PRESS_BAR = '[--kol-press-focus-offset:-2px] hover:bg-(--kol-schedule-event-hover)'
+/** A pressable row on the card: the ring inside it, the field's hover */
+export const PRESS_ROW = '[--kol-press-focus-offset:-2px] [--kol-press-hover-bg:var(--kol-ui-field-hover)]'
+/** A pressable row that is a field: the ring inside it, the field's hover as a class */
+export const PRESS_FIELD = '[--kol-press-focus-offset:-2px] hover:bg-(--kol-ui-field-hover)'
 
 /** The hours of one day: things that overlap stand side by side */
 export const sideBySide = (events) => {

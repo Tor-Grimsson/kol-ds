@@ -13,7 +13,7 @@ const activePath = (items, path) => items
   .sort((a, b) => b.path.length - a.path.length)[0]?.path
 
 /**
- * PhoneNav: An app's places on mobile, or a working screen's tools. As a round bar at the foot of the screen.
+ * PhoneNav: An app's places on mobile. Or a working screen's tools. As a round bar at the foot of the screen.
  *
  * It is as wide as what stands in it, centred, 21 above the foot, with every name under its icon. At most four places stand in the bar. With more, the first three stand there and More has the rest. A place with several pages has a `menu`, which opens over the bar as More does. Icons are lines, and the open place alone is solid, on the accent.
  *

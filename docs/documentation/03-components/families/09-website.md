@@ -28,7 +28,7 @@ A public site: navbar, footers, Section parts, content cards. Alias: `site`.
 
 How the family works together: [[../../04-compositions/07-content-system|Content system]].
 
-13 components, 13 pictured. Default on the left, Kolbox on the right.
+12 components, 12 pictured. Default on the left, Kolbox on the right.
 
 | Component | Drawn |
 |---|---|
@@ -42,7 +42,6 @@ How the family works together: [[../../04-compositions/07-content-system|Content
 | StickyNavCard | the progress page |
 | TakeoverMenu | not on the showcase: kol-framework: a website's frame and pages; kol-website and apps/layouts draw them |
 | TimeSet | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
-| WebsiteFooter | not on the showcase: kol-framework: a website's frame and pages; kol-website and apps/layouts draw them |
 | WebsiteNavbar | not on the showcase: kol-framework: a website's frame and pages; kol-website and apps/layouts draw them |
 | WorkViewToggle | not on the showcase: no package exports it |
 
@@ -107,12 +106,6 @@ The site's full-screen navigation menu.
 A project in time across four views.
 
 ![[../_assets/families/website/time-set--default.png|320]] ![[../_assets/families/website/time-set--kolbox.png|320]]
-
-## WebsiteFooter
-
-
-
-![[../_assets/families/website/website-footer--default.png|320]] ![[../_assets/families/website/website-footer--kolbox.png|320]]
 
 ## WebsiteNavbar
 

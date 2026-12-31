@@ -105,7 +105,7 @@ export function RightRailTop({ account, zoom, row, onPreview, onExport, preview 
 
 /**
  * RailPillRight: The minimized UI's right stack. Over the canvas at its top right, 12 in, its top 12 inside the top
- * ruler (the host sets `--kol-canvas-ruler`; EditorShell `docked rulers` does), its foot 12 above the canvas's. The
+ * ruler (the host sets `--kol-canvas-ruler`; ChassisEditor `docked rulers` does), its foot 12 above the canvas's. The
  * `children` are the screen's right rail (an `EditorRightRail` under its `RailTop`), drawn whole as one floating card.
  * Given `account`, `zoom` or `onPreview` it draws the old small pill instead, with `children` under it as given, until
  * kol-fxr moves.

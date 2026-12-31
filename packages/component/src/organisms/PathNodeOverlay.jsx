@@ -3,8 +3,9 @@ import { createPortal } from 'react-dom'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import { CanvasZoomContext } from '../hooks/canvasZoom.js'
 import {
-  normalizePathRings, pathD, nearestSegmentT, splitSegment, smoothNode, nearestSegment, pointInPolygon, pointOnSegment,
+  normalizePathRings, pathD, splitSegment, smoothNode, shiftNode, nearestSegment, pointInPolygon, pointOnSegment, modeOf, nodeMode, otherHandle,
 } from '../hooks/pathMath.js'
+import OverlayMark from '../utilities/OverlayMark.jsx'
 import Button from '../atoms/Button.jsx'
 import Divider from '../atoms/Divider.jsx'
 import { Menu } from '../molecules/Menu.jsx'
@@ -12,8 +13,11 @@ import { Menu } from '../molecules/Menu.jsx'
 /**
  * PathNodeOverlay: The points and handles of a path. Laid over the canvas to edit it in place.
  *
- * Drag a point or a handle; Alt and drag a point to pull handles out of it. Double click the line to add a point,
- * double click a point to make it a corner or smooth, press Delete to take the picked point away, and Escape to leave.
+ * Drag a point or a handle; Alt and drag a point to pull handles out of it. Drag a box over points to pick them, or
+ * Shift and click one to add it or take it out; a frame stands round two or more, and one drag moves them all. Double
+ * click the line to add a point, double click a point to make it a corner or smooth, press Delete to take the picked
+ * points away, and Escape to leave. A point's `mode` (`none`, `angle` or `mirror`, unset for `mirror`) is what dragging
+ * one handle does to the other; Alt breaks it for that drag.
  * Each drag is one step to undo. With `engine`, the full vector tools: Move, Lasso, Bend, Cut, Erase, Paint and Width.
  * `engine` is one object your app builds once: the edit store (`getVectorEdit`, `setVectorEdit`, `resetVectorEdit`,
  * `useVectorEdit`, `modeOf`, `otherHandle`), the path edits (`bendSegment`, `cutPath`, `eraseSegment`), paint
@@ -29,9 +33,69 @@ import { Menu } from '../molecules/Menu.jsx'
  * @param {Function} onExit  Escape, leave editing
  * @param {Function} [addLayer]  with `engine`: `(type, fields) => id`, for the second path a cut leaves
  * @param {Function} [select]  with `engine`: `(id) => void`, to keep this path picked after a cut
- * @param {Object} [engine]  your app's vector engine; unset, the one-point editor
+ * @param {Object} [engine]  your app's vector engine; unset, the plain point editor
+ * @param {Object[]} [layers]  without `engine`: many paths in place of `layer`, all edited at once, with points picked across them
+ * @param {'round'|'square'|'diamond'|'auto'} [pointMark]  a point's shape; `auto`, a corner is square and a smooth point round. Unset, square, and round with `engine`
+ * @param {'round'|'square'|'diamond'} [handleMark]  a handle end's shape; unset, round, and diamond with `engine`
+ * @param {Function} [onPicked]  `(picked) => void`, when the picked points or their values change, for the fields beside the canvas; null with
+ *                            none picked. `{ points: [{ id, index }], x, y, mode, onX, onY, onMode }`: `x` and `y` in canvas units and `mode`
+ *                            are null where the points differ, and `onX(x)`, `onY(y)` and `onMode(mode)` set every picked point in one step
+ * @param {Object} [drawing]  in place of `layer`: a path being drawn, `{ nodes, cursor }` in canvas units, its line out to the cursor and its
+ *                            points, the first one filled. It takes no press
  */
+const markOf = (mark, n) => (mark === 'auto' ? (n.in || n.out ? 'round' : 'square') : mark)
+
+function PathDrawing({ drawing: { nodes = [], cursor }, viewW, viewH, pointMark = 'square' }) {
+  const zoom = useContext(CanvasZoomContext)
+  if (!nodes.length) return null
+  const accent = 'var(--kol-accent-primary)'
+  const last = nodes[nodes.length - 1], from = last.out ?? last
+  const d = `${pathD(nodes, false)}${cursor ? ` C ${from.x} ${from.y} ${cursor.x} ${cursor.y} ${cursor.x} ${cursor.y}` : ''}`
+  return (
+    <svg width="100%" height="100%" viewBox={`0 0 ${viewW} ${viewH}`} preserveAspectRatio="none" className="pointer-events-none absolute inset-0" style={{ zIndex: 121 }} data-path-drawing>
+      <path d={d} fill="none" stroke={accent} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+      {nodes.map((n, i) => <OverlayMark key={i} shape={markOf(pointMark, n)} x={n.x} y={n.y} size={8} px={1 / zoom} picked={i === 0} />)}
+    </svg>
+  )
+}
+
+const NEAR = 0.005
+const one = (all) => (all.every((v) => Math.abs(v - all[0]) < NEAR) ? all[0] : null)
+
+function usePicked(onPicked, spots, change) {
+  const tell = useRef(onPicked), write = useRef(change)
+  tell.current = onPicked
+  write.current = change
+  const points = spots.map(({ id, index }) => ({ id, index }))
+  const x = spots.length ? one(spots.map((s) => s.x)) : null, y = spots.length ? one(spots.map((s) => s.y)) : null
+  const modes = new Set(spots.map((s) => modeOf(s.node)))
+  const mode = modes.size === 1 ? [...modes][0] : null
+  useEffect(() => {
+    tell.current?.(points.length ? {
+      points, x, y, mode,
+      onX: (to) => write.current((n, at) => shiftNode(n, to - at.x - n.x, 0)),
+      onY: (to) => write.current((n, at) => shiftNode(n, 0, to - at.y - n.y)),
+      onMode: (to) => write.current((n) => nodeMode(n, to)),
+    } : null)
+  }, [JSON.stringify(points), x, y, mode]) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => () => tell.current?.(null), [])
+}
+
+const corners = (a, b) => [a, { x: b.x, y: a.y }, b, { x: a.x, y: b.y }]
+const outline = (points) => `M${points.map((p) => `${p.x} ${p.y}`).join('L')}Z`
+
+function PickFrame({ spots }) {
+  if (spots.length < 2) return null
+  const xs = spots.map((s) => s.x), ys = spots.map((s) => s.y)
+  return <path d={outline(corners({ x: Math.min(...xs), y: Math.min(...ys) }, { x: Math.max(...xs), y: Math.max(...ys) }))} fill="none" stroke="var(--kol-accent-primary)" strokeWidth={1} vectorEffect="non-scaling-stroke" style={{ pointerEvents: 'none' }} data-path-frame />
+}
+
+function PickArea({ points }) {
+  return <path d={outline(points)} fill="color-mix(in srgb, var(--kol-accent-primary) 12%, transparent)" stroke="var(--kol-accent-primary)" strokeWidth={1} vectorEffect="non-scaling-stroke" style={{ pointerEvents: 'none' }} data-path-area />
+}
+
 export default function PathNodeOverlay(props) {
+  if (props.drawing) return <PathDrawing {...props} />
   return props.engine ? <VectorEdit {...props} /> : <NodeEdit {...props} />
 }
 
@@ -43,7 +107,8 @@ export default function PathNodeOverlay(props) {
  *           to select it; drag adjusts it, the other side following the node's handle mode (none, angle, mirror;
  *           Alt breaks it for that drag). Delete removes the selected handle, else the selected nodes (2 are kept).
  *           Double click an anchor: corner or smooth. Double click a segment: a new node there. Click the first
- *           anchor of an open path: it closes. Alt-drag an anchor: pull handles out of it.
+ *           anchor of an open path: it closes. Alt-drag an anchor: pull handles out of it. Drag from an empty place: a
+ *           box, and the nodes inside it are selected (Shift adds). A frame stands round two or more.
  *   Lasso   draw a loop; the nodes inside are selected (Shift adds).
  *   Bend    drag a segment: it curves, the grabbed point under the pointer. Click an anchor: corner or smooth. Drag
  *           from an anchor: pull handles out. Holding Cmd in Move is Bend for as long as it is held.
@@ -74,7 +139,7 @@ const VECTOR_KNOB = 7
 
 function VectorEdit({
   layer, viewW, viewH, toVirtual,
-  updateLayer, beginTransaction, commitTransaction, addLayer, select, onExit, engine,
+  updateLayer, beginTransaction, commitTransaction, addLayer, select, onExit, engine, pointMark = 'round', handleMark = 'diamond', onPicked,
 }) {
   const { getVectorEdit, setVectorEdit, resetVectorEdit, useVectorEdit, modeOf, otherHandle, bendSegment, cutPath, eraseSegment, shiftRegions } = engine
   const edit = useVectorEdit()
@@ -83,11 +148,11 @@ function VectorEdit({
   const [lasso, setLasso] = useState(null)
   const movedRef = useRef(false)
   const lassoRef = useRef([])
+  const boxRef = useRef(null)
   const nudgeTimer = useRef(null)
 
   const zoom = useContext(CanvasZoomContext)
-  const anchor = VECTOR_ANCHOR / zoom
-  const knob = VECTOR_KNOB / zoom
+  const px = 1 / zoom
 
   const nodesRef = useRef(layer.nodes)
   const holesRef = useRef(layer.holes)
@@ -127,6 +192,9 @@ function VectorEdit({
     })
   }
   const commitNodes = (nextNodes, extra) => { beginTransaction(); writeNodes(nextNodes, extra); commitTransaction() }
+
+  const spots = sel.filter((i) => nodes[i]).map((index) => ({ id: layer.id, index, node: nodes[index], x: layer.x + nodes[index].x, y: layer.y + nodes[index].y }))
+  usePicked(onPicked, spots, (change) => commitNodes(nodesRef.current.map((n, i) => (getVectorEdit().sel.includes(i) ? change(n, posRef.current) : n))))
 
   const commitPieces = (pieces) => {
     if (!pieces.length) return
@@ -295,14 +363,21 @@ function VectorEdit({
 
   useEffect(() => {
     if (!lasso) return undefined
-    const onMove = (e) => { const p = local(e); lassoRef.current = [...lassoRef.current, p]; setLasso(lassoRef.current) }
+    const insideOf = (loop) => nodesRef.current.map((n, i) => (pointInPolygon(n.x, n.y, loop) ? i : -1)).filter((i) => i >= 0)
+    const onMove = (e) => {
+      const p = local(e), box = boxRef.current
+      lassoRef.current = box ? corners(box.from, p) : [...lassoRef.current, p]
+      setLasso(lassoRef.current)
+      if (box) setSel([...new Set([...box.kept, ...insideOf(lassoRef.current)])])
+    }
     const onUp = (e) => {
       const loop = lassoRef.current
-      if (loop.length > 2) {
-        const inside = nodesRef.current.map((n, i) => (pointInPolygon(n.x, n.y, loop) ? i : -1)).filter((i) => i >= 0)
+      if (!boxRef.current && loop.length > 2) {
+        const inside = insideOf(loop)
         setSel(e.shiftKey ? [...new Set([...getVectorEdit().sel, ...inside])] : inside)
       }
       lassoRef.current = []
+      boxRef.current = null
       setLasso(null)
     }
     window.addEventListener('mousemove', onMove)
@@ -313,12 +388,17 @@ function VectorEdit({
   const onStageDown = (e) => {
     stop(e)
     if (tool === 'lasso') { lassoRef.current = [local(e)]; setLasso(lassoRef.current); return }
-    if (!e.shiftKey) setSel([])
+    const kept = e.shiftKey ? sel : []
+    setSel(kept)
+    if (tool !== 'move' || e.button !== 0) return
+    const from = local(e)
+    boxRef.current = { from, kept }
+    lassoRef.current = [from]
+    setLasso(lassoRef.current)
   }
 
   const accent = 'var(--kol-accent-primary)'
   const cursor = { move: 'default', bend: 'crosshair', cut: 'crosshair', erase: 'crosshair', lasso: 'crosshair', paint: 'crosshair', width: 'crosshair' }[tool]
-  const diamond = (x, y) => `${x},${y - knob / 2} ${x + knob / 2},${y} ${x},${y + knob / 2} ${x - knob / 2},${y}`
   const picked = (i, side) => edit.handle?.index === i && edit.handle?.side === side
   const nodeTools = tool !== 'paint' && tool !== 'width'
 
@@ -345,13 +425,13 @@ function VectorEdit({
             />
           )}
           {tool === 'width' && <WidthLayer engine={engine} layer={layer} zoom={zoom} local={local} updateLayer={updateLayer} beginTransaction={beginTransaction} commitTransaction={commitTransaction} />}
+          {nodeTools && <g transform={`translate(${-layer.x} ${-layer.y})`}><PickFrame spots={spots} /></g>}
           {nodeTools && nodes.map((n, i) => (
             <g key={`h${i}`}>
               {['in', 'out'].map((side) => n[side] && (
                 <g key={side}>
                   <line x1={n.x} y1={n.y} x2={n[side].x} y2={n[side].y} stroke={accent} strokeWidth={1} vectorEffect="non-scaling-stroke" opacity={0.7} />
-                  <polygon points={diamond(n[side].x, n[side].y)} fill={picked(i, side) ? accent : 'white'} stroke={accent}
-                    strokeWidth={1} vectorEffect="non-scaling-stroke"
+                  <OverlayMark shape={handleMark} x={n[side].x} y={n[side].y} size={VECTOR_KNOB} px={px} picked={picked(i, side)}
                     style={{ pointerEvents: 'auto', cursor: tool === 'erase' ? 'crosshair' : 'move' }}
                     onMouseDown={onHandleDown(i, side)}
                     data-vector-handle={`${i}:${side}`} data-selected={picked(i, side) || undefined} />
@@ -360,19 +440,18 @@ function VectorEdit({
             </g>
           ))}
           {nodeTools && nodes.map((n, i) => (
-            <circle key={`a${i}`}
-              cx={n.x} cy={n.y} r={anchor / 2}
-              fill={sel.includes(i) && !edit.handle ? accent : 'white'}
-              stroke={accent} strokeWidth={1} vectorEffect="non-scaling-stroke"
+            <OverlayMark key={`a${i}`}
+              shape={markOf(pointMark, n)} x={n.x} y={n.y} size={VECTOR_ANCHOR} px={px}
+              picked={sel.includes(i) && !edit.handle}
               style={{ pointerEvents: 'auto', cursor: tool === 'move' ? 'move' : cursor }}
               onMouseDown={onAnchorDown(i)}
               onDoubleClick={onAnchorDoubleClick(i)}
               data-vector-anchor={i} data-selected={sel.includes(i) || undefined} />
           ))}
-          {lasso && lasso.length > 1 && (
+          {lasso && lasso.length > 1 && (boxRef.current ? <PickArea points={lasso} /> : (
             <polyline points={lasso.map((p) => `${p.x},${p.y}`).join(' ')} fill="color-mix(in srgb, var(--kol-accent-primary) 12%, transparent)"
               stroke={accent} strokeWidth={1} strokeDasharray={`${4 / zoom} ${3 / zoom}`} vectorEffect="non-scaling-stroke" />
-          )}
+          ))}
         </g>
       </svg>
       <VectorStrip tool={edit.tool} bending={tool === 'bend'} onTool={(t) => setVectorEdit({ tool: t, handle: null })} onExit={onExit} closed={closed} />
@@ -513,7 +592,6 @@ function WidthLayer({ engine, layer, zoom, local, updateLayer, beginTransaction,
   }
 
   const accent = 'var(--kol-accent-primary)'
-  const r = DOT / 2 / zoom
   return (
     <>
       <path d={pathD(nodes, closed)} fill="none" stroke="transparent" strokeWidth={Math.max(16 / zoom, base)}
@@ -526,10 +604,10 @@ function WidthLayer({ engine, layer, zoom, local, updateLayer, beginTransaction,
           <g key={i} data-vector-width-point={i}>
             <line x1={c.x + nx * h} y1={c.y + ny * h} x2={c.x - nx * h} y2={c.y - ny * h} stroke={accent} strokeWidth={1} vectorEffect="non-scaling-stroke" />
             {[1, -1].map((sgn) => (
-              <circle key={sgn} cx={c.x + sgn * nx * h} cy={c.y + sgn * ny * h} r={r} fill="white" stroke={accent} strokeWidth={1} vectorEffect="non-scaling-stroke"
+              <OverlayMark key={sgn} x={c.x + sgn * nx * h} y={c.y + sgn * ny * h} size={DOT} px={1 / zoom}
                 style={{ pointerEvents: 'auto', cursor: 'ew-resize' }} onMouseDown={onDot(i, 'width')} data-vector-width-edge={i} />
             ))}
-            <circle cx={c.x} cy={c.y} r={r} fill={accent} stroke={accent} strokeWidth={1} vectorEffect="non-scaling-stroke"
+            <OverlayMark x={c.x} y={c.y} size={DOT} px={1 / zoom} picked
               style={{ pointerEvents: 'auto', cursor: 'move' }} onMouseDown={onDot(i, 'slide')} data-vector-width-mid={i} />
           </g>
         )
@@ -539,70 +617,74 @@ function WidthLayer({ engine, layer, zoom, local, updateLayer, beginTransaction,
 }
 
 const ANCHOR = 10
-const KNOB   = 5
+const KNOB = 10
 
 function NodeEdit({
-  layer, viewW, viewH, toVirtual,
-  updateLayer, beginTransaction, commitTransaction, onExit,
+  layer, layers, viewW, viewH, toVirtual,
+  updateLayer, beginTransaction, commitTransaction, onExit, pointMark = 'square', handleMark = 'round', onPicked,
 }) {
-  const [selNode, setSelNode] = useState(null)
-  const [drag, setDrag]       = useState(null)
-  const movedRef              = useRef(false)
+  const paths = layers ?? [layer]
+  const [picks, setPicks] = useState([])
+  const [drag, setDrag] = useState(null)
+  const [area, setArea] = useState(null)
+  const movedRef = useRef(false)
+  const pathsRef = useRef(paths)
+  const picksRef = useRef(picks)
+  pathsRef.current = paths
+  picksRef.current = picks
 
-  const zoom   = useContext(CanvasZoomContext)
-  const anchor = ANCHOR / zoom
-  const knob   = KNOB / zoom
+  const zoom = useContext(CanvasZoomContext)
+  const px = 1 / zoom
 
-  const nodesRef = useRef(layer.nodes)
-  const holesRef = useRef(layer.holes)
-  const posRef   = useRef({ x: layer.x, y: layer.y })
-  nodesRef.current = layer.nodes
-  holesRef.current = layer.holes
-  posRef.current   = { x: layer.x, y: layer.y }
+  const pathOf = (id) => pathsRef.current.find((l) => l.id === id)
+  const holds = (list, id, index) => list.some((p) => p.id === id && p.index === index)
+  const at = (e) => { const { vx, vy } = toVirtual(e.clientX, e.clientY); return { x: vx, y: vy } }
 
-  const nodes = layer.nodes ?? []
+  const writeNodes = (l, nodes) => {
+    const norm = normalizePathRings(nodes, l.holes)
+    updateLayer(l.id, { nodes: norm.nodes, holes: norm.holes, x: l.x + norm.dx, y: l.y + norm.dy, w: norm.w, h: norm.h })
+  }
+  const writePicked = (list, change) => {
+    beginTransaction()
+    for (const l of pathsRef.current) {
+      if (list.some((p) => p.id === l.id)) writeNodes(l, l.nodes.map((n, i) => (holds(list, l.id, i) ? change(n, l) : n)))
+    }
+    commitTransaction()
+  }
+
+  const spots = picks.flatMap(({ id, index }) => {
+    const l = paths.find((p) => p.id === id), node = l?.nodes?.[index]
+    return node ? [{ id, index, node, x: l.x + node.x, y: l.y + node.y }] : []
+  })
+  usePicked(onPicked, spots, (change) => writePicked(picksRef.current, change))
 
   useEffect(() => {
-    if (!drag) return
+    if (!drag) return undefined
     const onMove = (e) => {
       movedRef.current = true
-      const { vx, vy } = toVirtual(e.clientX, e.clientY)
-      const lx = vx - posRef.current.x
-      const ly = vy - posRef.current.y
-      const cur = nodesRef.current
-      const next = cur.map((n, i) => {
+      const p = at(e)
+      if (drag.type === 'anchor') {
+        const dx = p.x - drag.at.x, dy = p.y - drag.at.y
+        for (const l of drag.paths) {
+          if (drag.picks.some((k) => k.id === l.id)) updateLayer(l.id, { nodes: l.nodes.map((n, i) => (holds(drag.picks, l.id, i) ? shiftNode(n, dx, dy) : n)) })
+        }
+        return
+      }
+      const l = pathOf(drag.id)
+      const x = p.x - l.x, y = p.y - l.y
+      updateLayer(l.id, { nodes: l.nodes.map((n, i) => {
         if (i !== drag.index) return n
-        if (drag.type === 'anchor') {
-          const dx = lx - n.x
-          const dy = ly - n.y
-          return {
-            x: lx, y: ly,
-            in:  n.in  ? { x: n.in.x  + dx, y: n.in.y  + dy } : null,
-            out: n.out ? { x: n.out.x + dx, y: n.out.y + dy } : null,
-          }
-        }
-        if (drag.type === 'extract') {
-          return { ...n, out: { x: lx, y: ly }, in: { x: 2 * n.x - lx, y: 2 * n.y - ly } }
-        }
-        const mirror = { x: 2 * n.x - lx, y: 2 * n.y - ly }
-        if (drag.type === 'out') {
-          return { ...n, out: { x: lx, y: ly }, in: e.altKey ? n.in : mirror }
-        }
-        return { ...n, in: { x: lx, y: ly }, out: e.altKey ? n.out : mirror }
-      })
-      updateLayer(layer.id, { nodes: next })
+        if (drag.type === 'extract') return { ...n, out: { x, y }, in: { x: 2 * n.x - x, y: 2 * n.y - y } }
+        const other = otherHandle(n, drag.type, x, y, e.altKey ? 'none' : modeOf(n))
+        return drag.type === 'out' ? { ...n, out: { x, y }, in: other } : { ...n, in: { x, y }, out: other }
+      }) })
     }
     const onUp = () => {
+      const l = pathOf(drag.id)
       if (movedRef.current) {
-        const norm = normalizePathRings(nodesRef.current, holesRef.current)
-        updateLayer(layer.id, {
-          nodes: norm.nodes, holes: norm.holes,
-          x: posRef.current.x + norm.dx,
-          y: posRef.current.y + norm.dy,
-          w: norm.w, h: norm.h,
-        })
-      } else if (drag.type === 'anchor' && drag.index === 0 && !layer.closed && nodesRef.current.length >= 2) {
-        updateLayer(layer.id, { closed: true })
+        for (const path of pathsRef.current) if (drag.picks.some((k) => k.id === path.id)) writeNodes(path, path.nodes)
+      } else if (drag.type === 'anchor' && drag.index === 0 && drag.picks.length === 1 && !l.closed && l.nodes.length >= 2) {
+        updateLayer(l.id, { closed: true })
       }
       commitTransaction()
       setDrag(null)
@@ -613,93 +695,99 @@ function NodeEdit({
       window.removeEventListener('mousemove', onMove)
       window.removeEventListener('mouseup', onUp)
     }
-  }, [drag, layer.id, layer.closed, toVirtual, updateLayer, commitTransaction])
+  }, [drag, toVirtual, updateLayer, commitTransaction]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    if (!area) return undefined
+    const onMove = (e) => {
+      const to = at(e), loop = corners(area.from, to)
+      const inside = pathsRef.current.flatMap((l) => (l.nodes ?? []).flatMap((n, index) => (pointInPolygon(l.x + n.x, l.y + n.y, loop) && !holds(area.kept, l.id, index) ? [{ id: l.id, index }] : [])))
+      setPicks([...area.kept, ...inside])
+      setArea((a) => a && { ...a, to })
+    }
+    const onUp = () => setArea(null)
+    window.addEventListener('mousemove', onMove)
+    window.addEventListener('mouseup', onUp)
+    return () => { window.removeEventListener('mousemove', onMove); window.removeEventListener('mouseup', onUp) }
+  }, [!!area]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     const onKey = (e) => {
+      if (e.target?.closest?.('input, textarea, select, [contenteditable]')) return
       if (e.key === 'Escape') {
         e.preventDefault(); e.stopPropagation()
         onExit()
         return
       }
-      if ((e.key === 'Delete' || e.key === 'Backspace') && selNode != null) {
-        e.preventDefault(); e.stopPropagation()
-        const cur = nodesRef.current
-        if (cur.length <= 2) return
-        const kept = cur.filter((_, i) => i !== selNode)
-        const norm = normalizePathRings(kept, holesRef.current)
-        beginTransaction()
-        updateLayer(layer.id, {
-          nodes: norm.nodes, holes: norm.holes,
-          x: posRef.current.x + norm.dx,
-          y: posRef.current.y + norm.dy,
-          w: norm.w, h: norm.h,
-        })
-        commitTransaction()
-        setSelNode(null)
-      }
+      const list = picksRef.current
+      if ((e.key !== 'Delete' && e.key !== 'Backspace') || !list.length) return
+      e.preventDefault(); e.stopPropagation()
+      const cut = pathsRef.current.flatMap((l) => {
+        const kept = (l.nodes ?? []).filter((_, i) => !holds(list, l.id, i))
+        return kept.length < (l.nodes?.length ?? 0) && kept.length >= 2 ? [[l, kept]] : []
+      })
+      if (!cut.length) return
+      beginTransaction()
+      cut.forEach(([l, kept]) => writeNodes(l, kept))
+      commitTransaction()
+      setPicks([])
     }
     window.addEventListener('keydown', onKey, true)
     return () => window.removeEventListener('keydown', onKey, true)
-  }, [selNode, layer.id, updateLayer, beginTransaction, commitTransaction, onExit])
+  }, [updateLayer, beginTransaction, commitTransaction, onExit]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  const startDrag = (type, index) => (e) => {
+  const press = (e) => {
     e.preventDefault(); e.stopPropagation()
-    setSelNode(index)
+    document.activeElement?.blur?.()
+  }
+
+  const startDrag = (type, id, index) => (e) => {
+    press(e)
+    const mine = holds(picks, id, index)
+    if (type === 'anchor' && e.shiftKey) {
+      setPicks(mine ? picks.filter((p) => p.id !== id || p.index !== index) : [...picks, { id, index }])
+      return
+    }
+    const list = type === 'anchor' && mine && !e.altKey ? picks : [{ id, index }]
+    setPicks(list)
     movedRef.current = false
     beginTransaction()
-    const t = type === 'anchor' && e.altKey ? 'extract' : type
-    setDrag({ type: t, index })
+    setDrag({ type: type === 'anchor' && e.altKey ? 'extract' : type, id, index, picks: list, paths: pathsRef.current, at: at(e) })
   }
 
-  const commitNodes = (nextNodes) => {
-    const norm = normalizePathRings(nextNodes, holesRef.current)
-    beginTransaction()
-    updateLayer(layer.id, {
-      nodes: norm.nodes, holes: norm.holes,
-      x: posRef.current.x + norm.dx,
-      y: posRef.current.y + norm.dy,
-      w: norm.w, h: norm.h,
-    })
-    commitTransaction()
+  const onStageDown = (e) => {
+    press(e)
+    const kept = e.shiftKey ? picks : []
+    setPicks(kept)
+    if (e.button === 0) setArea({ from: at(e), to: null, kept })
   }
 
-  const onSegmentDoubleClick = (e) => {
-    e.preventDefault(); e.stopPropagation()
-    const { vx, vy } = toVirtual(e.clientX, e.clientY)
-    const lx = vx - posRef.current.x
-    const ly = vy - posRef.current.y
-    const cur = nodesRef.current
-    const segCount = cur.length - 1 + (layer.closed ? 1 : 0)
-    let best = null
-    for (let i = 0; i < segCount; i++) {
-      const hit = nearestSegmentT(cur[i], cur[(i + 1) % cur.length], lx, ly)
-      if (!best || hit.dist < best.dist) best = { index: i, ...hit }
-    }
-    if (!best) return
-    const { a, mid, b } = splitSegment(cur[best.index], cur[(best.index + 1) % cur.length], best.t)
+  const commitNodes = (l, nodes) => { beginTransaction(); writeNodes(l, nodes); commitTransaction() }
+
+  const onSegmentDoubleClick = (id) => (e) => {
+    press(e)
+    const l = pathOf(id), p = at(e), cur = l.nodes
+    const hit = nearestSegment(cur, !!l.closed, p.x - l.x, p.y - l.y)
+    if (!hit) return
+    const j = (hit.index + 1) % cur.length
+    const { a, mid, b } = splitSegment(cur[hit.index], cur[j], hit.t)
     const next = [...cur]
-    next[best.index] = a
-    next[(best.index + 1) % cur.length] = b
-    next.splice(best.index + 1, 0, mid)
-    commitNodes(next)
-    setSelNode(best.index + 1)
+    next[hit.index] = a
+    next[j] = b
+    next.splice(hit.index + 1, 0, mid)
+    commitNodes(l, next)
+    setPicks([{ id, index: hit.index + 1 }])
   }
 
-  const onAnchorDoubleClick = (i) => (e) => {
-    e.preventDefault(); e.stopPropagation()
-    const cur = nodesRef.current
-    const n = cur[i]
-    const toggled = (n.in || n.out)
-      ? { ...n, in: null, out: null }
-      : smoothNode(cur, i, !!layer.closed)
+  const onAnchorDoubleClick = (id, index) => (e) => {
+    press(e)
+    const l = pathOf(id), n = l.nodes[index]
+    const toggled = n.in || n.out ? { ...n, in: null, out: null } : smoothNode(l.nodes, index, !!l.closed)
     if (toggled === n) return
     beginTransaction()
-    updateLayer(layer.id, { nodes: cur.map((m, j) => (j === i ? toggled : m)) })
+    updateLayer(id, { nodes: l.nodes.map((m, i) => (i === index ? toggled : m)) })
     commitTransaction()
   }
-
-  const accent = 'var(--kol-accent-primary)'
 
   return (
     <svg
@@ -708,51 +796,28 @@ function NodeEdit({
       preserveAspectRatio="none"
       style={{ position: 'absolute', inset: 0, zIndex: 120, pointerEvents: 'none' }}
     >
-      <g transform={`translate(${layer.x} ${layer.y})`}>
-        <path
-          d={pathD(nodes, !!layer.closed)}
-          fill="none"
-          stroke="transparent"
-          strokeWidth={12 / zoom}
-          style={{ pointerEvents: 'stroke' }}
-          onMouseDown={(e) => { e.preventDefault(); e.stopPropagation() }}
-          onDoubleClick={onSegmentDoubleClick}
-        />
-        {nodes.map((n, i) => (
-          <g key={`h${i}`}>
-            {n.in && (
-              <>
-                <line x1={n.x} y1={n.y} x2={n.in.x} y2={n.in.y}
-                  stroke={accent} strokeWidth={1} vectorEffect="non-scaling-stroke" opacity={0.7} />
-                <circle cx={n.in.x} cy={n.in.y} r={knob} fill="white" stroke={accent}
-                  strokeWidth={1} vectorEffect="non-scaling-stroke"
-                  style={{ pointerEvents: 'auto', cursor: 'move' }}
-                  onMouseDown={startDrag('in', i)} />
-              </>
-            )}
-            {n.out && (
-              <>
-                <line x1={n.x} y1={n.y} x2={n.out.x} y2={n.out.y}
-                  stroke={accent} strokeWidth={1} vectorEffect="non-scaling-stroke" opacity={0.7} />
-                <circle cx={n.out.x} cy={n.out.y} r={knob} fill="white" stroke={accent}
-                  strokeWidth={1} vectorEffect="non-scaling-stroke"
-                  style={{ pointerEvents: 'auto', cursor: 'move' }}
-                  onMouseDown={startDrag('out', i)} />
-              </>
-            )}
-          </g>
-        ))}
-        {nodes.map((n, i) => (
-          <rect key={`a${i}`}
-            x={n.x - anchor / 2} y={n.y - anchor / 2}
-            width={anchor} height={anchor}
-            fill={i === selNode ? accent : 'white'}
-            stroke={accent} strokeWidth={1} vectorEffect="non-scaling-stroke"
-            style={{ pointerEvents: 'auto', cursor: 'move' }}
-            onMouseDown={startDrag('anchor', i)}
-            onDoubleClick={onAnchorDoubleClick(i)} />
-        ))}
-      </g>
+      <rect x={0} y={0} width={viewW} height={viewH} fill="transparent" style={{ pointerEvents: 'all' }} onMouseDown={onStageDown} data-path-stage />
+      {paths.map((l) => (
+        <path key={l.id} transform={`translate(${l.x} ${l.y})`} d={pathD(l.nodes, !!l.closed)} fill="none" stroke="transparent" strokeWidth={12 * px}
+          style={{ pointerEvents: 'stroke' }} onMouseDown={press} onDoubleClick={onSegmentDoubleClick(l.id)} />
+      ))}
+      <PickFrame spots={spots} />
+      {paths.map((l) => (
+        <g key={l.id} transform={`translate(${l.x} ${l.y})`}>
+          {(l.nodes ?? []).map((n, i) => ['in', 'out'].map((side) => n[side] && (
+            <g key={`${i}${side}`}>
+              <line x1={n.x} y1={n.y} x2={n[side].x} y2={n[side].y} stroke="var(--kol-accent-primary)" strokeWidth={1} vectorEffect="non-scaling-stroke" opacity={0.7} />
+              <OverlayMark shape={handleMark} x={n[side].x} y={n[side].y} size={KNOB} px={px}
+                style={{ pointerEvents: 'auto', cursor: 'move' }} onMouseDown={startDrag(side, l.id, i)} />
+            </g>
+          )))}
+          {(l.nodes ?? []).map((n, i) => (
+            <OverlayMark key={i} shape={markOf(pointMark, n)} x={n.x} y={n.y} size={ANCHOR} px={px} picked={holds(picks, l.id, i)}
+              style={{ pointerEvents: 'auto', cursor: 'move' }} onMouseDown={startDrag('anchor', l.id, i)} onDoubleClick={onAnchorDoubleClick(l.id, i)} />
+          ))}
+        </g>
+      ))}
+      {area?.to && <PickArea points={corners(area.from, area.to)} />}
     </svg>
   )
 }

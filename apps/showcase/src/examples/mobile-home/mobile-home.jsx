@@ -13,8 +13,8 @@ const FILES = [
   { id: 'notes', name: 'Notes', sub: '8 days ago', glyph: 'presentation' },
 ]
 const PLACES = [
-  { path: '/home', label: 'Home', icon: 'home-nav' },
-  { path: '/files', label: 'Files', icon: 'file-nav' },
+  { path: '/home', label: 'Home', icon: 'home' },
+  { path: '/files', label: 'Files', icon: 'file' },
   { path: '/chrome', label: 'Chrome', icon: 'panels-top-left', menu: [{ path: '/labs', label: 'Labs' }, { path: '/morph', label: 'Morph' }, { path: '/randomiser', label: 'Randomiser' }] },
   { path: '/docs', label: 'Docs', icon: 'book-open' },
   { path: '/settings', label: 'Settings', icon: 'settings-01' },

@@ -26,7 +26,7 @@ const RULED = {
   Media: 'MediaLibraryProvider',
   Docs: 'DocsSearchField ProsePreview',
   Website: 'WebsiteNavbar WebsiteFooter SectionFooter',
-  Core: 'Toast PasswordInput CollectionTable RecordManager',
+  Core: 'Toast PasswordInput CmsCollection RecordManager',
 }
 const BY_HAND = {
   Core: 'SettingsColophon SettingsLinks SettingsScaffold SettingsSwitch TabStrip NavRail SectionSplit CanvasFrame ShellSearchOverlay PageShell Resizable RouteLoader SettingsChoice ShortcutsOverlay SortableGrid',
@@ -46,7 +46,7 @@ const BY_PKG = {
 }
 const BY_REPO = {
   'kol-fxr': 'Editor', 'kol-ds-fxr': 'Editor', 'kol-website': 'Website', 'kol-branding': 'Website',
-  'kol-mirror': 'Hardware', 'kol-monitor': 'Dashboard', 'kol-atlas': 'Workbox',
+  'kol-monitor': 'Dashboard', 'kol-atlas': 'Workbox',
   'kol-foundry': 'Type lab', 'kol-r2b2': 'Media',
 }
 const BY_NAME = [

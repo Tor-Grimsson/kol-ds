@@ -31,7 +31,7 @@ function FileGrid({ files, onOpen }) {
 }
 
 /**
- * MobileStart: An app's first screen on mobile, after Apple's Preview. The app's name, a line under it and its icon; its big buttons; then its files in a rail, whose
+ * MobileStart: An app's first screen on mobile. After Apple's Preview. The app's name, a line under it and its icon; its big buttons; then its files in a rail, whose
  * head goes back, names the open folder, and has the grid, the dots and the search joined. A folder opens in the rail; the search looks in all of them.
  *
  * @param {ReactNode} name

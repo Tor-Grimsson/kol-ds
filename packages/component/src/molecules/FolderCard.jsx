@@ -1,6 +1,7 @@
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import Toggle from '../atoms/Toggle.jsx'
 import { fileAgo } from './ContentCard.jsx'
+import Output from './Output.jsx'
 
 /**
  * FolderCard: A folder with three covers. kol-fxr's folder card (its plan 94 1.2), lifted 2026-12-09
@@ -30,9 +31,7 @@ export default function FolderCard({ folder, onOpen, onStar, onMenu }) {
     >
       <div className="grid shrink-0 grid-cols-3 gap-2.5 px-4 pt-4" data-folder-covers>
         {[0, 1, 2].map((i) => (
-          <span key={i} className="aspect-video overflow-hidden rounded-[var(--kol-radius-8)] bg-ui-field" data-folder-cover>
-            {folder.covers?.[i] && <img src={folder.covers[i]} alt="" className="size-full object-cover" />}
-          </span>
+          <Output key={i} src={folder.covers?.[i]} fit="cover" aspect="16 / 9" ground="field" radius={8} data-folder-cover />
         ))}
       </div>
       <div className="flex shrink-0 items-center gap-3 px-4 py-3">

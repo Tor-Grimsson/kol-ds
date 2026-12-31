@@ -21,10 +21,33 @@ const ids = (items, out = []) => {
  * @param {'xs'|'sm'|'md'|'lg'} [size='xs']     the rows' height
  * @param {boolean}             [guides=false]  a thin line down each open folder's step, under its arrow
  * @param {Function}            [renderRow]     `(item, row) => node`, draw a row yourself; `row` holds `depth`, `expanded`, `onToggle`, `active` and `onClick`
+ * @param {Object[][]}          [groups]        in place of `items`: lists of rows to press or drag, `[[{ id, label, icon }]]`, 16 apart, none of them lit
+ * @param {string}              [dragType]      with `groups`: each row can be dragged, and a drop reads its id under this data type
  * @param {string}              [as='div']      the list's element; `ul` when `renderRow` draws `li`
  * @param {string}              [className]     on the list
  */
-export default function Tree({ items = [], selected, onSelect, open, defaultOpen = [], onOpenChange, size = 'xs', guides = false, renderRow, as: List = 'div', className = '' }) {
+function Groups({ groups, onSelect, dragType, size, className }) {
+  const drag = (id) => (dragType ? { draggable: true, onDragStart: (e) => { e.dataTransfer.setData(dragType, id); e.dataTransfer.effectAllowed = 'copy' } } : {})
+  return (
+    <div className={`flex min-w-0 flex-col gap-4 p-2 in-[.kol-section--rail]:px-0 ${className}`.trim()}>
+      {groups.map((rows, i) => (
+        <div key={rows[0]?.id ?? i} className="flex min-w-0 flex-col gap-2" data-tree-group>
+          {rows.map(({ id, ...row }) => (
+            <TreeRow key={id} size={size} {...drag(id)} {...row} onClick={() => onSelect?.({ id, ...row })} data-insert={id}
+              className="[--kol-tree-row-title-weight:var(--kol-ui-list-row-weight)]" />
+          ))}
+        </div>
+      ))}
+    </div>
+  )
+}
+
+export default function Tree({ groups, dragType, ...props }) {
+  if (groups) return <Groups groups={groups} dragType={dragType} onSelect={props.onSelect} size={props.size ?? 'xs'} className={props.className ?? ''} />
+  return <Branches {...props} />
+}
+
+function Branches({ items = [], selected, onSelect, open, defaultOpen = [], onOpenChange, size = 'xs', guides = false, renderRow, as: List = 'div', className = '' }) {
   const [ownOpen, setOwnOpen] = useState(() => (defaultOpen === true ? ids(items) : defaultOpen))
   const [ownPick, setOwnPick] = useState(null)
   const opened = open ?? ownOpen

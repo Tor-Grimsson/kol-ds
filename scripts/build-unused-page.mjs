@@ -17,7 +17,7 @@ const ASSETS = join(dirname(PAGE), '_assets/unused-components')
 const { FAMILIES, FAMILY_BY_NAME } = await import(join(REPO, 'scripts/data/nav/families.js'))
 const idx = JSON.parse(readFileSync(join(REPO, 'scripts/data/usage/usage-index.json'), 'utf8'))
 
-const KEEP = 'Histogram Legend ProportionBar ScatterPlot KanbanColumn TaskCard TaskRow SizeChip ValueField FunctionPlot SelectionMeasure MediaLibraryProvider DocsSearchField WebsiteNavbar Toast TimeStrip WebsiteFooter SectionFooter PasswordInput CollectionTable ProsePreview'
+const KEEP = 'Histogram Legend ProportionBar ScatterPlot KanbanColumn TaskCard TaskRow SizeChip ValueField FunctionPlot SelectionMeasure MediaLibraryProvider DocsSearchField WebsiteNavbar Toast TimeStrip WebsiteFooter SectionFooter PasswordInput CmsCollection ProsePreview'
 const RETIRE = ''
 const ruling = {}
 for (const n of KEEP.split(' ').filter(Boolean)) ruling[n] = 'Keep'

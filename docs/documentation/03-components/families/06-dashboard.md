@@ -71,7 +71,7 @@ How the family works together: [[../../04-compositions/09-dashboards-system|Dash
 
 ## CalendarHeatmap
 
-
+Days as tiles, weeks as columns.
 
 ![[../_assets/families/dashboard/calendar-heatmap--default.png|320]] ![[../_assets/families/dashboard/calendar-heatmap--kolbox.png|320]]
 

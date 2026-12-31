@@ -1,3 +1,6 @@
+import { IconLoader } from '@kolkrabbi/kol-icons'
+import ButtonSplit from './ButtonSplit.jsx'
+
 /**
  * RailHeader: A rail's title row. With a line under the title and its actions.
  *
@@ -7,9 +10,32 @@
  * @param {boolean}   [docked=false]    the header of a docked rail
  * @param {ReactNode} [leading]         a docked header: before the title
  * @param {'md'|'sm'} [size='md']       a docked header: one row 48 high, or the title over the subtitle
+ * @param {Object}    [file]            an open file's head in place of the title and the line: `{ name, onRename, onMenu, menuOpen, menuRef, menuLabel,
+ *                                      place, savedAgo, failed }`. The name is a field with `onRename`; `place` is the line under it, else
+ *                                      the line reads Saved with `savedAgo` ("2 min ago"), Not saved with `failed`, or Not saved yet
  * @param {string}    [className]       extra classes
  */
-export default function RailHeader({ docked, title, subtitle, actions, leading, size = 'md', className = '' }) {
+function FileName({ name, onRename, onMenu, menuOpen = false, menuRef, menuLabel = 'File menu' }) {
+  return (
+    <span ref={menuRef} className="-my-px -ml-1.5 flex min-w-0 max-w-[calc(100%+0.375rem)]">
+      <ButtonSplit variant="ghost" menuLabel={menuLabel} aria-expanded={menuOpen} onClick={onMenu} onMenu={onMenu} onRename={onRename} renameValue={onRename && name}
+        className={`min-w-0 [&>button]:px-[5px]! [&>button:first-child]:min-w-0 ${menuOpen ? 'is-open' : ''}`}>
+        <span className="truncate">{name}</span>
+      </ButtonSplit>
+    </span>
+  )
+}
+
+function FileSaved({ place, savedAgo, failed = false }) {
+  if (place != null) return <span data-file-place>{place}</span>
+  return <span role="status" className="flex items-center gap-1">{failed ? 'Not saved' : savedAgo != null ? <><IconLoader name="check" size={14} />Saved {savedAgo}</> : 'Not saved yet'}</span>
+}
+
+export default function RailHeader({ file, ...props }) {
+  return <Header {...(file && { docked: true, size: 'sm', title: <FileName {...file} />, subtitle: <FileSaved {...file} /> })} {...props} />
+}
+
+function Header({ docked, title, subtitle, actions, leading, size = 'md', className = '' }) {
   if (docked) {
     const sm = size === 'sm'
     return (

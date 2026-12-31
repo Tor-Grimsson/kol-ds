@@ -4,8 +4,7 @@
 import figma from 'figma'
 
 const instance = figma.selectedInstance
-// stacked left the code on 2026-12-25 and the master still draws it: its example is the plain row
-const variant = instance.getEnum('variant', { "underline": ' variant="underline"', "chip": ' variant="chip"', "text": ' variant="text"', "track": ' variant="track"', "stacked": '' })
+const variant = instance.getEnum('variant', { "underline": ' variant="underline"', "chip": ' variant="chip"', "text": ' variant="text"', "track": ' variant="track"', "cell": ' variant="cell"' })
 
 export default {
   example: figma.code`<TabsRow${variant} tabs={tabs} value={tab} onChange={setTab} />`,

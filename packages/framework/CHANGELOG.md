@@ -1,5 +1,9 @@
 # @kolkrabbi/kol-framework
 
+## 0.99.0: 2026-12-30
+
+- BREAKING: `WebsiteFooter` is no longer exported. Nothing imported it; `WebsiteLayout` still draws its foot.
+
 ## 0.98.0: 2026-12-29
 
 - `MarkdownBody`: in a table whose first column is headed `keys`, each key in that column is a `Kbd`. A typed command stays text.

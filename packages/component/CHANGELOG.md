@@ -1,5 +1,89 @@
 # @kolkrabbi/kol-component
 
+## 0.484.0: 2026-12-31
+
+- Fix: `ColorInputRow` `joined` shows all six characters of the hex in a field 128 wide or more, as beside an eye, a minus and a diamond in a 240 rail. Where room is short the percent gives way, from 56 to 50. This replaces 0.483.0's `narrow`, which is gone.
+- Fix: `RailTweaks`: a `color` with `opacity`, or a `gradient`, with a keyframe diamond has its label over it where the row is too narrow for both, as in a 240 rail.
+- `RailPosition`: `flippable={false}` leaves out the flips, and with `rotatable={false}` the whole row. `children` stand under the fields.
+
+## 0.483.0: 2026-12-31
+
+- Fix: `RailTweaks` shows all six characters of a colour's hex beside its percent in a 240 rail. The percent is 48 wide, as in `PickerFill`'s list of stops; it was 56.
+- Fix: `RailTweaks` keeps the handles of a `gradient` inside the row. The bar starts and ends 12 in.
+- `ColorInputRow` `joined`: `narrow`, those widths for a row beside a label.
+
+## 0.482.0: 2026-12-31
+
+- `RailPosition`, `RailSizeRow`, `RailLayout`: a value of `null` (`x`, `y`, `rotation`, `w`, `h`) reads Mixed, and a new value can be typed over it. It read 0.
+- `RailAppearance`: with `radius` or one of `radii` `null`, the single corner fields read Mixed too. They read 0.
+
+## 0.481.0: 2026-12-31
+
+- `PickerFill`: with one entry in the gradient's `kinds` there is no type menu.
+- `RailTweaks`: three or four options whose names do not fit side by side are a select, so no name is cut.
+- `RailPosition`, `RailLayout`, `RailSizeRow`, `RailAppearance`: `ends`, a node at a field's end by the field's name, such as a keyframe diamond. `{ x, y, rotation }`, `{ w, h }` and `{ opacity, radius, radii }`, `radii` a list of four.
+- `PopoverEffect`: `onName`, a press on the name calls it and no menu opens.
+- `PickerFill`: Shader's icon is `paint-shader`. It needs the kol-icons released with it.
+
+## 0.480.0: 2026-12-31
+
+- `Output` (new): a box with a picture in it. An image, a canvas, a drawn canvas or any node; `aspect`, `ground`, a head, a caption, pressed and picked, `floating`, `points`, `pageWidth`.
+- `WindowFrame`: `output` draws the right column from data, with `Output`. `steps` takes icons and groups, and `search` and `onSearch` put a field over them. With no `output` and no `aside` there is no column, and with no `footer` no foot. `aside` still works.
+- `LabeledControlSection`: `variant="window"`, a section of a window's content.
+- `WindowGenerator`, `MotionWindow`, `WindowColorModes`, `WindowExport`, `WindowExportFrame`: the preview column is `WindowFrame`'s. Same props. The preview's `data-*` hooks are gone but `data-export-size` and `data-render-line`.
+- `TabsRow` `choice` has no padding or gap. `DeckSections` drops its own copy of that look.
+- `Menu`: `tickVariant` (`end`, `start`, `checkbox`), `foot`, and `mark` on a row. `MenuSelect`: `chevron`, `showTicked`. `MenuDropdown`: `mark` on an option, and headings in a free list.
+- `Bezier`: `controls={false}` leaves the box alone. `KineticPanel` draws its path pad with it. Change of look: the pad's points and line are Bezier's. Double click adds a point; Alt and click removes one.
+- `ColorInputRow`, `FieldPair`: `selected`, `onSelect`, `grip`.
+- `CanvasFrame`: the layer scales in the same paint as its frame.
+- `RailTweaks`: editors `shape`, `picture` and `point`; `dots`, `locks` with `onLock`, `resets`, `onUpload`, `onLibrary`. `enum` options may be `{ value, label }`.
+- `RailHeader`: `file` draws an open file's name with its menu, and when it was saved. `TypeScreenChrome` uses it.
+- `Tree`: `groups` and `dragType` draw a list of things to press or drag.
+- `AssetGrid`: `tiles`, `value`, `onPick`, `aspect` and `nameWrap` draw tiles to pick. `LineSwellSettings`, `WindowLineSwell` and `WindowAssets` use it.
+- `SelectionOverlay`: `variant` `area`, `distance` (with `to`) and `snap`. `PathNodeOverlay`: `layers`, `pointMark`, `handleMark`, `drawing`.
+- Exported: `OffOn`, `AboutButton`, `RollScopes`, `FieldRange`, `useMarquee`.
+- `Output` takes `canvasAttrs`, attributes for your canvas itself; `aspect="auto"`, the picture's own shape; and `ground="field"`.
+- `ContentMedia`, `MediaTile`, `FolderCard`, `ContentCard` and `WindowNewSlide` draw their pictures with `Output`. Same props. A `media` node taller than a record card's cover is clipped.
+- `OverlayMark` (new): one drawing for every canvas handle, round, square or diamond. `PathNodeOverlay`, `OverlayShapeHandles`, `SelectionOverlay`, `ObjectControlGradient`, `Bezier` and the mesh and freeform points draw it. Change of look: a gradient's dots are 10 px with an accent edge and keep their size under zoom; Bezier's smooth points are round, corners square, handle ends diamond.
+- `ObjectControlGradient`: `kind="ring"` (`ring`, `onRing`: a centre, a radius and an angle) and `kind="point"` (`point`, `onPoint`), a tag with name and value on a held or hovered handle, `scale`.
+- `PathNodeOverlay`: a box dragged from an empty place picks points, a frame stands round the picked, many points across `layers`, and `onPicked` hands out `{ points, x, y, mode, onX, onY, onMode }`. Without `engine` a point's `mode` is followed, and keys ignore typing in a field.
+- `RailTweaks`: `tabs` over its sections, a keyframe diamond at a row's end (`keyframes`, `onKeyframe`), a `transform` editor, `bare`. Change of look: three or four options are a choice, more are a filled select, never an outlined dropdown. A bound row keeps its control. A range that crosses 0 fills from 0.
+- `PickerFill`: the kind Shader (`shader`), its rows drawn from a settings list.
+- `AssetGrid`: `search`, a `group` on a tile for headings, and `before` with `after` for a split tile. `RailTweaks`' shape picker uses it.
+- `ControlSlider`: `fillFrom`.
+- `Bezier`: `variant="spring"` draws a spring from one bounce value. `springAt` is exported.
+- `RailTweaks`: a `gradient` editor for a list of stops, and a `color` with `opacity: true` holds `{ color, opacity }`.
+
+## 0.479.0: 2026-12-31
+
+- `GrowthLineStage` is `LoaderGrowth`: the app loader's growing line, the same props. The old name resolves for one release.
+- `KineticPanel`: each row of the Elements list is a `FileRow`. Same callbacks. With one element the delete button is not drawn.
+
+## 0.478.0: 2026-12-31
+
+- `SelectionOverlay` `variant="corners"`: with no rotation the line and the four squares land on whole device pixels at any zoom and pan.
+- `SelectionOverlay` `variant="corners"`: `radius` draws four round corner radius handles (`data-handle="RAD-NW"`, `RAD-NE`, `RAD-SE`, `RAD-SW`); `radiusActive` draws the `Radius 10` chip and the rounded outline. The drag is the host's.
+
+## 0.477.0: 2026-12-30
+
+- `Schedule` takes `onEvent`: `(event) => void`. Set, every event in all four views is a button, and so are its rows under the week. A press hands back the event as you gave it and does not call `onSelect`.
+- `Schedule`'s events may carry an `id`; it is handed back untouched. `href` on an event is not read.
+- `WindowNew`: `name`, `onName`, `nameLabel` and `nameError` draw a name field over the size fields; Create is off while the name is empty or in error, and `onCreate` gets `name`.
+- `WindowNew`: `multiple`, `picked` and `onPicked` let a press on a tile add it or take it away; Width, Height and swap are not drawn, a double press does not create, Create is off with no tile picked, and `onCreate` gets `sizes: [{ id, name, w, h }]` in place of `w` and `h`.
+- `ChassisEditor`: `resizable` now works with `docked`. The frame wraps `left` in `RailResize token="kol-kolbox-rail-left"` and `right` in `RailResize token="kol-kolbox-rail-right"`. The default stays `false`, a rail handed over already in a `RailResize` is not wrapped again, and a phone has no edge.
+- `ChassisEditor`: the docked canvas sets `--kol-canvas-dock`, the height the `toolbar` covers at its foot (60: the bar's 48 and the 12 under it), and `0px` with no `toolbar` and on a phone. Fit a picture with `pb-(--kol-canvas-dock)`. The `canvasFooter` is not in the token.
+- `SettingsSections` inside a docked `Rail` warns in dev.
+- `LeftRail`: a `layers` row also takes `visible`, `onToggleVisible`, `locked`, `onToggleLock`, `onRename` and `onToggle`. With any of them the row is a `LayerRow`; with none it is drawn as before.
+- `LeftRail`: `layers` or `list` given beside `sections` draws the Layers section after them. With `sections` alone nothing changes.
+- `FilesList` draws its rows with `FileRow`, the row `Files` draws. `FileRow`: `lead`, drawn `columns` with `phone` and `className`, `tracks`, `actions`, `onOpen`, `tree`; `TreeRow`: size `xl`, 48 high. A row's text no longer selects.
+- `TabsRow`: a chip tab with an `href` is a link (`linkComponent` for a router's Link), so a command-click or a middle click opens it in a new tab.
+- CHANGE OF LOOK: `CodeCell` is on `CodeBlock`'s surface: its ground, its 1px line, its corner, its padding and its number column. New prop `size` (`sm` or `md`).
+- `Rail`: a `resizable` rail no longer clips its grip.
+- `FilesList` (new name of `FileTable`): the same part, the same props. `FileTable` and Table's `variant="files"` resolve for one release.
+- `ChassisEditor` (new name of `EditorShell`) and `CmsCollection` (new name of `CollectionTable`): the same parts, the same props. The old names resolve for one release.
+- BREAKING: `ProsePreview` and `SectionCardItem` are gone. Nothing imported them.
+- `FileRow`: the folder the picked file is in takes the row fill.
+
 ## 0.476.0: 2026-12-29
 
 - `Table` to the references (shadcn's Table and Data Table in `ref-des-tols`, frames `25:58178` and `25:73563`).

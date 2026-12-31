@@ -1,13 +1,15 @@
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import { formatCount } from '../shared/formatSeries.js'
+import useChartEntry from '../shared/useChartEntry.js'
 
-export default function FunnelChart({ title, steps = [], loading }) {
+export default function FunnelChart({ title, steps = [], loading, play = false, hidden = false }) {
+  const entry = useChartEntry(play, hidden)
   const first = steps[0]?.visitors || 0
   const last = steps[steps.length - 1]?.visitors || 0
   const conv = first ? (last / first) * 100 : 0
   const p = (v) => `${Math.round(v * 100) / 100}%`
   return (
-    <div className="pt-4">
+    <div className={`pt-4 ${entry.uncover}`.trim()} {...entry.attr}>
       <div className="flex flex-wrap items-center gap-3 pb-6">
         <h3 className="kol-helper-14 text-fg-96 flex-1">{title}</h3>
         <span className="kol-helper-12 text-fg-48">{steps.length}-step funnel</span>

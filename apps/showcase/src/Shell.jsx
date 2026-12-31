@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { Button, NavRow, useScrollSpy } from '@kolkrabbi/kol-component'
+import { Button, NavGroup, NavRow, useScrollSpy } from '@kolkrabbi/kol-component'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import { RightRail, ShellLayout, SHELL_SCROLL_ROOT } from '@kolkrabbi/kol-shell'
-import { SECTIONS, hrefOf } from './catalog.js'
+import { SECTIONS, hrefOf, namesOf } from './catalog.js'
 import { SEARCH, pageOf } from './content.js'
 import { ICONS_ALL, ICON_GROUPS } from './icons.js'
 
@@ -11,12 +11,18 @@ const REPO = 'https://github.com/Tor-Grimsson/kol-ds'
 const DISPLAY = { style: false, styleDefault: 'kolbox' }
 const HOME = { id: 'home', label: 'Home', path: '/', icon: 'home' }
 const ROUTES = [HOME, ...SECTIONS.map(({ id, label, path, icon }) => ({ id, label, path, icon }))]
-const RailList = ({ label, pages, onNavigate }) => {
+/** A group of the rail: its `pages`, or `groups` of them, each a NavGroup that is open while you are on one of its pages. */
+const RailList = ({ label, pages = [], groups = [], onNavigate }) => {
   const { pathname } = useLocation()
+  const row = ({ name, href, cleared, count, selected = pathname === href }) => <NavRow key={href} href={href} linkComponent={Link} selected={selected} onClick={onNavigate} label={name} count={count} trailing={cleared && <span role="img" aria-label="Cleared" className="size-1.5 rounded-full bg-(--ui-success)" />} />
   return (
   <NavRow heading fold={false} label={label}>
     <nav aria-label={label} className="shell-nav-items">
-      {pages.map(({ name, href, cleared, count, selected = pathname === href }) => <NavRow key={href} href={href} linkComponent={Link} selected={selected} onClick={onNavigate} label={name} count={count} trailing={cleared && <span role="img" aria-label="Cleared" className="size-1.5 rounded-full bg-(--ui-success)" />} />)}
+      {pages.map(row)}
+      {groups.map((g) => {
+        const here = g.pages.some((p) => p.href === pathname)
+        return <NavGroup key={`${g.label}${here ? ' here' : ''}`} label={g.label} count={g.pages.length} defaultOpen={here}>{g.pages.map(row)}</NavGroup>
+      })}
     </nav>
   </NavRow>
   )
@@ -53,9 +59,12 @@ function Sidebar({ activeRoute, onNavigate }) {
     <div ref={stack} className="shell-rail-stack">
       {onNavigate && <RailList label="Menu" pages={ROUTES.map(({ label, path }) => ({ name: label, href: path }))} onNavigate={onNavigate} />}
       {activeRoute?.id === 'icons' && <IconIndex onNavigate={onNavigate} />}
-      {sections.flatMap((s) => Object.entries(s.groups).filter(([, names]) => names.length).map(([group, names]) => (
-        <RailList key={s.id + group} label={group} pages={names.map((name) => ({ name, href: hrefOf(s, name), cleared: s.components && pageOf(name).meta.status === 'cleared' }))} onNavigate={onNavigate} />
-      )))}
+      {sections.flatMap((s) => {
+        const rows = (names) => names.map((name) => ({ name, href: hrefOf(s, name), cleared: s.components && pageOf(name).meta.status === 'cleared' }))
+        return Object.entries(s.groups).filter(([, names]) => namesOf(names).length).map(([group, names]) => (Array.isArray(names)
+          ? <RailList key={s.id + group} label={group} pages={rows(names)} onNavigate={onNavigate} />
+          : <RailList key={s.id + group} label={group} groups={Object.entries(names).map(([sub, under]) => ({ label: sub, pages: rows(under) }))} onNavigate={onNavigate} />))
+      })}
     </div>
   )
 }
@@ -63,10 +72,10 @@ function Sidebar({ activeRoute, onNavigate }) {
 const placesOf = ({ activeRoute }) => [
   { id: 'menu', label: 'Menu', items: ROUTES.map((r) => ({ ...r, selected: r.id === activeRoute?.id })) },
   ...(activeRoute?.id === 'icons' ? [{ id: 'groups', label: 'Groups', items: [{ id: 'all', label: 'All', path: '/icons', count: ICONS_ALL.length, selected: false }, ...ICON_GROUPS.map(({ id, label, count }) => ({ id, label, count, path: `/icons?group=${id}` }))] }] : []),
-  ...SECTIONS.flatMap((s) => Object.entries(s.groups).filter(([, names]) => names.length).map(([group, names]) => ({ id: s.id + group, label: group, items: names.map((name) => ({ id: name, label: name, path: hrefOf(s, name) })) }))),
+  ...SECTIONS.flatMap((s) => Object.entries(s.groups).filter(([, names]) => namesOf(names).length).map(([group, names]) => ({ id: s.id + group, label: group, items: namesOf(names).map((name) => ({ id: name, label: name, path: hrefOf(s, name) })) }))),
 ]
 
-/** The page's own headings, read off the page. */
+/** The page's own headings, read off the page. One that stands over a preview says so with `data-preview`. */
 function useHeadings() {
   const { pathname } = useLocation()
   const [items, setItems] = useState([])
@@ -75,7 +84,7 @@ function useHeadings() {
     if (!main) return undefined
     const read = () => setItems([main.querySelector('h1'), ...main.querySelectorAll('section[id] > h2, section[id] > h3[id]')].filter(Boolean).map((h) => {
       if (h.tagName === 'H1' && !h.id) h.id = 'page-top'
-      return { id: h.id || h.parentElement.id, label: h.textContent.trim(), sub: h.tagName === 'H3' }
+      return { id: h.id || h.parentElement.id, label: h.textContent.trim(), sub: h.tagName === 'H3', preview: h.dataset.preview != null }
     }))
     const frame = requestAnimationFrame(read)
     return () => cancelAnimationFrame(frame)
@@ -98,7 +107,8 @@ export function SkillCard() {
 function PageRail() {
   const headings = useHeadings()
   const activeId = useScrollSpy(headings.map((h) => h.id), { root: SHELL_SCROLL_ROOT })
-  return <RightRail title="On This Page" toc={headings} activeId={activeId} links={false} icon={IconLoader} footer={<SkillCard />} />
+  const toc = headings.map(({ preview, label, ...h }) => ({ ...h, label: preview ? <span data-preview>{label}</span> : label }))
+  return <RightRail title="On This Page" toc={toc} activeId={activeId} links={false} icon={IconLoader} footer={<SkillCard />} />
 }
 
 export default function Shell() {

@@ -2,7 +2,7 @@
 aka: [Landing page, Signed-out page, Home page, Hero]
 title: AppLanding
 description: An app's signed-out page, in four variants. Window (A) is shown first.
-related: [CatalogHome, SignInPage, TerminalWindow, SectionSplit]
+related: [ChassisHome, SignInPage, TerminalWindow, SectionSplit]
 source: packages/shell/src/AppLanding.jsx
 parts:
   - AppLanding

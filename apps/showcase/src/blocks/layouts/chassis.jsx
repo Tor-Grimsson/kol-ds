@@ -1,10 +1,10 @@
 import { useRef, useState } from 'react'
-import { Button, EditorShell, FileTable, HomeRail, LeftRail, Menu, RailSwitcher, RailTweaks, useMobile } from '@kolkrabbi/kol-component'
-import { BrowserTopBar, CatalogHome, EditorRightRail, PhoneLayout, PhoneListRow, ToolRail } from '@kolkrabbi/kol-shell'
+import { Button, ChassisEditor, HomeRail, LeftRail, Menu, RailSwitcher, RailTweaks, useMobile } from '@kolkrabbi/kol-component'
+import { BrowserTopBar, ChassisHome, EditorRightRail, PhoneLayout, PhoneListRow, ToolRail } from '@kolkrabbi/kol-shell'
 
 const HOUR = 3600000
 const file = (id, name, photo, hours) => ({ id, name, thumb: `/samples/photos/${photo}.jpg`, modified: Date.now() - hours * HOUR, created: Date.now() - hours * 9 * HOUR })
-const FILES = [file('harbour', 'Harbour', 'tt-01', 2), file('dawn', 'Dawn', 'tt-02', 26), file('small-room', 'Small room', 'tt-03', 75), file('shore', 'Shore', 'tt-04', 190)]
+const FILES = [file('harbour', 'Harbour', 'tt-01', 2), file('dawn', 'Dawn', 'tt-02', 26), file('small-room', 'Small room', 'tt-03', 75), { ...file('shore', 'Shore', 'tt-04', 190), media: <img src="/samples/photos/tt-04.jpg" alt="" className="size-full object-cover" /> }]
 
 const PLACES = [
   { path: '/recents', icon: 'clock', label: 'Recents', files: FILES.slice(0, 2) },
@@ -24,13 +24,12 @@ const sectionsOf = (onOpen, onPlace) => [
 
 function Home({ place, onPlace, onOpen }) {
   const [query, setQuery] = useState('')
-  const [view, setView] = useState('grid')
   const [selected, setSelected] = useState(new Set())
   const files = place.files.filter((f) => f.name.toLowerCase().includes(query.toLowerCase()))
   return (
     <div className="h-dvh">
-      <CatalogHome title={place.label} sections={sectionsOf(onOpen, onPlace)} view={view} controls={{ onView: setView }} cards={files} cardProps={{ onOpen }}
-        list={(verbs) => <FileTable rows={files} {...verbs} />} selected={selected} onSelect={setSelected} scope={place.path}
+      <ChassisHome title={place.label} sections={sectionsOf(onOpen, onPlace)} cards={files} cardProps={{ onOpen }}
+        selected={selected} onSelect={setSelected} scope={place.path}
         sidebar={<HomeRail title="Home" query={query} onQueryChange={setQuery} starred={null} account={{ name: 'Ada Berg', initial: 'A' }}
           items={PLACES.map((p) => ({ id: p.path, icon: p.icon, label: p.label, count: p.files.length, selected: p === place, onClick: () => onPlace(p.path) }))} />}
         topBar={<BrowserTopBar crumbs={[place.label]} actions={<Button size="xs" variant="primary" onClick={() => onOpen(FILES[0])}>Open the latest</Button>} />} />
@@ -49,11 +48,11 @@ function Editor({ open, onHome, layer, onLayer, values, onChange, picture }) {
       <Menu aria-label="Main menu" anchor={mark} open={menu} onClose={() => setMenu(false)} placement="right-start" onSelect={(r) => r.run()}
         groups={[[{ label: 'Home', icon: 'home', run: onHome }]]} />
       <div className="h-full min-w-0 flex-1">
-        <EditorShell docked toolbar={<ToolRail tools={TOOLS} value={tool} onChange={setTool} />}
+        <ChassisEditor docked toolbar={<ToolRail tools={TOOLS} value={tool} onChange={setTool} />}
           left={<LeftRail file={open.name} place="Files" layers={LAYERS.map((l) => ({ ...l, depth: 0, selected: l.id === layer, onClick: () => onLayer(l.id) }))} />}
           right={<EditorRightRail title={LAYERS.find((l) => l.id === layer).label}>{layer === 'picture' && <RailTweaks spec={SETTINGS} values={values} onChange={onChange} />}</EditorRightRail>}>
           {picture}
-        </EditorShell>
+        </ChassisEditor>
       </div>
     </div>
   )
@@ -67,7 +66,7 @@ function Phone({ place, onPlace, open, onOpen, layer, onLayer, values, onChange,
   }
   if (!open) return (
     <PhoneLayout places={PLACES} currentPath={place.path} onNavigate={onPlace}>
-      <CatalogHome title={place.label} sections={sectionsOf(onOpen, onPlace)} cards={place.files} cardProps={{ onOpen }} />
+      <ChassisHome title={place.label} sections={sectionsOf(onOpen, onPlace)} cards={place.files} cardProps={{ onOpen }} />
     </PhoneLayout>
   )
   return (

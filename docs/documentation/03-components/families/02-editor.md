@@ -28,7 +28,7 @@ kol-fxr's canvas editor: tools, layers, inspector, overlays, export. Alias: `fxr
 
 How the family works together: [[../../04-compositions/29-chassis|Chassis]].
 
-96 components, 56 pictured. Default on the left, Kolbox on the right.
+96 components, 54 pictured. Default on the left, Kolbox on the right.
 
 | Component | Drawn |
 |---|---|
@@ -55,32 +55,32 @@ How the family works together: [[../../04-compositions/29-chassis|Chassis]].
 | ColorSwatch | not on the showcase: no package exports it |
 | CommandOverlay | the command-overlay page |
 | DeckScreenChrome | not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them |
-| DeckSections | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| DeckSections | the deck-sections page |
 | DemoBar | not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them |
-| EditBar | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| EditBar | the edit-bar page |
 | EditorRightRail | inside another part on the showcase |
 | EffectBody | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
 | EffectChips | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
 | EffectSourceCard | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
 | EndPointSelect | inside another part on the showcase |
 | EyedropPick | not on the showcase: no package exports it |
-| FileTable | the file-table page |
+| FilesList | the files-list page |
 | FullscreenOverlay | inside another part on the showcase |
-| GrowthLineStage | not on the showcase: a website or content part (kol-website and the site layouts); Blocks shows whole layouts, not these (plan 3.2) |
 | HomePhone | not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them |
-| HomeRail | inside another part on the showcase |
+| HomeRail | the home-rail page |
 | IconFrame | the icon-loader page |
 | Input | the input page |
 | KineticPanel | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
 | LayerStack | the tree page |
 | LineSwellSettings | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| LoaderGrowth | not on the showcase: a website or content part (kol-website and the site layouts); Blocks shows whole layouts, not these (plan 3.2) |
 | MenuBar | the menu-bar page |
 | MenuTrigger | the menu page |
 | MobileNavBar | not on the showcase: a phone app's own screen part; the phone apps draw it, PhoneRail shows the phone's rail |
 | MobileSettingsRow | not on the showcase: a phone app's own screen part; the phone apps draw it, PhoneRail shows the phone's rail |
 | ModalColorModes | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
 | ModalRollScopes | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
-| MotionWindow | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| MotionWindow | inside another part on the showcase |
 | OptionRow | inside another part on the showcase |
 | PaletteBody | not on the showcase: no package exports it |
 | PathNodeOverlay | the path-node-overlay page |
@@ -99,10 +99,10 @@ How the family works together: [[../../04-compositions/29-chassis|Chassis]].
 | RailPillRight | not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them |
 | RailRack | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
 | RailRandomiser | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
-| RailSwitcher | inside another part on the showcase |
-| RailTop | not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them |
-| RailTweaks | inside another part on the showcase |
-| RightRailTop | not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them |
+| RailSwitcher | the rail-switcher page |
+| RailTop | inside another part on the showcase |
+| RailTweaks | the rail-tweaks page |
+| RightRailTop | inside another part on the showcase |
 | ScreenActivity | not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them |
 | ScreenFile | not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them |
 | ScreenMirror | not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them |
@@ -119,9 +119,9 @@ How the family works together: [[../../04-compositions/29-chassis|Chassis]].
 | TemplateWindow | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
 | TransformationsPanel | the transformations-panel page |
 | WindowBaking | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
-| WindowColorModes | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
-| WindowExportFrame | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
-| WindowGenerator | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
+| WindowColorModes | inside another part on the showcase |
+| WindowExportFrame | inside another part on the showcase |
+| WindowGenerator | inside another part on the showcase |
 | WindowLineSwell | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
 | WindowNewSlide | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
 | WindowSaveAs | not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53) |
@@ -277,7 +277,7 @@ Not on the showcase: kol-shell: an app's own screen or frame (editor, docs site,
 
 
 
-Not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53).
+The deck-sections page.
 
 ## DemoBar
 
@@ -289,7 +289,7 @@ Not on the showcase: kol-shell: an app's own screen or frame (editor, docs site,
 
 
 
-Not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53).
+The edit-bar page.
 
 ## EditorRightRail
 
@@ -327,23 +327,17 @@ Inside another part on the showcase.
 
 Not on the showcase: no package exports it.
 
-## FileTable
+## FilesList
 
 A list of files.
 
-![[../_assets/families/editor/file-table--default.png|320]] ![[../_assets/families/editor/file-table--kolbox.png|320]]
+The files-list page.
 
 ## FullscreenOverlay
 
 A sheet over the whole page.
 
 ![[../_assets/families/editor/fullscreen-overlay--default.png|320]] ![[../_assets/families/editor/fullscreen-overlay--kolbox.png|320]]
-
-## GrowthLineStage
-
-
-
-![[../_assets/families/editor/growth-line-stage--default.png|320]] ![[../_assets/families/editor/growth-line-stage--kolbox.png|320]]
 
 ## HomePhone
 
@@ -387,6 +381,12 @@ A Line Swell form's settings.
 
 Not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53).
 
+## LoaderGrowth
+
+The app loader's growing line.
+
+Not on the showcase: a website or content part (kol-website and the site layouts); Blocks shows whole layouts, not these (plan 3.2).
+
 ## MenuBar
 
 The menus at the top of an app.
@@ -429,7 +429,7 @@ Not on the showcase: a part of the design tools or of kol-fxr's screens taken in
 
 
 
-Not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53).
+Inside another part on the showcase.
 
 ## OptionRow
 
@@ -551,7 +551,7 @@ The narrow left rail that switches spaces.
 
 
 
-Not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them.
+Inside another part on the showcase.
 
 ## RailTweaks
 
@@ -563,7 +563,7 @@ A spec drawn as rail sections.
 
 The right rail's top rows.
 
-Not on the showcase: kol-shell: an app's own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them.
+Inside another part on the showcase.
 
 ## ScreenActivity
 
@@ -665,13 +665,13 @@ Transform shapes by set amounts.
 
 
 
-Not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53).
+Inside another part on the showcase.
 
 ## WindowExportFrame
 
 
 
-Not on the showcase: a part of the design tools or of kol-fxr's screens taken into KOL; it comes with the tools, after Core (plan 2.53).
+Inside another part on the showcase.
 
 ## WindowGenerator
 

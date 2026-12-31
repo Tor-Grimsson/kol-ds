@@ -20,11 +20,13 @@ const inUnit = (seconds, unit) => (unit === 'ms' ? `${Math.round(seconds * 1000)
  * @param {string} [timeLabel='Time']  the field's name
  * @param {number} [length]  how long it is, in seconds; a typed time stops there
  * @param {Function} [onLength]  `(seconds) => void`, puts Length in the window
+ * @param {boolean} [showLength=false]  with `length`: the length after the time, in the unit, to read only (`1.20 s / 5.00 s`)
+ * @param {string} [lengthLabel]  the length as text, for a `time` that is text; drawn the same way
  * @param {boolean} [loop=false]  it starts over at the end
  * @param {Function} [onLoop]  `(next) => void`, puts Loop in the window
  * @param {boolean} [keyframe=false]  auto-keyframe is on, in red
  * @param {Function} [onKeyframe]  `(next) => void`, puts auto-keyframe in the bar
- * @param {Function} [onStep]  `(by) => void`, by 1 or -1: a button on each side of a field that has no settings
+ * @param {Function} [onStep]  `(by) => void`, by 1 or -1: a button on each side of the field, or of the time and its length
  * @param {boolean} [atStart=false]  with `onStep`: nothing to step back to
  * @param {boolean} [atEnd=false]  with `onStep`: nothing to step forward to
  * @param {ReactNode} [before]  ToolSplits before the field
@@ -32,13 +34,15 @@ const inUnit = (seconds, unit) => (unit === 'ms' ? `${Math.round(seconds * 1000)
  * @param {ReactNode} [end]  your own ToolSplits, after a line
  * @param {string} [className]  on the bar
  */
-export default function Transport({ playing = false, onPlay, time = 0, onTime, timeLabel = 'Time', length, onLength, loop = false, onLoop, keyframe = false, onKeyframe, onStep, atStart = false, atEnd = false, before, after, end, className = '' }) {
+export default function Transport({ playing = false, onPlay, time = 0, onTime, timeLabel = 'Time', length, onLength, showLength = false, lengthLabel, loop = false, onLoop, keyframe = false, onKeyframe, onStep, atStart = false, atEnd = false, before, after, end, className = '' }) {
   const [unit, setUnit] = useState('s')
   const [open, setOpen] = useState(false)
   const bar = useRef(null)
   const timed = typeof time === 'number'
   const settings = timed || !!onLength || !!onLoop
   const shown = timed ? inUnit(time, unit) : String(time ?? '')
+  const total = lengthLabel ?? (showLength && length > 0 ? inUnit(length, unit) : null)
+  const steps = !!onStep && (timed || total != null)
   const read = (text) => { const n = parseFloat(text) / (unit === 'ms' ? 1000 : 1); return Number.isFinite(n) && n >= 0 ? n : null }
   const type = onTime && ((text) => {
     if (!timed) return onTime(text)
@@ -64,13 +68,16 @@ export default function Transport({ playing = false, onPlay, time = 0, onTime, t
         <ToolSplit icon={<IconLoader name={playing ? 'pause' : 'play'} scale="large" />} label={playing ? 'Pause' : 'Play'} onClick={() => onPlay?.(!playing)} />
         {onKeyframe && <ToolSplit icon={keyframe ? 'keyframe-solid' : 'keyframe'} label={`Turn ${keyframe ? 'off' : 'on'} auto-keyframe`} shortcut="⇧K" lit={keyframe} onClick={() => onKeyframe(!keyframe)} className={keyframe ? '[&_.kol-btn-split-main]:text-(--ui-error)!' : ''} />}
         {before}
+        {steps && <ToolSplit icon="step-back" label="Step backward" shortcut="←" disabled={atStart} onClick={() => onStep(-1)} />}
         <div className="flex [&_input]:tabular-nums" onFocus={pause}>
           {settings
             ? <ButtonSplit variant="primary" size="md" accent menuIcon="settings-sliders-vertical" menuLabel="Timeline settings" menuTooltip={false} menuOpen={open} onMenu={() => setOpen((was) => !was)} renameLabel={timeLabel} renameValue={shown} onRename={type} />
-            : onStep
+            : onStep && !steps
               ? <InputGroup size="md" aria-label={timeLabel}>{step(-1, atStart, 'Step backward', '←')}{field('min-w-18')}{step(1, atEnd, 'Step forward', '→')}</InputGroup>
               : field('min-w-18')}
         </div>
+        {total != null && <span className="kol-transport-length whitespace-nowrap text-oq-48 tabular-nums">/ {total}</span>}
+        {steps && <ToolSplit icon="step-forward" label="Step forward" shortcut="→" disabled={atEnd} onClick={() => onStep(1)} />}
         {after}
         {end && <><ToolRailRule />{end}</>}
       </ToolRail>

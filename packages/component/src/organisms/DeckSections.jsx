@@ -98,7 +98,7 @@ export default function DeckSections({ ed, engine }) {
 
       <LabeledControlSection variant="editor" label="Background" end={bg.kind === 'image' ? <Act icon="image" label="Replace image" onClick={() => pickImage((src) => setBg({ ...bg, src }))} /> : null}>
         <div className="mr-2 flex" data-bg-kind>
-          <TabsRow variant="track" choice ariaLabel="Background" className="h-6 w-full p-0! [&>button]:px-0 [--kol-tabs-track-active:var(--kol-surface-secondary)] [&>.is-active]:shadow-[inset_0_0_0_1px_var(--kol-ui-line)]" tabs={KINDS} value={bg.kind}
+          <TabsRow variant="track" choice ariaLabel="Background" className="h-6 w-full [&>button]:px-0" tabs={KINDS} value={bg.kind}
             onChange={(k) => {
               const colors = k === 'gradient' ? [bg.colors[0], bg.colors[1] ?? bg.colors[0]] : [bg.colors[0]]
               if (k === 'image' && !bg.src) pickImage((src) => setBg({ kind: k, colors, src }))

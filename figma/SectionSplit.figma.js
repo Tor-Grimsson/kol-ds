@@ -1,4 +1,4 @@
-// url=https://www.figma.com/design/pkH8n7uJB7rIZltD92GtFk/kol-ds-ui--library?node-id=624-39513
+// url=https://www.figma.com/design/pkH8n7uJB7rIZltD92GtFk/kol-ds-ui--library?node-id=740-8674
 // source=packages/component/src/organisms/SectionSplit.jsx
 // component=SectionSplit
 import figma from 'figma'

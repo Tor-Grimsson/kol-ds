@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { CanvasZoomContext } from '../hooks/canvasZoom.js'
 import { useCanvasViewport, useFps, zoomAt, RULER } from '../hooks/canvasViewport.js'
 import { Tooltip } from '../utilities/Popover.jsx'
@@ -70,7 +71,8 @@ function resolveAspect(aspect, customRatio, aspects) {
 /**
  * Bare aspect frame: dashed guide border + label + virtual-pixel scale layer.
  * No outer letterbox. Sizes to its parent (`width: 100%; aspect-ratio: ratio`)
- * so the parent decides the frame's width/height.
+ * so the parent decides the frame's width/height. The layer takes a new width
+ * in the same paint as the frame, so a zoom by width keeps the picture in it.
  *
  * @param {string}   aspect      aspect id, selects ratio+label from the table
  * @param {number}   customRatio the canvas's own ratio (width over height); wins over the named aspect when given, and labels `Custom, N.NN` when aspect==='custom'
@@ -97,7 +99,7 @@ export function CanvasFrame({
   const rectRef = useRef(null)
   const [scale, setScale] = useState(0)
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const node = rectRef.current
     if (!node) return
     const compute = () => {
@@ -105,7 +107,7 @@ export function CanvasFrame({
       if (w > 0) setScale(w / CANVAS_VIRTUAL_W)
     }
     compute()
-    const ro = new ResizeObserver(compute)
+    const ro = new ResizeObserver(() => flushSync(compute))
     ro.observe(node)
     return () => ro.disconnect()
   }, [ratio])

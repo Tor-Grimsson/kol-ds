@@ -9,6 +9,7 @@ import ControlGroup from '../molecules/ControlGroup.jsx'
 import ControlSlider from '../molecules/ControlSlider.jsx'
 import TabsRow from '../molecules/TabsRow.jsx'
 import { Tooltip } from '../utilities/Popover.jsx'
+import { LabeledControlSection } from './SettingsPanel.jsx'
 import PickerFill from './PickerFill.jsx'
 import WindowFrame from './WindowFrame.jsx'
 
@@ -19,17 +20,8 @@ const VIDEO_SCALES = [1, 2, 3]
 const canVideo = () => typeof VideoEncoder !== 'undefined'
 const CODECS = [{ value: 'png', label: 'PNG sequence' }, { value: 'prores', label: 'ProRes 4444', film: true }, { value: 'h264', label: 'H.264', film: true }, { value: 'webm', label: 'WebM' }]
 const MAC_SCALES = [1, 2, 3, 4, 5, 6, 7, 8]
+const RENDER_STATE = { queued: 'Waiting', done: 'Done', cancelled: 'Cancelled' }
 const middle = (p, n = 34) => (p.length <= n ? p : `${p.slice(0, Math.floor(n * 0.4))}…${p.slice(p.length - Math.ceil(n * 0.6) + 1)}`)
-const CHECKER = '[background:repeating-conic-gradient(var(--kol-ui-line)_0_25%,var(--kol-ui-field)_0_50%)_0_0/8px_8px]'
-
-function Group({ title, children }) {
-  return (
-    <section className="mb-5 flex flex-col gap-4 border-b border-ui-line pb-6 last:mb-0 last:border-b-0 last:pb-0" data-group={title}>
-      <h3 className="kol-ui-section text-surface-on-primary">{title}</h3>
-      {children}
-    </section>
-  )
-}
 
 export default function WindowExport({ onClose, engine, picker = PickerFill }) {
   const {
@@ -163,6 +155,14 @@ export default function WindowExport({ onClose, engine, picker = PickerFill }) {
   )
   const live = renders.find((j) => j.state === 'running')
   const shown = [...renders].reverse().find((j) => j.state === 'done' && j.path)
+  const pixels = framed?.ok ? `${framed.W} × ${framed.H}` : !first ? null : fmt === 'svg' ? `${first.w} × ${first.h}` : evened ? `${even(outW)} × ${even(outH)}` : `${outW} × ${outH}`
+  const about = fmt === 'svg' ? 'Vector: text as outlines, photos written into the file.' : fmt === 'webm' ? videoLine : fmt === 'pdf' ? 'One page the frame\'s size, its picture at the scale you pick.' : 'Pixels at the scale you pick.'
+  const renderRow = (j) => ({
+    key: j.id, label: j.name, value: `${j.done} / ${j.total}`,
+    note: j.state === 'running' ? leftLabel(j.left) : RENDER_STATE[j.state] ?? 'Failed',
+    action: (j.state === 'queued' || j.state === 'running') && <Button data-control="Cancel render" onClick={() => cancelRender(j.id)}>Cancel</Button>,
+    'data-render-line': j.id, 'data-state': j.state, 'data-done': j.done, 'data-total': j.total, 'data-path': j.path ?? undefined, 'data-seconds': j.seconds ?? undefined,
+  })
 
   return (
     <WindowFrame
@@ -178,42 +178,14 @@ export default function WindowExport({ onClose, engine, picker = PickerFill }) {
         {nameField}
         <Button variant="accent" iconLeft="download" className="w-full" disabled={stuck} onClick={run}>{progress ? `Baking ${progress.done} / ${progress.total}` : 'Export'}</Button>
       </>}
-      aside={(
-        <div className="flex flex-col" data-preview-column>
-          <header className="flex items-baseline justify-between pb-4">
-            <h3 className="kol-ui-section text-surface-on-primary">Preview</h3>
-            <span className="kol-ui-help text-oq-64">{many ? `1 of ${regions.length}` : fmt === 'webm' ? 'First frame' : '●  Live'}</span>
-          </header>
-          <div className={`flex aspect-square w-full items-center justify-center overflow-hidden ${CHECKER} rounded-[var(--kol-radius-4)] p-4`} data-export-preview>
-            {preview
-              ? <img src={preview} alt={`Preview of ${mark ? name : first.name}`} className="max-h-full max-w-full object-contain" />
-              : <span className="kol-ui-help text-oq-64">Nothing to export: draw a frame or add a layer first.</span>}
-          </div>
-          <div className="flex justify-between border-b border-ui-line pt-3 pb-5">
-            <span className="kol-ui-help text-oq-64">{mark || regions.length === 1 ? '1 file' : `${regions.length} files in one .zip`}</span>
-            {framed?.ok && <span className="kol-ui-meta text-oq-64" data-export-size>{`${framed.W} × ${framed.H}`} px</span>}
-            {first && <span className="kol-ui-meta text-oq-64" data-export-size>{fmt === 'svg' ? `${first.w} × ${first.h}` : evened ? `${even(outW)} × ${even(outH)}` : `${outW} × ${outH}`} px</span>}
-          </div>
-          {!mark && <p className="kol-ui-help pt-6 text-oq-64">{fmt === 'svg' ? 'Vector: text as outlines, photos written into the file.' : fmt === 'webm' ? videoLine : fmt === 'pdf' ? 'One page the frame\'s size, its picture at the scale you pick.' : 'Pixels at the scale you pick.'}</p>}
-          {app && renders.length > 0 && (
-            <section className="mt-6 flex flex-col gap-3 border-t border-ui-line pt-5" data-renders>
-              <h3 className="kol-ui-section text-surface-on-primary">Renders</h3>
-              {renders.map((j) => (
-                <div key={j.id} className="flex flex-col gap-1" data-render-line={j.id} data-state={j.state} data-done={j.done} data-total={j.total} data-path={j.path ?? undefined} data-seconds={j.seconds ?? undefined}>
-                  <div className="flex items-center gap-2">
-                    <span className="kol-ui-help min-w-0 flex-1 truncate text-surface-on-primary">{j.name}</span>
-                    {(j.state === 'queued' || j.state === 'running') && <Button data-control="Cancel render" onClick={() => cancelRender(j.id)}>Cancel</Button>}
-                  </div>
-                  <div className="flex justify-between gap-2">
-                    <span className="kol-ui-meta text-oq-64">{`${j.done} / ${j.total}`}</span>
-                    <span className="kol-ui-help text-oq-64">{j.state === 'running' ? leftLabel(j.left) : j.state === 'queued' ? 'Waiting' : j.state === 'done' ? 'Done' : j.state === 'cancelled' ? 'Cancelled' : 'Failed'}</span>
-                  </div>
-                </div>
-              ))}
-            </section>
-          )}
-        </div>
-      )}
+      output={{
+        title: 'Preview', ground: 'checker', inset: true, src: preview, alt: `Preview of ${mark ? name : first?.name}`, empty: 'Nothing to export: draw a frame or add a layer first.',
+        live: true, note: many ? `1 of ${regions.length}` : fmt === 'webm' ? 'First frame' : undefined,
+        caption: mark || regions.length === 1 ? '1 file' : `${regions.length} files in one .zip`,
+        size: pixels && <span data-export-size>{pixels} px</span>,
+        notes: [!mark && about],
+        sections: [{ label: 'Renders', rows: app ? renders.map(renderRow) : [] }],
+      }}
       footer={(
         <>
           <Button onClick={reset}>Reset</Button>
@@ -226,7 +198,7 @@ export default function WindowExport({ onClose, engine, picker = PickerFill }) {
         </>
       )}
     >
-      <Group title="What">
+      <LabeledControlSection variant="window" label="What">
         <LabeledControl label="Content">
           <MenuDropdown ariaLabel="Content" data-control="Content" options={targets} value={target} onChange={(v) => { setTarget(v); const m = marks.find((x) => x.value === v); const r = m ? [] : regionsOf(state, scoped(v)); setName(m ? m.label.replace(/^Mark: /, '') : r.length > 1 ? currentPresetName || 'Frames' : r[0]?.name ?? 'Untitled') }} className="w-full" />
         </LabeledControl>
@@ -236,8 +208,8 @@ export default function WindowExport({ onClose, engine, picker = PickerFill }) {
           </LabeledControl>
         )}
         {nameField}
-      </Group>
-      <Group title="Format">
+      </LabeledControlSection>
+      <LabeledControlSection variant="window" label="Format">
         {formatField}
         {app && fmt === 'webm' && (
           <LabeledControl label="Codec">
@@ -282,9 +254,9 @@ export default function WindowExport({ onClose, engine, picker = PickerFill }) {
             <Switch aria-label="Frame fill" checked={fill} onChange={setFill} />
           </LabeledControl>
         )}
-      </Group>
+      </LabeledControlSection>
       {mark && (
-        <Group title="Frame">
+        <LabeledControlSection variant="window" label="Frame">
           <LabeledControl label="Ratio">
             <MenuDropdown ariaLabel="Ratio" data-control="Ratio" options={MARK_RATIOS} value={ratio} onChange={setRatio} className="w-full" />
           </LabeledControl>
@@ -302,7 +274,7 @@ export default function WindowExport({ onClose, engine, picker = PickerFill }) {
           <LabeledControl horizontal align="end" label="Transparent">
             <Switch aria-label="Transparent" checked={transparent} onChange={setTransparent} />
           </LabeledControl>
-        </Group>
+        </LabeledControlSection>
       )}
     </WindowFrame>
   )

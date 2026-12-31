@@ -1,4 +1,4 @@
-// url=https://www.figma.com/design/pkH8n7uJB7rIZltD92GtFk/kol-ds-ui--library?node-id=625-70500
+// url=https://www.figma.com/design/pkH8n7uJB7rIZltD92GtFk/kol-ds-ui--library?node-id=740-42693
 // source=packages/component/src/organisms/ShortcutsOverlay.jsx
 // component=ShortcutsOverlay
 import figma from 'figma'
