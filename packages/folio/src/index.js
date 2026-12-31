@@ -1,4 +1,5 @@
 export { default as Folio } from './Folio.jsx'
+export { useShell } from './shellContext.js'
 export { withFonts, withoutFonts, lorem, LOREM_SENTENCE, LOREM_PARAGRAPH, LOREM_WRAP, CANVASES, groundOf, paperTheme } from './Rich.jsx'
 export { menuItems, barMenus, mainMenus } from './ToolRow.jsx'
 export { setWriterHost } from './host.js'

@@ -34,4 +34,4 @@ A row with `type: 'checkbox'` ticks on its own, and `{ group, value, onChange, r
 
 One menu is open at a time: opening a second closes the first.
 
-The rows are data. A row with `items` opens a submenu beside it, or in place of the rows with `beside={false}`. A row with `avatar` shows a picture or initials in place of its icon. A menu opened from inside `data-density="phone"` has rows 44 high.
+The rows are data. A row with `items` opens a submenu beside it, or in place of the rows with `beside={false}`. A mouse opens it on hover and a click keeps it open; a tap opens it and a second tap closes it. A row with `avatar` shows a picture or initials in place of its icon. A menu opened from inside `data-density="phone"` has rows 44 high.

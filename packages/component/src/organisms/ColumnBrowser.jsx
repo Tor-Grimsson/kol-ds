@@ -64,7 +64,7 @@ const COL_ICON = { image: 'image', video: 'video', audio: 'file', playlist: 'vid
 const INDENT_CAP = 3
 
 function Row({
-  icon, label, active, trail = false, cursor = false, trailing, onClick, muted = false, size = 'md',
+  icon, label, active, trail = false, cursor = false, trailing, onClick, onDoubleClick, muted = false, size = 'md',
   indent = 0, meta, onContextMenu, drop, dropFiles, markKey,
 }) {
   const touch = useCoarsePointer()
@@ -102,6 +102,7 @@ function Row({
       data-drop-over={over || undefined}
       className={`kol-column-browser-row${active ? ' is-selected' : ''}${cursor ? ' is-cursor' : ''}`}
       onClick={onClick}
+      onDoubleClick={onDoubleClick}
       style={indent ? { paddingLeft: `calc(var(--kol-spacing-4) + ${indent} * var(--kol-spacing-5))` } : undefined}
     />
   )
@@ -253,7 +254,7 @@ const PREVIEW_W = 320
  * @param {string}   prefix       the open folder path ('' = root, 'a/b/' = two deep)
  * @param {Function} onPrefix     (prefix) => void
  * @param {{files: object[], index: number}|null} quickLook   the open Quick Look, or null
- * @param {Function} onQuickLook  (quickLook|null) => void: space opens / closes, ↑/↓ step while open
+ * @param {Function} onQuickLook  (quickLook|null) => void: space opens / closes, a double click on a file opens, ↑/↓ step while open
  * @param {Function} onFolderLook  (prefix) => void, Space with no file picked: the open folder's Quick Look
  * @param {Function} onPick       (file|null) => void: the picked file whenever it changes (a folder pick or an outside prefix change → null)
  * @param {Function} urlOf        (o) => string: the object's public URL for the preview image
@@ -705,6 +706,7 @@ export default function ColumnBrowser({
                 onContextMenu={onRowContextMenu && ((e) => onRowContextMenu(e, { type: 'file', path: o.key, o }))}
                 drop={dragFor?.(o.key)}
                 onClick={(e) => { if (onSelectClick?.(o.key, e, colKeys)) return; setCursor({ col: k, idx: folders.length + i }); setCursorActive(true); rootRef.current?.focus(); pickFile(level, o) }}
+                onDoubleClick={() => onQuickLook?.({ files, index: i })}
               />
             ))}
             {folders.length === 0 && files.length === 0 && (

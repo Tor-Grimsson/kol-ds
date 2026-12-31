@@ -3,7 +3,7 @@ title: Apps
 type: index
 status: active
 created: 2026-12-15
-updated: 2026-12-29
+updated: 2026-12-31
 description: The stations, and a page for every feature
 tags:
   - domain/compositions
@@ -54,6 +54,7 @@ Every app that stands in the [[../04-compositions/29-chassis|Chassis]], a page f
 | Folio | Resume | [[01-folio/05-resume\|Resume]] |
 | Folio | Print | [[01-folio/06-print\|Print]] |
 | Folio | Workbox | [[01-folio/07-workbox-place\|Workbox]] |
+| Folio | Media | [[01-folio/11-media-place\|Media in Folio]] |
 | Folio | Settings | [[01-folio/08-settings\|Settings]] |
 | Folio | Dashboard, Studio, Prints, Records, Tools, Docs | [[01-folio/09-host-pages\|Host pages]] |
 | Folio | none | [[01-folio/10-design-reference\|Design reference]] |

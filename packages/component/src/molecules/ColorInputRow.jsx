@@ -2,6 +2,7 @@ import { useMemo, useRef, useState } from 'react'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import Swatch from './Swatch.jsx'
 import Toggle from '../atoms/Toggle.jsx'
+import ButtonBase from '../atoms/ButtonBase.jsx'
 import Input, { useFieldCommit } from '../atoms/Input.jsx'
 import FieldPair from './FieldPair.jsx'
 import InputGroup from './InputGroup.jsx'
@@ -85,6 +86,12 @@ import { RowMarks, rowPick } from '../utilities/rowPick.jsx'
  *   selected: the row is picked: a wash behind it, out to the
  *                     rail section's edges. In every variant
  *   onSelect: () => void, a press anywhere on the row
+ *   paint: `joined`: a paint that is not a colour, `{ name, swatch, kind? }`.
+ *                     The name stands where the hex does and is pressed
+ *                     (`onSwatch`), `swatch` is the small picture's style, and
+ *                     `lit` rings the field. Opacity and the rest as the hex row
+ *   columns: `joined` with `actions`: 'own' makes the actions' column
+ *                     as wide as what is in it (FieldPair's `columns`)
  *   grip: a grip at the row's left, seen while the pointer is on
  *                     it: { label, onPointerDown, onMove } as ButtonGrip's,
  *                     `dragging` while this row is dragged, `drop`
@@ -349,7 +356,7 @@ export function expandHex(raw) {
   if (d.length === 3) return [...d].map((c) => c + c).join('')
   return d.length === 6 ? d : null
 }
-function ColorInputRowJoined({ size = 'xs', label, value, resolved, onChange, onSwatch, opacity, onOpacity, actions, lit = false, hidden = false, clearable = false, picker: Picker, selected, onSelect, grip }) {
+function ColorInputRowJoined({ size = 'xs', label, paint, value, resolved, onChange, onSwatch, opacity, onOpacity, actions, lit = false, hidden = false, clearable = false, picker: Picker, columns, selected, onSelect, grip }) {
   const pick = rowPick({ selected, onSelect, grip })
   const hex = HEX_KOLBOX.test(String(value ?? '').replace('#', '')) ? String(value).replace('#', '').toUpperCase() : null
   const swatch = resolved ?? (hex ? `#${hex}` : null)
@@ -383,16 +390,24 @@ function ColorInputRowJoined({ size = 'xs', label, value, resolved, onChange, on
       onClick={(e) => (onSwatch ? onSwatch(e) : setPicking((o) => !o))}
     />
   )
+  const open = (e) => onSwatch?.(e)
+  const paintChip = paint && (
+    <ButtonBase hover={false} tabIndex={-1} aria-hidden onClick={open} className="kol-color-row-swatch size-4 shrink-0 rounded-sm bg-cover bg-center" style={paint.swatch} />
+  )
   const field = (
-    <InputGroup size={size} aria-label={label} className="w-full flex-1" data-fill-field>
-      <Input size={size} slotLeft={chip} aria-label={`${label} hex`} {...hexField} className={`min-w-0 ${gives ? 'flex-[1_1_82px] desk:pr-0!' : 'flex-1'}`} inputClassName="uppercase" data-fill-hex />
+    <InputGroup size={size} aria-label={label} className={`w-full flex-1 ${paint && lit ? 'outline-1 outline-solid outline-(--kol-accent-primary)' : ''}`.trim()} data-fill-field data-paint-field={paint ? paint.kind ?? '' : undefined}>
+      {paint
+        ? <Input size={size} slotLeft={paintChip} readOnly role="button" aria-label={`Edit ${String(paint.kind ?? paint.name).toLowerCase()}`} aria-expanded={lit} value={paint.name} onClick={open}
+            onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(e) } }}
+            className={`min-w-0 cursor-pointer ${gives ? 'flex-[1_1_82px] desk:pr-0!' : 'flex-1'}`} inputClassName="cursor-pointer select-none" data-fill-paint />
+        : <Input size={size} slotLeft={chip} aria-label={`${label} hex`} {...hexField} className={`min-w-0 ${gives ? 'flex-[1_1_82px] desk:pr-0!' : 'flex-1'}`} inputClassName="uppercase" data-fill-hex />}
       {op != null && (
         <Input size={size} preset={size === 'xs' ? 'rail' : undefined} suffix="%" aria-label={`${label} opacity`} value={op} readOnly={!onOpacity} onCommit={setOp}
           className={size === 'xs' ? 'w-14 min-w-12.5! shrink-[99]' : `shrink-0 ${size === 'lg' ? 'w-22' : 'w-18'}`} inputClassName="kol-color-row-opacity" data-fill-opacity />
       )}
     </InputGroup>
   )
-  const picker = !onSwatch && Picker && (
+  const picker = !paint && !onSwatch && Picker && (
         <Picker
           anchor={anchor}
           open={picking}
@@ -404,8 +419,8 @@ function ColorInputRowJoined({ size = 'xs', label, value, resolved, onChange, on
       )
   const root = `kol-color-row--joined min-w-0 flex-1 ${hidden ? 'is-hidden' : ''}`
   return actions
-    ? <><FieldPair span className={root} selected={selected} onSelect={onSelect} grip={grip} data-fill-row first={field} trailing={actions} />{picker}</>
-    : <div className={`${root} flex items-center ${pick.className}`.trim()} data-fill-row {...pick.props}><RowMarks grip={grip} />{field}{picker}</div>
+    ? <><FieldPair span columns={columns} className={root} selected={selected} onSelect={onSelect} grip={grip} data-fill-row={paint?.row ?? ''} first={field} trailing={actions} />{picker}</>
+    : <div className={`${root} flex items-center ${pick.className}`.trim()} data-fill-row={paint?.row ?? ''} {...pick.props}><RowMarks grip={grip} />{field}{picker}</div>
 }
 
 function ColorInputRowReadonly({ label, value, swatches, onChange, picker: Picker, selected, onSelect, grip, className = '' }) {

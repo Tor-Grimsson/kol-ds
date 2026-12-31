@@ -1,5 +1,16 @@
 # @kolkrabbi/kol-icons
 
+## 0.92.0: 2026-12-31
+
+- New: `chess-bishop-solid`.
+
+## 0.91.0: 2026-12-31
+
+- BREAKING, change of look: the rail and sidebar marks are wider than tall, 20 by 18 with 2 px corners: `panel-left`, `panel-right`, their `-dashed`, `-open` and `-close` forms, the top and bottom ones, `layout`, `sidebar-expand`, `sidebar-collapse`, the four `panels-*` and `panels-top-left-solid`. They were 18 squares with square corners.
+- Change of look: `folder` is 18 by 14, was 20 by 16; `folder-solid`, `folder-add`, `folder-minus`, `folder-git` and `folder-open` with it. `folders` keeps its size.
+- Change of look: `clock` is as large as `circle` and `info`; `board` has 2 px outer corners.
+- New: `flag-x`, a rejected flag.
+
 ## 0.90.0: 2026-12-31
 
 - `paint-shader` (new): two waves in the frame the other `paint-` icons have, for a shader fill.

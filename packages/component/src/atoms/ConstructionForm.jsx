@@ -32,10 +32,22 @@ export default function ConstructionForm({ d, fillRule, ...rest }) {
   return <path data-mark="form" d={d} fill={FORM} fillRule={fillRule} stroke="none" {...rest} />
 }
 
-/** `guide` draws the dashed line in the guide colour. */
-export function ConstructionFrameLine({ d, x1, y1, x2, y2, guide = false, ...rest }) {
+/** `guide` draws the dashed line in the guide colour. `label` names the line: words at its end (`x2`, `y2`), over it, in the
+ *  line's colour, 11 high on the screen; with `d`, `at` ([x, y]) is where they end. `anchor="start"` sets them past the
+ *  line's end instead, 8 on and level with it, as for a line that runs over one letter; `at` is then where they start. */
+export function ConstructionFrameLine({ d, x1, y1, x2, y2, guide = false, label, at, anchor = 'end', ...rest }) {
   const k = useK()
-  return <path data-mark={guide ? 'guide' : 'frame'} d={seg(d, x1, y1, x2, y2, 1, k)} fill="none" stroke={guide ? GUIDE : LINE} strokeWidth={1} strokeDasharray={guide ? '3 4' : undefined} vectorEffect="non-scaling-stroke" {...rest} />
+  const color = guide ? GUIDE : LINE
+  const past = anchor === 'start'
+  const end = label ? at ?? (x2 != null ? (past ? [x2 + 8 / k, y2 + 3.5 / k] : [x2 - 12 / k, y2 - 6 / k]) : null) : null
+  const line = <path data-mark={guide ? 'guide' : 'frame'} d={seg(d, x1, y1, x2, y2, 1, k)} fill="none" stroke={color} strokeWidth={1} strokeDasharray={guide ? '3 4' : undefined} vectorEffect="non-scaling-stroke" {...(end ? {} : rest)} />
+  if (!end) return line
+  return (
+    <g {...rest}>
+      {line}
+      <text data-mark-label x={end[0]} y={end[1]} fill={color} fontSize={11 / k} textAnchor={past ? 'start' : 'end'} style={{ fontFamily: 'var(--kol-font-family-sans)', pointerEvents: 'none', userSelect: 'none' }}>{label}</text>
+    </g>
+  )
 }
 
 export function ConstructionAnchor({ x, y, corner = false, ...rest }) {

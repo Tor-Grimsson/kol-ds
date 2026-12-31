@@ -20,3 +20,24 @@ export function rowPick({ selected, onSelect, grip }) {
     props: { 'data-pick-row': '', 'data-picked': selected ? '' : undefined, onPointerDownCapture: onSelect ? () => onSelect() : undefined },
   }
 }
+
+/**
+ * RowPickGroup: Several rows picked and dragged as one. One wash behind them all, and a press between them picks them too.
+ *
+ * The rows in it take no `selected`, `onSelect` or `grip` of their own.
+ *
+ * @param {ReactNode} children         the rows, 8 apart
+ * @param {boolean}   [selected]       the group is picked: a wash behind it, out to the rail section's edges
+ * @param {Function}  [onSelect]       a press anywhere in the group
+ * @param {Object}    [grip]           one grip at the group's left, seen on hover and on focus: FieldPair's `{ label, onPointerDown, onMove, dragging, drop }`, with `usePointerSort`
+ * @param {string}    [className]      extra classes
+ */
+export function RowPickGroup({ selected, onSelect, grip, className = '', children, ...rest }) {
+  const pick = rowPick({ selected, onSelect, grip })
+  return (
+    <div {...rest} {...pick.props} className={`flex min-w-0 flex-col gap-2 ${pick.className} ${className}`.trim()}>
+      <RowMarks grip={grip} />
+      {children}
+    </div>
+  )
+}

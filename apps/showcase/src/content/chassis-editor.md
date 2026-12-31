@@ -36,6 +36,8 @@ The first example is one editor with every region filled. Copy it whole and chan
 
 The dock is a `Transport` or a `ToolRail`. They are two docks and one never goes inside the other. The timeline stands at the canvas's foot and covers the dock while it is open.
 
+`footer` on `LeftRail` and `EditorRightRail` is a row in view while the sections scroll, and the Rail draws its line and its room. The frame's own `leftFooter` and `rightFooter` do nothing with `docked`.
+
 `resizable` on the frame puts each rail in a `RailResize`, so a drag on its canvas edge resizes it. Long text is why a user drags a rail wider. An app never sets the width.
 
 The canvas sets `--kol-canvas-dock` to the height the dock covers at its foot (60: the bar's 48 and the 12 under it), and to `0px` with no `toolbar` and on a phone. The picture fits with `pb-(--kol-canvas-dock)`. The timeline is not in this token.

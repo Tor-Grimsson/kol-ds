@@ -26,7 +26,7 @@ const FOCUSABLE =
  * @param {'left'|'right'|'top'|'bottom'} [side='left']  the edge it enters from
  * @param {'over'|'push'|'docked'} [mode='over']  over the page on a scrim; in the layout, pushing it; or docked, always at its edge
  * @param {ReactNode}     [header]             the title row beside the close button
- * @param {ReactNode}     [footer]             a row pinned under the body
+ * @param {ReactNode}     [footer]             a row pinned under the body; docked, the rail draws the line over it and its room, 12 over and under, 16 at the left and 8 at the right, so its ends stand where the rows above it do
  * @param {ReactNode}     children             the body, which scrolls
  * @param {number|string} [width]              the size of a left or right rail
  * @param {number|string} [height]             the size of a top or bottom rail
@@ -89,7 +89,7 @@ function RailDocked({ side = 'left', 'aria-label': ariaLabel, header, footer, co
     >
       {header && <div className="shrink-0">{header}</div>}
       <div className="min-h-0 flex-1 overflow-y-auto" data-rail-body>{children}</div>
-      {footer && <div className="shrink-0">{footer}</div>}
+      {footer && <div className="relative shrink-0 py-3 pr-2 pl-4 mobile:px-(--kol-phone-margin) before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-(--kol-ui-line)" data-rail-foot>{footer}</div>}
     </aside>
   )
 }

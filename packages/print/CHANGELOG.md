@@ -1,5 +1,10 @@
 # @kolkrabbi/kol-print
 
+## 0.3.1: 2026-12-31
+
+- Change of look: `PrintStudio` puts its actions in the Rail's `footer`: a line over them, 12 over and under. It was 16.
+- Needs kol-component 0.485.0.
+
 ## 0.3.0: 2026-12-29
 
 - CHANGE OF LOOK: `PrintStudio` stands in the Chassis: a 240 left rail, the pages on `A4Canvas`, and a sample text when it is given none.

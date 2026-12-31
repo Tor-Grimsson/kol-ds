@@ -112,7 +112,7 @@ function OutputColumn({ wide, output }) {
  * @param {boolean}   [wide=false]  the output is the big part, the content a column of 320 beside it, the window taller
  * @param {string}    [movable]    a name; the head drags the window, and its place is kept under the name
  * @param {string[]}  [dock]       it opens beside the right rail, at the first of these effect rows
- * @param {ReactNode} [phone]      its shorter content on a phone, in a rail from the foot
+ * @param {ReactNode} [phone]      its shorter content on a phone, in a rail from the foot; unset, the window stands in one column there and scrolls as one
  * @param {string}    [bodyKey]    names the content in `data-section-body`; the step when unset
  * @param {string}    [dataWindow]  names the window in `data-window`
  * @param {ReactNode} children     the content
@@ -125,7 +125,7 @@ export default function WindowFrame({ movable, title, kind, actions, footer, ste
   const [place] = useState(() => (dock ? dockAt(dock) : undefined))
   if (mobile && phone) return <WindowRail title={title} onClose={onClose} dataWindow={dataWindow}>{phone}</WindowRail>
   const row = (s) => (s.items ? { label: s.label, items: s.items.map(row) } : { key: s.key, label: s.label, icon: s.icon })
-  const columns = [
+  const columns = mobile ? 'minmax(0,1fr)' : [
     listed && `calc(var(--spacing)*${rich ? 49 : 39})`,
     column && wide && 'calc(var(--spacing)*80)',
     'minmax(0,1fr)',
@@ -146,10 +146,10 @@ export default function WindowFrame({ movable, title, kind, actions, footer, ste
       footer={footer}
       {...modal}
     >
-      <div className={`grid min-h-0 flex-1 border-ui-line ${footer ? 'mb-4 border-y' : 'overflow-hidden rounded-b-[inherit] border-t'}`} style={{ gridTemplateColumns: columns }} data-window={dataWindow} data-tool={tool}>
+      <div className={`grid min-h-0 flex-1 border-ui-line ${footer ? 'mb-4 border-y' : 'rounded-b-[inherit] border-t'} ${mobile ? 'auto-rows-max overflow-y-auto' : footer ? '' : 'overflow-hidden'}`} style={{ gridTemplateColumns: columns }} data-window={dataWindow} data-tool={tool}>
         {listed && <Steps items={steps.map(row)} value={step} onChange={onStep} search={search} onSearch={onSearch} />}
         <div className={`min-h-0 overflow-y-auto px-6 py-6 ${wide ? 'flex flex-col' : ''} ${THIN_SCROLL}`} data-section-body={bodyKey ?? step}>{children}</div>
-        {column && <aside className={`min-h-0 overflow-y-auto border-l border-ui-line py-6 pr-6 pl-6 ${wide ? 'flex flex-col' : ''} ${THIN_SCROLL}`.trim()}>{column}</aside>}
+        {column && <aside className={`min-h-0 overflow-y-auto ${mobile ? 'border-t' : 'border-l'} border-ui-line py-6 pr-6 pl-6 ${wide ? 'flex flex-col' : ''} ${THIN_SCROLL}`.trim()}>{column}</aside>}
       </div>
     </ModalDialog>
   )

@@ -12,6 +12,7 @@ examples:
   - icon
   - primary
   - plain
+  - boxed
   - disabled
 tags:
   - domain/components

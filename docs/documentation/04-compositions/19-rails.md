@@ -80,7 +80,7 @@ The anatomy is fxr's inspector (`kol-fxr/src/editor/labs/LabsView.jsx` LabsRail,
 | `RailFoot` | the pinned foot for `Rail footer`: its own tabs, then the slot (the rule is the Rail's band) | Transport, Output, File and the transport row |
 | `RailNav` | the collapsed nav rail's icon column inside a rail (`Rail nav`): 48 wide, the rail's 8 gutter, md nav buttons with the 20 glyph, lit on the active view, no labels | (monitor's Workbench views: Edit, Rack, Library) |
 
-`Rail footer` (new with the kit) is pinned under the scrolling body; `SettingsPanel`'s footer rides it, so reset and the file verbs stay in reach while the sections scroll.
+`Rail footer` (new with the kit) is pinned under the scrolling body; `SettingsPanel`'s footer rides it, so reset and the file verbs stay in reach while the sections scroll. A docked Rail does the same: it draws the line over the foot and its room, 12 over and under, 16 at the left and 8 at the right on both sides of the screen, so the foot's buttons end where the sections' controls end. `LeftRail` and `EditorRightRail` take the same `footer`.
 
 ## Whole rails
 

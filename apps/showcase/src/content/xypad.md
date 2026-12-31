@@ -1,7 +1,7 @@
 ---
 title: XYPad
 description: Drag one point to set two values.
-related: [ControlKnob]
+related: [ControlKnob, LightPad]
 source: packages/component/src/atoms/XYPad.jsx
 parts:
   - XYPad

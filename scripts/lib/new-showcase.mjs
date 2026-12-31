@@ -130,10 +130,10 @@ export const OFF_SHOWCASE = {
  WindowNewSlide PresentChrome FontBar
  FontWindow RailRecipe WindowHistory WindowNavigator WindowOutput
  WindowStroke ModalRollScopes StepPicker EntryScreen CategoryScreen EffectScreen SourceScreen RailRandomiser WindowLineSwell
- LineSwellSettings PopoverEffect PopoverStyles PopoverTypeSettings RailFind RailFile RailFileInfo RailFileImages RailFileDetails PresentFrame
+ LineSwellSettings PopoverStyles PopoverTypeSettings RailFind RailFile RailFileInfo RailFileImages RailFileDetails PresentFrame
  RailHeaderActions RailPaintField RailForms RailCameraPoses RailEffectRow
- KineticPanel EffectBody StackCards OffOn AboutButton RollScopes EffectChips EffectSourceCard RailModules RailModulesCase RailModulesParked PatchTable RailRack RailRackView RailRackPresets
- FolderCard MediaPicker`,
+ KineticPanel EffectBody EffectChips EffectSourceCard RailModules RailModulesCase RailModulesParked PatchTable RailRack RailRackView RailRackPresets
+ FolderCard`,
   'a part of the design tools or of kol-fxr\'s screens taken into KOL; it comes with the tools, after Core (plan 2.53)'),
   ...off(`AnimatedTitle TiltCard ContentCollection
  AsciiCursor LoaderGrowth FlipCard ProfileCard
@@ -149,7 +149,7 @@ export const OFF_SHOWCASE = {
     'a phone app\'s own screen part; the phone apps draw it, PhoneRail shows the phone\'s rail'),
   ...off('RailHint RailNav',
     'a member of a part on the showcase (Menu, Rail) that none of its examples uses yet'),
-  ...off('NavHiddenContext SettingsToggleContext RailSlotProvider Slot AppItemMenuProvider TagModeProvider WorkViewProvider CursorProvider RouteLoader',
+  ...off('NavHiddenContext FrameContext SettingsToggleContext RailSlotProvider AppItemMenuProvider TagModeProvider WorkViewProvider CursorProvider RouteLoader',
     'a context, provider, loader or slot: draws nothing of its own'),
   ...off(`DashMetricCard DashStackedBarCard DashChartCard RankedList
  DetailsOverlay DeltaBadge Behaviours TaskCard
@@ -176,7 +176,7 @@ export const OFF_SHOWCASE = {
  ReaderPage DocsArticle DocsPlaces DocsRail DocsSearch DocsCards DocsTopRail DocsSearchField DocsHome DocsSite DocsCopyPage DemoBar HomePhone
  ScreenActivity ScreenMirror ScreenSearch ScreenFile DeckScreenChrome FloatActionMenu
  PageBleed PageDocked WalkthroughPanel CatalogFile CatalogLibrary
- CatalogPage SettingsShortcuts AccountForm SignInPage HubSettings HubDev StudioCreate
+ CatalogPage SettingsShortcuts AccountForm HubSettings HubDev StudioCreate
  StudioCreateAction StudioDetail`,
   'kol-shell: an app\'s own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them'),
   ...off(`DocumentationReader

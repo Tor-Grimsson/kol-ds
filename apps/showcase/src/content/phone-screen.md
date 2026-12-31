@@ -43,9 +43,9 @@ import { PhoneScreen, PhoneTabs, PhoneCard, PhoneTable } from '@kolkrabbi/kol-sh
 
 PhoneScreen is a screen that owns the whole phone: the title bar under the status band, the page, and a foot bar of its own. A screen with a foot bar does not show the app's places; one without passes `nav` and clears them.
 
-An app's screen wires its data to these parts and holds no layout of its own. Every part stands on the phone's margin of 16 and its type scale, so two screens built from them line up without either naming a size.
+An app's screen wires its data to these parts and holds no layout of its own. Every part stands on the phone's margin of 16 and its type scale, so two screens built from them line up without either naming a size. An app's own part takes the same type from `PHONE_TYPE`: `title`, `line1`, `line2` and `label` are the sizes, `regular` and `strong` the weights, `sans` the family, each a class string.
 
-PhoneLayout is the frame round an app's screens: its title or title bar, the places bar at the foot, and one rail for menus and settings. The app passes its places and its content.
+PhoneLayout is the frame round an app's screens: its title or title bar, the places bar at the foot, and one rail for menus and settings. The app passes its places and its content. `data-phone-bars-hidden` on it hides the places bar and a PhoneTopBar or PhoneRail inside it.
 
 PhoneTitleBar is 44 high: the title centred, back or close at the left, a press or a menu at the right. PhoneFootBar is PhoneNav with `tools`: a round bar of up to five presses, the icon over its name, or icons alone with `footLabels={false}`.
 

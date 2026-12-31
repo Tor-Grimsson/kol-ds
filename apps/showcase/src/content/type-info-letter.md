@@ -1,12 +1,13 @@
 ---
 title: TypeInfoLetter
 description: The open glyph's name, its Unicode value, its width and its two side-bearings.
-related: [TypeInfoSelection, GlyphCell, GlyphMetrics]
+related: [TypeInfoSelection, TypeInfoNib, GlyphCell, GlyphMetrics]
 source: packages/component/src/organisms/TypeInfoBoxes.jsx
 parts:
   - TypeInfoLetter
 examples:
   - basic
+  - kern
 tags:
   - domain/components
 ---
@@ -18,3 +19,5 @@ import { TypeInfoLetter } from '@kolkrabbi/kol-component'
 ```
 
 Each number is text that takes a caret. Without `numbers` the box is read only.
+
+With the caret between two letters, give `pair`, `kern` and `onKern`: a row under the width holds the pair's kern. The row is there only while `kern` is given, and the box stays 60 high.

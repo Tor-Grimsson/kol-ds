@@ -1,6 +1,6 @@
 {
   "name": "@kolkrabbi/kol-component",
-  "version": "0.484.0",
+  "version": "0.493.0",
   "description": "The core component library",
   "license": "MIT",
   "type": "module",
@@ -40,7 +40,7 @@
     "react-syntax-highlighter": "^16.1.1"
   },
   "peerDependencies": {
-    "@kolkrabbi/kol-icons": ">=0.90.0",
+    "@kolkrabbi/kol-icons": ">=0.91.0",
     "framer-motion": "^12.0.0",
     "gsap": "^3.13.0",
     "hls.js": "^1.6.0",

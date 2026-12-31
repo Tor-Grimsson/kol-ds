@@ -55,6 +55,7 @@
     "chart-bars chart-bars-descending": "chart-bars-descending is the chart-bars base mirrored (W9, one bar base, his point 9)",
     "chart-bars-descending-solid chart-bars-solid": "chart-bars-descending-solid is chart-bars-solid mirrored (W9)",
     "chart-pie lifebuoy": "two icons on one shape, each its own mark; both drawn on the iconset file's Interface page (W16, 2026-11-28)",
+    "chess-bishop-solid chess-pawn-solid": "one chess foot, a different piece on it",
     "chess-bishop chess-pawn": "one chess foot, a different piece on it (W9 round three, the foot is the Chess base)",
     "chevron-down step-back": "two ideas on one drawing: the player's shape and the other set's own (plan-2026-12-19-button-seven-looks 7.2, 2026-12-20)",
     "chevron-down step-forward": "two ideas on one drawing: the player's shape and the other set's own (plan-2026-12-19-button-seven-looks 7.2, 2026-12-20)",

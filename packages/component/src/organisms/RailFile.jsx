@@ -137,7 +137,7 @@ export default function RailFile({ file, title = 'File', verbs = [], onClose, on
         aria-label="File"
         header={<RailHeader docked title={title} actions={<Button iconOnly="x" aria-label="Close" onClick={onClose}/>} />}
         footer={(
-          <div className="relative flex h-12 items-center justify-end gap-1 px-4 before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-ui-line" data-rail-file-foot>
+          <div className="mr-2 flex h-6 items-center justify-end gap-1 mobile:mr-0" data-rail-file-foot>
             {editable && verb('edit', editing ? 'Done editing' : 'Edit', () => setEditing((v) => !v))}
             {onDownload && verb('download', 'Download', onDownload)}
             {onDuplicate && verb('copy', 'Duplicate', onDuplicate)}

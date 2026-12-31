@@ -361,6 +361,7 @@
 :is([data-density="phone"], :root:has([data-density="phone"]) :is([role="dialog"], .kol-panel-shell)) .kol-input-group--joined > :not(:first-child):where(:not([data-density="desk"], [data-density="desk"] *)) { border-left: 1px solid var(--kol-ui-line); box-shadow: none; }
 :is([data-density="phone"], :root:has([data-density="phone"]) :is([role="dialog"], .kol-panel-shell)) .kol-input-group:has(> .kol-btn, > span > .kol-btn) > .kol-input:where(:not([data-density="desk"], [data-density="desk"] *)) { --kol-input-h: var(--kol-ctl-32); --kol-input-px: var(--kol-spacing-3); --kol-input-icon: 16px; --kol-input-size: 14px; --kol-input-lh: 20px; }
 :is([data-density="phone"], :root:has([data-density="phone"]) :is([role="dialog"], .kol-panel-shell)) .kol-nav-row:where(:not([data-density="desk"], [data-density="desk"] *)) { height: var(--kol-spacing-12); font-size: 16px; line-height: 20px; border-radius: var(--kol-radius-8); }
+:root:has([data-density="phone"]) :is([role="dialog"], .kol-panel-shell) .kol-tree-row:where(:not([data-density="desk"], [data-density="desk"] *)) { min-height: var(--kol-ctl-44); }
 :is([data-density="phone"], :root:has([data-density="phone"]) :is([role="dialog"], .kol-panel-shell)) .kol-tabs-track .kol-tabs-tab:where(:not([data-density="desk"], [data-density="desk"] *)) { border-radius: var(--kol-phone-ctl-radius); }
 [data-density="phone"]:not([data-phone-tabs]) .kol-tabs--kolbox-sm:where(:not([data-density="desk"], [data-density="desk"] *)) { height: var(--kol-ctl-40); padding: var(--kol-spacing-1); }
 :is([data-density="phone"], :root:has([data-density="phone"]) :is([role="dialog"], .kol-panel-shell)) .kol-toggle-group:where(:not([data-density="desk"], [data-density="desk"] *)) { --kol-toggle-group-h: var(--kol-ctl-40); --kol-toggle-group-r: var(--kol-radius-full); padding: var(--kol-spacing-1); --kol-glyph-solo-md: 16px; --kol-glyph-solo-lg: 16px; --kol-glyph-adj-lg: 16px; }
@@ -442,28 +443,23 @@
 :root[data-density="comfortable"] [data-density="phone"] :where([data-density="desk"]) { --kol-ui-text: 12px; }
 
 @media (max-width: 767px), (max-width: 1100px) and (orientation: portrait), (pointer: coarse) {
-  body:not(:has([data-kolbox-screen="/editor"], [data-mobile-screen])),
-  [data-kolbox-popover]:has([data-window="settings"]) {
+  body:not(:has([data-kolbox-screen="/editor"], [data-mobile-screen])) {
     --kol-kolbox-ctl: var(--kol-ctl-44);
   }
   :root:not(:has([data-kolbox-screen="/editor"], [data-mobile-screen])) {
     --kol-ui-text: 16px;
     --kol-ui-text-lh: 20px;
   }
-  body:not(:has([data-kolbox-screen="/editor"], [data-mobile-screen])) .kol-tabs--kolbox-sm:where(:not([data-density="desk"], [data-density="desk"] *)),
-  [data-kolbox-popover]:has([data-window="settings"]) .kol-tabs--kolbox-sm:where(:not([data-density="desk"], [data-density="desk"] *)) {
+  body:not(:has([data-kolbox-screen="/editor"], [data-mobile-screen])) .kol-tabs--kolbox-sm:where(:not([data-density="desk"], [data-density="desk"] *)) {
     height: calc(var(--kol-kolbox-ctl) + 4px);
   }
-  body:not(:has([data-kolbox-screen="/editor"], [data-mobile-screen])) :is(.kol-tree-row--kolbox, .kol-menu-row--kolbox, .kol-kolbox-section, .kol-input--kolbox, [data-rail-account] button, .kol-table-head):where(:not([data-density="desk"], [data-density="desk"] *)),
-  [data-kolbox-popover]:has([data-window="settings"]) :is(.kol-tree-row--kolbox, .kol-menu-row--kolbox, .kol-kolbox-section, .kol-input--kolbox, [data-rail-account] button, .kol-table-head):where(:not([data-density="desk"], [data-density="desk"] *)) {
+  body:not(:has([data-kolbox-screen="/editor"], [data-mobile-screen])) :is(.kol-tree-row--kolbox, .kol-menu-row--kolbox, .kol-kolbox-section, [data-rail-account] button, .kol-table-head):where(:not([data-density="desk"], [data-density="desk"] *)) {
     min-height: var(--kol-kolbox-ctl) !important;
   }
-  body:not(:has([data-kolbox-screen="/editor"], [data-mobile-screen])) :is(.kol-btn, .kol-btn--kolbox, .kol-dd--kolbox, [data-rail-top] button):where(:not([data-density="desk"], [data-density="desk"] *, [data-density="phone"], [data-density="phone"] *, :root:has([data-density="phone"]) :is([role="dialog"], .kol-panel-shell) *)),
-  [data-kolbox-popover]:has([data-window="settings"]) :is(.kol-btn--kolbox, .kol-dd--kolbox):where(:not([data-density="desk"], [data-density="desk"] *, [data-density="phone"], [data-density="phone"] *, :root:has([data-density="phone"]) :is([role="dialog"], .kol-panel-shell) *)) {
+  body:not(:has([data-kolbox-screen="/editor"], [data-mobile-screen])) :is(.kol-btn, .kol-dd--kolbox, [data-rail-top] button):where(:not([data-density="desk"], [data-density="desk"] *, [data-density="phone"], [data-density="phone"] *, :root:has([data-density="phone"]) :is([role="dialog"], .kol-panel-shell) *)) {
     min-height: var(--kol-kolbox-ctl) !important;
   }
-  body:not(:has([data-kolbox-screen="/editor"], [data-mobile-screen])) :is(.kol-btn-split--single .kol-btn-split-main, .kol-icon-btn--kolbox):where(:not([data-density="desk"], [data-density="desk"] *, [data-density="phone"], [data-density="phone"] *, :root:has([data-density="phone"]) :is([role="dialog"], .kol-panel-shell) *)),
-  [data-kolbox-popover]:has([data-window="settings"]) :is(.kol-btn-split--single .kol-btn-split-main, .kol-icon-btn--kolbox):where(:not([data-density="desk"], [data-density="desk"] *, [data-density="phone"], [data-density="phone"] *, :root:has([data-density="phone"]) :is([role="dialog"], .kol-panel-shell) *)) {
+  body:not(:has([data-kolbox-screen="/editor"], [data-mobile-screen])) .kol-btn-split--single .kol-btn-split-main:where(:not([data-density="desk"], [data-density="desk"] *, [data-density="phone"], [data-density="phone"] *, :root:has([data-density="phone"]) :is([role="dialog"], .kol-panel-shell) *)) {
     min-width: var(--kol-kolbox-ctl) !important;
     min-height: var(--kol-kolbox-ctl) !important;
   }

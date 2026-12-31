@@ -218,7 +218,7 @@ Seven themes ship as `data-terminal-theme` (`THEMES`); `kol` is the block above,
 | `tui` | TUI dashboard | #121215, #fafafa, #df760b (teal lines) |
 | `bluescreen` | Blue screen | #0f1fb4 into black, white |
 
-Type is `--kol-font-family-mono` at 13px.
+Type is `--kol-font-family-mono` at 14px on a line of 1.6. A program in `TerminalWindow` keeps rows of 18 / 13 of its letters, so box drawing joins.
 
 ## Programs that draw their own screen
 

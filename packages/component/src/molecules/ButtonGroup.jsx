@@ -26,7 +26,7 @@ const OLD_LAYOUT_NOW = { row: 'direction="row"', stack: 'direction="stack"', wra
  * @param {'buttons'|'icons'}                  [variant='buttons']  Buttons with a gap between them, or icon buttons joined in one bar
  * @param {'row'|'stack'}                      [direction='row']    side by side, stacked on a phone, or one under the other
  * @param {boolean}                            [wrap=false]         a row that breaks onto the next line
- * @param {number}                             [columns]            this many equal columns
+ * @param {number}                             [columns]            this many equal columns; an icon button fills its column too
  * @param {'left'|'center'|'right'|'between'}  [align='center']     where the buttons sit in a row
  * @param {string}                             [title]              a heading over them
  * @param {ReactNode}                          [children]           the buttons
@@ -48,7 +48,7 @@ function Group({ variant = 'buttons', direction = 'row', wrap = false, columns, 
   if (wrap || columns) {
     return (
       <div {...rest} style={columns ? { gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`, ...rest.style } : rest.style}
-        className={`${columns ? 'grid' : 'flex flex-wrap items-center'} w-full min-w-0 gap-2 ${className}`.trim()}>{children}</div>
+        className={`${columns ? 'grid [&>.kol-btn-icon]:w-full' : 'flex flex-wrap items-center'} w-full min-w-0 gap-2 ${className}`.trim()}>{children}</div>
     )
   }
   return (

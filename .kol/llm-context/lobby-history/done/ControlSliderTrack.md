@@ -65,3 +65,9 @@ It has to work inside a `ControlGroup`, as `ControlSlider` does: kol-phrm's row 
 - [ ] `<ControlSlider track="linear-gradient(...)" />` draws the gradient from end to end, in WebKit, Chrome and Firefox
 - [ ] A slider without `track` looks as it did
 - [ ] It works in a `ControlGroup`
+
+## ✅ RESOLUTION: 2026-12-31
+
+`ControlSlider` takes `track`, a colour or a gradient, and paints the track with it. Seen in the showcase with a temperature and a tint gradient.
+
+Shipped in kol-component 0.485.0, kol-theme 0.319.0.

@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import usePadPointer from '../hooks/usePadPointer.js'
 
 /**
  * XYPad: Drag one point to set two values.
@@ -25,27 +25,8 @@ export default function XYPad({
   yLabel,
   className = '',
 }) {
-  const ref = useRef(null)
-
-  const handlePos = (e) => {
-    const el = ref.current
-    if (!el) return
-    const rect = el.getBoundingClientRect()
-    const px = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width))
-    const py = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height))
-    const x = xMin + px * (xMax - xMin)
-    const y = yMax - py * (yMax - yMin)
-    onChange?.(x, y)
-  }
-
-  const onPointerDown = (e) => {
-    e.target.setPointerCapture?.(e.pointerId)
-    handlePos(e)
-  }
-  const onPointerMove = (e) => {
-    if (e.buttons === 0) return
-    handlePos(e)
-  }
+  const inside = (n) => Math.max(0, Math.min(1, n))
+  const press = usePadPointer((px, py) => onChange?.(xMin + inside(px) * (xMax - xMin), yMax - inside(py) * (yMax - yMin)))
 
   const span = (max, min) => (max - min) || 1
   const puckX = ((xValue - xMin) / span(xMax, xMin)) * 100
@@ -58,9 +39,7 @@ export default function XYPad({
         <span>{yLabel}</span>
       </div>
       <div
-        ref={ref}
-        onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
+        {...press}
         className="kol-xy-pad relative w-full aspect-square cursor-crosshair touch-none"
       >
         <div className="kol-xy-pad-guide absolute inset-x-0 top-1/2 h-px" />

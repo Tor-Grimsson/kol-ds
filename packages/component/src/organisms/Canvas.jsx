@@ -77,8 +77,11 @@ function resolveAspect(aspect, customRatio, aspects) {
  * @param {string}   aspect      aspect id, selects ratio+label from the table
  * @param {number}   customRatio the canvas's own ratio (width over height); wins over the named aspect when given, and labels `Custom, N.NN` when aspect==='custom'
  * @param {Array}    aspects     [{ id, label, ratio }] ratio table (default DEFAULT_ASPECTS)
- * @param {string}   bgColor     frame background fill (default transparent); the frame's border draws only with a fill
+ * @param {string}   bgColor     frame background fill (default transparent); the frame's border draws only with a fill.
+ *                               The fill ends one screen pixel inside the frame, so it never shows as a line past a picture
+ *                               that ends a part of a pixel short. A host that scales the frame sets `--kol-canvas-zoom` to its zoom.
  * @param {string}   guideColor  border (@24%) + label (@70%) color
+ * @param {boolean}  guides      the frame's edge and its ratio label (default true); false draws neither
  * @param {{x: number, y: number}} offset where the frame sits, in VIRTUAL px from its letterboxed place (default 0, 0)
  * @param {ReactNode} children   rendered in the 1080-virtual scale layer
  */
@@ -88,6 +91,7 @@ export function CanvasFrame({
   aspects,
   bgColor,
   guideColor,
+  guides = true,
   offset,
   children,
 }) {
@@ -119,13 +123,15 @@ export function CanvasFrame({
       className="relative w-full"
       style={{
         aspectRatio: ratio,
-        background:  bgColor ?? 'transparent',
         transform: offset && (offset.x || offset.y)
           ? `translate(${(offset.x / CANVAS_VIRTUAL_W) * 100}%, ${(offset.y / virtualH) * 100}%)`
           : undefined,
       }}
     >
       {bgColor != null && bgColor !== 'transparent' && (
+        <div data-canvas-fill className="pointer-events-none absolute" style={{ inset: 'calc(1px / var(--kol-canvas-zoom, 1))', background: bgColor }} />
+      )}
+      {guides && bgColor != null && bgColor !== 'transparent' && (
         <div
           className="absolute inset-0 pointer-events-none z-[2]"
           style={{
@@ -134,7 +140,7 @@ export function CanvasFrame({
           }}
         />
       )}
-      <span
+      {guides && <span
         className="z-[2]"
         style={{
           position:      'absolute',
@@ -148,7 +154,7 @@ export function CanvasFrame({
         }}
       >
         {label}
-      </span>
+      </span>}
       {scale > 0 && (
         <div
           className="absolute top-0 left-0 z-[1]"
@@ -184,6 +190,7 @@ export function CanvasFrame({
  * @param {Array}     aspects     [{ id, label, ratio }] ratio table
  * @param {string}    bgColor     frame background fill
  * @param {string}    guideColor  guide border + label color
+ * @param {boolean}   frameGuides the frame's edge and its ratio label (CanvasFrame's `guides`, default true); false draws neither, for a preview
  * @param {'center'|'start'} align vertical placement in the letterbox
  * @param {boolean}   panEnabled  wrap in a PanZoomViewport: Space+drag pan, wheel/pinch zoom, rulers, guides
  * @param {ReactNode} backdrop    node placed behind the frame in the pan viewport (e.g. a grid)
@@ -208,6 +215,7 @@ export default function CanvasEditor({
   aspects,
   bgColor,
   guideColor,
+  frameGuides = true,
   offset,
   align = 'center',
   panEnabled = false,
@@ -247,6 +255,7 @@ export default function CanvasEditor({
           aspects={aspects}
           bgColor={bgColor}
           guideColor={guideColor}
+          guides={frameGuides}
           offset={offset}
         >
           {children}

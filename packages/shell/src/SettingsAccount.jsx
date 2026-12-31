@@ -22,7 +22,7 @@ import { MobileSettingsRow } from './PhoneScreens.jsx'
  * @param {Function} onInvite  (id) => Promise<url>
  * @param {boolean}  touch  a phone's rows (MobileSettingsRow, the finger's size) in place of the desk's two sections
  */
-const FIELD = 'h-11 w-44 min-w-0 rounded-[10px] bg-(--kol-oq-08) px-3 text-[15px] leading-[18px] text-surface-on-primary outline-none'
+const FIELD = 'h-11 w-44 min-w-0 rounded-[10px] bg-(--kol-oq-08) px-3 text-[15px] mobile:text-[16px] leading-[18px] text-surface-on-primary outline-none'
 const Press = (props) => <Button size="md" {...props} />
 const HELP = 'text-[11px] leading-[15px]'
 const LABEL = 'text-[length:var(--kol-kolbox-text)] leading-[var(--kol-kolbox-text-lh)] tracking-[var(--kol-kolbox-text-ls)] font-[var(--kol-kolbox-label-weight,500)]'

@@ -1,3 +1,4 @@
+import { memo, useMemo } from 'react'
 import Button from '../atoms/Button.jsx'
 import Toggle from '../atoms/Toggle.jsx'
 import { Tooltip } from '../utilities/Popover.jsx'
@@ -23,6 +24,8 @@ import useMediaQuery from '../hooks/useMediaQuery.js'
  * ends there; on mobile Created and Active in file give way. Name is the row's own, so it stands first whatever its
  * place in `columns`. The look is kol-theme `.kol-table--list`: the tree row's, with the list's type on it.
  *
+ * A row whose file is the same object as before is not drawn again, while `columns` and the verbs are the same ones too.
+ *
  * @param {Array}    rows        the files: { id, name, modified, created, size, starred, icon, iconColor }; `icon` a
  *                               glyph name or a drawn node (a kind's tile), `iconColor` the glyph's ink (a folder's)
  * @param {Array}    [columns]   `{ accessor, header, width, phone, sortable, render }` for each column, drawn exactly and in
@@ -34,13 +37,15 @@ import useMediaQuery from '../hooks/useMediaQuery.js'
  * @param {Function} [onSort]    `(accessor) => void`; a head is pressed, on every column but one with `sortable: false`
  *                               (a column of your own needs `sortable`); you hold the sort and pass the rows sorted
  * @param {Function} [onOpen]    (file) on a double click or Enter
- * @param {Function} [onStar]    (file) the star, FolderCard's: hidden at rest, the outline on row hover and focus (always
+ * @param {Function} [onStar]    (file) the star in its square (Toggle `boxed`): hidden at rest, the outline on row hover and focus (always
  *                               where there is no hover), `star-solid` in `--kol-status-starred` while `file.starred`;
  *                               absent, the column is empty
  * @param {Function} [onSettings] (file) the cog; with it or `onRemove`, the Size column (without `columns`), and the actions gutter (with
  *                               `onMenu` too, the gutter on a coarse pointer only)
  * @param {Function} [onRemove]  (file) the trash
  * @param {Function} [onMenu]    (file, event) right click
+ * @param {Object}   [hold]      `{ over, under }` in px: the place kept over and under the rows, for a host that hands only
+ *                               the rows near the screen
  * @param {string}   [className] on the list
  */
 const INSET = 'ml-2 mr-8 mobile:mr-4'
@@ -99,41 +104,50 @@ function FilesListHead({ columns, sort, onSort, actions = false }) {
   )
 }
 
-export default function FilesList({ rows = [], columns, sort, onSort, onOpen, onStar, onSettings, onRemove, onMenu, className = '' }) {
+const FilesRow = memo(function FilesRow({ file, name, rest, actions, onOpen, onStar, onSettings, onRemove, onMenu }) {
+  const stop = (fn) => (e) => { e.stopPropagation(); fn(file, e) }
+  return (
+    <FileRow
+      role="none"
+      className="group"
+      size="xl"
+      tree={false}
+      tracks
+      hit={{ as: 'div', role: 'row', tabIndex: 0, 'aria-label': file.name, 'data-file-row': file.id }}
+      name={name ? (name.render ? shown(name.render(file)) : file.name || '–') : ''}
+      icon={file.iconColor && typeof (file.icon ?? '') === 'string' ? <span className="contents" style={{ color: file.iconColor }}><IconGlyph name={file.icon ?? 'file'} /></span> : file.icon ?? 'file'}
+      lead={onStar ? <Toggle variant="boxed" icon="star" iconOn="star-solid" label="Star" title={file.starred ? 'Unstar' : 'Star'} color="starred" pressed={!!file.starred} onChange={() => onStar(file)} onDoubleClick={(e) => e.stopPropagation()} className={file.starred ? '' : 'invisible group-hover:visible group-focus-within:visible [@media(hover:none)]:visible'} /> : ''}
+      columns={rest.map((c) => ({ text: textOf(file, c), phone: c.phone, className: c.className ?? '' }))}
+      actions={actions && (
+        <>
+          {onSettings && <Tooltip label="Settings"><Button iconOnly="settings-01" aria-label="Settings" onClick={stop(onSettings)} /></Tooltip>}
+          {onRemove && <Tooltip label="Delete"><Button iconOnly="trash" aria-label="Delete" onClick={stop(onRemove)} /></Tooltip>}
+        </>
+      )}
+      onOpen={() => onOpen?.(file)}
+      onContextMenu={onMenu ? (e) => { e.preventDefault(); onMenu(file, e) } : undefined}
+    />
+  )
+})
+
+const holdRow = (height) => height > 0 && <li aria-hidden style={{ height }} data-file-hold />
+
+export default function FilesList({ rows = [], columns, sort, onSort, onOpen, onStar, onSettings, onRemove, onMenu, hold, className = '' }) {
   const fine = useMediaQuery('(pointer: fine)')
   const size = !!(onSettings || onRemove)
   const actions = size && !(onMenu && fine)
-  const drawn = (columns ?? (size ? DEFAULT_COLUMNS_SIZE : DEFAULT_COLUMNS)).map((c) => ({ ...FILE_COLUMNS[c.accessor], ...c }))
-  const name = drawn.find((c) => c.accessor === 'name')
-  const rest = drawn.filter((c) => c !== name)
-  const stop = (fn, file) => (e) => { e.stopPropagation(); fn(file, e) }
+  const { name, rest } = useMemo(() => {
+    const drawn = (columns ?? (size ? DEFAULT_COLUMNS_SIZE : DEFAULT_COLUMNS)).map((c) => ({ ...FILE_COLUMNS[c.accessor], ...c }))
+    const first = drawn.find((c) => c.accessor === 'name')
+    return { name: first, rest: drawn.filter((c) => c !== first) }
+  }, [columns, size])
   return (
     <div role="table" className={`kol-table--list min-h-0 flex-1 overflow-y-auto pt-5 mobile:flex-none mobile:overflow-visible mobile:pb-28 ${className}`.trim()} style={tracksOf(name, rest, actions)} data-file-list>
       <FilesListHead columns={name ? [name, ...rest] : rest} sort={sort} onSort={onSort} actions={actions} />
       <ul role="rowgroup" className={`@container ${INSET}`}>
-        {rows.map((file) => (
-          <FileRow
-            key={file.id}
-            role="none"
-            className="group"
-            size="xl"
-            tree={false}
-            tracks
-            hit={{ as: 'div', role: 'row', tabIndex: 0, 'aria-label': file.name, 'data-file-row': file.id }}
-            name={name ? (name.render ? shown(name.render(file)) : file.name || '–') : ''}
-            icon={file.iconColor && typeof (file.icon ?? '') === 'string' ? <span className="contents" style={{ color: file.iconColor }}><IconGlyph name={file.icon ?? 'file'} /></span> : file.icon ?? 'file'}
-            lead={onStar ? <Toggle variant="plain" icon="star" iconOn="star-solid" label="Star" title={file.starred ? 'Unstar' : 'Star'} color="starred" pressed={!!file.starred} onChange={() => onStar(file)} onDoubleClick={(e) => e.stopPropagation()} className={file.starred ? '' : 'invisible group-hover:visible group-focus-within:visible [@media(hover:none)]:visible'} /> : ''}
-            columns={rest.map((c) => ({ text: textOf(file, c), phone: c.phone, className: c.className ?? '' }))}
-            actions={actions && (
-              <>
-                {onSettings && <Tooltip label="Settings"><Button iconOnly="settings-01" aria-label="Settings" onClick={stop(onSettings, file)} /></Tooltip>}
-                {onRemove && <Tooltip label="Delete"><Button iconOnly="trash" aria-label="Delete" onClick={stop(onRemove, file)} /></Tooltip>}
-              </>
-            )}
-            onOpen={() => onOpen?.(file)}
-            onContextMenu={onMenu ? (e) => { e.preventDefault(); onMenu(file, e) } : undefined}
-          />
-        ))}
+        {holdRow(hold?.over)}
+        {rows.map((file) => <FilesRow key={file.id} file={file} name={name} rest={rest} actions={actions} onOpen={onOpen} onStar={onStar} onSettings={onSettings} onRemove={onRemove} onMenu={onMenu} />)}
+        {holdRow(hold?.under)}
       </ul>
     </div>
   )

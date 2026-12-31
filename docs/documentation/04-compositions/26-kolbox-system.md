@@ -120,7 +120,7 @@ and handed to the editor as its `pages` prop. Each is built from the package par
   `LabeledControl` row's control runs from 100 to the outer edge, 224, and a full-width button to 224. The tracks are
   his design's Stroke row (149:26890: 76, 8, 76, then icons at 168 and 192 in the 208 body), taken for every row; its
   Position (100 and 100) and Layout (88 and 88) widths went, and Appearance's 28 band under its row. Outside a rail
-  `FieldPair` keeps two equal columns and the trailing's own width.
+  `FieldPair` keeps two equal columns and the trailing's own width; `columns="own"` gives one row in a rail the same (2026-12-31).
 - **The icon button lights a 24 frame** (the control height) on a 16 or 24 layout box; chevrons are 12 everywhere.
 - **The dock's glyphs are 20, in the full ink** (R3.4, his "bigger icons"), in the 32 tiles (W16.3, 2026-11-20): the
   armed tool a rounded accent tile on its own, its chevron a separate 16 by 32 button 1 beside it, plain at rest and on

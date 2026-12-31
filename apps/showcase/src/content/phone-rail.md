@@ -39,4 +39,4 @@ PhoneNav is the bar at the foot of an app's own pages: its places, the icon over
 
 PhonePage is a list screen: the large title, then one column of PhoneRow on the margin of 16. PhoneRailPage is a window: a title, Done and a form or list, in the rail's `catalog`. PhoneDeskOnly stands in for a screen a phone does not carry.
 
-A ControlSlider under a finger moves slower the further the finger is off the track: half at 40, a tenth at 120. While one is dragged only its row is drawn, so the whole picture shows. A tap on PhoneHoldButton runs its first action, a hold or the down arrow opens them all.
+A ControlSlider under a finger moves slower the further the finger is off the track: half at 40, a tenth at 120. While one is dragged only its row is drawn, so the whole picture shows. To hide the bars yourself, put `data-phone-bars-hidden` on an element round them: PhoneTopBar, PhoneRail and PhoneNav are gone until you take it off. A tap on PhoneHoldButton runs its first action, a hold or the down arrow opens them all.

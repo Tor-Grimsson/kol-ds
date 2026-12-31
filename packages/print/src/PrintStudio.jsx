@@ -233,7 +233,7 @@ export default function PrintStudio({ studio = NONE, logoSvg = '', logoPngUrl, m
     </>
   )
   const actions = (
-    <LabeledControlSection variant="editor">
+    <>
       <div className="flex flex-wrap gap-2">
         <Button size="xs" variant="inverse" onClick={printPdf} disabled={!count}>PDF</Button>
         <Button size="xs" onClick={saveDocx} disabled={!!template || !md.trim()}>DOCX</Button>
@@ -244,7 +244,7 @@ export default function PrintStudio({ studio = NONE, logoSvg = '', logoPngUrl, m
         <span className="kol-mono-10 text-meta">{count} {count === 1 ? 'sheet' : 'sheets'}, A4</span>
         {!mobile && <ZoomBar value={zoom ?? 1} max={4} onChange={setZoom} />}
       </div>
-    </LabeledControlSection>
+    </>
   )
   const sheets = view.sheets.map((html, i) => <PrintSheet key={i} html={html} css={view.css} version={view.version} label={`${view.doc}, page ${i + 1} of ${count}`} hands={!template ? hands : undefined} />)
   const more = (
@@ -264,7 +264,7 @@ export default function PrintStudio({ studio = NONE, logoSvg = '', logoPngUrl, m
     return (
       <div ref={box} className={`flex flex-col ${className}`.trim()} data-print-studio>
         {sections}
-        {actions}
+        <LabeledControlSection variant="editor">{actions}</LabeledControlSection>
         <A4Canvas className="mt-4">{sheets}</A4Canvas>
         {more}
       </div>
@@ -273,7 +273,7 @@ export default function PrintStudio({ studio = NONE, logoSvg = '', logoPngUrl, m
   return (
     <div ref={box} className={`h-full min-h-0 ${className}`.trim()} data-print-studio>
       <ChassisEditor docked leftHidden={hidden} onLeftHidden={setHidden}
-        left={<Rail mode="docked" side="left" aria-label="Print" header={<RailHeader docked title="Print" />} footer={actions}>{sections}</Rail>}>
+        left={<Rail mode="docked" side="left" aria-label="Print" header={<RailHeader docked title="Print" />} footer={<div className="flex flex-col gap-2">{actions}</div>}>{sections}</Rail>}>
         <A4Canvas zoom={zoom} onZoom={setZoom}>{sheets}</A4Canvas>
       </ChassisEditor>
       {more}

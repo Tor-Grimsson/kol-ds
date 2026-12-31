@@ -1,5 +1,9 @@
 # @kolkrabbi/kol-dashboards
 
+## 0.35.0: 2026-12-31
+
+- `ProportionBar joined`: the thin bar's parts touch and its ends are round.
+
 ## 0.34.0: 2026-12-30
 
 - Every chart and `RankedList` take `play` and `hidden`: a chart held at nothing, then its entry. TrendChart draws its line, RankedList grows its bars, the rest uncover from the left. Nothing moves under reduced motion.

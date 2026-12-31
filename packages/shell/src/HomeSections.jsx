@@ -29,9 +29,9 @@ function PhoneHomeSection({ s }) {
       {s.cards?.length > 0 && !s.strip && (
         <div className="flex flex-col px-(--kol-phone-margin)">
           {s.cards.map((c) => (
-            <PhoneRow key={c.id} title={c.name} sub={c.sub} onClick={c.onClick} lead={(c.src || c.icon) && (
-              <Output src={c.src} fit="cover" ground="field" radius={8} className="size-11">
-                {c.src ? null : <IconLoader name={c.icon} size={20} className="text-oq-64" />}
+            <PhoneRow key={c.id} title={c.name} sub={c.sub} onClick={c.onClick} lead={(c.media || c.src || c.icon) && (
+              <Output src={c.media ? undefined : c.src} fit="cover" ground="field" radius={8} className="size-11">
+                {c.media ? <span className="block w-full">{c.media}</span> : c.src ? null : <IconLoader name={c.icon} size={20} className="text-oq-64" />}
               </Output>
             )} />
           ))}
@@ -39,7 +39,7 @@ function PhoneHomeSection({ s }) {
       )}
       {s.cards?.length > 0 && s.strip && (
         <PhoneStrip>
-          {s.cards.map((c) => <MobileFileRow key={c.id} variant="card" src={c.src} glyph={c.icon} name={c.name} sub={c.sub} onClick={c.onClick} />)}
+          {s.cards.map((c) => <MobileFileRow key={c.id} variant="card" src={c.src} glyph={c.icon} media={c.media} name={c.name} sub={c.sub} onClick={c.onClick} />)}
         </PhoneStrip>
       )}
       {s.presses?.length > 0 && (
@@ -64,9 +64,11 @@ function DeskHomeSection({ s }) {
         <div className="grid grid-cols-2 gap-4 desk:grid-cols-3">
           {s.cards.map((c) => (
             <ButtonBase key={c.id} hover={false} onClick={c.onClick} className="flex min-w-0 flex-col gap-2 text-left">
-              <Output src={c.src} fit="cover" aspect="16 / 9" ground="field" className="w-full">
-                {c.src ? null : c.icon && <IconLoader name={c.icon} size={24} className="text-oq-48" />}
-              </Output>
+              {c.media ? <span className="block w-full">{c.media}</span> : (
+                <Output src={c.src} fit="cover" aspect="16 / 9" ground="field" className="w-full">
+                  {c.src ? null : c.icon && <IconLoader name={c.icon} size={24} className="text-oq-48" />}
+                </Output>
+              )}
               <Text variant="row" ink="emphasis" className="w-full truncate">{c.name}</Text>
               {c.sub && <Text variant="meta" ink="body" className="w-full truncate">{c.sub}</Text>}
             </ButtonBase>
@@ -88,8 +90,8 @@ function DeskHomeSection({ s }) {
  * HomeSections: The named runs a Home draws above Recents. The host passes them once and both Homes draw them: ChassisHome
  * stacked in one column with nothing round them, MobileHome as PhoneSections, its cards as rows down the page.
  *
- * @param {Array}   sections  `[{ id?, title, count?, strip?, more?: { label?, onClick }, cards?: [{ id, name, sub?, src?, icon?, onClick }],
- *                            presses?: [{ label, icon?, accent?, onClick, menu? }], files?, content? }]`; a press's `menu` is rows or groups of `{ label, icon?, run }` it opens; `files`, on mobile, is MobileFileList's, with the section's `onOpen`, `menu`, `onMenu` and `empty`; `strip` puts its cards in a row that scrolls sideways on mobile, for a Home with several sections; `more`, drawn only when given, says "View all" unless it has a label;
+ * @param {Array}   sections  `[{ id?, title, count?, strip?, more?: { label?, onClick }, cards?: [{ id, name, sub?, src?, media?, icon?, onClick }],
+ *                            presses?: [{ label, icon?, accent?, onClick, menu? }], files?, content? }]`; a press's `menu` is rows or groups of `{ label, icon?, run }` it opens; a card's `media` is a node in place of the picture at `src`, as wide as the card and of its own shape, and cut to a 44 square where the card is a row; `files`, on mobile, is MobileFileList's, with the section's `onOpen`, `menu`, `onMenu` and `empty`; `strip` puts its cards in a row that scrolls sideways on mobile, for a Home with several sections; `more`, drawn only when given, says "View all" unless it has a label;
  *                            `content` is a node, or a function of `{ phone }`, for what cards and presses do not cover
  * @param {boolean} [phone=false]
  */

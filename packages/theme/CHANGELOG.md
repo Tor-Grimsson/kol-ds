@@ -1,5 +1,45 @@
 # @kolkrabbi/kol-theme
 
+## 0.324.0: 2026-12-31
+
+- `EffectSourceCard` is hidden while `MediaPicker` is open.
+- `--kol-overlay-caret-mark`, the triangles of `OverlayCaret variant="type"`, under Kolbox.
+
+## 0.323.0: 2026-12-31
+
+- Change of look: `:root` sets `-webkit-font-smoothing: antialiased` and `-moz-osx-font-smoothing: grayscale`, so every app draws the same thinner text on a Mac. An app's own `antialiased` class comes out.
+
+## 0.322.0: 2026-12-31
+
+- Change of look: the rail head's place chip is quiet text at rest; the fill and the strong ink come on hover and on focus.
+- `OverlayName`.
+
+## 0.321.0: 2026-12-31
+
+- The rail head's place chip (`kol-rail-header-place`).
+
+## 0.320.0: 2026-12-31
+
+- `Toggle variant="boxed"`: a 24 square with a 1 px line and 2 px corners.
+- `ControlGroup variant="joined"`: the slider and its number as one field, the track 6 high, its lit part in the accent.
+- `LightPad`: the pad, its lit corner and its light.
+- `LabeledControl`: the `readout` and `sentence` rows.
+- Change of look: a `RailHeader file` name that can be edited is 13 on 22 in Kolbox. The field rule had made it 11.
+- The slider's handle sits on the middle of a track of any height.
+- BREAKING, change of look: the chevron of a button, a split button, a menu trigger and a dropdown is 6 at desk, the size of the chevron in the rails. It was 8. On a phone all of them are 12.
+
+## 0.319.0: 2026-12-31
+
+- BREAKING, change of look: on mobile every field's text is 16 on 20, the fields between arrows too (they were 14). Nothing zooms on focus.
+- `ControlSlider` paints its track from `--kol-slider-paint` (the `track` prop).
+- `DropZone`: its label's type, `.kol-drop-zone-label`.
+- `data-phone-bars-hidden` on a phone screen hides `[data-phone-top]`, `[data-phone-rail]` and `[data-mobile-tab-bar]`.
+- Tree rows in a window are 44 high on mobile.
+- `ModalDialog` with `line` and its own `data-theme` takes that theme's inks.
+- Terminal: the text is 14 on 1.6, caps 14, the aside 19. See kol-terminal.
+- Gone, unused: the `[data-kolbox-popover]:has([data-window="settings"])` rules, `.kol-btn--kolbox`, `.kol-input--kolbox`, `.kol-icon-btn--kolbox`.
+- `.kol-home-rail-foot::before` is deprecated: a docked `Rail` draws its own foot line.
+
 ## 0.318.0: 2026-12-31
 
 - Change of look: `TabsRow variant="track" choice` draws the picked cell darker than the track in dark, edge to edge, with a 1 px line.

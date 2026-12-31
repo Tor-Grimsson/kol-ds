@@ -29,9 +29,16 @@ import { Folio } from '@kolkrabbi/kol-folio'
 - A page's `element` is a component or a node, drawn at `${path}/*`. It may hold its own nested `<Routes>`, with paths relative to the page's.
 - `frame: false` is for a page that draws its own rails and top bar, as kol-shell's `DocsArticle` does: it stands beside the switcher with nothing of Folio's round it. On mobile it draws its own phone page.
 - `children` are rows under it, two levels deep. A page with no `element` opens its first child; a child with no `element` is a route inside its parent's.
-- A string is one of Folio's own places (`'resume'`, `'print'`, `'workbox'`) or a shelf's id; it moves into the list. An id the library does not have is left out. Folio's Resume and a `resume` shelf share an id: the string means the place, and the shelf stays under Shelves.
+- A string is one of Folio's own places (`'resume'`, `'print'`, `'workbox'`, `'media'`) or a shelf's id; it moves into the list. An id the library does not have is left out. Folio's Resume and a `resume` shelf share an id: the string means the place, and the shelf stays under Shelves.
 - One of Folio's own places with `children` is `{ id, children }`, no `path`: it moves into the list as the string does, and the host's pages follow its own rows. `{ id: 'resume', children: [{ label: 'Applications', path: '/resume/applications', element: Applications }] }` puts Applications under Resume.
+- A page reaches Folio's shell with `useShell()`: `{ menus, openKeys, openSettings, openSearch }`. `menus.current` is `[{ label, groups }]`, the menus it adds to the main menu. Cancel `kol:show-search` or `kol:show-shortcuts` on the window to open the page's own search or shortcuts list in place of Folio's; `docs/documentation/09-apps/01-folio/09-host-pages.md` has both.
 - A document's address wins over a page's, so `/prints` can be a page while `/prints/01-overview` is a document.
+
+`media` is the host's media client, or `{ client, ...props }` with kol-component's `MediaFeature` props. It adds a Media place at `/media`, the files in the host's buckets; without it there is none. While the place is on screen its settings are a section of Folio's Settings and its views a menu in the main menu. Folio imports no media client.
+
+```jsx
+<Folio client={client} library={library} base="/" media={mediaClient} pages={['media']} />
+```
 
 The frame is the Chassis: `docs/documentation/04-compositions/29-chassis.md` in kol-ds-ui.
 
@@ -50,9 +57,10 @@ The client's contract is in `src/client.js`: `list`, `read`, `save`, `create`, `
 In the host's stylesheet, after kol-theme:
 
 ```css
-@source "../node_modules/@kolkrabbi/kol-folio/src";
 @import "@kolkrabbi/kol-folio/kol-folio.css";
 ```
+
+The sheet carries its own `@source`, so Tailwind reads this package's `src` with no line of yours. The other KOL packages still need theirs.
 
 Consumer contract as every KOL package: Vite and Tailwind v4. The writer shows only in a dev build (`import.meta.env.DEV`). Live: `apps/folio` in kol-ds-ui.
 

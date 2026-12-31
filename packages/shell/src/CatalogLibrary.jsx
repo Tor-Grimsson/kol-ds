@@ -67,7 +67,7 @@ export default function CatalogLibrary({
         </div>
       )}
       <div ref={listRef} className="flex min-h-0 flex-1 flex-col" onScrollCapture={(e) => { if (e.target.matches?.('[data-file-grid], [data-file-list]')) onScroll?.(e.target.scrollTop) }}>
-        <CatalogListing view={view} cards={cards} cardProps={cardProps} list={list} selected={selected} onSelect={onSelect} scope={tab} onDelete={onDelete} />
+        <CatalogListing view={view} cards={cards} cardProps={cardProps} list={list ?? null} selected={selected} onSelect={onSelect} scope={tab} onDelete={onDelete} />
       </div>
     </>
   )

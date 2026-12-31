@@ -8,6 +8,7 @@ import ButtonGroup from '../molecules/ButtonGroup.jsx'
 import ToolSplit from '../molecules/ToolSplit.jsx'
 import MenuDropdown from '../molecules/MenuDropdown.jsx'
 import FieldPair from '../molecules/FieldPair.jsx'
+import ColorInputRow from '../molecules/ColorInputRow.jsx'
 import InputGroup from '../molecules/InputGroup.jsx'
 import { Menu } from '../molecules/Menu.jsx'
 import { Tooltip } from '../utilities/Popover.jsx'
@@ -33,7 +34,8 @@ import {LabeledControlSection } from './SettingsPanel.jsx'
  *   RailLayout       the size row with Constrain proportions, then `children`
  *   RailAppearance   eye and blend in the head; opacity, corner radius and Independent corners
  *   RailHeaderActions  Use as mask, the boolean, Edit object
- *   RailPaintField   a paint that is not solid: its swatch (`swatch`, a style) and its name (`label`); a press opens it
+ *   RailPaintField   a paint that is not solid, as the hex row (`ColorInputRow variant="joined"` with `paint`): its swatch (`swatch`, a
+ *                    style) and its name (`label`); a press opens it; `opacity`, `onOpacity`, `selected`, `onSelect`, `grip` as the hex row's
  *   RailStrokeLine   the stroke's position and weight, its settings and Individual sides
  *
  * A value of `null` reads Mixed, for several layers whose values differ; what is typed then goes to the write as ever. So for x,
@@ -199,15 +201,8 @@ export function RailHeaderActions({ frame = false, mask = false, onMask, maskRea
   )
 }
 
-export function RailPaintField({ swatch, label, row, kind, lit, onOpen, actions }) {
-  return (
-    <FieldPair size="xs" span data-fill-row={row} data-paint-field={kind} trailing={actions} first={(
-      <RailFieldButton onClick={onOpen} aria-label={`Edit ${kind.toLowerCase()}`} aria-expanded={lit}
-        icon={<span aria-hidden className="size-4 shrink-0 rounded-sm bg-cover bg-center" style={swatch} />}>
-        {label}
-      </RailFieldButton>
-    )} />
-  )
+export function RailPaintField({ swatch, label, row, kind, lit, onOpen, opacity, onOpacity, actions, columns, selected, onSelect, grip }) {
+  return <ColorInputRow variant="joined" size="xs" label={kind} paint={{ name: label, swatch, kind, row }} lit={lit} onSwatch={onOpen} opacity={opacity} onOpacity={onOpacity} actions={actions} columns={columns} selected={selected} onSelect={onSelect} grip={grip} />
 }
 
 const SIDE_FIELDS = [[0, 'Top'], [1, 'Right'], [2, 'Bottom'], [3, 'Left']]

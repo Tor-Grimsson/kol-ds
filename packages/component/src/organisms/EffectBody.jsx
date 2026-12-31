@@ -5,6 +5,7 @@ import ButtonGroup from '../molecules/ButtonGroup.jsx'
 import MenuDropdown from '../molecules/MenuDropdown.jsx'
 import LabeledControl from '../molecules/LabeledControl.jsx'
 import NavRow from '../molecules/NavRow.jsx'
+import { PopoverPanel, usePopover } from '../utilities/Popover.jsx'
 import TabsRow from '../molecules/TabsRow.jsx'
 import {LabeledControlSection } from './SettingsPanel.jsx'
 
@@ -51,20 +52,21 @@ function CommitInput({ value, onCommit, lead, ...rest }) {
 }
 
 /**
- * AboutButton: A button that opens a short text.
+ * AboutButton: A button that opens a short text on a card under it.
  *
- * @param {Object} [about]  `{ kind, engine, dimension, basis }`: the first three on one quiet line, `basis` under it; unset, no button
+ * @param {Object} [about]  `{ kind, engine, dimension, still, basis }`: the first three on one quiet line, then the word "still" while `still` is on, and `basis` under them; unset, no button
  */
 export function AboutButton({ about }) {
-  const [id] = useState(() => `about-${Math.random().toString(36).slice(2)}`)
+  const [open, setOpen] = useState(false)
+  const popover = usePopover({ open, onOpenChange: setOpen, placement: 'bottom-end' })
   if (!about) return null
   return (
     <>
-      <Button iconOnly="info" aria-label="About this preset" popoverTarget={id} />
-      <div id={id} popover="auto" className="kol-ui-label m-auto w-80 rounded-[var(--kol-radius-12)] bg-surface-primary p-4 text-surface-on-primary">
-        <p className="kol-ui-help text-oq-64">{[about.kind, about.engine, about.dimension].filter(Boolean).join(', ')}</p>
+      <Button ref={popover.refs.setReference} {...popover.getReferenceProps()} iconOnly="info" aria-label="About this preset" />
+      <PopoverPanel popover={popover} className="kol-ui-label w-80 p-4 text-surface-on-primary">
+        <p className="kol-ui-help text-oq-64">{[about.kind, about.engine, about.dimension, about.still && 'still'].filter(Boolean).join(', ')}</p>
         {about.basis && <p className="kol-ui-help mt-2">{about.basis}</p>}
-      </div>
+      </PopoverPanel>
     </>
   )
 }

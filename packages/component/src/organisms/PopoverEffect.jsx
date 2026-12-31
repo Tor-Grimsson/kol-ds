@@ -24,6 +24,7 @@ import IconGlyph from '../utilities/IconGlyph.jsx'
  *   onName          `() => void`: a press on the name calls it, to open a picker of your own; no menu opens, and `types` is not read
  *   more, onMore    the header's more opens a Menu of `more` rows the same way; without them the header is the icon and name
  *   head, foot      nodes above and after the rows; tabs, tab, onTab: a tab track under `head`
+ *   footBleed the foot runs to the panel's sides and its bottom edge, for sections with an inset of their own
  *   width     the panel's, when the rows need more; dot(param): a node after a single row's control
  *   picker    the colour row's picker (ColorInputRow's `picker`)
  */
@@ -58,7 +59,7 @@ const Half = ({ p, lead, value, onChange, mixed }) => (
     onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()} />
 )
 
-export default function PopoverEffect({ anchor, open, onClose, name = 'Effect', icon = 'sparkles', params = [], values = {}, mixed = [], onChange, types, onType, onName, more: moreRows, onMore, head, tabs, tab, onTab, foot, width, dot, picker }) {
+export default function PopoverEffect({ anchor, open, onClose, name = 'Effect', icon = 'sparkles', params = [], values = {}, mixed = [], onChange, types, onType, onName, more: moreRows, onMore, head, tabs, tab, onTab, foot, footBleed = false, width, dot, picker }) {
   const typeRef = useRef(null), moreRef = useRef(null)
   const [menu, setMenu] = useState(null)
   const canType = !onName && !!(types && onType), canMore = !!(moreRows && onMore)
@@ -93,7 +94,7 @@ export default function PopoverEffect({ anchor, open, onClose, name = 'Effect', 
               : <div className="flex min-w-0 flex-1 items-center" data-param={a.key}><Control p={a} value={values[a.key]} mixed={mixed.includes(a.key)} onChange={onChange} picker={picker} />{dot?.(a)}</div>}
           </LabeledControl>
         ))}
-        {foot}
+        {foot && footBleed ? <div className="-mx-4 -mb-4">{foot}</div> : foot}
       </div>
       {canType && <Menu aria-label="Change effect" anchor={typeRef} open={menu === 'type'} onClose={() => setMenu(null)} groups={types} onSelect={onType} />}
       {canMore && <Menu aria-label="More" anchor={moreRef} open={menu === 'more'} onClose={() => setMenu(null)} groups={moreRows} onSelect={onMore} />}

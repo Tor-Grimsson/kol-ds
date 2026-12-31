@@ -42,18 +42,22 @@ import { Menu } from '../molecules/Menu.jsx'
  *                            are null where the points differ, and `onX(x)`, `onY(y)` and `onMode(mode)` set every picked point in one step
  * @param {Object} [drawing]  in place of `layer`: a path being drawn, `{ nodes, cursor }` in canvas units, its line out to the cursor and its
  *                            points, the first one filled. It takes no press
+ * @param {boolean} [dashed]  with `drawing`: the line out to the cursor is dashed; the segments already placed stay solid
  */
 const markOf = (mark, n) => (mark === 'auto' ? (n.in || n.out ? 'round' : 'square') : mark)
 
-function PathDrawing({ drawing: { nodes = [], cursor }, viewW, viewH, pointMark = 'square' }) {
+function PathDrawing({ drawing: { nodes = [], cursor }, viewW, viewH, pointMark = 'square', dashed = false }) {
   const zoom = useContext(CanvasZoomContext)
   if (!nodes.length) return null
   const accent = 'var(--kol-accent-primary)'
   const last = nodes[nodes.length - 1], from = last.out ?? last
-  const d = `${pathD(nodes, false)}${cursor ? ` C ${from.x} ${from.y} ${cursor.x} ${cursor.y} ${cursor.x} ${cursor.y}` : ''}`
+  const placed = pathD(nodes, false)
+  const out = cursor ? ` C ${from.x} ${from.y} ${cursor.x} ${cursor.y} ${cursor.x} ${cursor.y}` : ''
+  const line = { fill: 'none', stroke: accent, strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', vectorEffect: 'non-scaling-stroke' }
   return (
     <svg width="100%" height="100%" viewBox={`0 0 ${viewW} ${viewH}`} preserveAspectRatio="none" className="pointer-events-none absolute inset-0" style={{ zIndex: 121 }} data-path-drawing>
-      <path d={d} fill="none" stroke={accent} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+      <path d={dashed ? placed : placed + out} {...line} />
+      {dashed && out && <path d={`M ${last.x} ${last.y}${out}`} {...line} strokeDasharray="6 4" />}
       {nodes.map((n, i) => <OverlayMark key={i} shape={markOf(pointMark, n)} x={n.x} y={n.y} size={8} px={1 / zoom} picked={i === 0} />)}
     </svg>
   )

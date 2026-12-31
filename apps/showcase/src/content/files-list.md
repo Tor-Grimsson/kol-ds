@@ -23,6 +23,6 @@ import { FilesList } from '@kolkrabbi/kol-component'
 />
 ```
 
-A row opens on a double click or Enter. Without `columns` the table draws Name, Last modified, Created and Active in file, and Size when it has `onSettings` or `onRemove`. With `columns` it draws exactly the ones you list, in that order.
+A row opens on a double click or Enter. With `onStar` a starred row has a solid star in a small square, and the others have the outline while you point at the row. Without `columns` the table draws Name, Last modified, Created and Active in file, and Size when it has `onSettings` or `onRemove`. With `columns` it draws exactly the ones you list, in that order.
 
 The five accessors `name`, `modified`, `created`, `active` and `size` need no more than their name: `{ accessor: 'created' }`. Any key beside it, such as `header`, replaces the one it comes with. An empty value draws a dash.

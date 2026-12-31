@@ -468,6 +468,7 @@
 }
 :root { --kol-region-line-w: 1px; --kol-region-inset: 4px; }
 :root { --kol-media-picker-well: transparent; }
+body:has([data-window="media-picker"]) [data-source-card] { visibility: hidden; }
 :root { --kol-rail-line: var(--kol-ui-line); }
 :is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) {
   --kol-rail-line-w: 1px;
@@ -1097,6 +1098,7 @@
 .kol-home-rail-group { font-family: var(--kol-font-family-sans); font-size: var(--kol-ui-text, 11px); line-height: var(--kol-ui-text-lh, 16px); font-weight: var(--kol-ui-row-strong-weight, 550); color: var(--kol-surface-on-primary); outline: none; }
 .kol-home-rail-group:focus-visible { outline: var(--kol-focus-w, 1px) solid var(--kol-focus-ring, var(--kol-accent-primary)); }
 .kol-home-rail-group-chevron { color: var(--kol-oq-40); }
+/* @deprecated 2026-12-31 → none */
 .kol-home-rail-foot::before { content: ''; position: absolute; inset-inline: 0; top: 0; height: 1px; background-color: var(--kol-rail-rule, var(--kol-ui-line, var(--kol-ui-line))); }
 
 .kol-window-step, /* alias */ .kol-tabs-vertical-tab { color: var(--kol-surface-on-primary); }

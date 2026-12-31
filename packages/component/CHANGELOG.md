@@ -1,5 +1,104 @@
 # @kolkrabbi/kol-component
 
+## 0.493.0: 2026-12-31
+
+- `MediaLibrary`, `MediaFeature`: a right click on a tile in Grid selects it alone; a double click on a file in Columns opens the quick look.
+- `FilesList`: `hold` (`{ over, under }`) keeps the place of rows not drawn; a row whose file, `columns` and verbs are unchanged is not drawn again.
+- New: `OverlayRegions`, areas on a canvas that answer a press: `regions [{ d }]`, `over`, `picked`, `onPress`, `onEnter`, `onLeave`.
+- New: `OverlayCaret`, a text caret on a canvas: `x`, `y`, `height`. `variant="type"` is a type editor's caret, the guide line with a triangle at each end.
+- `SelectionOverlay`: `diagonal` (`down` or `up`) on the corner build, a dashed accent line across the box for a shape kept square while it is drawn.
+- `OverlayMark`: `labelSide="left"` puts the `label` on the handle's left.
+- `FieldPair`: `align="start"` stands the cells at the row's top and centres `trailing` on a field of the row's `size`, as Figma's auto layout row.
+- `pickImage({ file: true })` returns the picked file itself, so a GIF stays a GIF and an SVG an SVG.
+- Needs kol-theme 0.324.0 for the type caret's mark colour; without it the mark is the success colour.
+- `ToggleGroup` takes `columns` and `groups` `[{ title, options }]`: tiles in rows under titles, with arrow keys across and down.
+- New: `useLoadMore`, calls `onMore` once when a list's end is within `near` (200) px of the view.
+- BREAKING, change of look: `TransformationsPanel` draws its rows with the rail's own fields, as Position and Layout do: no steppers, the icon inside the field, the buttons joined to their field. Props and callbacks are unchanged.
+- BREAKING, change of look: `TypeInfoSelection` is 60 high, as `TypeInfoLetter`. A host that places the boxes by a fixed number moves them.
+- `TypeInfoLetter`: `pair`, `kern`, `onKern(n)`, a kern row under the width, shown while `kern` is not null.
+- `ButtonGroup columns`: an `iconOnly` button fills its column.
+- `SpecList` items take `onPress`; the whole row is pressed.
+- `LeftRail file` takes `RailHeader`'s `file` object; a string or a node is the title as before.
+- `Badge` takes `iconOnly`, an icon alone in a square, and `dot`, a dot 8 across in its color.
+- `AccountMenu` takes `phone`, the picture alone, 40 across, and `groups`, the rows as HomeRail's `accountMenu`.
+- `MobileFileRow variant="card"` takes `media`, a node in place of the cover.
+- New export: `FieldError`, the line under a field that failed.
+
+## 0.492.0: 2026-12-31
+
+- `ConstructionFrameLine anchor="start"`: its `label` starts 8 past the line's end, level with it, as for a line over one letter. Unset, the words end 12 before the line's end and over it, as before.
+
+## 0.491.0: 2026-12-31
+
+- BREAKING, change of look: `LeftRail`'s Layers rows run the rail's whole width with 8 inside, as its `list` already did. Pages rows stay 8 in from each edge. An app's own rules on `[data-rail-section="Pages"]` and `[data-rail-section="Layers"]` come out.
+- BREAKING, change of look: `CanvasFrame`'s fill ends one screen pixel inside the frame, so it never shows as a line past a picture that ends a part of a pixel short. A host that scales the frame sets `--kol-canvas-zoom` to its zoom. An app's own `clip-path` on `[data-canvas-frame]` comes out.
+- New: `PointReadout`, the values over a finger or a pointer: `at { x, y }`, `rows [[name, value]]`, `gap`, `edge`. It stays whole inside the screen.
+- New export: `OverlayTag`, the accent chip beside a point on a canvas: `x`, `y`, `gap`.
+- `OverlayMark`: `label`, a name beside the SVG shape, 12 right and 10 over its centre, 11 high at any zoom, in the text colour of its place.
+- `ConstructionFrameLine`: `label`, words at the line's end in the line's colour; `at` places them for a line given as `d`.
+- `RailTweaks`: `line={false}` leaves out the line over each section.
+- `MediaFeature`, `MediaLibrary`: `insertLabel` (`Insert`) and `insertIcon` (`plus`) name the menu's Insert row.
+- Fix: the Insert row called the browser's `window.close`. It closes the menu alone.
+- Fix: a right click on a file in Media highlights that file, in the columns, the list and the grid.
+- `HomeRail`: a row's `count` is hidden while its `action` button shows.
+
+## 0.490.0: 2026-12-31
+
+- BREAKING, change of look: `RailPaintField` draws the hex row. A paint that is not a colour (a picture, a gradient, a pattern, a shader) is `ColorInputRow variant="joined"` with `paint`: the same field, height, line and opacity cell as a hex. It takes `opacity`, `onOpacity`, `selected`, `onSelect` and `grip`; with no opacity there is no cell and no line. Its other props are as before.
+- `ColorInputRow variant="joined"`: `paint={{ name, swatch, kind?, row? }}`. The name stands where the hex does and is pressed (`onSwatch`); `lit` rings the field.
+
+## 0.489.0: 2026-12-31
+
+- New: `OverlayName`, the name over a box on a canvas: `name`, `picked`, `placeholder`, `onRename(text)`, `x`, `y`, `scale`. In the accent while picked; a double click renames it; one size on the screen at any zoom.
+- Change of look: the rail head's place chip has no fill at rest. Needs kol-theme 0.322.0.
+
+## 0.488.0: 2026-12-31
+
+- `LeftRail`: `onPlace`. With it, `place` is a small chip that is pressed: 16 high, 4 at each side, 4 px corners, the rail's small text, its words under the title's. `RailHeader file` takes the same as `file.onPlace`. Needs kol-theme 0.321.0.
+
+## 0.487.0: 2026-12-31
+
+- BREAKING, change of look: `FilesList`'s row star is `Toggle variant="boxed"`. Starred is solid yellow in its box; not starred shows nothing at rest and the outline star on hover or focus.
+- Change of look: `AboutButton` opens its card under the button, at its right edge, on the floating surface. `about.still` adds the word "still".
+- `LeftRail`: the head button says "Undock". `RailPill`'s button says "Dock".
+- New: `Rating`, five stars, `value` 0 to 5; `RatingFlag`, `'pick'`, `'reject'` or none; `ColorLabel`, red, yellow, green, blue, purple or none. Each takes `onChange`, `quiet`, `readOnly` and `disabled`. `useRatingKeys({ onRating, onFlag, onLabel, enabled })` gives the keys: 0 to 5, P, U, X, 6 to 9.
+- New: `LightPad`, a light to drag round a corner: `angle`, `strength`, `onChange({ angle, strength })`. Without `strength` it sets an angle only.
+- New: `RowPickGroup`, one pick and one grip over the rows inside it: `selected`, `onSelect`, `grip`.
+- `ControlGroup`: `variant="joined"` draws the slider and its number as one field; `suffix`.
+- `LabeledControl`: `readout`, a value that is read, in three columns (name, value, `hint`); `sentence`, a sentence with its `description` on the same line and the control at the end.
+- `FileRow`: `flush`, no wash, the picture on the section's edge.
+- `Toggle`: `variant="boxed"`.
+- `ContentCard` with `file`: `foot`, `coverRatio`, `inset`.
+- Needs kol-icons 0.91.0.
+
+## 0.486.0: 2026-12-31
+
+- New: `MediaFeature`, media as a place inside another app. The explorer in the host's frame, with no title of its own. It keeps the picked bucket and each bucket's settings in localStorage under `storageKey`. Props: `client`, `storageKey`, `defaults`, `prefix`, `onPrefix`, `onOpenSettings`, `settingsKey`, `title`; the rest goes to `MediaLibrary`.
+- New: `mediaPage({ client, ...props })`, `MediaFeature` as a host's page: `{ id, icon, label, path, element }`.
+- New: `useMediaFeatureSettings(storageKey, { defaults })` gives `{ bucket, setBucket, settings, setSettings, reset }`, for a host that shows the rows in its own Settings with `mediaSettingsSections`.
+- `MediaLibrary`: `framed` draws no title at any width; `searchKey` (`'mod+k'`), null leaves Command K to the host.
+- Fix: the explorer's view keys no longer call an old `onViewChange`.
+- `mediaSettingsSections`: the View row (Off, Grid, List) is gone. Nothing read it.
+
+## 0.485.0: 2026-12-31
+
+- BREAKING, change of look: a docked `Rail` draws its foot: a 1 px line, 12 over and under, 16 left, 8 right. A foot wrapper of your own now shows two lines: take it out. `RailRecipe` gains the line over its status bar.
+- Fix: a submenu row in `MenuList` and `MenuItem` stays open on a mouse click after hover. A tap still opens and closes it.
+- `ControlSlider`: `track` paints the track, a colour or a gradient.
+- `SelectionOverlay` and `PathNodeOverlay`: `dashed`. The area box is dashed; with `drawing`, the line out to the cursor is dashed and the placed segments stay solid.
+- New: `DropZone`, a frame and a label over its children while files are held over it. Other drags show nothing.
+- `CanvasFrame`: `guides={false}`; on `CanvasEditor` it is `frameGuides={false}`.
+- `FieldPair`: `columns="own"`, passed through `ColorInputRow` `joined` and `RailPaintField`.
+- `TabsRow` `fill`: a tab never shrinks under its word, and its least side space is 2.
+- `LabeledControlSection`: `line={false}`. `PopoverEffect`: `footBleed`.
+- `LeftRail`: `footer`, a section's `defaultOpen`, and a host's `list` takes the full width.
+- New: `TypeInfoNib` (`width`, `height`, `angle`, `numbers`, `children`).
+- `ModalDialog`: `line`; `place` applies when the window opens later; the head drags by finger.
+- On mobile: `WindowFrame` and `WindowLayerEffects` are one column, and a `PopoverPanel` with `anchor` or `variant="window"` stands at the foot.
+- `TimelineDock`: `layers` takes `transport={false}`.
+- `StepList`: its rows stand 8 in inside a phone body.
+- `MobileFileRow` takes its type from the phone tokens.
+
 ## 0.484.0: 2026-12-31
 
 - Fix: `ColorInputRow` `joined` shows all six characters of the hex in a field 128 wide or more, as beside an eye, a minus and a diamond in a 240 rail. Where room is short the percent gives way, from 56 to 50. This replaces 0.483.0's `narrow`, which is gone.

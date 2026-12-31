@@ -299,17 +299,25 @@ export function useModal() {
  *
  * `blocking` (default true) keeps the dim: a blocking task dims the scene, a utility window does not,
  * `blocking={false}`: no dim, a press, scroll or pinch outside reaches what is under it and never closes it.
+ * `movable` (a name) lets a drag on the header move it, and keeps its place under the name while the app is open.
+ *
+ * A PREVIEW over a canvas (PreviewWindowFromOutput, kol-fxr 2026-12-31) is this window with no title: `leading` a button at
+ * the header's left, `actions` the ones before the close, `line` under the header, `place` the canvas's top left, an `Output`
+ * as the children (the body has no room of its own), and `data-theme="dark"`, which makes the window dark on a light page.
  * @param {'settings'} [variant]  `settings` is the generator's settings window, below. `lift`, `bordered`, `kolbox` and
  *   `folio` are accepted and do nothing (2026-11-29): the look is the theme's; the folio dialog and its own dim went to
  *   `_tmp/2026-11-29-one-set-fold/`.
  * @param {boolean}  [blocking=true]
+ * @param {{ x?: number, right?: number, y: number }} [place]  where it opens until it is moved, in px of the browser window, in
+ *   place of centred: `x` its left edge or `right` its right edge, `y` its top; kept 8 from the browser window's edges
+ * @param {boolean}  [line=false]  a line under the header
  * @param {Element}  [container]  the portal target instead of `<body>` (float-operational W2, 2026-11-04): the layer turns
  *   `absolute` and fills it: a specimen box (`position: relative`, a height) shows the window open in place. Unset, unchanged.
  */
 const SPOTS = new Map()
 const NO_DRAG = 'button, input, select, textarea, a, [role="button"], [role="combobox"], [role="tab"], [role="switch"], [contenteditable="true"], [data-no-drag]'
 const KEEP = 160
-function useMovable(key, ref, place) {
+function useMovable(key, ref, place, open) {
   const [at, setAt] = useState(() => (key ? SPOTS.get(key) ?? null : null))
   const [placed, setPlaced] = useState(null)
   useLayoutEffect(() => {
@@ -318,7 +326,7 @@ function useMovable(key, ref, place) {
     const m = 8
     const x = place.x ?? place.right - el.offsetWidth
     setPlaced({ x: Math.max(m, Math.min(x, window.innerWidth - el.offsetWidth - m)), y: Math.max(m, Math.min(place.y, window.innerHeight - el.offsetHeight - m)) })
-  }, [place?.x, place?.right, place?.y]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [open, place?.x, place?.right, place?.y]) // eslint-disable-line react-hooks/exhaustive-deps
   const moved = useRef(false)
   const fit = (x, y, w) => {
     const hh = ref.current?.firstElementChild?.offsetHeight ?? 0
@@ -355,7 +363,7 @@ function useMovable(key, ref, place) {
   return {
     style: spot ? { position: 'fixed', left: spot.x, top: spot.y, margin: 0 } : null,
     onPointerDown: key ? onPointerDown : undefined,
-    handle: key ? '[&>header]:cursor-grab [&>header]:active:cursor-grabbing' : '',
+    handle: key ? '[&>header]:touch-none [&>header]:cursor-grab [&>header]:active:cursor-grabbing' : '',
     dragged: () => moved.current,
     moveTo: setAt,
     held: moved,
@@ -394,7 +402,7 @@ function useResizable(on, ref, moveTo, held) {
 
 function ModalWindow({ open, onClose, width = 'var(--kol-modal-w)', className = '', variant, movable, resizable, blocking = true, place, container, ...shell }) { // eslint-disable-line no-unused-vars
   const ref = useRef(null)
-  const mv = useMovable(container ? undefined : movable, ref, place)
+  const mv = useMovable(container ? undefined : movable, ref, place, open)
   const rs = useResizable(!container && resizable, ref, mv.moveTo, mv.held)
   useEffect(() => {
     if (!open) return

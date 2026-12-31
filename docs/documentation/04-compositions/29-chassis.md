@@ -3,7 +3,7 @@ title: Chassis
 type: reference
 status: active
 created: 2026-12-15
-updated: 2026-12-30
+updated: 2026-12-31
 description: The app frame that began in fxr
 aliases:
   - chassis
@@ -20,6 +20,8 @@ sources:
   - packages/shell/src/ToolRail.jsx
   - packages/shell/src/OutputFrame.jsx
   - packages/shell/src/HubSettingsRail.jsx
+  - packages/shell/src/frame.js
+  - packages/shell/src/browserNav.js
 tags:
   - domain/compositions
   - domain/app-shell
@@ -66,11 +68,11 @@ fxr is the origin (ARCHITECTURE §12). Its files are under `kol-fxr/src/editor/`
 | Home | The app's file system, its first screen | Every file and every place in the app | The switcher, a tool, a setting | `ChassisHome` (kol-shell), on `CatalogFrame` | `pages/Home.jsx` |
 | Home rail | Getting to a place | The title as the main menu, the search field, the places, Settings last, Starred, the account at the foot, the theme toggle at the head's right (`useThemeAction`, kol-shell) | A second rail beside it, a control that changes the page | `HomeRail` (kol-component) | `pages/Home.jsx` |
 | Top bar | Where you are, and making a new file | Back, Forward, the path, the create buttons, a field that searches this place alone | Filters, settings, a search of everything | `BrowserTopBar` (kol-shell), as `ChassisHome`'s `topBar` | `home/BrowserTopBar.jsx` |
-| List row | Narrowing and ordering what Home lists | The count or the tabs at the left; the app's filters, the sort, grid or list at the right | A search field, a create button | `BrowseBar`, `BrowseControls` (kol-shell), as `ChassisHome`'s `controls` | `pages/Home.jsx` |
+| List row | Narrowing and ordering what Home lists | The count or the tabs at the left; the app's filters, the sort, grid or list at the right. It stands where Home has no `title`; inside a folder the title row takes its place | A search field, a create button | `BrowseBar`, `BrowseControls` (kol-shell), as `ChassisHome`'s `controls` | `pages/Home.jsx` |
 | Switcher | Moving between screens outside Home | The main menu's mark, File and Home or, in an app with pages, Home and those pages, the screen's own tools, Settings at the foot | Files, shelves, labels, anything on Home or under 768 | `RailSwitcher` (kol-component) | `KolboxView.jsx`, `nav/spaces.js` |
-| Left rail | Where you are in the file | The file's name and menu, its pages, layers or chapters | A setting for the selection | `LeftRail`, `Rail mode="docked"` (kol-component) | `ui/LeftRail.jsx` |
+| Left rail | Where you are in the file | The file's name and menu, its pages, layers or chapters; `footer`, a row in view while they scroll | A setting for the selection | `LeftRail`, `Rail mode="docked"` (kol-component) | `ui/LeftRail.jsx` |
 | Canvas | The work itself. What may stand in it: [[../10-products/02-chassis/05-the-middle\|What the middle may hold]] | The document, the board, the player | Permanent controls; they go in a rail or the dock | `ChassisEditor`'s `children` (kol-component) | `pages/Editor.jsx` |
-| Right rail | Settings for the selection or the screen | Account, Preview and Export on top, then sections | Navigation, a list of files | `EditorRightRail` (kol-shell), `LabeledControlSection` | `ui/RightRail.jsx` |
+| Right rail | Settings for the selection or the screen | Account, Preview and Export on top, then sections; `footer`, a row in view while they scroll | Navigation, a list of files | `EditorRightRail` (kol-shell), `LabeledControlSection` | `ui/RightRail.jsx` |
 | Output | The picture the work makes, when what makes it is out of view | One frame in a corner of the canvas, moved by a drag and resized from any edge or corner, its shape kept unless `aspect` is `free`; `resize="grip"` draws a grip instead; a press goes to its source | Controls | `OutputFrame` (kol-shell) | `monitor/rack/OutputCorner.jsx` |
 | Dock | The tools in hand | Tools, or a transport's play and step buttons | Settings, menus of files | `ToolRail`, `Transport` (kol-shell) | `shell/tools/ToolDockEditor.jsx` |
 | Timeline | Time, at the canvas's foot | Tracks, keys, the playhead; it covers the dock | Anything with no time in it | `TimelineDock` (kol-component) | `pages/Morph.jsx` |
@@ -168,14 +170,41 @@ chess, the same two:
 3. Draw Home: `ChassisHome` with `HomeRail` as its `sidebar`.
 
    ```jsx
-   import { HomeRail } from '@kolkrabbi/kol-component'
-   import { ChassisHome } from '@kolkrabbi/kol-shell'
+   import { useState } from 'react'
+   import { Button, HomeRail, IconFrame } from '@kolkrabbi/kol-component'
+   import { BrowserTopBar, ChassisHome } from '@kolkrabbi/kol-shell'
 
-   <ChassisHome sidebar={<HomeRail title="Chess" homeMenu={menu} items={places} account={account} />}
-     topBar={bar} cards={files} />
+   const GAME = <IconFrame size="3xs" name="file" color="green" />
+   const FILES = [{ id: 'one', name: 'Morning game', icon: GAME, state: 'open', modified: Date.now() - 7200000, created: Date.now() - 86400000 }, { id: 'two', name: 'Long endgame', icon: GAME, state: 'done', modified: Date.now() - 172800000, created: Date.now() - 259200000 }]
+   const STATES = [{ value: 'all', label: 'All games' }, { value: 'open', label: 'Open' }, { value: 'done', label: 'Done' }]
+   const SORTS = [{ value: 'modified', label: 'Last modified' }, { value: 'created', label: 'Created' }]
+
+   export default function Home() {
+     const [state, setState] = useState('all')
+     const [sort, setSort] = useState('modified')
+     const files = FILES.filter((f) => state === 'all' || f.state === state).sort((a, b) => b[sort] - a[sort])
+     return (
+       <div className="h-dvh">
+         <ChassisHome cards={files} cardProps={{ onOpen: () => {} }}
+           columns={[{ accessor: 'name' }, { accessor: 'modified' }, { accessor: 'created' }]}
+           controls={{
+             filters: [{ id: 'state', label: 'State', value: state, onChange: setState, options: STATES }],
+             sort: { value: sort, options: SORTS, onChange: setSort },
+           }}
+           sidebar={<HomeRail title="Chess" items={[{ id: 'recents', icon: 'clock', label: 'Recents', selected: true }]} account={{ name: 'Ada Berg', initial: 'A' }} />}
+           topBar={<BrowserTopBar crumbs={['Recents']} actions={<Button size="md" radius="full" onClick={() => {}}>{GAME}New game</Button>} />} />
+       </div>
+     )
+   }
    ```
 
-   Handed `cards` alone, Home draws the grid and list switch, holds the view and keeps the choice (`viewKey`, the app's name unless set). The list is a `FilesList` of the same cards, its columns `columns`. A card's `media` is its cover and its row's small picture, its `meta` its line of text. `switch={false}` is the app saying it wants one view.
+   With places, a folder, picking and creating in it: [[../10-products/02-chassis/01-overview|Chassis overview, Adding it]]. It runs in the showcase at `/components/chassis-home`.
+
+   A list over the files (Recents, Drafts, Trash) passes no `title`: its name is the crumb, and the list row stands over the list. A folder passes its name as `title`, and the title row stands there. `listTop` passed by the app wins.
+
+   Handed `cards` alone, Home starts as a list (`view="grid"` starts it as a grid), draws the grid and list switch, holds the view and keeps the choice (`viewKey`, the app's name unless set). The list is a `FilesList` of the same cards, its columns `columns`. A card's `media` is its cover and its row's small picture, its `meta` its line of text. `switch={false}` is the app saying it wants one view.
+
+   On the grid a cover fills a 16 by 9 place. `fit="contain"` shows the whole picture with 8 round it, on the cover's ground, and `coverRatio` is the place's shape (`1 / 1` for photos). A card's `foot` is a row of controls 24 high under its name, such as `Rating` and `RatingFlag`: the card grows by it, a press on one neither selects nor opens the card, and the list does not draw it.
 
    A Home with more than its files takes `sections`, boxes drawn over Recents: `{ title, count, more, cards }`, `presses` in place of `cards` for buttons, or `content` for the app's own. Under 768 the same props give the phone's Home.
 
@@ -192,6 +221,28 @@ chess, the same two:
 
 5. Put `RailSwitcher` left of every screen but Home, once, in the app's frame. Hide it under 768. Home's rail lists the same pages, because Home has no switcher to reach them by.
 6. Open Settings with `HubSettingsRail frame="window"`, search with one model: [[30-search-system|Search system]]. Open the keys on `S` with `<CommandOverlay mode="shortcuts" shortcuts={keys} />`, the list Settings takes.
+
+   The frame's wiring is four hooks from kol-shell, each called once in the app's frame. The app writes no `keydown` handler for these keys.
+
+   | Hook | What it does |
+   |---|---|
+   | `useFrameKeys({ onSearch, onShortcuts })` | ⌘K calls `onSearch`, `S` calls `onShortcuts`. A key with no handler is left to the screen |
+   | `useBrowserNav()` | `{ back, forward }` for `BrowserTopBar nav`; a way with nowhere to go is undefined and its arrow is dimmed |
+   | `useAccount(client, { onSettings })` | The account's chip, sign-in window and Settings tab: [[31-sign-in\|Sign-in]] |
+   | `FrameContext`, `useFrame()`, `useScreenMenus(rows)` | The frame provides an object with `menus`, a `useRef([])`. A screen calls `useScreenMenus` and its rows stand in the main menu while it is up |
+
+   ```jsx
+   import { FrameContext, useBrowserNav, useFrameKeys } from '@kolkrabbi/kol-shell'
+
+   const menus = useRef([])
+   const nav = useBrowserNav()
+   useFrameKeys({ onSearch: () => setSearch((on) => !on), onShortcuts: () => setKeys((on) => !on) })
+
+   <FrameContext.Provider value={{ menus, nav, openSettings }}>…</FrameContext.Provider>
+   ```
+
+   The mark's `Menu` takes `menus.current` as one of its groups, and a screen's top bar takes `useFrame().nav`.
+
 7. If the app is a library of documents, do not build a Home. Mount Folio and hand it the app's pages:
 
    ```jsx
@@ -226,7 +277,7 @@ A part KOL lacks: [[../10-products/02-chassis/01-overview|Chassis, Rules]].
 
 ## Main menu
 
-A screen's own menus go in the mark's menu, each a row that opens to the right, so every command is there with both rails hidden. The file name's menu holds File only.
+A screen's own menus go in the mark's menu through `useScreenMenus` (kol-shell), each a row that opens to the right, so every command is there with both rails hidden. The file name's menu holds File only.
 
 | App | What the mark's menu holds |
 |---|---|
@@ -244,7 +295,7 @@ top rail: its file is in `kol-ds-ui-retired-001-122-2026-12-03.zip/retired/024-r
 | Part | What it is | Where |
 |---|---|---|
 | `RailSwitcher variant="kolbox"` | The narrow rail at the far left on every screen but Home: the mark (opens the screen's main menu), a divider, File, Home, the open screen's own tools, and Settings at the foot. 49 wide (48 and its edge line), each space a 32 tile 8 apart by a gap, 18 glyphs drawing 14 tall (the 24 set fills 18 of its box, so 18 is what draws 14), the lit space on the accent tint with the accent glyph; each row has its tooltip. Under 768 it steps aside for the phone's bottom bar | kol-component `organisms/RailSwitcher.jsx`; mounted by `KolboxView.jsx` |
-| The left rail's top | The file name (its split button and menu) and the Dock / undock toggle | `ui/LeftRail.jsx`, `pages/Editor.jsx` |
+| The left rail's top | The file name (its split button and menu) and the button that undocks, named Undock; `RailPill`'s, which docks again, is named Dock | `ui/LeftRail.jsx`, `pages/Editor.jsx` |
 | The right rail's top | Row one the account, Preview and Export; row two the zoom at the right | `ui/RightRail.jsx` (`RightRailTop`, through `RailTop`) |
 | Docked | RailSwitcher, both rails at the edges, the dock | `app/chrome.js` `ui: 'docked'` |
 | Undocked (Dock / undock, ⇧⌘§) | As Figma's minimized UI (plan-2026-12-16-minimized-ui W2, KOL's parts; kol-fxr draws the older form until its ticket): the canvas edge to edge, the dock stays. Left, `RailPill`, 48 high at radius 12 (the mark opens the main menu, the file name, the toggle that docks again), with `LeftRail float`'s Pages and Layers pieces under it: KOL keeps Layers in view, where Figma floats none (his ruling 2026-12-16). Right, `RailPillRight` holding the screen's `EditorRightRail` whole as one floating card at radius 12: the rail's top (account, play, Export; Design and Prototype with the zoom), the selection's header, its sections; as tall as its content, at most the canvas less 12 top and foot, the body scrolling; its top level with the pill's. Both stacks sit 12 inside the rulers when they show and 12 from the canvas's edge when not: `ChassisEditor docked rulers` sets `--kol-canvas-ruler` (18) on the canvas, which they read. The dock stays 12 from the foot; there is no bottom ruler. With a `toolbar`, `ChassisEditor docked` sets `--kol-canvas-dock` on the same canvas: the height the dock covers at its foot (60: the bar's 48 and the 12 under it), `0px` with none and on a phone, so a picture fits with `pb-(--kol-canvas-dock)`; the `canvasFooter` is not in it | kol-component `organisms/LeftRail.jsx`, `utilities/ChassisEditor.jsx`; kol-shell `RightRail.jsx` |
@@ -270,6 +321,8 @@ Where nothing was ruled, the reference editor was read.
 | Field | Plain words: `md` with no glyph is 8 in, as `sm`; `sm` with `text` sets the sans 11 / 16, unset it keeps the mono for values (2026-11-28) | `Input variant="kolbox"` `text` |
 | Field | Enter or leaving commits a changed value | `useKolboxField` (Input's `onCommit`) |
 | Rail keys | `[` hides or shows the left rail, `]` the right. They are the frame's own: `ChassisEditor` binds them and remembers the two states, so an app writes nothing and lists nothing. Off while typing in a field, on key repeat and with a modifier held. A key on a side with no rail does nothing; no other part takes these keys. An app that owns the state hands it in (`leftHidden`, `onLeftHidden`); `railKeys={false}` turns them off | `ChassisEditor`, `useRailKeys` with `EDITOR_RAIL_KEYS` |
+| Frame keys | ⌘K opens the search, in a text field too; `S` opens the shortcuts, not while typing. Neither answers on key repeat or with Shift or Alt held. ⌘, is the settings window's own (`HubSettingsRail onOpen`) | `useFrameKeys` (kol-shell) |
+| Back and Forward | Each arrow is dimmed when there is no screen of the app that way; a push ends what was forward; a reload keeps it | `useBrowserNav` (kol-shell) |
 | Settings | The settings window lists what holds everywhere first, then the sections of the screen he is on. A row that acts on another screen is not listed: the app marks a section with its screen (`screen: 'board'`, or a list) and hands the window the current one | `HubSettingsRail` (`screen`, and `screen` on a section) |
 | Field | Escape puts back the value from before the edit and leaves the field; the next Escape reaches the window or the editor | `useKolboxField` |
 | Field | ArrowUp and ArrowDown step a number by 1, with Shift by 10, and commit; a hex does not step | `useKolboxField`, `stepText`; `ColorInputRow variant="kolbox"`'s hex and opacity |

@@ -31,7 +31,7 @@ export default function PhonePage({ title, head, end = null, bleed = false, wide
       <MobileTopBlur flow />
       {head ?? <div className="flex min-h-(--kol-phone-top) items-start justify-between gap-3 px-(--kol-phone-margin) pt-4 pb-3" data-phone-page-head>
         <MobileLargeTitle className="min-w-0">{title}</MobileLargeTitle>
-        {end && <span className="flex h-[41px] shrink-0 items-center gap-2 [&>.kol-btn-icon.kol-tone-ghost:last-child]:-mr-3">{end}</span>}
+        {end && <span className="flex h-[41px] shrink-0 items-center gap-2 [&>.kol-btn-icon.kol-tone-ghost:last-child]:-mr-2">{end}</span>}
       </div>}
       <div className={bleed ? '' : 'px-(--kol-phone-margin)'} data-phone-page-body>{children}</div>
       {action && <div className="fixed inset-x-(--kol-phone-margin) bottom-[91px] z-20" data-phone-page-action>{action}</div>}

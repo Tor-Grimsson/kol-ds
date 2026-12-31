@@ -9,7 +9,10 @@ The maintenance home + npm host + showcase for the KOL design system. See `ARCHI
 ## Never say to him (his word, 2026-12-27)
 
 - Figma work that is owed. Log it in `.kol/llm-context/figma-owed.md` and say nothing; he says when Figma work starts.
+- Showcase work that is owed. Log it in `.kol/llm-context/showcase-owed.md` with each release and say nothing; he says when it is worked (his word, 2026-12-31).
 - Deploying, pushing or anything git. They are his.
+
+**A part that ships unseen is logged here** (his word, 2026-12-31: "you are supposed to keep a log of this, its fucking DS CO<MPONETS and go to showcase and figma, SO YOUR JOB!!"). A KOL part or state that nobody has seen on screen gets a row in `showcase-owed.md`, Built, not seen running, in the same release, whichever repo's session built or used it, and its line in `figma-owed.md`. An app's session log is not the place.
 - Old parked items. When he asks what is parked, give what is live and in plain words.
 
 ## Later — user ideas, not scheduled
@@ -24,25 +27,25 @@ KOL Figma pages follow `~/.claude/skills/kol-figma/PAGE-SETUP.md` (the kol-figma
 
 **Figma, his ruling 2026-12-09:** grab from fxr's Figma file `fxr--kol` (`uaSKxmR49yOgWg9c3fTwpi`), do not draw from scratch; correct against the code. Open from that session: empty Media states, the Folio landing, the variable and component sync since 12-05 (`session-log/2026-12-09-figma-media-folio-workshop.md`). LAW: dropping checks never drops a law; a brief holds only what was talked about.
 
-## Current state (2026-12-31, last: the after-his-review plan built and closed, W7 included)
+## Current state (2026-12-31, last: fxr's gaps, the chess gaps and the type lab)
+
+`plan-2026-12-31-what-fxr-draws-that-kol-lacks.md` (W1 to W15) is built and published: kol-theme 0.324.0, kol-icons 0.92.0, kol-component 0.493.0, kol-shell 0.199.0, kol-folio 0.26.1, kol-dashboards 0.35.0, kol-framework 0.100.0; kol-fxr is on them. `MediaGridHighlightAndHomeListRows` and `ChassisGapsFromChess` are closed; the inbox holds `FigmaLibraryRebuildLostParts` alone. Open: his ruling on the type lab's lost Tune and Ink switches, three looks in fxr, the Morfx label side. The full validate did not run. Log: `session-log/2026-12-31-fxr-gaps-chess-gaps-and-the-type-lab.md`.
+
+## Before that (2026-12-31: the last nine and text smoothing published)
+
+`plan-2026-12-31-last-nine-and-text-smoothing.md` is built and published whole: kol-component 0.491.0, kol-shell 0.198.0, kol-theme 0.323.0. kol-theme sets text smoothing at `:root` now (his ruling), so every app draws the thinner text once it bumps and its own `antialiased` class comes out. The bulletin in dotfiles `LLM_RULES.md` carries that bump and the new TG Rot Mono files; kol-chess, kol-notr and kol-years do not read it. `OwnUiLastNine` and phrm's five are closed. No validate ran and no app is on them. Inbox: `OneAccountForEveryApp` (kol-vdr), unread and his to take up; the Figma ticket waits. Log: `session-log/2026-12-31-last-nine-and-text-smoothing-published.md`.
+
+## Before that (2026-12-31: seven tickets after the fourteen)
+
+Seven more tickets are built, published and answered: kol-icons 0.91.0, kol-theme 0.322.0, kol-component 0.490.0, kol-shell 0.197.0, kol-folio 0.26.0. New parts: `MediaFeature`, `Rating`, `RatingFlag`, `ColorLabel`, `LightPad`, `RowPickGroup`, `OverlayName`, the joined slider, the rail head's place chip, a paint row as the hex row, `SignInPage` in a window. Button and dropdown chevrons are 6 at desk. No validate ran and no app is on them. What the showcase lacks is in `showcase-owed.md`. Log: `session-log/2026-12-31-seven-tickets-after-the-fourteen.md`.
+
+## Before that (2026-12-31: 13 inbox tickets built and published)
+
+`plan-2026-12-31-fourteen-inbox-tickets.md` is built and on npm: kol-theme 0.319.0, kol-component 0.485.0, kol-shell 0.195.0, kol-folio 0.25.0, kol-terminal 0.12.0, kol-print 0.3.1. No app is on them yet; each sender's receipt names its bump and what to take out. Looks that change: `ChassisHome` starts as a list, `EditorRightRail` fills its tabs, a docked `Rail` draws its foot, fields are 16 on mobile. No validate ran. The inbox holds one ticket, `FigmaLibraryRebuildLostParts`, waiting on his word. kol-phrm, kol-sp3d and kol-v1dr have a lobby now. Log: `session-log/2026-12-31-fourteen-inbox-tickets-built-and-published.md`.
+
+## Before that (2026-12-31: the after-his-review plan built and closed, W7 included)
 
 `plan-2026-12-31-after-his-review.md` is built in kol-fxr and published: kol-icons 0.90.0 and kol-component 0.484.0 are on npm and in kol-fxr. W7 is closed: a colour's code whole beside a diamond, the type lab's Position on `RailPosition`, Clouds' Mouse on a fill in the Editor, Form and Tune in a fixed size LYR file. **A publish runs no checks now**: `prepublishOnly` left all 18 packages on his ruling; checks run when he asks, by name, never the full run. Left: the Figma audit on fxr's file and 10 unexplained instances on its Panels page. His: the Figma paste of six sections (plan 5.2), then 5.3, 6.1 and his Publish click. Filed to kol-fxr: `OwnUiStillInFxr` (count the UI fxr still writes itself). Inbox: `ChassisGapsFromPhrm`, `ControlSliderTrack`, `DropZone`, `FigmaLibraryRebuildLostParts`, `FolioShellForPages`. `_local/screenshots` next is 1216, `_local/tmp` next is 626, `_local/retired` next is 439. Log: `session-log/2026-12-31-after-his-review-built-and-four-left.md`.
-
-## Before that (2026-12-29: tables to the references; vcap's page remade; Figma owed drawn)
-
-kol-theme 0.316.0 and kol-component 0.476.0 are on npm and in kol-branding, kol-mirror, kol-website, kol-fxr, kol-chess and kol-monitor: `Table` is drawn to shadcn's two tables and MiniMax's page, with the data table as `toolbar`, `foot`, `selection`, `hidden` and an `actions` column. vcap's pages are the old layout on KOL parts at their defaults. `plan-2026-12-29-figma-owed.md` is closed, 10 of 10; the Figma library is not published, his click. Published on 2026-12-30: kol-terminal 0.11.1 and kol-theme 0.316.1 (a table row's fill stays inside the table and is 4% of the ink; `simple` has its 8 at the outer edges again). Six validate gates fail on vcap's copy and built options page and on kol-shell's old names and header comments. The KOL skill is `public/skills/kol/SKILL.md`. kol-chrome-vcap is retired to `~/dev/_local/retired/`. Two tickets wait in kol-fxr (`LofiAniTakeTheRest`, `MirrorRetire`). A KOL part is used at its defaults and set beside its showcase page before anything is changed. Log: `session-log/2026-12-29-tables-to-the-references-and-figma-owed.md`.
-
-## Before that (2026-12-29: everything left, built with no checks; vcap lives here)
-
-`plan-2026-12-29-everything-left.md` is built and published, 15 of 15, with no check run and nothing looked at, on his word: kol-framework 0.98.0, kol-shell 0.192.1, kol-folio 0.24.2, installed in fxr, chess, Monitor, Mirror, the brand apps and the website's apps. `AppClassic` is the one app frame; `AppShell`, `AppHub` and `AppStudio` are its old names. All of vcap (extension, page, options page) is in `apps/vcap`; kol-chrome-vcap is empty and its host still has to build from here. The interface board in fxr's Labs has never been loaded, and kol-branding and kol-mirror jumped eleven kol-shell releases with no build. Open: everything under "His" in the plan, and the foundry's `RotMonoAtTiny` receipt (two font files to copy). Log: `session-log/2026-12-29-everything-left-and-vcap-comes-home.md`.
-
-## Before that (2026-12-29: one mobile layout; published, the apps moved)
-
-The mobile plan is closed, 34 of 34: KOL draws the mobile layout and the apps hand in content. Nine packages are published (shell 0.191.0, theme 0.315.0, component 0.475.0 and six more) and fxr, chess, Monitor, Metric, Media, web, cli and record are on them. `pnpm validate:render` did not measure the later work. The check commands in Monitor and fxr run only what changed, and a hook refuses a full run unless his last message asks. Later the same day theme 0.315.1, component 0.475.1, framework 0.97.1, shell 0.191.1 and folio 0.24.1 went out and the eight apps took them: no open state on a dropdown, a second press closes a menu, the whole screen for an installed app (not yet seen on his iPhone), and Start on chess's Home. See `session-log/2026-12-29-one-mobile-layout-and-sized-checks.md`.
-
-## Before that (2026-12-29: the second round, built and published)
-
-P10 and P24 to P48 are built and on npm (kol-theme 0.313.0, kol-component 0.473.0, kol-framework 0.96.0, kol-shell 0.189.0, kol-dashboards 0.31.0, kol-folio 0.22.0, kol-terminal 0.10.0); fxr, Monitor, chess, Media, Metric and Record are on them. Open, logged only until he says go: P49, P51 and P52; P50 is parked. His next wishes for chess are logged in `kol-chess/docs/operations/03-play-coach-and-database.md`, not started. Document: `docs/operations/14-reviews/02-2026-12-29-second-round.md`. Log: `session-log/2026-12-29-second-round-built-and-published.md`.
 
 ## Repo standup (2026-06-15)
 

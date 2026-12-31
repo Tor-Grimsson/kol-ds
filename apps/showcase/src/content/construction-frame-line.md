@@ -7,6 +7,7 @@ parts:
   - ConstructionFrameLine
 examples:
   - basic
+  - label
 tags:
   - domain/components
 ---
@@ -20,4 +21,4 @@ import { ConstructionFrameLine } from '@kolkrabbi/kol-component'
 </svg>
 ```
 
-Draw it in an SVG, from point to point or along a path `d`. The line stays 1 pixel wide at any zoom. `guide` draws the dashed line in the guide colour.
+Draw it in an SVG, from point to point or along a path `d`. The line stays 1 pixel wide at any zoom. `guide` draws the dashed line in the guide colour. `label` names the line: words at its end, over it, in the line's colour, 11 high at any zoom. `anchor="start"` sets the words past the line's end instead, 8 on and level with it. For a line given as `d`, `at` is where the words end.

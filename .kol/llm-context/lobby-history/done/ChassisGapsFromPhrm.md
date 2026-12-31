@@ -72,3 +72,9 @@ What kol-phrm does now is a column round the switcher and the frame, with its `F
 - [ ] A docked Rail's foot has one look, with its line and its room drawn by KOL
 - [ ] A `LeftRail` section with `defaultOpen: false` starts closed
 - [ ] `ChassisEditor docked` takes `bottom`, across the whole width and under the switcher, and the dock does not touch it
+
+## ✅ RESOLUTION: 2026-12-31
+
+Parts 1 and 2 are built: `footer` on `LeftRail` and `EditorRightRail`, drawn by the docked `Rail` (a 1 px line, 12 over and under, 16 left, 8 right, and it stays put while the body scrolls), and `defaultOpen` on a `LeftRail` section. Part 3 is declined: a full width bottom Rail inside `ChassisEditor docked` is a second layout of the editor; a timeline goes in `TimelineDock`, over the canvas. In kol-phrm, `DevelopLeft.jsx` and `DevelopRight.jsx` show two foot lines until their own foot wrapper comes out.
+
+Shipped in kol-component 0.485.0, kol-shell 0.195.0.

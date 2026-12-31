@@ -1,5 +1,5 @@
 import { IconLoader, KOL_ICON_SET_INTERFACE_NAMES } from '@kolkrabbi/kol-icons'
-import { SOLO } from '../hooks/glyphLadders.js'
+import { SOLO, insetGlyph } from '../hooks/glyphLadders.js'
 import { Tooltip } from '../utilities/Popover.jsx'
 import Button from './Button.jsx'
 import ButtonBase from './ButtonBase.jsx'
@@ -19,7 +19,7 @@ const SOLID = new Set(KOL_ICON_SET_INTERFACE_NAMES.filter((n) => n.endsWith('-so
  * @param {string}                                [iconOn]          the icon when it is on; unset, the icon's solid one when the set has it
  * @param {string}                                [label]           its name when it has only an icon, also the tooltip
  * @param {string}                                [title]           other words for the tooltip
- * @param {'primary'|'ghost'|'plain'}             [variant='ghost'] the grey fill, no fill until hover, or no fill in any state
+ * @param {'primary'|'ghost'|'plain'|'boxed'}     [variant='ghost'] the grey fill, no fill until hover, no fill in any state, or an icon alone in a small square with a line round it
  * @param {'default'|'danger'|'accent'|'starred'} [color='default'] the color of the icon when it is on
  * @param {'2xs'|'xs'|'sm'|'md'|'lg'}             [size='xs']       20, 24, 28, 32 or 40 high; 20 only for a plain icon
  * @param {boolean}                               [disabled=false]  cannot be pressed
@@ -49,20 +49,21 @@ export default function Toggle({
   const look = plain ? 'plain' : filled ? 'primary' : variant
   const name = pressed ? (iconOn ?? (SOLID.has(`${icon}-solid`) ? `${icon}-solid` : icon)) : icon
   const toggle = (e) => onChange?.(!pressed, e)
-  if (look === 'plain' && children == null) {
+  const boxed = look === 'boxed'
+  if ((look === 'plain' || boxed) && children == null) {
     const IconCmp = iconComponent ?? IconLoader
     return (
       <Tooltip label={title ?? label} triggerClassName="inline-flex shrink-0">
         <ButtonBase
           hover={false}
-          className={`kol-icon-toggle kol-icon-toggle-${size}${color === 'default' ? '' : ` kol-icon-toggle-${color}`} ${className}`.trim()}
+          className={`kol-icon-toggle kol-icon-toggle-${size}${boxed ? ' kol-icon-toggle--boxed' : ''}${color === 'default' ? '' : ` kol-icon-toggle-${color}`} ${className}`.trim()}
           aria-pressed={pressed}
           aria-label={label}
           disabled={disabled}
           onClick={toggle}
           {...rest}
         >
-          <IconCmp name={name} size={GLYPH[size] ?? SOLO.sm} />
+          <IconCmp name={name} size={boxed ? insetGlyph(size) : GLYPH[size] ?? SOLO.sm} />
         </ButtonBase>
       </Tooltip>
     )

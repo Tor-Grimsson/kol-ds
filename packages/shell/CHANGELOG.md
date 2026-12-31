@@ -1,5 +1,43 @@
 # @kolkrabbi/kol-shell
 
+## 0.199.0: 2026-12-31
+
+- `ChassisHome`, `CatalogListing`: from 200 files on, the list draws only the rows near the screen, as the grid does; build `cards` and `columns` once to keep a click cheap.
+- Needs kol-component 0.493.0 (`FilesList hold`).
+- New: `MobilePicker`, a press on mobile that opens a list in a rail, and a pick closes it. Takes `icon`, `label`, `options`, `value`, `onPick`, or `groups` for several lists.
+- The filter press of `ChassisHome` and `MobileFiles` is drawn with `MobilePicker`; it looks the same.
+- `CatalogSearch` draws more rows with kol-component's `useLoadMore`, one batch each time the end comes near.
+- New: `useFrameKeys({ onSearch, onShortcuts })`, the app frame's ⌘K and `S`, off on key repeat and with Shift or Alt; `S` is off while typing.
+- New: `FrameContext` and `useFrame()`, the object an app's frame hands its screens; `useScreenMenus(rows)`, a screen's own rows in the main menu while it is up.
+- New: `useBrowserNav()`, Back and Forward for `BrowserTopBar nav` from the browser's history; an arrow with nowhere to go is dimmed.
+- New: `useAccount(client, { onSettings })`, an open app's account in one call: the chip and menu for `HomeRail`, the sign-in window and the Account tab.
+- `HomeSections` cards take `media`, a node in place of `src`.
+- New export: `PHONE_TYPE`, the mobile type sizes and weights as class strings.
+
+## 0.198.0: 2026-12-31
+
+- `CatalogListing`, `ChassisHome`: from 200 cards on, the grid draws only the rows near the screen and holds the place of the others. 5,000 cards: 36 to 60 drawn, a draw under 7 ms. The rows are taken to be one height.
+- A card whose object is the same one as before is not drawn again when another is selected. A host that builds its `cards` once (`useMemo`) gets it.
+
+## 0.197.0: 2026-12-31
+
+- BREAKING, change of look: `SignInPage` draws its form in KOL's window (`ModalShell`), still, in the middle of a sunken ground with a pattern of dots. `picture` takes the host's own picture for the ground. On a phone the page takes the phone's sizes. No prop changed.
+
+## 0.196.0: 2026-12-31
+
+- `ChassisHome`, `CatalogListing`: `fit` (`'cover'`, `'contain'`) and `coverRatio` (`16 / 9`). `contain` shows the whole picture with 8 round it.
+- A card in `cards` takes `foot`, a row under the name for controls 24 high. A press inside it does not select or open the card. Not drawn in the list.
+- Needs kol-component 0.487.0, kol-icons 0.91.0 and kol-theme 0.320.0.
+
+## 0.195.0: 2026-12-31
+
+- BREAKING: `ChassisHome` starts as a list. `view` defaults to `'list'`, and the list's top row shows when there is no `title`. Pass `view="grid"` to keep the grid.
+- BREAKING, change of look: `EditorRightRail` fills its tab row, so the tabs spread across the rail.
+- `EditorRightRail`: `footer`. `RightRailTop`: its first row is at least 48 high.
+- `PhonePage`: a ghost icon button at the right edge ends on the 16 margin.
+- `DocsSite`: the back button stands 12 from the foot, in the Rail's foot. It was 16.
+- Needs kol-component 0.485.0 and kol-theme 0.319.0.
+
 ## 0.194.0: 2026-12-31
 
 - `DeckScreenChrome`: its file head is `RailHeader`'s `file`. Same props.

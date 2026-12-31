@@ -126,12 +126,13 @@ export default function SettingsPanel({
  *  the 0.104.0 locked composition, untouched.
  *  `variant="window"` is a section of a `WindowFrame`'s content: the title, `end` as a quiet line at its end, 16 to the
  *  rows, and a hairline under it when another follows.
+ *  `variant="rail"` and `"editor"` draw a line over their top; `line={false}` leaves it out.
  *  Label optional (variant="inspector" took in `InspectorSection`). Renamed `LabeledControlSection` on
  *  2026-12-13 and named back the same day on his word ("I only know it as LabeledControlSection");
  *  `LabeledControlSection` is an alias on the retirement ledger.
  */
 const SETTINGS_GAP = { 3: 'gap-3', 4: 'gap-4', settings: 'gap-[7px]' }
-function ControlSectionRail({ label, end, editor = false, collapsible = false, defaultOpen = true, className = '', children }) {
+function ControlSectionRail({ label, end, editor = false, collapsible = false, defaultOpen = true, line = true, className = '', children }) {
   const rows = Children.toArray(children)
   const [collapsed, setCollapsed] = useState(!defaultOpen)
   const folds = collapsible && rows.length > 0
@@ -140,7 +141,7 @@ function ControlSectionRail({ label, end, editor = false, collapsible = false, d
   const toggle = () => setCollapsed((c) => !c)
   return (
     <section
-      className={`kol-section--rail mobile:[--kol-rail-row-out:0px] relative flex flex-col gap-1 ${editor && !head && open ? 'pt-4' : 'pt-px'} ${open ? 'pb-4' : ''} before:absolute before:inset-x-0 before:top-0 before:h-px ${className}`}
+      className={`kol-section--rail mobile:[--kol-rail-row-out:0px] relative flex flex-col gap-1 ${editor && !head && open ? 'pt-4' : 'pt-px'} ${open ? 'pb-4' : ''} ${line ? 'before:absolute before:inset-x-0 before:top-0 before:h-px' : ''} ${className}`}
       data-rail-section={label ?? ''}
       data-collapsed={(folds && collapsed) || undefined}
     >
@@ -203,10 +204,10 @@ function ControlSectionWindow({ label, end, className = '', children, ...rest })
   )
 }
 
-export function LabeledControlSection({ variant, ...props }) {
+export function LabeledControlSection({ variant, line, ...props }) {
   if (variant === 'window') return <ControlSectionWindow {...props} />
   if (variant === 'inspector') return <ControlSectionInspector {...props} />
-  if (variant === 'rail' || variant === 'editor') return <ControlSectionRail editor={variant === 'editor'} {...props} />
+  if (variant === 'rail' || variant === 'editor') return <ControlSectionRail editor={variant === 'editor'} line={line} {...props} />
   return <ControlSectionBody variant={variant} {...props} />
 }
 function ControlSectionBody({ label, end, variant, divided = false, gap, rowGap, collapsible = false, open, defaultOpen = true, onToggle, as: Tag = 'div', children, className = '', ...rest }) {

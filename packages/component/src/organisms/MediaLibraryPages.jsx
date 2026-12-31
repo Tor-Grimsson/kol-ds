@@ -92,6 +92,9 @@ import { nearestRatio } from '../utilities/ratios.js'
  * (PhoneLayout's); on a desk the header keeps it. With `mobilePage` the host's page draws the whole head there: it is
  * called with `{ pick, search, list, end, onSettings, children }`, kol-shell's `MobileBrowse` props.
  *
+ * INSIDE ANOTHER APP'S FRAME (`MediaFeature`): `framed` leaves the title out on a desk too, the frame names the place, and
+ * `searchKey={null}` leaves Command K to the host. The slash key and the Search button still open the library's search.
+ *
  * WHAT A DATABASE BESIDE THE BUCKET ADDS (the media D1 pass, 2026-09-25: kol-olina keeps these
  * in Cloudflare D1). Every verb is optional; a client without one hides that feature and nothing
  * else changes. Keys are the page's own (bucket keys), `bucket` is the bucket id.
@@ -286,7 +289,7 @@ function useBucketLibrary({ client, bucket, defaults, settings: controlled, onSe
   return { buckets, bucketMeta, bucketId, settings, setSettings, objects, setObjects, folderInfo, setFolderInfo, reload, error, ready, mediaUrl, downloadUrl, writable, hasUrl }
 }
 
-function useHotkey(combo, on, run) {
+export function useHotkey(combo, on, run) {
   useEffect(() => {
     if (!combo || !on) return undefined
     const parts = combo.toLowerCase().split('+')
@@ -721,8 +724,6 @@ export function mediaSettingsSections({ settings, onChange, profile }) {
         render: () => <MenuDropdown options={[{ value: 'poster', label: 'Poster' }, { value: 'none', label: 'None' }, { value: 'autoload', label: 'Autoload' }]} value={settings.videoPreview} onChange={(v) => set({ videoPreview: v })} className="w-full" /> },
     ] },
     { label: 'Layout', rows: [
-      { label: 'View', align: 'fill',
-        render: () => <MenuDropdown options={[{ value: 'off', label: 'Off' }, { value: 'grid', label: 'Grid' }, { value: 'list', label: 'List' }]} value={settings.layout} onChange={(v) => set({ layout: v })} className="w-full" /> },
       { label: 'Sort', align: 'fill',
         render: () => <MenuDropdown options={SORT_OPTIONS} value={settings.sortBy} onChange={(v) => set({ sortBy: v })} className="w-full" /> },
       { label: 'Direction', align: 'fill',
@@ -869,7 +870,7 @@ function LibraryHeader({ phone = false, titled = true, title, mark, buckets, buc
       ) : (
         <h1 className={`kol-media-library-title ${titleCls} text-scream min-w-0 truncate ${stacked ? 'w-full' : ''}`} aria-label={mark ? title : undefined} data-type-free={phone ? '' : undefined}>{mark ?? title}</h1>
       )}
-      <div className={`flex items-center gap-2 min-w-0${onClose ? ' ml-auto' : ''}${titled && !stacked ? '' : ' flex-1'}`}>
+      <div className={`flex items-center gap-2 min-w-0${onClose ? ' ml-auto' : ''}${titled && !stacked ? '' : ' flex-1'}${phone || titled ? '' : ' justify-end'}`}>
         {options.length > 0 && <BucketSplit className={`kol-media-bucket min-w-0${phone ? ' [&_.kol-btn-chevron]:text-(--kol-oq-64)' : ''}${titled && !stacked ? '' : ' mr-auto'}`} label={(options.find((o) => o.value === (appRoot ? 'all' : bucketId)) ?? options[0]).label} options={options} onChange={onBucket} />}
         <HeaderEnd phone={phone} bucketMeta={bucketMeta} writable={writable} headerActions={headerActions} onTrash={onTrash} />
         {onSettings && (
@@ -940,6 +941,8 @@ export function MediaLibraryBrowse({
   onHeaderClose,
   onInsert,
   canInsert,
+  insertLabel = 'Insert',
+  insertIcon = 'plus',
   onMedia,
   smartFolder,
   fileActions,
@@ -966,6 +969,8 @@ export function MediaLibraryBrowse({
   columnFolderInfo = true,
   previewPlacement = 'dock',
   titled = true,
+  framed = false,
+  searchKey = 'mod+k',
   mobilePage,
 }) {
   const [ownPrefix, setOwnPrefix] = useState('')
@@ -1222,6 +1227,10 @@ export function MediaLibraryBrowse({
   }
 
   const targetsFor = (path) => (rowSelection.has(path) ? [...rowSelection] : [path])
+  const fileMenu = (e, o) => {
+    if (!rowSelection.has(o.key)) { setRowSelection(new Set([o.key])); selectAnchorRef.current = o.key; selectCursorRef.current = null; pickFile(o) }
+    menu.openAt(e, { type: 'file', path: o.key, o, targets: targetsFor(o.key) })
+  }
 
   const doBatch = async (paths, verb, label) => {
     if (paths.length === 1) return null
@@ -1365,6 +1374,7 @@ export function MediaLibraryBrowse({
   }
 
   const [searchOpen, setSearchOpen] = useState(false)
+  useHotkey(searchKey, true, () => setSearchOpen(true))
   const [searchQuery, setSearchQuery] = useState('')
   const [barQuery, setBarQuery] = useState('')
   const gridOrderRef = useRef([])
@@ -1458,7 +1468,6 @@ export function MediaLibraryBrowse({
       const el = e.target
       if (el?.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el?.tagName ?? '')) return
       if (e.key === '/' && !e.metaKey && !e.ctrlKey) { e.preventDefault(); setSearchOpen(true) }
-      if (e.key === 'k' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); setSearchOpen(true) }
       if (arrowNav(e)) { e.preventDefault(); return }
       if (e.key === 'Enter' && !e.metaKey && !e.ctrlKey && !e.altKey && !e.defaultPrevented && !quickLook && !infoFor && !searchOpen) {
         if (e.shiftKey) { e.preventDefault(); goUp(); return }
@@ -1711,7 +1720,7 @@ export function MediaLibraryBrowse({
                   const poster = posterFor(real.key, keySet)
                   return <MediaViewer variant="inline" file={real} url={mediaUrl(real.key)} poster={poster ? mediaUrl(poster) : undefined} frame={previewFrame} kindOf={kindOf} kindLabel={KIND_LABEL} />
                 }}
-                onRowContextMenu={(e, payload) => menu.openAt(e, { ...payload, path: unroot(payload.path), ...(payload.o && { o: { ...payload.o, key: unroot(payload.o.key) } }) })}
+                onRowContextMenu={(e, payload) => { const real = { ...payload, path: unroot(payload.path), ...(payload.o && { o: { ...payload.o, key: unroot(payload.o.key) } }) }; if (real.type === 'file' && real.o) fileMenu(e, real.o); else menu.openAt(e, real) }}
                 dragFor={dragFor ? (path) => dragFor(unroot(path)) : undefined}
                 onDropFiles={dropFilesTo ? (files, path) => { if (!VROOT || path.startsWith(VROOT)) dropFilesTo(unroot(path))(files) } : undefined}
                 selectedKeys={VROOT ? new Set([...rowSelection].map((k) => `${VROOT}${k}`)) : rowSelection}
@@ -1792,7 +1801,7 @@ export function MediaLibraryBrowse({
                       onOpenFolder={goFolder} onPickFolder={rowPickFolder} onPickFile={rowPickFile}
                       onOpenFile={(o) => { const lvl = rowLevel(o.key.slice(0, o.key.lastIndexOf('/') + 1), treeObjects).files; openQuickLook({ files: lvl, index: Math.max(0, lvl.findIndex((f) => f.key === o.key)) }) }}
                       selectRow={selectRow} order={order} selectedKeys={rowSelection}
-                      onRowContextMenu={(e, payload) => menu.openAt(e, payload)} dragFor={dragFor} dropFilesTo={dropFilesTo}
+                      onRowContextMenu={(e, payload) => (payload.type === 'file' && payload.o ? fileMenu(e, payload.o) : menu.openAt(e, payload))} dragFor={dragFor} dropFilesTo={dropFilesTo}
                       formatDate={formatDate} folderMeta={metaOf} thumbnailFor={thumbOf} cols={rowCols}
                       pickedKey={pickedFolder ?? pickedFile?.key ?? null} currentKey={prefix}
                     />}
@@ -1803,7 +1812,7 @@ export function MediaLibraryBrowse({
                 <FileRow key={o.key} o={o} formatDate={formatDate} thumb={thumbOf(o)} cols={rowCols}
                   selected={rowSelection.has(o.key) || pickedFile?.key === o.key}
                   onDoubleClick={() => { const lvl = rowLevel('', treeObjects).files; openQuickLook({ files: lvl, index: Math.max(0, lvl.findIndex((f) => f.key === o.key)) }) }}
-                  onContextMenu={(e) => menu.openAt(e, { type: 'file', path: o.key, o, targets: targetsFor(o.key) })}
+                  onContextMenu={(e) => fileMenu(e, o)}
                   drag={dragFor?.(o.key)}
                   onClick={(e) => {
                     if (!selectRow(o.key, e, visibleRowOrder(treeObjects))) rowPickFile(o)
@@ -1859,7 +1868,7 @@ export function MediaLibraryBrowse({
         setPickedFolder(null); setPickedFile(o)
       }}
       onOpen={(o, files) => openQuickLook({ files, index: Math.max(0, files.findIndex((f) => f.key === o.key)) })}
-      onContextMenu={(e, o) => menu.openAt(e, { type: 'file', path: o.key, o, targets: targetsFor(o.key) })} />}
+      onContextMenu={fileMenu} />}
     </div>
     {showGridPreview && previewPane()}
     </div>
@@ -1961,7 +1970,7 @@ export function MediaLibraryBrowse({
     <div ref={pageRef} {...press} data-density={phone ? 'phone' : undefined} className={`kol-media-library flex flex-col ${phone ? 'gap-3!' : 'gap-6'} ${className}`.trim()}>
     <RowSize.Provider value={rowSize}>
       {chrome && !finding && !phonePage && (
-      <LibraryHeader phone={phone} titled={titled || !phone} title={title} mark={mark} buckets={buckets} bucketId={bucketMeta.id} appRoot={atTitleRoot} bucketMeta={bucketMeta} writable={writable} headerActions={headerActions} headerTrailing={headerTrailing} onClose={onHeaderClose} onTrash={trashPress}
+      <LibraryHeader phone={phone} titled={!framed && (titled || !phone)} title={title} mark={mark} buckets={buckets} bucketId={bucketMeta.id} appRoot={atTitleRoot} bucketMeta={bucketMeta} writable={writable} headerActions={headerActions} headerTrailing={headerTrailing} onClose={onHeaderClose} onTrash={trashPress}
         onHome={goTitleRoot}
         onBucket={pickBucket}
         onSettings={settingsPress} />
@@ -2164,7 +2173,7 @@ export function MediaLibraryBrowse({
               const leaf = target.path.replace(/\/$/, '').split('/').pop()
               return (
                 <MenuList dividerClassName="my-1" items={[
-                  ...(insFile && (!canInsert || canInsert(insFile)) ? [row('insert', 'plus', 'Insert', () => { onInsert(insFile); close() }), rule('d1')] : []),
+                  ...(insFile && (!canInsert || canInsert(insFile)) ? [row('insert', insertIcon, insertLabel, () => onInsert(insFile)), rule('d1')] : []),
                   ...(qlFile ? [row('ql', 'eye-on', 'Quick Look', () => openQuickLook({ files: [qlFile], index: 0 })), rule('d2')] : []),
                   ...(fa.createFolder ? [row('folder', 'folder', `New folder${isFolder ? ` in ${leaf}` : ''}`, () => doCreateFolder(into))] : []),
                   ...(canNewDoc ? [row('doc', 'file', 'New document…', () => newDocument(into))] : fa.createFile ? [row('file', 'file', 'New file', () => doCreateFile(into))] : []),

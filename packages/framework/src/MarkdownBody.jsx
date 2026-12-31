@@ -99,9 +99,15 @@ const mapOf = (host) => ({
   ol: ({ children }) => <ol className="flex list-decimal flex-col gap-[0.5em] pl-0 marker:font-semibold marker:text-[color:var(--kol-md-marker,var(--kol-accent-primary))]">{children}</ol>,
   li: ({ node, children, className }) => <li className={onlyPlayer(node) ? 'list-none' : /task-list-item/.test(className ?? '') ? 'list-none [&>input]:mr-2' : 'ml-4.5'}>{children}</li>,
   blockquote: Quote,
-  a: ({ href = '', children }) => mediaKind(href) ? <Player href={href}>{children}</Player>
-    : host.current.renderLink?.({ href, children }) ?? (/^[/#]/.test(href) ? <a href={href} className={LINK}>{children}</a>
-      : <a href={href} target="_blank" rel="noreferrer" className={LINK}>{children}</a>),
+  a: ({ href = '', children }) => {
+    if (mediaKind(href)) return <Player href={href}>{children}</Player>
+    const { renderLink, linkComponent: Link } = host.current
+    const own = renderLink?.({ href, children })
+    if (own != null) return own
+    if (Link && /^\/(?!\/)/.test(href)) return <Link to={href} className={LINK}>{children}</Link>
+    return /^[/#]/.test(href) ? <a href={href} className={LINK}>{children}</a>
+      : <a href={href} target="_blank" rel="noreferrer" className={LINK}>{children}</a>
+  },
   mark: ({ node, children, ...rest }) => <mark className="rounded-xs bg-accent-tint text-inherit" {...rest}>{children}</mark>,
   strong: ({ children }) => <b className="font-bold">{children}</b>,
   hr: () => <hr className="border-[color:var(--kol-ui-line)]" />,
@@ -142,14 +148,15 @@ const keepResolved = (url, key, node) => (node.properties['data-resolved'] === u
  * @param {string}   [source='']          the markdown, without its frontmatter
  * @param {string}   [variant='article']  the reading style: `article`, `research`, `docs` or `workshop`
  * @param {Function} [renderLink]         `({ href, children }) => node`, for links that stay in the app; nothing leaves the link as it is
+ * @param {ElementType} [linkComponent]   a router's Link, given `to`, for the links that start with `/`; `renderLink` comes first
  * @param {Function} [resolve]            `({ name, heading, embed }) => address`, for `[[page#heading|label]]` and `![[picture.png|caption]]`; an answer of nothing draws the form as marked text with `data-unresolved`. Without `resolve` both stay plain text
  * @param {Object}   [blocks]             `{ name: Component }`; a fence opened with `block name` draws that component in its place, with the fence's lines as `source`. A name that is not here draws as marked text with `data-unresolved`
  * @param {Function} [featureOf]          `(address) => ({ icon, label, address })`, for a `feature` fence
  * @param {string}   [className]          extra classes
  */
-export default function MarkdownBody({ source = '', variant = 'article', renderLink, resolve, blocks, featureOf, codeDark = false, className = '', ...rest }) {
+export default function MarkdownBody({ source = '', variant = 'article', renderLink, linkComponent, resolve, blocks, featureOf, codeDark = false, className = '', ...rest }) {
   const host = useRef(null)
-  host.current = { renderLink, codeDark, featureOf, blocks }
+  host.current = { renderLink, linkComponent, codeDark, featureOf, blocks }
   const components = useMemo(() => mapOf(host), [])
   return (
     <div data-markdown={markdownSet(variant)} className={`flex flex-col break-words ${className}`} {...rest}>

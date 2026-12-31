@@ -3,7 +3,7 @@ title: Sign-in
 type: reference
 status: active
 created: 2026-12-15
-updated: 2026-12-29
+updated: 2026-12-31
 description: One sign-in for every app
 aliases:
   - sign in
@@ -20,6 +20,7 @@ sources:
   - packages/shell/src/SignInPage.jsx
   - packages/shell/src/WindowSignIn.jsx
   - packages/shell/src/AccountForm.jsx
+  - packages/shell/src/account.jsx
   - packages/media-client/src/index.js
 tags:
   - domain/compositions
@@ -31,7 +32,7 @@ related:
 
 # Sign-in
 
-Every app signs in the same way. It hands its shell one account connection, shows one of two looks, and keeps one behaviour. Each app still owns its passwords and sessions on its own server; the server passes the checklist at the end.
+Every app signs in the same way. It hands its shell one account connection, shows one of two looks, and keeps one behaviour. The accounts are one server's, `kol-fxr-api`, and an app reaches them from its own server (Where accounts live); only a locked app with a password of its own keeps it on its own server, and that server passes the checklist at the end.
 
 ## The connection
 
@@ -61,8 +62,9 @@ Never `modal.prompt` for a password: it is a one-line box with no field type, no
 
 | Part | Package | What it does |
 |---|---|---|
-| `SignInPage` | kol-shell | The whole screen on the app's ground, `AccountForm` in its middle. Props: `connection`, `allow` (origins), `fallback` (default `/`), the form's `title`, `fields`, `okLabel`, `footer`; a password field by default. Reads `?next=`, signs in through `connection.signIn(values)`, shows errors in the form, then goes to `safeNext(next, allow, fallback)` |
+| `SignInPage` | kol-shell | The whole screen is a sunken ground with dots, or the host's `picture` under a dark wash; the form stands still in KOL's window (`ModalShell`) in its middle, at phone sizes on a phone. Props: `connection`, `allow` (origins), `fallback` (default `/`), the form's `title`, `fields`, `okLabel`, `footer`, `picture`; a password field by default. Reads `?next=`, signs in through `connection.signIn(values)`, shows errors in the form, then goes to `safeNext(next, allow, fallback)` |
 | `WindowSignIn` | kol-shell | The sign-in window: the same form data in a movable dialog, on mobile a rail from the foot, as tall as its form. A field with `type: 'password'` is a password input, with the eye that shows what was typed |
+| `useAccount(client, { onSettings })` | kol-shell | An open app's account, wired: `{ user, chip, settings, window, signIn, signOut }`. Called once, in the app's frame |
 | `useSession(connection)` | kol-shell | `{ session, error, signIn, signOut, lapse, refresh }`. `session` is null until the first read answers |
 | `safeNext(next, allow, fallback)` | kol-shell | `next` when it is a same-origin path (`/x`, never `//x`) or a URL on this page's origin or one in `allow`; else `fallback` |
 
@@ -78,6 +80,30 @@ const { session, error, signIn, signOut, lapse } = useSession(connection)
 <WindowSignIn title="Sign in" fields={[{ id: 'password', placeholder: 'Password', type: 'password' }]} okLabel="Sign in" onSubmit={signIn} onClose={close} />
 ```
 
+## An open app's account
+
+`useAccount` draws the three places an account shows: the chip and its menu on `HomeRail`, `WindowSignIn`, and the Account tab of `HubSettingsRail` with no invites.
+
+```jsx
+import { useAccount } from '@kolkrabbi/kol-shell'
+
+const account = useAccount(client, { onSettings: () => openSettings('account') })
+<HomeRail {...account.chip} />
+<HubSettingsRail frame="window" account={account.settings} />
+{account.window}
+```
+
+`client` is the app's connection with the account itself, made once outside the component:
+
+| Call | Answers | Rule |
+|---|---|---|
+| `signIn(values)`, `signOut()` | as the connection's | a refused sign-out shows its message, keeps the account and answers false |
+| `current()` | `{ name, email, avatar }` or null | read at once, so the first draw is right; the same object until it changes |
+| `subscribe(tell)` | its own undo | calls `tell` on every change, a lapsed session and another tab included |
+| `update(change)` | a promise | writes `{ name }` or `{ avatar }`. A picked picture arrives as a 256 square data URL |
+
+The server's address, the kept token and the calls stay in the app's own `account.js`.
+
 ## The behaviour
 
 | Moment | What happens |
@@ -87,9 +113,25 @@ const { session, error, signIn, signOut, lapse } = useSession(connection)
 | A session lapses mid-use | when a request answers signed out, the app calls `lapse()`: the page goes to `signInUrl(location.href)` and comes back after |
 | `next` | only a same-origin path or an allowed origin; anything else goes to `fallback` |
 
+## Where accounts live
+
+One email and one password is for every app. The accounts, their passwords and their sessions are `kol-fxr-api`'s (kol-fxr, `api/src/index.js`). An app never builds a table of passwords.
+
+| What | Whose |
+|---|---|
+| Accounts, passwords, sessions | `kol-fxr-api` |
+| The app's own server | a Worker `kol-<app>-api`, with no users in it |
+| The app's own rows | a D1 `kol-<app>`, each row by `user_id` |
+
+The app's Worker reaches the accounts over a service binding, `[[services]] binding = "ACCOUNTS" service = "kol-fxr-api"`. It passes `POST /api/auth/signin`, `POST /api/auth/signout` and `GET` and `PATCH /api/me` on unchanged, and each other request asks `/api/me` whose token it is. The call is from server to server, so the account server's allowed origins do not change for a new app.
+
+kol-vdr is the example (2026-12-31): its server is `kol-vdr-api`, its app side is `src/app/account.js` and `src/app/cloud.js`, and it draws `HomeRail`'s `account` and `accountMenu`, `WindowSignIn`, and `SettingsAccount invites={false}` in `HubSettingsRail`'s `account`. A new app gets these three from `useAccount`. Invites are made in fxr only.
+
+A locked app with one password of its own (record, Atlas, media) is not an account: it keeps that password on its own server.
+
 ## Server checklist
 
-Each app owns its passwords and sessions. Its server passes all five:
+A server that holds a password or a session of its own (`kol-fxr-api`, and each locked app) passes all five:
 
 1. The login route answers a preflight (`OPTIONS`) for callers on another origin.
 2. CORS is credentialed and names exact origins (`Access-Control-Allow-Credentials: true`, never `*` with a cookie).

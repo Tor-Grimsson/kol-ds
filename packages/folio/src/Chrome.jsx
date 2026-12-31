@@ -1,9 +1,10 @@
 import { useEffect, useLayoutEffect, useMemo, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
-import { Button, CommandOverlay, TabsRow } from '@kolkrabbi/kol-component'
+import { useLocation, useNavigate } from 'react-router-dom'
+import { Button, CommandOverlay, TabsRow, mediaSettingsSections, useMediaFeatureSettings } from '@kolkrabbi/kol-component'
 import { HubSettingsRail, useStyle } from '@kolkrabbi/kol-shell'
 import { highlightRanges } from '@kolkrabbi/kol-search'
 import { IconLoader as KolIcon } from '@kolkrabbi/kol-icons'
+import { mediaConfig, trailOf } from './features.js'
 import { FolioFrame } from './parts.jsx'
 import { useFolioSearch } from './search.js'
 import { DOCS } from './shelf.js'
@@ -106,22 +107,27 @@ export function SearchOverlay({ open, onClose }) {
   )
 }
 
-export function useSearchKey(setOpen) {
+export function useSearchKey(openSearch) {
   useEffect(() => {
-    const onKey = (e) => { if (!e.defaultPrevented && (e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); setOpen(true) } }
+    const onKey = (e) => { if (!e.defaultPrevented && (e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openSearch() } }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [setOpen])
+  }, [openSearch])
 }
 
 const RESET = ['libraryView', 'librarySort', 'libraryDir', 'editorTree', 'editorRail', 'codeMap']
 export function SettingsWindow({ open, onOpen, onClose, keys = [] }) {
   const s = useSettings()
   const theme = useTheme()
+  const { pathname } = useLocation()
+  const config = mediaConfig()
+  const media = useMediaFeatureSettings(config?.storageKey, config ?? {})
+  const onMedia = !!config && trailOf(pathname)[0]?.id === 'media'
   const set = (key) => (value) => setSettings({ [key]: value })
   const sections = [
     { label: 'Display', rows: [
     ] },
+    ...(onMedia ? [{ label: 'Media', rows: mediaSettingsSections({ settings: media.settings, onChange: media.setSettings }).flatMap((sec) => sec.rows) }] : []),
     { label: 'Library', rows: [
       { label: 'View', type: 'choice', value: s.libraryView, onChange: set('libraryView'), options: [{ value: 'grid', label: 'Grid' }, { value: 'list', label: 'List' }] },
       { label: 'Sort by', type: 'choice', value: s.librarySort, onChange: set('librarySort'), options: SORTS },
@@ -136,7 +142,7 @@ export function SettingsWindow({ open, onOpen, onClose, keys = [] }) {
   return (
     <HubSettingsRail frame="window" open={open} onOpen={onOpen} onClose={onClose} sections={sections}
       shortcuts={keys.length ? [{ section: 'Folio', items: keys }] : []}
-      onReset={() => { theme.setTheme('dark'); setSettings(Object.fromEntries(RESET.map((k) => [k, DEFAULTS[k]]))) }}
+      onReset={() => { theme.setTheme('dark'); setSettings(Object.fromEntries(RESET.map((k) => [k, DEFAULTS[k]]))); if (onMedia) media.reset() }}
       display={{ mode: theme.theme, onMode: theme.setTheme, modes: [{ value: 'light', label: 'Light' }, { value: 'dark', label: 'Dark' }] }} />
   )
 }

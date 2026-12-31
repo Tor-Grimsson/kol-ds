@@ -17,6 +17,8 @@ import { Tooltip } from '../utilities/Popover.jsx'
  * @param {number|'auto'}           [labelWidth]             the width of the label beside the control; `auto` gives the control its own width
  * @param {boolean}                 [controlFirst=false]     the control first, then the label
  * @param {boolean}                 [text=false]             the value is text, on the label's line
+ * @param {boolean}                 [readout=false]          a value that is read, not set: the label, `children` as the value, then `hint` at the end, where it came from
+ * @param {boolean}                 [sentence=false]         the label is a sentence: it wraps, `description` follows it on the same line, and the control stands at the end
  * @param {'settings'|'panel'}      [variant]                the label of a settings window, or of a hardware panel
  * @param {'top'|'bottom'|'left'|'right'} [labelPosition='bottom']  where a `panel` label sits
  * @param {number}                  [gap]                    the space inside a `panel`; unset, 4 from a boxed control to its word
@@ -35,6 +37,8 @@ export default function LabeledControl({
   children,
   className = '',
   text = false,
+  readout = false,
+  sentence = false,
   variant,
   labelPosition = 'bottom',
   labelClass,
@@ -48,10 +52,19 @@ export default function LabeledControl({
   ...rest
 }) {
   const id = useId()
+  if (readout) {
+    return (
+      <div data-labeled-control="" {...rest} className={`kol-labeled-control--readout ${className}`.trim()}>
+        <span className="kol-labeled-control-description">{label}</span>
+        <span className="kol-labeled-control-description kol-labeled-control-value">{children}</span>
+        <span className="kol-labeled-control-description">{hint}</span>
+      </div>
+    )
+  }
   const md = size === 'md'
   const wrong = error != null && error !== false && error !== ''
   const only = Children.count(children) === 1 && isValidElement(children) ? children : null
-  const tied = only && (md || description != null || wrong)
+  const tied = only && (md || sentence || description != null || wrong)
   const htmlFor = forProp ?? (tied ? only.props.id ?? `${id}-control` : undefined)
   if (tied) {
     children = cloneElement(only, {
@@ -67,6 +80,18 @@ export default function LabeledControl({
       {wrong && <FieldError id={`${id}-error`}>{error}</FieldError>}
     </>
   )
+  if (sentence) {
+    return (
+      <div data-labeled-control="" {...rest} className={`flex min-h-6 min-w-0 items-center gap-3 py-1 ${className}`.trim()}>
+        <span className="min-w-0 flex-1">
+          <label htmlFor={htmlFor} className="kol-labeled-control-label kol-labeled-control-sentence">{label}</label>
+          {description != null && <>{' '}<span id={`${id}-help`} className="kol-labeled-control-description">{description}</span></>}
+          {wrong && <FieldError id={`${id}-error`}>{error}</FieldError>}
+        </span>
+        {children}
+      </div>
+    )
+  }
   if (md && (controlFirst || align === 'end')) {
     const words = (
       <span className="flex min-w-0 flex-1 flex-col gap-1 [&>.kol-field-note]:pl-0!">

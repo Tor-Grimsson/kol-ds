@@ -32,4 +32,4 @@ Draw it while it is open. `kind` is a quiet word after the title. Its content is
 
 `output` is the column at the right, as data: `Output`'s props, and what stands under the picture. Leave it out and there is no column. `aside` takes a node in its place.
 
-With `steps` a list of them stands at the left. A step may have an `icon`, a group is `{ label, items }`, and `search` puts a field over them. On mobile it shows `phone` in a rail from the foot.
+With `steps` a list of them stands at the left. A step may have an `icon`, a group is `{ label, items }`, and `search` puts a field over them. On mobile it shows `phone` in a rail from the foot. Without one the window stands in a single column there, and scrolls as one.

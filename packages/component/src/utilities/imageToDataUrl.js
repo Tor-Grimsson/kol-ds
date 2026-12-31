@@ -23,15 +23,21 @@ export default async function imageToDataUrl(file, { max = 640, quality = 0.82 }
   return canvas.toDataURL('image/webp', quality)
 }
 
-/** pickImage: opens the file chooser for one image and resolves with its data URL, or null when cancelled. */
-export function pickImage(opts) {
+/**
+ * pickImage: opens the file chooser for one image and resolves with its data URL, or null when cancelled.
+ *
+ * @param {Object}  [opts]             `max` and `quality`, as imageToDataUrl's
+ * @param {boolean} [opts.file=false]  resolves with the picked File as it is, so a GIF stays a GIF and an SVG an SVG
+ * @returns {Promise<string|File|null>}
+ */
+export function pickImage({ file = false, ...opts } = {}) {
   return new Promise((resolve) => {
     const input = document.createElement('input')
     input.type = 'file'
     input.accept = 'image/*'
     input.onchange = async () => {
       const f = input.files?.[0]
-      resolve(f ? await imageToDataUrl(f, opts).catch(() => null) : null)
+      resolve(!f ? null : file ? f : await imageToDataUrl(f, opts).catch(() => null))
     }
     input.oncancel = () => resolve(null)
     input.click()

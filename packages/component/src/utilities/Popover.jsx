@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom'
 import { toneClass, TONE_VARS } from './tone.js'
 import { floatMotion } from './motion.js'
 import useFloatPresence from '../hooks/useFloatPresence.js'
+import useMobile from '../hooks/useMobile.js'
 import Button from '../atoms/Button.jsx'
 import { openLayer, subscribeLayers, layerCovers } from './layerStack.js'
 import { lockScroll } from './scrollLock.js'
@@ -160,13 +161,13 @@ export function spend(e) {
   window.addEventListener('pointerup', end, { capture: true, once: true })
   window.addEventListener('pointercancel', end, { capture: true, once: true })
 }
-export function PopoverLayer({ anchor, open, onClose, placement = 'bottom-start', kind, blocking = true, container, children }) {
+export function PopoverLayer({ anchor, open, onClose, placement = 'bottom-start', kind, blocking = true, container, foot = false, children }) {
   const ref = useRef(null)
   const [pos, setPos] = useState(null)
 
   useLayoutEffect(() => {
     if (!open) return setPos(null)
-    if (placement === 'center') return setPos({})
+    if (placement === 'center' || foot) return setPos({})
     const place = () => {
       const a = anchorEl(anchor), box = ref.current
       if (!a || !box) return
@@ -211,7 +212,7 @@ export function PopoverLayer({ anchor, open, onClose, placement = 'bottom-start'
     window.addEventListener('resize', place)
     window.addEventListener('scroll', scrolled, true)
     return () => { window.removeEventListener('resize', place); window.removeEventListener('scroll', scrolled, true) }
-  }, [open, anchor, placement])
+  }, [open, anchor, placement, foot])
 
   useEffect(() => {
     if (!open) return
@@ -245,9 +246,9 @@ export function PopoverLayer({ anchor, open, onClose, placement = 'bottom-start'
       ref={ref}
       data-overlay={kind}
       data-kolbox-overlay={kind}
-      className={placement !== 'center' ? 'fixed z-50' : `kol-popover-layer-center ${container ? 'absolute' : 'fixed'} inset-0 flex items-center justify-center ${blocking ? 'kol-popover-layer-dim' : 'pointer-events-none [&>*]:pointer-events-auto'}`}
+      className={foot ? 'fixed inset-x-2 bottom-[max(8px,var(--kol-safe-bottom))] z-50' : placement !== 'center' ? 'fixed z-50' : `kol-popover-layer-center ${container ? 'absolute' : 'fixed'} inset-0 flex items-center justify-center ${blocking ? 'kol-popover-layer-dim' : 'pointer-events-none [&>*]:pointer-events-auto'}`}
       onClick={placement === 'center' && blocking ? (e) => e.target === e.currentTarget && onClose?.() : undefined}
-      style={placement === 'center' ? undefined : { left: pos?.x ?? 0, top: pos?.y ?? 0, opacity: pos ? 1 : 0 }}
+      style={placement === 'center' || foot ? undefined : { left: pos?.x ?? 0, top: pos?.y ?? 0, opacity: pos ? 1 : 0 }}
     >
       {children}
     </div>,
@@ -433,11 +434,11 @@ function TooltipOn({ label, shortcut, placement, offset = 6, delay, children, tr
  * the window every popover window, ModalDialog and useModal prompt draws. Header: a `leading` slot (tabs, or an icon and
  * a name), the `title`, the `actions`, the close (only with `onClose`: a dialog with none cannot be dismissed). The body
  * is the children and scrolls; `footer`, when given, is a row of buttons under it. `width` any CSS length (unset: the
- * theme's `--kol-popover-w`). `header={false}` leaves the header out, for content that draws its own. Its look is the
+ * theme's `--kol-popover-w`). `line` draws a line under the header, inside its 40. `header={false}` leaves the header out, for content that draws its own. Its look is the
  * theme's (`--kol-modal-*`, kol-theme `.kol-panel-shell`). Other props (role, aria-*, data-*, style, handlers) and the
  * ref go on the dialog.
  */
-export const PopoverShell = forwardRef(function PopoverShell({ onClose, title, leading, actions, footer, edges, width, header = true, className = '', children, ...rest }, ref) {
+export const PopoverShell = forwardRef(function PopoverShell({ onClose, title, leading, actions, footer, edges, width, header = true, line = false, className = '', children, ...rest }, ref) {
   return (
     <section
       ref={ref}
@@ -450,7 +451,7 @@ export const PopoverShell = forwardRef(function PopoverShell({ onClose, title, l
       {...rest}
     >
       {header && (
-        <header className="flex shrink-0 items-center gap-1 py-2 pr-2 pl-4">
+        <header className={`flex shrink-0 items-center gap-1 py-2 pr-2 pl-4 ${line ? 'relative after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-ui-line' : ''}`.trim()}>
           {leading}
           {title && <h2 className="kol-panel-shell-title min-w-0 flex-1 truncate">{title}</h2>}
           {!title && <span className="flex-1" />}
@@ -464,10 +465,21 @@ export const PopoverShell = forwardRef(function PopoverShell({ onClose, title, l
     </section>
   )
 })
+
+/** on a phone's screen, one that carries the phone sizes, a small window stands at the foot: there is no rail or canvas to stand beside */
+function usePhoneFoot(open) {
+  const mobile = useMobile()
+  const [foot, setFoot] = useState(false)
+  useLayoutEffect(() => { setFoot(!!open && mobile && !!document.querySelector('[data-density="phone"]')) }, [open, mobile])
+  return foot
+}
+const FOOT = { width: '100%', maxWidth: 'none', maxHeight: 'calc(100dvh - var(--kol-safe-top) - var(--kol-phone-top) - 24px)' }
+
 function PopoverWindow({ anchor, open, onClose, placement = 'left-start', kind = 'popover', variant, ...shell }) { // eslint-disable-line no-unused-vars
+  const foot = usePhoneFoot(open) && placement !== 'center'
   return (
-    <PopoverLayer anchor={anchor} open={open} onClose={onClose} placement={placement} kind={kind}>
-      <PopoverShell onClose={onClose} {...shell} />
+    <PopoverLayer anchor={anchor} open={open} onClose={onClose} placement={placement} kind={kind} foot={foot}>
+      <PopoverShell onClose={onClose} {...shell} {...(foot && { style: { ...shell.style, ...FOOT } })} />
     </PopoverLayer>
   )
 }
@@ -485,7 +497,7 @@ function PopoverEditorWindow({ variant, name, children, ...shell }) { // eslint-
  *
  * With `popover`, the value of `usePopover({ open, onOpenChange, placement })`, it draws your content in the card; put
  * `popover.refs.setReference` and `popover.getReferenceProps()` on the button. Without it, it is a small window with a
- * title and a close button, beside `anchor`.
+ * title and a close button, beside `anchor`; on a phone's screen it stands at the foot, 8 from the sides.
  *
  * @param {'window'} [variant] an editor's window: open beside the left rail, wide, its content spaced 12 apart
  * @param {string} [name] the `window` variant's name, on its `data-window`

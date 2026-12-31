@@ -84,7 +84,7 @@ function Window({ layer, engine, ParamList, onClose }) {
         </>
       )}
     >
-      <div className="grid h-[540px] max-h-[70vh] grid-cols-[280px_1px_1fr]" data-window="layer-effects">
+      <div className="grid h-[540px] max-h-[70vh] grid-cols-[280px_1px_1fr] mobile:auto-rows-max mobile:grid-cols-[minmax(0,1fr)] mobile:overflow-y-auto" data-window="layer-effects">
         <div className="flex min-h-0 flex-col">
           <div className="flex min-h-0 flex-1 flex-col gap-px overflow-y-auto px-2" role="listbox" aria-label="Effects">
             {rows.map((r) => {
@@ -113,7 +113,7 @@ function Window({ layer, engine, ParamList, onClose }) {
             <Tooltip label="Move down"><Button iconOnly="chevron-down" aria-label="Move down" disabled={!row.e || sameKind.indexOf(row.e) >= sameKind.length - 1} onClick={() => move(1)}/></Tooltip>
           </div>
         </div>
-        <div role="separator" className="bg-(--kol-ui-line)" />
+        <div role="separator" className="bg-(--kol-ui-line) mobile:h-px" />
         <div className="flex min-h-0 flex-col gap-2 overflow-y-auto px-4" data-effect-params={row.def.params.length}>
           <ParamList schema={row.def.params} layer={params} setProp={setParam} palette={palette} flat wide />
         </div>

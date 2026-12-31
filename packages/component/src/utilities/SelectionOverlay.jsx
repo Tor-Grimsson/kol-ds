@@ -55,7 +55,9 @@ import OverlayMark, { OVERLAY_CHIP as CHIP } from './OverlayMark.jsx'
  * @param {'corners'|'area'|'distance'|'snap'} variant  the corner build (see CORNERS below); `area`, the box of a drag to select;
  *                                `distance`, lines from `box` to `to` with their length on a chip; `snap`, lines across the whole layer
  *                                at `box.x` and `box.y`, either left out; unset, the default build.
+ * @param {boolean}  dashed       `area` only: a dashed edge and a stronger tint, for a box that will be made and not one that picks (default false)
  * @param {{x:number,y:number,w:number,h:number}} to  `distance` only: the other box. Apart on an axis, the one gap; overlapping, both edges
+ * @param {'down'|'up'} diagonal  the corner build only: a dashed accent line across the box, `down` from its top left to its bottom right and `up` from its bottom left to its top right, shown while Shift keeps a shape being drawn square (his word 2026-12-31: "does this not just go into the selector"; fxr drew it itself before)
  * @param {number}   scale        screen px per virtual px (default: the zoom); a host whose stage is also fitted passes
  *                                fit × zoom so 1 screen px stays 1
  * @param {number|number[]} radius  the corner build only: the box's corner radius in virtual px, one number or four in
@@ -147,9 +149,11 @@ export default function SelectionOverlay({
   labelFormatter = (b) => `${Math.round(b.w)} × ${Math.round(b.h)}`,
   rotateTitle = 'Rotate',
   variant,
+  dashed = false,
   scale,
   radius,
   radiusActive,
+  diagonal,
 }) {
   const zoom = useContext(CanvasZoomContext)
   const accentColor = color ?? 'var(--kol-accent-primary)'
@@ -159,9 +163,9 @@ export default function SelectionOverlay({
   if (!box || box.x == null) return null
   if (variant === 'distance') return to ? <SelectionDistance a={box} b={to} px={px} color={accentColor} /> : null
   if (variant === 'area') {
-    return <div data-selection="area" className="pointer-events-none absolute" style={{ left: box.x, top: box.y, width: box.w, height: box.h, outline: `${px}px solid ${accentColor}`, background: `color-mix(in srgb, ${accentColor} 8%, transparent)`, zIndex: 100 }} />
+    return <div data-selection="area" className="pointer-events-none absolute" style={{ left: box.x, top: box.y, width: box.w, height: box.h, outline: `${px}px ${dashed ? 'dashed' : 'solid'} ${accentColor}`, background: `color-mix(in srgb, ${accentColor} ${dashed ? 12 : 8}%, transparent)`, zIndex: 100 }} />
   }
-  if (variant === 'corners') return <SelectionCorners box={box} s={scale || zoom || 1} showHandles={showHandles} showRotate={showRotate} showLabel={showLabel} labelFormatter={labelFormatter} radius={radius} radiusActive={radiusActive} />
+  if (variant === 'corners') return <SelectionCorners box={box} s={scale || zoom || 1} showHandles={showHandles} showRotate={showRotate} showLabel={showLabel} labelFormatter={labelFormatter} radius={radius} radiusActive={radiusActive} diagonal={diagonal} />
 
   const { x, y, w, h } = box
   const size = handleSize / zoom
@@ -249,7 +253,7 @@ const CORNERS = [
 ]
 const RADIUS_DOT = 10
 const RADIUS_MIN = 12
-function SelectionCorners({ box, s, showHandles = true, showRotate, showLabel = true, labelFormatter, radius, radiusActive }) {
+function SelectionCorners({ box, s, showHandles = true, showRotate, showLabel = true, labelFormatter, radius, radiusActive, diagonal }) {
   const { x, y, w, h } = box
   const px = 1 / s
   const W = w * s, H = h * s
@@ -332,6 +336,11 @@ function SelectionCorners({ box, s, showHandles = true, showRotate, showLabel = 
       <div ref={rootRef} data-selection="corners" style={{ position: 'absolute', left: 0, top: 0, width: W, height: H, transformOrigin: '0 0', transform: place(x, y, W, H), pointerEvents: 'none', zIndex: 100 }}>
         <i ref={originRef} aria-hidden style={{ position: 'absolute', left: 0, top: 0, width: 0, height: 0 }} />
         <div data-selection-line style={{ position: 'absolute', inset: 0, boxShadow: `0 0 0 1px ${accent}` }} />
+        {diagonal && (
+          <svg data-selection-diagonal={diagonal} aria-hidden width={W} height={H} style={{ position: 'absolute', inset: 0, overflow: 'visible' }}>
+            <line x1={0} y1={diagonal === 'up' ? H : 0} x2={W} y2={diagonal === 'up' ? 0 : H} stroke={accent} strokeWidth={1} strokeDasharray="4 3" />
+          </svg>
+        )}
         {active >= 0 && (
           <div data-selection-radius-line style={{ position: 'absolute', inset: 0, borderRadius: radii.map((r) => `${Math.min(r * s, side / 2)}px`).join(' '), boxShadow: `0 0 0 1px ${accent}` }} />
         )}

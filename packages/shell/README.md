@@ -40,6 +40,9 @@ Same consumer contract as every KOL package, raw `.jsx` source, so:
 | `WalkthroughPanel` | Centred stepped intro card; steps/illustrations/actions are content |
 | `ShortcutsOverlay` | Re-exported from kol-component. An app's keys open in `CommandOverlay mode="shortcuts"`, never this as a modal of its own |
 | `useStyle` / `useColors` | The app's style (`data-theme-variant`) and its colours apart from it (`data-theme-colors`); `useStyle` also switches on the rule that a focus ring shows only once Tab is pressed |
+| `useFrameKeys` / `useScreenMenus` | An app frame's ⌘K and `S`, and a screen's own rows in the main menu, through `FrameContext` |
+| `useBrowserNav` | `{ back, forward }` for `BrowserTopBar nav`, each undefined with nowhere to go |
+| `useAccount` | An open app's account: `chip` for `HomeRail`, `settings` for `HubSettingsRail`, `window` |
 | `OutputFrame` | The output's picture in the stage's corner: moves by a drag, resizes from any edge or corner, `corner`, `storageKey`, `resize`, `aspect` and `handles` |
 | `Logomark` | Fetch-and-inline SVG mark (currentColor-safe in dark mode) |
 

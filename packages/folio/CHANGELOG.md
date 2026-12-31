@@ -1,5 +1,21 @@
 # @kolkrabbi/kol-folio
 
+## 0.26.1: 2026-12-31
+
+- `kol-folio.css` carries its own Tailwind `@source`. An app that imports it drops its own kol-folio line.
+
+## 0.26.0: 2026-12-31
+
+- New: `media`, the host's media client, or `{ client, ...props }`. It adds a Media place at `/media`, and `'media'` in `pages` moves it into the list. While it is on screen Settings holds a Media section, the main menu a Media menu (Columns, Rows, Grid), and Command K stays Folio's search.
+- Needs kol-component 0.486.0.
+
+## 0.25.0: 2026-12-31
+
+- `useShell` is exported: `{ menus, openKeys, openSettings, openSearch }` for a host's page in `pages`.
+- `kol:show-search` on the window asks before the search opens (`openSearch`, the main menu's Search and Command K). `preventDefault()` keeps it shut.
+- The reader's classes are no longer set twice: `kol-folio.css` does not import them again, and two elements of the document moved their reader class to an inner span.
+- Needs kol-component 0.485.0, kol-shell 0.195.0 and kol-theme 0.319.0.
+
 ## 0.24.2: 2026-12-29
 
 - A wikilink in a table, `[[page\|label]]`, opens its page in the reader.

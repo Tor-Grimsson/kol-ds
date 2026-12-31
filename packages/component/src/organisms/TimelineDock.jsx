@@ -242,7 +242,7 @@ function TimelineRowToggle({ icon, label, on, onClick }) {
 }
 
 function TimelineLayers({
-  tracks = [], time = 0, duration = 12, playing = false, loop = false, title, count,
+  tracks = [], time = 0, duration = 12, playing = false, loop = false, transport = true, title, count,
   onSeek, onPlay, onLoop, onAddKeyframe, onKeyframe, onSelect, onToggleVisible, onToggleLock, onClose,
   onLaneAdd, onKeyMove, onKeyDelete, className = '',
 }) {
@@ -277,7 +277,7 @@ function TimelineLayers({
     <div data-kol-timeline data-expanded={expanded || undefined} className={`kol-timeline--layers${expanded ? ' is-expanded' : ''} flex w-full flex-col border-t ${className}`.trim()}>
       <div className="kol-timeline-line flex shrink-0 border-b">
         <div className="kol-timeline-names kol-timeline-line flex shrink-0 items-center gap-1 border-r p-2">
-          <Button iconOnly={playing ? 'pause' : 'play'} aria-label={playing ? 'Pause' : 'Play'} onClick={() => onPlay?.(!playing)} />
+          {transport && <Button iconOnly={playing ? 'pause' : 'play'} aria-label={playing ? 'Pause' : 'Play'} onClick={() => onPlay?.(!playing)} />}
           {onAddKeyframe ? <Button iconOnly="diamond" aria-label="Add a key at the head" onClick={() => onAddKeyframe(time)} />
             : <Tooltip label="Select a layer to key"><Button iconOnly="diamond" aria-label="Add a key at the head" disabled /></Tooltip>}
           <div className="kol-timeline-time flex h-(--kol-ctl-24) shrink-0 items-stretch focus-within:outline-1 focus-within:-outline-offset-1" data-time-field>
@@ -285,7 +285,7 @@ function TimelineLayers({
             <span className="kol-timeline-time-rule w-px shrink-0" />
             <TimelineTimeCell value={ms} unit="ms" label="Milliseconds" onCommit={(n) => onSeek?.(clampK(seconds + n / 1000, 0, duration))} />
           </div>
-          <Toggle icon="repeat" label={loop ? 'Loop off' : 'Loop on'} pressed={!!loop} onChange={onLoop} />
+          {transport && <Toggle icon="repeat" label={loop ? 'Loop off' : 'Loop on'} pressed={!!loop} onChange={onLoop} />}
         </div>
         <div className="flex min-w-0 flex-1 items-center gap-2 px-4" data-timeline-toolbar>
           {title != null && (
@@ -435,6 +435,7 @@ function TimelineLayers({
  * @param {number} [duration=12]  layers: the loop's length in seconds
  * @param {boolean} [playing=false]  layers: the play button shows pause
  * @param {boolean} [loop=false]  layers: the loop button is on
+ * @param {boolean} [transport=true]  layers: Play and Loop in the bar; `false` where the head of the Rail it stands in has them
  * @param {string} [title]  layers: the name in the bar
  * @param {number} [count]  layers: the number of layers after the name
  * @param {Function} onSeek  `(time) => void`, the ruler scrubbed

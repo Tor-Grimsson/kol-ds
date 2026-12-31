@@ -650,3 +650,8 @@
 .kol-prose a:hover {
   text-decoration-color: currentColor;
 }
+
+:root {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}

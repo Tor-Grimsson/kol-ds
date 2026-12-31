@@ -11,6 +11,7 @@ import { Button, MenuTrigger, Rail, RailHeader, TabsRow, ToolSplit, useMobile } 
  * the `actions` at the right 8 apart. Nothing selected: no header, the sections from the rail's top.
  * variant labs: the RailHeader with `title`, `meta` (the quiet line at its right) and `actions`; a phone draws no empty one.
  * `tabs` (TabsRow, `tab`, `onTab`) show in either variant when given.
+ * `footer` is pinned under the sections, in view while they scroll; the Rail draws its line and its room.
  * THE RAIL'S TOP: whatever the screen provides through `RailTop` sits over the header, so every RightRail on that screen
  * carries it without each caller passing it (kol-fxr: its `RightRailTop`).
  * FLOATING: inside `RailPillRight` the same rail draws as one floating card (the minimized UI), as tall as its content
@@ -41,7 +42,7 @@ function RailHeadEditor({ title, titleMenu, actions, className = '' }) {
   )
 }
 
-export default function RightRail({ variant = 'editor', title, titleMenu, meta, actions, tabs, tab, onTab, children }) {
+export default function RightRail({ variant = 'editor', title, titleMenu, meta, actions, tabs, tab, onTab, footer, children }) {
   const top = useContext(RailTop)
   const floating = useContext(RailFloating)
   const phone = useMobile()
@@ -59,11 +60,12 @@ export default function RightRail({ variant = 'editor', title, titleMenu, meta, 
           {variant === 'editor' ? editorHead : (!phone || title || meta || actions) && <RailHeader docked title={title} subtitle={meta} actions={actions} />}
           {tabs && (
             <div className="flex px-4 pb-3">
-              <TabsRow variant="track" tabs={tabs} value={tab} onChange={onTab} className="w-full" />
+              <TabsRow variant="track" fill tabs={tabs} value={tab} onChange={onTab} className="w-full" />
             </div>
           )}
         </>
       )}
+      footer={footer}
     >
       <div className={`overflow-x-clip ${variant === 'editor' ? 'font-(--kol-ui-label-weight)' : ''}`}>{children}</div>
     </Rail>
@@ -74,7 +76,7 @@ const RAIL_MODES = [{ value: 'design', label: 'Design' }, { value: 'prototype', 
 export const RAIL_ZOOM = 'font-sans bg-transparent hover:bg-ui-field [&_.kol-dd-caret--kolbox]:text-surface-on-primary'
 
 /**
- * RightRailTop: The right rail's top rows. the rail's top: row one, 48 high, the `account` at the left 12 in, the play split and Export (primary,
+ * RightRailTop: The right rail's top rows. the rail's top: row one, 48 high and 52 with the touch height, the `account` at the left 12 in, the play split and Export (primary,
  * 32 high) at the right 8 in, 4 apart; then either the `zoom` row (Design and Prototype, the zoom node at the right) or
  * the screen's own `row`.
  * @param {ReactNode} account   the account chip
@@ -86,7 +88,7 @@ export const RAIL_ZOOM = 'font-sans bg-transparent hover:bg-ui-field [&_.kol-dd-
 export function RightRailTop({ account, zoom, row, onPreview, onExport, preview = 'Preview', play }) {
   return (
     <div className={`${zoom || row ? 'pb-2' : ''} [&_:is(.kol-tabs-track,.kol-toggle-group)]:gap-1.5! [&_:is(.kol-tabs-track,.kol-toggle-group)]:bg-transparent! [&_:is(.kol-tabs-tab,.kol-toggle-group-cell)]:flex-none! [&_:is(.kol-tabs-tab,.kol-toggle-group-cell)]:px-2!`} data-rail-top data-rail-head>
-      <div className="flex h-12 items-center gap-1 pr-2 pl-3">
+      <div className="flex h-[max(48px,calc(var(--kol-kolbox-ctl)+8px))] items-center gap-1 pr-2 pl-3">
         {account}
         <span className="ml-auto flex items-center gap-1">
           <span className="contents" data-rail-preview>

@@ -136,7 +136,7 @@ function Related({ book }) {
   if (!books.length) return null
   return (
     <section data-part="related" className="mt-16 flex flex-col gap-6 border-t border-folio-rule pt-8">
-      <h2 className="kol-reader-section">Stay a little longer</h2>
+      <h2><span className="kol-reader-section block">Stay a little longer</span></h2>
       <div className="grid grid-cols-2 gap-8 max-md:grid-cols-1">
         {books.map((b) => (
           <Link key={b.id} to={b.href} data-related={b.href} className="group flex min-w-0 items-start gap-5 border-t border-folio-rule pt-5 no-underline">
@@ -337,7 +337,7 @@ export default function FolioDocument() {
             {[0.18, 0.48, 0.78].map((t) => <div key={t} className="absolute inset-x-0 h-[14%]" style={{ top: `${t * 100}%`, background: book.colours?.paper }} />)}
             <div className="absolute right-[12%] top-[10%] size-[60%] rounded-full blur-2xl" style={{ background: book.colours?.field }} />
             <p className="kol-ui-help absolute left-6 top-5 uppercase tracking-wide">{book.shelfLabel} / {book.code}</p>
-            <p className="kol-reader-figure absolute left-6 top-[38%] max-w-[60%]">{unnamed ? '' : book.coverTitle ?? book.title}</p>
+            <p className="absolute left-6 top-[38%] max-w-[60%]"><span className="kol-reader-figure block">{unnamed ? '' : book.coverTitle ?? book.title}</span></p>
           </div>
         )}
       <figcaption className="kol-ui-help flex justify-between gap-6 text-oq-64"><span>Fig. 01{image?.[1] || !unnamed ? `: ${image?.[1] || book.title}` : ''}</span><span>{book.shelfLabel} / {book.call}</span></figcaption>

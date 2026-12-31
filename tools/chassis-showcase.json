@@ -1,5 +1,5 @@
 [
-  { "name": "home, grid", "at": "view/chassis/home" },
-  { "name": "home, list", "at": "view/chassis/home", "open": ["label:List view"] },
+  { "name": "home, list", "at": "view/chassis/home" },
+  { "name": "home, grid", "at": "view/chassis/home", "open": ["label:Grid view"] },
   { "name": "working screen", "at": "view/chassis/editor" }
 ]

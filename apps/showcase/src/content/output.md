@@ -49,4 +49,6 @@ It keeps its shape. `aspect: 'free'` in `floating` lets it take any, and a numbe
 
 `corner` is where it starts, and `storageKey` remembers its place and size in the browser. `FpsChip` moves the same way and takes the same two.
 
+A picture under a head with buttons is a window: put an `Output` in a [ModalDialog](/components/modal-shell#a-preview-over-a-canvas) with `movable` and `blocking={false}`.
+
 A part of your own floats with `useFloating`: `resize: 'edges'` returns `edges` for `<FloatingEdges {...edges} />`, and `'grip'`, what it does when unset, returns `grip` for `<FloatingGrip {...grip} />`. `FloatingGrip` takes `variant`: `boxed`, `bare` or `corner`. Size the part with `box.width` and `box.height`, which are there from the first resize.

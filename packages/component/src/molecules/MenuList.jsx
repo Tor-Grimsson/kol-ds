@@ -1,6 +1,6 @@
 import Avatar from '../atoms/Avatar.jsx'
 import Input from '../atoms/Input.jsx'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import Divider from '../atoms/Divider.jsx'
 import { MenuRow } from './MenuItem.jsx'
@@ -15,7 +15,7 @@ import { Tooltip } from '../utilities/Popover.jsx'
  * @param {Array} [items=[]] the rows, as Menu's `items`; a row may also carry `href`, `shortcut`, `trailing` and `current`,
  *   and `type: 'checkbox' | 'radio'` with `checked` (true, false or 'mixed'), which keeps the menu open on a pick unless the row says `closeOnSelect`
  *   and `avatar` (a picture's address, initials or a node) in place of an icon. A row with `items` opens them as its next level
- * @param {boolean} [beside=true] a row's next level opens beside it; `false` opens it in place of the rows, under a row that goes back
+ * @param {boolean} [beside=true] a row's next level opens beside it, on hover or a press: a mouse click keeps it open, a second tap closes it; `false` opens it in place of the rows, under a row that goes back
  *   A row's `mark` is a small node right after its name, such as a Badge
  * @param {'end'|'start'|'checkbox'} [tickVariant=end] where a ticked row draws its tick: at the end, before the name, or as a checkbox at the end
  * @param {Object} [search] `{ placeholder, empty }`: a field above the rows that filters them by label
@@ -42,6 +42,7 @@ export function MenuList({ items = [], beside = true, tickVariant, search, onSel
   const [q, setQ] = useState('')
   const [flyout, setFlyout] = useState(null)
   const [rowEl, setRowEl] = useState(null)
+  const pressedBy = useRef(null)
   const [trail, setTrail] = useState([])
   let level = items
   let parent = null
@@ -88,7 +89,13 @@ export function MenuList({ items = [], beside = true, tickVariant, search, onSel
           <>
             <MenuRow {...common} flyout expanded={open} rowRef={open ? setRowEl : undefined}
               onPointerMove={(e) => { if (flyout !== key) { if (flyout !== null) focusPanel(e.currentTarget); setRowEl(e.currentTarget); setFlyout(key) } }}
-              onClick={(e) => { setRowEl(e.currentTarget); setFlyout(open ? null : key) }}>
+              onPointerDown={(e) => { pressedBy.current = e.pointerType }}
+              onClick={(e) => {
+                const mouse = pressedBy.current === 'mouse'
+                pressedBy.current = null
+                setRowEl(e.currentTarget)
+                setFlyout(open && !mouse ? null : key)
+              }}>
               {it.label}
             </MenuRow>
             {open && rowEl && (

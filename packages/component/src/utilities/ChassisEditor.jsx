@@ -53,13 +53,13 @@ import RailResize from './RailResize.jsx'
  * @param {ReactNode} topbar       top bar spanning the full width (optional)
  * @param {ReactNode} leftHeader   left rail header (optional; renders a hairline when set)
  * @param {ReactNode} left         left rail body (scrolls independently)
- * @param {ReactNode} leftFooter   left rail footer, pinned under the scrolling body (optional)
+ * @param {ReactNode} leftFooter   left rail footer, pinned under the scrolling body (optional). Nothing with `docked`: there the rail is whole, so give `LeftRail` or `Rail` its own `footer`
  * @param {ReactNode} canvasHeader sub-bar spanning only the canvas column, e.g. a tool palette (optional)
  * @param {ReactNode} children     the canvas region (fills the fluid column)
  * @param {ReactNode} canvasFooter bar under the canvas, e.g. a timeline or a status line (optional)
  * @param {ReactNode} rightHeader  right rail header (optional)
  * @param {ReactNode} right        right rail body (scrolls independently)
- * @param {ReactNode} rightFooter  right rail footer (optional)
+ * @param {ReactNode} rightFooter  right rail footer (optional). Nothing with `docked`: give `EditorRightRail` or `Rail` its own `footer`
  * @param {ReactNode} toolbar      docked: the dock, floating at the canvas's foot. The canvas sets `--kol-canvas-dock` to the height it
  *                                 covers (the bar's 48 and the 12 under it), `0px` with no `toolbar` and on a phone, so a picture fits
  *                                 with `pb-(--kol-canvas-dock)`. The `canvasFooter` is not in this token and has no token of its own

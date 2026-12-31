@@ -230,7 +230,7 @@
 .kol-btn-icon[aria-expanded="true"]:not(:disabled, [aria-haspopup], .kol-btn-text, .kol-btn-pressed, .kol-btn-field, .kol-btn-split-menu, .kol-btn-tab, .kol-btn-tab-filled, .kol-dd-trigger)::before { background-color: var(--kol-btn-layer-hover-bg, transparent); }
 .kol-btn-svg { flex-shrink: 0; }
 .kol-btn-svg [stroke-width] { stroke-width: var(--kol-btn-icon-stroke, revert-layer); vector-effect: var(--kol-btn-icon-vector, revert-layer); }
-.kol-btn-chevron svg { width: var(--kol-btn-chevron-glyph, 8px); height: var(--kol-btn-chevron-glyph, 8px); }
+.kol-btn-chevron svg { width: var(--kol-btn-chevron-glyph, 6px); height: var(--kol-btn-chevron-glyph, 6px); }
 .kol-btn-svg.kol-btn-chevron [stroke-width] { stroke-width: 1px; vector-effect: non-scaling-stroke; }
 .kol-btn:where(/* alias */ .kol-btn-nav, .kol-tone-ghost:not(.kol-btn-pressed, .kol-btn-float))[aria-current="page"] {
   color: var(--kol-oq-88);
@@ -537,13 +537,13 @@
 }
 
 .slider-black::-webkit-slider-runnable-track {
-  background: linear-gradient(to right, var(--kol-track-bg) var(--p0, 0%), var(--kol-slider-run, var(--kol-track-bg)) var(--p0, 0%), var(--kol-slider-run, var(--kol-track-bg)) var(--p, 0%), var(--kol-track-bg) var(--p, 0%));
+  background: var(--kol-slider-paint, linear-gradient(to right, var(--kol-track-bg) var(--p0, 0%), var(--kol-slider-run, var(--kol-track-bg)) var(--p0, 0%), var(--kol-slider-run, var(--kol-track-bg)) var(--p, 0%), var(--kol-track-bg) var(--p, 0%)));
   height: var(--kol-track-h);
   border-radius: var(--kol-track-r);
 }
 
 .slider-black::-moz-range-track {
-  background: linear-gradient(to right, var(--kol-track-bg) var(--p0, 0%), var(--kol-slider-run, var(--kol-track-bg)) var(--p0, 0%), var(--kol-slider-run, var(--kol-track-bg)) var(--p, 0%), var(--kol-track-bg) var(--p, 0%));
+  background: var(--kol-slider-paint, linear-gradient(to right, var(--kol-track-bg) var(--p0, 0%), var(--kol-slider-run, var(--kol-track-bg)) var(--p0, 0%), var(--kol-slider-run, var(--kol-track-bg)) var(--p, 0%), var(--kol-track-bg) var(--p, 0%)));
   height: var(--kol-track-h);
   border-radius: var(--kol-track-r);
 }
@@ -555,7 +555,7 @@
   height: var(--kol-slider-handle, 12px);
   width: var(--kol-slider-handle, 12px);
   border-radius: 50%;
-  margin-top: calc(1px - var(--kol-slider-handle, 12px) / 2);
+  margin-top: calc(var(--kol-track-h, 2px) / 2 - var(--kol-slider-handle, 12px) / 2);
   border: none;
 }
 
@@ -583,6 +583,11 @@
 .kol-control-group.flex-col { gap: 8px; }
 .kol-control-group > .control-slider { flex: 1 1 0%; }
 .kol-labeled-control-cell > :is(.kol-control-group, .control-slider):not(.inline-flex) { flex: 1 1 0%; }
+.kol-control-group-track { border-radius: var(--kol-input-group-r); background-color: var(--kol-input-bg, var(--kol-tone-bg, var(--kol-ui-field))); }
+.kol-control-group-track:has(:disabled) { background-color: color-mix(in srgb, var(--kol-input-bg, var(--kol-tone-bg, var(--kol-ui-field))) 50%, transparent); }
+.kol-control-group > .kol-input-group .kol-control-group-track .slider-black { --kol-slider-run: var(--kol-accent-primary); --kol-slider-bg: var(--kol-ui-field-deep); --kol-slider-handle-ring: 0px; --kol-track-h: 6px; --kol-track-r: 3px; --kol-slider-handle: 14px; }
+.kol-control-group > .kol-input-group--joined:has(.slider-black:focus) { --kol-input-group-line: transparent; --kol-input-group-gap: transparent; }
+.kol-control-group > .kol-input-group--joined:hover:has(.slider-black:focus) { --kol-input-group-line: var(--kol-ui-line); --kol-input-group-gap: var(--kol-ui-line); }
 .kol-input.kol-slider-number { min-width: var(--kol-slider-number-min, auto); }
 @media (pointer: coarse) {
   [data-slider-touch] { touch-action: pan-y; }
@@ -965,6 +970,7 @@ a.kol-icon-frame {
 .kol-icon-toggle-sm { width: var(--kol-size-sm); height: var(--kol-size-sm); }
 .kol-icon-toggle-md { width: var(--kol-size-md); height: var(--kol-size-md); }
 .kol-icon-toggle-lg { width: var(--kol-size-lg); height: var(--kol-size-lg); }
+.kol-icon-toggle.kol-icon-toggle--boxed { box-sizing: border-box; border: 1px solid var(--kol-ui-line); border-radius: var(--kol-radius-2); }
 
 .kol-play-disc {
   background-color: color-mix(in srgb, var(--kol-surface-on-inverse) 64%, transparent);
@@ -1052,6 +1058,17 @@ a.kol-icon-frame {
   .control-slider,
   .slider-black {
     height: 44px;
+  }
+}
+/* iOS zooms the page into a field whose text is under 16. The sizes a KOL field reads are set on the text itself, so no
+   rule on the field has to be beaten; a raw field takes 16 unless its own class says a size */
+@media (max-width: 767px), (max-width: 1100px) and (orientation: portrait) {
+  :where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select, .kol-input-value):where(:not([data-density="desk"], [data-density="desk"] *, .kol-hw-panel *)) {
+    --kol-ui-text: 16px; --kol-ui-text-lh: 20px;
+    --kol-ctl-text-sm: 16px; --kol-ctl-text-lh-sm: 20px;
+    --kol-input-size: 16px; --kol-input-lh: 20px;
+    --kol-textarea-size: 16px; --kol-textarea-lh: 20px;
+    font-size: 16px;
   }
 }
 
@@ -1209,6 +1226,16 @@ a.kol-icon-frame {
   --kol-xy-line-w: 0px; --kol-xy-r: var(--kol-radius-4);
    --kol-xy-puck-line-w: 0px;
 }
+
+.kol-light-pad { --kol-light-pad-field: var(--kol-size-xs); }
+.kol-light-pad--sm { --kol-light-pad-field: var(--kol-size-sm); }
+.kol-light-pad--md { --kol-light-pad-field: var(--kol-size-md); }
+.kol-light-pad--lg { --kol-light-pad-field: var(--kol-size-lg); }
+.kol-light-pad-square { width: calc(var(--kol-input-h, var(--kol-light-pad-field)) * 2 + var(--kol-spacing-2)); }
+.kol-light-pad-square:focus-visible { outline: 1px solid var(--kol-accent-primary); outline-offset: -1px; }
+.kol-light-pad-shape { border-top-left-radius: var(--kol-radius-12); background-color: var(--kol-ui-field-deep); }
+.kol-light-pad-shape::before { content: ''; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(calc(var(--kol-light-angle) * 1deg + 180deg), color-mix(in srgb, var(--kol-color-ab-white) 80%, transparent), transparent 80%); opacity: calc(var(--kol-light-strength) / 100); }
+.kol-light-pad-light { color: var(--kol-accent-primary); }
 
 .kol-icon-hairline [stroke-width], /* alias */ .kol-kolbox-icon [stroke-width] { stroke-width: 1px; vector-effect: non-scaling-stroke; }
 
@@ -1412,7 +1439,7 @@ a.kol-icon-frame {
 .kol-input .kol-input-icon { padding-right: calc(8px * var(--kol-input-slot-scale, 1)); color: var(--kol-ui-icon); opacity: var(--kol-input-icon-opacity, 0.5); }
 .kol-input .kol-input-icon [stroke-width] { stroke-width: var(--kol-input-icon-stroke, revert-layer); vector-effect: var(--kol-input-icon-vector, revert-layer); }
 .kol-input :is(.kol-input-lead, .kol-input-suffix) { color: var(--kol-fg-body); font-family: var(--kol-input-affix-font, inherit); font-size: var(--kol-input-affix-size, inherit); line-height: var(--kol-input-affix-lh, inherit); }
-.kol-input .kol-input-lead { width: var(--kol-input-lead-w, auto); padding-right: calc(4px * var(--kol-input-slot-scale, 1)); }
+.kol-input .kol-input-lead { width: auto; min-width: var(--kol-input-lead-w, auto); white-space: nowrap; padding-right: calc(4px * var(--kol-input-slot-scale, 1)); }
 .kol-input .kol-input-suffix { padding-left: calc(4px * var(--kol-input-slot-scale, 1)); }
 
 .kol-input .kol-input-clear { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 16px; height: 16px; margin-left: auto; padding: 0; border: 0; background: transparent; color: var(--kol-ui-icon); --kol-press-hover-fg: var(--kol-surface-on-primary); }
@@ -1500,7 +1527,7 @@ a.kol-icon-frame {
 }
 
 .kol-chevron, /* alias */ .kol-kolbox-chevron { display: inline-flex; align-items: center; justify-content: center; }
-.kol-chevron svg, /* alias */ .kol-kolbox-chevron svg { width: var(--kol-chevron-glyph, 8px); height: var(--kol-chevron-glyph, 8px); }
+.kol-chevron svg, /* alias */ .kol-kolbox-chevron svg { width: var(--kol-chevron-glyph, 6px); height: var(--kol-chevron-glyph, 6px); }
 .kol-chevron *, /* alias */ .kol-kolbox-chevron * { stroke-width: 3.75; }
 .kol-rail-chevron { --kol-chevron: 12px; --kol-chevron-glyph: var(--kol-rail-chevron); }
 .kol-rail-chevron * { stroke-width: var(--kol-rail-chevron-stroke); }

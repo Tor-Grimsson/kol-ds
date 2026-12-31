@@ -3,7 +3,7 @@ title: Type classes
 type: reference
 status: active
 created: 2026-07-31
-updated: 2026-12-28
+updated: 2026-12-31
 description: The two families, and when to use which
 aliases:
   - type-classes
@@ -291,6 +291,18 @@ Rebuild the list from disk before filing:
 ```sh
 find ~/dev/projects/kol-*/ \( -name node_modules -o -name _local -o -name dist -o -name _tmp -o -name .git \) -prune -o -path '*/public/fonts/*' \( -name 'TGRot*' -o -name 'TGMalromur*' \) -print 2>/dev/null | sed "s#$HOME/dev/projects/##; s#/[^/]*\$##" | sort -u
 ```
+
+## Text smoothing
+
+kol-theme sets text smoothing at the root (his ruling, 2026-12-31): `:root` carries `-webkit-font-smoothing: antialiased` and `-moz-osx-font-smoothing: grayscale`, in `kol-typography.css`. An app on that release sets nothing itself, and its own `class="antialiased"` comes out. Before it the same font drew bolder on a Mac, which is how kol-v1dr was found.
+
+Who had it of their own before that release, read 2026-12-31 over `~/dev/projects` and its `_incoming/`: 32 apps list `@kolkrabbi/kol-theme`. kol-mirror is not on this machine and was not read.
+
+| Has it on `body` (3) | Has it in one file, not at the root (2) | Has none (27) |
+|---|---|---|
+| kol-fxr, kol-v1dr, kol-ds-ui showcase | kol-branding brand (`src/manual/index.css`, `src/studiolab/index.html`), kol-hq social (`src/kit/kit.css`) | kol-atlas website, workspace; kol-branding lab, site, workspace; kol-chess; kol-ds-ui docs, folio, layouts, media, media-fixture, metric, pulse, vcap; kol-foundry typelab; kol-hq recap, docs-hq, folio-hq; kol-monitor; kol-phrm; kol-sp3d; kol-website cli, foundry, media, metric, record, web |
+
+Some KOL parts set it on themselves (`NavRow`, `HomeRail`'s group, `ProfileCard`, `AppLanding`, Folio's Writer, the tooltip under Kolbox), so in an app without it those parts are thinner than the text round them.
 
 ## Casing
 

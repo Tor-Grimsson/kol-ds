@@ -42,7 +42,7 @@ export default function ZoomBar({ value = 1, onChange, min = 0.1, max = 2, step 
           onChange={(e) => setText(e.target.value)}
           onBlur={commit}
           onKeyDown={(e) => { if (e.key === 'Enter') e.target.blur() }}
-          className="kol-helper-12 w-8 text-body bg-transparent text-right border-none outline-none"
+          className="kol-helper-12 w-8 text-body mobile:text-[16px] bg-transparent text-right border-none outline-none"
           aria-label="Zoom"
         />
         <span className="kol-helper-12 text-meta">%</span>

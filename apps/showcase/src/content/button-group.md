@@ -19,6 +19,7 @@ examples:
   - icons
   - wrap
   - columns
+  - columns-icons
 tags:
   - domain/components
 ---

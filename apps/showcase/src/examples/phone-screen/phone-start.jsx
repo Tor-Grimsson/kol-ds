@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { PhoneHero, PhoneListRow, PhonePress, PhoneScreen, PhoneSection, PhoneStack, PhoneStrip, PhoneWindowRail } from '@kolkrabbi/kol-shell'
+import { PHONE_TYPE, PhoneHero, PhoneListRow, PhonePress, PhoneScreen, PhoneSection, PhoneStack, PhoneStrip, PhoneWindowRail } from '@kolkrabbi/kol-shell'
 
 export const title = 'A start screen'
 export const text = 'A picture, a field press and the screen\'s one filled press, then plain presses. The field opens a window that comes up from the foot.'
@@ -22,7 +22,7 @@ export default function Example() {
         </PhoneStack>
         <PhoneSection title="Recent" count={3} more="View all" onMore={() => {}}>
           <PhoneStrip>
-            {['Reading', 'Writing', 'Drawing'].map((name) => <div key={name} className="flex size-28 shrink-0 items-end rounded-(--kol-radius-8) bg-surface-secondary p-3 text-(length:--kol-phone-text-2) leading-(--kol-phone-text-2-lh) [font-weight:var(--kol-phone-weight-strong)]">{name}</div>)}
+            {['Reading', 'Writing', 'Drawing'].map((name) => <div key={name} className={`flex size-28 shrink-0 items-end rounded-(--kol-radius-8) bg-surface-secondary p-3 ${PHONE_TYPE.line2} ${PHONE_TYPE.strong}`}>{name}</div>)}
           </PhoneStrip>
         </PhoneSection>
         {picking && (

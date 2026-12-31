@@ -3,7 +3,7 @@ title: Sizes
 type: reference
 status: canonical
 created: 2026-09-03
-updated: 2026-12-29
+updated: 2026-12-31
 verified: 2026-09-03
 description: One height per size, every family
 aliases:
@@ -159,7 +159,9 @@ size in kolbox: the top rail (56), the tab windows (320), the Layer Effects wind
 | Big button: `PhonePress`, a button in a stacked `ButtonGroup`, `className="w-full"` | 44 | 16 at each side, icon 20; 12 between two in a stack | 16 | full |
 | Tabs in a bar (`ToggleGroup`, a tabs track) | 40 | 4 round the picked one, which is 32; what is left over is shared evenly round each word | 14 on 20 | full |
 | Field, search, a dropdown under a form's own label (`LabeledControl size="md"`) | 44 | 16 at each side, 12 before an icon of 20, 8 to the word | 16 | full, a textarea 8 |
-| Field between two arrows (`Stepper`) | 32 | 12 at each side, a line of 1 at each arrow | 14 on 20 | full at the ends |
+| Field between two arrows (`Stepper`) | 32 | 12 at each side, a line of 1 at each arrow | 16 on 20 | full at the ends |
+
+Every text field's text is 16 on mobile, on every screen and in every size of field, because iOS zooms the page into a smaller one (Unreleased, 2026-12-31). Its unit keeps 14.
 
 A finger's press is 44 all the same: `::after` reaches past the drawn box, never over a neighbour in a joined row. A menu row is 44 with an icon of 20, a list row 48, a small label 13 on 16, a chevron and a caret 12, a label column 96 and wrapping. The rules are one block in `kol-design-tokens.css`, beside `comfortable`. `pnpm validate:mobile-size` fails an app that sets its own corner or height on one of these. A page with no `data-density` keeps the 44 buttons a touch screen had. PhoneRail sets it on its head, tabs and body; PhonePage, PhoneRailPage, PhoneCatalog, PhoneTopBar and ChessPhoneSet set it on themselves. The shared text classes take the phone scale and its weights (450 and 600) under it; the tokens are on [[../10-products/02-chassis/04-phone|Chassis on mobile]]. `data-density="desk"` on a part inside takes it, and all it holds, out of the phone's sizes; kol-hardware's rack and module frames carry it on their own.
 

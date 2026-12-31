@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState } from 'react'
+import { isValidElement, useEffect, useRef, useState } from 'react'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import Button from '../atoms/Button.jsx'
 import LayerRow from '../molecules/LayerRow.jsx'
 import NavRow from '../molecules/NavRow.jsx'
-import RailHeader from '../molecules/RailHeader.jsx'
+import RailHeader, { FilePlace } from '../molecules/RailHeader.jsx'
 import TreeRow from '../molecules/TreeRow.jsx'
 import { Tooltip } from '../utilities/Popover.jsx'
 import { RailResizeSplit } from '../utilities/RailResize.jsx'
@@ -16,14 +16,16 @@ import {LabeledControlSection } from './SettingsPanel.jsx'
  * (plan-2026-12-08-ds-owns-the-ui 3.2). The Rail shell with content in its slots; the editor's state arrives as props.
  *
  * variant editor: the file header (the title, and under it `place`, the folder the open file lives in or "Draft saved"
- *   or "Not saved", the app's words), Pages, the Layers tree.
- *   file, onCollapse (the header's Dock / undock button); collapsed: nothing (the screen draws RailPill over the canvas);
+ *   or "Not saved", the app's words; with `onPlace` it is a small chip that is pressed), Pages, the Layers tree.
+ *   file: the title, or RailHeader's `file` object ({ name, onRename, onMenu, menuOpen, menuRef, savedAgo, failed }), which draws the
+ *   name with its menu and, with no `place`, when it was saved. onCollapse (the header's Undock button); collapsed: nothing (the screen draws RailPill over the canvas);
  *   pages [{ id, label, selected, onClick, onContextMenu }], onAddPage, onMovePage(id, delta) (a page row dragged, one
  *   undo step); layers [{ id, label, icon, depth, open, selected, onClick }] (open undefined for a layer with no
  *   children). A layers row also takes visible (off, the row is dimmed and its eye stays shown), onToggleVisible (the eye;
  *   unset, no eye), locked and onToggleLock (the lock, the same way), onRename(name) (rename in place) and onToggle (the
  *   chevron). With any of them the row is a `LayerRow`; with none it is drawn as before.
- *   list: a node drawn in the Layers section in the place of those rows. float { pages, layers }: draws only
+ *   Pages rows stand 8 in from each edge of the rail; Layers rows run its whole width with 8 inside (Figma's rail).
+ *   list: a node drawn in the Layers section in the place of those rows, over the rail's whole width: its inset is its own. float { pages, layers }: draws only
  *   those sections, each its own floating piece (the undocked state), with no header and no Rail.
  *   finding, find (a node), onFind: while `finding`, `find` takes the place of Pages and Layers (undocked as the one
  *   piece); Pages' search icon calls `onFind`. onCollapseAll: the Layers header's collapse-all button, drawn only while
@@ -34,8 +36,10 @@ import {LabeledControlSection } from './SettingsPanel.jsx'
  *   shortcuts { minimize, collapseLayers, inserts }: the key labels the tooltips and the switcher show.
  *   listLabel: the Layers section's heading (default `Layers`); pagesLabel: the Pages section's (default `Pages`); Pages'
  *   search icon is drawn only with `onFind`. With no `onAddPage` and one page or none, no Pages section.
- *   sections [{ id, label, end, children }]: a screen whose own things are not Pages and Layers (a game's Moves,
- *   Variations and Games; a dashboard's sections) draws these `LabeledControlSection`s in their place, each foldable;
+ *   footer (a node): pinned under the sections, in view while they scroll; the Rail draws its line and its room. Not drawn
+ *   with `float`, where there is no Rail.
+ *   sections [{ id, label, end, defaultOpen, children }]: a screen whose own things are not Pages and Layers (a game's Moves,
+ *   Variations and Games; a dashboard's sections) draws these `LabeledControlSection`s in their place, each foldable, and shut at first with `defaultOpen: false`;
  *   while `finding`, `find` takes their place too, and a section's own search icon is its `end`.
  *   With `layers` or `list` beside `sections`, the Layers section is drawn after them.
  * variant labs: the lab picker alone. rows: the catalog [{ key, icon, label, run, active, sub? }], a row with `sub`
@@ -50,18 +54,21 @@ const action = (icon, label, onClick) => <Button iconOnly={icon} aria-label={lab
 const pageActions = (onFind, onAddPage) => <span className="flex items-center gap-1">{onFind && action('search', 'Find', onFind)}{onAddPage && action('plus', 'Add page', onAddPage)}</span>
 
 function Document({
-  file, place, onCollapse, collapsed = false, float, pages = [], onAddPage, onMovePage, layers = [], list, onCollapseAll,
-  layersOpen, finding = false, find, onFind, tool = null, onTool, inserts, shortcuts = {}, splitToken = 'kol-kolbox-pages', listLabel = 'Layers', pagesLabel = 'Pages', sections,
+  file, place, onPlace, onCollapse, collapsed = false, float, pages = [], onAddPage, onMovePage, layers = [], list, onCollapseAll,
+  layersOpen, finding = false, find, onFind, tool = null, onTool, inserts, shortcuts = {}, splitToken = 'kol-kolbox-pages', listLabel = 'Layers', pagesLabel = 'Pages', sections, footer,
 }) {
   if (collapsed) return null
   const anyOpen = list ? !!layersOpen : layers.some((l) => l.open)
   const tools = [{ value: 'inserts', icon: 'plus-square', label: 'Inserts', shortcut: shortcuts.inserts }]
   const findSection = finding && find
+  const head = file && typeof file === 'object' && !isValidElement(file) && !Array.isArray(file)
+    ? { file: { place, onPlace, ...file } }
+    : { title: file, subtitle: onPlace ? <FilePlace onPress={onPlace}>{place}</FilePlace> : <span data-file-place>{place}</span> }
   const pagesSection = pages.length > 1 ? <Pages label={pagesLabel} pages={pages} onAddPage={onAddPage} onMovePage={onMovePage} onFind={onFind} /> : onAddPage && (
     <LabeledControlSection variant="editor" label={pagesLabel} collapsible end={pageActions(onFind, onAddPage)} />
   )
   const layersSection = (
-    <LabeledControlSection variant="editor" label={listLabel} collapsible end={onCollapseAll && anyOpen && <Tooltip label="Collapse layers" shortcut={shortcuts.collapseLayers} triggerClassName="inline-flex">{action('collapse-layers', 'Collapse layers', onCollapseAll)}</Tooltip>}>
+    <LabeledControlSection variant="editor" label={listLabel} collapsible className="[&>div]:px-0 [&>div]:[--kol-rail-row-out:0px]" end={onCollapseAll && anyOpen && <Tooltip label="Collapse layers" shortcut={shortcuts.collapseLayers} triggerClassName="inline-flex">{action('collapse-layers', 'Collapse layers', onCollapseAll)}</Tooltip>}>
       {list ?? layers.map((l) => (LAYER_FIELDS.some((k) => l[k] !== undefined)
         ? <div key={l.id} className="ml-[calc(var(--kol-rail-row-out,0px)*-1)] w-[calc(100%+var(--kol-rail-row-out,0px)+var(--kol-rail-row-out-end,0px))] min-w-0 shrink-0">
             <LayerRow icon={l.icon} name={l.label} depth={l.depth} expanded={l.open} onToggle={l.onToggle} selected={l.selected} onClick={l.onClick}
@@ -79,11 +86,12 @@ function Document({
     <Rail mode="docked"
       side="left"
       aria-label="Layers"
-      header={<RailHeader docked size="sm" title={file} subtitle={<span data-file-place>{place}</span>} actions={onCollapse && <Tooltip label="Dock / undock" shortcut={shortcuts.minimize} triggerClassName="mt-1 mr-2 inline-flex"><Button iconOnly="panel-left" aria-label="Dock / undock" onClick={onCollapse} iconSize={16} /></Tooltip>} />}
+      header={<RailHeader docked size="sm" {...head} actions={onCollapse && <Tooltip label="Undock" shortcut={shortcuts.minimize} triggerClassName="mt-1 mr-2 inline-flex"><Button iconOnly="panel-left" aria-label="Undock" onClick={onCollapse} iconSize={16} /></Tooltip>} />}
+      footer={footer}
     >
       <SwitcherTools items={inserts ? tools : []} value={tool} onSelect={(r) => onTool?.(tool === r.value ? null : r.value)} />
       {tool === 'inserts' ? inserts : sections && findSection ? findSection : sections ? <>{sections.map((sec) => (
-        <LabeledControlSection key={sec.id ?? sec.label} variant="editor" label={sec.label} collapsible end={sec.end}>{sec.children}</LabeledControlSection>
+        <LabeledControlSection key={sec.id ?? sec.label} variant="editor" label={sec.label} collapsible defaultOpen={sec.defaultOpen} end={sec.end}>{sec.children}</LabeledControlSection>
       ))}{(list || layers.length > 0) && layersSection}</> : <>
       {finding ? findSection : pages.length > 1 ? <RailResizeSplit token={splitToken}>{pagesSection}{layersSection}</RailResizeSplit> : <>{pagesSection}{layersSection}</>}
       </>}
@@ -167,8 +175,8 @@ function Pages({ label = 'Pages', pages, onAddPage, onMovePage, onFind }) {
 /**
  * RailPill: The collapsed rail's pill. From kol-fxr's LeftRail.jsx (its plan-2026-11-19 C4.3), lifted with it: over the
  * canvas at its top left, on the one floating surface, 48 high as Figma's minimized UI draws it: the mark (the accent
- * tile at the lg control, 32), the file `name`, and the same panel icon the rail's header carries, which brings the rail
- * back (`onExpand`). With `onMark` (and `markRef`) the mark opens the main menu; `children` stack under it.
+ * tile at the lg control, 32), the file `name`, and the same panel icon the rail's header carries, its button named Dock, which
+ * brings the rail back (`onExpand`). With `onMark` (and `markRef`) the mark opens the main menu; `children` stack under it.
  * It sits 12 inside the canvas's rulers: the host sets `--kol-canvas-ruler` (ChassisEditor `docked rulers` does), unset 0.
  */
 export function RailPill({ name, onExpand, onMark, markRef, children }) {
@@ -178,7 +186,7 @@ export function RailPill({ name, onExpand, onMark, markRef, children }) {
       <div className="kol-overlay-surface flex h-12 max-w-60 shrink-0 items-center gap-2 rounded-[var(--kol-radius-12)] bg-surface-secondary pr-3 pl-2" data-rail-pill>
         {onMark ? <Button ref={markRef} variant="accent" size="md" iconOnly="wave" aria-label="Main menu" aria-haspopup="menu" onClick={onMark} data-mark /> : <span className="flex" data-mark>{mark}</span>}
         <span className="kol-ui-row min-w-0 truncate text-surface-on-primary">{name}</span>
-        <Button iconOnly="panel-left" aria-label="Expand" onClick={onExpand} className="size-4! shrink-0" />
+        <Button iconOnly="panel-left" aria-label="Dock" onClick={onExpand} className="size-4! shrink-0" />
       </div>
       {children}
     </div>

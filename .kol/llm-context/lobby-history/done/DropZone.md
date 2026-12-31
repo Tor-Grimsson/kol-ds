@@ -83,3 +83,9 @@ None.
 - [ ] `DropZone` is exported from kol-component with the four props above
 - [ ] Files held over it show the frame and the label, and a drag from inside the app shows nothing
 - [ ] Moving over its children does not make the frame blink
+
+## ✅ RESOLUTION: 2026-12-31
+
+`DropZone` is new: a frame and one line over its children while files are held over it, and nothing for any other drag. Seen in the showcase: a text drag shows nothing, a file drag shows the frame and "Drop to import".
+
+Shipped in kol-component 0.485.0, kol-theme 0.319.0.

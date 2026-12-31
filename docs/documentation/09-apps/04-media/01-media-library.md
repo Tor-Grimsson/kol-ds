@@ -3,7 +3,7 @@ title: Media library
 type: reference
 status: active
 created: 2026-12-15
-updated: 2026-12-29
+updated: 2026-12-31
 description: Looking through the files in a bucket
 sources:
   - apps/media/src/App.jsx
@@ -17,6 +17,7 @@ related:
   - "[[../../04-compositions/29-chassis|Chassis]]"
   - "[[../../10-products/03-media/INDEX|Media product]]"
   - "[[../../10-products/03-media/01-overview|Media overview]]"
+  - "[[../../10-products/03-media/04-three-forms|Three forms]]"
 ---
 
 # Media library
@@ -50,6 +51,8 @@ The frame's own rules are on [[../../04-compositions/29-chassis|Chassis]].
 `MediaLibrary variant="explorer"`, `MediaPicker`. Uploads are on [[../../04-compositions/15-media-uploads|Media uploads]].
 
 A host opens the settings window itself with `onOpenSettings`; without it `MediaLibrary` draws its own Display settings rail.
+
+This is media as an app of its own. As a window, or as a place inside another app: [[../../10-products/03-media/04-three-forms|Three forms]].
 
 ## Keys
 

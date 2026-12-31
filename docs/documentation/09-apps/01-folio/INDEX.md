@@ -3,7 +3,7 @@ title: Folio
 type: index
 status: active
 created: 2026-12-15
-updated: 2026-12-29
+updated: 2026-12-31
 description: A library, its reader and its writer
 tags:
   - domain/compositions
@@ -33,4 +33,5 @@ On a phone: [[../../10-products/02-chassis/04-phone|Chassis on mobile]].
 | [[08-settings\|Settings]] | The choices that hold for the whole app: light or dark, the library's view and order, the editor's rails. |
 | [[09-host-pages\|Host pages]] | The pages an app adds to Folio: Dashboard and Docs are the worked examples, in `apps/folio`. |
 | [[10-design-reference\|Design reference]] | His pictures of the front and the two readers, every part numbered; a part leaves only on his word. |
+| [[11-media-place\|Media]] | The files in the host's buckets, as a place in the library. Off until the host opts in. |
 | [[../../04-compositions/35-drawn-by-hand\|Drawn by hand]] | What Folio draws itself instead of with a KOL part, and why each stays. |

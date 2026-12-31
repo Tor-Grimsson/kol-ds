@@ -13,6 +13,7 @@ examples:
   - segmented
   - multiple
   - text
+  - tiles
   - vertical
   - disabled
 tags:
@@ -34,3 +35,5 @@ import { ToggleGroup } from '@kolkrabbi/kol-component'
 ```
 
 Use it to pick between a few choices that all fit on screen. For longer lists, use a MenuDropdown.
+
+`columns` stands the choices as tiles, that many to a row, and `groups` puts them under titles. The arrow keys then move across and down, and a press picks.

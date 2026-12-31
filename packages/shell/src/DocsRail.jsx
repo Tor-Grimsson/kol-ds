@@ -17,7 +17,7 @@ import { sectionsWith } from './DocsPlaces.jsx'
  * @param {Function} [onPick]   a page row was pressed (close an Overlay the rail sits in)
  * @param {Object}   [filterRef]  a ref given `{ focus() }`, which goes to the filter, for a host with its own search field
  * @param {boolean}  [commandKey=true]  ⌘K goes to the filter as `/` does; false in an app whose ⌘K is its own search
- * @param {ReactNode} [footer]  a row that stays at the rail's foot
+ * @param {ReactNode} [footer]  a row that stays at the rail's foot; the Rail draws its line and its room
  * @param {string}   [className]
  */
 export default function DocsRail({ sections = [], current, linkComponent, onPick, filterRef, commandKey = true, footer, className = '' }) {

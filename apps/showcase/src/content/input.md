@@ -19,6 +19,7 @@ examples:
   - password
   - stepper
   - rail
+  - text-style
   - error
   - disabled
   - size
@@ -37,3 +38,5 @@ import { Input, LabeledControl } from '@kolkrabbi/kol-component'
 `LabeledControl` gives a field its label and a line under it; every field on this page takes one. Use `onChange` to follow every key, or `onCommit` to get the text once, when the person is done. `type="search"` is the field you search with, and `type="password"` brings the eye. A code typed one character to a box is a SegmentedField.
 
 The looks are `primary`, the field's fill, `outline`, a line, and `ghost`, nothing until you type; while you type each has the blue line and no fill.
+
+On mobile the text is 16 at every size, so the phone does not zoom into the field. A `prefix` stands on one line, as wide as its words.

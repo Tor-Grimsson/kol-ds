@@ -1,5 +1,10 @@
 # @kolkrabbi/kol-terminal
 
+## 0.12.0: 2026-12-31
+
+- BREAKING, change of look: the text is 14 on 1.6 (22.4), as a code block. Caps are 14 and the aside 19. Size `s` is 45rem wide, 80 columns.
+- Needs kol-theme 0.319.0.
+
 ## 0.11.1: 2026-12-29
 
 - FIX: `TerminalWindow` lights its line only when the keys came to it by Tab. A click no longer lights it; the head still says Ctrl+] leaves.

@@ -21,7 +21,7 @@ import NavRow from './NavRow.jsx'
  * @param {Function} [onToggleShown]  `(index) => void`, a row's eye
  * @param {Function} [onAdd]  `() => void`, the add row
  * @param {ReactNode} [addLabel='Add a step']  the add row's words
- * @param {'rail'|'labs'} [variant]  `rail` is a rail's steps, the whole row dragged and Alt with the arrows; `labs` a grip, a colour, buttons and an eye per row
+ * @param {'rail'|'labs'} [variant]  `rail` is a rail's steps, the whole row dragged and Alt with the arrows, its words under the section's name on a phone too; `labs` a grip, a colour, buttons and an eye per row
  * @param {string} [className]  on the list
  */
 export default function StepList({
@@ -165,7 +165,7 @@ function StepListKolbox({ items, activeIndex, onSelect, onRemove, onMove }) {
       data-step-row={i}
       onPointerDown={down(i)}
       onKeyDown={key(i)}
-      className={`relative flex touch-none items-center gap-1 select-none ${drag?.i === i ? 'z-10 cursor-grabbing' : 'cursor-grab'}`}
+      className={`relative flex touch-none items-center gap-1 select-none in-data-phone-body:[--kol-rail-row-out:var(--kol-spacing-2)] ${drag?.i === i ? 'z-10 cursor-grabbing' : 'cursor-grab'}`}
       style={drag?.i === i ? { transform: `translateY(${drag.dy}px)` } : undefined}
     >
       <span className="min-w-0 flex-1"><NavRow size="xs" label={`${i + 1} ${it.label}`} selected={activeIndex === i} onClick={() => !swallow.current && onSelect?.(i)} /></span>

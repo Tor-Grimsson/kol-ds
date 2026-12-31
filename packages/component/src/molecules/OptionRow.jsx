@@ -14,6 +14,19 @@
  * Renders no role: the caller owns the list semantics (`role="option"`, `aria-selected`, ids)
  * and passes them through `...rest`.
  *
+ * ITS LOOK A THEME MAY SET (OptionRowKolboxSelectedAndDescription, kol-fxr 2026-12-03): `--kol-option-row-*` (kol-theme
+ * kol-components-molecules.css), each read before the value the row always drew: xs height, side padding, the type (the
+ * row's own rule, `.kol-option-row-type`, when no `type` is passed), the ink, muted ink, hover, active and selected fills.
+ * kolbox: 24, 8 in, the UI text, the field on hover and active, selected the accent tint with the accent ink.
+ * The hint's type and ink (`--kol-option-row-hint-*`, its own rule `.kol-option-row-hint`, unset the mono 12 at fg-48), lg's
+ * vertical pad (`--kol-option-row-py-lg`, unset 10) and the leading column (`--kol-option-row-lead-w` / `-lead-mr` on
+ * `.kol-option-row--<size>`, unset the mark's own width). kolbox, the search panel (OptionRowAndTagSearchRows, kol-fxr
+ * 2026-12-04): the hint in the row's type at fg-72; lg pad 7, so a 24 chip makes 40 and two lines 48; lg's mark in a 24
+ * column, the label 12 after it; a `Tag` in a row 24 high, 8 a side, corners 6, the field fill, the row's type as written.
+ *
+ * `ROW_HEIGHT` / `ROW_TYPE` / `ROW_FILL` are exported for a row that cannot take this anatomy (the
+ * media rows view's table row: twisty, drag hit, columns). It still sits on the same ramp and fills.
+ *
  * @param {'xs'|'sm'|'md'|'lg'} size   the control ramp step
  * @param {string}    type     a type class instead of the ramp's (file lists: `kol-item-name`)
  * @param {string}    icon     kol-icons name, drawn in oq (icons-use-oq law)
@@ -33,19 +46,6 @@
  * @param {boolean}   muted    a row that is there but not the point (fg-48)
  * @param {boolean}   disabled a row that is there but cannot be picked: the disabled opacity, no
  *                             hover, not-allowed: the caller keeps it out of its keyboard order
- *
- * ITS LOOK A THEME MAY SET (OptionRowKolboxSelectedAndDescription, kol-fxr 2026-12-03): `--kol-option-row-*` (kol-theme
- * kol-components-molecules.css), each read before the value the row always drew: xs height, side padding, the type (the
- * row's own rule, `.kol-option-row-type`, when no `type` is passed), the ink, muted ink, hover, active and selected fills.
- * kolbox: 24, 8 in, the UI text, the field on hover and active, selected the accent tint with the accent ink.
- * The hint's type and ink (`--kol-option-row-hint-*`, its own rule `.kol-option-row-hint`, unset the mono 12 at fg-48), lg's
- * vertical pad (`--kol-option-row-py-lg`, unset 10) and the leading column (`--kol-option-row-lead-w` / `-lead-mr` on
- * `.kol-option-row--<size>`, unset the mark's own width). kolbox, the search panel (OptionRowAndTagSearchRows, kol-fxr
- * 2026-12-04): the hint in the row's type at fg-72; lg pad 7, so a 24 chip makes 40 and two lines 48; lg's mark in a 24
- * column, the label 12 after it; a `Tag` in a row 24 high, 8 a side, corners 6, the field fill, the row's type as written.
- *
- * `ROW_HEIGHT` / `ROW_TYPE` / `ROW_FILL` are exported for a row that cannot take this anatomy (the
- * media rows view's table row: twisty, drag hit, columns). It still sits on the same ramp and fills.
  */
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import { glyphSize } from '../hooks/glyphLadders.js'

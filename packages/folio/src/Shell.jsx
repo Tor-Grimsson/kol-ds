@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { Menu, RailSwitcher, ShortcutsOverlay, useMobile } from '@kolkrabbi/kol-component'
 import { PhoneLayout } from '@kolkrabbi/kol-shell'
@@ -11,8 +11,9 @@ import { findDoc } from './shelf.js'
 
 const KEYS = [{ label: 'Search every text', combo: '⌘K' }, { label: 'This list', combo: 'S, or ⌥S while writing' }, { label: 'Settings', combo: '⌘,' }, { label: 'Show or hide the switcher', combo: '\\' }, { label: 'Close a panel or overlay', combo: 'Esc' }, { label: 'In the editor: bold, italic, link, save', combo: '⌘B ⌘I ⌘K ⌘S' }, { label: 'In the editor: the format menu', combo: 'right-click a selection' }]
 
-const ShellContext = (globalThis[Symbol.for('@kolkrabbi/kol-folio/ShellContext')] ??= createContext(null))
-export const useShell = () => useContext(ShellContext)
+import { ShellContext, useShell } from './shellContext.js'
+
+export { useShell }
 export const useNarrow = useMobile
 
 export function useIsDocument() {
@@ -43,11 +44,12 @@ export default function Shell() {
   const mark = useRef(null)
   const menus = useRef([])
   const openKeys = useCallback(() => { if (dispatchEvent(new Event('kol:show-shortcuts', { cancelable: true }))) setKeys((o) => !o) }, [])
-  useSearchKey(setSearching)
+  const openSearch = useCallback(() => { if (dispatchEvent(new Event('kol:show-search', { cancelable: true }))) setSearching(true) }, [])
+  useSearchKey(openSearch)
   useSKey(openKeys)
   useSKey(() => setHidden((h) => !h), ['Backslash'])
 
-  const shell = useMemo(() => ({ menus, openKeys, openSettings: () => setSettingsOpen(true), openSearch: () => setSearching(true) }), [openKeys])
+  const shell = useMemo(() => ({ menus, openKeys, openSettings: () => setSettingsOpen(true), openSearch }), [openKeys, openSearch])
   const params = new URLSearchParams(search)
   const phone = narrow && !deskDrawn(pathname, params)
   const switcher = !isHome(pathname) && !narrow && !hidden && !params.has('pane')
@@ -71,7 +73,7 @@ export default function Shell() {
         )}
         <Menu aria-label="Main menu" anchor={mark} open={menu && switcher} onClose={() => setMenu(false)} placement="right-start" onSelect={(r) => { setMenu(false); r.run?.() }}
           groups={[
-            [{ label: 'Home', icon: 'home-01', run: () => navigate('/') }, { label: 'New document', icon: 'plus', run: () => navigate('/new') }, { label: 'Search', icon: 'search', shortcut: '⌘K', run: () => setSearching(true) }],
+            [{ label: 'Home', icon: 'home-01', run: () => navigate('/') }, { label: 'New document', icon: 'plus', run: () => navigate('/new') }, { label: 'Search', icon: 'search', shortcut: '⌘K', run: openSearch }],
             ...(menus.current.length ? [menus.current.map((m) => ({ label: m.label, submenu: m.groups }))] : []),
             [{ label: 'Shortcuts', shortcut: 'S', run: openKeys }, { label: theme === 'dark' ? 'Switch to light' : 'Switch to dark', run: toggleTheme }, { label: 'Settings…', shortcut: '⌘,', run: shell.openSettings }],
           ]} />

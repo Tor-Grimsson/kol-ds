@@ -26,7 +26,7 @@ import SearchPopover from './SearchPopover.jsx'
  *   query, onQueryChange  the field's value; `onQueryClear` the x's press (default: an empty query)
  *   items       `[{ id, icon, iconColor, label, selected, onClick, disabled, hint, onDrop, action: { icon, label, run } }]`;
  *               a disabled row shows its `hint` in a tooltip; a row with `onDrop` takes `dropType` drags (lit while over);
- *               `count` at the row's right; `children` the rows under it, drawn while it is `open`, each with the same keys
+ *               `count` at the row's right, hidden while the row's `action` button shows; `children` the rows under it, drawn while it is `open`, each with the same keys
  *   groups      `[{ id, label, items }]` titled lists under the places (a library's Shelves), the rows as `items`;
  *               a group with no `label` follows the one before it
  *   starred     the Starred group's rows (same keys); `starredLabel`; null draws no group
@@ -46,10 +46,11 @@ function DropRow({ i, dropType, level = 0 }) {
     aria-expanded={i.children ? !!i.open : undefined} className={INDENT[Math.min(level, 2)]} />
   const act = i.action && <Button size="xs" iconOnly={i.action.icon} iconSize={12} aria-label={i.action.label} onClick={i.action.run} data-row-action={i.id}
     className={`absolute top-0.5 right-1 ${i.selected ? '' : 'invisible group-hover:visible group-focus-within:visible'}`} />
-  if (!i.onDrop || !dropType) return act ? <div className="group relative">{tree}{act}</div> : tree
+  const wrap = `group relative ${i.selected ? '[&_.kol-nav-row-count]:invisible' : '[&:is(:hover,:focus-within)_.kol-nav-row-count]:invisible'}`
+  if (!i.onDrop || !dropType) return act ? <div className={wrap}>{tree}{act}</div> : tree
   const takes = (e) => e.dataTransfer.types.includes(dropType)
   return (
-    <div className={act ? 'group relative' : undefined} data-drop-target={i.id} data-drop-over={over || undefined}
+    <div className={act ? wrap : undefined} data-drop-target={i.id} data-drop-over={over || undefined}
       onDragOver={(e) => { if (!takes(e)) return; e.preventDefault(); e.dataTransfer.dropEffect = 'move'; setOver(true) }}
       onDragLeave={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setOver(false) }}
       onDrop={(e) => { if (!takes(e)) return; e.preventDefault(); setOver(false); i.onDrop(JSON.parse(e.dataTransfer.getData(dropType))) }}>
@@ -110,7 +111,7 @@ export default function HomeRail({ title = 'Home', mark, homeMenu, headAction, a
     <Rail mode="docked" side="left" aria-label={title} className="kol-home-rail"
       header={<HomeHead title={title} mark={mark} groups={homeMenu} action={headAction} />}
       footer={account !== null && (
-        <div className="kol-home-rail-foot relative flex h-12 items-center gap-2 px-3 mobile:px-[calc(var(--kol-phone-margin)+8px)]" data-rail-account>
+        <div className="-ml-1 mr-1 flex h-6 items-center gap-2 mobile:mx-2" data-rail-account>
           {accountMenu.flat().length > 0 ? (
             <>
               <Tooltip asChild label={accountLabel}>

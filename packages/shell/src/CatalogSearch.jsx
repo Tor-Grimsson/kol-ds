@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { Button, ContentCard, MOBILE_QUERY, MenuDropdown, Menu, MenuFilter, Table, TabsRow, Tooltip, useMobile } from '@kolkrabbi/kol-component'
+import { Button, ContentCard, MOBILE_QUERY, MenuDropdown, Menu, MenuFilter, Table, TabsRow, Tooltip, useLoadMore, useMobile } from '@kolkrabbi/kol-component'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import CatalogGrid from './CatalogGrid.jsx'
 import { BrowseControls } from './BrowseControls.jsx'
@@ -88,6 +88,7 @@ export default function CatalogSearch({
   columns = DEFAULT_COLUMNS, rowHref, linkComponent, onOpen, listing, related = [], relatedLabel = 'Related', defaultView = 'grid', stacked = false, foldFilters = false, flow = false, className = '',
 }) {
   const phone = useMobile()
+  const root = useRef(null)
   const head = useRef(null)
   const [room, setRoom] = useState(filters.length)
   const [drawn, setDrawn] = useState(PAGE)
@@ -97,21 +98,7 @@ export default function CatalogSearch({
   useEffect(() => {
     if (!flow && (query || scopeLabel) && window.matchMedia(MOBILE_QUERY).matches) head.current?.parentElement.scrollIntoView({ block: 'start' })
   }, [query, scopeLabel, flow])
-  useEffect(() => {
-    if (drawn >= items.length) return undefined
-    let box = head.current?.parentElement
-    while (box && !/auto|scroll/.test(getComputedStyle(box).overflowY)) box = box.parentElement
-    box ??= document.scrollingElement
-    if (flow && box.scrollHeight - box.scrollTop - box.clientHeight < 1200) { setDrawn((n) => n + PAGE); return undefined }
-    const onScroll = (e) => {
-      const el = e.target === document ? document.scrollingElement : e.target
-      if (el.contains?.(head.current?.parentElement) || head.current?.parentElement?.contains(el)) {
-        if (el.scrollHeight - el.scrollTop - el.clientHeight < 1200) setDrawn((n) => n + PAGE)
-      }
-    }
-    window.addEventListener('scroll', onScroll, true)
-    return () => window.removeEventListener('scroll', onScroll, true)
-  }, [drawn, items.length, flow])
+  useLoadMore(root, { count: `${drawn}/${items.length}`, more: drawn < items.length, onMore: () => setDrawn((n) => n + PAGE), near: 1200, fill: flow })
   useLayoutEffect(() => {
     const el = head.current
     if (!el) return undefined
@@ -133,7 +120,7 @@ export default function CatalogSearch({
   const none = !items.length
   const said = query ? `Nothing here matches “${query}”.` : 'Nothing here.'
   return (
-    <section aria-label="Search results" aria-busy={status === 'loading' || undefined} className={`flex flex-col ${flow ? '' : 'min-h-0 flex-1 mobile:flex-none'} ${className}`.trim()} data-density={phone ? 'phone' : undefined} data-catalog-search>
+    <section ref={root} aria-label="Search results" aria-busy={status === 'loading' || undefined} className={`flex flex-col ${flow ? '' : 'min-h-0 flex-1 mobile:flex-none'} ${className}`.trim()} data-density={phone ? 'phone' : undefined} data-catalog-search>
       {(scopeLabel || related.length > 0) && (
         <div className={`flex shrink-0 flex-col gap-3 pt-5 ${pad}`}>
           {scopeLabel && (

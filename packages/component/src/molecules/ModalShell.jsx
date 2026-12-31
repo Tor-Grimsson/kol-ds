@@ -8,6 +8,7 @@ import { PopoverShell } from '../utilities/Popover.jsx'
  * @param {Function}                     [onClose]    shows the close button and is called by it
  * @param {ReactNode}                    [leading]    before the title, such as an icon or tabs
  * @param {ReactNode}                    [actions]    after the title, before the close
+ * @param {boolean}                      [line=false] a line under the header
  * @param {ReactNode}                    [footer]     the row of buttons at the bottom
  * @param {string|number}                [width]      any CSS length
  * @param {'lift'|'bordered'|'settings'} [variant='lift']  without a title: the floating surface, the page surface behind a hairline, or the generator's settings window

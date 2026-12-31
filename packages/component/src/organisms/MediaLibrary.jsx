@@ -911,6 +911,8 @@ function PickerShell({ onClose, onPick }) {
  * @param {number}   pageSize     rows mounted before `Show N more` (60; 0 = all)
  * @param {object}   defaultSort  `{ by, dir }` (date desc)
  * @param {boolean}  flat         start in flat mode
+ * @param {boolean}  framed      pages only: inside another app's frame, no title of its own at any width (`MediaFeature` sets it)
+ * @param {string|null} searchKey  pages only: the key that opens its search ('mod+k'); null leaves it to the host
  * @param {Function} onClose  modal only: Esc, backdrop, close button
  * @param {Function} onSelect `(url, { contentType, kind })`. In `modal` it also closes.
  */

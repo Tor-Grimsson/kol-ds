@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { FilesList, PhoneWindowRail, SectionText, useMobile } from '@kolkrabbi/kol-component'
+import { PhoneWindowRail, SectionText, useMobile } from '@kolkrabbi/kol-component'
 import CatalogListing from './CatalogListing.jsx'
 import HomeListPhone from './HomeListPhone.jsx'
 import MobilePlaces from './MobilePlaces.jsx'
@@ -11,12 +11,10 @@ import { BrowserMenuContext, useBrowserMenu } from './browserMenu.js'
 let arriving = null
 
 const VIEW_KEY = 'kol-home-view'
-const NAME_MODIFIED = [{ accessor: 'name' }, { accessor: 'modified' }]
 const warned = new Set()
 const warnOnce = (text) => { if (import.meta.env?.DEV && !warned.has(text)) { warned.add(text); console.warn(text) } }
 const readView = (key, first) => { try { const kept = localStorage.getItem(`${VIEW_KEY}-${key}`); return kept === 'grid' || kept === 'list' ? kept : first } catch { return first } }
 const writeView = (key, view) => { try { localStorage.setItem(`${VIEW_KEY}-${key}`, view) } catch { } }
-const rowOf = (f) => ({ ...f, icon: f.media != null ? <span className="flex size-4 shrink-0 overflow-hidden rounded-(--kol-radius-4)" data-file-row-media>{f.media}</span> : f.icon ?? (f.folder ? 'folder-solid' : undefined) })
 
 /**
  * CatalogFrame: The frame a file browser stands in. A rail beside the page.
@@ -71,9 +69,12 @@ export function CatalogFrame({ sidebar, places, children, className = '', ...res
 /**
  * ChassisHome: An app's Home file browser. an app's Home, the file browser, from kol-fxr's `editor/pages/Home.jsx` (kol-ds-ui
  * plan-2026-12-09-fxr-forks-home 3.13): a `CatalogFrame` with the host's `sidebar` and `topBar`; then the head,
- * a list's 24 row (`listTop`: the `lead` at its left, the `filters` at its right) or the title row (`title`, the host's
+ * a list's 24 row (the `lead` at its left, the `filters` at its right) where no `title` is passed, or the title row (`title`, the host's
  * `glyph`, or the `mark` in its 40 square with a `tag` after the name; `titleMenu`; the `filters` at the right); then the
- * listing, the `cards` on the grid (a `folder` card is a FolderCard) or the host's `list`.
+ * listing, the `cards` as a list, or on the grid (a `folder` card is a FolderCard), or the host's `list`.
+ *
+ * TWO TOPS (HomeStartsAsRecentsList, 2026-12-31): a list over the files (Recents, Drafts, Trash) passes no `title`, its name
+ * stands in the `topBar`; a folder passes its name as `title`. `listTop` said by the host wins over both.
  *
  * GRID OR LIST: handed `cards` alone, Home holds the view itself. It draws the switch in the head, `view` is the first
  * view, and the choice is kept in this browser (localStorage `kol-home-view-<viewKey>`). The list is a `FilesList` of
@@ -92,33 +93,46 @@ export function CatalogFrame({ sidebar, places, children, className = '', ...res
  * name over its date beside its glyph, `controls` behind one press, and the `places` behind Menu, each in a rail from the foot. It needs `cards`; a host that
  * passes `list` alone gets that node under the title.
  *
- * @param {ReactNode} sidebar, topBar   the host's rail and top bar
+ * @param {ReactNode} sidebar          the host's rail
+ * @param {ReactNode} topBar           the host's top bar
  * @param {Array}    [places]           the rail's places on mobile, as MobilePlaces' `places`
- * @param {boolean}  listTop            the list's row in place of the title row
+ * @param {boolean}  [listTop]          the list's row in place of the title row; unset, it stands where there is no `title`
  * @param {ReactNode} [lead]            the list row's left (Trash's tabs)
  * @param {Object}   [controls]         the head's right as data, BrowseControls' `{ filters, sort, onView }` (the
  *                                      `view` is the page's); the list row is a BrowseBar
  * @param {ReactNode} [filters]         the head's right as nodes, after the `controls`; kept until kol-fxr hands `controls`
- * @param {ReactNode} [title]  [glyph]  [mark]  [tag]  [titleMenu]
- * @param {'grid'|'list'} view         the view; the first view where Home holds it
+ * @param {ReactNode} [title]          the name in the title row, a folder's
+ * @param {ReactNode} [glyph]          before the title, in place of the folder
+ * @param {ReactNode} [mark]           before the title in a 40 square, in place of the glyph
+ * @param {ReactNode} [tag]            after the title, with a `mark`
+ * @param {ReactNode} [titleMenu]      the title's menu
+ * @param {'grid'|'list'} [view='list']  the view; the first view where Home holds it
  * @param {boolean}  [switch=true]      `false`: one view and no switch
  * @param {string}   [viewKey]          the name the choice is kept under; unset, the app's name from the `sidebar`'s `title`
  * @param {Array}    cards              ContentCard's `file`s (or FolderCard's `folder`s), on the grid. A card's `media` is
  *                                      its cover in place of `thumb`, and in a row the small picture; its `meta` is its
- *                                      line of text, and in a row a column
+ *                                      line of text, and in a row a column. Its `foot` is a row of controls 24 high under
+ *                                      them, on the grid alone; a press on one neither selects nor opens the card
+ * @param {'cover'|'contain'} [fit='cover']  how the grid's covers fill their place; `contain` shows the whole picture
+ * @param {string}   [coverRatio='16 / 9']  the shape of the covers' place on the grid, a CSS ratio
  * @param {Array}    [columns]          the rows' columns, as FilesList's; unset, name and modified, and `meta` where a card has one
  * @param {Object}   [cardProps]        the cards' verbs (onOpen, onDownload, onStar, onSettings, onRemove, onMenu)
  * @param {Function} [list]             `(cardProps) => node`, the list view of your own, given the verbs the page wraps
  * @param {string}   [gridClassName]
- * @param {Set}      selected           `onSelect(next)`, `scope`
- * @param {string}   [dragType]  [draggable]  [onDropFolder]  [onDelete]
+ * @param {Set}      [selected]         the picked files' ids
+ * @param {Function} [onSelect]         `(next)`, the picked ids changed
+ * @param {string}   [scope]            the place on screen; a new one forgets where a range began
+ * @param {string}   [dragType]         the type dragged files carry
+ * @param {boolean}  [draggable=false]  the files can be dragged
+ * @param {Function} [onDropFolder]     `(ids, folderId)`, files were dropped on a folder card
+ * @param {Function} [onDelete]         `(ids)`, Delete or Backspace was pressed
  * @param {Array}    [sections]         HomeSections' `sections`, above the head and its listing, which is then the last
  *                                      run; all of it scrolls as one page. Unset, Home is the listing alone
  * @param {ReactNode} [children]        after the listing (the host's rail, menus, search)
  */
 export default function ChassisHome({
-  sidebar, places, topBar, listTop = false, lead, controls, filters, title, glyph, mark, tag, titleMenu,
-  view = 'grid', switch: switched = true, viewKey, cards, columns, cardProps = {}, list, gridClassName,
+  sidebar, places, topBar, listTop, lead, controls, filters, title, glyph, mark, tag, titleMenu,
+  view = 'list', switch: switched = true, viewKey, cards, columns, cardProps = {}, list, gridClassName, fit, coverRatio,
   selected = new Set(), onSelect, scope, dragType, draggable = false, onDropFolder, onDelete, sections, children,
 }) {
   const phone = useMobile()
@@ -140,10 +154,9 @@ export default function ChassisHome({
   }
   const shown = own ? held : view
   const bar = own ? { ...controls, onView: (next) => { setHeld(next); writeView(key, next) } } : controls
-  const rows = list ?? ((verbs) => <FilesList rows={(cards ?? []).map(rowOf)} columns={columns ?? (cards?.some((f) => f.meta != null) ? [NAME_MODIFIED[0], { accessor: 'meta' }, NAME_MODIFIED[1]] : NAME_MODIFIED)} {...verbs} />)
   const body = (
     <>
-      {listTop ? (
+      {listTop ?? !title ? (
         <BrowseBar lead={lead} view={shown} {...bar}>{filters}</BrowseBar>
       ) : (
         <SectionText pageHeader
@@ -153,7 +166,7 @@ export default function ChassisHome({
           actions={bar || filters ? <>{bar && <BrowseControls view={shown} {...bar} />}{filters}</> : undefined}
         />
       )}
-      <CatalogListing view={shown} cards={cards} cardProps={cardProps} list={rows} gridClassName={gridClassName}
+      <CatalogListing view={shown} cards={cards} cardProps={cardProps} list={list ?? undefined} columns={columns} gridClassName={gridClassName} fit={fit} coverRatio={coverRatio}
         selected={selected} onSelect={onSelect} scope={scope} dragType={dragType} draggable={draggable} onDropFolder={onDropFolder} onDelete={onDelete} />
     </>
   )

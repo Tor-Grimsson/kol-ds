@@ -13,6 +13,7 @@ examples:
   - gradient
   - color-opacity
   - picture
+  - no-line
 tags:
   - domain/components
 ---
@@ -31,3 +32,5 @@ An `enum` of two to four options with short names is a choice in the row, and on
 `tabs` is `[{ value, label, sections }]`, with the titles of the sections under each. A section that no tab names stays over them.
 
 `dots` puts a motion dot before a name, with your menu of what can drive it, and the row keeps its control. `keyframes` puts a diamond at a row's end, filled where it is true, and `onKeyframe` is its press. In a narrow rail the label of a `gradient`, or of a `color` with opacity, then stands over the row. `onLock` gives each row a lock, and `resets` gives a row that was changed a button back to its default. A `picture` draws Upload with `onUpload` and Library with `onLibrary`.
+
+`line={false}` leaves out the line over each section, for a panel in a popover's foot.

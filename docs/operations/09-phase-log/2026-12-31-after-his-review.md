@@ -11,6 +11,7 @@ tags:
 related:
   - "[[INDEX|Phase log]]"
   - "[[2026-12-29-tables|Tables]]"
+  - "[[2026-12-31-fourteen-inbox-tickets|The 14 inbox tickets]]"
 ---
 
 # After his review

@@ -28,3 +28,9 @@ It reads the context by its global name, `Symbol.for('@kolkrabbi/kol-folio/Shell
 ## Done when
 
 `import { useShell } from '@kolkrabbi/kol-folio'` works in a host's page, and kol-hq's `Home.jsx` names no symbol.
+
+## ✅ RESOLUTION: 2026-12-31
+
+`useShell` is exported from kol-folio and gives `{ menus, openKeys, openSettings, openSearch }`. Changed from the ask: in place of advice on a capture listener, the window gets `kol:show-search` before the search opens, and `preventDefault()` keeps it shut, as `kol:show-shortcuts` does.
+
+Shipped in kol-folio 0.25.0.

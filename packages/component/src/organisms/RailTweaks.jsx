@@ -44,6 +44,7 @@ import { FieldRange } from './WindowGenerator.jsx'
  * `tabs`, `[{ value, label, sections }]`, puts tabs over the sections; `sections` is the titles under that tab, and a
  * section no tab names stays over the tabs. `tab` and `onTab(value)` hold the open one; unset, it holds its own.
  * `bare` draws the rows alone, with no sections, titles or tabs, for a picker.
+ * `line={false}` leaves out the line over each section, as in a popover's foot.
  * `dots[key]`, `{ bound, mode, items, shown }`, puts ParamBindDot before the name; the row keeps its control, and with
  * `shown` a bound row reads those words in its place.
  * `keyframes[key]`, true on a key and false off one, puts a diamond at the row's end, filled on a key; a press calls
@@ -209,7 +210,7 @@ function Control({ name, s, value, onChange, describedBy, picker }) {
 
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b)
 
-export default function RailTweaks({ spec, values = {}, onChange, help = {}, keys = null, labelWidth, labels = {}, picker, dots = {}, keyframes = {}, onKeyframe, locks = {}, onLock, resets = false, onUpload, onLibrary, tabs, tab, onTab, bare = false }) {
+export default function RailTweaks({ spec, values = {}, onChange, help = {}, keys = null, labelWidth, labels = {}, picker, dots = {}, keyframes = {}, onKeyframe, locks = {}, onLock, resets = false, onUpload, onLibrary, tabs, tab, onTab, bare = false, line }) {
   const [ownTab, setOwnTab] = useState(null)
   const rowOf = ([key, s]) => {
     const helpId = help[key] ? `tweak-help-${key}` : undefined
@@ -239,7 +240,7 @@ export default function RailTweaks({ spec, values = {}, onChange, help = {}, key
   }
   const sections = sectionsOf(spec, keys)
   if (bare) return <div className="flex flex-col gap-2">{sections.flatMap((s) => s.rows).map(rowOf)}</div>
-  const draw = ({ title, rows }) => <LabeledControlSection key={title} variant="rail" label={title}>{rows.map(rowOf)}</LabeledControlSection>
+  const draw = ({ title, rows }) => <LabeledControlSection key={title} variant="rail" label={title} line={line}>{rows.map(rowOf)}</LabeledControlSection>
   if (!tabs) return sections.map(draw)
   const shown = tabs.filter((t) => sections.some((s) => t.sections.includes(s.title)))
   const open = shown.find((t) => t.value === (tab ?? ownTab)) ?? shown[0]

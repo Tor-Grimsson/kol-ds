@@ -3,7 +3,7 @@ title: Phase log
 type: index
 status: active
 created: 2026-09-30
-updated: 2026-12-30
+updated: 2026-12-31
 description: Every run of work, newest first
 tags:
   - domain/workflow
@@ -27,6 +27,9 @@ here in the same pass that closes it.
 
 | Date | Run | What was done | State |
 |---|---|---|---|
+| 2026-12-31 | [[2026-12-31-fxr-lacks-and-chess-gaps\|Chess gaps + fxr]] | What fxr drew that KOL lacked, the 18 chassis gaps from kol-chess and phrm's Media ticket: seven packages in one release | published |
+| 2026-12-31 | [[2026-12-31-last-nine-and-phrm-five\|The last nine and phrm's five]] | fxr's last nine own parts and phrm's five: rail rows, overlay names, a frame's fill, a big grid, Media's menu | published; the theme's text smoothing waits for him |
+| 2026-12-31 | [[2026-12-31-fourteen-inbox-tickets\|The 14 inbox tickets]] | 13 tickets from six apps in one release: rails, Home, phone sizes, Preview window, DropZone | published; the Figma ticket waits |
 | 2026-12-31 | [[2026-12-31-after-his-review\|After his review]] | a frame's fill, one Clouds, Generate over the open file, keys on what lacked them | published and in kol-fxr; the Figma paste waits for him |
 | 2026-12-30 | [[2026-12-30-recap-charts\|Recap charts]] | kol-dashboards for the recap: an entry on every chart, CalendarHeatmap's pick, colour and year, RadialBars, LineageChart | built and measured, not published; the motion is not recorded |
 | 2026-12-29 | [[2026-12-29-second-look\|Second look]] | his points P49 to P81: showcase, Schedule, docs alone, Folio, Resume, Print, mobile | published, the title's fade waits on his phone |

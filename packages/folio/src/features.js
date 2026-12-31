@@ -11,9 +11,12 @@ let account = null
 let bar = null
 let pictures = []
 let hero = false
+let media = null
 
 export const setPrintConfig = (p) => { print = p ?? {} }
 export const printConfig = () => print
+export const setMediaConfig = (m) => { media = m ?? null }
+export const mediaConfig = () => media
 export const setAccount = (a) => { account = a ?? null }
 export const accountOf = () => account
 export const setPhonePlaces = (places) => { bar = places ?? null }

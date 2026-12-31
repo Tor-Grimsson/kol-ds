@@ -9,7 +9,7 @@ export function TabsTrack({ tabs = [], value, onChange, size = 'xs', className =
   const md = size === 'md'
   const wide = fill ?? choice
   const share = wide || (md && !choice)
-  const cell = share ? 'min-w-0 flex-1' : choice ? 'flex-1' : 'flex-none'
+  const cell = fill ? 'flex-1' : share ? 'min-w-0 flex-1' : choice ? 'flex-1' : 'flex-none'
   const ids = tabs.map((t) => (typeof t === 'string' ? t : t.value))
   const first = ids.includes(value) ? value : ids[0]
   const onKeyDown = (e) => {
@@ -39,7 +39,7 @@ export function TabsTrack({ tabs = [], value, onChange, size = 'xs', className =
             disabled={disabled}
             hover={!on}
             onClick={() => onChange?.(v)}
-            className={`kol-tabs-tab${on ? ' is-active' : ''} flex h-full ${cell} items-center justify-center ${md ? 'px-2' : fill ? 'px-1' : 'px-3'} whitespace-nowrap`}
+            className={`kol-tabs-tab${on ? ' is-active' : ''} flex h-full ${cell} items-center justify-center ${md ? 'px-2' : fill ? 'px-0.5' : 'px-3'} whitespace-nowrap`}
           >
             {label}
           </ButtonBase>
@@ -63,7 +63,7 @@ export function TabsTrack({ tabs = [], value, onChange, size = 'xs', className =
  * @param {boolean}                                      [tracked=false]          `text`: wider letter spacing
  * @param {'scroll'|'wrap'}                              [overflow='scroll']      a row too wide scrolls sideways, or breaks onto a second line
  * @param {boolean}                                      [choice=false]           `track`: a choice between options, not tabs; the picked one is darker than the track, edge to edge, with a line around it
- * @param {boolean}                                      [fill]                   `track` and `underline`: the tabs share the width
+ * @param {boolean}                                      [fill]                   `track` and `underline`: the tabs share the width; in a `track` a word wider than its share keeps its width and the others give way
  * @param {ElementType}                                  [iconComponent]          your own icon in place of KOL's, given `{ name, size, className }`
  * @param {ElementType}                                  [linkComponent]          `chip`: a router's Link for the tabs with an `href`, given `to` in place of `href`
  * @param {string}                                       [ariaLabel]              the name of the row

@@ -51,18 +51,18 @@ export default function MediaLibraryExplorer({ view, onViewChange, defaultView, 
   const modal = useModal()
 
   const live = useRef()
-  live.current = { onKinds, prefix: pageProps.prefix ?? '', createFolder: pageProps.fileActions?.createFolder, modal }
+  live.current = { onKinds, onViewChange, prefix: pageProps.prefix ?? '', createFolder: pageProps.fileActions?.createFolder, modal }
   useEffect(() => {
     if (!keys) return undefined
     const onKey = (e) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return
       const el = e.target
       if (el?.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el?.tagName ?? '')) return
-      const { onKinds: kinds, prefix, createFolder, modal: m } = live.current
+      const { onKinds: kinds, onViewChange: viewChange, prefix, createFolder, modal: m } = live.current
       if (VIEW_KEYS[e.key]) {
         e.preventDefault()
         const [v, t] = VIEW_KEYS[e.key]
-        setOwnView(v); onViewChange?.(v); setTab(t)
+        setOwnView(v); viewChange?.(v); setTab(t)
       } else if (e.key === 'k' && kinds) {
         e.preventDefault(); kinds()
       } else if (e.key === 'n' && createFolder) {

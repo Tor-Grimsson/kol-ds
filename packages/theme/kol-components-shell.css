@@ -260,6 +260,7 @@
 [data-phone-rail] :is([data-labeled-control], [data-control-group], [data-slider-touch]) :is([data-slider-drag], [data-control-group]:has([data-slider-drag]), [data-slider-touch]:has([data-slider-drag])) { background: none; box-shadow: none; }
 
 [data-phone-rail] { border-radius: 32px; }
+[data-phone-bars-hidden] :is([data-phone-top], [data-phone-rail], [data-mobile-tab-bar]) { visibility: hidden; }
 .kol-mobile-top-blur { position: absolute; inset: 0 0 auto; z-index: 20; height: calc(var(--kol-safe-top) + 44px); opacity: 0; pointer-events: none; transition: opacity 120ms; }
 [data-moved] > .kol-mobile-top-blur, [data-moved] > * > .kol-mobile-top-blur { opacity: 1; }
 .kol-mobile-top-blur::before { content: ''; position: absolute; inset: 0; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); }

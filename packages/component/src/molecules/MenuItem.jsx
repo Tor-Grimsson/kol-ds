@@ -84,7 +84,7 @@ const ROW_SM = 'kol-control-xs px-[var(--kol-menu-item-px,calc(var(--spacing)*2)
 const ROW_BY_SIZE = { xs: ROW_SM, sm: ROW_SM, md: ROW_SM, lg: ROW_SM }
 const INDICATOR = { dot: 'ascii-dot', check: 'check', chevron: 'chevron-right' }
 
-export function MenuRow({ kind, stay, href, onClick, onPointerEnter, onPointerLeave, onPointerMove, disabled, prefix, iconLeft, indicator, kbd, shortcut, hover = true, height, size = 'xs', rowClass, tone, check, lead = false, tickVariant = 'end', mark, tag, flyout = false, expanded, chosen, rowRef, children }) {
+export function MenuRow({ kind, stay, href, onClick, onPointerDown, onPointerEnter, onPointerLeave, onPointerMove, disabled, prefix, iconLeft, indicator, kbd, shortcut, hover = true, height, size = 'xs', rowClass, tone, check, lead = false, tickVariant = 'end', mark, tag, flyout = false, expanded, chosen, rowRef, children }) {
   const caps = kbd != null || typeof shortcut === 'string'
   return (
     <ButtonBase
@@ -95,6 +95,7 @@ export function MenuRow({ kind, stay, href, onClick, onPointerEnter, onPointerLe
       data-menu-item={flyout ? undefined : ''}
       data-menu-row=""
       data-chosen={chosen || undefined}
+      onPointerDown={onPointerDown}
       onPointerEnter={onPointerEnter}
       onPointerLeave={onPointerLeave}
       onPointerMove={onPointerMove}
@@ -228,6 +229,7 @@ function MenuAccordionNest({ prefix, iconLeft, label, disabled, children }) {
 
 function MenuFlyoutNest({ prefix, iconLeft, label, disabled, scroll, rowClass, panelClassName, panelStyle, children }) {
   const [open, setOpen] = useState(false)
+  const pressedBy = useRef(null)
   const [fit, setFit] = useState({ dy: 0, flip: false })
   const row = useRef(null)
   const panel = useRef(null)
@@ -253,7 +255,8 @@ function MenuFlyoutNest({ prefix, iconLeft, label, disabled, scroll, rowClass, p
         aria-haspopup="menu"
         aria-expanded={open}
         disabled={disabled}
-        onClick={() => setOpen((v) => !v)}
+        onPointerDown={(e) => { pressedBy.current = e.pointerType }}
+        onClick={() => { const mouse = pressedBy.current === 'mouse'; pressedBy.current = null; setOpen((v) => mouse || !v) }}
         onKeyDown={(e) => {
           if (e.key === 'ArrowRight') {
             e.preventDefault()

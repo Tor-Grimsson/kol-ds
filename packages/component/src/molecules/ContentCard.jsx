@@ -387,9 +387,17 @@ export const fileAgo = (t) => {
 }
 export const fileDay = (t) => (t ? new Date(t).toISOString().slice(0, 10) : '')
 
-function ContentCardRecord({ file, media, meta, onOpen, onSelect, selected = false, ratio, fit = 'contain', onDownload, onStar, onSettings, onRemove, onMenu }) {
+/**
+ * The record card, drawn by `file`. `ratio` lays the cover under the whole card with the foot over it; `coverRatio` is the
+ * cover's own shape, with the foot under it (16 / 9 unset). `inset` leaves 8 round the picture. `foot` is a row under the
+ * name and `meta` for controls 24 high, its children spread from the left to the right; the card grows by it, and a press
+ * on anything in it neither selects nor opens the card.
+ */
+function ContentCardRecord({ file, media, meta, foot, onOpen, onSelect, selected = false, ratio, coverRatio = '16 / 9', inset = false, fit = 'contain', onDownload, onStar, onSettings, onRemove, onMenu }) {
   const stop = (fn) => (e) => { e.stopPropagation(); fn(file, e) }
+  const keep = (e) => { if (e.target !== e.currentTarget) e.stopPropagation() }
   const src = file.coverSvg ? `data:image/svg+xml;charset=utf-8,${encodeURIComponent(file.coverSvg)}` : file.thumb
+  const picture = (aspect) => <Output src={media == null ? src : undefined} fit={fit === 'cover' ? 'cover' : 'contain'} aspect={aspect} ground="none" radius={0}>{media}</Output>
   return (
     <div
       role="listitem"
@@ -405,7 +413,9 @@ function ContentCardRecord({ file, media, meta, onOpen, onSelect, selected = fal
       data-file-card={file.id}
     >
       <div className={`kol-content-card-cover min-h-0 shrink-0 ${ratio ? 'absolute inset-0' : 'relative'}`} data-file-cover>
-        <Output src={media == null ? src : undefined} fit={fit === 'cover' ? 'cover' : 'contain'} aspect={ratio ? null : '16 / 9'} ground="none" radius={0}>{media}</Output>
+        {inset
+          ? <div className={ratio ? 'size-full p-2' : 'relative w-full'} style={ratio ? undefined : { aspectRatio: coverRatio }}><div className={ratio ? 'size-full' : 'absolute inset-2'}>{picture(null)}</div></div>
+          : picture(ratio ? null : coverRatio)}
         {file.mark && (
           <span className="absolute top-4 left-4">
             <Tooltip label={file.mark.label}>
@@ -420,22 +430,25 @@ function ContentCardRecord({ file, media, meta, onOpen, onSelect, selected = fal
           {onStar && <Toggle variant="plain" icon="star" iconOn="star-solid" label="Star" title={file.starred ? 'Unstar' : 'Star'} color="starred" pressed={!!file.starred} onChange={() => onStar(file)} onDoubleClick={(e) => e.stopPropagation()} className={`kol-content-card-on-panel ${file.starred ? '' : 'invisible group-hover:visible group-focus-within:visible group-data-selected:visible [@media(hover:none)]:visible'}`} data-file-star />}
         </span>
       </div>
-      <div className={`kol-content-card-foot flex h-[59px] shrink-0 items-center gap-3 border-t px-4 py-3 ${ratio ? 'absolute inset-x-0 bottom-0 bg-inherit' : ''}`}>
-        {file.icon != null && typeof file.icon !== 'string' ? file.icon : <IconGlyph name={file.icon ?? 'file'} className="kol-content-card-icon" />}
-        <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-          <span className="kol-content-card-name truncate">{file.name}</span>
-          {meta != null
-            ? <span className="kol-content-card-meta flex items-center gap-3 truncate" data-file-meta>{meta}</span>
-            : file.size != null
-            ? <span className="kol-content-card-meta flex gap-3 truncate" data-file-meta><span>{fileDay(file.modified)}</span><span>{file.size}</span></span>
-            : <span className="kol-content-card-edited truncate">Edited {fileAgo(file.modified)}</span>}
+      <div className={ratio ? 'absolute inset-x-0 bottom-0 bg-inherit' : 'contents'}>
+        <div className={`kol-content-card-foot flex h-[59px] shrink-0 items-center gap-3 border-t px-4 py-3 ${ratio ? 'bg-inherit' : ''}`}>
+          {file.icon != null && typeof file.icon !== 'string' ? file.icon : <IconGlyph name={file.icon ?? 'file'} className="kol-content-card-icon" />}
+          <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+            <span className="kol-content-card-name truncate">{file.name}</span>
+            {meta != null
+              ? <span className="kol-content-card-meta flex items-center gap-3 truncate" data-file-meta>{meta}</span>
+              : file.size != null
+              ? <span className="kol-content-card-meta flex gap-3 truncate" data-file-meta><span>{fileDay(file.modified)}</span><span>{file.size}</span></span>
+              : <span className="kol-content-card-edited truncate">Edited {fileAgo(file.modified)}</span>}
+          </div>
+          {(onSettings || onRemove) && (
+            <span className={`-mr-2 flex shrink-0 flex-col ${onMenu ? 'pointer-fine:hidden' : ''}`} onDoubleClick={(e) => e.stopPropagation()}>
+              {onSettings && <Tooltip label="Settings"><Button iconOnly="settings-01" aria-label="Settings" onClick={stop(onSettings)} className="size-6!" /></Tooltip>}
+              {onRemove && <Tooltip label="Delete"><Button iconOnly="trash" aria-label="Delete" onClick={stop(onRemove)} className="size-6!" /></Tooltip>}
+            </span>
+          )}
         </div>
-        {(onSettings || onRemove) && (
-          <span className={`-mr-2 flex shrink-0 flex-col ${onMenu ? 'pointer-fine:hidden' : ''}`} onDoubleClick={(e) => e.stopPropagation()}>
-            {onSettings && <Tooltip label="Settings"><Button iconOnly="settings-01" aria-label="Settings" onClick={stop(onSettings)} className="size-6!" /></Tooltip>}
-            {onRemove && <Tooltip label="Delete"><Button iconOnly="trash" aria-label="Delete" onClick={stop(onRemove)} className="size-6!" /></Tooltip>}
-          </span>
-        )}
+        {foot != null && <div className="flex min-h-6 shrink-0 items-center justify-between gap-2 px-4 pb-3" onClick={keep} onDoubleClick={keep} data-file-controls>{foot}</div>}
       </div>
     </div>
   )

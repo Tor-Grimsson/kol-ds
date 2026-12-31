@@ -3,7 +3,7 @@ title: Terminal look
 type: reference
 status: active
 created: 2026-12-26
-updated: 2026-12-27
+updated: 2026-12-31
 description: How Terminal looks
 tags:
   - domain/compositions
@@ -18,7 +18,7 @@ related:
 
 | Part | Rule |
 |---|---|
-| Type | `--kol-font-family-mono` at 13px |
+| Type | `--kol-font-family-mono` at 14px on a line of 1.6, as `CodeBlock`. A program in `TerminalWindow` keeps rows of 18 / 13 of its letters, 19 at 14px, so box drawing joins |
 | Colour | Seven themes. `kol` is the page's own surface, light or dark |
 | Home screen | The banner in TG Gullhamrar 16 with the hatch shadow; no picture unless the app passes one (`OCTOPUS` is in the package) |
 | Parts | `Box`, `Tabs`, `KeyBar`, `Facts`, `Actions`, `TuiTable`, `Meter`, `Spark`, `Banner`, `Art` |

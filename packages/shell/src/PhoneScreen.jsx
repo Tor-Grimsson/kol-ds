@@ -6,12 +6,16 @@ export { PhoneCaption, PhoneListRow } from './PhoneListRow.jsx'
 /* taxonomy-ok: organism, a phone's framed screen and the bars, cards, tables and rows that stand in it */
 
 const SANS = 'font-[family-name:var(--kol-font-family-sans)]'
+const TITLE = 'text-(length:--kol-phone-title) leading-(--kol-phone-title-lh)'
 const LINE_1 = 'text-(length:--kol-phone-text-1) leading-(--kol-phone-text-1-lh)'
 const LINE_2 = 'text-(length:--kol-phone-text-2) leading-(--kol-phone-text-2-lh)'
 const LABEL = 'text-(length:--kol-phone-label) leading-(--kol-phone-label-lh)'
 const W1 = '[font-weight:var(--kol-phone-weight)]'
 const W2 = '[font-weight:var(--kol-phone-weight-strong)]'
 const HAIR = 'border-(--kol-ui-line)'
+
+/** PHONE_TYPE: The type of a phone's screen as class strings, for an app's own part on it. The four sizes `title`, `line1`, `line2` and `label`, the two weights `regular` and `strong`, and the family `sans`. */
+export const PHONE_TYPE = { sans: SANS, title: TITLE, line1: LINE_1, line2: LINE_2, label: LABEL, regular: W1, strong: W2 }
 
 /**
  * PhoneFootBar: The presses at a mobile working screen's foot. `PhoneNav`'s `tools`: a round bar over the foot of the screen, in place of the places.
@@ -113,7 +117,7 @@ export function PhoneFigures({ items = [] }) {
     <div data-phone-figures className={`flex rounded-(--kol-radius-8) border ${HAIR} ${SANS}`}>
       {items.map((f) => (
         <div key={f.label} data-phone-figure className={`flex min-w-0 flex-1 flex-col items-center gap-1 border-l ${HAIR} px-2 py-3 text-center first:border-l-0`}>
-          <span className={`max-w-full truncate text-(length:--kol-phone-title) leading-(--kol-phone-title-lh) ${W2} text-surface-on-primary tabular-nums`}>{f.value}</span>
+          <span className={`max-w-full truncate ${TITLE} ${W2} text-surface-on-primary tabular-nums`}>{f.value}</span>
           <span className={`max-w-full truncate ${LABEL} ${W2} text-oq-64 uppercase`}>{f.label}</span>
           {f.note && <span className={`max-w-full truncate ${LABEL} ${W1} text-oq-64`}>{f.note}</span>}
         </div>
@@ -247,7 +251,7 @@ export function PhoneSection({ title, count, more, onMore, children }) {
     <section data-phone-section className={`pt-4 ${SANS}`}>
       <div className="flex h-11 items-center justify-between gap-3 px-(--kol-phone-margin)">
         <span className="flex min-w-0 items-baseline gap-2">
-          <span className={`truncate text-(length:--kol-phone-title) leading-(--kol-phone-title-lh) ${W2} text-surface-on-primary`}>{title}</span>
+          <span className={`truncate ${TITLE} ${W2} text-surface-on-primary`}>{title}</span>
           {count != null && <span className={`${LINE_2} ${W1} text-oq-64`}>{count}</span>}
         </span>
         {more && <button type="button" onClick={onMore} className={`shrink-0 ${LINE_2} ${W2} text-oq-64 outline-none active:opacity-70`}>{more}</button>}

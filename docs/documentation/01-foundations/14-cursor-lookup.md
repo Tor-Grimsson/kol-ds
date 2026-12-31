@@ -32,7 +32,7 @@ here when it is found or made.
 | `move` | drag it to move it | editor canvas layers, `PathNodeOverlay` |
 | `grab` | it can be picked up | `SelectionOverlay`, `TimelineDock`, `CmsCollection`, the deck editor, the kinetic panel |
 | `grabbing` | it is being dragged | the deck editor, the editor canvas, `SignalScope` |
-| `crosshair` | pick a point | `SBSquare`, `XYPad` |
+| `crosshair` | pick a point | `SBSquare`, `XYPad`, `LightPad` |
 | `copy` | it will be duplicated | `TimelineDock` |
 | `zoom-in` | click to see it larger | `MediaLibrary`, `AssetTable` |
 | `not-allowed` | it is disabled | `MenuItem`, `Eyedropper`, disabled buttons |

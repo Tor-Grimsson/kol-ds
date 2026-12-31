@@ -24,4 +24,4 @@ import { MobileHome } from '@kolkrabbi/kol-shell'
 
 It is a frame and holds no content of its own: the app says what stands in it and in what order, and can put its own part in any place.
 
-MobileHome is an app's first page. Start is a section of `presses`, big buttons in a stack, and a press with `menu` opens it. Recents is a section of `files`. A section with `content` is the app's own.
+MobileHome is an app's first page. Start is a section of `presses`, big buttons in a stack, and a press with `menu` opens it. Recents is a section of `files`. A section with `content` is the app's own. A section of `cards` takes a picture's address as `src`, or a node of yours as `media`.

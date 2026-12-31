@@ -43,19 +43,24 @@ export const FILE_ROW_LEAD = 25
  * @param {string}              [markKey]        the key a marquee reports
  * @param {Object}              [hit]            props for the pressed row, as `draggable` and `onDragStart`, or `as` and
  *                                               `role` where the row is not a button
+ * @param {boolean}             [flush=false]    one picked file in a rail section: the picture stands on the section's own
+ *                                               edge, `actions` stand after the name, and nothing lights under the pointer
  * @param {string}              [className]      on the line
  */
-export default function FileRow({ name, folder = false, thumb, icon, size = 'xs', depth = 0, tree = true, expanded, onToggle, lead, columns, tracks = false, actions, selected = false, current = false, onClick, onDoubleClick, onOpen, onContextMenu, markKey, hit, className = '', ...rest }) {
+export default function FileRow({ name, folder = false, thumb, icon, size = 'xs', depth = 0, tree = true, expanded, onToggle, lead, columns, tracks = false, actions, selected = false, current = false, onClick, onDoubleClick, onOpen, onContextMenu, markKey, hit, flush = false, className = '', ...rest }) {
   const touch = useCoarsePointer()
+  const pressed = Boolean(onClick || onDoubleClick || onOpen)
   const style = {
     ...(lead != null && { paddingLeft: `calc(${FILE_ROW_LEAD}px + var(--kol-spacing-2) + ${depth} * var(--kol-spacing-6))` }),
     ...(tracks && { paddingRight: 0 }),
+    ...(flush && { paddingLeft: 0, paddingRight: 0, gap: 'var(--kol-spacing-2)', ...(!pressed && { cursor: 'default' }) }),
   }
   const onTracks = `grid self-stretch w-(--kol-file-row-cells) grid-cols-(--kol-file-row-cols) mobile:w-(--kol-file-row-cells-phone) mobile:grid-cols-(--kol-file-row-cols-phone) ${TREE_ROW[size]?.gap === 'gap-3' ? '-ml-3' : '-ml-2'}`
   return (
     <li {...rest} onContextMenu={onContextMenu} data-marquee-key={markKey} data-hit-zone className={`kol-file-row relative flex min-w-0 items-center gap-3 ${className}`.trim()}>
       <div className="min-w-0 flex-1">
         <TreeRow
+          {...(flush && { hover: false, ...(!pressed && { as: 'div' }) })}
           {...hit}
           {...(onOpen && { onKeyDown: (e) => { if (e.key === 'Enter' && e.target === e.currentTarget) onOpen(e) } })}
           data-hit
@@ -79,7 +84,7 @@ export default function FileRow({ name, folder = false, thumb, icon, size = 'xs'
           )}
         />
       </div>
-      {actions && <span className="kol-file-row-actions absolute inset-y-0 right-0 flex items-center justify-end">{actions}</span>}
+      {actions && <span className={`kol-file-row-actions ${flush ? 'shrink-0' : 'absolute inset-y-0 right-0'} flex items-center justify-end`}>{actions}</span>}
       {touch && onContextMenu && actions === undefined && <Button variant="ghost" iconOnly="more" aria-label="More actions" onClick={onContextMenu} className="shrink-0 -my-1 -mr-1" />}
     </li>
   )

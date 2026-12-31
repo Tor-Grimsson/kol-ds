@@ -33,7 +33,7 @@ export default function RailRecipe({ name, recipe }) {
   if (base !== name) { setBase(name); setDraft(null) }
   const text = draft ?? recipe
   const lines = text.split('\n')
-  const font = 'font-[family-name:var(--kol-type-text-font,var(--kol-font-family-mono))] text-[14px] leading-[22px] whitespace-pre'
+  const font = 'font-[family-name:var(--kol-type-text-font,var(--kol-font-family-mono))] text-[14px] mobile:text-[16px] leading-[22px] whitespace-pre'
 
   return (
     <Rail mode="docked" side="right" aria-label="Code" className="max-w-full pt-6 text-surface-on-primary"
@@ -44,7 +44,7 @@ export default function RailRecipe({ name, recipe }) {
         </header>
       )}
       footer={(
-        <div data-recipe-status>
+        <div className="-my-3 -mr-2 -ml-4 mobile:-mx-(--kol-phone-margin)" data-recipe-status>
           <StatusBar variant="page" left={draft == null ? 'Recipe live, follows the parameters' : 'Edited, the recipe is not parsed yet'} />
         </div>
       )}>

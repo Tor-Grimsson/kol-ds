@@ -3,7 +3,7 @@ title: Settings
 type: reference
 status: active
 created: 2026-12-15
-updated: 2026-12-29
+updated: 2026-12-31
 description: The choices that hold for the whole app
 sources:
   - packages/folio/src/Chrome.jsx
@@ -18,6 +18,7 @@ related:
   - "[[01-library|Library]]"
   - "[[02-landing|Landing]]"
   - "[[03-reader|Reader]]"
+  - "[[11-media-place|Media]]"
 ---
 
 # Settings
@@ -36,7 +37,7 @@ The frame's own rules are on [[../../04-compositions/29-chassis|Chassis]].
 
 | Region | Here it holds |
 |---|---|
-| Windows | Settings, Shortcuts and About in one window |
+| Windows | Settings, Shortcuts and About in one window; a Media section while [[11-media-place\|Media]] is on screen |
 | Switcher | its foot opens it |
 | Main menu | Settings… |
 

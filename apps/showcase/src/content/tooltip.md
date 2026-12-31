@@ -9,6 +9,7 @@ examples:
   - basic
   - placement
   - shortcut
+  - file
 tags:
   - domain/components
 ---

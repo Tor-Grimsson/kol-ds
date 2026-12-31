@@ -36,11 +36,8 @@ Live work only: every row here is a file in `inbox/`.
 
 | | Entry | About | Staged | State |
 |---|---|---|---|---|
+| 🔵 | [LeftRailFileNameOverlapsCollapse](inbox/LeftRailFileNameOverlapsCollapse.md) | `LeftRail file` as an object: a long name is not cut and runs under the collapse button (kol-chess) | 2026-12-31 | 🔵 `filed` |
 | 🔵 | [FigmaLibraryRebuildLostParts](inbox/FigmaLibraryRebuildLostParts.md) | The published Figma library lacks 21 parts the earlier library file had, and about 30 props, variants or slots fxr's screens use (kol-fxr) | 2026-12-30 | 🔵 `filed` |
-| 🔵 | [FolioShellForPages](inbox/FolioShellForPages.md) | `useShell` exported from kol-folio, so a host's page reaches Folio's Settings, keys, search and main menu (kol-hq) | 2026-12-31 | 🔵 `filed` |
-| 🔵 | [DropZone](inbox/DropZone.md) | A place to drop files on: a frame and one line while files are held over it. KOL and kol-fxr write it by hand in four places (kol-phrm) | 2026-12-31 | 🔵 `filed` |
-| 🔵 | [ControlSliderTrack](inbox/ControlSliderTrack.md) | `ControlSlider` takes a gradient as its track, for temperature and tint; today a gradient draws no track (kol-phrm) | 2026-12-31 | 🔵 `filed` |
-| 🔵 | [ChassisGapsFromPhrm](inbox/ChassisGapsFromPhrm.md) | The editor's rails take a foot, a `LeftRail` section can start closed, and `ChassisEditor docked` has a place for a full width bottom Rail (kol-phrm) | 2026-12-31 | 🔵 `filed` |
 
 ## Closed
 
@@ -69,11 +66,9 @@ Tickets this repo filed into another lobby, while they are waiting there. A fini
 
 | | Receipt | Destination | Last known | Remainder here |
 |---|---|---|---|---|
-| 🔵 | [OwnUiStillInFxr](outbox/OwnUiStillInFxr.md) | **kol-fxr**: `~/dev/projects/kol-fxr/lobby/INDEX.md` | 🔵 `filed` 2026-12-31 | none until it returns |
 | 🔵 | [KolNames1231-monitor](outbox/KolNames1231-monitor.md) | **kol-monitor**: `~/dev/projects/kol-monitor/lobby/INDEX.md` | 🔵 `filed` 2026-12-31 | none until it returns |
 | 🔵 | [KolNames1231-chess](outbox/KolNames1231-chess.md) | **kol-chess**: `~/dev/projects/kol-chess/lobby/INDEX.md` | 🔵 `filed` 2026-12-31 | none until it returns |
 | 🔵 | [KolNames1231-foundry](outbox/KolNames1231-foundry.md) | **kol-foundry**: `~/dev/projects/kol-foundry/lobby/INDEX.md` | 🔵 `filed` 2026-12-31 | none until it returns |
-| 🔵 | [KolNames1231-web](outbox/KolNames1231-web.md) | **kol-website**: `~/dev/projects/kol-website/lobby/INDEX.md` | 🔵 `filed` 2026-12-31 | none until it returns |
 | 🔵 | [AppRailNewLook-branding](outbox/AppRailNewLook-branding.md) | **kol-branding**: `~/dev/projects/kol-branding/lobby/INDEX.md` | 🔵 `filed` 2026-12-28 | none until it returns |
 | 🔵 | [ResumeBuilderInFolio-branding](outbox/ResumeBuilderInFolio-branding.md) | **kol-branding** — `~/dev/projects/kol-branding/lobby/INDEX.md` | 🔵 `filed` 2026-12-21 | none until it returns |
 | 🔵 | [ButtonSevenLooks-branding](outbox/ButtonSevenLooks-branding.md) | **kol-branding** — `~/dev/projects/kol-branding/lobby/INDEX.md` | 🔵 `filed` 2026-12-19 | none until it returns |
@@ -83,6 +78,52 @@ Tickets this repo filed into another lobby, while they are waiting there. A fini
 
 | Date | Event |
 |---|---|
+| 2026-12-31 | 🔵 **`LeftRailFileNameOverlapsCollapse` filed from kol-chess**: a long file name runs under the rail's collapse button |
+| 2026-12-31 | 🔵 **`ChassisGapsFromChess` filed from kol-chess**: 18 parts an app writes by hand for want of a KOL one |
+| 2026-12-31 | 🟢 **`ChassisGapsFromChess` closed**: 18 chassis gaps from kol-chess: 17 shipped, 1 belongs to kol-database; kol-component 0.493.0, kol-shell 0.199.0, kol-dashboards 0.35.0, kol-framework 0.100.0, kol-icons 0.92.0 |
+| 2026-12-31 | 🔵 **`MediaGridHighlightAndHomeListRows` filed from kol-phrm**: two presses in Media and the rows of Home's list |
+| 2026-12-31 | 🟢 **`MediaGridHighlightAndHomeListRows` closed**: Media's two presses and Home's long list (kol-phrm); kol-component 0.493.0, kol-shell 0.199.0 |
+| 2026-12-31 | 🔵 **`OneAccountForEveryApp` filed from kol-vdr**: one account server for every app |
+| 2026-12-31 | 🟢 **`OneAccountForEveryApp` closed**: the sign-in law says where accounts live; docs only, no release |
+| 2026-12-31 | 🟢 **`MediaPlaceAndHomeRailFromPhrm` closed**: kol-component 0.491.0, kol-shell 0.198.0; receipt returned to kol-phrm |
+| 2026-12-31 | 🟢 **`OwnUiLastNine` closed**: kol-component 0.491.0, six shipped and three fxr's own swaps; receipt returned to kol-fxr |
+| 2026-12-31 | 🔵 **`MediaPlaceAndHomeRailFromPhrm`** filed by kol-phrm. |
+| 2026-12-31 | 🔵 **`OwnUiLastNine` filed from kol-fxr**: nine parts, on his word, four pictures; five have none and say why |
+| 2026-12-31 | 🟢 **`PaintRowAsHexRow` closed**: kol-component 0.490.0; receipt returned to kol-fxr |
+| 2026-12-31 | 🟢 **`CanvasNameAndChipAtRest` closed**: kol-component 0.489.0, kol-theme 0.322.0; receipt returned to kol-fxr |
+| 2026-12-31 | 🔵 **`PaintRowAsHexRow` filed from kol-fxr**: the paint row as the joined hex row, with three pictures |
+| 2026-12-31 | 🔵 **`CanvasNameAndChipAtRest` filed from kol-fxr**: two asks, each on his word, with three pictures |
+| 2026-12-31 | 🟢 **`FilePlaceChip` closed**: kol-component 0.488.0, kol-theme 0.321.0; receipt returned to kol-fxr |
+| 2026-12-31 | 🟢 **`SignInPageCardAndGround` closed**: kol-shell 0.197.0; receipt returned to kol-website |
+| 2026-12-31 | 🔵 **`FilePlaceChip` filed from kol-fxr**: a small chip button for the folder under the file title, with Figma's measured sizes and three pictures |
+| 2026-12-31 | 🟢 **`HomeCardFootAndWholePicture` closed**: kol-shell 0.196.0, kol-component 0.487.0; receipt returned to kol-phrm |
+| 2026-12-31 | 🟢 **`EditorFileHeadAsFigma` closed**: kol-icons 0.91.0, kol-theme 0.320.0, kol-component 0.487.0, kol-shell 0.196.0; receipt returned to kol-fxr |
+| 2026-12-31 | 🔵 **`SignInPageCardAndGround`** filed by kol-website. |
+| 2026-12-31 | 🔵 **`HomeCardFootAndWholePicture`** filed by kol-phrm. |
+| 2026-12-31 | 🔵 **`EditorFileHeadAsFigma` filed from kol-fxr**: twelve asks, each his own, with 14 pictures in `_assets/` |
+| 2026-12-31 | 🟢 **`MediaAsChassisFeature` closed**: kol-component 0.486.0, kol-folio 0.26.0; receipt returned to kol-hq |
+| 2026-12-31 | 🔵 **`MediaAsChassisFeature`** filed by kol-hq. |
+| 2026-12-31 | 🟢 **`MenuSubmenuClickCloses` closed**: kol-component 0.485.0 |
+| 2026-12-31 | 🟢 **`FolioReaderClassesTwice` closed**: kol-folio 0.25.0; receipt returned to kol-fxr |
+| 2026-12-31 | 🟢 **`TerminalTextAsCodeBlock` closed**: kol-terminal 0.12.0, kol-theme 0.319.0; receipt returned to kol-website |
+| 2026-12-31 | 🟢 **`FolioShellForPages` closed**: kol-folio 0.25.0; receipt returned to kol-hq |
+| 2026-12-31 | 🟢 **`ControlSliderTrack` closed**: kol-component 0.485.0, kol-theme 0.319.0 |
+| 2026-12-31 | 🟢 **`DashedLineAndBoxWhileDrawing` closed**: kol-component 0.485.0; receipt returned to kol-fxr |
+| 2026-12-31 | 🟢 **`ChassisGapsFromPhrm` closed**: kol-component 0.485.0, kol-shell 0.195.0 |
+| 2026-12-31 | 🟢 **`DropZone` closed**: kol-component 0.485.0, kol-theme 0.319.0 |
+| 2026-12-31 | 🟢 **`FivePropsFxrSetsByHand` closed**: kol-component 0.485.0, kol-shell 0.195.0; receipt returned to kol-fxr |
+| 2026-12-31 | 🟢 **`PreviewWindowFromOutput` closed**: kol-component 0.485.0, kol-theme 0.319.0; receipt returned to kol-fxr |
+| 2026-12-31 | 🟢 **`HomeStartsAsRecentsList` closed**: kol-shell 0.195.0 |
+| 2026-12-31 | 🟢 **`PhoneHomeOffItsRules` closed**: kol-component 0.485.0, kol-shell 0.195.0 |
+| 2026-12-31 | 🟢 **`PhoneSizesFxrStillSets` closed**: kol-component 0.485.0, kol-theme 0.319.0, kol-shell 0.195.0; receipt returned to kol-fxr |
+| 2026-12-31 | 🔵 **`PreviewWindowFromOutput`** filed by kol-fxr. |
+| 2026-12-31 | 🔵 **`FivePropsFxrSetsByHand`** filed by kol-fxr. |
+| 2026-12-31 | 🔵 **`DashedLineAndBoxWhileDrawing`** filed by kol-fxr. |
+| 2026-12-31 | 🔵 **`MenuSubmenuClickCloses`** filed by kol-sp3d. |
+| 2026-12-31 | 🔵 **`TerminalTextAsCodeBlock`** filed by kol-website. |
+| 2026-12-31 | 🔵 **`FolioReaderClassesTwice`** filed by kol-fxr. |
+| 2026-12-31 | 🔵 **`PhoneSizesFxrStillSets`** filed by kol-fxr. |
+| 2026-12-31 | 🔵 **`PhoneHomeOffItsRules`** filed by kol-sp3d. |
 | 2026-12-31 | 🔵 **`DropZone`**, **`ControlSliderTrack`** and **`ChassisGapsFromPhrm`** filed by kol-phrm. |
 | 2026-12-31 | 🔵 **`FolioShellForPages`** filed by kol-hq. |
 | 2026-12-31 | 🟢 **`KolNames1231-hq`** closed in kol-hq, nothing owed here; the receipt moved to the history. |
@@ -1237,3 +1278,4 @@ Verified from the published tarball, not the version doc: npm was serving 200 on
 | 2026-12-31 | **`WindowNewNameAndFormats` closed** → **kol-component@0.477.0**. WindowNew takes name, onName, nameLabel and nameError (a field over the size fields; Create is off while empty or in error) and multiple, picked and onPicked (a press adds or takes away; no Width, Height or swap). onCreate gets name, and with multiple sizes: [{ id, name, w, h }]. Enter in the name field creates. |
 | 2026-12-31 | **`SwitchXsAndRowStatesFromLabs` closed** → **kol-theme@0.318.0**. All five points shipped in kol-theme 0.318.0 with kol-component 0.480.0: Switch xs is 20 by 12 (it drew at 28 by 16), the switch and checkbox take the looks from Figma, and the choice control draws its picked cell edge to edge. |
 | 2026-12-31 | 🔵 **`KolRelease1231-windows-and-parts` filed to kol-fxr**: KOL 0.480.0, and the copies fxr can drop |
+| 2026-12-31 | 🔵 **`HomeStartsAsRecentsList` filed** from kol-v1dr: Home's defaults and examples follow Figma's Recents |

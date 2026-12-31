@@ -8,6 +8,7 @@ parts:
   - TabsRow
 examples:
   - track
+  - fill
   - choice
   - basic
   - chip

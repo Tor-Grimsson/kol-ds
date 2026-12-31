@@ -12,6 +12,7 @@ examples:
   - dot
   - group
   - with-menu
+  - phone-menu
   - upload
 tags:
   - domain/components

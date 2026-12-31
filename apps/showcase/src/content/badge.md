@@ -11,6 +11,8 @@ parts:
 examples:
   - basic
   - icon
+  - icon-only
+  - dot
   - spinner
   - link
   - colors

@@ -3,7 +3,7 @@ title: Chassis on mobile
 type: reference
 status: active
 created: 2026-12-26
-updated: 2026-12-29
+updated: 2026-12-31
 description: The Chassis on mobile and on a tablet
 aliases:
   - chassis on mobile
@@ -142,16 +142,16 @@ fxr's files are under `kol-fxr/src/editor/`, Folio's under `packages/folio/src/`
 
 ## Rules
 
-Eight rules. [`tools/phone-check.js`](../../../../tools/phone-check.js) counts rules 1 to 7 on live screens at 390 by 844. The check's own name for each is given at the end.
+Eight rules. [`tools/phone-check.js`](../../../../tools/phone-check.js) counts rules 1 to 3 and 5 to 7 on live screens at 390 by 844. The check's own name for each is given at the end.
 
-1. One side margin of 16. Only the board and declared bleeds (`data-bleed`, the places bar, menus) run to the edge. Proof: text stays between 16 and 374, a control may sit 1 px out. Counted by `margin`, and `clipped` for anything off the side or cut by its box.
-2. One type scale of 17, 16, 14, 13 and 10 and two weights, 450 and 600. 14 is the word in a button, a tab and a field between arrows. The exceptions are named below. Proof: 4 sizes, at most 2 weights per screen. Counted by `type` and `weight`.
+1. One side margin of 16. Only the board and declared bleeds (`data-bleed`, the places bar, menus) run to the edge. Proof: text stays between 16 and 374, a control may sit 1 px out. A ghost icon button is measured by its drawn icon (its svg), not its box: the box is an unseen press and may pass the margin. Counted by `margin`, and `clipped` for anything off the side or cut by its box.
+2. One type scale of 17, 16, 14, 13 and 10 and two weights, 450 and 600. 14 is the word in a button and a tab; a field is 16, between arrows too. The exceptions are named below. Proof: 17, 16, 13 and 10 anywhere, 14 only inside a button or a tab, and at most 2 weights per screen. Counted by `type` and `weight`.
 3. Nothing sits under the status band or on the home indicator; both come from `--kol-safe-top` and `--kol-safe-bottom`. The places bar is the one exception: it ends 21 above the foot, over the indicator's band. Proof: with 47 and 34 set, no text above y 47 and no other fixed text below y 810. Counted by `safe`.
-4. Controls are round (`--kol-phone-ctl-radius`, full; his review P83, 2026-12-29). The sizes are the table in [[../../01-foundations/09-sizes|Sizes]]. A textarea and a card keep 8. Proof: `node tools/measure-mobile.mjs <url>` reports 0 off. `radius` in `phone-check.js` still counts the old rule, no radius over 12, and is not to be read until it follows.
+4. Controls are round (`--kol-phone-ctl-radius`, full; his review P83, 2026-12-29). The sizes are the table in [[../../01-foundations/09-sizes|Sizes]]. A textarea and a card keep 8. Proof: `node tools/measure-mobile.mjs <url>` reports 0 off. `phone-check.js` does not count it.
 5. The places bar lights one item, and its icon and name are one colour. Proof: at most 1 lit, 0 items with two colours. Counted by `lit`.
 6. One rail per screen. Windows open in it, and nothing from the desk floats. Proof: at most 1 `PhoneRail` on screen and 0 desk dialogs or popovers outside it; the search page (`data-phone-full`) is neither. Counted by `rail` and `desk`.
 7. No desk rail and no desk top bar on mobile. Proof: 0 matches for the desk rail and top bar. Counted by `desk`.
-8. A screen the phone does not carry shows `PhoneDeskOnly`. Proof: chess's Database draws the card with 3 ways on. The check has no rule of its own for this; it opens the screen and holds the card to rules 1 to 7.
+8. A screen the phone does not carry shows `PhoneDeskOnly`. Proof: chess's Database draws the card with 3 ways on. The check has no rule of its own for this; it opens the screen and holds the card to the rules it counts.
 
 Type exceptions, by name:
 
@@ -207,6 +207,20 @@ The `[data-density="phone"]` rules put the scale on the shared text classes, but
 
 `data-density="desk"` on any part inside turns all of them off there, the touch sizes every mobile screen gets included. A menu opened from that part is over the phone, so it keeps the 44 rows.
 
+## What an app leaves to KOL
+
+An app has no phone size of its own on a KOL part. These are the ones apps used to write.
+
+| An app wants | KOL does it | The app writes |
+|---|---|---|
+| Text fields iOS does not zoom into | On mobile the text of every field is 16 on 20, on every screen, the Editor and a `MobileScreen` too, in a 32 high field between arrows as well. A field on `data-density="desk"` keeps its own | Nothing |
+| A window with columns, on mobile | `WindowFrame` without a `phone` form, and `WindowLayerEffects`, stand in one column and scroll as one | Nothing; `phone` for a shorter form in a rail |
+| A small window over a phone screen | `PopoverPanel` with an `anchor`, or `variant="window"`, stands at the foot, 8 from the sides, on any page that carries `data-density="phone"` | Nothing |
+| Nothing over the picture for a while | `data-phone-bars-hidden` on any element round them hides `PhoneTopBar`, `PhoneRail` and `PhoneNav`. `PhoneLayout` and `MobileWork` pass it on; an app may set it on `<html>` | The attribute, while a finger holds the picture or the controls are off |
+| A timeline in a rail whose head has Play and Loop | `TimelineDock layers transport={false}` | The prop |
+| Morph's steps under their heading | `StepList variant="rail"` in a `PhoneRail` puts each step's number on the heading's line | Nothing |
+| The right rail's top row on a tablet on its side | `RightRailTop`'s first row is 52 where the controls are 44 | Nothing |
+
 ## Running checks
 
 1. Start the app's dev server. For the showcase that is `pnpm dev`.
@@ -230,7 +244,7 @@ The `[data-density="phone"]` rules put the scale on the shared text classes, but
 | Leave a canvas out of the phone's sizes | `data-density="desk"` on it. The check leaves it out of `margin`, `type`, `weight` and `clipped` |
 | Put text outside the scale | `data-type-free` on it, and name it in the table above |
 
-Chess's list, 37 states, went with the app to its own repo (`kol-chess/tools/phone-check.js`). Six allowances are built in: a drawn canvas (`data-bleed`, `data-density="desk"`) may cut its own words, words in a strip that scrolls sideways may pass the margin, a bar's presses run to the edge, a line that ends in an ellipsis is measured by its box, a scrolling list may run under the home indicator, and a control's box may sit one pixel out. The first pass scored 693 on the eight screens; the second scored 0 on all 26.
+Chess's list, 37 states, went with the app to its own repo (`kol-chess/tools/phone-check.js`). Seven allowances are built in: a drawn canvas (`data-bleed`, `data-density="desk"`) may cut its own words, words in a strip that scrolls sideways may pass the margin, a bar's presses run to the edge, a line that ends in an ellipsis is measured by its box, a scrolling list may run under the home indicator, a control's box may sit one pixel out, and a ghost icon button is measured by its icon. The first pass scored 693 on the eight screens; the second scored 0 on all 26.
 
 The showcase draws its phone examples inside a page of its own, so its total counts that page's text too: 33 on 2026-12-28. The 0 rule is for an app's screens.
 

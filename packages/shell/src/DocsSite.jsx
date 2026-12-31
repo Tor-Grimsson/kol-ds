@@ -157,14 +157,14 @@ export function DocsSite({ name, markSvg, line, home = '/', sections = NONE, unl
   const crumbs = [{ label: 'Docs', onPress: () => navigate(home) }, ...(section && section.label !== group.title ? [{ label: section.label }] : []),
     ...(group && page !== group.pages[0] ? [{ label: group.title, onPress: () => navigate(group.pages[0].href) }] : []), { label: page?.title }]
   const cards = sections.map((s) => ({ id: headingId(s.label), label: s.label, items: s.groups.map((g) => ({ href: g.pages[0].href, title: g.title, line: g.description ?? g.pages[0].description, icon: g.icon })) }))
-  const backKey = back && !wide && <div className="border-t border-(--kol-ui-line) p-4"><Button variant="ghost" size="md" href={back.href} iconRight="arrow-right">{back.label}</Button></div>
+  const backKey = back && !wide && <Button variant="ghost" size="md" href={back.href} iconRight="arrow-right">{back.label}</Button>
   const rail = <DocsRail sections={sections} current={page?.href} onPick={() => setMenu(false)} filterRef={filter} commandKey={false} footer={backKey} />
   const frame = { ground: false, scrollRef: text, left: wide && rail }
   return (
     <div data-density={mobile ? 'phone' : undefined} className="relative flex h-dvh w-full flex-col bg-surface-primary text-surface-on-primary [--kol-ui-text:var(--kol-ui-document-text)] [--kol-ui-text-lh:var(--kol-ui-document-text-lh)] [--kol-ctl-text-sm:var(--kol-ramp-size-l6)] [--kol-ctl-text-lh-sm:var(--kol-ramp-line-height-l6)] [--kol-ctl-text-md:var(--kol-ramp-size-l5)] [--kol-ctl-text-lh-md:var(--kol-ramp-line-height-l5)]" onClick={onClick} data-docs-site>
       <DocsTopRail markSvg={markSvg} name={name} home={home} sections={sections.map((s) => [s.label, s.groups[0].pages[0].href])} current={section?.label}
         onGo={navigate} onSearch={search} menuOpen={menu} onMenu={() => setMenu(!menu)} back={back} />
-      {mobile && menu && <DocsPlaces sections={sections} current={page?.href} onGo={navigate} onClose={() => setMenu(false)} footer={backKey} />}
+      {mobile && menu && <DocsPlaces sections={sections} current={page?.href} onGo={navigate} onClose={() => setMenu(false)} footer={backKey && <div className="border-t border-(--kol-ui-line) p-4">{backKey}</div>} />}
       {!wide && !mobile && menu && (
         <div id="docs-rail" className="absolute inset-x-0 bottom-0 top-16 z-30 flex">
           <button type="button" aria-label="Close" onClick={() => setMenu(false)} className="kol-overlay-scrim absolute inset-0" />

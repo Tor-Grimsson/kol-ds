@@ -21,22 +21,26 @@ const WHITE = 'var(--kol-color-ab-white, #fff)'
  * @param {string} [edge]  the edge's color; unset, the accent, and white with `fill`. `none` draws no edge
  * @param {number} [hit=0]  screen pixels round it that answer the pointer too
  * @param {'button'|'div'} [as]  the element it is; unset, an SVG shape
+ * @param {string} [label]  a name beside the SVG shape: 12 right of its centre and 10 over it, 11 high on the screen at
+ *   any zoom, in the text colour of the place it is in. With `as`, put an `OverlayTag` beside it
+ * @param {'right'|'left'} [labelSide]  the side the `label` stands on: `left` ends it 12 left of the centre, for a handle near a frame's right edge (Morfx's percents)
  */
-const OverlayMark = forwardRef(function OverlayMark({ shape = 'round', x, y, size = 10, px = 1, picked = false, fill, edge, hit = 0, as: Tag, className = '', style, ...rest }, ref) {
+const OverlayMark = forwardRef(function OverlayMark({ shape = 'round', x, y, size = 10, px = 1, picked = false, fill, edge, hit = 0, label, labelSide = 'right', as: Tag, className = '', style, ...rest }, ref) {
   const inside = fill ?? (picked ? ACCENT : WHITE)
   const line = edge ?? (fill ? WHITE : ACCENT)
   if (!Tag) {
     const r = (size / 2) * px
     const draw = { fill: inside, stroke: fill && picked ? ACCENT : line, strokeWidth: fill ? 2 : 1, vectorEffect: 'non-scaling-stroke' }
-    const all = hit ? {} : { ref, className: className || undefined, style, ...rest }
+    const all = hit || label ? {} : { ref, className: className || undefined, style, ...rest }
     const mark = shape === 'square' ? <rect x={x - r} y={y - r} width={r * 2} height={r * 2} {...draw} {...all} />
       : shape === 'diamond' ? <polygon points={`${x},${y - r} ${x + r},${y} ${x},${y + r} ${x - r},${y}`} {...draw} {...all} />
       : <circle cx={x} cy={y} r={r} {...draw} {...all} />
-    if (!hit) return mark
+    if (!hit && !label) return mark
     return (
       <g ref={ref} className={className || undefined} style={style} {...rest}>
-        <circle cx={x} cy={y} r={r + hit * px} fill="transparent" />
+        {hit > 0 && <circle cx={x} cy={y} r={r + hit * px} fill="transparent" />}
         {mark}
+        {label && <text data-mark-label x={labelSide === 'left' ? x - 12 * px : x + 12 * px} y={y - 10 * px} textAnchor={labelSide === 'left' ? 'end' : undefined} fontSize={11 * px} fill="currentColor" style={{ fontFamily: 'var(--kol-font-family-sans)', pointerEvents: 'none', userSelect: 'none' }}>{label}</text>}
       </g>
     )
   }
@@ -62,6 +66,10 @@ export const OVERLAY_CHIP = {
   background: 'var(--kol-accent-primary)', color: 'var(--kol-accent-on-primary)',
 }
 
+/**
+ * OverlayTag: A name in an accent chip beside a point on a canvas, upright and one size on the screen whatever turns or
+ * scales the layer it is in. `x` and `y` are the point, in the layer; `gap` is how far right of it the chip starts.
+ */
 export function OverlayTag({ x, y, gap = 11, children, ...rest }) {
   const root = useRef(null)
   useLayoutEffect(() => {

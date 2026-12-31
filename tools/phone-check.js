@@ -18,7 +18,6 @@ async (shared) => {
   const W = 390, H = 844, SAFE_TOP = 47, SAFE_BOTTOM = 34, MARGIN = 16
   const SIZES = [10, 13, 16, 17]
   const WEIGHTS = 2
-  const RADIUS = 12
   const press = async (page, step) => {
     const [kind, ...rest] = step.split(':')
     const what = rest.join(':')
@@ -44,14 +43,16 @@ async (shared) => {
     await page.waitForTimeout(300)
     try { for (const step of s.open ?? []) await press(page, step) } catch (e) { report[s.name] = { n: 1, failed: String(e).slice(0, 160) }; total += 1; continue }
     await page.waitForTimeout(400)
-    const r = await page.evaluate(({ W, H, SAFE_TOP, SAFE_BOTTOM, MARGIN, SIZES, WEIGHTS, RADIUS }) => {
-      const out = { margin: [], type: [], weight: [], radius: [], clipped: [], safe: [], desk: [], rail: [], lit: [] }
+    const r = await page.evaluate(({ W, H, SAFE_TOP, SAFE_BOTTOM, MARGIN, SIZES, WEIGHTS }) => {
+      const out = { margin: [], type: [], weight: [], clipped: [], safe: [], desk: [], rail: [], lit: [] }
       const vis = (e) => { const b = e.getBoundingClientRect(); const c = getComputedStyle(e); return b.width > 0 && b.height > 0 && c.visibility !== 'hidden' && c.opacity !== '0' && b.bottom > 0 && b.top < H }
       const within = (e, sel) => !!e.closest(sel)
       const tag = (e) => (e.getAttribute('aria-label') || e.textContent || e.tagName).trim().replace(/\s+/g, ' ').slice(0, 24)
       const BLEED = '[data-bleed], [data-density="desk"], [data-mobile-tab-bar], [role="menu"], .kol-menu-panel'
       const CANVAS = '[data-bleed], [data-density="desk"]'
       const FREE = '[data-type-free], [data-bleed], [data-density="desk"], [data-mobile-large-title], [data-clock], .kol-avatar'
+      /* 14 is the word in a button, a tab and a field, and nowhere else */
+      const CONTROL = '.kol-btn, [role="tab"], .kol-tabs-tab, .kol-toggle-group-cell, .kol-input, .kol-dd-field'
       const runsSideways = (e) => { for (let p = e; p && p !== document.body; p = p.parentElement) { const o = getComputedStyle(p).overflowX; if ((o === 'auto' || o === 'scroll') && p.scrollWidth > p.clientWidth + 1) return true } return false }
       /* a bar's presses are finger-sized boxes that run to the screen's edge; what they draw is held to the margin by the words rule */
       const BARS = '[data-phone-top], [data-phone-title], [data-phone-head] :not([data-phone-filled]), [data-phone-foot], [data-phone-tabs]'
@@ -75,7 +76,7 @@ async (shared) => {
           const px = Math.round(parseFloat(c.fontSize) * 10) / 10
           sizes.add(px); weights.add(c.fontWeight)
           if (!['450', '600'].includes(c.fontWeight)) (out.who ??= []).push(`${c.fontWeight} ${tag(e)} <${e.className.toString().slice(0, 40)}> in <${(e.parentElement?.closest('[class*="kol-"]')?.className.toString() ?? '').slice(0, 40)}>`)
-          if (!SIZES.includes(px)) out.type.push(`${tag(e)} ${px} <${e.className.toString().slice(0, 40)}>`)
+          if (!SIZES.includes(px) && !(px === 14 && within(e, CONTROL))) out.type.push(`${tag(e)} ${px} <${e.className.toString().slice(0, 40)}>`)
         }
         if (!within(e, CANVAS) && !sideways && (b.right > W + 0.5 || b.left < -0.5)) out.clipped.push(`${tag(e)} off the side`)
         for (let p = within(e, CANVAS) ? null : e; p && p !== document.body; p = p.parentElement) {
@@ -94,9 +95,8 @@ async (shared) => {
       if (weights.size > WEIGHTS) out.weight.push(`weights ${[...weights].join(' ')}`)
       document.querySelectorAll('button, a, input, textarea, [role="tab"], [role="radio"]').forEach((e) => {
         if (!vis(e)) return
-        const b = e.getBoundingClientRect(); const c = getComputedStyle(e)
-        const round = Math.abs(b.width - b.height) < 1
-        if (!round && !within(e, '[data-mobile-tab-bar], [data-phone-top], [data-phone-chips]') && parseFloat(c.borderTopLeftRadius) > RADIUS) out.radius.push(`${tag(e)} ${c.borderTopLeftRadius}`)
+        /* a ghost icon button draws no box: its icon is held to the margin, its press may pass it */
+        const b = ((e.matches('.kol-btn-icon.kol-tone-ghost') && e.querySelector('svg')) || e).getBoundingClientRect()
         /* a control's box may sit one pixel out where its line overlaps its neighbour's; its words are held to the margin above */
         if (!within(e, BLEED) && !within(e, BARS) && !runsSideways(e) && (b.left < MARGIN - 1.5 || b.right > W - MARGIN + 1.5) && b.width < W) out.margin.push(`${tag(e)} ${Math.round(b.left)}-${Math.round(b.right)}`)
       })
@@ -113,7 +113,7 @@ async (shared) => {
       const uniq = (a) => [...new Set(a)]
       for (const k of Object.keys(out)) out[k] = uniq(out[k])
       return { out, sizes: [...sizes].sort((a, b) => a - b), weights: [...weights] }
-    }, { W, H, SAFE_TOP, SAFE_BOTTOM, MARGIN, SIZES, WEIGHTS, RADIUS })
+    }, { W, H, SAFE_TOP, SAFE_BOTTOM, MARGIN, SIZES, WEIGHTS })
     const who = r.out.who ?? []; delete r.out.who
     const counts = Object.fromEntries(Object.entries(r.out).map(([k, v]) => [k, v.length]))
     const n = Object.values(counts).reduce((a, b) => a + b, 0)

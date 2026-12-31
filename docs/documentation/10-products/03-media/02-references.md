@@ -12,6 +12,7 @@ tags:
 related:
   - "[[INDEX|Media]]"
   - "[[01-overview|Overview]]"
+  - "[[04-three-forms|Three forms]]"
   - "[[03-look|Look]]"
 ---
 

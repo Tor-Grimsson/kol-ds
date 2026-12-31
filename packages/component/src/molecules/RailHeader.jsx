@@ -1,4 +1,5 @@
 import { IconLoader } from '@kolkrabbi/kol-icons'
+import ButtonBase from '../atoms/ButtonBase.jsx'
 import ButtonSplit from './ButtonSplit.jsx'
 
 /**
@@ -11,7 +12,8 @@ import ButtonSplit from './ButtonSplit.jsx'
  * @param {ReactNode} [leading]         a docked header: before the title
  * @param {'md'|'sm'} [size='md']       a docked header: one row 48 high, or the title over the subtitle
  * @param {Object}    [file]            an open file's head in place of the title and the line: `{ name, onRename, onMenu, menuOpen, menuRef, menuLabel,
- *                                      place, savedAgo, failed }`. The name is a field with `onRename`; `place` is the line under it, else
+ *                                      place, onPlace, savedAgo, failed }`. The name is a field with `onRename`; `place` is the line under it, a small
+ *                                      chip that is pressed with `onPlace` (the folder the file is in), else
  *                                      the line reads Saved with `savedAgo` ("2 min ago"), Not saved with `failed`, or Not saved yet
  * @param {string}    [className]       extra classes
  */
@@ -26,7 +28,13 @@ function FileName({ name, onRename, onMenu, menuOpen = false, menuRef, menuLabel
   )
 }
 
-function FileSaved({ place, savedAgo, failed = false }) {
+/** FilePlace: The folder a file is in, as a small chip that opens it. Its words stand under the title's. */
+export function FilePlace({ children, onPress }) {
+  return <ButtonBase data-file-place onClick={onPress} className="kol-rail-header-place inline-flex h-4 max-w-full items-center rounded-[4px] px-1"><span className="truncate">{children}</span></ButtonBase>
+}
+
+function FileSaved({ place, onPlace, savedAgo, failed = false }) {
+  if (place != null && onPlace) return <FilePlace onPress={onPlace}>{place}</FilePlace>
   if (place != null) return <span data-file-place>{place}</span>
   return <span role="status" className="flex items-center gap-1">{failed ? 'Not saved' : savedAgo != null ? <><IconLoader name="check" size={14} />Saved {savedAgo}</> : 'Not saved yet'}</span>
 }
@@ -44,7 +52,7 @@ function Header({ docked, title, subtitle, actions, leading, size = 'md', classN
         {sm ? (
           <span className="flex! h-auto! min-w-0 flex-1 flex-col">
             <span className="kol-rail-header-title--sm flex h-5.5 min-w-0 items-center">{title}</span>
-            {subtitle && <span className="kol-rail-header-sub truncate">{subtitle}</span>}
+            {subtitle && <span className="kol-rail-header-sub truncate has-[.kol-rail-header-place]:flex has-[.kol-rail-header-place]:overflow-visible has-[.kol-rail-header-place]:p-0!">{subtitle}</span>}
           </span>
         ) : (
           <>

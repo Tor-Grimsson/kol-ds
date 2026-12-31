@@ -17,6 +17,7 @@ related:
   - "[[01-library|Library]]"
   - "[[02-landing|Landing]]"
   - "[[03-reader|Reader]]"
+  - "[[11-media-place|Media]]"
 ---
 
 # Workbox

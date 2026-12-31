@@ -26,4 +26,6 @@ import { Rail, RailHeader } from '@kolkrabbi/kol-component'
 
 A Rail enters from an edge over the page, pushes the page aside, or stays docked at its edge. Escape and a press on the scrim close one that is over the page.
 
+`footer` is a row pinned under the body. Docked, the Rail draws the line over it and its room, so give it the controls alone.
+
 The head of an open file is a RailHeader with `file`: its name, its menu and when it was saved.

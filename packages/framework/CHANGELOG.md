@@ -1,5 +1,9 @@
 # @kolkrabbi/kol-framework
 
+## 0.100.0: 2026-12-31
+
+- `MarkdownBody linkComponent`: a router's Link for links that start with `/`.
+
 ## 0.99.0: 2026-12-30
 
 - BREAKING: `WebsiteFooter` is no longer exported. Nothing imported it; `WebsiteLayout` still draws its foot.
